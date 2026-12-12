@@ -1,0 +1,111 @@
+import { useState, type ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
+import { ExerciseLayout } from '../components/ExerciseLayout';
+import { Text } from '../components/Text';
+import { Button, Press3D, Title } from '../components/ui';
+import { shuffled } from '../content/sentence';
+import { COLORS, FONT } from '../theme';
+
+/** Choice is one tappable answer: a main line plus an optional small line (pinyin or translation). */
+export type Choice = { key: string; main: string; sub?: string; picture?: ReactNode };
+
+/** ChoiceLayout picks between a list of wide cards and a grid of big hanzi tiles. */
+export const ChoiceLayout = { List: 'list', Hanzi: 'hanzi' } as const;
+export type ChoiceLayout = (typeof ChoiceLayout)[keyof typeof ChoiceLayout];
+
+type Props = {
+  title: string;
+  prompt: ReactNode;
+  choices: readonly Choice[];
+  layout: ChoiceLayout;
+  answerKey: string;
+  checkLabel: string;
+  graded: boolean;
+  onGraded: (correct: boolean) => void;
+};
+
+/**
+ * ChoiceExercise powers every pick-one exercise (meaning, hanzi, listening,
+ * tones, replies). It owns the shuffled order and the current pick; the
+ * lesson only learns whether the final answer was right.
+ */
+export function ChoiceExercise(props: Props) {
+  const [order] = useState(() => shuffled(props.choices));
+  const [picked, setPicked] = useState<string | null>(null);
+  const shake = useSharedValue(0);
+  const shakeStyle = useAnimatedStyle(() => ({ transform: [{ translateX: shake.value }] }));
+
+  const hanzi = props.layout === ChoiceLayout.Hanzi;
+
+  const check = () => {
+    const correct = picked === props.answerKey;
+    if (!correct) shake.value = withSequence(...[-10, 10, -8, 8, -4, 0].map((x) => withTiming(x, { duration: 55 })));
+    props.onGraded(correct);
+  };
+
+  const toneOf = (key: string) => {
+    if (props.graded && key === props.answerKey) return { bg: COLORS.jadeSoft, edge: COLORS.jade, ink: COLORS.jadeEdge };
+    if (props.graded && key === picked) return { bg: COLORS.badSoft, edge: COLORS.bad, ink: COLORS.badEdge };
+    if (key === picked) return { bg: COLORS.skySoft, edge: COLORS.sky, ink: COLORS.skyEdge };
+    return { bg: COLORS.card, edge: COLORS.line, ink: COLORS.ink };
+  };
+
+  return (
+    <ExerciseLayout footer={!props.graded && <Button label={props.checkLabel} disabled={picked === null} onPress={check} />}>
+      <Title>{props.title}</Title>
+      {props.prompt && <View style={styles.prompt}>{props.prompt}</View>}
+      <Animated.View style={[hanzi ? styles.grid : styles.list, shakeStyle]}>
+        {order.map((c, i) => {
+          const tone = toneOf(c.key);
+          return (
+            <Press3D
+              key={c.key}
+              label={c.main}
+              disabled={props.graded}
+              onPress={() => setPicked(c.key)}
+              bg={tone.bg}
+              edge={tone.edge}
+              style={hanzi ? styles.gridCell : undefined}
+            >
+              <View style={hanzi ? styles.hanziCard : styles.listCard}>
+                {!hanzi && (
+                  <View style={[styles.index, { borderColor: tone.edge }]}>
+                    <Text style={[styles.indexText, { color: tone.ink }]}>{i + 1}</Text>
+                  </View>
+                )}
+                {hanzi && c.picture}
+                <View style={styles.flexShrink}>
+                  {hanzi && c.sub && <Text style={[styles.sub, styles.center]}>{c.sub}</Text>}
+                  <Text style={[hanzi ? styles.hanzi : styles.main, { color: tone.ink }, isChinese(c.main) && styles.cjk]}>
+                    {c.main}
+                  </Text>
+                  {!hanzi && c.sub && <Text style={styles.sub}>{c.sub}</Text>}
+                </View>
+              </View>
+            </Press3D>
+          );
+        })}
+      </Animated.View>
+    </ExerciseLayout>
+  );
+}
+
+const isChinese = (s: string) => /[一-鿿]/.test(s);
+
+const styles = StyleSheet.create({
+  prompt: { marginBottom: 18 },
+  list: { gap: 12 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'center' },
+  gridCell: { flexGrow: 1, flexBasis: 100, maxWidth: 190 },
+  listCard: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, paddingHorizontal: 14 },
+  hanziCard: { alignItems: 'center', justifyContent: 'center', paddingVertical: 12, minHeight: 96 },
+  index: { width: 30, height: 30, borderRadius: 9, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  indexText: { fontSize: 14, fontWeight: '900' },
+  flexShrink: { flexShrink: 1 },
+  main: { fontSize: 18, fontWeight: '700' },
+  cjk: { fontFamily: FONT.hanzi },
+  hanzi: { fontSize: 36, fontWeight: '700', textAlign: 'center' },
+  sub: { fontSize: 14, color: COLORS.muted, marginTop: 2, fontWeight: '600' },
+  center: { textAlign: 'center' },
+});

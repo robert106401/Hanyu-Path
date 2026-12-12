@@ -1,0 +1,113 @@
+import { Pressable, StyleSheet, View } from 'react-native';
+import Svg, { Path, Rect } from 'react-native-svg';
+import type { Locale } from '../content/types';
+import { t, type StringKey } from '../i18n';
+import { COLORS } from '../theme';
+import { Text } from './Text';
+
+/** Tab lists the home screen's sections reachable from the bottom bar. */
+export const Tab = { Learn: 'learn', Words: 'words', Mistakes: 'mistakes' } as const;
+export type Tab = (typeof Tab)[keyof typeof Tab];
+
+const LABELS: Record<Tab, StringKey> = { learn: 'tabLearn', words: 'tabWords', mistakes: 'mistakeBook' };
+
+/** TabBar is the bottom navigation between learning, words and the mistake book; badges show pending reviews. */
+export function TabBar(props: { tab: Tab; locale: Locale; mistakes: number; due: number; onChange: (tab: Tab) => void }) {
+  const counts: Record<Tab, number> = { learn: 0, words: props.due, mistakes: props.mistakes };
+  return (
+    <View style={styles.bar}>
+      {Object.values(Tab).map((tab) => {
+        const on = tab === props.tab;
+        return (
+          <Pressable
+            key={tab}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: on }}
+            accessibilityLabel={t(props.locale, LABELS[tab])}
+            onPress={() => props.onChange(tab)}
+            style={styles.item}
+          >
+            <View style={[styles.iconWrap, on && styles.iconOn]}>
+              <TabIcon tab={tab} on={on} />
+              {counts[tab] > 0 && (
+                <View style={styles.badge}>
+                  <Text style={styles.badgeText}>{counts[tab] > 99 ? '99+' : counts[tab]}</Text>
+                </View>
+              )}
+            </View>
+            <Text style={[styles.label, on && styles.labelOn]}>{t(props.locale, LABELS[tab])}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+function TabIcon(props: { tab: Tab; on: boolean }) {
+  const main = props.on ? COLORS.red : COLORS.lockedEdge;
+  const accent = props.on ? COLORS.gold : COLORS.locked;
+  switch (props.tab) {
+    case Tab.Learn:
+      return (
+        <Svg width={30} height={30} viewBox="0 0 30 30">
+          <Path d="M4 14L15 5l11 9v11a2 2 0 0 1-2 2h-6v-7h-6v7H6a2 2 0 0 1-2-2z" fill={main} />
+          <Path d="M12 27v-7h6v7" fill={accent} />
+        </Svg>
+      );
+    case Tab.Words:
+      return (
+        <Svg width={30} height={30} viewBox="0 0 30 30">
+          <Path d="M3 6q6-2 12 1v19q-6-3-12-1z" fill={main} />
+          <Path d="M27 6q-6-2-12 1v19q6-3 12-1z" fill={accent} />
+          <Path d="M7 11h4M7 15h4M19 11h4M19 15h4" stroke="#fff" strokeWidth={1.8} strokeLinecap="round" />
+        </Svg>
+      );
+    case Tab.Mistakes:
+      return (
+        <Svg width={30} height={30} viewBox="0 0 30 30">
+          <Rect x={6} y={3} width={19} height={24} rx={3} fill={main} />
+          <Rect x={10} y={8} width={11} height={13} rx={1.5} fill="#fff" />
+          <Path
+            d="M12.5 14.5l2.2 2.2 4-4.6"
+            stroke={props.on ? COLORS.jade : COLORS.lockedEdge}
+            strokeWidth={2.2}
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <Path d="M6 6v18" stroke={accent} strokeWidth={3} />
+        </Svg>
+      );
+  }
+}
+
+const styles = StyleSheet.create({
+  bar: {
+    flexDirection: 'row',
+    borderTopWidth: 2,
+    borderTopColor: COLORS.line,
+    backgroundColor: COLORS.paper,
+    paddingTop: 6,
+    paddingBottom: 8,
+  },
+  item: { flex: 1, alignItems: 'center', gap: 2, minHeight: 52 },
+  iconWrap: { width: 52, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  iconOn: { backgroundColor: COLORS.redSoft, borderWidth: 2, borderColor: '#FFC9C0' },
+  label: { fontSize: 12, fontWeight: '800', color: COLORS.muted },
+  labelOn: { color: COLORS.red },
+  badge: {
+    position: 'absolute',
+    top: -4,
+    right: 2,
+    minWidth: 20,
+    height: 20,
+    borderRadius: 10,
+    paddingHorizontal: 5,
+    backgroundColor: COLORS.red,
+    borderWidth: 2,
+    borderColor: COLORS.paper,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badgeText: { color: '#fff', fontSize: 11, fontWeight: '900', lineHeight: 14 },
+});

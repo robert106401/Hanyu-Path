@@ -1,0 +1,274 @@
+import type { ReactNode } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
+import { speakChinese } from '../audio';
+import { sentencePinyin, sentenceText } from '../content/sentence';
+import type { Locale, Sentence } from '../content/types';
+import { COLORS, FONT } from '../theme';
+import { Text } from './Text';
+
+/** ButtonTone selects the colour scheme of a Button. */
+export const ButtonTone = { Primary: 'primary', Good: 'good', Bad: 'bad', Quiet: 'quiet' } as const;
+export type ButtonTone = (typeof ButtonTone)[keyof typeof ButtonTone];
+
+const TONES: Record<ButtonTone, { bg: string; edge: string; ink: string }> = {
+  primary: { bg: COLORS.red, edge: COLORS.redEdge, ink: '#fff' },
+  good: { bg: COLORS.jade, edge: COLORS.jadeEdge, ink: '#fff' },
+  bad: { bg: COLORS.bad, edge: COLORS.badEdge, ink: '#fff' },
+  quiet: { bg: COLORS.card, edge: COLORS.lineEdge, ink: COLORS.muted },
+};
+
+/** Button is the chunky 3D action button used across the app; it sinks into its edge when pressed. */
+export function Button(props: { label: string; onPress: () => void; tone?: ButtonTone; disabled?: boolean }) {
+  const disabled = props.disabled ?? false;
+  const tone = disabled
+    ? { bg: COLORS.locked, edge: COLORS.lockedEdge, ink: '#A9A296' }
+    : TONES[props.tone ?? ButtonTone.Primary];
+  return (
+    <Press3D
+      label={props.label}
+      onPress={props.onPress}
+      disabled={disabled}
+      bg={tone.bg}
+      edge={tone.edge}
+      style={styles.buttonSlot}
+    >
+      <View style={styles.button}>
+        <Text style={[styles.buttonText, { color: tone.ink }]}>{props.label}</Text>
+      </View>
+    </Press3D>
+  );
+}
+
+/** Press3D wraps any content in a card that sinks into its bottom edge when pressed. */
+export function Press3D(props: {
+  children: ReactNode;
+  onPress: () => void;
+  disabled?: boolean;
+  bg: string;
+  edge: string;
+  radius?: number;
+  label?: string;
+  style?: object;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={props.label}
+      disabled={props.disabled}
+      onPress={props.onPress}
+      style={props.style}
+    >
+      {({ pressed }) => {
+        const down = pressed && !props.disabled;
+        return (
+          <View
+            style={[
+              styles.press3d,
+              {
+                backgroundColor: props.bg,
+                borderColor: props.edge,
+                borderRadius: props.radius ?? 16,
+                borderBottomWidth: down ? 2 : 5,
+                marginTop: down ? 3 : 0,
+              },
+            ]}
+          >
+            {props.children}
+          </View>
+        );
+      }}
+    </Pressable>
+  );
+}
+
+/** SpeakButton plays Mandarin audio for the given text; the slow variant shows a snail. */
+export function SpeakButton(props: { text: string; size?: number; slow?: boolean }) {
+  const size = props.size ?? 44;
+  const slow = props.slow ?? false;
+  return (
+    <Press3D
+      label={slow ? 'Play slowly' : 'Play audio'}
+      onPress={() => speakChinese(props.text, slow)}
+      bg={COLORS.sky}
+      edge={COLORS.skyEdge}
+      radius={size / 3.5}
+    >
+      <View style={{ width: size, height: size - 4, alignItems: 'center', justifyContent: 'center' }}>
+        <Svg width={size * 0.56} height={size * 0.56} viewBox="0 0 24 24">
+          {slow ? (
+            <Path
+              d="M3 18h13a4 4 0 0 0 4-4V8.5a1.2 1.2 0 0 1 2.4 0M7.5 18a5 5 0 1 1 8.5-3.6M12.3 14.4a2 2 0 1 1-2.1-2"
+              stroke="#fff"
+              strokeWidth={2.2}
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          ) : (
+            <>
+              <Path d="M3 9v6h4l5 4V5L7 9H3z" fill="#fff" />
+              <Path
+                d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"
+                stroke="#fff"
+                strokeWidth={2.2}
+                fill="none"
+                strokeLinecap="round"
+              />
+            </>
+          )}
+        </Svg>
+      </View>
+    </Press3D>
+  );
+}
+
+/** HanziLine shows hanzi with pinyin above; used inside bubbles and cards. */
+export function HanziLine(props: { hanzi: string; pinyin: string; size?: number }) {
+  const size = props.size ?? 26;
+  return (
+    <View>
+      <Text style={styles.pinyin}>{props.pinyin}</Text>
+      <Text style={[styles.hanzi, { fontSize: size, lineHeight: size * 1.35 }]}>{props.hanzi}</Text>
+    </View>
+  );
+}
+
+/** SentenceView shows a sentence with pinyin, an optional translation, and a play button. */
+export function SentenceView(props: { sentence: Sentence; locale?: Locale; size?: number }) {
+  const text = sentenceText(props.sentence);
+  return (
+    <View style={styles.sentence}>
+      <SpeakButton text={text} size={40} />
+      <View style={styles.flexShrink}>
+        <HanziLine hanzi={text} pinyin={sentencePinyin(props.sentence)} size={props.size ?? 22} />
+        {props.locale && <Text style={styles.gloss}>{props.sentence.gloss[props.locale]}</Text>}
+      </View>
+    </View>
+  );
+}
+
+/** SpeechBubble is the rounded bubble a character speaks from, with a tail pointing left. */
+export function SpeechBubble(props: { children: ReactNode }) {
+  return (
+    <View style={styles.bubbleRow}>
+      <View style={styles.tail} />
+      <View style={styles.bubble}>{props.children}</View>
+    </View>
+  );
+}
+
+/** Title is the instruction line above each exercise. */
+export function Title(props: { children: ReactNode }) {
+  return <Text style={styles.title}>{props.children}</Text>;
+}
+
+/** Chip shows small metadata such as an HSK level tag. */
+export function Chip(props: { label: string; bg?: string; ink?: string }) {
+  return (
+    <View style={[styles.chip, { backgroundColor: props.bg ?? COLORS.goldSoft }]}>
+      <Text style={[styles.chipText, { color: props.ink ?? COLORS.goldEdge }]}>{props.label}</Text>
+    </View>
+  );
+}
+
+/** Heart draws one life icon. */
+export function Heart(props: { filled: boolean; size?: number }) {
+  const size = props.size ?? 24;
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Path
+        d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"
+        fill={props.filled ? COLORS.red : COLORS.locked}
+      />
+      {props.filled && (
+        <Path d="M6.5 8.2c.6-1 1.6-1.5 2.6-1.3" stroke="#fff" strokeWidth={1.8} strokeLinecap="round" opacity={0.6} />
+      )}
+    </Svg>
+  );
+}
+
+/** Flame draws the streak icon. */
+export function Flame(props: { lit: boolean; size?: number }) {
+  const size = props.size ?? 24;
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Path
+        d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"
+        fill={props.lit ? COLORS.flame : COLORS.locked}
+      />
+      {props.lit && <Path d="M12 12c.6 1.6 2.2 2.4 2.2 4a2.2 2.2 0 0 1-4.4 0c0-1 .8-1.8 2.2-4z" fill={COLORS.gold} />}
+    </Svg>
+  );
+}
+
+/** Coin draws the XP icon, a gold coin stamped with 学. */
+export function Coin(props: { size?: number }) {
+  const size = props.size ?? 24;
+  return (
+    <View style={[styles.coin, { width: size, height: size, borderRadius: size / 2 }]}>
+      <Text style={[styles.coinText, { fontSize: size * 0.5, lineHeight: size * 0.75 }]}>学</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  buttonSlot: { alignSelf: 'stretch' },
+  button: { height: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
+  buttonText: { fontSize: 17, fontWeight: '900', letterSpacing: 0.8, textTransform: 'uppercase' },
+  press3d: { borderWidth: 2, overflow: 'hidden' },
+  sentence: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  flexShrink: { flexShrink: 1 },
+  pinyin: { color: COLORS.muted, fontSize: 15, fontWeight: '700' },
+  hanzi: { fontFamily: FONT.hanzi, fontWeight: '700', color: COLORS.ink },
+  gloss: { color: COLORS.muted, fontSize: 15, marginTop: 2 },
+  bubbleRow: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
+  tail: {
+    width: 16,
+    height: 16,
+    backgroundColor: COLORS.card,
+    borderLeftWidth: 2,
+    borderBottomWidth: 2,
+    borderColor: COLORS.line,
+    transform: [{ rotate: '45deg' }],
+    marginRight: -9,
+    zIndex: 1,
+  },
+  bubble: {
+    flexShrink: 1,
+    backgroundColor: COLORS.card,
+    borderWidth: 2,
+    borderColor: COLORS.line,
+    borderRadius: 18,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+  },
+  title: { fontSize: 22, fontWeight: '900', marginBottom: 16 },
+  chip: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, alignSelf: 'flex-start' },
+  chipText: { fontSize: 12, fontWeight: '900', letterSpacing: 0.5, textTransform: 'uppercase' },
+  coin: {
+    backgroundColor: COLORS.gold,
+    borderWidth: 2,
+    borderColor: COLORS.goldEdge,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  coinText: { fontFamily: FONT.hanzi, fontWeight: '900', color: '#fff' },
+});
+
+/** Star draws one rating star. */
+export function Star(props: { filled: boolean; size?: number }) {
+  const size = props.size ?? 48;
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Path
+        d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z"
+        fill={props.filled ? COLORS.gold : COLORS.locked}
+        stroke={props.filled ? COLORS.goldEdge : COLORS.lockedEdge}
+        strokeWidth={1.4}
+        strokeLinejoin="round"
+      />
+      {props.filled && <Path d="M9 9.5l1.2-2.4" stroke="#fff" strokeWidth={1.6} strokeLinecap="round" opacity={0.7} />}
+    </Svg>
+  );
+}

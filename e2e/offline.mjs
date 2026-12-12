@@ -1,0 +1,16 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage();
+await p.setViewport({ width: 390, height: 844 });
+const reqs = [], errs = [];
+p.on('request', r => { if (!r.url().startsWith('file:') && !r.url().startsWith('data:')) reqs.push(r.url()); });
+p.on('pageerror', e => errs.push(e.message));
+await p.setOfflineMode(true);
+await p.goto('file:///home/claude/HanyuPath-offline.html');
+await new Promise(r => setTimeout(r, 1500));
+const font = await p.evaluate(() => document.fonts.check('800 16px Nunito') && [...document.fonts].filter(f => f.status === 'loaded').length);
+await p.evaluate(() => [...document.querySelectorAll('[role=button]')].find(e => e.getAttribute('aria-label') === 'Say hello').click());
+await new Promise(r => setTimeout(r, 900));
+await p.screenshot({ path: 'offline.png' });
+console.log('external requests:', reqs.length, reqs.slice(0, 5), 'errors:', errs.length, 'nunito loaded faces:', font);
+await b.close();

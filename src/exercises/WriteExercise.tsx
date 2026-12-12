@@ -1,0 +1,208 @@
+import { useRef, useState, type ComponentRef } from 'react';
+import { PanResponder, StyleSheet, View, type GestureResponderEvent } from 'react-native';
+import Svg, { Circle, G, Line, Path, Polyline } from 'react-native-svg';
+import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
+import { Text } from '../components/Text';
+import { Press3D, SpeakButton, Title } from '../components/ui';
+import { STROKES } from '../content/strokes';
+import type { Locale } from '../content/types';
+import { getWord, type WordId } from '../content/words';
+import { t } from '../i18n';
+import { playSound, SoundEffect } from '../sfx';
+import { COLORS, FONT } from '../theme';
+
+type Point = readonly [number, number];
+
+/** BOX is the coordinate size of the stroke data; Y_FLIP maps its y-up axis onto the screen's y-down axis. */
+const BOX = 1024;
+const Y_FLIP = 900;
+/** MAX_DISTANCE is how far, in data units, a traced stroke may stray on average from the real one. */
+const MAX_DISTANCE = 190;
+/** MAX_MISSES is how many off strokes still count as a correct answer. */
+const MAX_MISSES = 3;
+
+const dist = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+
+/** resample spreads n points evenly along a polyline so two strokes can be compared point by point. */
+function resample(points: readonly Point[], n: number): Point[] {
+  if (points.length < 2) return Array.from({ length: n }, () => points[0] ?? [0, 0]);
+  const lengths = points.slice(1).map((p, i) => dist(points[i], p));
+  const total = lengths.reduce((a, b) => a + b, 0) || 1;
+  const out: Point[] = [];
+  for (let k = 0; k < n; k++) {
+    let target = (total * k) / (n - 1);
+    let i = 0;
+    while (i < lengths.length - 1 && target > lengths[i]) target -= lengths[i++];
+    const f = lengths[i] === 0 ? 0 : Math.min(target / lengths[i], 1);
+    const [a, b] = [points[i], points[i + 1]];
+    out.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+  }
+  return out;
+}
+
+/** matchesStroke accepts a trace that runs the same way as the stroke's centre line and stays close to it. */
+function matchesStroke(trace: readonly Point[], median: readonly Point[]): boolean {
+  if (trace.length < 2) return false;
+  const a = resample(trace, 12);
+  const b = resample(median, 12);
+  const avg = a.reduce((sum, p, i) => sum + dist(p, b[i]), 0) / a.length;
+  return avg < MAX_DISTANCE && dist(a[0], b[0]) < dist(a[0], b[b.length - 1]) + 40;
+}
+
+/** WriteState is the tracing progress: strokes done, misses so far, and the stroke shown by the demo. */
+type WriteState = { done: number; misses: number; strokeMisses: number; demo: number | null };
+
+type Props = { word: WordId; char: string; locale: Locale; onGraded: (correct: boolean) => void };
+
+/**
+ * WriteExercise teaches a character's stroke order: the learner can watch
+ * the strokes animate, then traces each stroke in order over a guide. A
+ * trace is checked against the stroke's centre line for shape and direction.
+ */
+export function WriteExercise(props: Props) {
+  const data = STROKES[props.char];
+  const w = getWord(props.word);
+  const size = useCompact() ? 230 : 290;
+  const [state, setState] = useState<WriteState>({ done: 0, misses: 0, strokeMisses: 0, demo: null });
+  const [trace, setTrace] = useState<readonly Point[]>([]);
+  const canvas = useRef<ComponentRef<typeof View>>(null);
+  const origin = useRef<Point>([0, 0]);
+  const raw = useRef<Point[]>([]);
+  const finished = state.done >= data.strokes.length;
+
+  const toData = (p: Point): Point => [
+    ((p[0] - origin.current[0]) / size) * BOX,
+    Y_FLIP - ((p[1] - origin.current[1]) / size) * BOX,
+  ];
+  const pagePoint = (e: GestureResponderEvent): Point => [e.nativeEvent.pageX, e.nativeEvent.pageY];
+
+  const onRelease = () => {
+    const points = raw.current.map(toData);
+    raw.current = [];
+    setTrace([]);
+    if (finished || points.length < 2) return;
+    if (!matchesStroke(points, data.medians[state.done])) {
+      setState((s) => ({ ...s, misses: s.misses + 1, strokeMisses: s.strokeMisses + 1 }));
+      return;
+    }
+    const next = { ...state, done: state.done + 1, strokeMisses: 0 };
+    setState(next);
+    if (next.done < data.strokes.length) return;
+    playSound(next.misses <= MAX_MISSES ? SoundEffect.Correct : SoundEffect.Wrong);
+    props.onGraded(next.misses <= MAX_MISSES);
+  };
+
+  const handlers = useRef({ onRelease, toData });
+  handlers.current = { onRelease, toData };
+
+  const [responder] = useState(() =>
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onStartShouldSetPanResponderCapture: () => true,
+      onMoveShouldSetPanResponderCapture: () => true,
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderGrant: (e) => {
+        raw.current = [pagePoint(e)];
+        canvas.current?.measureInWindow((x, y) => {
+          origin.current = [x, y];
+        });
+      },
+      onPanResponderMove: (e) => {
+        raw.current.push(pagePoint(e));
+        setTrace(raw.current.map((p) => handlers.current.toData(p)));
+      },
+      onPanResponderRelease: () => handlers.current.onRelease(),
+    }),
+  );
+
+  const playDemo = () => {
+    data.strokes.forEach((_, i) => setTimeout(() => setState((s) => ({ ...s, demo: i })), i * 550));
+    setTimeout(() => setState((s) => ({ ...s, demo: null })), data.strokes.length * 550 + 500);
+  };
+
+  const strokeFill = (i: number) => {
+    if (state.demo !== null) return i <= state.demo ? COLORS.sky : COLORS.line;
+    if (i < state.done) return COLORS.red;
+    if (i === state.done) return state.strokeMisses >= 2 ? '#9CCBF2' : '#E3EEF8';
+    return COLORS.line;
+  };
+  const current = data.medians[state.done];
+
+  return (
+    <ExerciseLayout scrollEnabled={false}>
+      <Title>{t(props.locale, 'write')}</Title>
+      <View style={styles.word}>
+        <SpeakButton text={w.hanzi} size={40} />
+        <View>
+          <Text style={styles.pinyin}>{w.pinyin}</Text>
+          <Text style={styles.hanzi}>
+            {[...w.hanzi].map((c, i) => (
+              <Text key={i} style={c === props.char ? styles.target : undefined}>
+                {c}
+              </Text>
+            ))}
+          </Text>
+        </View>
+        <Text style={styles.meaning}>{w.gloss[props.locale]}</Text>
+      </View>
+
+      <View style={styles.center}>
+        <View
+          ref={canvas}
+          nativeID="hanzi-canvas"
+          style={[styles.canvas, { width: size, height: size }]}
+          {...responder.panHandlers}
+        >
+          <Svg width={size} height={size} viewBox={`0 0 ${BOX} ${BOX}`}>
+            <Line x1={0} y1={0} x2={BOX} y2={BOX} stroke={COLORS.redSoft} strokeWidth={6} strokeDasharray="24 20" />
+            <Line x1={BOX} y1={0} x2={0} y2={BOX} stroke={COLORS.redSoft} strokeWidth={6} strokeDasharray="24 20" />
+            <Line x1={BOX / 2} y1={0} x2={BOX / 2} y2={BOX} stroke={COLORS.redSoft} strokeWidth={6} strokeDasharray="24 20" />
+            <Line x1={0} y1={BOX / 2} x2={BOX} y2={BOX / 2} stroke={COLORS.redSoft} strokeWidth={6} strokeDasharray="24 20" />
+            <G transform={`translate(0 ${Y_FLIP}) scale(1 -1)`}>
+              {data.strokes.map((d, i) => (
+                <Path key={i} d={d} fill={strokeFill(i)} />
+              ))}
+              {!finished && state.demo === null && current && (
+                <Circle cx={current[0][0]} cy={current[0][1]} r={34} fill={COLORS.sky} opacity={0.85} />
+              )}
+              {trace.length > 1 && (
+                <Polyline
+                  points={trace.map((p) => p.join(',')).join(' ')}
+                  stroke={COLORS.ink}
+                  strokeWidth={46}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                  opacity={0.75}
+                />
+              )}
+            </G>
+          </Svg>
+        </View>
+        <Text style={styles.hint}>
+          {finished
+            ? ''
+            : `${t(props.locale, 'strokeOf')} ${state.done + 1} / ${data.strokes.length} · ${t(
+                props.locale,
+                state.strokeMisses > 0 ? 'tryStroke' : 'traceHint',
+              )}`}
+        </Text>
+        <Press3D label={t(props.locale, 'watchStrokes')} onPress={playDemo} bg={COLORS.card} edge={COLORS.line} radius={14}>
+          <Text style={styles.demo}>{t(props.locale, 'watchStrokes')}</Text>
+        </Press3D>
+      </View>
+    </ExerciseLayout>
+  );
+}
+
+const styles = StyleSheet.create({
+  word: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14 },
+  pinyin: { fontSize: 14, fontWeight: '700', color: COLORS.muted },
+  hanzi: { fontFamily: FONT.hanzi, fontSize: 26, fontWeight: '700', color: COLORS.lockedEdge },
+  target: { color: COLORS.red },
+  meaning: { fontSize: 15, fontWeight: '700', color: COLORS.muted, flexShrink: 1 },
+  center: { alignItems: 'center', gap: 10 },
+  canvas: { backgroundColor: COLORS.card, borderRadius: 20, borderWidth: 3, borderColor: COLORS.red, overflow: 'hidden' },
+  hint: { fontSize: 14, fontWeight: '700', color: COLORS.muted, textAlign: 'center', minHeight: 20 },
+  demo: { fontSize: 15, fontWeight: '900', color: COLORS.sky, paddingHorizontal: 18, paddingVertical: 10 },
+});

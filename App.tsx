@@ -1,0 +1,172 @@
+import { StatusBar } from 'expo-status-bar';
+import { Suspense, use, useState } from 'react';
+import { ActivityIndicator, SafeAreaView, StyleSheet, View } from 'react-native';
+import { findItem, lessonItems, type SessionItem } from './src/content/lookup';
+import type { Lesson } from './src/content/types';
+import { Tab, TabBar } from './src/components/TabBar';
+import { MistakesScreen } from './src/screens/MistakesScreen';
+import { PathScreen } from './src/screens/PathScreen';
+import { SessionMode, SessionScreen, type SessionResult } from './src/screens/SessionScreen';
+import { WordsScreen } from './src/screens/WordsScreen';
+import {
+  loadProgress,
+  localDay,
+  progressReducer,
+  reviewableWords,
+  saveProgress,
+  type Progress,
+  type ProgressAction,
+} from './src/state/progress';
+import { buildReview, dueWords, wordOfSrsKey } from './src/state/srs';
+import { COLORS } from './src/theme';
+
+/** Started once at module load so the first render can suspend on it instead of using an effect. */
+const savedProgress = loadProgress();
+
+/** Route is the screen currently shown; a session knows whether it is a lesson or a mistake review. */
+type Route =
+  | { screen: 'home'; tab: Tab }
+  | { screen: 'lesson'; lesson: Lesson; attempt: number }
+  | { screen: 'review'; items: readonly SessionItem[]; attempt: number }
+  | { screen: 'srs'; items: readonly SessionItem[]; attempt: number };
+
+export default function App() {
+  return (
+    <SafeAreaView style={styles.root}>
+      <StatusBar style="dark" />
+      <Suspense fallback={<Loading />}>
+        <Main />
+      </Suspense>
+    </SafeAreaView>
+  );
+}
+
+function Loading() {
+  return (
+    <View style={styles.loading}>
+      <ActivityIndicator color={COLORS.red} size="large" />
+    </View>
+  );
+}
+
+function Main() {
+  const [progress, setProgress] = useState<Progress>(use(savedProgress));
+  const [route, setRoute] = useState<Route>({ screen: 'home', tab: Tab.Learn });
+  const today = () => localDay(new Date());
+
+  const apply = (action: ProgressAction) =>
+    setProgress((p) => {
+      const next = progressReducer(p, action);
+      saveProgress(next);
+      return next;
+    });
+
+  const onMistake = (key: string) => apply({ type: 'mistakeRecorded', key, today: today() });
+
+  if (route.screen === 'lesson') {
+    return (
+      <SessionScreen
+        key={`${route.lesson.id}-${route.attempt}`}
+        items={lessonItems(route.lesson)}
+        mode={SessionMode.Lesson}
+        locale={progress.locale}
+        onExit={() => setRoute({ screen: 'home', tab: Tab.Learn })}
+        onMistake={onMistake}
+        onComplete={(r: SessionResult) => {
+          apply({
+            type: 'lessonFinished',
+            lessonId: route.lesson.id,
+            teaches: reviewableWords(route.lesson),
+            xp: r.xp,
+            today: today(),
+            now: new Date(),
+          });
+          setRoute({ screen: 'home', tab: Tab.Learn });
+        }}
+      />
+    );
+  }
+
+  if (route.screen === 'review') {
+    return (
+      <SessionScreen
+        key={`review-${route.attempt}`}
+        items={route.items}
+        mode={SessionMode.Review}
+        locale={progress.locale}
+        onExit={() => setRoute({ screen: 'home', tab: Tab.Mistakes })}
+        onMistake={onMistake}
+        onComplete={(r: SessionResult) => {
+          const mastered = r.keys.filter((k) => !r.missed.includes(k));
+          apply({ type: 'reviewFinished', mastered, xp: r.xp, today: today() });
+          setRoute({ screen: 'home', tab: Tab.Mistakes });
+        }}
+      />
+    );
+  }
+
+  if (route.screen === 'srs') {
+    return (
+      <SessionScreen
+        key={`srs-${route.attempt}`}
+        items={route.items}
+        mode={SessionMode.Srs}
+        locale={progress.locale}
+        onExit={() => setRoute({ screen: 'home', tab: Tab.Words })}
+        onMistake={() => undefined}
+        onComplete={(r: SessionResult) => {
+          const results = r.keys.map((k) => ({ word: wordOfSrsKey(k), remembered: !r.missed.includes(k) }));
+          apply({ type: 'wordsReviewed', results, xp: r.xp, today: today(), now: new Date() });
+          setRoute({ screen: 'home', tab: Tab.Words });
+        }}
+      />
+    );
+  }
+
+  const tab = route.tab;
+  const due = dueWords(progress.deck, new Date()).length;
+  return (
+    <View style={styles.home}>
+      <View style={styles.home}>
+        {tab === Tab.Learn && (
+          <PathScreen
+            progress={progress}
+            onLocale={(locale) => apply({ type: 'localeChanged', locale })}
+            onStart={(lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() })}
+          />
+        )}
+        {tab === Tab.Words && (
+          <WordsScreen
+            completed={progress.completed}
+            deck={progress.deck}
+            locale={progress.locale}
+            onReview={() => setRoute({ screen: 'srs', items: buildReview(progress.deck, new Date()), attempt: Date.now() })}
+          />
+        )}
+        {tab === Tab.Mistakes && (
+          <MistakesScreen
+            mistakes={progress.mistakes}
+            locale={progress.locale}
+            onPractice={(keys) => {
+              const items = keys.flatMap((k) => findItem(k)?.item ?? []);
+              setRoute({ screen: 'review', items, attempt: Date.now() });
+            }}
+          />
+        )}
+      </View>
+      <TabBar
+        tab={tab}
+        locale={progress.locale}
+        mistakes={Object.keys(progress.mistakes).length}
+        due={due}
+        onChange={(next) => setRoute({ screen: 'home', tab: next })}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: COLORS.paper },
+  home: { flex: 1 },
+  loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+});
