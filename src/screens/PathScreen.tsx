@@ -119,7 +119,7 @@ export function PathScreen(props: Props) {
         })}
 
         <View style={styles.nextUnit}>
-          <Text style={styles.nextHanzi}>一二三</Text>
+          <Text style={styles.nextHanzi}>几点</Text>
           <View style={styles.flexShrink}>
             <Text style={styles.nextLabel}>{t(locale, 'comingNext')}</Text>
             <Text style={styles.nextTitle}>{t(locale, 'nextUnitTitle')}</Text>

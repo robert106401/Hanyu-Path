@@ -46,7 +46,7 @@ for (const [li, lesson] of lessons.entries()) {
   await click(lesson.title);
   for (const [si, s] of lesson.steps.entries()) {
     await sleep(380); await ctaCheck(`l${li}s${si}`);
-    if (li === 0 || li === 2) await p.screenshot({ path: `${tag}-l${li}-s${si}.png` });
+    if ([0, 5, 7, 8].includes(li)) await p.screenshot({ path: `${tag}-l${li}-s${si}.png` });
     if (s.kind === 'next') { await cont(); continue; }
     if (s.kind === 'pick') { await click(s.label); await click('Check'); }
     if (s.kind === 'build') { for (const t of s.tiles) await click(t, true); await click('Check'); }
@@ -61,6 +61,7 @@ for (const [li, lesson] of lessons.entries()) {
   await click('Continue');
 }
 await p.screenshot({ path: 'path-after.png' });
+await click('Words'); await sleep(500); await p.screenshot({ path: `${tag}-words.png` }); await click('Learn');
 await click('ID');
 await p.screenshot({ path: 'path-id.png' });
 console.log(tag, 'all lessons passed; offscreen CTA:', offscreen.length ? offscreen.join(' ') : 'none');

@@ -73,6 +73,45 @@ function Bubble(props: { x: number; y: number; w: number; label: string; color?:
   );
 }
 
+/** NumberScene shows a numeral with that many dots, laid out like the pips on a die or a ten-frame. */
+function NumberScene(props: { n: number }) {
+  const cols = props.n <= 5 ? props.n : 5;
+  const dots = Array.from({ length: props.n }, (_, i) => ({ col: i % 5, row: Math.floor(i / 5) }));
+  const startX = 80 - ((cols - 1) * 22) / 2;
+  const startY = props.n > 5 ? 80 : 92;
+  return (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
+      <SvgText x={80} y={60} fontSize={58} fontWeight="900" fill={COLORS.red} textAnchor="middle" fontFamily={FONT.ui}>
+        {props.n}
+      </SvgText>
+      {dots.map((d, i) => (
+        <Circle
+          key={i}
+          cx={startX + d.col * 22}
+          cy={startY + d.row * 20}
+          r={8}
+          fill={i % 2 ? COLORS.sky : COLORS.jade}
+          stroke={INK}
+          strokeWidth={1.4}
+        />
+      ))}
+    </G>
+  );
+}
+
+/** Cake draws a birthday cake with one candle, used for age words. */
+function Cake(props: { x: number; y: number }) {
+  return (
+    <G transform={`translate(${props.x} ${props.y})`}>
+      <Rect x={0} y={22} width={64} height={34} rx={6} fill="#F7C6D0" stroke={INK} strokeWidth={2} />
+      <Path d="M0 34 q8 10 16 0 t16 0 t16 0 t16 0" stroke="#fff" strokeWidth={4} fill="none" />
+      <Rect x={29} y={4} width={6} height={18} fill={COLORS.sky} stroke={INK} strokeWidth={1.4} />
+      <Path d="M32 -8 q6 7 0 12 q-6 -5 0 -12" fill={COLORS.flame} />
+    </G>
+  );
+}
+
 /**
  * SCENES holds one illustration per word, drawn in a 160×120 box. The
  * Record type makes the compiler demand a picture for every new word.
@@ -350,6 +389,169 @@ const SCENES: Record<WordId, () => ReactNode> = {
         />
       ))}
       <Circle cx={132} cy={22} r={12} fill={COLORS.red} />
+    </G>
+  ),
+  一: () => <NumberScene n={1} />,
+  二: () => <NumberScene n={2} />,
+  三: () => <NumberScene n={3} />,
+  四: () => <NumberScene n={4} />,
+  五: () => <NumberScene n={5} />,
+  六: () => <NumberScene n={6} />,
+  七: () => <NumberScene n={7} />,
+  八: () => <NumberScene n={8} />,
+  九: () => <NumberScene n={9} />,
+  十: () => <NumberScene n={10} />,
+  几: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
+      {[0, 1, 2].map((i) => (
+        <Circle key={i} cx={40 + i * 28} cy={84} r={10} fill={COLORS.jade} stroke={INK} strokeWidth={1.4} />
+      ))}
+      <Circle cx={124} cy={84} r={10} fill="none" stroke={INK} strokeWidth={1.6} strokeDasharray="4 4" />
+      <SvgText x={80} y={52} fontSize={30} fontWeight="900" fill={COLORS.sky} textAnchor="middle" fontFamily={FONT.ui}>
+        1? 2? 3?
+      </SvgText>
+    </G>
+  ),
+  岁: () => (
+    <G>
+      <Circle cx={80} cy={62} r={50} fill={COLORS.redSoft} />
+      <Cake x={48} y={40} />
+      <Sparkle x={34} y={30} />
+      <Sparkle x={128} y={34} r={5} color={COLORS.red} />
+    </G>
+  ),
+  今年: () => (
+    <G>
+      <Rect x={34} y={18} width={92} height={90} rx={10} fill="#fff" stroke={INK} strokeWidth={2} />
+      <Path d="M34 28 a10 10 0 0 1 10 -10 h72 a10 10 0 0 1 10 10 v16 h-92 Z" fill={COLORS.red} stroke={INK} strokeWidth={2} />
+      <Rect x={52} y={10} width={6} height={18} rx={3} fill={INK} />
+      <Rect x={102} y={10} width={6} height={18} rx={3} fill={INK} />
+      <SvgText x={80} y={88} fontSize={30} fontWeight="900" fill={INK} textAnchor="middle" fontFamily={FONT.ui}>
+        2026
+      </SvgText>
+      <Path d="M56 96 h48" stroke={COLORS.gold} strokeWidth={5} strokeLinecap="round" />
+    </G>
+  ),
+  多大: () => (
+    <G>
+      <Place x={0} y={24} size={92}>
+        <LiArt />
+      </Place>
+      <Cake x={90} y={52} />
+      <SvgText x={122} y={40} fontSize={34} fontWeight="900" fill={COLORS.goldEdge} textAnchor="middle" fontFamily={FONT.ui}>
+        ?
+      </SvgText>
+    </G>
+  ),
+  他: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.skySoft} />
+      <Place x={30} y={10} size={100}>
+        <LiArt />
+      </Place>
+      <Path
+        d="M16 30 h22 M30 22 l9 8 l-9 8"
+        stroke={COLORS.sky}
+        strokeWidth={5}
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </G>
+  ),
+  她: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.redSoft} />
+      <Place x={30} y={10} size={100}>
+        <RinaArt />
+      </Place>
+      <Path
+        d="M16 30 h22 M30 22 l9 8 l-9 8"
+        stroke={COLORS.red}
+        strokeWidth={5}
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </G>
+  ),
+  有: () => (
+    <G>
+      <Place x={0} y={22} size={96}>
+        <RinaArt />
+      </Place>
+      <Rect x={96} y={56} width={48} height={40} rx={5} fill={COLORS.gold} stroke={INK} strokeWidth={2} />
+      <Path d="M96 66 h48" stroke={COLORS.goldEdge} strokeWidth={4} />
+      <Circle cx={120} cy={40} r={12} fill={COLORS.jade} />
+      <Path d="M114 40 l4 5 l8 -9" stroke="#fff" strokeWidth={3.4} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </G>
+  ),
+  没有: () => (
+    <G>
+      <Place x={0} y={22} size={96}>
+        <LiArt />
+      </Place>
+      <Rect x={96} y={56} width={48} height={40} rx={5} fill="#fff" stroke={INK} strokeWidth={2} strokeDasharray="6 5" />
+      <Circle cx={120} cy={40} r={12} fill={COLORS.bad} />
+      <Path d="M115 35 l10 10 M125 35 l-10 10" stroke="#fff" strokeWidth={3.4} strokeLinecap="round" />
+    </G>
+  ),
+  个: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.jadeSoft} />
+      <SvgText x={36} y={78} fontSize={50} fontWeight="900" fill={COLORS.red} textAnchor="middle" fontFamily={FONT.ui}>
+        1
+      </SvgText>
+      <Rect x={58} y={38} width={40} height={50} rx={10} fill={COLORS.jade} stroke={INK} strokeWidth={2} />
+      <SvgText x={78} y={74} fontSize={28} fontWeight="800" fill="#fff" textAnchor="middle" fontFamily={FONT.hanzi}>
+        个
+      </SvgText>
+      <Circle cx={128} cy={48} r={12} fill={INK} />
+      <Path d="M110 94 q18 -34 36 0 Z" fill={INK} />
+    </G>
+  ),
+  两: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
+      <SvgText x={30} y={80} fontSize={56} fontWeight="900" fill={COLORS.red} textAnchor="middle" fontFamily={FONT.ui}>
+        2
+      </SvgText>
+      {[84, 124].map((x) => (
+        <G key={x}>
+          <Circle cx={x} cy={46} r={13} fill={INK} />
+          <Path d={`M${x - 20} 96 q20 -38 40 0 Z`} fill={INK} />
+        </G>
+      ))}
+    </G>
+  ),
+  哥哥: () => (
+    <G>
+      <Place x={8} y={2} size={112}>
+        <LiArt />
+      </Place>
+      <Place x={96} y={52} size={64}>
+        <RinaArt />
+      </Place>
+      <Path
+        d="M130 44 v-22 M122 30 l8 -9 l8 9"
+        stroke={COLORS.sky}
+        strokeWidth={5}
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </G>
+  ),
+  妹妹: () => (
+    <G>
+      <Place x={0} y={2} size={112}>
+        <LiArt />
+      </Place>
+      <Place x={92} y={52} size={64}>
+        <RinaArt />
+      </Place>
+      <Circle cx={124} cy={84} r={38} fill="none" stroke={COLORS.red} strokeWidth={4} strokeDasharray="8 6" />
     </G>
   ),
   印度尼西亚: () => (

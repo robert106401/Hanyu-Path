@@ -1,8 +1,8 @@
-import { COURSE } from '../hanyu/src/content/course';
-import { sentenceText } from '../hanyu/src/content/sentence';
-import { STROKES } from '../hanyu/src/content/strokes';
-import { getWord } from '../hanyu/src/content/words';
-const steps = COURSE[0].lessons.map((l) => ({ title: l.title.en, steps: l.exercises.map((e) => {
+import { COURSE } from '../src/content/course';
+import { sentenceText } from '../src/content/sentence';
+import { STROKES } from '../src/content/strokes';
+import { getWord } from '../src/content/words';
+const steps = COURSE.flatMap((u) => u.lessons).map((l) => ({ title: l.title.en, steps: l.exercises.map((e) => {
   switch (e.kind) {
     case 'new_word': case 'grammar': return { kind: 'next' };
     case 'choose_meaning': return { kind: 'pick', label: getWord(e.word).gloss.en };

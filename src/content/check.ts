@@ -40,6 +40,8 @@ function shapeIssues(ex: Exercise): string[] {
       const issues: string[] = [];
       if (!ex.options.includes(ex.word)) issues.push(`options do not include the answer ${ex.word}`);
       if (new Set(ex.options).size !== ex.options.length) issues.push('duplicate options');
+      const sounds = ex.options.map((o) => getWord(o).pinyin);
+      if (ex.kind === K.Listen && new Set(sounds).size !== sounds.length) issues.push('listening options sound the same');
       return issues;
     }
     case K.Tone: {
@@ -70,11 +72,11 @@ function shapeIssues(ex: Exercise): string[] {
  * checkUnit enforces the content rules agreed for the course: no word above
  * the unit's HSK level (proper nouns exempt), every word taught before it is
  * tested, every taught word practised, and every exercise well-formed.
- * It runs in CI and before any AI-drafted content is published.
+ * Pass the same `known` set through consecutive units so later units may
+ * reuse earlier vocabulary. It runs before any AI-drafted content is published.
  */
-export function checkUnit(unit: Unit): ContentIssue[] {
+export function checkUnit(unit: Unit, known: Set<WordId> = new Set()): ContentIssue[] {
   const issues: ContentIssue[] = [];
-  const known = new Set<WordId>();
 
   for (const lesson of unit.lessons) {
     lesson.teaches.forEach((w) => known.add(w));

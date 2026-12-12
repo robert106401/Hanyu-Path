@@ -41,7 +41,7 @@ const STRINGS = {
     id: 'Prototipe · konten disusun dengan AI, menunggu tinjauan guru',
   },
   comingNext: { en: 'Coming next', id: 'Berikutnya' },
-  nextUnitTitle: { en: 'Unit 2 · Numbers & age', id: 'Unit 2 · Angka & usia' },
+  nextUnitTitle: { en: 'Unit 3 · Dates & time', id: 'Unit 3 · Tanggal & waktu' },
   mistakeBook: { en: 'Mistake book', id: 'Buku kesalahan' },
   mistakeBookHint: {
     en: 'Every question you miss lands here. Get it right in practice to clear it.',

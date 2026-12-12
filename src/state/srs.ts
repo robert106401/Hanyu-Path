@@ -63,14 +63,15 @@ const REVIEW_KINDS = [K.ChooseMeaning, K.Listen, K.ChooseHanzi] as const;
 /**
  * buildReview turns due words into a practice session. Each word gets a
  * recall exercise whose wrong options are drawn from other learned words,
- * so reviews never show vocabulary the learner has not met.
+ * so reviews never show vocabulary the learner has not met. Words that
+ * sound the same as the answer (他/她) are never offered as wrong options.
  */
 export function buildReview(deck: Deck, now: Date): SessionItem[] {
   const known = Object.keys(deck).filter(isWordId);
   return dueWords(deck, now)
     .slice(0, SRS_SESSION_SIZE)
     .map((word, i): SessionItem => {
-      const distractors = shuffled(known.filter((w) => w !== word)).slice(0, 2);
+      const distractors = shuffled(known.filter((w) => WORDS[w].pinyin !== WORDS[word].pinyin)).slice(0, 2);
       const exercise: Exercise = { kind: REVIEW_KINDS[i % REVIEW_KINDS.length], word, options: [word, ...distractors] };
       return { key: srsKey(word), exercise };
     });
