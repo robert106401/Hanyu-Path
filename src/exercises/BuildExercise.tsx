@@ -19,17 +19,24 @@ type Props = {
   onGraded: (correct: boolean) => void;
 };
 
-/** BuildExercise asks the learner to translate a sentence by tapping word tiles in order. */
+/**
+ * BuildExercise asks the learner to translate a sentence by tapping word
+ * tiles in order. Once graded, the answer line turns green; after a wrong
+ * answer it shows the correct word order in place of the learner's attempt,
+ * since this exercise has no option to highlight.
+ */
 export function BuildExercise(props: Props) {
   const target = props.sentence.tokens.filter(isWordToken);
   const [bank] = useState(() => shuffled([...target, ...props.distractors]).map((word, key) => ({ key, word })));
   const [placed, setPlaced] = useState<readonly number[]>([]);
+  const [correct, setCorrect] = useState(true);
 
   const toggle = (key: number) => setPlaced((p) => (p.includes(key) ? p.filter((k) => k !== key) : [...p, key]));
 
   const check = () => {
-    const correct = placed.map((k) => bank[k].word).join('|') === target.join('|');
-    props.onGraded(correct);
+    const right = placed.map((k) => bank[k].word).join('|') === target.join('|');
+    setCorrect(right);
+    props.onGraded(right);
   };
 
   return (
@@ -46,39 +53,71 @@ export function BuildExercise(props: Props) {
       <View style={styles.answerArea}>
         <View style={[styles.rule, { top: 66 }]} />
         <View style={[styles.rule, { top: 134 }]} />
-        <View style={styles.answerLine}>
-          {placed.map((k) => (
-            <Animated.View key={k} entering={ZoomIn.duration(160)} layout={LinearTransition.duration(160)}>
-              <Tile word={bank[k].word} onPress={() => toggle(k)} disabled={props.graded} />
-            </Animated.View>
-          ))}
-        </View>
+        {props.graded && !correct ? (
+          <View style={styles.answerLine}>
+            {target.map((word, i) => (
+              <Animated.View key={`answer-${i}`} entering={ZoomIn.delay(i * 60).duration(160)}>
+                <Tile word={word} onPress={() => undefined} disabled tone={TileTone.Answer} />
+              </Animated.View>
+            ))}
+          </View>
+        ) : (
+          <View style={styles.answerLine}>
+            {placed.map((k) => (
+              <Animated.View key={k} entering={ZoomIn.duration(160)} layout={LinearTransition.duration(160)}>
+                <Tile
+                  word={bank[k].word}
+                  onPress={() => toggle(k)}
+                  disabled={props.graded}
+                  tone={props.graded ? TileTone.Answer : TileTone.Normal}
+                />
+              </Animated.View>
+            ))}
+          </View>
+        )}
       </View>
       <View style={styles.bank}>
         {bank.map(({ key, word }) => (
-          <Tile key={key} word={word} ghost={placed.includes(key)} onPress={() => toggle(key)} disabled={props.graded} />
+          <Tile
+            key={key}
+            word={word}
+            tone={placed.includes(key) ? TileTone.Ghost : TileTone.Normal}
+            onPress={() => toggle(key)}
+            disabled={props.graded}
+          />
         ))}
       </View>
     </ExerciseLayout>
   );
 }
 
+/** TileTone is how a tile is coloured: normal, a ghost slot left in the bank, or part of the correct answer. */
+const TileTone = { Normal: 'normal', Ghost: 'ghost', Answer: 'answer' } as const;
+type TileTone = (typeof TileTone)[keyof typeof TileTone];
+
+const TILE_COLORS: Record<TileTone, { bg: string; edge: string; ink: string }> = {
+  [TileTone.Normal]: { bg: COLORS.card, edge: COLORS.line, ink: COLORS.ink },
+  [TileTone.Ghost]: { bg: COLORS.locked, edge: COLORS.locked, ink: 'transparent' },
+  [TileTone.Answer]: { bg: COLORS.jadeSoft, edge: COLORS.jade, ink: COLORS.jadeEdge },
+};
+
 /** Tile is one word tile; a ghost tile keeps its slot in the bank after it has been placed. */
-function Tile(props: { word: WordId; onPress: () => void; disabled: boolean; ghost?: boolean }) {
+function Tile(props: { word: WordId; onPress: () => void; disabled: boolean; tone?: TileTone }) {
   const w = getWord(props.word);
-  const hidden = props.ghost ? { opacity: 0 } : undefined;
+  const tone = props.tone ?? TileTone.Normal;
+  const colors = TILE_COLORS[tone];
   return (
     <Press3D
       label={`${w.pinyin}\n${w.hanzi}`}
-      disabled={props.disabled || props.ghost}
+      disabled={props.disabled || tone === TileTone.Ghost}
       onPress={props.onPress}
-      bg={props.ghost ? COLORS.locked : COLORS.card}
-      edge={props.ghost ? COLORS.locked : COLORS.line}
+      bg={colors.bg}
+      edge={colors.edge}
       radius={14}
     >
       <View style={styles.tile}>
-        <Text style={[styles.tilePinyin, hidden]}>{w.pinyin}</Text>
-        <Text style={[styles.tileText, hidden]}>{w.hanzi}</Text>
+        <Text style={[styles.tilePinyin, tone !== TileTone.Normal && { color: colors.ink }]}>{w.pinyin}</Text>
+        <Text style={[styles.tileText, { color: colors.ink }]}>{w.hanzi}</Text>
       </View>
     </Press3D>
   );

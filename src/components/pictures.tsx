@@ -112,6 +112,164 @@ function Cake(props: { x: number; y: number }) {
   );
 }
 
+/** CalendarPage draws a tear-off calendar sheet; the header strip holds the month and the body the day. */
+function CalendarPage(props: { month: string; day: string; highlight: 'month' | 'day' | 'none' }) {
+  return (
+    <G>
+      <Rect x={34} y={16} width={92} height={94} rx={10} fill="#fff" stroke={INK} strokeWidth={2} />
+      <Path d="M34 26 a10 10 0 0 1 10 -10 h72 a10 10 0 0 1 10 10 v20 h-92 Z" fill={COLORS.red} stroke={INK} strokeWidth={2} />
+      <Rect x={52} y={8} width={6} height={18} rx={3} fill={INK} />
+      <Rect x={102} y={8} width={6} height={18} rx={3} fill={INK} />
+      <SvgText x={80} y={41} fontSize={17} fontWeight="900" fill="#fff" textAnchor="middle" fontFamily={FONT.ui}>
+        {props.month}
+      </SvgText>
+      <SvgText x={80} y={92} fontSize={40} fontWeight="900" fill={INK} textAnchor="middle" fontFamily={FONT.ui}>
+        {props.day}
+      </SvgText>
+      {props.highlight === 'month' && (
+        <Rect x={46} y={24} width={68} height={24} rx={12} fill="none" stroke={COLORS.gold} strokeWidth={4} />
+      )}
+      {props.highlight === 'day' && <Circle cx={80} cy={78} r={28} fill="none" stroke={COLORS.gold} strokeWidth={4} />}
+    </G>
+  );
+}
+
+/** DayStrip draws a row of day boxes with one lit up, for words that pick a day out of a sequence. */
+function DayStrip(props: { count: number; active: number | null; labels?: readonly string[]; tint?: string }) {
+  const w = props.count > 3 ? 18 : 40;
+  const gap = props.count > 3 ? 3 : 8;
+  const startX = 80 - (props.count * w + (props.count - 1) * gap) / 2;
+  const tint = props.tint ?? COLORS.red;
+  return (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
+      {Array.from({ length: props.count }, (_, i) => {
+        const on = i === props.active;
+        const x = startX + i * (w + gap);
+        return (
+          <G key={i}>
+            <Rect
+              x={x}
+              y={on ? 34 : 42}
+              width={w}
+              height={on ? 56 : 44}
+              rx={6}
+              fill={on ? tint : '#fff'}
+              stroke={INK}
+              strokeWidth={1.8}
+            />
+            {props.labels && (
+              <SvgText
+                x={x + w / 2}
+                y={72}
+                fontSize={props.count > 3 ? 13 : 20}
+                fontWeight="900"
+                fill={on ? '#fff' : COLORS.muted}
+                textAnchor="middle"
+                fontFamily={FONT.ui}
+              >
+                {props.labels[i]}
+              </SvgText>
+            )}
+          </G>
+        );
+      })}
+      {props.active !== null && (
+        <Path
+          d={`M${startX + props.active * (w + gap) + w / 2 - 7} 14 l7 10 l7 -10 Z`}
+          fill={tint}
+          stroke={INK}
+          strokeWidth={1.4}
+          strokeLinejoin="round"
+        />
+      )}
+    </G>
+  );
+}
+
+/** ClockPart names the piece of a clock face a scene draws attention to. */
+type ClockPart = 'hour' | 'minute' | 'half' | 'none';
+
+/** Clock draws an analogue clock at the given time, colouring the part the word is about. */
+function Clock(props: { hour: number; minute: number; part: ClockPart; cx?: number; cy?: number; r?: number }) {
+  const cx = props.cx ?? 80;
+  const cy = props.cy ?? 60;
+  const r = props.r ?? 46;
+  const point = (turn: number, length: number) => {
+    const a = turn * 2 * Math.PI - Math.PI / 2;
+    return `${cx + Math.cos(a) * length} ${cy + Math.sin(a) * length}`;
+  };
+  const hourTurn = ((props.hour % 12) + props.minute / 60) / 12;
+  return (
+    <G>
+      <Circle cx={cx} cy={cy} r={r} fill="#fff" stroke={INK} strokeWidth={3} />
+      {props.part === 'half' && (
+        <Path d={`M${cx} ${cy - r + 3} A${r - 3} ${r - 3} 0 0 1 ${cx} ${cy + r - 3} Z`} fill={COLORS.goldSoft} />
+      )}
+      {Array.from({ length: 12 }, (_, i) => (
+        <Path
+          key={i}
+          d={`M${point(i / 12, r - 4)} L${point(i / 12, r - (i % 3 === 0 ? 12 : 8))}`}
+          stroke={props.part === 'minute' ? COLORS.sky : INK}
+          strokeWidth={i % 3 === 0 ? 3 : 1.6}
+          strokeLinecap="round"
+        />
+      ))}
+      <Path
+        d={`M${cx} ${cy} L${point(props.minute / 60, r - 14)}`}
+        stroke={props.part === 'minute' || props.part === 'half' ? COLORS.sky : INK}
+        strokeWidth={4}
+        strokeLinecap="round"
+      />
+      <Path
+        d={`M${cx} ${cy} L${point(hourTurn, r - 24)}`}
+        stroke={props.part === 'hour' ? COLORS.red : INK}
+        strokeWidth={6}
+        strokeLinecap="round"
+      />
+      <Circle cx={cx} cy={cy} r={4.5} fill={INK} />
+    </G>
+  );
+}
+
+/** SkyScene draws the sun over a horizon, low on the left for morning or on the right for afternoon. */
+function SkyScene(props: { afternoon: boolean }) {
+  const sunX = props.afternoon ? 112 : 48;
+  return (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={props.afternoon ? '#FFE3C2' : COLORS.skySoft} />
+      <Path d="M22 84 A58 58 0 0 1 138 84" stroke="#fff" strokeWidth={3} fill="none" strokeDasharray="5 6" />
+      <Circle cx={sunX} cy={46} r={17} fill={props.afternoon ? COLORS.flame : COLORS.gold} stroke={INK} strokeWidth={2} />
+      <Path
+        d={props.afternoon ? 'M124 70 l10 12 M134 82 l-11 -1 M134 82 l0 -11' : 'M26 78 l10 -12 M36 66 l-11 1 M36 66 l0 11'}
+        stroke={INK}
+        strokeWidth={2.6}
+        fill="none"
+        strokeLinecap="round"
+      />
+      <Path d="M0 88 h160 v18 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill="#9BCB8B" />
+      <Path d="M0 88 h160" stroke={INK} strokeWidth={2} />
+    </G>
+  );
+}
+
+/** School draws a small school building with a flag and a clock. */
+function School(props: { x: number; y: number }) {
+  return (
+    <G transform={`translate(${props.x} ${props.y})`}>
+      <Rect x={0} y={30} width={84} height={52} fill="#FFF3D6" stroke={INK} strokeWidth={2} />
+      <Path d="M-6 32 L42 4 L90 32 Z" fill={COLORS.red} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+      <Circle cx={42} cy={24} r={7} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <Path d="M42 20 v4 h3" stroke={INK} strokeWidth={1.4} fill="none" strokeLinecap="round" />
+      <Rect x={34} y={54} width={16} height={28} rx={2} fill={COLORS.sky} stroke={INK} strokeWidth={1.8} />
+      <Rect x={10} y={42} width={14} height={14} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <Rect x={60} y={42} width={14} height={14} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <Path d="M42 4 v-16" stroke={INK} strokeWidth={2} />
+      <Path d="M42 -12 h14 v9 h-14 Z" fill={COLORS.gold} stroke={INK} strokeWidth={1.4} />
+    </G>
+  );
+}
+
 /**
  * SCENES holds one illustration per word, drawn in a 160×120 box. The
  * Record type makes the compiler demand a picture for every new word.
@@ -627,6 +785,84 @@ const SCENES: Record<WordId, () => ReactNode> = {
       <Path d="M54 100 q26 -18 52 0" stroke={INK} strokeWidth={14} fill="none" strokeLinecap="round" />
       <Path d="M56 100 q24 -16 48 0" stroke="#EBC09B" strokeWidth={10} fill="none" strokeLinecap="round" />
       <Sparkle x={80} y={72} />
+    </G>
+  ),
+  月: () => <CalendarPage month="12" day="13" highlight="month" />,
+  号: () => <CalendarPage month="12" day="13" highlight="day" />,
+  今天: () => <DayStrip count={3} active={1} labels={['12', '13', '14']} />,
+  明天: () => <DayStrip count={3} active={2} labels={['12', '13', '14']} tint={COLORS.sky} />,
+  昨天: () => <DayStrip count={3} active={0} labels={['12', '13', '14']} tint={COLORS.muted} />,
+  星期: () => <DayStrip count={7} active={null} labels={['1', '2', '3', '4', '5', '6', '7']} />,
+  星期天: () => <DayStrip count={7} active={6} labels={['1', '2', '3', '4', '5', '6', '☀']} />,
+  的: () => (
+    <G>
+      <Place x={-4} y={18} size={92}>
+        <RinaArt />
+      </Place>
+      <Path d="M84 66 h22" stroke={COLORS.red} strokeWidth={5} strokeLinecap="round" strokeDasharray="1 9" />
+      <Rect x={110} y={40} width={36} height={48} rx={4} fill={COLORS.sky} stroke={INK} strokeWidth={2} />
+      <Path d="M118 40 v48" stroke={INK} strokeWidth={2} />
+      <Path d="M124 54 h14 M124 62 h14" stroke="#fff" strokeWidth={3} strokeLinecap="round" />
+    </G>
+  ),
+  生日: () => (
+    <G>
+      <Circle cx={80} cy={62} r={52} fill={COLORS.goldSoft} />
+      <Cake x={30} y={40} />
+      <Rect x={100} y={66} width={32} height={30} rx={3} fill={COLORS.red} stroke={INK} strokeWidth={2} />
+      <Path d="M116 66 v30 M100 78 h32" stroke={COLORS.gold} strokeWidth={4} />
+      <Path d="M116 66 q-12 -14 -14 -2 q4 6 14 2 q12 -14 14 -2 q-4 6 -14 2" fill={COLORS.gold} stroke={INK} strokeWidth={1.4} />
+      <Sparkle x={26} y={28} color={COLORS.red} />
+      <Sparkle x={134} y={30} r={5} color={COLORS.sky} />
+    </G>
+  ),
+  现在: () => (
+    <G>
+      <Circle cx={80} cy={60} r={56} fill={COLORS.redSoft} />
+      <Clock hour={10} minute={10} part="none" r={40} />
+      <Sparkle x={24} y={24} />
+      <Sparkle x={138} y={96} r={5} color={COLORS.red} />
+    </G>
+  ),
+  点: () => <Clock hour={3} minute={0} part="hour" />,
+  半: () => <Clock hour={9} minute={30} part="half" />,
+  分: () => <Clock hour={7} minute={10} part="minute" />,
+  上午: () => <SkyScene afternoon={false} />,
+  下午: () => <SkyScene afternoon />,
+  去: () => (
+    <G>
+      <Place x={-6} y={30} size={80}>
+        <RinaArt />
+      </Place>
+      <Path
+        d="M66 78 h24 M82 70 l9 8 l-9 8"
+        stroke={COLORS.red}
+        strokeWidth={5}
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <G transform="translate(98 44) scale(0.64)">
+        <School x={0} y={0} />
+      </G>
+    </G>
+  ),
+  学校: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
+      <Path d="M0 102 h160 v4 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill="#9BCB8B" />
+      <School x={38} y={20} />
+    </G>
+  ),
+  上课: () => (
+    <G>
+      <Rect x={50} y={14} width={102} height={62} rx={4} fill="#2F6B4F" stroke="#8B5A2B" strokeWidth={4} />
+      <SvgText x={101} y={54} fontSize={24} fontWeight="700" fill="#fff" textAnchor="middle" fontFamily={FONT.hanzi}>
+        你好
+      </SvgText>
+      <Place x={-6} y={34} size={84}>
+        <WangArt />
+      </Place>
     </G>
   ),
   丽娜: () => (
