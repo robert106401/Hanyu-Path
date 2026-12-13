@@ -257,43 +257,6 @@ export const HSK1_U12_SCENES: Record<keyof typeof HSK1_U12_WORDS, () => ReactNod
     </G>
   ),
   第: () => <Podium highlight={1} />,
-  第二: () => <Podium highlight={2} />,
-  页: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
-      <G transform="translate(32 26)">
-        <OpenBook x={0} y={0} page="10" />
-      </G>
-      <Hand x={130} y={86} rotate={-30} />
-    </G>
-  ),
-  课本: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.redSoft} />
-      <G transform="translate(80 60) rotate(-8)">
-        <Rect x={-30} y={-42} width={64} height={84} rx={4} fill="#B32D22" />
-        <Rect x={-34} y={-44} width={64} height={84} rx={4} fill={COLORS.red} stroke={INK} strokeWidth={2} />
-        <Rect x={-26} y={-44} width={4} height={84} fill={COLORS.redEdge} />
-        <Rect x={-16} y={-28} width={40} height={30} rx={3} fill="#fff" stroke={INK} strokeWidth={1.6} />
-        <SvgText x={4} y={-7} fontSize={15} fontWeight="700" fill={INK} textAnchor="middle" fontFamily={FONT.hanzi}>
-          中文
-        </SvgText>
-        <SvgText x={4} y={26} fontSize={16} fontWeight="900" fill="#fff" textAnchor="middle" fontFamily={FONT.ui}>
-          HSK 1
-        </SvgText>
-      </G>
-    </G>
-  ),
-
-  课文: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
-      <G transform="translate(32 22) scale(1)">
-        <OpenBook x={0} y={0} title />
-      </G>
-      <Rect x={36} y={94} width={88} height={8} rx={4} fill={COLORS.gold} opacity={0.7} />
-    </G>
-  ),
   读: () => (
     <G>
       <Place x={4} y={14} size={96}>
@@ -360,84 +323,63 @@ export const HSK1_U12_SCENES: Record<keyof typeof HSK1_U12_WORDS, () => ReactNod
       <Bubble x={112} y={6} w={40} label="?" color={COLORS.red} />
     </G>
   ),
-  回答: () => (
+  不要: () => (
     <G>
-      <Place x={-2} y={30} size={78}>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.redSoft} />
+      <Place x={14} y={24} size={96}>
         <WangArt />
       </Place>
-      <Bubble x={8} y={4} w={36} label="?" color={COLORS.sky} />
-      <Place x={80} y={30} size={78}>
+      <Circle cx={124} cy={52} r={26} fill="#fff" stroke={COLORS.red} strokeWidth={6} />
+      <Path d="M106 34 L142 70" stroke={COLORS.red} strokeWidth={6} strokeLinecap="round" />
+      <Path d="M114 52 h20" stroke={INK} strokeWidth={3} strokeLinecap="round" />
+    </G>
+  ),
+  说话: () => (
+    <G>
+      <Place x={-4} y={30} size={80}>
         <RinaArt />
       </Place>
-      <Bubble x={110} y={4} w={40} label="!" color={COLORS.jade} />
+      <Place x={84} y={30} size={80}>
+        <LiArt />
+      </Place>
+      <Bubble x={6} y={6} w={44} label="…" color={COLORS.sky} />
+      <Bubble x={104} y={6} w={44} label="…" color={COLORS.red} />
+      <SoundWaves x={66} y={70} color={COLORS.sky} />
+      <SoundWaves x={94} y={70} color={COLORS.red} flip />
     </G>
   ),
-  听写: () => (
+  问题: () => (
     <G>
       <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
-      <Path d="M8 34 h10 l10 -10 v40 l-10 -10 h-10 Z" fill={COLORS.sky} stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
-      <SoundWaves x={30} y={44} />
-      <Rect x={64} y={10} width={80} height={100} rx={4} fill="#fff" stroke={INK} strokeWidth={2} />
-      {['1', '2', '3'].map((n, i) => (
-        <G key={n}>
-          <SvgText x={74} y={38 + i * 26} fontSize={12} fontWeight="900" fill={COLORS.muted} fontFamily={FONT.ui}>
-            {n}
-          </SvgText>
-          <Path d={`M84 ${40 + i * 26} h50`} stroke={COLORS.line} strokeWidth={2} />
-        </G>
-      ))}
-      <SvgText x={100} y={37} fontSize={18} fontWeight="700" fill={INK} textAnchor="middle" fontFamily={FONT.hanzi}>
-        人
+      <Circle cx={80} cy={60} r={40} fill={COLORS.sky} stroke={INK} strokeWidth={2.4} />
+      <SvgText x={80} y={80} fontSize={56} fontWeight="900" fill="#fff" textAnchor="middle" fontFamily={FONT.ui}>
+        ?
       </SvgText>
-      <Pencil x={128} y={68} rotate={30} />
+      <Sparkle x={130} y={24} r={7} />
+      <Sparkle x={28} y={96} r={6} color={COLORS.red} />
     </G>
   ),
-
-  难: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
-      <Path d="M10 108 L70 16 L94 52 L108 34 L150 108 Z" fill="#9C97A6" stroke={INK} strokeWidth={2} strokeLinejoin="round" />
-      <Path d="M58 34 L70 16 L82 34 L76 30 L70 36 L64 30 Z" fill="#fff" stroke={INK} strokeWidth={1.4} strokeLinejoin="round" />
-      <Path d="M70 16 v-12" stroke={INK} strokeWidth={2} />
-      <Path d="M70 4 h12 v8 h-12 Z" fill={COLORS.red} stroke={INK} strokeWidth={1.2} />
-      <Circle cx={30} cy={90} r={6} fill="#E9B48C" stroke={INK} strokeWidth={1.4} />
-      <Path d="M30 96 v10 M30 100 l8 -6" stroke={INK} strokeWidth={2.4} strokeLinecap="round" />
-      <Path d="M40 80 q3 4 0 6 q-3 -2 0 -6" fill={COLORS.sky} stroke={INK} strokeWidth={1} />
-    </G>
-  ),
-  明白: () => (
+  知道: () => (
     <G>
       <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
       <Place x={4} y={28} size={92}>
-        <RinaArt />
+        <LiArt />
       </Place>
       <Bulb x={116} y={56} on />
-      <Circle cx={140} cy={98} r={11} fill={COLORS.jade} stroke={INK} strokeWidth={1.6} />
-      <Path d="M135 98 l4 4 l7 -8" stroke="#fff" strokeWidth={2.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </G>
   ),
-  认真: () => (
+  对: () => (
     <G>
       <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.jadeSoft} />
-      <Place x={28} y={0} size={96}>
-        <RinaArt />
-      </Place>
-      <Desk y={96} />
-      <G transform="translate(26 78) scale(0.8)">
-        <OpenBook x={0} y={0} />
-      </G>
-      <Pencil x={124} y={86} rotate={25} />
-      <Rect x={124} y={10} width={30} height={36} rx={3} fill="#fff" stroke={INK} strokeWidth={1.6} />
-      <SvgText x={139} y={34} fontSize={13} fontWeight="900" fill={COLORS.red} textAnchor="middle" fontFamily={FONT.ui}>
-        100
-      </SvgText>
-      <Sparkle x={118} y={10} r={6} />
+      <Circle cx={80} cy={60} r={42} fill={COLORS.jade} stroke={INK} strokeWidth={2.4} />
+      <Path d="M58 60 l15 15 l29 -32" stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <Sparkle x={130} y={22} r={7} />
     </G>
   ),
-  班: () => (
+  大家: () => (
     <G>
       <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
-      <Board x={40} y={8} w={80} h={30} label="三班" size={18} />
+      <Board x={40} y={8} w={80} h={30} label="你好！" size={18} />
       {[0, 1, 2, 3].map((col) =>
         [0, 1].map((row) => (
           <G key={`${col}-${row}`}>
