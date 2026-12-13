@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { COURSE } from '../content/course';
 import { Locale, type Lesson } from '../content/types';
 import { getWord, type WordId } from '../content/words';
+import { awardBadges } from './achievements';
 import { addWords, reviewWord, type Deck } from './srs';
 
 /** Progress is everything the learner keeps between visits. */
@@ -14,6 +15,19 @@ export type Progress = {
   mistakes: Readonly<Record<string, MistakeEntry>>;
   /** deck holds the FSRS memory card of every learned word. */
   deck: Deck;
+  feats: Feats;
+};
+
+/**
+ * Feats keeps the achievement records that cannot be worked out from the rest
+ * of progress: badges already earned, the longest streak, how many lessons
+ * were flawless, and how long each lesson took the first time (for unit totals).
+ */
+export type Feats = {
+  badges: readonly string[];
+  bestStreak: number;
+  perfect: number;
+  lessonMs: Readonly<Record<string, number>>;
 };
 
 /** MistakeEntry records how often an exercise was answered wrongly. */
@@ -21,15 +35,34 @@ export type MistakeEntry = { count: number; lastDay: string };
 
 /** ProgressAction lists every change the app can make to saved progress. */
 export type ProgressAction =
-  | { type: 'lessonFinished'; lessonId: string; teaches: readonly WordId[]; xp: number; today: string; now: Date }
+  | {
+      type: 'lessonFinished';
+      lessonId: string;
+      teaches: readonly WordId[];
+      xp: number;
+      perfect: boolean;
+      ms: number;
+      today: string;
+      now: Date;
+    }
   | { type: 'wordsReviewed'; results: readonly { word: string; remembered: boolean }[]; xp: number; today: string; now: Date }
-  | { type: 'reviewFinished'; mastered: readonly string[]; xp: number; today: string }
+  | { type: 'reviewFinished'; mastered: readonly string[]; xp: number; today: string; now: Date }
   | { type: 'mistakeRecorded'; key: string; today: string }
   | { type: 'localeChanged'; locale: Locale };
 
 const STORAGE_KEY = 'hanyu.progress.v1';
 
-const INITIAL: Progress = { locale: Locale.En, xp: 0, completed: [], streak: { days: 0, lastDay: null }, mistakes: {}, deck: {} };
+const NO_FEATS: Feats = { badges: [], bestStreak: 0, perfect: 0, lessonMs: {} };
+
+const INITIAL: Progress = {
+  locale: Locale.En,
+  xp: 0,
+  completed: [],
+  streak: { days: 0, lastDay: null },
+  mistakes: {},
+  deck: {},
+  feats: NO_FEATS,
+};
 
 /** localDay returns the learner's local calendar day as YYYY-MM-DD. */
 export function localDay(d: Date): string {
@@ -45,8 +78,13 @@ function nextStreak(streak: Progress['streak'], today: string): Progress['streak
   return { days: continued ? streak.days + 1 : 1, lastDay: today };
 }
 
-/** progressReducer applies one action to saved progress. */
+/** progressReducer applies one action to saved progress; finishing any session also awards newly earned badges. */
 export function progressReducer(state: Progress, action: ProgressAction): Progress {
+  const next = applyAction(state, action);
+  return 'now' in action ? awardBadges(next, action.now) : next;
+}
+
+function applyAction(state: Progress, action: ProgressAction): Progress {
   switch (action.type) {
     case 'localeChanged':
       return { ...state, locale: action.locale };
@@ -64,12 +102,18 @@ export function progressReducer(state: Progress, action: ProgressAction): Progre
     }
     case 'lessonFinished': {
       const completed = state.completed.includes(action.lessonId) ? state.completed : [...state.completed, action.lessonId];
+      const { feats } = state;
       return {
         ...state,
         xp: state.xp + action.xp,
         completed,
         deck: addWords(state.deck, action.teaches, action.now),
         streak: nextStreak(state.streak, action.today),
+        feats: {
+          ...feats,
+          perfect: feats.perfect + (action.perfect ? 1 : 0),
+          lessonMs: { [action.lessonId]: action.ms, ...feats.lessonMs },
+        },
       };
     }
   }
@@ -77,19 +121,44 @@ export function progressReducer(state: Progress, action: ProgressAction): Progre
 
 const isLocale = (v: unknown): v is Locale => v === Locale.En || v === Locale.Id;
 
+const numberOr = (v: unknown, fallback: number): number => (typeof v === 'number' && Number.isFinite(v) ? v : fallback);
+
+/**
+ * parseFeats reads stored achievement records. Progress saved before badges
+ * existed gets the count badges it already qualifies for, quietly, so the
+ * first lesson after an update is not buried under old celebrations.
+ */
+function parseFeats(raw: unknown, p: Progress): Progress {
+  if (!raw || typeof raw !== 'object') return awardBadges({ ...p, feats: { ...NO_FEATS, bestStreak: p.streak.days } }, null);
+  const data: Partial<Record<keyof Feats, unknown>> = raw;
+  const lessonMs =
+    data.lessonMs && typeof data.lessonMs === 'object'
+      ? Object.fromEntries(Object.entries(data.lessonMs).filter((e): e is [string, number] => typeof e[1] === 'number'))
+      : {};
+  const feats: Feats = {
+    badges: Array.isArray(data.badges) ? data.badges.filter((b): b is string => typeof b === 'string') : [],
+    bestStreak: numberOr(data.bestStreak, p.streak.days),
+    perfect: numberOr(data.perfect, 0),
+    lessonMs,
+  };
+  return { ...p, feats };
+}
+
 /** parseProgress reads stored progress JSON, dropping anything malformed; it is shared by device and cloud storage. */
 export function parseProgress(raw: string | null): Progress {
   if (!raw) return INITIAL;
   try {
     const data: Partial<Progress> = JSON.parse(raw);
-    return {
+    const base: Progress = {
       locale: isLocale(data.locale) ? data.locale : INITIAL.locale,
       xp: typeof data.xp === 'number' ? data.xp : 0,
       completed: Array.isArray(data.completed) ? data.completed.filter((c) => typeof c === 'string') : [],
       streak: data.streak ?? INITIAL.streak,
       mistakes: data.mistakes && typeof data.mistakes === 'object' ? data.mistakes : {},
       deck: data.deck && typeof data.deck === 'object' ? data.deck : {},
+      feats: NO_FEATS,
     };
+    return parseFeats(data.feats, base);
   } catch {
     return INITIAL;
   }
@@ -109,7 +178,7 @@ function withDeckForCompleted(p: Progress): Progress {
 /** loadProgress reads saved progress, falling back to a fresh start if storage is unavailable. */
 export async function loadProgress(): Promise<Progress> {
   try {
-    return withDeckForCompleted(parseProgress(await AsyncStorage.getItem(STORAGE_KEY)));
+    return awardBadges(withDeckForCompleted(parseProgress(await AsyncStorage.getItem(STORAGE_KEY))), null);
   } catch {
     return INITIAL;
   }
@@ -157,6 +226,13 @@ export function mergeProgress(device: Progress, cloud: Progress): Progress {
     if (!other || later(card.last_review, other.last_review)) deck[word] = card;
   }
 
+  const feats: Feats = {
+    badges: [...new Set([...cloud.feats.badges, ...device.feats.badges])],
+    bestStreak: Math.max(device.feats.bestStreak, cloud.feats.bestStreak, streak.days),
+    perfect: Math.max(device.feats.perfect, cloud.feats.perfect),
+    lessonMs: { ...cloud.feats.lessonMs, ...device.feats.lessonMs },
+  };
+
   return {
     locale: device.locale,
     xp: Math.max(device.xp, cloud.xp),
@@ -164,5 +240,6 @@ export function mergeProgress(device: Progress, cloud: Progress): Progress {
     streak,
     mistakes,
     deck,
+    feats,
   };
 }

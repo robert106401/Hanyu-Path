@@ -1,28 +1,38 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { accounts, AccountStatus, SyncState, useAccount, type AccountUser, type AuthError, type AuthResult } from '../account/account';
 import { at, errorText, type AccountStringKey } from '../account/strings';
 import { Panda } from '../components/characters';
 import { Text } from '../components/Text';
-import { Button, ButtonTone, Coin, Flame, Press3D } from '../components/ui';
+import { AchievementsPanel } from '../celebration/AchievementsPanel';
+import { Button, ButtonTone, Press3D } from '../components/ui';
 import type { Locale } from '../content/types';
 import type { Progress } from '../state/progress';
 import { COLORS } from '../theme';
 
-/** AccountScreen is the Me tab: a sign-up / sign-in form for guests, and profile, sync state and sign-out once signed in. */
+/**
+ * AccountScreen is the Me tab. Signed-in learners see their profile and sync state on top;
+ * everyone sees their achievements; guests get the sign-up / sign-in form below them.
+ */
 export function AccountScreen(props: { progress: Progress }) {
   const { account } = useAccount();
   const locale = props.progress.locale;
-  if (account.status === AccountStatus.SignedIn) {
-    return <Profile user={account.user} sync={account.sync} progress={props.progress} />;
-  }
-  if (account.status === AccountStatus.Guest) return <AuthForm locale={locale} />;
+  const signedIn = account.status === AccountStatus.SignedIn;
   return (
-    <View style={styles.center}>
-      <ActivityIndicator color={COLORS.red} size="large" />
-      <Text style={styles.muted}>{at(locale, 'loading')}</Text>
-    </View>
+    <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
+      {signedIn && <ProfileHeader user={account.user} sync={account.sync} locale={locale} />}
+      <AchievementsPanel progress={props.progress} />
+      <View style={styles.divider} />
+      {signedIn && <ProfileActions locale={locale} />}
+      {account.status === AccountStatus.Guest && <AuthForm locale={locale} />}
+      {account.status === AccountStatus.Loading && (
+        <View style={styles.center}>
+          <ActivityIndicator color={COLORS.red} size="large" />
+          <Text style={styles.muted}>{at(locale, 'loading')}</Text>
+        </View>
+      )}
+    </ScrollView>
   );
 }
 
@@ -69,7 +79,7 @@ function AuthForm(props: { locale: Locale }) {
   const ready = email.includes('@') && (form.mode === FormMode.Reset || password.length > 0);
 
   return (
-    <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
+    <View style={styles.section}>
       <View style={styles.hero}>
         <Panda size={84} mood={form.mode === FormMode.SignIn ? 'cheer' : 'happy'} />
         <View style={styles.heroText}>
@@ -92,7 +102,7 @@ function AuthForm(props: { locale: Locale }) {
               <Text style={styles.googleText}>{at(locale, 'google')}</Text>
             </View>
           </Press3D>
-          <View style={styles.divider}>
+          <View style={styles.orRow}>
             <View style={styles.rule} />
             <Text style={styles.or}>{at(locale, 'or')}</Text>
             <View style={styles.rule} />
@@ -141,7 +151,7 @@ function AuthForm(props: { locale: Locale }) {
         )}
         {form.mode === FormMode.Reset && <Link label={at(locale, 'backToSignIn')} onPress={() => switchTo(FormMode.SignIn)} />}
       </View>
-    </ScrollView>
+    </View>
   );
 }
 
@@ -159,11 +169,39 @@ const SYNC_LOOK: Record<SyncState, { key: AccountStringKey; bg: string; ink: str
   offline: { key: 'offline', bg: COLORS.goldSoft, ink: COLORS.goldEdge },
 };
 
-function Profile(props: { user: AccountUser; sync: SyncState; progress: Progress }) {
-  const { locale, streak, xp, deck, completed } = props.progress;
-  const [confirmDelete, setConfirmDelete] = useState<{ busy: boolean; error: AuthError | null } | null>(null);
+function ProfileHeader(props: { user: AccountUser; sync: SyncState; locale: Locale }) {
+  const { locale } = props;
   const name = props.user.name ?? props.user.email?.split('@')[0] ?? at(locale, 'learner');
   const look = SYNC_LOOK[props.sync];
+  return (
+    <View style={styles.profile}>
+      <View style={styles.avatar}>
+        <Text style={styles.avatarText}>{name.slice(0, 1).toUpperCase()}</Text>
+      </View>
+      <View style={styles.heroText}>
+        <Text style={styles.title} numberOfLines={1}>
+          {name}
+        </Text>
+        {props.user.email && (
+          <Text style={styles.muted} numberOfLines={1}>
+            {props.user.email}
+          </Text>
+        )}
+        <View style={[styles.sync, { backgroundColor: look.bg }]}>
+          <Text style={[styles.syncText, { color: look.ink }]}>
+            {props.sync === SyncState.Synced ? '✓ ' : ''}
+            {at(locale, look.key)}
+          </Text>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+/** ProfileActions holds sign-out and account deletion, kept below the achievements. */
+function ProfileActions(props: { locale: Locale }) {
+  const { locale } = props;
+  const [confirmDelete, setConfirmDelete] = useState<{ busy: boolean; error: AuthError | null } | null>(null);
 
   const deleteForever = async () => {
     setConfirmDelete({ busy: true, error: null });
@@ -172,36 +210,7 @@ function Profile(props: { user: AccountUser; sync: SyncState; progress: Progress
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.form}>
-      <View style={styles.profile}>
-        <View style={styles.avatar}>
-          <Text style={styles.avatarText}>{name.slice(0, 1).toUpperCase()}</Text>
-        </View>
-        <View style={styles.heroText}>
-          <Text style={styles.title} numberOfLines={1}>
-            {name}
-          </Text>
-          {props.user.email && (
-            <Text style={styles.muted} numberOfLines={1}>
-              {props.user.email}
-            </Text>
-          )}
-          <View style={[styles.sync, { backgroundColor: look.bg }]}>
-            <Text style={[styles.syncText, { color: look.ink }]}>
-              {props.sync === SyncState.Synced ? '✓ ' : ''}
-              {at(locale, look.key)}
-            </Text>
-          </View>
-        </View>
-      </View>
-
-      <View style={styles.stats}>
-        <Stat icon={<Flame lit={streak.days > 0} size={26} />} value={streak.days} label={at(locale, 'streakDays')} />
-        <Stat icon={<Coin size={24} />} value={xp} label={at(locale, 'totalXp')} />
-        <Stat icon={<Text style={styles.statGlyph}>字</Text>} value={Object.keys(deck).length} label={at(locale, 'wordsLearned')} />
-        <Stat icon={<Text style={styles.statGlyph}>✓</Text>} value={completed.length} label={at(locale, 'lessonsDone')} />
-      </View>
-
+    <View style={styles.section}>
       <Button label={at(locale, 'signOut')} tone={ButtonTone.Quiet} onPress={() => void accounts.signOut(locale)} />
 
       {confirmDelete ? (
@@ -218,18 +227,6 @@ function Profile(props: { user: AccountUser; sync: SyncState; progress: Progress
           <Link label={at(locale, 'deleteAccount')} onPress={() => setConfirmDelete({ busy: false, error: null })} quiet />
         </View>
       )}
-    </ScrollView>
-  );
-}
-
-function Stat(props: { icon: ReactNode; value: number; label: string }) {
-  return (
-    <View style={styles.stat}>
-      <View style={styles.statIcon}>{props.icon}</View>
-      <Text style={styles.statValue}>{props.value}</Text>
-      <Text style={styles.statLabel} numberOfLines={1}>
-        {props.label}
-      </Text>
     </View>
   );
 }
@@ -247,7 +244,8 @@ function GoogleMark() {
 }
 
 const styles = StyleSheet.create({
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
+  center: { alignItems: 'center', justifyContent: 'center', gap: 12, paddingVertical: 24 },
+  section: { gap: 12 },
   form: { padding: 20, gap: 12, maxWidth: 480, width: '100%', alignSelf: 'center' },
   hero: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 4 },
   heroText: { flex: 1, gap: 4 },
@@ -256,7 +254,8 @@ const styles = StyleSheet.create({
   muted: { fontSize: 14, color: COLORS.muted, fontWeight: '600' },
   google: { height: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
   googleText: { fontSize: 16, fontWeight: '800' },
-  divider: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  divider: { height: 2, backgroundColor: COLORS.line, marginVertical: 8 },
+  orRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   rule: { flex: 1, height: 2, backgroundColor: COLORS.line },
   or: { fontSize: 13, fontWeight: '800', color: COLORS.muted, textTransform: 'uppercase' },
   input: {
@@ -290,21 +289,6 @@ const styles = StyleSheet.create({
   avatarText: { fontSize: 34, fontWeight: '900', color: '#fff' },
   sync: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, marginTop: 2 },
   syncText: { fontSize: 12, fontWeight: '800' },
-  stats: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  stat: {
-    flexBasis: '47%',
-    flexGrow: 1,
-    borderWidth: 2,
-    borderColor: COLORS.line,
-    borderRadius: 16,
-    padding: 12,
-    gap: 2,
-    backgroundColor: COLORS.card,
-  },
-  statIcon: { height: 28, justifyContent: 'center' },
-  statGlyph: { fontSize: 20, fontWeight: '900', color: COLORS.red },
-  statValue: { fontSize: 22, fontWeight: '900' },
-  statLabel: { fontSize: 13, fontWeight: '700', color: COLORS.muted },
   danger: { gap: 10, padding: 14, borderRadius: 16, backgroundColor: COLORS.badSoft },
   dangerText: { fontSize: 14, fontWeight: '700', color: COLORS.badEdge },
 });

@@ -1,0 +1,32 @@
+import type { WordEntry } from '../types';
+
+/** HSK4_U18_WORDS is the vocabulary of HSK 4 unit 18 (Friendship & love); every word is 2025 level 4. */
+export const HSK4_U18_WORDS = {
+  爱情: { hanzi: '爱情', pinyin: 'àiqíng', level: 4, gloss: { en: 'romantic love', id: 'cinta (asmara)' } },
+  浪漫: { hanzi: '浪漫', pinyin: 'làngmàn', level: 4, gloss: { en: 'romantic', id: 'romantis' } },
+  约会: { hanzi: '约会', pinyin: 'yuēhuì', level: 4, gloss: { en: 'to date; a date', id: 'berkencan; kencan' } },
+  幸福: { hanzi: '幸福', pinyin: 'xìngfú', level: 4, gloss: { en: 'happy (life); happiness', id: 'bahagia; kebahagiaan' } },
+  一生: { hanzi: '一生', pinyin: 'yìshēng', level: 4, gloss: { en: 'whole life', id: 'seumur hidup' } },
+  永远: { hanzi: '永远', pinyin: 'yǒngyuǎn', level: 4, gloss: { en: 'forever; always', id: 'selamanya' } },
+  友情: { hanzi: '友情', pinyin: 'yǒuqíng', level: 4, gloss: { en: 'friendship', id: 'persahabatan' } },
+  感情: { hanzi: '感情', pinyin: 'gǎnqíng', level: 4, gloss: { en: 'feelings; bond', id: 'perasaan; ikatan batin' } },
+  心: { hanzi: '心', pinyin: 'xīn', level: 4, gloss: { en: 'heart', id: 'hati' } },
+  内心: { hanzi: '内心', pinyin: 'nèixīn', level: 4, gloss: { en: 'inner heart; deep inside', id: 'lubuk hati' } },
+  心情: { hanzi: '心情', pinyin: 'xīnqíng', level: 4, gloss: { en: 'mood', id: 'suasana hati' } },
+  爱心: { hanzi: '爱心', pinyin: 'àixīn', level: 4, gloss: { en: 'kindness; caring heart', id: 'kasih sayang; kepedulian' } },
+  误会: { hanzi: '误会', pinyin: 'wùhuì', level: 4, gloss: { en: 'to misunderstand; misunderstanding', id: 'salah paham' } },
+  难道: { hanzi: '难道', pinyin: 'nándào', level: 4, gloss: { en: "(don't tell me …?; surely not …?)", id: '(masa …?; apakah mungkin …?)' } },
+  伤心: { hanzi: '伤心', pinyin: 'shāngxīn', level: 4, gloss: { en: 'sad; heartbroken', id: 'sedih; sakit hati' } },
+  故意: { hanzi: '故意', pinyin: 'gùyì', level: 4, gloss: { en: 'on purpose', id: 'sengaja' } },
+  羡慕: { hanzi: '羡慕', pinyin: 'xiànmù', level: 4, gloss: { en: 'to envy; to admire', id: 'iri; kagum' } },
+  道歉: { hanzi: '道歉', pinyin: 'dàoqiàn', level: 4, gloss: { en: 'to apologise', id: 'meminta maaf' } },
+  抱歉: { hanzi: '抱歉', pinyin: 'bàoqiàn', level: 4, gloss: { en: 'sorry (feeling bad)', id: 'menyesal; mohon maaf' } },
+  原谅: { hanzi: '原谅', pinyin: 'yuánliàng', level: 4, gloss: { en: 'to forgive', id: 'memaafkan' } },
+  抱: { hanzi: '抱', pinyin: 'bào', level: 4, gloss: { en: 'to hold in one’s arms; to hug', id: 'memeluk; menggendong' } },
+  陪: { hanzi: '陪', pinyin: 'péi', level: 4, gloss: { en: 'to keep someone company', id: 'menemani' } },
+  支持: { hanzi: '支持', pinyin: 'zhīchí', level: 4, gloss: { en: 'to support', id: 'mendukung' } },
+  鼓励: { hanzi: '鼓励', pinyin: 'gǔlì', level: 4, gloss: { en: 'to encourage', id: 'menyemangati' } },
+  互相: { hanzi: '互相', pinyin: 'hùxiāng', level: 4, gloss: { en: 'each other', id: 'saling' } },
+  相互: { hanzi: '相互', pinyin: 'xiānghù', level: 4, gloss: { en: 'mutual; mutually (formal)', id: 'timbal balik; saling (formal)' } },
+  想法: { hanzi: '想法', pinyin: 'xiǎngfǎ', level: 4, gloss: { en: 'idea; opinion', id: 'pikiran; gagasan' } },
+} as const satisfies Record<string, WordEntry>;
