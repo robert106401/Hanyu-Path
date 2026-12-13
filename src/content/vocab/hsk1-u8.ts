@@ -1,0 +1,38 @@
+import type { WordEntry } from '../types';
+
+/** HSK1_U8_WORDS is the vocabulary of HSK 1 unit 8, a day in Rina's life. */
+export const HSK1_U8_WORDS = {
+  早上: { hanzi: '早上', pinyin: 'zǎoshang', level: 1, gloss: { en: 'early morning', id: 'pagi hari' } },
+  起床: { hanzi: '起床', pinyin: 'qǐ chuáng', level: 1, gloss: { en: 'to get up (out of bed)', id: 'bangun tidur' } },
+  早: { hanzi: '早', pinyin: 'zǎo', level: 1, gloss: { en: 'early; good morning!', id: 'pagi-pagi; selamat pagi!' } },
+  早饭: { hanzi: '早饭', pinyin: 'zǎofàn', level: 1, gloss: { en: 'breakfast', id: 'sarapan' } },
+
+  上学: { hanzi: '上学', pinyin: 'shàng xué', level: 1, gloss: { en: 'to go to school', id: 'berangkat sekolah' } },
+  上班: { hanzi: '上班', pinyin: 'shàng bān', level: 1, gloss: { en: 'to go to work', id: 'berangkat kerja' } },
+  下班: { hanzi: '下班', pinyin: 'xià bān', level: 1, gloss: { en: 'to finish work', id: 'pulang kerja' } },
+  时候: { hanzi: '时候', pinyin: 'shíhou', level: 1, gloss: { en: '(point in) time; when', id: 'waktu; saat' } },
+
+  中午: { hanzi: '中午', pinyin: 'zhōngwǔ', level: 1, gloss: { en: 'noon; midday', id: 'tengah hari' } },
+  午饭: { hanzi: '午饭', pinyin: 'wǔfàn', level: 1, gloss: { en: 'lunch', id: 'makan siang' } },
+  休息: { hanzi: '休息', pinyin: 'xiūxi', level: 1, gloss: { en: 'to rest; to have a break', id: 'istirahat' } },
+  睡: { hanzi: '睡', pinyin: 'shuì', level: 1, gloss: { en: 'to sleep', id: 'tidur' } },
+  小时: { hanzi: '小时', pinyin: 'xiǎoshí', level: 1, gloss: { en: 'hour', id: 'jam (lamanya)' } },
+
+  星期日: { hanzi: '星期日', pinyin: 'xīngqīrì', level: 1, gloss: { en: 'Sunday (formal)', id: 'hari Minggu (formal)' } },
+  分钟: { hanzi: '分钟', pinyin: 'fēnzhōng', level: 1, gloss: { en: 'minute (length of time)', id: 'menit (lamanya)' } },
+  正在: { hanzi: '正在', pinyin: 'zhèngzài', level: 1, gloss: { en: 'in the middle of (doing)', id: 'sedang' } },
+  忙: { hanzi: '忙', pinyin: 'máng', level: 1, gloss: { en: 'busy', id: 'sibuk' } },
+  太: { hanzi: '太', pinyin: 'tài', level: 1, gloss: { en: 'too; so (very)', id: 'terlalu; sangat' } },
+  了: {
+    hanzi: '了',
+    pinyin: 'le',
+    level: 1,
+    gloss: { en: '(particle: change; completion)', id: '(partikel: perubahan; selesai)' },
+  },
+  时间: { hanzi: '时间', pinyin: 'shíjiān', level: 1, gloss: { en: '(free) time', id: 'waktu' } },
+
+  晚上: { hanzi: '晚上', pinyin: 'wǎnshang', level: 1, gloss: { en: 'evening; night', id: 'malam hari' } },
+  晚饭: { hanzi: '晚饭', pinyin: 'wǎnfàn', level: 1, gloss: { en: 'dinner', id: 'makan malam' } },
+  晚: { hanzi: '晚', pinyin: 'wǎn', level: 1, gloss: { en: 'late', id: 'larut; terlambat' } },
+  睡觉: { hanzi: '睡觉', pinyin: 'shuì jiào', level: 1, gloss: { en: 'to sleep; to go to bed', id: 'tidur' } },
+} as const satisfies Record<string, WordEntry>;
