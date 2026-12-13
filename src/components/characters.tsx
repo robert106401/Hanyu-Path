@@ -7,6 +7,11 @@ import { Text } from './Text';
 
 const SKIN = { rina: '#E9B48C', wang: '#F1C9A5', li: '#F3CFAE' } as const;
 
+/** PORTRAITED lists the characters drawn as cartoon busts in the playful look; the rest always wear a monogram. */
+type Portraited = typeof Character.Rina | typeof Character.Wang | typeof Character.Li;
+const isPortraited = (who: Character): who is Portraited =>
+  who === Character.Rina || who === Character.Wang || who === Character.Li;
+
 /**
  * MONOGRAMS are the refined look's stand-ins for the cartoon portraits: one hanzi
  * of the character's name on a solid disc, as name badges in a textbook dialogue.
@@ -15,6 +20,9 @@ const MONOGRAMS: Record<Character, { glyph: string; color: string }> = {
   rina: { glyph: '丽', color: '#E5534B' },
   wang: { glyph: '王', color: '#2F9E6A' },
   li: { glyph: '明', color: '#2E86DE' },
+  waiter: { glyph: '服', color: '#D9822B' },
+  manager: { glyph: '经', color: '#3C4A6B' },
+  colleague: { glyph: '同', color: '#7A5AC8' },
 };
 
 /** MONOGRAM_SCALE is how much of a portrait's box its monogram disc fills, so layouts keep their size. */
@@ -35,7 +43,8 @@ function Monogram(props: { glyph: string; size: number; bg: string; ink: string 
 /** Avatar draws one of the story characters: a cartoon bust when playful, a name monogram when refined. */
 export function Avatar(props: { who: Character; size?: number }) {
   const size = props.size ?? 88;
-  if (useThemeStyle() === ThemeStyle.Refined) {
+  const refined = useThemeStyle() === ThemeStyle.Refined;
+  if (refined || !isPortraited(props.who)) {
     const m = MONOGRAMS[props.who];
     return <Monogram glyph={m.glyph} size={size} bg={m.color} ink="#fff" />;
   }

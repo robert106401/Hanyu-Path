@@ -13,6 +13,7 @@ import { COLORS, UI, FONT } from '../theme';
 import { BuildExercise } from './BuildExercise';
 import { ChoiceExercise, ChoiceLayout } from './ChoiceExercise';
 import { MatchExercise } from './MatchExercise';
+import { ChatExercise, CultureNote, OverhearExercise, SpotExercise } from './SceneExercises';
 import { SpeakExercise } from './SpeakExercise';
 import { WriteExercise } from './WriteExercise';
 
@@ -193,6 +194,49 @@ export function ExerciseView(props: Props) {
 
     case K.Match:
       return <MatchExercise words={ex.words} locale={locale} onGraded={props.onGraded} />;
+
+    case K.Chat:
+      return (
+        <ChatExercise
+          locale={locale}
+          graded={props.graded}
+          onGraded={props.onGraded}
+          speaker={ex.speaker}
+          history={ex.history}
+          prompt={ex.prompt}
+          options={ex.options}
+          answer={ex.answer}
+        />
+      );
+
+    case K.Spot:
+      return (
+        <SpotExercise
+          locale={locale}
+          graded={props.graded}
+          onGraded={props.onGraded}
+          material={ex.material}
+          question={ex.question}
+          answer={ex.answer}
+        />
+      );
+
+    case K.Overhear:
+      return (
+        <OverhearExercise
+          locale={locale}
+          graded={props.graded}
+          onGraded={props.onGraded}
+          speaker={ex.speaker}
+          audio={ex.audio}
+          question={ex.question}
+          options={ex.options}
+          answer={ex.answer}
+        />
+      );
+
+    case K.Culture:
+      return <CultureNote card={ex.card} locale={locale} onAdvance={props.onAdvance} />;
   }
 }
 

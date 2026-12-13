@@ -52,7 +52,7 @@ const wrongPick = async (right) => p.evaluate((right) => {
 
 // Empty states first.
 await shot('home-new');
-for (const tab of ['Words', 'Mistake book', 'Exams', 'Me']) { await click(tab).catch(() => {}); await sleep(500); await shot(`tab-${tab.replace(' ', '')}-empty`); }
+for (const tab of ['Review', 'Words', 'Mistake book', 'Exams', 'Me']) { await click(tab).catch(() => {}); await sleep(500); await shot(`tab-${tab.replace(' ', '')}-empty`); }
 await click('Learn');
 
 const seen = new Set();
@@ -90,8 +90,8 @@ await play(2);
 await shot('home-after-3');
 await p.evaluate(() => document.querySelector('[role=tab]') && window.scrollTo(0, 0));
 
-await click('Words'); await sleep(600); await shot('tab-words');
-await click('Mistake book'); await sleep(600); await shot('tab-mistakes');
+await click('Review'); await click('Words'); await sleep(600); await shot('tab-words');
+await click('Review'); await click('Mistake book'); await sleep(600); await shot('tab-mistakes');
 const practise = await p.evaluate(() => { const el = [...document.querySelectorAll('[role=button]')].find((e) => /practi|review/i.test(e.innerText)); el?.click(); return el?.innerText; });
 await sleep(800); if (practise) { await shot('mistake-review'); await p.evaluate(() => document.querySelector('[aria-label="Close"],[aria-label="Quit"],[aria-label="Leave"]')?.click()); await sleep(600); await shot('mistake-review-quit'); }
 await p.goto('http://localhost:8088/'); await sleep(1500);

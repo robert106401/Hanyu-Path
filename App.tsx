@@ -5,6 +5,7 @@ import { ActivityIndicator, SafeAreaView, StyleSheet, View } from 'react-native'
 import { findItem, lessonItems, type SessionItem } from './src/content/lookup';
 import type { Lesson } from './src/content/types';
 import { accounts, AccountStatus, useAccount } from './src/account/account';
+import { ReviewSwitch } from './src/components/ReviewSwitch';
 import { Tab, TabBar } from './src/components/TabBar';
 import type { ExamPaper } from './src/exam/types';
 import { AccountScreen } from './src/screens/AccountScreen';
@@ -192,7 +193,17 @@ function Main() {
           <PathScreen
             progress={progress}
             onLocale={(locale) => apply({ type: 'localeChanged', locale })}
+            onLine={(line) => apply({ type: 'lineChanged', line })}
             onStart={(lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() })}
+          />
+        )}
+        {(tab === Tab.Words || tab === Tab.Mistakes) && (
+          <ReviewSwitch
+            tab={tab}
+            locale={progress.locale}
+            due={due}
+            mistakes={Object.keys(progress.mistakes).length}
+            onChange={(next) => setRoute({ screen: 'home', tab: next })}
           />
         )}
         {tab === Tab.Words && (

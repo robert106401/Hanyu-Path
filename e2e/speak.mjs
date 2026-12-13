@@ -91,7 +91,7 @@ for (const [li, lesson] of lessons.entries()) {
   await click('Continue');
 }
 await p.screenshot({ path: 'path-after.png' });
-await click('Words'); await sleep(500); await p.screenshot({ path: `${tag}-words.png` }); await click('Learn');
+await click('Review'); await click('Words'); await sleep(500); await p.screenshot({ path: `${tag}-words.png` }); await click('Learn');
 await click('ID');
 await p.screenshot({ path: 'path-id.png' });
 console.log(tag, 'all lessons passed; offscreen CTA:', offscreen.length ? offscreen.join(' ') : 'none');
