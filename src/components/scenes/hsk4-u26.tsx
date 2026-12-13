@@ -65,16 +65,6 @@ function Tree(props: { x: number; y: number; r?: number }) {
   );
 }
 
-/** Arrow draws a thick right-pointing arrow from x1 to x2 at height y. */
-function Arrow(props: { x1: number; x2: number; y: number; color?: string }) {
-  const c = props.color ?? COLORS.red;
-  return (
-    <G>
-      <Line x1={props.x1} y1={props.y} x2={props.x2 - 8} y2={props.y} stroke={c} strokeWidth={5} strokeLinecap="round" />
-      <Path d={`M${props.x2 - 10} ${props.y - 9} L${props.x2} ${props.y} L${props.x2 - 10} ${props.y + 9} Z`} fill={c} />
-    </G>
-  );
-}
 
 /** Newspaper draws a folded page with a picture box and text lines. */
 function Newspaper(props: { x: number; y: number; rotate?: number }) {
