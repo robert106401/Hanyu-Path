@@ -1,9 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { getWord, WORDS, type WordId } from '../src/content/words';
-import { BLANK, paperQuestions, PUNCT, tokensOf, turnsOf, wordOfToken, WRITE_MARK } from '../src/exam/paper';
+import { BLANK, paperQuestions, PUNCT, textOf, tokensOf, TURN, turnsOf, wordOfToken, WRITE_MARK } from '../src/exam/paper';
 import { EXAM_PAPERS } from '../src/exam/papers';
-import { EXAM_SPECS } from '../src/exam/spec';
-import { PartKind, type Board, type ExamPaper, type Line, type Part } from '../src/exam/types';
+import { EXAM_SPECS, type PartSpec } from '../src/exam/spec';
+import { PartKind, type Ask, type Board, type ExamPaper, type Line, type Part } from '../src/exam/types';
 import { syllabusLevel } from './hsk-level';
 
 let failures = 0;
@@ -33,9 +33,10 @@ const isWordId = (token: string): token is WordId => token in WORDS;
  * level-1 words.
  */
 function checkLine(paper: ExamPaper, where: string, line: Line) {
+  checkShapes(paper, where, line);
   const tokens = tokensOf(line);
   tokens.forEach((token, i) => {
-    if (token === BLANK || (PUNCT as readonly string[]).includes(token)) return;
+    if (token === BLANK || token === TURN || (PUNCT as readonly string[]).includes(token)) return;
     const id = wordOfToken(token);
     if (!isWordId(id)) return fail(where, `"${id}" is not a word in src/content/words.ts`);
     const word = getWord(id);
@@ -46,6 +47,7 @@ function checkLine(paper: ExamPaper, where: string, line: Line) {
     const found = syllabusLevel(word.hanzi);
     if (!found) return fail(where, `${id} is not in the 2025 syllabus`);
     if (found.level > paper.level) fail(where, `${id} is HSK ${found.level} (${found.parts.join(' + ')}), above HSK ${paper.level}`);
+    if (paper.level === 3 && id === '了_liao') fail(where, '动词+得/不+了 is 四级语法点 296');
     if (paper.level > 1) return;
     const next = tokens[i + 1];
     if (id === '的' && (next === undefined || (PUNCT as readonly string[]).includes(next)))
@@ -55,21 +57,50 @@ function checkLine(paper: ExamPaper, where: string, line: Line) {
   });
 }
 
-/** checkBoard verifies a shared A–F board: its size, and that every option answers exactly one question. */
-function checkBoard<O, P>(where: string, board: Board<O, P>, size: number | undefined, hasExample: boolean) {
+/** ABOVE_LEVEL lists grammar shapes above a level that can be built from its words, by the highest level they are allowed at. */
+const ABOVE_LEVEL: [number, string, RegExp][] = [
+  [3, '四级 300 把+宾语+动词+了 (bare)', /把[^，。？！]{1,4}[^，。？！]了[。！？]/],
+  [4, '五级 382 动词+不得', /(去|吃|说|碰|动|看)不得/],
+  [4, '五级 383/364 不得了', /不得了/],
+  [4, '五级 409 再……也……', /再(忙|累|贵|难|远|晚|冷|热|好|多|大|小)也/],
+  [4, '五级 428 啦、嘛', /啦|嘛/],
+  [4, '五级 434/435 算了、得了', /算了|(?<![吃记觉懂认])得了[。！，]/],
+  [4, '五级 432 好不容易', /好不容易/],
+];
+
+/** checkShapes flags above-level grammar shapes in a line's text. */
+function checkShapes(paper: ExamPaper, where: string, line: Line) {
+  const text = textOf(line);
+  for (const [upTo, point, re] of ABOVE_LEVEL) if (paper.level <= upTo && paper.level >= 3 && re.test(text)) fail(where, `${point}: ${text}`);
+}
+
+/**
+ * checkBoard verifies a shared A–F board: its size, whether it opens with the
+ * example, and that every option answers at most one question, leaving only
+ * the spec's distractors unused.
+ */
+function checkBoard<O, P>(where: string, board: Board<O, P>, size: number | undefined, hasExample: boolean, distractors: number) {
   if (size !== undefined && board.options.length !== size) fail(where, `board has ${board.options.length} options, official has ${size}`);
-  if (Boolean(board.example) !== hasExample) fail(where, hasExample ? 'first board needs the example' : 'only the first board has an example');
+  if (Boolean(board.example) !== hasExample) fail(where, hasExample ? 'this board needs the example' : 'this board has no example on the official paper');
   const answers = [...(board.example ? [board.example.answer] : []), ...board.items.map((it) => it.answer)];
   if (new Set(answers).size !== answers.length) fail(where, `options are used twice: ${answers.join(',')}`);
-  if (answers.length !== board.options.length) fail(where, `${board.options.length} options but ${answers.length} answers`);
+  if (answers.length !== board.options.length - distractors)
+    fail(where, `${board.options.length} options, ${answers.length} answers, official leaves ${distractors} unused`);
   if (answers.some((a) => a < 0 || a >= board.options.length)) fail(where, 'an answer points past the board');
 }
 
-/** checkPick verifies a three-option question. */
-function checkPick(where: string, options: readonly unknown[], answer: number) {
-  if (options.length !== 3) fail(where, 'needs exactly three options');
+/** checkPick verifies a multiple-choice question against the spec's option count. */
+function checkPick(where: string, options: readonly unknown[], answer: number, count: number) {
+  if (options.length !== count) fail(where, `needs exactly ${count} options`);
   if (new Set(options.map(String)).size !== options.length) fail(where, 'options repeat');
-  if (answer < 0 || answer > 2) fail(where, 'answer is not A, B or C');
+  if (answer < 0 || answer >= options.length) fail(where, 'answer points past the options');
+}
+
+/** checkAsk verifies one passage question: its line, options and answer. */
+function checkAsk(paper: ExamPaper, where: string, ask: Ask, count: number) {
+  checkLine(paper, where, ask.ask);
+  checkPick(where, ask.options, ask.answer, count);
+  ask.options.forEach((o) => checkLine(paper, where, o));
 }
 
 /** checkPicture requires a drawing for every picture option. */
@@ -83,32 +114,57 @@ function checkHeard(paper: ExamPaper, where: string, heard: { talk: string; ques
   if (heard.question) checkLine(paper, where, heard.question);
 }
 
-/** checkPart verifies one part's content; examples are held to the same rules as questions. */
-function checkPart(paper: ExamPaper, where: string, part: Part) {
+/** withExamples lists a part's examples and items together, since examples are held to the same rules. */
+function withExamples<T>(part: { example?: T; later?: { example: T }; items: readonly T[] }): T[] {
+  return [...(part.example ? [part.example] : []), ...(part.later ? [part.later.example] : []), ...part.items];
+}
+
+/** checkPart verifies one part's content against its spec. */
+function checkPart(paper: ExamPaper, where: string, part: Part, spec: PartSpec) {
+  const n = spec.options ?? 3;
   switch (part.kind) {
     case PartKind.ListenPicture:
-      for (const it of [part.example, ...part.items]) {
-        checkPick(where, it.options, it.answer);
+      for (const it of withExamples(part)) {
+        checkPick(where, it.options, it.answer, n);
         checkHeard(paper, where, it.prompt);
         it.options.forEach((o) => checkPicture(where, o));
       }
       return;
     case PartKind.ListenReply:
     case PartKind.ListenQuestion:
-      for (const it of [part.example, ...part.items]) {
-        checkPick(where, it.options, it.answer);
+      for (const it of withExamples<(typeof part.items)[number]>(part)) {
+        checkPick(where, it.options, it.answer, n);
         checkHeard(paper, where, it.prompt);
         it.options.forEach((o) => checkLine(paper, where, o));
+        if (part.kind === PartKind.ListenQuestion && !it.prompt.question) fail(where, 'needs a 问 question');
       }
-      if (part.kind === PartKind.ListenQuestion)
-        for (const it of [part.example, ...part.items]) if (!it.prompt.question) fail(where, 'needs a 问 question');
       return;
     case PartKind.ReadQuestion:
-      for (const it of [part.example, ...part.items]) {
-        checkPick(where, it.options, it.answer);
+      for (const it of withExamples(part)) {
+        checkPick(where, it.options, it.answer, n);
         checkLine(paper, where, it.prompt.text);
         checkLine(paper, where, it.prompt.star);
         it.options.forEach((o) => checkLine(paper, where, o));
+      }
+      return;
+    case PartKind.ListenPassage:
+      for (const p of withExamples(part)) {
+        for (const turn of turnsOf(p.body)) checkLine(paper, where, turn.line);
+        p.asks.forEach((a) => checkAsk(paper, where, a, n));
+      }
+      return;
+    case PartKind.ReadPassage:
+      for (const p of withExamples(part)) {
+        checkLine(paper, where, p.body);
+        p.asks.forEach((a) => checkAsk(paper, where, a, n));
+      }
+      return;
+    case PartKind.WriteSentence:
+      for (const it of withExamples(part)) {
+        checkLine(paper, where, it.word);
+        checkLine(paper, where, it.reference);
+        checkPicture(where, it.picture);
+        if (!tokensOf(it.reference).includes(it.word)) fail(where, `reference "${it.reference}" does not use ${it.word}`);
       }
       return;
     case PartKind.ListenMatch:
@@ -150,7 +206,7 @@ function checkPart(paper: ExamPaper, where: string, part: Part) {
         }
       return;
     case PartKind.WriteHanzi:
-      for (const line of [part.example, ...part.items]) {
+      for (const line of withExamples(part)) {
         checkLine(paper, where, line);
         const written = tokensOf(line).filter((t) => t.startsWith(WRITE_MARK));
         if (written.length !== 1) fail(where, `"${line}" needs exactly one _word`);
@@ -158,6 +214,19 @@ function checkPart(paper: ExamPaper, where: string, part: Part) {
         if (isWordId(id) && getWord(id).hanzi.length !== 1) fail(where, `${id}: the written word must be one character`);
       }
       return;
+  }
+}
+
+/** checkExamples holds a part's 示例 to the spec: present when the paper prints one, and where. */
+function checkExamples(where: string, part: Part, spec: PartSpec) {
+  const wanted = spec.example ?? true;
+  if ('boards' in part) return;
+  if (Boolean(part.example) !== wanted) fail(where, wanted ? 'needs its 示例' : 'the official paper prints no 示例 here');
+  const later = 'later' in part ? part.later : undefined;
+  if (later?.before !== spec.laterExample) fail(where, `second 示例 before item ${later?.before}, official is before ${spec.laterExample}`);
+  if (spec.passages && 'items' in part) {
+    const shape = part.items.map((p) => ('asks' in p ? p.asks.length : 1));
+    if (shape.join(',') !== spec.passages.join(',')) fail(where, `passages carry ${shape.join(',')} questions, planned ${spec.passages.join(',')}`);
   }
 }
 
@@ -176,13 +245,16 @@ for (const paper of EXAM_PAPERS) {
       const where = `${paper.id} ${section.kind} part ${p + 1}`;
       if (!part) return;
       if (part.kind !== partSpec.kind) return fail(where, `is ${part.kind}, official is ${partSpec.kind}`);
-      const count = 'boards' in part ? part.boards.reduce((n, b) => n + b.items.length, 0) : part.items.length;
+      const count = paperQuestions({ ...paper, sections: [{ kind: section.kind, parts: [part] }] }).filter((q) => q.no > 0).length;
       if (count !== partSpec.count) fail(where, `${count} questions, official has ${partSpec.count}`);
       if ('boards' in part) {
         if (part.boards.length !== (partSpec.boards ?? []).length) fail(where, `${part.boards.length} boards, official has ${partSpec.boards?.length}`);
-        part.boards.forEach((b, i) => checkBoard(`${where} board ${i + 1}`, b, partSpec.boards?.[i], i === 0));
+        part.boards.forEach((b, i) =>
+          checkBoard(`${where} board ${i + 1}`, b, partSpec.boards?.[i], i === 0 && (partSpec.example ?? true), partSpec.distractors ?? 0),
+        );
       } else if (partSpec.boards) fail(where, 'official part uses an A–F board');
-      checkPart(paper, where, part);
+      checkExamples(where, part, partSpec);
+      checkPart(paper, where, part, partSpec);
     });
   });
   const numbered = paperQuestions(paper).filter((q) => q.no > 0);

@@ -12,14 +12,18 @@ export type Turn = { voice: Voice; line: Line; marked: boolean };
 export const BLANK = '（）';
 export const WRITE_MARK = '_';
 
-/** PUNCT lists the punctuation a mock-exam line may contain. */
-export const PUNCT = ['，', '。', '？', '！', '：'] as const;
+/** PUNCT lists the punctuation a mock-exam line may contain; A：/B： name the speakers of a written dialogue. */
+export const PUNCT = ['，', '。', '？', '！', '：', '、', '“', '”', 'A：', 'B：'] as const;
+
+/** TURN separates the turns of a written dialogue (A：… | B：…), printed on separate lines. */
+export const TURN = '|';
 
 /** Glyph is one displayed unit of a line: a word with pinyin, punctuation, or a gap. */
 export type Glyph =
   | { kind: 'word'; hanzi: string; pinyin: string }
   | { kind: 'punct'; text: string }
-  | { kind: 'gap'; pinyin?: string };
+  | { kind: 'gap'; pinyin?: string }
+  | { kind: 'break' };
 
 const isWord = (token: string): token is WordId => token in WORDS;
 
@@ -33,6 +37,7 @@ export const wordOfToken = (token: string): string => (token.startsWith(WRITE_MA
 export function glyphsOf(line: Line, showWrittenPinyin = true): Glyph[] {
   return tokensOf(line).map((token): Glyph => {
     if (token === BLANK) return { kind: 'gap' };
+    if (token === TURN) return { kind: 'break' };
     if ((PUNCT as readonly string[]).includes(token)) return { kind: 'punct', text: token };
     const id = wordOfToken(token);
     if (!isWord(id)) return { kind: 'punct', text: id };
@@ -47,7 +52,7 @@ export const textOf = (line: Line): string =>
   tokensOf(line)
     .map((t) => {
       const id = wordOfToken(t);
-      return isWord(id) ? getWord(id).hanzi : t === BLANK ? '' : t;
+      return isWord(id) ? getWord(id).hanzi : t === BLANK || t === TURN ? '' : t;
     })
     .join('');
 
@@ -68,8 +73,15 @@ export function writtenAnswer(line: Line): string {
   return isWord(id) ? getWord(id).hanzi : '';
 }
 
-/** Expected is how a question is graded. */
-export type Expected = { kind: 'choice'; index: number } | { kind: 'text'; text: string };
+/** Expected is how a question is graded. A written sentence is checked loosely, see isCorrect. */
+export type Expected =
+  | { kind: 'choice'; index: number }
+  | { kind: 'text'; text: string }
+  | { kind: 'sentence'; word: string; reference: string };
+
+/** EXAMPLE and LATER_EXAMPLE are the item indexes of a part's first and mid-part 示例. */
+export const EXAMPLE = -1;
+export const LATER_EXAMPLE = -2;
 
 /** Question is one numbered question (or an unnumbered example) located in its paper. */
 export type Question = {
@@ -77,38 +89,70 @@ export type Question = {
   no: number;
   section: number;
   part: number;
-  /** Index into the part's items or into the board's items. */
+  /** Index into the part's items or the board's items; EXAMPLE or LATER_EXAMPLE for examples. */
   item: number;
   board?: number;
+  /** Index of the question within a passage. */
+  sub?: number;
   expected: Expected;
 };
 
-/** partQuestions lists a part's example (no 0) and questions in paper order, numbering from `first`. */
-export function partQuestions(part: Part, section: number, index: number, first: number): Question[] {
-  const at = { section, part: index };
-  if ('boards' in part) {
-    let no = first;
-    return part.boards.flatMap((board, b) => [
-      ...(board.example ? [{ ...at, no: 0, item: -1, board: b, expected: choice(board.example.answer) }] : []),
-      ...board.items.map((it, i) => ({ ...at, no: no++, item: i, board: b, expected: choice(it.answer) })),
-    ]);
-  }
-  if (part.kind === PartKind.WriteHanzi)
-    return [
-      { ...at, no: 0, item: -1, expected: { kind: 'text', text: writtenAnswer(part.example) } },
-      ...part.items.map((line, i) => ({ ...at, no: first + i, item: i, expected: { kind: 'text', text: writtenAnswer(line) } as const })),
-    ];
-  return [
-    { ...at, no: 0, item: -1, expected: choice(part.example.answer) },
-    ...part.items.map((it, i) => ({ ...at, no: first + i, item: i, expected: choice(it.answer) })),
-  ];
-}
-
 const choice = (index: number): Expected => ({ kind: 'choice', index });
 
+/** Slot is one example or item of a part that is not built on boards. */
+type Slot<T> = { item: number; value: T };
+
+/** slotsOf orders a part's items with its examples where the paper prints them. */
+function slotsOf<T>(part: { example?: T; later?: { before: number; example: T }; items: readonly T[] }): Slot<T>[] {
+  const items = part.items.map((value, item) => ({ item, value }));
+  const later = part.later ? [{ item: LATER_EXAMPLE, value: part.later.example }] : [];
+  const at = part.later?.before ?? items.length;
+  return [...(part.example ? [{ item: EXAMPLE, value: part.example }] : []), ...items.slice(0, at), ...later, ...items.slice(at)];
+}
+
+/** partQuestions lists a part's examples (no 0) and questions in paper order, numbering from `first`. */
+export function partQuestions(part: Part, section: number, index: number, first: number): Question[] {
+  let next = first;
+  const make = (item: number, expected: Expected, extra: { board?: number; sub?: number } = {}): Question => ({
+    section,
+    part: index,
+    item,
+    ...extra,
+    expected,
+    no: item < 0 ? 0 : next++,
+  });
+  switch (part.kind) {
+    case PartKind.ListenMatch:
+    case PartKind.ReadMatchPicture:
+    case PartKind.ReadMatchReply:
+    case PartKind.FillBlank:
+    case PartKind.Component: {
+      const boards: readonly Board<unknown, unknown>[] = part.boards;
+      return boards.flatMap((board, b) => [
+        ...(board.example ? [make(EXAMPLE, choice(board.example.answer), { board: b })] : []),
+        ...board.items.map((it, i) => make(i, choice(it.answer), { board: b })),
+      ]);
+    }
+    case PartKind.WriteHanzi:
+      return slotsOf(part).map((s) => make(s.item, { kind: 'text', text: writtenAnswer(s.value) }));
+    case PartKind.WriteSentence:
+      return slotsOf(part).map((s) =>
+        make(s.item, { kind: 'sentence', word: getWord(s.value.word).hanzi, reference: textOf(s.value.reference) }),
+      );
+    case PartKind.ListenPassage:
+    case PartKind.ReadPassage: {
+      const slots: Slot<{ asks: readonly { answer: number }[] }>[] = slotsOf<{ asks: readonly { answer: number }[] }>(part);
+      return slots.flatMap((s) => s.value.asks.map((a, sub) => make(s.item, choice(a.answer), { sub })));
+    }
+    default: {
+      const slots: Slot<{ answer: number }>[] = slotsOf<{ answer: number }>(part);
+      return slots.map((s) => make(s.item, choice(s.value.answer)));
+    }
+  }
+}
+
 /** partSize counts a part's numbered questions. */
-export const partSize = (part: Part): number =>
-  'boards' in part ? part.boards.reduce((n, b) => n + b.items.length, 0) : part.items.length;
+export const partSize = (part: Part): number => partQuestions(part, 0, 0, 1).filter((q) => q.no > 0).length;
 
 /** paperQuestions lists every question and example of a paper in order. */
 export function paperQuestions(paper: ExamPaper): Question[] {
@@ -133,10 +177,33 @@ export function sectionRange(paper: ExamPaper, section: number): [number, number
 /** Response is what the learner gave: an option index or written text. */
 export type Response = number | string;
 
-/** isCorrect grades one response; written answers ignore surrounding spaces. */
+/** SENTENCE_END lists the marks a written sentence may end with. */
+const SENTENCE_END = ['。', '？', '！'];
+
+/**
+ * isCorrect grades one response; written answers ignore surrounding spaces.
+ * A written sentence cannot be marked exactly without a teacher, so it counts
+ * when it uses the given word, is in Chinese characters, is at least the word
+ * plus four characters long and ends with 。？or！. The report says so.
+ */
 export function isCorrect(expected: Expected, response: Response | undefined): boolean {
   if (response === undefined) return false;
-  return expected.kind === 'choice' ? response === expected.index : String(response).trim() === expected.text;
+  const text = String(response).trim();
+  switch (expected.kind) {
+    case 'choice':
+      return response === expected.index;
+    case 'text':
+      return text === expected.text;
+    case 'sentence': {
+      const body = text.slice(0, -1);
+      return (
+        text.includes(expected.word) &&
+        SENTENCE_END.includes(text.slice(-1)) &&
+        body.length >= expected.word.length + 4 &&
+        /^[\u3400-\u9fff，、：“”]+$/.test(body)
+      );
+    }
+  }
 }
 
 /** SectionScore sums one section's results. */
@@ -162,6 +229,13 @@ export function boardItem<O, P>(boards: readonly Board<O, P>[], q: Question): { 
   return it;
 }
 
+/** itemOf finds the item (or example) a question of a non-board part points at. */
+export function itemOf<T>(part: { example?: T; later?: { example: T }; items: readonly T[] }, q: Question): T {
+  const it = q.item === EXAMPLE ? part.example : q.item === LATER_EXAMPLE ? part.later?.example : part.items[q.item];
+  if (it === undefined) throw new Error(`no item ${q.item}`);
+  return it;
+}
+
 /** heardOf finds the listening prompt of a question, or null for a reading or writing part. */
 export function heardOf(part: Part, q: Question): Heard | null {
   switch (part.kind) {
@@ -170,9 +244,10 @@ export function heardOf(part: Part, q: Question): Heard | null {
     case PartKind.ListenPicture:
     case PartKind.ListenReply:
     case PartKind.ListenQuestion:
-      return (q.item < 0 ? part.example : part.items[q.item]).prompt;
+      return itemOf<{ prompt: Heard }>(part, q).prompt;
+    case PartKind.ListenPassage:
+      return { talk: itemOf(part, q).body };
     default:
       return null;
   }
 }
-

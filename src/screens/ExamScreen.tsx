@@ -9,12 +9,10 @@ import { partSize, paperQuestions, scorePaper, type Response } from '../exam/pap
 import type { ExamAttempt } from '../state/progress';
 import { playRecording, recordingOf, type Recording } from '../exam/recording';
 import { EXAM_SPECS } from '../exam/spec';
-import { et, SECTION_NAMES } from '../exam/strings';
+import { et, LEVEL_NAMES, SECTION_NAMES, SET_NAMES } from '../exam/strings';
 import { SectionKind, type ExamPaper } from '../exam/types';
 import { COLORS, FONT } from '../theme';
 
-const LEVEL_NAMES = { 1: '一级', 2: '二级' } as const;
-const SET_NAMES = ['一', '二', '三', '四'] as const;
 
 /**
  * Stage is where the learner is in a paper. During a section, `cue` is the
@@ -202,6 +200,7 @@ export function ExamScreen(props: Props) {
               responses={state.responses}
               onAnswer={answer}
               locale={locale}
+              ruby={paper.level <= 2}
             />
           ) : (
             <View style={styles.waiting}>
@@ -221,6 +220,7 @@ export function ExamScreen(props: Props) {
               responses={state.responses}
               onAnswer={answer}
               locale={locale}
+              ruby={paper.level <= 2}
             />
           </>
         )}
@@ -316,6 +316,7 @@ function Report(props: {
                 responses={state.responses}
                 onAnswer={() => undefined}
                 locale={locale}
+                ruby={paper.level <= 2}
               />
             ))}
           </View>

@@ -16,7 +16,7 @@ export type Line = string;
 export type Talk = string;
 
 /** ExamLevel lists the HSK levels that have mock exams. */
-export type ExamLevel = 1 | 2;
+export type ExamLevel = 1 | 2 | 3;
 
 /** PartKind names every question type of the new HSK levels 1–2 papers. */
 export const PartKind = {
@@ -40,6 +40,12 @@ export const PartKind = {
   Component: 'component',
   /** Write the character whose pinyin is shown above the gap. */
   WriteHanzi: 'write_hanzi',
+  /** Hear a passage, then answer one or more questions on it. */
+  ListenPassage: 'listen_passage',
+  /** Read a passage, then answer one or more ★ questions on it. */
+  ReadPassage: 'read_passage',
+  /** Look at a picture and write a sentence with the given word. */
+  WriteSentence: 'write_sentence',
 } as const;
 export type PartKind = (typeof PartKind)[keyof typeof PartKind];
 
@@ -47,8 +53,20 @@ export type PartKind = (typeof PartKind)[keyof typeof PartKind];
 export const SectionKind = { Listening: 'listening', Reading: 'reading', Writing: 'writing' } as const;
 export type SectionKind = (typeof SectionKind)[keyof typeof SectionKind];
 
-/** Pick is a three-option question whose answer is the index of the right option. */
-type Pick<Prompt, Option> = { prompt: Prompt; options: readonly [Option, Option, Option]; answer: number };
+/** Pick is a multiple-choice question (three or four options, per the spec) answered with the right option's index. */
+type Pick<Prompt, Option> = { prompt: Prompt; options: readonly Option[]; answer: number };
+
+/** Later is an example the paper prints in the middle of a part, before item `before` (三级 16–20 题、四级 8–14 题). */
+type Later<T> = { before: number; example: T };
+
+/** Ask is one question on a passage: its 问/★ line, options and answer. */
+export type Ask = { ask: Line; options: readonly Line[]; answer: number };
+
+/** Passage is a heard or read text followed by its questions; a one-question passage is an ordinary item. */
+export type Passage<Body> = { body: Body; asks: readonly Ask[] };
+
+/** Prompted is a picture-and-word sentence task with its reference answer (参考答案). */
+export type Prompted = { word: WordId; picture: WordId; reference: Line };
 
 /** Matched is one question answered with the index of an option on its group's board. */
 type Matched<Prompt> = { prompt: Prompt; answer: number };
@@ -85,19 +103,33 @@ export type Piece = {
 
 /**
  * Part is one numbered part of a section. Each variant carries exactly the
- * data its question type needs, with its official example first.
+ * data its question type needs. `example` is the unnumbered 示例 the paper
+ * prints first; the spec says which parts have one.
  */
 export type Part =
-  | { kind: typeof PartKind.ListenPicture; example: Pick<Heard, WordId>; items: readonly Pick<Heard, WordId>[] }
-  | { kind: typeof PartKind.ListenReply; example: Pick<Heard, Line>; items: readonly Pick<Heard, Line>[] }
+  | { kind: typeof PartKind.ListenPicture; example?: Pick<Heard, WordId>; items: readonly Pick<Heard, WordId>[] }
+  | { kind: typeof PartKind.ListenReply; example?: Pick<Heard, Line>; items: readonly Pick<Heard, Line>[] }
   | { kind: typeof PartKind.ListenMatch; boards: readonly Board<WordId, Heard>[] }
-  | { kind: typeof PartKind.ListenQuestion; example: Pick<Heard, Line>; items: readonly Pick<Heard, Line>[] }
+  | {
+      kind: typeof PartKind.ListenQuestion;
+      example?: Pick<Heard, Line>;
+      later?: Later<Pick<Heard, Line>>;
+      items: readonly Pick<Heard, Line>[];
+    }
   | { kind: typeof PartKind.ReadMatchPicture; boards: readonly Board<WordId, Line>[] }
   | { kind: typeof PartKind.ReadMatchReply; boards: readonly Board<Line, Line>[] }
   | { kind: typeof PartKind.FillBlank; boards: readonly Board<WordId, Line>[] }
-  | { kind: typeof PartKind.ReadQuestion; example: Pick<Read, Line>; items: readonly Pick<Read, Line>[] }
+  | { kind: typeof PartKind.ReadQuestion; example?: Pick<Read, Line>; items: readonly Pick<Read, Line>[] }
   | { kind: typeof PartKind.Component; boards: readonly Board<string, Piece>[] }
-  | { kind: typeof PartKind.WriteHanzi; example: Line; items: readonly Line[] };
+  | { kind: typeof PartKind.WriteHanzi; example?: Line; items: readonly Line[] }
+  | {
+      kind: typeof PartKind.ListenPassage;
+      example?: Passage<Talk>;
+      later?: Later<Passage<Talk>>;
+      items: readonly Passage<Talk>[];
+    }
+  | { kind: typeof PartKind.ReadPassage; example?: Passage<Line>; items: readonly Passage<Line>[] }
+  | { kind: typeof PartKind.WriteSentence; example?: Prompted; items: readonly Prompted[] };
 
 /** Section is one timed section of a paper. */
 export type Section = { kind: SectionKind; parts: readonly Part[] };
