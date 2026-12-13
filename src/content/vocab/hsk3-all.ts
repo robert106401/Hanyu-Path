@@ -502,7 +502,7 @@ export const HSK3_ALL_WORDS = {
   做客: { hanzi: '做客', pinyin: 'zuò kè', level: 3, gloss: { en: 'to be a guest', id: 'bertamu' } },
   长_zhang: { hanzi: '长', pinyin: 'zhǎng', level: 3, gloss: { en: 'to grow; to look (长得)', id: 'tumbuh; berwajah (长得)' } },
   站_stand: { hanzi: '站', pinyin: 'zhàn', level: 3, gloss: { en: 'to stand', id: 'berdiri' } },
-  只_zhi: { hanzi: '只', pinyin: 'zhī', level: 3, gloss: { en: '(measure word for animals and one of a pair)', id: '(kata satuan binatang dan satu dari sepasang)' } },
+  只_zhi: { hanzi: '只', pinyin: 'zhǐ', level: 3, gloss: { en: 'only; just (on its own, as in 只想)', id: 'hanya; cuma (berdiri sendiri, spt. 只想)' } },
   得_get: { hanzi: '得', pinyin: 'dé', level: 3, gloss: { en: 'to get; to obtain', id: 'mendapat; memperoleh' } },
   得_dei: { hanzi: '得', pinyin: 'děi', level: 3, gloss: { en: 'must; to have to', id: 'harus' } },
   会_meeting: { hanzi: '会', pinyin: 'huì', level: 3, gloss: { en: 'meeting; gathering', id: 'rapat; pertemuan' } },

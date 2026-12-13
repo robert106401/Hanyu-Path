@@ -1,0 +1,32 @@
+import type { WordEntry } from '../types';
+
+/** HSK3_U5_WORDS is the vocabulary of HSK 3 unit 5 (chores and family); every word is 2025 level 3. */
+export const HSK3_U5_WORDS = {
+  打扫: { hanzi: '打扫', pinyin: 'dǎsǎo', level: 3, gloss: { en: 'to clean (a room)', id: 'membersihkan' } },
+  扫: { hanzi: '扫', pinyin: 'sǎo', level: 3, gloss: { en: 'to sweep', id: 'menyapu' } },
+  干净: { hanzi: '干净', pinyin: 'gānjìng', level: 3, gloss: { en: 'clean', id: 'bersih' } },
+  脏: { hanzi: '脏', pinyin: 'zāng', level: 3, gloss: { en: 'dirty', id: 'kotor' } },
+  洗衣机: { hanzi: '洗衣机', pinyin: 'xǐyījī', level: 3, gloss: { en: 'washing machine', id: 'mesin cuci' } },
+  放: { hanzi: '放', pinyin: 'fàng', level: 3, gloss: { en: 'to put; to place', id: 'menaruh; meletakkan' } },
+  把: { hanzi: '把', pinyin: 'bǎ', level: 3, gloss: { en: '(puts the object before the verb)', id: '(menaruh objek sebelum kata kerja)' } },
+  刷: { hanzi: '刷', pinyin: 'shuā', level: 3, gloss: { en: 'to brush; to scrub', id: 'menyikat' } },
+  牙刷: { hanzi: '牙刷', pinyin: 'yáshuā', level: 3, gloss: { en: 'toothbrush', id: 'sikat gigi' } },
+  洗澡: { hanzi: '洗澡', pinyin: 'xǐ zǎo', level: 3, gloss: { en: 'to have a bath or shower', id: 'mandi' } },
+  大人: { hanzi: '大人', pinyin: 'dàren', level: 3, gloss: { en: 'grown-up', id: 'orang dewasa' } },
+  平时: { hanzi: '平时', pinyin: 'píngshí', level: 3, gloss: { en: 'usually; normally', id: 'biasanya' } },
+  常常: { hanzi: '常常', pinyin: 'chángcháng', level: 3, gloss: { en: 'often', id: 'sering' } },
+  总是: { hanzi: '总是', pinyin: 'zǒngshì', level: 3, gloss: { en: 'always', id: 'selalu' } },
+  总: { hanzi: '总', pinyin: 'zǒng', level: 3, gloss: { en: 'always (short form); 总不 = never', id: 'selalu (bentuk pendek); 总不 = tidak pernah' } },
+  放学: { hanzi: '放学', pinyin: 'fàng xué', level: 3, gloss: { en: 'to finish school for the day', id: 'pulang sekolah' } },
+  哭: { hanzi: '哭', pinyin: 'kū', level: 3, gloss: { en: 'to cry', id: 'menangis' } },
+  叔叔: { hanzi: '叔叔', pinyin: 'shūshu', level: 3, gloss: { en: 'uncle', id: 'paman; om' } },
+  结婚: { hanzi: '结婚', pinyin: 'jié hūn', level: 3, gloss: { en: 'to get married', id: 'menikah' } },
+  爱人: { hanzi: '爱人', pinyin: 'àiren', level: 3, gloss: { en: 'husband or wife', id: 'suami atau istri' } },
+  夫妻: { hanzi: '夫妻', pinyin: 'fūqī', level: 3, gloss: { en: 'married couple', id: 'suami istri' } },
+  姐妹: { hanzi: '姐妹', pinyin: 'jiěmèi', level: 3, gloss: { en: 'sisters', id: 'saudara perempuan' } },
+  关心: { hanzi: '关心', pinyin: 'guānxīn', level: 3, gloss: { en: 'to care about', id: 'peduli; memperhatikan' } },
+  照顾: { hanzi: '照顾', pinyin: 'zhàogù', level: 3, gloss: { en: 'to look after', id: 'merawat; menjaga' } },
+  关系: { hanzi: '关系', pinyin: 'guānxi', level: 3, gloss: { en: 'relationship', id: 'hubungan' } },
+  懂得: { hanzi: '懂得', pinyin: 'dǒngde', level: 3, gloss: { en: 'to know (how to); to understand', id: 'tahu (cara); memahami' } },
+  生气: { hanzi: '生气', pinyin: 'shēng qì', level: 3, gloss: { en: 'angry', id: 'marah' } },
+} as const satisfies Record<string, WordEntry>;

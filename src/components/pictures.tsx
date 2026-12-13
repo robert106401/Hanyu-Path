@@ -26,10 +26,32 @@ import { HSK2_U10_SCENES } from './scenes/hsk2-u10';
 import { HSK2_U11_SCENES } from './scenes/hsk2-u11';
 import { HSK2_U12_SCENES } from './scenes/hsk2-u12';
 import { HSK2_U13_SCENES } from './scenes/hsk2-u13';
+import { HSK4_U22_SCENES } from './scenes/hsk4-u22';
+import { HSK4_U25_SCENES } from './scenes/hsk4-u25';
 import { HSK3_U16_SCENES } from './scenes/hsk3-u16';
 import { HSK3_U19_SCENES } from './scenes/hsk3-u19';
 import { HSK3_U20_SCENES } from './scenes/hsk3-u20';
 import { HSK3_U21_SCENES } from './scenes/hsk3-u21';
+import { HSK3_U17_SCENES } from './scenes/hsk3-u17';
+import { HSK3_U4_SCENES } from './scenes/hsk3-u4';
+import { HSK3_U5_SCENES } from './scenes/hsk3-u5';
+import { HSK3_U7_SCENES } from './scenes/hsk3-u7';
+import { HSK3_U1_SCENES } from './scenes/hsk3-u1';
+import { HSK3_U10_SCENES } from './scenes/hsk3-u10';
+import { HSK4_U13_SCENES } from './scenes/hsk4-u13';
+import { HSK4_U1_SCENES } from './scenes/hsk4-u1';
+import { HSK4_U37_SCENES } from './scenes/hsk4-u37';
+import { HSK3_U8_SCENES } from './scenes/hsk3-u8';
+import { HSK3_U18_SCENES } from './scenes/hsk3-u18';
+import { HSK4_U33_SCENES } from './scenes/hsk4-u33';
+import { HSK4_U21_SCENES } from './scenes/hsk4-u21';
+import { HSK3_U13_SCENES } from './scenes/hsk3-u13';
+import { HSK3_U14_SCENES } from './scenes/hsk3-u14';
+import { HSK3_U15_SCENES } from './scenes/hsk3-u15';
+import { HSK4_U34_SCENES } from './scenes/hsk4-u34';
+import { HSK4_U35_SCENES } from './scenes/hsk4-u35';
+import { HSK3_U9_SCENES } from './scenes/hsk3-u9';
+import { HSK4_U38_SCENES } from './scenes/hsk4-u38';
 
 /**
  * SCENES holds one illustration per word, drawn in a 160×120 box. Each unit
@@ -63,10 +85,32 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...HSK2_U11_SCENES,
   ...HSK2_U12_SCENES,
   ...HSK2_U13_SCENES,
+  ...HSK4_U22_SCENES,
+  ...HSK4_U25_SCENES,
   ...HSK3_U16_SCENES,
   ...HSK3_U19_SCENES,
   ...HSK3_U20_SCENES,
   ...HSK3_U21_SCENES,
+  ...HSK3_U17_SCENES,
+  ...HSK3_U4_SCENES,
+  ...HSK3_U5_SCENES,
+  ...HSK3_U7_SCENES,
+  ...HSK3_U1_SCENES,
+  ...HSK3_U10_SCENES,
+  ...HSK4_U13_SCENES,
+  ...HSK4_U1_SCENES,
+  ...HSK4_U37_SCENES,
+  ...HSK3_U8_SCENES,
+  ...HSK3_U18_SCENES,
+  ...HSK4_U33_SCENES,
+  ...HSK4_U21_SCENES,
+  ...HSK3_U13_SCENES,
+  ...HSK3_U14_SCENES,
+  ...HSK3_U15_SCENES,
+  ...HSK4_U34_SCENES,
+  ...HSK4_U35_SCENES,
+  ...HSK3_U9_SCENES,
+  ...HSK4_U38_SCENES,
 };
 
 /** WordPicture shows the illustration for a word, so every new word is learned with an image. */
