@@ -111,7 +111,7 @@ export function SessionScreen(props: Props) {
   return (
     <View style={styles.screen}>
       <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Close lesson" onPress={props.onExit} style={styles.close}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Close lesson" onPress={props.onExit} style={({ pressed }) => [styles.close, pressed && styles.pressed]}>
           <Svg width={22} height={22} viewBox="0 0 24 24">
             <Path d="M5 5l14 14M19 5L5 19" stroke={COLORS.lockedEdge} strokeWidth={3.2} strokeLinecap="round" />
           </Svg>
@@ -351,7 +351,8 @@ function StatTile(props: { label: string; value: ReactNode; color: string; edge:
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
   header: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 16, paddingVertical: 10 },
-  close: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  close: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  pressed: { opacity: 0.6, backgroundColor: UI.locked },
   track: { flex: 1, height: 18, borderRadius: 9, backgroundColor: UI.locked, overflow: 'hidden' },
   fill: { height: '100%', backgroundColor: COLORS.jade, borderRadius: 9 },
   shine: { position: 'absolute', top: 4, left: 8, right: 8, height: 4, borderRadius: 2, backgroundColor: '#ffffff55' },
@@ -359,6 +360,15 @@ const styles = StyleSheet.create({
   heartCount: { color: UI.primary, fontWeight: '900', fontSize: 19 },
   body: { flex: 1 },
   feedback: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    shadowColor: '#000',
+    shadowOpacity: 0.08,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: -4 },
+    elevation: 8,
     paddingHorizontal: 20,
     paddingTop: 16,
     paddingBottom: 18,
@@ -374,7 +384,7 @@ const styles = StyleSheet.create({
   comboText: { fontSize: 15, fontWeight: '900', color: COLORS.flame },
   reaction: { marginVertical: -12 },
   end: { alignItems: 'center', justifyContent: 'center', padding: 24, gap: 18 },
-  endTitle: { fontSize: 30, fontWeight: '900', textAlign: 'center', color: COLORS.goldEdge },
+  endTitle: { fontSize: 30, fontWeight: '900', textAlign: 'center', color: UI.goldInk },
   endHint: { fontSize: 17, color: UI.muted, textAlign: 'center', fontWeight: '700' },
   endButtons: { alignSelf: 'stretch', gap: 12, marginTop: 8 },
   results: { alignItems: 'center', paddingHorizontal: 20, paddingTop: 20, paddingBottom: 24, gap: 14 },
@@ -423,7 +433,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
   },
-  perfectText: { fontWeight: '900', color: COLORS.goldEdge, fontSize: 15 },
+  perfectText: { fontWeight: '900', color: UI.goldInk, fontSize: 15 },
   review: { alignSelf: 'stretch', gap: 10, marginTop: 4 },
   reviewTitle: { fontSize: 18, fontWeight: '900' },
   reviewNote: { fontSize: 13, color: UI.muted, fontWeight: '700', textAlign: 'center' },

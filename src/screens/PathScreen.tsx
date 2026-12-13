@@ -145,7 +145,13 @@ export function PathScreen(props: Props) {
     if (l.done || l.viewport === undefined || l.unitY === undefined || l.pathY === undefined) return;
     l.done = true;
     const stopY = l.unitY + l.pathY + currentRow * ROW + NODE_CENTER;
-    scrollRef.current?.scrollTo({ y: Math.max(0, stopY - l.viewport / 2), animated: false });
+    // Centre the stop, but never leave the unit's banner half cut off at the top: when the
+    // banner and the stop (with its title) fit on screen together, start at the banner instead.
+    const centred = stopY - l.viewport / 2;
+    const bannerTop = l.unitY - 12;
+    const fitsWithBanner = stopY + ROW / 2 - bannerTop <= l.viewport;
+    const y = fitsWithBanner ? Math.min(centred, bannerTop) : centred;
+    scrollRef.current?.scrollTo({ y: Math.max(0, y), animated: false });
   };
   const measuredY = (e: LayoutChangeEvent) => e.nativeEvent.layout.y;
 
@@ -171,7 +177,7 @@ export function PathScreen(props: Props) {
           </View>
           <View style={styles.stat}>
             <Coin size={24} />
-            <Text style={[styles.statText, { color: COLORS.goldEdge }]}>{xp}</Text>
+            <Text style={[styles.statText, { color: UI.goldInk }]}>{xp}</Text>
           </View>
         </View>
       </View>
@@ -548,7 +554,7 @@ const styles = StyleSheet.create({
   },
   startTip: {
     position: 'absolute',
-    top: -10,
+    top: -2,
     zIndex: 2,
     backgroundColor: UI.surface,
     borderWidth: 2,

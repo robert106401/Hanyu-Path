@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import { ExerciseLayout } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
-import { Button, Press3D, Title } from '../components/ui';
+import { Button, Press3D } from '../components/ui';
 import { shuffled } from '../content/sentence';
 import { COLORS, UI, FONT } from '../theme';
 
@@ -52,8 +52,10 @@ export function ChoiceExercise(props: Props) {
   };
 
   return (
-    <ExerciseLayout footer={!props.graded && <Button label={props.checkLabel} disabled={picked === null} onPress={check} />}>
-      <Title>{props.title}</Title>
+    <ExerciseLayout
+      title={props.title}
+      footer={<Button label={props.checkLabel} disabled={picked === null || props.graded} onPress={check} />}
+    >
       {props.prompt && <View style={styles.prompt}>{props.prompt}</View>}
       <Animated.View style={[hanzi ? styles.grid : styles.list, shakeStyle]}>
         {order.map((c, i) => {

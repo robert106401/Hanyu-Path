@@ -44,7 +44,7 @@ export function TabBar(props: {
             accessibilityState={{ selected: on }}
             accessibilityLabel={label(props.locale, tab)}
             onPress={() => props.onChange(tab)}
-            style={styles.item}
+            style={({ pressed }) => [styles.item, pressed && styles.pressed]}
           >
             <View style={[styles.iconWrap, on && styles.iconOn]}>
               <TabIcon tab={tab} on={on} />
@@ -128,6 +128,7 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   item: { flex: 1, alignItems: 'center', gap: 2, minHeight: 52 },
+  pressed: { opacity: 0.7, transform: [{ scale: 0.94 }] },
   iconWrap: { width: 52, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   iconOn: { backgroundColor: UI.primarySoft, borderWidth: 2, borderColor: UI.primaryLine },
   label: { fontSize: 11, fontWeight: '800', color: UI.muted },

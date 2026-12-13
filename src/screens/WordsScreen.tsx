@@ -1,9 +1,9 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { speakChinese } from '../audio';
 import { WordPicture } from '../components/pictures';
 import { Text } from '../components/Text';
 import { Panda } from '../components/characters';
-import { Button, Press3D } from '../components/ui';
+import { Button, Press3D, ScreenHeader } from '../components/ui';
 import { COURSE } from '../content/course';
 import type { Locale } from '../content/types';
 import { getWord } from '../content/words';
@@ -23,15 +23,23 @@ export function WordsScreen(props: { completed: readonly string[]; deck: Deck; l
   const total = lessons.flatMap((l) => l.teaches).length;
   const now = new Date();
   const due = dueWords(props.deck, now).length;
+  // Three equal columns on a phone (four on wider screens), so a short last row keeps the same card size.
+  const width = Math.min(useWindowDimensions().width, 640) - CONTENT_PAD * 2;
+  const columns = width >= 480 ? 4 : 3;
+  const cell = { width: (width - GRID_GAP * (columns - 1)) / columns };
 
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
-        <Text style={styles.title}>{t(locale, 'tabWords')}</Text>
-        <Text style={styles.count}>
-          {learned} / {total}
-        </Text>
-      </View>
+      <ScreenHeader
+        title={t(locale, 'tabWords')}
+        right={
+          <View style={styles.countPill}>
+            <Text style={styles.count}>
+              {learned} / {total}
+            </Text>
+          </View>
+        }
+      />
       <ScrollView style={styles.body} contentContainerStyle={styles.content}>
         {learned > 0 && (
           <View style={[styles.review, due === 0 && styles.reviewDone]}>
@@ -59,7 +67,7 @@ export function WordsScreen(props: { completed: readonly string[]; deck: Deck; l
                       onPress={() => speakChinese(w.hanzi)}
                       bg={UI.surface}
                       edge={UI.line}
-                      style={styles.cell}
+                      style={cell}
                     >
                       <View style={[styles.card, !open && styles.locked]}>
                         <WordPicture word={id} width={92} />
@@ -94,6 +102,9 @@ function DueTag(props: { days: number; locale: Locale }) {
   );
 }
 
+const CONTENT_PAD = 16;
+const GRID_GAP = 10;
+
 const styles = StyleSheet.create({
   review: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: UI.skySoft, borderRadius: 20, padding: 14 },
   reviewDone: { backgroundColor: UI.goodSoft },
@@ -105,23 +116,13 @@ const styles = StyleSheet.create({
   dueText: { fontSize: 11, fontWeight: '900', color: COLORS.jadeEdge },
   dueNowText: { color: '#fff' },
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingVertical: 14,
-    borderBottomWidth: 2,
-    borderBottomColor: UI.line,
-  },
-  title: { fontSize: 22, fontWeight: '900' },
-  count: { fontSize: 16, fontWeight: '900', color: COLORS.goldEdge },
+  countPill: { backgroundColor: UI.goldSoft, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4 },
+  count: { fontSize: 15, fontWeight: '900', color: UI.goldInk },
   body: { flex: 1 },
-  content: { padding: 16, gap: 20 },
+  content: { padding: CONTENT_PAD, paddingTop: 4, gap: 20 },
   section: { gap: 10 },
   sectionTitle: { fontSize: 16, fontWeight: '900', color: UI.muted },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  cell: { flexBasis: 100, flexGrow: 1, maxWidth: 160 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GRID_GAP },
   card: { alignItems: 'center', paddingVertical: 8, paddingHorizontal: 4 },
   locked: { opacity: 0.35 },
   pinyin: { fontSize: 12, fontWeight: '700', color: UI.muted },

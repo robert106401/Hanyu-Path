@@ -35,13 +35,22 @@ export function ExerciseView(props: Props) {
     case K.NewWord:
       return <NewWordCard word={ex.word} example={ex.example} locale={locale} onAdvance={props.onAdvance} />;
 
-    case K.Grammar:
+    case K.Grammar: {
+      // Titles start with the syllabus reference, e.g. "〔一级 26、47〕 Is it…?"; show it as a quiet tag.
+      const [, ref, heading] = /^(?:〔([^〕]+)〕)?\s*(.*)$/s.exec(ex.card.title[locale]) ?? [];
       return (
         <ExerciseLayout footer={<Button label={t(locale, 'gotIt')} onPress={props.onAdvance} />}>
           <View style={styles.grammar}>
             <View style={styles.grammarHead}>
-              <Text style={styles.grammarKicker}>{t(locale, 'grammar')}</Text>
-              <Text style={styles.grammarTitle}>{ex.card.title[locale]}</Text>
+              <View style={styles.grammarKickerRow}>
+                <Text style={styles.grammarKicker}>{t(locale, 'grammar')}</Text>
+                {ref && (
+                  <View style={styles.grammarRef}>
+                    <Text style={styles.grammarRefText}>{ref}</Text>
+                  </View>
+                )}
+              </View>
+              <Text style={styles.grammarTitle}>{heading}</Text>
             </View>
             <View style={styles.grammarBody}>
               <View style={styles.pattern}>
@@ -57,6 +66,7 @@ export function ExerciseView(props: Props) {
           </View>
         </ExerciseLayout>
       );
+    }
 
     case K.ChooseMeaning: {
       const w = getWord(ex.word);
@@ -255,8 +265,11 @@ const styles = StyleSheet.create({
   cardButtons: { flexDirection: 'row', gap: 14, alignItems: 'flex-end' },
   grammar: { borderRadius: 24, borderWidth: 2, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
   grammarHead: { backgroundColor: COLORS.sky, padding: 18, gap: 4 },
+  grammarKickerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   grammarKicker: { color: '#DDF0FF', fontSize: 13, fontWeight: '900', letterSpacing: 1, textTransform: 'uppercase' },
-  grammarTitle: { color: '#fff', fontSize: 24, fontWeight: '900' },
+  grammarRef: { backgroundColor: '#ffffff2e', borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
+  grammarRefText: { color: '#fff', fontFamily: FONT.hanzi, fontSize: 12, fontWeight: '700' },
+  grammarTitle: { color: '#fff', fontSize: 23, lineHeight: 30, fontWeight: '900' },
   grammarBody: { padding: 18, gap: 16 },
   pattern: { backgroundColor: UI.skySoft, borderRadius: 14, paddingVertical: 12, alignItems: 'center' },
   patternText: { fontFamily: FONT.hanzi, fontSize: 24, fontWeight: '800', color: COLORS.skyEdge },

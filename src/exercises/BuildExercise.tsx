@@ -4,7 +4,7 @@ import Animated, { LinearTransition, ZoomIn } from 'react-native-reanimated';
 import { Avatar } from '../components/characters';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
-import { Button, Press3D, SpeechBubble, Title } from '../components/ui';
+import { Button, Press3D, SpeechBubble } from '../components/ui';
 import { isWordToken, shuffled } from '../content/sentence';
 import { Character, type Locale, type Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
@@ -41,9 +41,9 @@ export function BuildExercise(props: Props) {
 
   return (
     <ExerciseLayout
-      footer={!props.graded && <Button label={t(props.locale, 'check')} disabled={placed.length === 0} onPress={check} />}
+      title={t(props.locale, 'build')}
+      footer={<Button label={t(props.locale, 'check')} disabled={placed.length === 0 || props.graded} onPress={check} />}
     >
-      <Title>{t(props.locale, 'build')}</Title>
       <View style={styles.speaker}>
         <Avatar who={Character.Rina} size={useCompact() ? 72 : 92} />
         <SpeechBubble>

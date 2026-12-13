@@ -2,7 +2,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { levelTint, themeOf } from '../components/levelTheme';
 import { Text } from '../components/Text';
-import { Press3D } from '../components/ui';
+import { Press3D, ScreenHeader } from '../components/ui';
 import { COURSE } from '../content/course';
 import { Locale, type HskLevel } from '../content/types';
 import { hasExams, papersOf } from '../exam/papers';
@@ -27,9 +27,8 @@ type Props = { locale: Locale; exams: Progress['exams']; onStart: (paper: ExamPa
 export function ExamsScreen(props: Props) {
   return (
     <View style={styles.screen}>
+      <ScreenHeader title={et(props.locale, 'mockExams')} subtitle={et(props.locale, 'mockExamsHint')} />
       <ScrollView contentContainerStyle={styles.body}>
-        <Text style={styles.title}>{et(props.locale, 'mockExams')}</Text>
-        <Text style={styles.hint}>{et(props.locale, 'mockExamsHint')}</Text>
         {LEVELS.map((level) => (
           <LevelExams key={level} level={level} locale={props.locale} exams={props.exams} onStart={props.onStart} />
         ))}
@@ -120,9 +119,7 @@ function Trophy() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  body: { padding: 16, gap: 14, paddingBottom: 40 },
-  title: { fontSize: 26, fontWeight: '900', color: UI.ink },
-  hint: { fontSize: 14, color: UI.muted, lineHeight: 20, marginTop: -6 },
+  body: { padding: 16, paddingTop: 4, gap: 14, paddingBottom: 40 },
   level: { borderRadius: 20, borderWidth: 2, padding: 14, gap: 10 },
   levelName: { fontSize: 22, fontWeight: '900' },
   soon: { fontSize: 14, fontWeight: '700', color: UI.muted },
@@ -134,7 +131,7 @@ const styles = StyleSheet.create({
   start: { color: '#fff', fontWeight: '900', fontSize: 15, paddingHorizontal: 18, paddingVertical: 10 },
   history: { gap: 6 },
   best: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  bestText: { fontSize: 15, fontWeight: '900', color: COLORS.goldEdge },
+  bestText: { fontSize: 15, fontWeight: '900', color: UI.goldInk },
   recent: { flexDirection: 'row', gap: 8 },
   chip: { backgroundColor: UI.goldSoft, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4, alignItems: 'center' },
   chipScore: { fontSize: 15, fontWeight: '900', color: UI.ink, fontFamily: FONT.ui },
