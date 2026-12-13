@@ -72,7 +72,7 @@ export const HSK1_UNIT5: Unit = {
     {
       id: 'hsk1-u5-l2',
       title: { en: 'What do you like?', id: 'Kamu suka apa?' },
-      teaches: ['喜欢', '菜', '苹果', '想'],
+      teaches: ['喜欢', '菜', '水果', '想'],
       exercises: [
         { kind: K.NewWord, word: '喜欢', example: say(['我', '喜欢', '茶', '。'], 'I like tea.', 'Saya suka teh.') },
         {
@@ -80,7 +80,7 @@ export const HSK1_UNIT5: Unit = {
           word: '菜',
           example: say(['我', '喜欢', '中国', '菜', '。'], 'I like Chinese food.', 'Saya suka masakan Tiongkok.'),
         },
-        { kind: K.NewWord, word: '苹果' },
+        { kind: K.NewWord, word: '水果' },
         {
           kind: K.Grammar,
           card: {
@@ -91,7 +91,7 @@ export const HSK1_UNIT5: Unit = {
               id: 'Letakkan yang kamu sukai langsung setelah 喜欢. Bisa berupa benda (喜欢茶) atau kegiatan (喜欢喝茶). Katakan 不喜欢 untuk "tidak suka".',
             },
             examples: [
-              say(['我', '喜欢', '苹果', '。'], 'I like apples.', 'Saya suka apel.'),
+              say(['我', '喜欢', '水果', '。'], 'I like fruit.', 'Saya suka buah.'),
               say(['她', '喜欢', '喝', '茶', '。'], 'She likes drinking tea.', 'Dia suka minum teh.'),
               say(['我', '不', '喜欢', '吃', '米饭', '。'], "I don't like eating rice.", 'Saya tidak suka makan nasi.'),
             ],
@@ -106,7 +106,7 @@ export const HSK1_UNIT5: Unit = {
           ),
           distractors: ['是', '喝'],
         },
-        { kind: K.Listen, word: '苹果', options: ['苹果', '朋友', '米饭'] },
+        { kind: K.Listen, word: '水果', options: ['水果', '朋友', '米饭'] },
         {
           kind: K.NewWord,
           word: '想',
@@ -118,11 +118,11 @@ export const HSK1_UNIT5: Unit = {
             title: { en: '想 + verb: what you would like to do', id: '想 + kata kerja: yang ingin kamu lakukan' },
             pattern: 'who + 想 + verb + thing',
             rule: {
-              en: '想 before a verb means "would like to". It is softer than 要 and very common when you talk about food: 我想吃苹果.',
-              id: '想 sebelum kata kerja berarti "ingin". Lebih halus daripada 要 dan sering dipakai saat membicarakan makanan: 我想吃苹果.',
+              en: '想 before a verb means "would like to". It is softer than 要 and very common when you talk about food: 我想吃水果.',
+              id: '想 sebelum kata kerja berarti "ingin". Lebih halus daripada 要 dan sering dipakai saat membicarakan makanan: 我想吃水果.',
             },
             examples: [
-              say(['我', '想', '吃', '苹果', '。'], 'I would like to eat an apple.', 'Saya ingin makan apel.'),
+              say(['我', '想', '吃', '水果', '。'], 'I would like to eat some fruit.', 'Saya ingin makan buah.'),
               say(['你', '想', '喝', '什么', '？'], 'What would you like to drink?', 'Kamu ingin minum apa?'),
             ],
           },
@@ -150,10 +150,10 @@ export const HSK1_UNIT5: Unit = {
         { kind: K.Tone, word: '想', options: ['xiāng', 'xiáng', 'xiǎng'] },
         {
           kind: K.Speak,
-          sentence: say(['我', '很', '喜欢', '吃', '苹果', '。'], 'I really like eating apples.', 'Saya sangat suka makan apel.'),
+          sentence: say(['我', '很', '喜欢', '吃', '水果', '。'], 'I really like eating fruit.', 'Saya sangat suka makan buah.'),
         },
         { kind: K.Write, word: '想', char: '想' },
-        { kind: K.Match, words: ['喜欢', '菜', '苹果', '想', '茶'] },
+        { kind: K.Match, words: ['喜欢', '菜', '水果', '想', '茶'] },
       ],
     },
     {
@@ -231,7 +231,7 @@ export const HSK1_UNIT5: Unit = {
         {
           kind: K.NewWord,
           word: '买',
-          example: say(['我', '想', '买', '苹果', '。'], 'I want to buy apples.', 'Saya ingin membeli apel.'),
+          example: say(['我', '想', '买', '水果', '。'], 'I want to buy some fruit.', 'Saya ingin membeli buah.'),
         },
         { kind: K.NewWord, word: '钱' },
         { kind: K.NewWord, word: '多少', example: say(['多少', '钱', '？'], 'How much is it?', 'Berapa harganya?') },
@@ -246,7 +246,7 @@ export const HSK1_UNIT5: Unit = {
               id: 'Tanyakan 多少钱？ setelah benda yang kamu inginkan. Jawab dengan angka dan 块, sebutan sehari-hari untuk yuan; 钱 di akhir boleh dihilangkan. Pakai 几 hanya untuk jumlah kecil di bawah sepuluh.',
             },
             examples: [
-              say(['苹果', '多少', '钱', '？'], 'How much are the apples?', 'Apel berapa harganya?'),
+              say(['水果', '多少', '钱', '？'], 'How much is the fruit?', 'Buahnya berapa harganya?'),
               say(['五', '块', '钱', '。'], '5 yuan.', '5 yuan.'),
               say(['一', '杯', '茶', '八', '块', '。'], 'A cup of tea is 8 yuan.', 'Secangkir teh 8 yuan.'),
             ],
@@ -254,7 +254,7 @@ export const HSK1_UNIT5: Unit = {
         },
         {
           kind: K.Build,
-          sentence: say(['苹果', '多少', '钱', '？'], 'How much are the apples?', 'Apel berapa harganya?'),
+          sentence: say(['水果', '多少', '钱', '？'], 'How much is the fruit?', 'Buahnya berapa harganya?'),
           distractors: ['几', '块'],
         },
         { kind: K.Listen, word: '块', options: ['块', '杯', '菜'] },
@@ -276,9 +276,9 @@ export const HSK1_UNIT5: Unit = {
           distractors: ['二', '杯'],
         },
         { kind: K.Tone, word: '买', options: ['māi', 'mái', 'mǎi'] },
-        { kind: K.Speak, sentence: say(['苹果', '多少', '钱', '？'], 'How much are the apples?', 'Apel berapa harganya?') },
+        { kind: K.Speak, sentence: say(['水果', '多少', '钱', '？'], 'How much is the fruit?', 'Buahnya berapa harganya?') },
         { kind: K.Write, word: '买', char: '买' },
-        { kind: K.Match, words: ['买', '多少', '钱', '块', '苹果'] },
+        { kind: K.Match, words: ['买', '多少', '钱', '块', '水果'] },
       ],
     },
     {

@@ -55,9 +55,9 @@ export const HSK1_UNIT4: Unit = {
           kind: K.NewWord,
           word: '口',
           example: say(
-            ['我', '家', '有', '四', '口', '人', '。'],
-            'There are four people in my family.',
-            'Keluarga saya ada empat orang.',
+            ['我', '家', '有', '五', '口', '人', '。'],
+            'There are five people in my family.',
+            'Keluarga saya ada lima orang.',
           ),
         },
         {
@@ -182,11 +182,7 @@ export const HSK1_UNIT4: Unit = {
               id: 'Sebutkan orangnya dulu, lalu letakkan 都 ("semua, keduanya") tepat sebelum kata kerja atau kata sifat. 都 tidak pernah di awal kalimat.',
             },
             examples: [
-              say(
-                ['爸爸', '和', '妈妈', '都', '是', '老师', '。'],
-                'Dad and mum are both teachers.',
-                'Ayah dan ibu sama-sama guru.',
-              ),
+              say(['爸爸', '和', '妈妈', '都', '很', '好', '。'], 'Dad and mum are both well.', 'Ayah dan ibu sama-sama baik.'),
               say(
                 ['我', '姐姐', '和', '弟弟', '都', '很', '高兴', '。'],
                 'My older sister and younger brother are both happy.',
