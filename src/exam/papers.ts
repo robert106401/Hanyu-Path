@@ -3,6 +3,7 @@ import { HSK1_SET2 } from './papers/hsk1-set2';
 import { HSK1_SET3 } from './papers/hsk1-set3';
 import { HSK2_SET1 } from './papers/hsk2-set1';
 import { HSK2_SET2 } from './papers/hsk2-set2';
+import { HSK2_SET3 } from './papers/hsk2-set3';
 import { HSK3_SET1 } from './papers/hsk3-set1';
 import { HSK3_SET2 } from './papers/hsk3-set2';
 import { HSK4_SET1 } from './papers/hsk4-set1';
@@ -16,6 +17,7 @@ export const EXAM_PAPERS: readonly ExamPaper[] = [
   HSK1_SET3,
   HSK2_SET1,
   HSK2_SET2,
+  HSK2_SET3,
   HSK3_SET1,
   HSK3_SET2,
   HSK4_SET1,
