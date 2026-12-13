@@ -1,0 +1,33 @@
+import type { WordEntry } from '../types';
+
+/** HSK4_U20_WORDS is the vocabulary of HSK 4 unit 20 (Views on education); every word is 2025 level 4. */
+export const HSK4_U20_WORDS = {
+  教育: { hanzi: '教育', pinyin: 'jiàoyù', level: 4, gloss: { en: 'to educate; education', id: 'mendidik; pendidikan' } },
+  严格: { hanzi: '严格', pinyin: 'yángé', level: 4, gloss: { en: 'strict', id: 'ketat; tegas' } },
+  允许: { hanzi: '允许', pinyin: 'yǔnxǔ', level: 4, gloss: { en: 'to allow', id: 'mengizinkan' } },
+  规定: { hanzi: '规定', pinyin: 'guīdìng', level: 4, gloss: { en: 'to stipulate; rule', id: 'menetapkan; aturan' } },
+  耐心: { hanzi: '耐心', pinyin: 'nàixīn', level: 4, gloss: { en: 'patient; patience', id: 'sabar; kesabaran' } },
+  态度: { hanzi: '态度', pinyin: 'tàidu', level: 4, gloss: { en: 'attitude', id: 'sikap' } },
+  好处: { hanzi: '好处', pinyin: 'hǎochu', level: 4, gloss: { en: 'benefit; advantage', id: 'manfaat; keuntungan' } },
+  坏处: { hanzi: '坏处', pinyin: 'huàichu', level: 4, gloss: { en: 'harm; disadvantage', id: 'kerugian; dampak buruk' } },
+  优点: { hanzi: '优点', pinyin: 'yōudiǎn', level: 4, gloss: { en: 'strong point; merit', id: 'kelebihan' } },
+  缺点: { hanzi: '缺点', pinyin: 'quēdiǎn', level: 4, gloss: { en: 'weak point; shortcoming', id: 'kekurangan' } },
+  性格: { hanzi: '性格', pinyin: 'xìnggé', level: 4, gloss: { en: 'personality', id: 'kepribadian; watak' } },
+  方面: { hanzi: '方面', pinyin: 'fāngmiàn', level: 4, gloss: { en: 'aspect; side', id: 'segi; bidang' } },
+  诚实: { hanzi: '诚实', pinyin: 'chéngshí', level: 4, gloss: { en: 'honest', id: 'jujur' } },
+  勇敢: { hanzi: '勇敢', pinyin: 'yǒnggǎn', level: 4, gloss: { en: 'brave', id: 'berani' } },
+  礼貌: { hanzi: '礼貌', pinyin: 'lǐmào', level: 4, gloss: { en: 'polite; manners', id: 'sopan; sopan santun' } },
+  尊重: { hanzi: '尊重', pinyin: 'zūnzhòng', level: 4, gloss: { en: 'to respect', id: 'menghormati' } },
+  责任: { hanzi: '责任', pinyin: 'zérèn', level: 4, gloss: { en: 'responsibility', id: 'tanggung jawab' } },
+  理解: { hanzi: '理解', pinyin: 'lǐjiě', level: 4, gloss: { en: 'to understand (someone)', id: 'memahami; mengerti' } },
+  看法: { hanzi: '看法', pinyin: 'kànfǎ', level: 4, gloss: { en: 'view; opinion', id: 'pandangan; pendapat' } },
+  意见: { hanzi: '意见', pinyin: 'yìjiàn', level: 4, gloss: { en: 'suggestion; objection', id: 'saran; keberatan' } },
+  交流: { hanzi: '交流', pinyin: 'jiāoliú', level: 4, gloss: { en: 'to communicate; to exchange', id: 'berkomunikasi; bertukar' } },
+  反对: { hanzi: '反对', pinyin: 'fǎnduì', level: 4, gloss: { en: 'to oppose', id: 'menentang; tidak setuju' } },
+  相反: { hanzi: '相反', pinyin: 'xiāngfǎn', level: 4, gloss: { en: 'opposite; on the contrary', id: 'berlawanan; sebaliknya' } },
+  对于: { hanzi: '对于', pinyin: 'duìyú', level: 4, gloss: { en: 'regarding; as for', id: 'mengenai; terhadap' } },
+  与: { hanzi: '与', pinyin: 'yǔ', level: 4, gloss: { en: 'with (formal)', id: 'dengan (formal)' } },
+  同样: { hanzi: '同样', pinyin: 'tóngyàng', level: 4, gloss: { en: 'likewise; equally', id: 'demikian juga; sama-sama' } },
+  相同: { hanzi: '相同', pinyin: 'xiāngtóng', level: 4, gloss: { en: 'identical; the same', id: 'sama; identik' } },
+  脾气: { hanzi: '脾气', pinyin: 'píqi', level: 4, gloss: { en: 'temper', id: 'temperamen; watak' } },
+} as const satisfies Record<string, WordEntry>;
