@@ -11,6 +11,8 @@
 
 样题 PDF 原件副本在项目文件 `mock-exams/` 里。
 
+HSK 4 的对照表、写作题作答和计分方式见 [mock-exams-hsk4.md](mock-exams-hsk4.md)。
+
 ## HSK 1（新版）
 
 | 部分 | 官方题型（样题） | 官方题号/题量 | 本 App | 一致 |

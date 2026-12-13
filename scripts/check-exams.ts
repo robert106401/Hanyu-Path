@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { getWord, WORDS, type WordId } from '../src/content/words';
-import { BLANK, paperQuestions, PUNCT, textOf, tokensOf, TURN, turnsOf, wordOfToken, WRITE_MARK } from '../src/exam/paper';
+import { BLANK, hanziCount, paperQuestions, PUNCT, textOf, tokensOf, TURN, turnsOf, wordOfToken, WRITE_MARK } from '../src/exam/paper';
 import { EXAM_PAPERS } from '../src/exam/papers';
 import { EXAM_SPECS, type PartSpec } from '../src/exam/spec';
 import { PartKind, type Ask, type Board, type ExamPaper, type Line, type Part } from '../src/exam/types';
@@ -66,6 +66,16 @@ const ABOVE_LEVEL: [number, string, RegExp][] = [
   [4, '五级 428 啦、嘛', /啦|嘛/],
   [4, '五级 434/435 算了、得了', /算了|(?<![吃记觉懂认])得了[。！，]/],
   [4, '五级 432 好不容易', /好不容易/],
+  [4, '五级 385 动词/形容词+得+动词短语', /得(跳|哭|笑|走不|睡不|说不出|吃不下|不知道)/],
+  [4, '五级 389 动词+有+宾语', /(写|挂|刻|印|贴)有/],
+  [4, '五级 390 把+宾语+一+动词', /把[^，。？！]{1,4}一(关|拉|推|放|拍|扔)[，。！]/],
+  [4, '五级 394 被/叫/让+宾语+给+动词', /[被叫让][^，。？！]{1,4}给(弄|拿|吃|喝|用|搬|打|偷|借)/],
+  [4, '五级 408 不……不……', /不\S不(知道|行|安全|明白)/],
+  [4, '七-九级 525 得要命/要死', /得要命|得要死/],
+  [4, '七-九级 526 X都不/没X', /(\S)都[不没]\1/],
+  [4, '七-九级 530 别提多……了', /别提/],
+  [4, '七-九级 573/575 别说……都、更不用说', /别说[^话]|更不用说/],
+  [4, '七-九级 547 罢了、而已', /罢了|而已/],
 ];
 
 /** checkShapes flags above-level grammar shapes in a line's text. */
@@ -102,6 +112,9 @@ function checkAsk(paper: ExamPaper, where: string, ask: Ask, count: number) {
   checkPick(where, ask.options, ask.answer, count);
   ask.options.forEach((o) => checkLine(paper, where, o));
 }
+
+/** ESSAY_CHARS is the least essay length the sample asks for (四级 70 题：不少于 80 字). */
+const ESSAY_CHARS: Record<number, number> = { 4: 80 };
 
 /** checkPicture requires a drawing for every picture option. */
 function checkPicture(where: string, word: WordId) {
@@ -167,6 +180,25 @@ function checkPart(paper: ExamPaper, where: string, part: Part, spec: PartSpec) 
         if (!tokensOf(it.reference).includes(it.word)) fail(where, `reference "${it.reference}" does not use ${it.word}`);
       }
       return;
+    case PartKind.Cloze:
+      for (const text of part.items) {
+        checkLine(paper, where, text.body);
+        text.options.forEach((o) => checkLine(paper, where, o));
+        const gaps = tokensOf(text.body).filter((t) => t === BLANK).length;
+        if (gaps !== text.options.length || gaps !== text.answers.length)
+          fail(where, `${gaps} gaps, ${text.options.length} options, ${text.answers.length} answers: the sample gives one option per gap`);
+        if ([...text.answers].sort().join() !== text.options.map((_, i) => i).join()) fail(where, `answers ${text.answers.join(',')} must use every option once`);
+      }
+      return;
+    case PartKind.WriteEssay:
+      for (const essay of part.items) {
+        checkLine(paper, where, essay.topic);
+        checkLine(paper, where, essay.reference);
+        if (essay.minChars !== ESSAY_CHARS[paper.level]) fail(where, `essay asks for ${essay.minChars} characters, official is ${ESSAY_CHARS[paper.level]}`);
+        const length = hanziCount(textOf(essay.reference));
+        if (length < essay.minChars) fail(where, `reference essay has ${length} characters, fewer than ${essay.minChars}`);
+      }
+      return;
     case PartKind.ListenMatch:
       for (const b of part.boards) {
         b.options.forEach((o) => checkPicture(where, o));
@@ -221,11 +253,11 @@ function checkPart(paper: ExamPaper, where: string, part: Part, spec: PartSpec) 
 function checkExamples(where: string, part: Part, spec: PartSpec) {
   const wanted = spec.example ?? true;
   if ('boards' in part) return;
-  if (Boolean(part.example) !== wanted) fail(where, wanted ? 'needs its 示例' : 'the official paper prints no 示例 here');
+  if (Boolean('example' in part && part.example) !== wanted) fail(where, wanted ? 'needs its 示例' : 'the official paper prints no 示例 here');
   const later = 'later' in part ? part.later : undefined;
   if (later?.before !== spec.laterExample) fail(where, `second 示例 before item ${later?.before}, official is before ${spec.laterExample}`);
   if (spec.passages && 'items' in part) {
-    const shape = part.items.map((p) => ('asks' in p ? p.asks.length : 1));
+    const shape = part.items.map((p) => ('asks' in p ? p.asks.length : 'answers' in p ? p.answers.length : 1));
     if (shape.join(',') !== spec.passages.join(',')) fail(where, `passages carry ${shape.join(',')} questions, planned ${spec.passages.join(',')}`);
   }
 }

@@ -6,7 +6,7 @@ import { Text } from '../components/Text';
 import { getWord, type WordId } from '../content/words';
 import type { Locale } from '../content/types';
 import { COLORS, FONT } from '../theme';
-import { boardItem, glyphsOf, heardOf, isCorrect, itemOf, LETTERS, partQuestions, turnsOf, type Expected, type Question, type Response } from './paper';
+import { boardItem, glyphsOf, hanziCount, heardOf, isCorrect, itemOf, LETTERS, partQuestions, turnsOf, type Expected, type Question, type Response } from './paper';
 import { et, PART_HINTS, PART_NUMERALS } from './strings';
 import { PartKind, type Ask, type Heard, type Line, type Part, type Piece } from './types';
 
@@ -68,7 +68,7 @@ export function PartView(props: PartProps) {
   return (
     <View style={styles.part}>
       <Text style={styles.partTitle}>
-        第{PART_NUMERALS[props.index]}部分（{props.first}-{last} 题）
+        第{PART_NUMERALS[props.index]}部分（{last > props.first ? `${props.first}-${last}` : props.first} 题）
       </Text>
       <Text style={styles.partHint}>{PART_HINTS[part.kind][props.locale]}</Text>
       {'boards' in part
@@ -84,7 +84,7 @@ export function PartView(props: PartProps) {
               </View>
             );
           })
-        : shown.map((q) => <QuestionRow key={q.item} q={q} {...props} />)}
+        : shown.map((q) => <QuestionRow key={`${q.item}-${q.sub ?? 0}`} q={q} {...props} />)}
     </View>
   );
 }
@@ -168,7 +168,7 @@ function QuestionRow(props: PartProps & { q: Question }) {
       {head}
       <Prompt {...props} />
       <Answer part={part} q={q} response={response} onAnswer={answer} locked={locked} mode={mode} locale={props.locale} ruby={props.ruby} />
-      {(mark === 'bad' || (mode === PartMode.Review && q.expected.kind === 'sentence')) && <Key q={q} part={part} locale={props.locale} />}
+      {(mark === 'bad' || (mode === PartMode.Review && (q.expected.kind === 'sentence' || q.expected.kind === 'essay'))) && <Key q={q} part={part} locale={props.locale} />}
     </View>
   );
 }
@@ -235,9 +235,45 @@ function Prompt(props: PartProps & { q: Question }) {
         </View>
       );
     }
+    case PartKind.Cloze: {
+      const text = part.items[q.item];
+      if ((q.sub ?? 0) > 0) return null;
+      return (
+        <View style={styles.readBlock}>
+          <ClozeBody body={text.body} first={q.no} />
+          <View style={styles.lineBoard}>
+            {text.options.map((line, i) => (
+              <View key={i} style={styles.lineOption}>
+                <Text style={styles.letter}>{LETTERS[i]}</Text>
+                <RubyLine line={line} size={18} ruby={ruby} />
+              </View>
+            ))}
+          </View>
+        </View>
+      );
+    }
+    case PartKind.WriteEssay: {
+      const essay = part.items[q.item];
+      return (
+        <View style={styles.readBlock}>
+          <Text style={styles.essayAsk}>请写一篇不少于{essay.minChars}字的短文，</Text>
+          <RubyLine line={essay.topic} ruby={ruby} />
+        </View>
+      );
+    }
     default:
       return null;
   }
+}
+
+/** ClozeBody prints a 四级 cloze passage with its gaps numbered by question, as the paper prints （58）. */
+function ClozeBody(props: { body: Line; first: number }) {
+  let gap = props.first;
+  return (
+    <Text style={styles.clozeText}>
+      {glyphsOf(props.body).map((g) => (g.kind === 'word' ? g.hanzi : g.kind === 'punct' ? g.text : g.kind === 'gap' ? `（${gap++}）＿＿＿＿` : '')).join('')}
+    </Text>
+  );
 }
 
 /** Listening stands in for a prompt the learner only hears. */
@@ -314,6 +350,41 @@ function Answer(props: { part: Part; q: Question; response?: Response; onAnswer:
         autoCorrect={false}
       />
     );
+  if (part.kind === PartKind.WriteEssay) {
+    const text = typeof props.response === 'string' ? props.response : '';
+    const { minChars } = part.items[q.item];
+    return (
+      <View style={styles.readBlock}>
+        <TextInput
+          value={text}
+          editable={!props.locked}
+          onChangeText={(next) => props.onAnswer(next)}
+          placeholder={et(props.locale, 'writeEssay')}
+          placeholderTextColor={COLORS.muted}
+          style={[styles.input, styles.essayInput]}
+          multiline
+          maxLength={400}
+          autoCorrect={false}
+        />
+        <Text style={[styles.counter, hanziCount(text) >= minChars && { color: COLORS.jadeEdge }]}>
+          {hanziCount(text)} / {minChars} {et(props.locale, 'characters')}
+        </Text>
+        {props.mode === PartMode.Review && <Text style={styles.counter}>{et(props.locale, 'essayNote')}</Text>}
+      </View>
+    );
+  }
+  if (part.kind === PartKind.Cloze) {
+    const count = part.items[q.item].options.length;
+    return (
+      <View style={styles.letters}>
+        {LETTERS.slice(0, count).map((letter, i) => (
+          <Choice key={letter} on={props.response === i} locked={props.locked} onPress={() => props.onAnswer(i)}>
+            <Text style={[styles.letterChoice, props.response === i && { color: '#fff' }]}>{letter}</Text>
+          </Choice>
+        ))}
+      </View>
+    );
+  }
   if (part.kind === PartKind.WriteHanzi)
     return (
       <TextInput
@@ -400,7 +471,7 @@ function Key(props: { q: Question; part: Part; locale: Locale }) {
   const { expected } = props.q;
   return (
     <Text style={styles.key}>
-      {et(props.locale, expected.kind === 'sentence' ? 'reference' : 'answerKey')}: {expected.kind === 'choice' ? LETTERS[expected.index] : String(keyOf(expected))}
+      {et(props.locale, expected.kind === 'sentence' || expected.kind === 'essay' ? 'reference' : 'answerKey')}: {expected.kind === 'choice' ? LETTERS[expected.index] : String(keyOf(expected))}
     </Text>
   );
 }
@@ -457,5 +528,9 @@ const styles = StyleSheet.create({
   key: { color: COLORS.jadeEdge, fontWeight: '900' },
   sentenceTask: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   givenWord: { fontSize: 26, fontFamily: FONT.hanzi, fontWeight: '900' },
+  essayAsk: { fontSize: 17, fontFamily: FONT.hanzi, color: COLORS.ink },
+  essayInput: { width: '100%', fontSize: 18, minHeight: 180, textAlignVertical: 'top' },
+  counter: { fontSize: 13, color: COLORS.muted, fontWeight: '700' },
+  clozeText: { fontSize: 18, lineHeight: 30, fontFamily: FONT.hanzi, color: COLORS.ink },
   sentenceInput: { width: '100%', fontSize: 20, minHeight: 56 },
 });

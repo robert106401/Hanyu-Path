@@ -151,4 +151,40 @@ export const EXAM_SPECS: Record<ExamLevel, ExamSpec> = {
     ],
     listening: { plays: 2, repeatGapMs: 1500, answerGapMs: 15000, rate: 0.95 },
   },
+  // 四级: the sample numbers its 20–32, 33–42, 51–57 and 58–64 examples as real questions, so those
+  // parts print no separate 示例. How 20–32, 51–57 and 58–64 split into passages is not published;
+  // the split below is this app's choice (see docs/mock-exams.md). Old HSK 4 papers play each item once.
+  4: {
+    level: 4,
+    questions: 70,
+    totalMinutes: 85,
+    sections: [
+      {
+        kind: SectionKind.Listening,
+        minutes: 20,
+        parts: [
+          { kind: PartKind.ListenQuestion, count: 14, options: 4, laterExample: 7 },
+          { kind: PartKind.ListenPassage, count: 18, options: 4, passages: [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3] },
+        ],
+      },
+      {
+        kind: SectionKind.Reading,
+        minutes: 30,
+        parts: [
+          { kind: PartKind.FillBlank, count: 10, boards: [5, 5], example: false },
+          { kind: PartKind.ReadPassage, count: 15, options: 4, passages: [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3] },
+          { kind: PartKind.Cloze, count: 7, example: false, passages: [3, 4] },
+        ],
+      },
+      {
+        kind: SectionKind.Writing,
+        minutes: 25,
+        parts: [
+          { kind: PartKind.WriteSentence, count: 5, example: false },
+          { kind: PartKind.WriteEssay, count: 1, example: false },
+        ],
+      },
+    ],
+    listening: { plays: 1, repeatGapMs: 0, answerGapMs: 15000, rate: 1 },
+  },
 };

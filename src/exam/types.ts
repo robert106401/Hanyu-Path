@@ -16,7 +16,7 @@ export type Line = string;
 export type Talk = string;
 
 /** ExamLevel lists the HSK levels that have mock exams. */
-export type ExamLevel = 1 | 2 | 3;
+export type ExamLevel = 1 | 2 | 3 | 4;
 
 /** PartKind names every question type of the new HSK levels 1–2 papers. */
 export const PartKind = {
@@ -46,6 +46,10 @@ export const PartKind = {
   ReadPassage: 'read_passage',
   /** Look at a picture and write a sentence with the given word. */
   WriteSentence: 'write_sentence',
+  /** Fill each gap of a passage with one of its sentence options (四级阅读第三部分). */
+  Cloze: 'cloze',
+  /** Write a short essay of at least the given number of characters (四级写作第二部分). */
+  WriteEssay: 'write_essay',
 } as const;
 export type PartKind = (typeof PartKind)[keyof typeof PartKind];
 
@@ -67,6 +71,15 @@ export type Passage<Body> = { body: Body; asks: readonly Ask[] };
 
 /** Prompted is a picture-and-word sentence task with its reference answer (参考答案). */
 export type Prompted = { word: WordId; picture: WordId; reference: Line };
+
+/**
+ * Gapped is a passage with numbered （） gaps and one sentence option per gap;
+ * `answers[i]` is the option that fills gap i, so every option is used once.
+ */
+export type Gapped = { body: Line; options: readonly Line[]; answers: readonly number[] };
+
+/** Essay is a writing task: its topic, the least number of characters, and a model answer (参考答案). */
+export type Essay = { topic: Line; minChars: number; reference: Line };
 
 /** Matched is one question answered with the index of an option on its group's board. */
 type Matched<Prompt> = { prompt: Prompt; answer: number };
@@ -129,7 +142,9 @@ export type Part =
       items: readonly Passage<Talk>[];
     }
   | { kind: typeof PartKind.ReadPassage; example?: Passage<Line>; items: readonly Passage<Line>[] }
-  | { kind: typeof PartKind.WriteSentence; example?: Prompted; items: readonly Prompted[] };
+  | { kind: typeof PartKind.WriteSentence; example?: Prompted; items: readonly Prompted[] }
+  | { kind: typeof PartKind.Cloze; items: readonly Gapped[] }
+  | { kind: typeof PartKind.WriteEssay; items: readonly Essay[] };
 
 /** Section is one timed section of a paper. */
 export type Section = { kind: SectionKind; parts: readonly Part[] };

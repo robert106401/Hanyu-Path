@@ -77,7 +77,8 @@ export function writtenAnswer(line: Line): string {
 export type Expected =
   | { kind: 'choice'; index: number }
   | { kind: 'text'; text: string }
-  | { kind: 'sentence'; word: string; reference: string };
+  | { kind: 'sentence'; word: string; reference: string }
+  | { kind: 'essay'; minChars: number; reference: string };
 
 /** EXAMPLE and LATER_EXAMPLE are the item indexes of a part's first and mid-part 示例. */
 export const EXAMPLE = -1;
@@ -139,6 +140,10 @@ export function partQuestions(part: Part, section: number, index: number, first:
       return slotsOf(part).map((s) =>
         make(s.item, { kind: 'sentence', word: getWord(s.value.word).hanzi, reference: textOf(s.value.reference) }),
       );
+    case PartKind.Cloze:
+      return part.items.flatMap((text, item) => text.answers.map((a, sub) => make(item, choice(a), { sub })));
+    case PartKind.WriteEssay:
+      return part.items.map((e, i) => make(i, { kind: 'essay', minChars: e.minChars, reference: textOf(e.reference) }));
     case PartKind.ListenPassage:
     case PartKind.ReadPassage: {
       const slots: Slot<{ asks: readonly { answer: number }[] }>[] = slotsOf<{ asks: readonly { answer: number }[] }>(part);
@@ -177,6 +182,9 @@ export function sectionRange(paper: ExamPaper, section: number): [number, number
 /** Response is what the learner gave: an option index or written text. */
 export type Response = number | string;
 
+/** hanziCount counts the Chinese characters of a written answer, as an essay's length is counted (punctuation excluded). */
+export const hanziCount = (text: string): number => [...text].filter((c) => /[\u3400-\u9fff]/.test(c)).length;
+
 /** SENTENCE_END lists the marks a written sentence may end with. */
 const SENTENCE_END = ['。', '？', '！'];
 
@@ -184,7 +192,8 @@ const SENTENCE_END = ['。', '？', '！'];
  * isCorrect grades one response; written answers ignore surrounding spaces.
  * A written sentence cannot be marked exactly without a teacher, so it counts
  * when it uses the given word, is in Chinese characters, is at least the word
- * plus four characters long and ends with 。？or！. The report says so.
+ * plus four characters long and ends with 。？or！. An essay counts when it
+ * reaches its least number of Chinese characters. The report says so.
  */
 export function isCorrect(expected: Expected, response: Response | undefined): boolean {
   if (response === undefined) return false;
@@ -194,6 +203,8 @@ export function isCorrect(expected: Expected, response: Response | undefined): b
       return response === expected.index;
     case 'text':
       return text === expected.text;
+    case 'essay':
+      return hanziCount(text) >= expected.minChars;
     case 'sentence': {
       const body = text.slice(0, -1);
       return (

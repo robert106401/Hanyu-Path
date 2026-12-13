@@ -21,6 +21,10 @@ const STRINGS = {
     en: 'Listening starts right away and plays like the real recording: each question twice, no pausing. Turn your sound on.',
     id: 'Bagian mendengar langsung dimulai seperti rekaman asli: tiap soal diputar dua kali, tanpa jeda. Nyalakan suara.',
   },
+  beginHintOnce: {
+    en: 'Listening starts right away and plays like the real recording: each question once, no pausing. Turn your sound on.',
+    id: 'Bagian mendengar langsung dimulai seperti rekaman asli: tiap soal diputar sekali, tanpa jeda. Nyalakan suara.',
+  },
   quit: { en: 'Leave exam', id: 'Keluar ujian' },
   example: { en: 'Example', id: 'Contoh' },
   next: { en: 'Next part', id: 'Bagian berikutnya' },
@@ -35,6 +39,12 @@ const STRINGS = {
   question: { en: 'Question', id: 'Soal' },
   typeHere: { en: 'Type here', id: 'Ketik di sini' },
   writeSentence: { en: 'Write your sentence', id: 'Tulis kalimatmu' },
+  writeEssay: { en: 'Write your essay here', id: 'Tulis karanganmu di sini' },
+  characters: { en: 'characters', id: 'karakter' },
+  essayNote: {
+    en: 'The essay cannot be marked here: it counts if it reaches the length. Compare it with the reference answer, or ask a teacher.',
+    id: 'Karangan tidak bisa dinilai di sini: dihitung jika panjangnya cukup. Bandingkan dengan contoh jawaban, atau tanyakan guru.',
+  },
   reference: { en: 'Reference answer', id: 'Contoh jawaban' },
   sentenceNote: {
     en: 'Sentences are marked loosely: counted if they use the word, are long enough and end with 。？or！. Compare with the reference answer.',
@@ -68,6 +78,10 @@ export const SECTION_NAMES: Record<SectionKind, { zh: string; gloss: Gloss }> = 
   [SectionKind.Writing]: { zh: '书写', gloss: { en: 'Writing', id: 'Menulis' } },
 };
 
+/** sectionName names a section as that level's paper prints it: the writing section is 书写 up to HSK 3 and 写作 from HSK 4. */
+export const sectionName = (kind: SectionKind, level: number): { zh: string; gloss: Gloss } =>
+  kind === SectionKind.Writing && level >= 4 ? { ...SECTION_NAMES[kind], zh: '写作' } : SECTION_NAMES[kind];
+
 /** PART_HINTS tells the learner what to do in each part, in their language. */
 export const PART_HINTS: Record<PartKind, Gloss> = {
   [PartKind.ListenPicture]: { en: 'Listen and choose the matching picture.', id: 'Dengarkan dan pilih gambar yang sesuai.' },
@@ -83,6 +97,8 @@ export const PART_HINTS: Record<PartKind, Gloss> = {
   [PartKind.ListenPassage]: { en: 'Listen, then answer the questions.', id: 'Dengarkan, lalu jawab pertanyaannya.' },
   [PartKind.ReadPassage]: { en: 'Read each passage and answer the ★ questions.', id: 'Baca tiap bacaan dan jawab pertanyaan ★.' },
   [PartKind.WriteSentence]: { en: 'Look at the picture and write a sentence with the word.', id: 'Lihat gambar dan tulis kalimat dengan kata itu.' },
+  [PartKind.Cloze]: { en: 'Choose the sentence that fills each numbered gap.', id: 'Pilih kalimat untuk mengisi tiap titik-titik bernomor.' },
+  [PartKind.WriteEssay]: { en: 'Write a short essay on the topic.', id: 'Tulis karangan pendek sesuai topik.' },
 };
 
 /** LEVEL_NAMES gives each HSK level's name as printed on the paper: 一级, 二级 … */

@@ -9,7 +9,7 @@ import { partSize, paperQuestions, scorePaper, type Response } from '../exam/pap
 import type { ExamAttempt } from '../state/progress';
 import { playRecording, recordingOf, type Recording } from '../exam/recording';
 import { EXAM_SPECS } from '../exam/spec';
-import { et, LEVEL_NAMES, SECTION_NAMES, SET_NAMES } from '../exam/strings';
+import { et, LEVEL_NAMES, SECTION_NAMES, sectionName, SET_NAMES } from '../exam/strings';
 import { SectionKind, type ExamPaper } from '../exam/types';
 import { COLORS, FONT } from '../theme';
 
@@ -128,7 +128,7 @@ export function ExamScreen(props: Props) {
             {spec.sections.map((s) => (
               <View key={s.kind} style={styles.tableRow}>
                 <Text style={styles.tableName}>
-                  {SECTION_NAMES[s.kind].zh} · {SECTION_NAMES[s.kind].gloss[locale]}
+                  {sectionName(s.kind, paper.level).zh} · {sectionName(s.kind, paper.level).gloss[locale]}
                 </Text>
                 <Text style={styles.tableCell}>
                   {s.parts.reduce((n, p) => n + p.count, 0)} {et(locale, 'questions')}
@@ -149,7 +149,7 @@ export function ExamScreen(props: Props) {
               </Text>
             </View>
           </View>
-          <Text style={styles.hint}>{et(locale, 'beginHint')}</Text>
+          <Text style={styles.hint}>{et(locale, spec.listening.plays === 1 ? 'beginHintOnce' : 'beginHint')}</Text>
         </ScrollView>
         <View style={styles.footer}>
           <Button label={et(locale, 'begin')} onPress={start} />
@@ -178,7 +178,7 @@ export function ExamScreen(props: Props) {
         </Pressable>
         <View style={styles.headerMid}>
           <Text style={styles.sectionName}>
-            {SECTION_NAMES[section.kind].zh} · {SECTION_NAMES[section.kind].gloss[locale]}
+            {sectionName(section.kind, paper.level).zh} · {sectionName(section.kind, paper.level).gloss[locale]}
           </Text>
           <Text style={styles.progress}>
             {answered} / {asked}
@@ -286,7 +286,7 @@ function Report(props: {
         <View style={styles.scoreRow}>
           {scores.map((s, i) => (
             <View key={s.section.kind} style={styles.scoreCard}>
-              <Text style={styles.scoreName}>{SECTION_NAMES[s.section.kind].zh}</Text>
+              <Text style={styles.scoreName}>{sectionName(s.section.kind, paper.level).zh}</Text>
               <Text style={styles.scoreValue}>{points[i]}</Text>
               <Text style={styles.scoreSub}>
                 {s.correct}/{s.total} {et(locale, 'correctCount')}
@@ -303,7 +303,7 @@ function Report(props: {
         {paper.sections.map((section, s) => (
           <View key={section.kind} style={styles.reviewSection}>
             <Text style={styles.reviewTitle}>
-              {SECTION_NAMES[section.kind].zh} · {SECTION_NAMES[section.kind].gloss[locale]}
+              {sectionName(section.kind, paper.level).zh} · {sectionName(section.kind, paper.level).gloss[locale]}
             </Text>
             {section.parts.map((part, p) => (
               <PartView
