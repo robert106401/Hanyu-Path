@@ -43,7 +43,7 @@ for (const [id, word] of Object.entries(WORDS)) {
   if ('proper' in word) continue;
   const found = syllabusLevel(word.hanzi);
   if (!found) {
-    fail(`${id}: not in the HSK 3.0 levels 1–3 list`);
+    fail(`${id}: not in the HSK 3.0 levels 1–4 list`);
     continue;
   }
   const expected = senseLevel.get(id) ?? found.level;

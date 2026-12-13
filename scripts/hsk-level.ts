@@ -4,18 +4,12 @@ const { levels: listed } = JSON.parse(readFileSync('data/hsk-levels-2025.json', 
 
 /**
  * Words the syllabus places through its grammar list rather than its word
-<<<<<<< HEAD
  * list: 一级语法点 13 names 杯 as a level-1 borrowed measure word, 三级语法点
- * 161 names 盘 as a level-3 borrowed measure word, and 三级语法点 190 and 194
- * (一般来说、对……来说) bring in 来说.
+ * 161 names 盘 as a level-3 borrowed measure word, 三级语法点 190 and 194
+ * (一般来说、对……来说) bring in 来说, and 四级语法点 247/248 add the measure
+ * words 袋 and 盒 at level 4.
  */
-const FROM_GRAMMAR: Record<string, number> = { 杯: 1, 盘: 3, 来说: 3 };
-=======
- * list: 一级语法点 13 names 杯 as a level-1 borrowed measure word, and 四级
- * 语法点 247/248 add the measure words 袋 and 盒 at level 4.
- */
-const FROM_GRAMMAR: Record<string, number> = { 杯: 1, 袋: 4, 盒: 4 };
->>>>>>> origin/claude/project-thread-xmgqip
+const FROM_GRAMMAR: Record<string, number> = { 杯: 1, 盘: 3, 来说: 3, 袋: 4, 盒: 4 };
 
 const levels: Record<string, number> = { ...listed, ...FROM_GRAMMAR };
 
