@@ -10,10 +10,12 @@ const fail = (message: string) => {
   console.log(`✗ ${message}`);
 };
 
-// Every word's level tag must match the 2025 HSK 3.0 syllabus.
+// Every word's level tag must match the 2025 HSK 3.0 syllabus. Words are
+// looked up by their hanzi: a second reading of a character gets its own key
+// (过 guò and 过_guo for the particle guo) but is still the same syllabus word.
 for (const [id, word] of Object.entries(WORDS)) {
   if ('proper' in word) continue;
-  const found = syllabusLevel(id);
+  const found = syllabusLevel(word.hanzi);
   if (!found) {
     fail(`${id}: not in the HSK 3.0 levels 1–3 list`);
     continue;
@@ -55,9 +57,11 @@ for (const unit of COURSE) {
   if (unit.level === 2) {
     for (const id of Object.keys(WORDS) as WordId[]) if (getWord(id).level === 1) known.add(id);
     const mine = hsk2Plan[String(number)] ?? [];
+    const taughtHanzi = taught.map((id) => getWord(id).hanzi);
     for (const id of taught)
-      if (!getWord(id).proper && !mine.includes(id)) fail(`${unit.id}: ${id} is not assigned to HSK 2 unit ${number}`);
-    for (const w of mine) if (!(taught as string[]).includes(w)) fail(`${unit.id}: assigned word ${w} is never taught`);
+      if (!getWord(id).proper && !mine.includes(getWord(id).hanzi))
+        fail(`${unit.id}: ${id} is not assigned to HSK 2 unit ${number}`);
+    for (const w of mine) if (!taughtHanzi.includes(w)) fail(`${unit.id}: assigned word ${w} is never taught`);
   }
 
   const issues = checkUnit(unit, known);
