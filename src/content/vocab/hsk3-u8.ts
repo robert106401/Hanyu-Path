@@ -1,0 +1,32 @@
+import type { WordEntry } from '../types';
+
+/** HSK3_U8_WORDS is the vocabulary of HSK 3 unit 8 (clothes shopping); every word is 2025 HSK level 3. */
+export const HSK3_U8_WORDS = {
+  衬衫: { hanzi: '衬衫', pinyin: 'chènshān', level: 3, gloss: { en: 'shirt', id: 'kemeja' } },
+  裙子: { hanzi: '裙子', pinyin: 'qúnzi', level: 3, gloss: { en: 'skirt; dress', id: 'rok' } },
+  上衣: { hanzi: '上衣', pinyin: 'shàngyī', level: 3, gloss: { en: 'top; jacket', id: 'atasan; baju' } },
+  试: { hanzi: '试', pinyin: 'shì', level: 3, gloss: { en: 'to try (on)', id: 'mencoba' } },
+  大小: { hanzi: '大小', pinyin: 'dàxiǎo', level: 3, gloss: { en: 'size', id: 'ukuran' } },
+  合适: { hanzi: '合适', pinyin: 'héshì', level: 3, gloss: { en: 'suitable; fits well', id: 'cocok; pas' } },
+  比较: { hanzi: '比较', pinyin: 'bǐjiào', level: 3, gloss: { en: 'fairly; rather', id: 'cukup; agak' } },
+  更: { hanzi: '更', pinyin: 'gèng', level: 3, gloss: { en: 'even more', id: 'lebih' } },
+  挺: { hanzi: '挺', pinyin: 'tǐng', level: 3, gloss: { en: 'quite; pretty', id: 'cukup; lumayan' } },
+  短: { hanzi: '短', pinyin: 'duǎn', level: 3, gloss: { en: 'short (length)', id: 'pendek' } },
+  难看: { hanzi: '难看', pinyin: 'nánkàn', level: 3, gloss: { en: 'ugly; not nice-looking', id: 'jelek' } },
+  选: { hanzi: '选', pinyin: 'xuǎn', level: 3, gloss: { en: 'to pick; to choose', id: 'memilih' } },
+  一样: { hanzi: '一样', pinyin: 'yíyàng', level: 3, gloss: { en: 'the same', id: 'sama' } },
+  旧: { hanzi: '旧', pinyin: 'jiù', level: 3, gloss: { en: 'old; worn (things)', id: 'lama; usang' } },
+  换: { hanzi: '换', pinyin: 'huàn', level: 3, gloss: { en: 'to change; to exchange', id: 'menukar; mengganti' } },
+  别的: { hanzi: '别的', pinyin: 'biéde', level: 3, gloss: { en: 'other; another', id: 'yang lain' } },
+  短裤: { hanzi: '短裤', pinyin: 'duǎnkù', level: 3, gloss: { en: 'shorts', id: 'celana pendek' } },
+  选择: { hanzi: '选择', pinyin: 'xuǎnzé', level: 3, gloss: { en: 'to choose; choice', id: 'memilih; pilihan' } },
+  鞋: { hanzi: '鞋', pinyin: 'xié', level: 3, gloss: { en: 'shoe', id: 'sepatu' } },
+  双: { hanzi: '双', pinyin: 'shuāng', level: 3, gloss: { en: 'pair (measure word)', id: 'pasang' } },
+  大衣: { hanzi: '大衣', pinyin: 'dàyī', level: 3, gloss: { en: 'overcoat', id: 'mantel' } },
+  一共: { hanzi: '一共', pinyin: 'yígòng', level: 3, gloss: { en: 'altogether; in total', id: 'semuanya; total' } },
+  满意: { hanzi: '满意', pinyin: 'mǎnyì', level: 3, gloss: { en: 'satisfied; pleased', id: 'puas' } },
+  斤: { hanzi: '斤', pinyin: 'jīn', level: 3, gloss: { en: 'jin (half a kilo)', id: 'jin (setengah kilo)' } },
+  公斤: { hanzi: '公斤', pinyin: 'gōngjīn', level: 3, gloss: { en: 'kilogram', id: 'kilogram' } },
+  毛: { hanzi: '毛', pinyin: 'máo', level: 3, gloss: { en: 'mao (0.1 yuan, spoken)', id: 'mao (0,1 yuan, lisan)' } },
+  角: { hanzi: '角', pinyin: 'jiǎo', level: 3, gloss: { en: 'jiao (0.1 yuan, written)', id: 'jiao (0,1 yuan, tulisan)' } },
+} as const satisfies Record<string, WordEntry>;
