@@ -1,8 +1,9 @@
 // Whole-course syllabus audit against the 2025 HSK 3.0 lists. Run: npx tsx scripts/audit-syllabus.ts
 // Complements check:content (which checks each unit on its own) with course-wide checks:
-// words taught twice, level crossing, coverage of every level-1 and level-2 word,
-// syllabus-unlisted compounds, untaught vocabulary entries, numbered grammar cards
-// and grammar-point coverage, and level-2 的-phrases (……是我的。) inside HSK 1 units.
+// words taught twice, level crossing, coverage of every word and sense of each level the
+// course reaches (1–4), syllabus-unlisted compounds, untaught vocabulary entries, numbered
+// grammar cards (number must belong to the card's level), grammar-point coverage per level,
+// and level-2 的-phrases (……是我的。) inside HSK 1 units.
 import { readFileSync } from 'node:fs';
 import { COURSE } from '../src/content/course';
 import { WORDS, getWord, type WordId } from '../src/content/words';
@@ -10,6 +11,36 @@ import { wordsUsed } from '../src/content/check';
 import { syllabusLevel } from './hsk-level';
 
 const { levels } = JSON.parse(readFileSync('data/hsk-levels-2025.json', 'utf8')) as { levels: Record<string, number> };
+// Level-N readings of lower-level hanzi (长_zhang, 着_zhao2…) and grammar-listed measure words
+// that the HSK 3/4 unit plans make units teach; they count towards coverage of their level.
+const plannedSenses = new Map<string, number>();
+for (const lv of [3, 4]) {
+  const plan = JSON.parse(readFileSync(`data/hsk${lv}-units-2025.json`, 'utf8')) as { senses?: Record<string, string[]> };
+  for (const id of Object.values(plan.senses ?? {}).flat()) plannedSenses.set(id, lv);
+}
+
+// Grammar point numbers per level, read from the syllabus tables (一级 1–70 … 四级 245–339).
+const LEVEL_NAME: Record<string, number> = { 一级: 1, 二级: 2, 三级: 3, 四级: 4 };
+const grammarLevel = new Map<number, number>();
+for (const [file, fixed] of [
+  ['data/hsk-grammar-2025.md', 0],
+  ['data/hsk-grammar-2025-level4.md', 4],
+] as const) {
+  let lv = fixed;
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    const h = /^## (\S+)/.exec(line);
+    if (h && LEVEL_NAME[h[1]]) lv = LEVEL_NAME[h[1]];
+    const row = /^\| (\d+) \|/.exec(line);
+    if (row && lv) grammarLevel.set(Number(row[1]), lv);
+  }
+}
+const courseLevels = [...new Set(COURSE.map((u) => u.level))].sort();
+const CARD = /〔(一级|二级|三级|四级)\s*([^〕]+)〕/;
+const cardNumbers = (spec: string) =>
+  [...spec.matchAll(/(\d+)(?:\s*[–-]\s*(\d+))?/g)].flatMap(([, a, b]) =>
+    Array.from({ length: Number(b ?? a) - Number(a) + 1 }, (_, i) => Number(a) + i),
+  );
+
 const out: string[] = [];
 const say = (s: string) => out.push(s);
 
@@ -43,58 +74,76 @@ for (const u of COURSE) {
 
 say('## Vocabulary entries not listed as such in the syllabus (built from parts)');
 for (const [id, e] of Object.entries(WORDS)) {
-  if ('proper' in e) continue;
+  if ('proper' in e || plannedSenses.has(id)) continue;
+  // a second reading of a word listed at the same level (空_kong4, 重_chong2, 过_guo)
+  if (id.includes('_') && levels[id.split('_')[0]] === e.level) continue;
   if (!(id in levels) && !(id.endsWith('儿') && id.slice(0, -1) in levels))
     say(`- ${id} = ${syllabusLevel(id)?.parts.join('+')} (taught in ${(taughtBy.get(id) ?? ['nowhere']).join(', ')})`);
 }
 
-say('## Vocabulary entries never taught');
-for (const id of Object.keys(WORDS)) if (!taughtBy.has(id)) say(`- ${id}`);
+say('## Vocabulary entries never taught (by level; units not merged yet show up here)');
+for (const lv of courseLevels) {
+  const ids = Object.keys(WORDS).filter((id) => !taughtBy.has(id) && getWord(id as WordId).level === lv);
+  if (ids.length) say(`- HSK ${lv} (${ids.length}): ${ids.join(' ')}`);
+}
 
 const taughtListed = new Set<string>();
 for (const w of taughtBy.keys()) {
   taughtListed.add(w);
   if (w.endsWith('儿')) taughtListed.add(w.slice(0, -1));
 }
-for (const lv of [1, 2]) {
-  const all = Object.entries(levels)
-    .filter(([, l]) => l === lv)
-    .map(([w]) => w);
+for (const lv of courseLevels) {
+  const all = [
+    ...Object.entries(levels)
+      .filter(([, l]) => l === lv)
+      .map(([w]) => w),
+    ...[...plannedSenses].filter(([, l]) => l === lv).map(([id]) => id),
+  ];
   const missing = all.filter((w) => !taughtListed.has(w));
   say(
-    `## HSK ${lv}: ${all.length} listed, ${all.length - missing.length} taught directly; not taught as a word (${missing.length}):`,
+    `## HSK ${lv}: ${all.length} listed (incl. planned senses), ${all.length - missing.length} taught directly; not taught as a word (${missing.length}):`,
   );
-  for (const w of missing) {
+  const notes = missing.map((w) => {
     const inside = [...taughtBy.keys()].filter((t) => t !== w && t.includes(w) && getWord(t as WordId).level <= lv);
-    say(`- ${w}${inside.length ? ` (appears inside: ${inside.slice(0, 4).join(' ')})` : ''}`);
-  }
+    return `${w}${inside.length ? `（inside ${inside.slice(0, 4).join(' ')}）` : ''}`;
+  });
+  if (notes.length) say(`- ${notes.join(' ')}`);
 }
 
 say('## Grammar cards');
+const carded = new Map<number, string[]>();
 for (const u of COURSE) {
   const cards: string[] = [];
-  for (const l of u.lessons) for (const ex of l.exercises) if (ex.kind === 'grammar') cards.push(ex.card.title.en);
-  const nums = cards.map((t) => {
-    const m = /〔(一级|二级|三级|四级)\s*([\d、,\s–-]+)〕/.exec(t);
-    return m ? `${m[1]}:${m[2].trim()}` : `NO-NUMBER: ${t}`;
-  });
-  say(`- ${u.id} (HSK ${u.level}): ${nums.join(' | ')}`);
+  for (const l of u.lessons)
+    for (const ex of l.exercises) {
+      if (ex.kind !== 'grammar') continue;
+      const m = CARD.exec(ex.card.title.en);
+      if (!m) {
+        cards.push(`NO-NUMBER: ${ex.card.title.en}`);
+        continue;
+      }
+      const nums = cardNumbers(m[2]);
+      const wrong = nums.filter((n) => grammarLevel.get(n) !== LEVEL_NAME[m[1]]);
+      for (const n of nums) carded.set(n, [...(carded.get(n) ?? []), u.id]);
+      cards.push(`${m[1]}:${m[2].trim()}${wrong.length ? ` WRONG-LEVEL(${wrong.join('、')})` : ''}`);
+    }
+  say(`- ${u.id} (HSK ${u.level}): ${cards.join(' | ')}`);
 }
 say('## Grammar points without a numbered card');
-const carded = new Map<number, string[]>();
+say('(level 1: 28–48 are phrase and sentence types often taught without their own card)');
+for (const lv of courseLevels) {
+  const points = [...grammarLevel].filter(([, l]) => l === lv).map(([n]) => n);
+  const missing = points.filter((n) => !carded.has(n));
+  say(`- HSK ${lv} (${points[0]}–${points.at(-1)}): ${missing.length} of ${points.length} uncarded: ${missing.join(' ')}`);
+}
+say('## Grammar points carded above unit level');
 for (const u of COURSE)
   for (const l of u.lessons)
     for (const ex of l.exercises) {
       if (ex.kind !== 'grammar') continue;
-      const m = /〔(?:一级|二级|三级|四级)\s*([^〕]+)〕/.exec(ex.card.title.en);
-      if (!m) continue;
-      for (const [, a, b] of m[1].matchAll(/(\d+)(?:\s*[–-]\s*(\d+))?/g))
-        for (let n = Number(a); n <= Number(b ?? a); n++) carded.set(n, [...(carded.get(n) ?? []), u.id]);
+      const m = CARD.exec(ex.card.title.en);
+      if (m && LEVEL_NAME[m[1]] > u.level) say(`- ${u.id}: ${ex.card.title.en}`);
     }
-const missingCards = Array.from({ length: 148 }, (_, i) => i + 1).filter((n) => !carded.has(n));
-say(
-  `- ${missingCards.join(' ')} (level 1 is 1–70; 28–48 are phrase and sentence types without cards; units 1–5 predate numbered cards)`,
-);
 
 say('## Level-2 的-phrases (的 with no noun after it) in HSK 1 units');
 for (const u of COURSE) {
