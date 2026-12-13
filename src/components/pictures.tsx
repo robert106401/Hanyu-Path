@@ -5,6 +5,8 @@ import { COLORS, FONT } from '../theme';
 import { HSK1_CORE_SCENES } from './scenes/hsk1-core';
 import { HSK1_U6_SCENES } from './scenes/hsk1-u6';
 import { HSK1_U10_SCENES } from './scenes/hsk1-u10';
+import { HSK2_U5_SCENES } from './scenes/hsk2-u5';
+import { HSK2_U6_SCENES } from './scenes/hsk2-u6';
 import { HSK2_U7_SCENES } from './scenes/hsk2-u7';
 import { HSK2_U8_SCENES } from './scenes/hsk2-u8';
 
@@ -19,6 +21,8 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...HSK1_CORE_SCENES,
   ...HSK1_U6_SCENES,
   ...HSK1_U10_SCENES,
+  ...HSK2_U5_SCENES,
+  ...HSK2_U6_SCENES,
   ...HSK2_U7_SCENES,
   ...HSK2_U8_SCENES,
 };
