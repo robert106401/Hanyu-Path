@@ -2,6 +2,7 @@ import type { WordEntry } from './types';
 import { HSK1_ALL_WORDS } from './vocab/hsk1-all';
 import { HSK1_CORE_WORDS } from './vocab/hsk1-core';
 import { HSK1_U6_WORDS } from './vocab/hsk1-u6';
+import { HSK1_U9_WORDS } from './vocab/hsk1-u9';
 import { HSK1_U10_WORDS } from './vocab/hsk1-u10';
 import { HSK1_U11_WORDS } from './vocab/hsk1-u11';
 import { HSK1_U12_WORDS } from './vocab/hsk1-u12';
@@ -16,6 +17,7 @@ export const WORDS = {
   ...HSK1_ALL_WORDS,
   ...HSK1_CORE_WORDS,
   ...HSK1_U6_WORDS,
+  ...HSK1_U9_WORDS,
   ...HSK1_U10_WORDS,
   ...HSK1_U11_WORDS,
   ...HSK1_U12_WORDS,
