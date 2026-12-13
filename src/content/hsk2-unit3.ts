@@ -413,7 +413,7 @@ export const HSK2_UNIT3: Unit = {
     },
     {
       id: 'hsk2-u3-review',
-      title: { en: 'Getting around review', id: 'Ulasan bepergian' },
+      title: { en: 'Bus & metro review', id: 'Ulasan bus & MRT' },
       teaches: [],
       exercises: [
         { kind: K.Listen, word: '公交车', options: ['公交车', '车站', '出门'] },

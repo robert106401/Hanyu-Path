@@ -94,4 +94,9 @@ for (const unit of COURSE) {
   for (const { lesson, exercise, message } of issues) fail(`${unit.id} / ${lesson} #${exercise}: ${message}`);
   if (failures === before) console.log(`✓ ${unit.id}: ${unit.lessons.length} lessons, no issues`);
 }
+// Lesson titles must be unique: the path shows them side by side and learners pick lessons by name.
+const titles = COURSE.flatMap((u) => u.lessons.map((l) => ({ unit: u.id, lesson: l.id, title: l.title.en })));
+for (const { unit, lesson, title } of titles)
+  if (titles.find((t) => t.title === title)?.lesson !== lesson) fail(`${unit} / ${lesson}: lesson title "${title}" is already used`);
+
 process.exit(failures > 0 ? 1 : 0);

@@ -22,7 +22,7 @@ export const HSK2_UNIT7: Unit = {
   lessons: [
     {
       id: 'hsk2-u7-l1',
-      title: { en: 'At the restaurant', id: 'Di rumah makan' },
+      title: { en: 'Ordering at a restaurant', id: 'Memesan di rumah makan' },
       teaches: ['饭馆', '一起', '鱼', '肉', '啊'],
       exercises: [
         {
