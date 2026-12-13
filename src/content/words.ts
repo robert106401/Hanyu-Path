@@ -14,6 +14,7 @@ import { HSK2_U4_WORDS } from './vocab/hsk2-u4';
 import { HSK2_U5_WORDS } from './vocab/hsk2-u5';
 import { HSK2_U6_WORDS } from './vocab/hsk2-u6';
 import { HSK2_U7_WORDS } from './vocab/hsk2-u7';
+import { HSK2_U8_WORDS } from './vocab/hsk2-u8';
 
 /**
  * WORDS is the vocabulary used by the prototype, keyed by the word itself.
@@ -36,6 +37,7 @@ export const WORDS = {
   ...HSK2_U5_WORDS,
   ...HSK2_U6_WORDS,
   ...HSK2_U7_WORDS,
+  ...HSK2_U8_WORDS,
 } as const satisfies Record<string, WordEntry>;
 
 /** WordId is any key of the vocabulary list, checked at compile time. */
