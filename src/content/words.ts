@@ -1,5 +1,6 @@
 import type { WordEntry } from './types';
 import { HSK1_CORE_WORDS } from './vocab/hsk1-core';
+import { HSK1_U10_WORDS } from './vocab/hsk1-u10';
 
 /**
  * WORDS is the vocabulary used by the prototype, keyed by the word itself.
@@ -8,6 +9,7 @@ import { HSK1_CORE_WORDS } from './vocab/hsk1-core';
  */
 export const WORDS = {
   ...HSK1_CORE_WORDS,
+  ...HSK1_U10_WORDS,
 } as const satisfies Record<string, WordEntry>;
 
 /** WordId is any key of the vocabulary list, checked at compile time. */
