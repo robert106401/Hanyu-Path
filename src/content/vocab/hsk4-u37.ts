@@ -1,0 +1,30 @@
+import type { WordEntry } from '../types';
+
+/** HSK4_U37_WORDS is the vocabulary of HSK 4 unit 37 (describing people); every word is 2025 level 4. */
+export const HSK4_U37_WORDS = {
+  样子: { hanzi: '样子', pinyin: 'yàngzi', level: 4, gloss: { en: 'appearance; look', id: 'rupa; penampilan' } },
+  戴: { hanzi: '戴', pinyin: 'dài', level: 4, gloss: { en: 'to wear (glasses, a hat)', id: 'memakai (kacamata, topi)' } },
+  眼镜: { hanzi: '眼镜', pinyin: 'yǎnjìng', level: 4, gloss: { en: 'glasses', id: 'kacamata' } },
+  帽子: { hanzi: '帽子', pinyin: 'màozi', level: 4, gloss: { en: 'hat; cap', id: 'topi' } },
+  镜子: { hanzi: '镜子', pinyin: 'jìngzi', level: 4, gloss: { en: 'mirror', id: 'cermin' } },
+  毛衣: { hanzi: '毛衣', pinyin: 'máoyī', level: 4, gloss: { en: 'sweater', id: 'sweter' } },
+  外套: { hanzi: '外套', pinyin: 'wàitào', level: 4, gloss: { en: 'coat; jacket', id: 'jaket; mantel' } },
+  袜子: { hanzi: '袜子', pinyin: 'wàzi', level: 4, gloss: { en: 'socks', id: 'kaus kaki' } },
+  皮鞋: { hanzi: '皮鞋', pinyin: 'píxié', level: 4, gloss: { en: 'leather shoes', id: 'sepatu kulit' } },
+  脱: { hanzi: '脱', pinyin: 'tuō', level: 4, gloss: { en: 'to take off (clothes)', id: 'melepas (pakaian)' } },
+  厚: { hanzi: '厚', pinyin: 'hòu', level: 4, gloss: { en: 'thick', id: 'tebal' } },
+  轻: { hanzi: '轻', pinyin: 'qīng', level: 4, gloss: { en: 'light (not heavy)', id: 'ringan' } },
+  深: { hanzi: '深', pinyin: 'shēn', level: 4, gloss: { en: 'deep; dark (colour)', id: 'dalam; gelap (warna)' } },
+  粗: { hanzi: '粗', pinyin: 'cū', level: 4, gloss: { en: 'thick (round); wide', id: 'besar (lingkaran); kasar' } },
+  细: { hanzi: '细', pinyin: 'xì', level: 4, gloss: { en: 'thin; fine', id: 'tipis; halus' } },
+  抬: { hanzi: '抬', pinyin: 'tái', level: 4, gloss: { en: 'to lift; to raise', id: 'mengangkat' } },
+  抬头: { hanzi: '抬头', pinyin: 'tái tóu', level: 4, gloss: { en: 'to look up; to raise your head', id: 'mengangkat kepala; mendongak' } },
+  点头: { hanzi: '点头', pinyin: 'diǎn tóu', level: 4, gloss: { en: 'to nod', id: 'mengangguk' } },
+  动作: { hanzi: '动作', pinyin: 'dòngzuò', level: 4, gloss: { en: 'movement; action', id: 'gerakan' } },
+  理发: { hanzi: '理发', pinyin: 'lǐ fà', level: 4, gloss: { en: 'to get a haircut', id: 'potong rambut' } },
+  著名: { hanzi: '著名', pinyin: 'zhùmíng', level: 4, gloss: { en: 'famous; well-known', id: 'terkenal' } },
+  有着: { hanzi: '有着', pinyin: 'yǒuzhe', level: 4, gloss: { en: 'to have; to possess (formal)', id: 'memiliki (formal)' } },
+  熟: { hanzi: '熟', pinyin: 'shú', level: 4, gloss: { en: 'familiar; well acquainted; cooked', id: 'akrab; kenal baik; matang' } },
+  强: { hanzi: '强', pinyin: 'qiáng', level: 4, gloss: { en: 'strong; better', id: 'kuat; lebih baik' } },
+  尽管: { hanzi: '尽管', pinyin: 'jǐnguǎn', level: 4, gloss: { en: 'even though', id: 'meskipun' } },
+} as const satisfies Record<string, WordEntry>;
