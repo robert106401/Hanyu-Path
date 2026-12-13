@@ -17,7 +17,7 @@ export function AccountScreen(props: { progress: Progress }) {
   if (account.status === AccountStatus.SignedIn) {
     return <Profile user={account.user} sync={account.sync} progress={props.progress} />;
   }
-  if (account.status === AccountStatus.Guest) return <AuthForm locale={locale} />;
+  if (account.status === AccountStatus.Guest) return <AuthForm key="guest" locale={locale} />;
   return (
     <View style={styles.center}>
       <ActivityIndicator color={COLORS.red} size="large" />
