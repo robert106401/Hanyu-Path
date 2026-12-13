@@ -4,7 +4,7 @@ import { Avatar, Panda } from '../components/characters';
 import { WordPicture } from '../components/pictures';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
-import { Button, Chip, HanziLine, SentenceView, SpeakButton, SpeechBubble } from '../components/ui';
+import { Button, Chip, HanziLine, SentenceView, SpeakButton, SpeechBubble, useCardShape } from '../components/ui';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import { Character, ExerciseKind as K, type Exercise, type Locale, type Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
@@ -210,6 +210,7 @@ export function Speaker(props: { who: ReactNode; children: ReactNode }) {
 function NewWordCard(props: { word: WordId; example?: Sentence; locale: Locale; onAdvance: () => void }) {
   const w = getWord(props.word);
   const compact = useCompact();
+  const cardShape = useCardShape();
   return (
     <ExerciseLayout footer={<Button label={t(props.locale, 'continue')} onPress={props.onAdvance} />}>
       <View>
@@ -217,7 +218,7 @@ function NewWordCard(props: { word: WordId; example?: Sentence; locale: Locale; 
           <Chip label={t(props.locale, 'newWord')} bg={UI.primarySoft} ink={UI.primaryEdge} />
           <Chip label={`HSK ${w.level}`} />
         </View>
-        <View style={styles.wordCard}>
+        <View style={[styles.wordCard, cardShape]}>
           <View style={styles.picture}>
             <WordPicture word={props.word} width={compact ? 150 : 220} />
           </View>

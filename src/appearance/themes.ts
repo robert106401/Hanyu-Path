@@ -1,14 +1,32 @@
 import type { Gloss } from '../content/types';
-import { CLASSIC_UI, COLORS, type UiPalette } from '../theme';
+import { CLASSIC_UI, COLORS, FONT, FONT_SYSTEM, ThemeStyle, type UiPalette } from '../theme';
 
 /** ThemeId names each look the learner can pick under Me → Appearance. */
-export const ThemeId = { Classic: 'classic', Glass: 'glass', Tropis: 'tropis', Batik: 'batik', Malam: 'malam' } as const;
+export const ThemeId = {
+  Standard: 'standard',
+  Classic: 'classic',
+  Glass: 'glass',
+  Tropis: 'tropis',
+  Batik: 'batik',
+  Malam: 'malam',
+} as const;
 export type ThemeId = (typeof ThemeId)[keyof typeof ThemeId];
+
+/**
+ * HomeLayout is how the home screen lays out lessons: Map is the winding game-style
+ * trail, List the structured course outline. Learners pick it apart from the theme.
+ */
+export const HomeLayout = { Map: 'map', List: 'list' } as const;
+export type HomeLayout = (typeof HomeLayout)[keyof typeof HomeLayout];
+
+/** DEFAULT_THEME is the look a new learner sees: the calm Standard look, not the playful kids' one. */
+export const DEFAULT_THEME: ThemeId = ThemeId.Standard;
 
 /**
  * Theme is one complete look: the themed UI colours, what paints behind every
  * screen, whether floating bars are frosted, and the three colours its picker
- * thumbnail shows. Illustrations, the panda and HSK level colours never change.
+ * thumbnail shows. Illustrations and HSK level colours never change; the
+ * panda mascot only appears in the playful style.
  */
 export type Theme = {
   name: Gloss;
@@ -18,6 +36,10 @@ export type Theme = {
   /** blur is the backdrop-filter of floating bars and sheets, or none. */
   blur: string;
   dark: boolean;
+  /** style says how shapes, type and the mascot are drawn, beyond colour. */
+  style: ThemeStyle;
+  /** font is the UI type stack. */
+  font: string;
   /** levelTints repaints the pale HSK 1–4 section colours where the classic ones would clash. */
   levelTints?: readonly [string, string, string, string];
   swatch: readonly [string, string, string];
@@ -38,14 +60,50 @@ const MEGA_MENDUNG = `url("data:image/svg+xml,${encodeURIComponent(
     '<path d="M25 40q1-5 6-5q3-4 8-3q4-3 8 1q5 0 5 5z" stroke="#D9A441" stroke-opacity=".12" stroke-width="2.5"/></g></svg>',
 )}")`;
 
-/** THEMES lists every look; Classic is the original and the default. */
+/** STANDARD_UI is the default palette: warm paper, white cards, jade for actions and sky for the learner's pick. */
+export const STANDARD_UI: UiPalette = {
+  bg: '#FBFAF7',
+  surface: '#FFFFFF',
+  ink: '#22212A',
+  muted: '#6C6875',
+  line: '#E8E4DC',
+  lineEdge: '#D9D4CA',
+  locked: '#EFECE6',
+  lockedEdge: '#D8D3C9',
+  primary: '#25A866',
+  primaryEdge: '#1C8A52',
+  primarySoft: '#E4F4EA',
+  primaryLine: '#B7E0C7',
+  goodSoft: '#E4F4EA',
+  badSoft: '#FCE8E6',
+  goldSoft: '#FBF1DA',
+  goldInk: '#94630A',
+  skySoft: '#E6F1FB',
+  plumSoft: '#F1EAFB',
+  bar: '#FFFFFF',
+};
+
+/** THEMES lists every look; Standard is the default and Classic is the original playful look, kept for children. */
 export const THEMES: Readonly<Record<ThemeId, Theme>> = {
+  standard: {
+    name: { en: 'Standard', id: 'Standar' },
+    palette: STANDARD_UI,
+    backdrop: STANDARD_UI.bg,
+    blur: 'none',
+    dark: false,
+    style: ThemeStyle.Refined,
+    font: FONT_SYSTEM,
+    levelTints: ['#FBEEEC', '#E9F5EE', '#E8F1FA', '#F1ECFA'],
+    swatch: [STANDARD_UI.bg, STANDARD_UI.primary, COLORS.sky],
+  },
   classic: {
-    name: { en: 'Classic', id: 'Klasik' },
+    name: { en: 'Kids', id: 'Anak' },
     palette: CLASSIC_UI,
     backdrop: COLORS.paper,
     blur: 'none',
     dark: false,
+    style: ThemeStyle.Playful,
+    font: FONT.ui,
     swatch: [COLORS.paper, COLORS.red, COLORS.jade],
   },
   glass: {
@@ -74,6 +132,8 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
     backdrop: `${GLASS_BACKDROP} fixed`,
     blur: 'blur(24px) saturate(180%)',
     dark: false,
+    style: ThemeStyle.Playful,
+    font: FONT.ui,
     levelTints: ['rgba(255,227,220,.6)', 'rgba(223,247,232,.6)', 'rgba(226,242,253,.6)', 'rgba(238,230,255,.6)'],
     swatch: ['#FFE1D6', '#E9E3FF', COLORS.red],
   },
@@ -96,6 +156,8 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
     backdrop: '#F3FBF6',
     blur: 'none',
     dark: false,
+    style: ThemeStyle.Playful,
+    font: FONT.ui,
     swatch: ['#F3FBF6', '#14B86A', '#FFB800'],
   },
   batik: {
@@ -120,6 +182,8 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
     backdrop: `${MEGA_MENDUNG}, #FBF5EA`,
     blur: 'none',
     dark: false,
+    style: ThemeStyle.Playful,
+    font: FONT.ui,
     swatch: ['#FBF5EA', '#23356B', '#B5562B'],
   },
   malam: {
@@ -148,6 +212,8 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
     backdrop: '#12142A',
     blur: 'none',
     dark: true,
+    style: ThemeStyle.Playful,
+    font: FONT.ui,
     levelTints: ['#2E1D33', '#15302A', '#172A44', '#261E44'],
     swatch: ['#12142A', '#FF4D6D', '#3DDCFF'],
   },
@@ -156,4 +222,7 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
 /** APPEARANCE_STRINGS is the copy of the theme picker. */
 export const APPEARANCE_STRINGS = {
   title: { en: 'Appearance', id: 'Tampilan' },
+  homeLayout: { en: 'Home screen', id: 'Layar beranda' },
+  map: { en: 'Trail map', id: 'Peta jalur' },
+  list: { en: 'Course outline', id: 'Daftar materi' },
 } as const satisfies Record<string, Gloss>;

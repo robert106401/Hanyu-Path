@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module'; const { chromium } = createRequire(process.env.PW_ROOT ?? '/usr/lib/node_modules/')('playwright');
 import { mkdirSync, readFileSync } from 'node:fs';
 // Usage: serve dist on :8088, node e2e/dump.ts > /tmp/e2e/steps.json, then
-//   OUT=/tmp/e2e/tour-before node e2e/tour.mjs [390x844]
+//   OUT=/tmp/e2e/tour-before [THEME=classic] node e2e/tour.mjs [390x844]
 // Walks every screen on a phone: empty tabs, two lessons (every exercise kind, one wrong answer each),
 // results, filled tabs, word review, mistake review, the exam list, an exam's intro, questions and report.
 const steps = JSON.parse(readFileSync('/tmp/e2e/steps.json', 'utf8'));
@@ -15,7 +15,8 @@ const errs = [];
 const offscreen = [];
 p.on('pageerror', (e) => errs.push('pageerror ' + e.message));
 p.on('console', (m) => { if (m.type() === 'error') errs.push('console ' + m.text()); });
-await p.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.clear(); sessionStorage.setItem('seeded', '1'); } });
+// THEME=classic walks the kids' look; without it the tour sees the default look a new learner gets.
+await p.addInitScript((theme) => { if (!sessionStorage.getItem('seeded')) { localStorage.clear(); if (theme) localStorage.setItem('hanyu.theme', theme); sessionStorage.setItem('seeded', '1'); } }, process.env.THEME ?? '');
 await p.goto('http://localhost:8088/');
 await sleep(1800);
 let n = 0;
