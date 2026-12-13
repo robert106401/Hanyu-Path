@@ -5,7 +5,7 @@ import { ExerciseLayout } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Button, Press3D, Title } from '../components/ui';
 import { shuffled } from '../content/sentence';
-import { COLORS, FONT } from '../theme';
+import { COLORS, UI, FONT } from '../theme';
 
 /** Choice is one tappable answer: a main line plus an optional small line (pinyin or translation). */
 export type Choice = { key: string; main: string; sub?: string; picture?: ReactNode };
@@ -45,10 +45,10 @@ export function ChoiceExercise(props: Props) {
   };
 
   const toneOf = (key: string) => {
-    if (props.graded && key === props.answerKey) return { bg: COLORS.jadeSoft, edge: COLORS.jade, ink: COLORS.jadeEdge };
-    if (props.graded && key === picked) return { bg: COLORS.badSoft, edge: COLORS.bad, ink: COLORS.badEdge };
-    if (key === picked) return { bg: COLORS.skySoft, edge: COLORS.sky, ink: COLORS.skyEdge };
-    return { bg: COLORS.card, edge: COLORS.line, ink: COLORS.ink };
+    if (props.graded && key === props.answerKey) return { bg: UI.goodSoft, edge: COLORS.jade, ink: COLORS.jadeEdge };
+    if (props.graded && key === picked) return { bg: UI.badSoft, edge: COLORS.bad, ink: COLORS.badEdge };
+    if (key === picked) return { bg: UI.skySoft, edge: COLORS.sky, ink: COLORS.skyEdge };
+    return { bg: UI.surface, edge: UI.line, ink: UI.ink };
   };
 
   return (
@@ -106,6 +106,6 @@ const styles = StyleSheet.create({
   main: { fontSize: 18, fontWeight: '700' },
   cjk: { fontFamily: FONT.hanzi },
   hanzi: { fontSize: 36, fontWeight: '700', textAlign: 'center' },
-  sub: { fontSize: 14, color: COLORS.muted, marginTop: 2, fontWeight: '600' },
+  sub: { fontSize: 14, color: UI.muted, marginTop: 2, fontWeight: '600' },
   center: { textAlign: 'center' },
 });

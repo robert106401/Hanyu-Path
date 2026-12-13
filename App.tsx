@@ -27,7 +27,7 @@ import {
 } from './src/state/progress';
 import { momentsBetween, type Moment } from './src/state/achievements';
 import { buildReview, dueWords, wordOfSrsKey } from './src/state/srs';
-import { COLORS } from './src/theme';
+import { COLORS, UI } from './src/theme';
 
 /** Started once at module load so the first render can suspend on it instead of using an effect. */
 const savedProgress = loadProgress();
@@ -239,7 +239,7 @@ function Main() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: COLORS.paper },
+  root: { flex: 1, backgroundColor: UI.bg },
   home: { flex: 1 },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 });

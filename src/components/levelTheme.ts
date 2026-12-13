@@ -1,4 +1,5 @@
 import type { HskLevel } from '../content/types';
+import { Platform } from 'react-native';
 import { COLORS } from '../theme';
 
 /** LevelTheme colours one HSK level wherever it appears, so each level reads as its own stage. */
@@ -13,3 +14,13 @@ const LEVEL_THEMES: readonly LevelTheme[] = [
 
 /** themeOf returns the colours of an HSK level. */
 export const themeOf = (level: HskLevel): LevelTheme => LEVEL_THEMES[(level - 1) % LEVEL_THEMES.length];
+
+/**
+ * levelTint is the pale level colour behind a whole section (such as a level's mock papers).
+ * On the web a theme can repaint it through a CSS variable, so dark themes get a dark tint.
+ */
+export const levelTint = (level: HskLevel): string => {
+  const index = (level - 1) % LEVEL_THEMES.length;
+  const soft = LEVEL_THEMES[index].soft;
+  return Platform.OS === 'web' ? `var(--hp-level-tint-${index + 1}, ${soft})` : soft;
+};

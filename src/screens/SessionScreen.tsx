@@ -28,7 +28,7 @@ import { ExerciseView } from '../exercises/ExerciseView';
 import { t, type StringKey } from '../i18n';
 import { playSound, SoundEffect } from '../sfx';
 import { sessionAccuracy, sessionReducer, sessionStars, sessionXp, startSession, type Session } from '../state/session';
-import { COLORS } from '../theme';
+import { COLORS, UI } from '../theme';
 
 /** SessionMode tells a normal lesson apart from a mistake-book review and a spaced (FSRS) word review. */
 export const SessionMode = { Lesson: 'lesson', Review: 'review', Srs: 'srs' } as const;
@@ -157,8 +157,8 @@ function Feedback(props: { correct: boolean; combo: number; praise: StringKey; l
   const { correct, locale } = props;
   const compact = useCompact();
   const tone = correct
-    ? { bg: COLORS.jadeSoft, main: COLORS.jade, ink: COLORS.jadeEdge }
-    : { bg: COLORS.badSoft, main: COLORS.bad, ink: COLORS.badEdge };
+    ? { bg: UI.goodSoft, main: COLORS.jade, ink: COLORS.jadeEdge }
+    : { bg: UI.badSoft, main: COLORS.bad, ink: COLORS.badEdge };
   return (
     <Animated.View entering={SlideInDown.springify().damping(18)} style={[styles.feedback, { backgroundColor: tone.bg }]}>
       <View style={styles.verdictRow}>
@@ -327,7 +327,7 @@ function MissedRow(props: { item: SessionItem; locale: Locale }) {
   if (!answer) return null;
   return (
     <View style={styles.missed}>
-      {skill && <Chip label={t(props.locale, skill)} bg={COLORS.skySoft} ink={COLORS.skyEdge} />}
+      {skill && <Chip label={t(props.locale, skill)} bg={UI.skySoft} ink={COLORS.skyEdge} />}
       <AnswerCard answer={answer} locale={props.locale} compact audio={false} />
     </View>
   );
@@ -352,11 +352,11 @@ const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
   header: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 16, paddingVertical: 10 },
   close: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
-  track: { flex: 1, height: 18, borderRadius: 9, backgroundColor: COLORS.locked, overflow: 'hidden' },
+  track: { flex: 1, height: 18, borderRadius: 9, backgroundColor: UI.locked, overflow: 'hidden' },
   fill: { height: '100%', backgroundColor: COLORS.jade, borderRadius: 9 },
   shine: { position: 'absolute', top: 4, left: 8, right: 8, height: 4, borderRadius: 2, backgroundColor: '#ffffff55' },
   hearts: { flexDirection: 'row', alignItems: 'center', gap: 4, minWidth: 48 },
-  heartCount: { color: COLORS.red, fontWeight: '900', fontSize: 19 },
+  heartCount: { color: UI.primary, fontWeight: '900', fontSize: 19 },
   body: { flex: 1 },
   feedback: {
     paddingHorizontal: 20,
@@ -375,7 +375,7 @@ const styles = StyleSheet.create({
   reaction: { marginVertical: -12 },
   end: { alignItems: 'center', justifyContent: 'center', padding: 24, gap: 18 },
   endTitle: { fontSize: 30, fontWeight: '900', textAlign: 'center', color: COLORS.goldEdge },
-  endHint: { fontSize: 17, color: COLORS.muted, textAlign: 'center', fontWeight: '700' },
+  endHint: { fontSize: 17, color: UI.muted, textAlign: 'center', fontWeight: '700' },
   endButtons: { alignSelf: 'stretch', gap: 12, marginTop: 8 },
   results: { alignItems: 'center', paddingHorizontal: 20, paddingTop: 20, paddingBottom: 24, gap: 14 },
   bestRun: {
@@ -403,7 +403,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
   },
   statInner: {
-    backgroundColor: COLORS.card,
+    backgroundColor: UI.surface,
     margin: 2,
     marginTop: 0,
     borderRadius: 13,
@@ -418,7 +418,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: COLORS.goldSoft,
+    backgroundColor: UI.goldSoft,
     borderRadius: 14,
     paddingHorizontal: 16,
     paddingVertical: 10,
@@ -426,7 +426,7 @@ const styles = StyleSheet.create({
   perfectText: { fontWeight: '900', color: COLORS.goldEdge, fontSize: 15 },
   review: { alignSelf: 'stretch', gap: 10, marginTop: 4 },
   reviewTitle: { fontSize: 18, fontWeight: '900' },
-  reviewNote: { fontSize: 13, color: COLORS.muted, fontWeight: '700', textAlign: 'center' },
+  reviewNote: { fontSize: 13, color: UI.muted, fontWeight: '700', textAlign: 'center' },
   missed: { gap: 6 },
-  footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, borderTopWidth: 2, borderTopColor: COLORS.line },
+  footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, borderTopWidth: 2, borderTopColor: UI.line },
 });

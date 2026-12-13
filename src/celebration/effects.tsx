@@ -12,7 +12,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Defs, Path, RadialGradient, Stop } from 'react-native-svg';
 import { Text } from '../components/Text';
-import { COLORS } from '../theme';
+import { COLORS, UI } from '../theme';
 
 /**
  * useAnimateOnLayout starts an animation the first time a view is laid out,
@@ -30,7 +30,7 @@ export function useAnimateOnLayout(start: (value: SharedValue<number>) => void) 
   return { value, onLayout };
 }
 
-const PARTY = [COLORS.red, COLORS.gold, COLORS.sky, COLORS.jade, COLORS.flame, COLORS.plum] as const;
+const PARTY = [UI.primary, COLORS.gold, COLORS.sky, COLORS.jade, COLORS.flame, COLORS.plum] as const;
 
 /** CONFETTI_SECONDS is how long the whole confetti shower lasts. */
 const CONFETTI_SECONDS = 4.6;

@@ -11,7 +11,7 @@ import { Character, type Locale, type Sentence } from '../content/types';
 import { t } from '../i18n';
 import { inAppBrowserName } from '../inAppBrowser';
 import { getRecognizer } from '../speech';
-import { COLORS, FONT } from '../theme';
+import { COLORS, UI, FONT } from '../theme';
 
 /** Created once per page; null where the device has no speech recognition at all. */
 const recognizer = getRecognizer();
@@ -92,8 +92,8 @@ export function SpeakExercise(props: Props) {
           <Press3D
             label={t(locale, listening ? 'listening' : 'tapToSpeak')}
             onPress={listening ? () => recognizer.stop() : listen}
-            bg={listening ? COLORS.red : COLORS.sky}
-            edge={listening ? COLORS.redEdge : COLORS.skyEdge}
+            bg={listening ? UI.primary : COLORS.sky}
+            edge={listening ? UI.primaryEdge : COLORS.skyEdge}
             radius={28}
           >
             <View style={styles.mic}>
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
   speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: 4, marginBottom: 24 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   flexShrink: { flexShrink: 1 },
-  gloss: { fontSize: 14, fontWeight: '700', color: COLORS.muted, marginTop: 2 },
+  gloss: { fontSize: 14, fontWeight: '700', color: UI.muted, marginTop: 2 },
   center: { alignItems: 'center', gap: 16 },
   mic: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 26, paddingVertical: 16 },
   micText: { color: '#fff', fontSize: 18, fontWeight: '900' },
@@ -148,12 +148,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
-    backgroundColor: COLORS.card,
+    backgroundColor: UI.surface,
     borderWidth: 2,
     borderRadius: 18,
     padding: 14,
   },
   score: { fontSize: 30, fontWeight: '900', minWidth: 76, textAlign: 'center' },
-  resultLabel: { fontSize: 12, fontWeight: '900', color: COLORS.muted, textTransform: 'uppercase', letterSpacing: 0.5 },
-  note: { fontSize: 15, fontWeight: '700', color: COLORS.muted, textAlign: 'center', lineHeight: 22 },
+  resultLabel: { fontSize: 12, fontWeight: '900', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.5 },
+  note: { fontSize: 15, fontWeight: '700', color: UI.muted, textAlign: 'center', lineHeight: 22 },
 });

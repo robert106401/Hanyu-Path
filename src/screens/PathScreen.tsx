@@ -12,7 +12,8 @@ import { Locale, type Gloss, type HskLevel, type Lesson, type Unit } from '../co
 import { themeOf } from '../components/levelTheme';
 import { LOCALE_LABELS, t } from '../i18n';
 import type { Progress } from '../state/progress';
-import { COLORS, FONT } from '../theme';
+import { COLORS, UI, FONT } from '../theme';
+import { useUiPalette } from '../appearance/store';
 
 const NodeState = { Done: 'done', Current: 'current', Locked: 'locked' } as const;
 type NodeState = (typeof NodeState)[keyof typeof NodeState];
@@ -166,7 +167,7 @@ export function PathScreen(props: Props) {
         <View style={styles.stats}>
           <View style={styles.stat}>
             <Flame lit={streak.days > 0} size={26} />
-            <Text style={[styles.statText, { color: streak.days > 0 ? COLORS.flame : COLORS.lockedEdge }]}>{streak.days}</Text>
+            <Text style={[styles.statText, { color: streak.days > 0 ? COLORS.flame : UI.lockedEdge }]}>{streak.days}</Text>
           </View>
           <View style={styles.stat}>
             <Coin size={24} />
@@ -286,6 +287,7 @@ function LevelTabs(props: {
   unitsDone: (level: HskLevel) => number;
   onSelect: (level: HskLevel) => void;
 }) {
+  const ui = useUiPalette();
   return (
     <View style={styles.levelTabs}>
       {LEVELS.map((lv) => {
@@ -294,7 +296,7 @@ function LevelTabs(props: {
         const locked = lv > props.reached;
         const total = COURSE.filter((u) => u.level === lv).length;
         const done = props.unitsDone(lv);
-        const ink = on ? '#fff' : locked ? COLORS.lockedEdge : theme.edge;
+        const ink = on ? '#fff' : locked ? ui.lockedEdge : theme.edge;
         return (
           <Pressable
             key={lv}
@@ -305,7 +307,7 @@ function LevelTabs(props: {
             onPress={() => props.onSelect(lv)}
             style={[
               styles.levelTab,
-              { borderColor: on ? theme.edge : COLORS.line, backgroundColor: on ? theme.bg : COLORS.card },
+              { borderColor: on ? theme.edge : UI.line, backgroundColor: on ? theme.bg : UI.surface },
             ]}
           >
             <View style={styles.levelTabHead}>
@@ -313,10 +315,10 @@ function LevelTabs(props: {
               {locked && <LockIcon color={ink} />}
               {done === total && <CheckIcon color={ink} />}
             </View>
-            <View style={[styles.levelTabTrack, { backgroundColor: on ? '#ffffff55' : COLORS.line }]}>
+            <View style={[styles.levelTabTrack, { backgroundColor: on ? '#ffffff55' : UI.line }]}>
               <View style={[styles.levelTabFill, { width: `${(done / total) * 100}%`, backgroundColor: on ? '#fff' : theme.bg }]} />
             </View>
-            <Text style={[styles.levelTabCount, { color: on ? '#fff' : COLORS.muted }]}>
+            <Text style={[styles.levelTabCount, { color: on ? '#fff' : UI.muted }]}>
               {done}/{total}
             </Text>
           </Pressable>
@@ -388,8 +390,8 @@ function Trail(props: { offsets: readonly number[]; doneCount: number }) {
 
 const NODE_COLORS: Record<NodeState, { bg: string; edge: string; icon: string }> = {
   done: { bg: COLORS.gold, edge: COLORS.goldEdge, icon: '#fff' },
-  current: { bg: COLORS.red, edge: COLORS.redEdge, icon: '#fff' },
-  locked: { bg: COLORS.locked, edge: COLORS.lockedEdge, icon: '#B7AFA3' },
+  current: { bg: UI.primary, edge: UI.primaryEdge, icon: '#fff' },
+  locked: { bg: UI.locked, edge: UI.lockedEdge, icon: '#B7AFA3' },
 };
 
 /** LessonNode is one round stop on the path, with its title and start action. */
@@ -425,7 +427,7 @@ function LessonNode(props: {
           </View>
         </Press3D>
       </View>
-      <Text style={[styles.nodeLabel, props.state === NodeState.Locked && { color: COLORS.muted }]}>
+      <Text style={[styles.nodeLabel, props.state === NodeState.Locked && { color: UI.muted }]}>
         {props.lesson.title[props.locale]}
       </Text>
     </View>
@@ -474,25 +476,25 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderBottomWidth: 2,
-    borderBottomColor: COLORS.line,
-    backgroundColor: COLORS.paper,
+    borderBottomColor: UI.line,
+    backgroundColor: UI.bg,
   },
   stats: { flexDirection: 'row', alignItems: 'center', gap: 18 },
   stat: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   statText: { fontSize: 18, fontWeight: '900' },
-  switch: { flexDirection: 'row', borderWidth: 2, borderColor: COLORS.line, borderRadius: 14, overflow: 'hidden' },
+  switch: { flexDirection: 'row', borderWidth: 2, borderColor: UI.line, borderRadius: 14, overflow: 'hidden' },
   switchItem: { paddingHorizontal: 14, paddingVertical: 9, minWidth: 48, alignItems: 'center' },
   switchOn: { backgroundColor: COLORS.sky },
-  switchText: { fontWeight: '900', color: COLORS.muted, fontSize: 14 },
+  switchText: { fontWeight: '900', color: UI.muted, fontSize: 14 },
   scroll: { padding: 16, paddingBottom: 48 },
   levelTabs: {
     flexDirection: 'row',
     gap: 8,
     paddingHorizontal: 16,
     paddingVertical: 10,
-    backgroundColor: COLORS.paper,
+    backgroundColor: UI.bg,
     borderBottomWidth: 2,
-    borderBottomColor: COLORS.line,
+    borderBottomColor: UI.line,
   },
   levelTab: {
     flex: 1,
@@ -512,10 +514,10 @@ const styles = StyleSheet.create({
   levelTabCount: { fontSize: 10, fontWeight: '800' },
   flexShrink: { flexShrink: 1 },
   banner: {
-    backgroundColor: COLORS.red,
+    backgroundColor: UI.primary,
     borderRadius: 22,
     borderBottomWidth: 6,
-    borderBottomColor: COLORS.redEdge,
+    borderBottomColor: UI.primaryEdge,
     padding: 18,
     flexDirection: 'row',
     overflow: 'hidden',
@@ -533,14 +535,14 @@ const styles = StyleSheet.create({
   trail: { position: 'absolute', top: 0, left: '50%', marginLeft: -TRAIL_WIDTH / 2 },
   node: { alignItems: 'center', width: 150, height: ROW, justifyContent: 'flex-start' },
   ring: { width: 92, height: 92, borderRadius: 46, alignItems: 'center', justifyContent: 'center', marginTop: 24 },
-  ringOn: { borderWidth: 6, borderColor: COLORS.redSoft },
+  ringOn: { borderWidth: 6, borderColor: UI.primarySoft },
   circle: { width: 72, height: 64, alignItems: 'center', justifyContent: 'center' },
   nodeLabel: {
     marginTop: 2,
     fontSize: 13,
     fontWeight: '800',
     textAlign: 'center',
-    backgroundColor: COLORS.paper,
+    backgroundColor: UI.bg,
     paddingHorizontal: 6,
     borderRadius: 6,
   },
@@ -548,29 +550,29 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: -10,
     zIndex: 2,
-    backgroundColor: COLORS.card,
+    backgroundColor: UI.surface,
     borderWidth: 2,
-    borderColor: COLORS.line,
+    borderColor: UI.line,
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 5,
     alignItems: 'center',
   },
-  startText: { color: COLORS.red, fontWeight: '900', fontSize: 14, letterSpacing: 0.6, textTransform: 'uppercase' },
+  startText: { color: UI.primary, fontWeight: '900', fontSize: 14, letterSpacing: 0.6, textTransform: 'uppercase' },
   startArrow: {
     position: 'absolute',
     bottom: -7,
     width: 12,
     height: 12,
-    backgroundColor: COLORS.card,
+    backgroundColor: UI.surface,
     borderRightWidth: 2,
     borderBottomWidth: 2,
-    borderColor: COLORS.line,
+    borderColor: UI.line,
     transform: [{ rotate: '45deg' }],
   },
   mascot: { position: 'absolute', alignItems: 'center' },
   cheer: { marginBottom: -4 },
-  cheerText: { fontFamily: FONT.hanzi, fontWeight: '800', fontSize: 16, color: COLORS.red },
+  cheerText: { fontFamily: FONT.hanzi, fontWeight: '800', fontSize: 16, color: UI.primary },
   decor: { position: 'absolute' },
   nextUnit: {
     marginTop: 12,
@@ -581,10 +583,10 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     borderWidth: 2,
     borderStyle: 'dashed',
-    borderColor: COLORS.lockedEdge,
+    borderColor: UI.lockedEdge,
   },
-  nextHanzi: { fontFamily: FONT.hanzi, fontSize: 30, fontWeight: '900', color: COLORS.lockedEdge },
-  nextLabel: { fontSize: 12, fontWeight: '900', color: COLORS.muted, letterSpacing: 0.6, textTransform: 'uppercase' },
-  nextTitle: { fontSize: 18, fontWeight: '900', color: COLORS.muted },
-  note: { marginTop: 28, textAlign: 'center', color: COLORS.muted, fontSize: 13 },
+  nextHanzi: { fontFamily: FONT.hanzi, fontSize: 30, fontWeight: '900', color: UI.lockedEdge },
+  nextLabel: { fontSize: 12, fontWeight: '900', color: UI.muted, letterSpacing: 0.6, textTransform: 'uppercase' },
+  nextTitle: { fontSize: 18, fontWeight: '900', color: UI.muted },
+  note: { marginTop: 28, textAlign: 'center', color: UI.muted, fontSize: 13 },
 });

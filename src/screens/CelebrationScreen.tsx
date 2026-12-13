@@ -16,7 +16,7 @@ import { playSound, SoundEffect } from '../sfx';
 import { shareText, ShareOutcome } from '../share';
 import { levelUnits, unitStudyMs, unitWords, type Badge, type Moment } from '../state/achievements';
 import type { Progress } from '../state/progress';
-import { COLORS, FONT } from '../theme';
+import { COLORS, UI, FONT } from '../theme';
 
 /** MOMENT_SOUND is the sound each celebration opens with. */
 const MOMENT_SOUND: Record<Moment['kind'], SoundEffect> = {
@@ -147,7 +147,7 @@ function UnitMoment(props: { unit: Unit; progress: Progress; onContinue: () => v
   const message = ct(locale, 'shareUnit', { title: unit.title[locale], level: unit.level, words });
   return (
     <Stage
-      bg={COLORS.paper}
+      bg={UI.bg}
       effects={
         <>
           <Confetti />
@@ -192,7 +192,7 @@ function HskMoment(props: { level: HskLevel; progress: Progress; onContinue: () 
   const opensNext = levelUnits(level + 1).length > 0;
   return (
     <Stage
-      bg={COLORS.red}
+      bg={UI.primary}
       effects={
         <>
           <Confetti count={56} />
@@ -238,7 +238,7 @@ function LevelUpMoment(props: { level: number; locale: Locale; onContinue: () =>
   const ring = compact ? 130 : 160;
   return (
     <Stage
-      bg={COLORS.paper}
+      bg={UI.bg}
       effects={
         <>
           <Burst x="22%" y="16%" color={COLORS.sky} delay={300} />
@@ -276,7 +276,7 @@ function BadgesMoment(props: { badges: readonly Badge[]; locale: Locale; onConti
   const lead = BADGE_TONES[shown[0].tone];
   return (
     <Stage
-      bg={COLORS.paper}
+      bg={UI.bg}
       effects={
         <>
           <Burst x="20%" y="14%" color={lead.main} delay={300} />
@@ -322,7 +322,7 @@ function StreakMoment(props: { days: number; today: string | null; locale: Local
     return { day: new Date(today.getTime() - back * DAY_MS).getDay(), lit: back < days, isToday: back === 0 };
   });
   return (
-    <Stage bg={COLORS.paper} footer={<Button label={t(locale, 'continue')} onPress={props.onContinue} />}>
+    <Stage bg={UI.bg} footer={<Button label={t(locale, 'continue')} onPress={props.onContinue} />}>
       <Hero rays={COLORS.flame} raysOpacity={0.35}>
         <Animated.View entering={ZoomIn.springify().damping(7)}>
           <Pulse scale={1.1}>
@@ -377,8 +377,8 @@ const styles = StyleSheet.create({
   title: { fontSize: 30, fontWeight: '900', textAlign: 'center' },
   titleBig: { fontSize: 34 },
   subtitle: { fontSize: 20, fontWeight: '900', textAlign: 'center' },
-  cheer: { fontFamily: FONT.hanzi, fontSize: 18, fontWeight: '800', color: COLORS.red },
-  hint: { fontSize: 16, fontWeight: '700', color: COLORS.muted, textAlign: 'center', lineHeight: 22 },
+  cheer: { fontFamily: FONT.hanzi, fontSize: 18, fontWeight: '800', color: UI.primary },
+  hint: { fontSize: 16, fontWeight: '700', color: UI.muted, textAlign: 'center', lineHeight: 22 },
   copied: { textAlign: 'center', fontWeight: '800', color: COLORS.jadeEdge, fontSize: 14 },
   statRow: { flexDirection: 'row', gap: 10, alignSelf: 'stretch', justifyContent: 'center' },
   stat: {
@@ -388,17 +388,17 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 16,
     borderWidth: 2,
-    borderColor: COLORS.line,
+    borderColor: UI.line,
     borderBottomWidth: 4,
-    backgroundColor: COLORS.card,
+    backgroundColor: UI.surface,
   },
   statLight: { backgroundColor: '#ffffff1f', borderColor: '#ffffff40' },
   statValue: { fontSize: 22, fontWeight: '900' },
-  statLabel: { fontSize: 12, fontWeight: '800', color: COLORS.muted, textTransform: 'uppercase', letterSpacing: 0.5 },
+  statLabel: { fontSize: 12, fontWeight: '800', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.5 },
   ring: {
     backgroundColor: COLORS.sky,
     borderWidth: 6,
-    borderColor: COLORS.skySoft,
+    borderColor: UI.skySoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -407,7 +407,7 @@ const styles = StyleSheet.create({
   badgeList: { alignSelf: 'stretch', gap: 8 },
   badgeLine: { alignItems: 'center' },
   badgeName: { fontSize: 18, fontWeight: '900', textAlign: 'center' },
-  badgeDetail: { fontSize: 14, fontWeight: '700', color: COLORS.muted, textAlign: 'center' },
+  badgeDetail: { fontSize: 14, fontWeight: '700', color: UI.muted, textAlign: 'center' },
   streakNumber: { alignItems: 'center', marginTop: -8 },
   streakLabel: { fontSize: 20, fontWeight: '900', color: COLORS.flame, marginTop: -6 },
   week: {
@@ -416,16 +416,16 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 18,
     borderWidth: 2,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.card,
+    borderColor: UI.line,
+    backgroundColor: UI.surface,
   },
   weekDay: { alignItems: 'center', gap: 6, width: 36 },
-  weekLabel: { fontSize: 12, fontWeight: '900', color: COLORS.muted },
+  weekLabel: { fontSize: 12, fontWeight: '900', color: UI.muted },
   weekDot: {
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: COLORS.locked,
+    backgroundColor: UI.locked,
     alignItems: 'center',
     justifyContent: 'center',
   },

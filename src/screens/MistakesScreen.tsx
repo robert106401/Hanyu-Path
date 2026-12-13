@@ -8,7 +8,7 @@ import { answerOf, findItem, skillOf } from '../content/lookup';
 import type { Locale } from '../content/types';
 import { t } from '../i18n';
 import type { MistakeEntry } from '../state/progress';
-import { COLORS } from '../theme';
+import { COLORS, UI } from '../theme';
 
 /** REVIEW_SIZE caps how many mistakes one review session practises. */
 export const REVIEW_SIZE = 10;
@@ -52,7 +52,7 @@ export function MistakesScreen(props: Props) {
           return (
             <Animated.View key={key} entering={FadeInDown.delay(i * 50)} style={styles.row}>
               <View style={styles.rowHead}>
-                {skill && <Chip label={t(locale, skill)} bg={COLORS.skySoft} ink={COLORS.skyEdge} />}
+                {skill && <Chip label={t(locale, skill)} bg={UI.skySoft} ink={COLORS.skyEdge} />}
                 <Text style={styles.lesson}>{found.lesson.title[locale]}</Text>
                 <View style={styles.flex} />
                 <Text style={styles.times}>
@@ -85,12 +85,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 14,
     borderBottomWidth: 2,
-    borderBottomColor: COLORS.line,
+    borderBottomColor: UI.line,
   },
   back: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   title: { fontSize: 22, fontWeight: '900', flex: 1 },
   count: {
-    backgroundColor: COLORS.red,
+    backgroundColor: UI.primary,
     borderRadius: 999,
     minWidth: 32,
     paddingHorizontal: 10,
@@ -104,15 +104,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: COLORS.goldSoft,
+    backgroundColor: UI.goldSoft,
     borderRadius: 18,
     padding: 12,
   },
   introText: { flex: 1, fontSize: 15, fontWeight: '700', lineHeight: 21 },
   row: { gap: 6 },
   rowHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  lesson: { fontSize: 13, fontWeight: '700', color: COLORS.muted },
+  lesson: { fontSize: 13, fontWeight: '700', color: UI.muted },
   flex: { flex: 1 },
   times: { fontSize: 13, fontWeight: '900', color: COLORS.bad },
-  footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, borderTopWidth: 2, borderTopColor: COLORS.line },
+  footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, borderTopWidth: 2, borderTopColor: UI.line },
 });

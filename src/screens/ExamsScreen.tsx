@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { themeOf } from '../components/levelTheme';
+import { levelTint, themeOf } from '../components/levelTheme';
 import { Text } from '../components/Text';
 import { Press3D } from '../components/ui';
 import { COURSE } from '../content/course';
@@ -10,7 +10,7 @@ import { EXAM_SPECS } from '../exam/spec';
 import { et } from '../exam/strings';
 import type { ExamPaper } from '../exam/types';
 import type { ExamAttempt, Progress } from '../state/progress';
-import { COLORS, FONT } from '../theme';
+import { COLORS, UI, FONT } from '../theme';
 
 /** LEVELS lists the HSK levels the course covers; each gets a section, with or without papers yet. */
 const LEVELS: readonly HskLevel[] = [...new Set(COURSE.map((u) => u.level))];
@@ -42,7 +42,7 @@ export function ExamsScreen(props: Props) {
 function LevelExams(props: { level: HskLevel } & Props) {
   const theme = themeOf(props.level);
   return (
-    <View style={[styles.level, { backgroundColor: theme.soft, borderColor: theme.bg }]}>
+    <View style={[styles.level, { backgroundColor: levelTint(props.level), borderColor: theme.bg }]}>
       <Text style={[styles.levelName, { color: theme.edge }]}>HSK {props.level}</Text>
       {hasExams(props.level) ? (
         papersOf(props.level).map((paper) => (
@@ -121,22 +121,22 @@ function Trophy() {
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
   body: { padding: 16, gap: 14, paddingBottom: 40 },
-  title: { fontSize: 26, fontWeight: '900', color: COLORS.ink },
-  hint: { fontSize: 14, color: COLORS.muted, lineHeight: 20, marginTop: -6 },
+  title: { fontSize: 26, fontWeight: '900', color: UI.ink },
+  hint: { fontSize: 14, color: UI.muted, lineHeight: 20, marginTop: -6 },
   level: { borderRadius: 20, borderWidth: 2, padding: 14, gap: 10 },
   levelName: { fontSize: 22, fontWeight: '900' },
-  soon: { fontSize: 14, fontWeight: '700', color: COLORS.muted },
-  paper: { backgroundColor: COLORS.card, borderRadius: 16, borderWidth: 2, borderColor: COLORS.line, padding: 12, gap: 8 },
+  soon: { fontSize: 14, fontWeight: '700', color: UI.muted },
+  paper: { backgroundColor: UI.surface, borderRadius: 16, borderWidth: 2, borderColor: UI.line, padding: 12, gap: 8 },
   paperHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   flex: { flex: 1 },
-  paperName: { fontSize: 18, fontWeight: '900', color: COLORS.ink },
-  meta: { fontSize: 13, color: COLORS.muted, fontWeight: '700' },
+  paperName: { fontSize: 18, fontWeight: '900', color: UI.ink },
+  meta: { fontSize: 13, color: UI.muted, fontWeight: '700' },
   start: { color: '#fff', fontWeight: '900', fontSize: 15, paddingHorizontal: 18, paddingVertical: 10 },
   history: { gap: 6 },
   best: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   bestText: { fontSize: 15, fontWeight: '900', color: COLORS.goldEdge },
   recent: { flexDirection: 'row', gap: 8 },
-  chip: { backgroundColor: COLORS.goldSoft, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4, alignItems: 'center' },
-  chipScore: { fontSize: 15, fontWeight: '900', color: COLORS.ink, fontFamily: FONT.ui },
-  chipDate: { fontSize: 11, color: COLORS.muted, fontWeight: '700' },
+  chip: { backgroundColor: UI.goldSoft, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4, alignItems: 'center' },
+  chipScore: { fontSize: 15, fontWeight: '900', color: UI.ink, fontFamily: FONT.ui },
+  chipDate: { fontSize: 11, color: UI.muted, fontWeight: '700' },
 });

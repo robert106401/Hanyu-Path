@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { COLORS } from '../theme';
+import { UI } from '../theme';
 
 /**
  * ExerciseLayout keeps an exercise's main button pinned to the bottom of the
@@ -27,5 +27,5 @@ const styles = StyleSheet.create({
   wrap: { flex: 1 },
   scroll: { flex: 1 },
   content: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 4, paddingBottom: 16 },
-  footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, borderTopWidth: 2, borderTopColor: COLORS.line },
+  footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, borderTopWidth: 2, borderTopColor: UI.line },
 });
