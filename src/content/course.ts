@@ -7,5 +7,28 @@ import { HSK1_UNIT10 } from './hsk1-unit10';
 import { HSK1_UNIT13 } from './hsk1-unit13';
 import type { Unit } from './types';
 
-/** COURSE is the ordered list of units on the learning path. */
-export const COURSE: readonly Unit[] = [HSK1_UNIT1, HSK1_UNIT2, HSK1_UNIT3, HSK1_UNIT4, HSK1_UNIT5, HSK1_UNIT10, HSK1_UNIT13];
+/**
+ * COURSE is the ordered list of units on the learning path: every HSK 1 unit
+ * by number, then every HSK 2 unit by number (one line per unit).
+ */
+export const COURSE: readonly Unit[] = [
+  HSK1_UNIT1,
+  HSK1_UNIT2,
+  HSK1_UNIT3,
+  HSK1_UNIT4,
+  HSK1_UNIT5,
+  HSK1_UNIT10,
+  HSK1_UNIT13,
+  // HSK 2 units go below, in unit order.
+];
+
+/**
+ * unitNumber reads a unit's number within its HSK level from its id
+ * (hsk2-u9 is unit 9 of HSK 2), so the path can number each level from 1.
+ * Returns undefined when the id does not follow that pattern.
+ */
+export function unitNumber(unit: Unit): number | undefined {
+  const match = /^hsk(\d)-u(\d+)$/.exec(unit.id);
+  if (!match || Number(match[1]) !== unit.level) return undefined;
+  return Number(match[2]);
+}
