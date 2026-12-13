@@ -49,3 +49,14 @@ export const HSK2_UN_SCENES: Record<keyof typeof HSK2_UN_WORDS, () => ReactNode>
 - `src/components/pictures.tsx`：`import { HSK2_UN_SCENES } from './scenes/hsk2-uN';` 和 `...HSK2_UN_SCENES,`
 - `src/content/course.ts`：import 和 `HSK2_UNITN,`（写在 `// HSK 2 units go below` 下面）
 - 写字题用到新汉字时跑 `npx tsx scripts/gen-strokes.ts`，不要手改 `strokes.ts`。
+
+## 同一个字有两个读音
+
+一个字在大纲里有两个用法、读音不同时（比如第 11 单元的“过”：动词 guò 和助词 guo），第二个读音用 `字_拼音` 作键，`hanzi` 仍写原字：
+
+```ts
+过: { hanzi: '过', pinyin: 'guò', level: 2, gloss: { en: 'to pass; to spend (time)', id: 'melewati' } },
+过_guo: { hanzi: '过', pinyin: 'guo', level: 2, gloss: { en: '(particle: have done before)', id: '(partikel: pernah)' } },
+```
+
+`check:content` 按 `hanzi` 核对等级和分词表，所以两个键都算第 11 单元的“过”。
