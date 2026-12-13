@@ -21,6 +21,9 @@ import { Text } from '../components/Text';
 import { Button, ButtonTone, Chip, Coin, Flame, Heart, Star } from '../components/ui';
 import { answerOf, skillOf, type SessionItem } from '../content/lookup';
 import type { Locale } from '../content/types';
+import { Burst, Confetti, Odometer } from '../celebration/effects';
+import { LevelBar } from '../celebration/LevelBar';
+import { ct } from '../celebration/strings';
 import { ExerciseView } from '../exercises/ExerciseView';
 import { t, type StringKey } from '../i18n';
 import { playSound, SoundEffect } from '../sfx';
@@ -32,12 +35,14 @@ export const SessionMode = { Lesson: 'lesson', Review: 'review', Srs: 'srs' } as
 export type SessionMode = (typeof SessionMode)[keyof typeof SessionMode];
 
 /** SessionResult is what a finished session reports back to saved progress. */
-export type SessionResult = { xp: number; missed: readonly string[]; keys: readonly string[] };
+export type SessionResult = { xp: number; ms: number; missed: readonly string[]; keys: readonly string[] };
 
 type Props = {
   items: readonly SessionItem[];
   mode: SessionMode;
   locale: Locale;
+  /** totalXp is the learner's XP before this session, for the level bar on the results screen. */
+  totalXp: number;
   onExit: () => void;
   onMistake: (key: string) => void;
   onComplete: (result: SessionResult) => void;
@@ -55,7 +60,16 @@ export function SessionScreen(props: Props) {
   const { phase } = session;
 
   if (phase.kind === 'finished') {
-    return <Results session={session} mode={props.mode} locale={locale} startedAt={startedAt} onDone={props.onComplete} />;
+    return (
+      <Results
+        session={session}
+        mode={props.mode}
+        locale={locale}
+        startedAt={startedAt}
+        totalXp={props.totalXp}
+        onDone={props.onComplete}
+      />
+    );
   }
 
   if (phase.kind === 'failed') {
@@ -88,6 +102,12 @@ export function SessionScreen(props: Props) {
     dispatch({ type: 'graded', correct });
   };
 
+  // The finishing chime plays on the tap that opens the results, so it lands with the stars.
+  const advance = () => {
+    if (session.hearts > 0 && session.position + 1 >= session.queue.length) playSound(SoundEffect.Complete);
+    dispatch({ type: 'advanced' });
+  };
+
   return (
     <View style={styles.screen}>
       <View style={styles.header}>
@@ -110,7 +130,7 @@ export function SessionScreen(props: Props) {
             locale={locale}
             graded={phase.kind === 'feedback'}
             onGraded={onGraded}
-            onAdvance={() => dispatch({ type: 'advanced' })}
+            onAdvance={advance}
           />
         </Animated.View>
       </View>
@@ -121,7 +141,7 @@ export function SessionScreen(props: Props) {
           combo={session.combo}
           praise={PRAISE[session.position % PRAISE.length]}
           locale={locale}
-          onContinue={() => dispatch({ type: 'advanced' })}
+          onContinue={advance}
         />
       )}
     </View>
@@ -188,15 +208,6 @@ function ProgressBar(props: { value: number }) {
   );
 }
 
-const CONFETTI = Array.from({ length: 22 }, (_, i) => ({
-  left: `${(i * 37) % 100}%` as const,
-  top: (i * 53) % 200,
-  color: [COLORS.red, COLORS.gold, COLORS.sky, COLORS.jade, COLORS.flame][i % 5],
-  rotate: `${(i * 47) % 180}deg`,
-  delay: (i % 9) * 60,
-  round: i % 3 === 0,
-}));
-
 const formatDuration = (ms: number): string => {
   const total = Math.max(1, Math.round(ms / 1000));
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
@@ -217,10 +228,12 @@ function Results(props: {
   mode: SessionMode;
   locale: Locale;
   startedAt: number;
+  totalXp: number;
   onDone: (result: SessionResult) => void;
 }) {
   const { session, locale } = props;
-  const [duration] = useState(() => formatDuration(Date.now() - props.startedAt));
+  const [ms] = useState(() => Date.now() - props.startedAt);
+  const duration = formatDuration(ms);
   const compact = useCompact();
   const stars = sessionStars(session);
   const xp = sessionXp(session);
@@ -229,36 +242,22 @@ function Results(props: {
   const listed = review ? keys.filter((k) => !session.missed.includes(k)) : session.missed;
   const listTitle = review ? t(locale, 'cleared') : `${t(locale, 'yourMistakes')} · ${session.missed.length}`;
 
-  const finish = () => {
-    playSound(SoundEffect.Complete);
-    props.onDone({ xp, missed: session.missed, keys });
-  };
+  const finish = () => props.onDone({ xp, ms, missed: session.missed, keys });
 
   return (
     <View style={styles.screen}>
+      <Confetti count={stars === 3 ? 40 : 24} />
       <ScrollView style={styles.body} contentContainerStyle={styles.results}>
-        <View style={styles.confetti} pointerEvents="none">
-          {CONFETTI.map((c, i) => (
-            <Animated.View
-              key={i}
-              entering={ZoomIn.delay(c.delay).springify()}
-              style={[
-                styles.piece,
-                { left: c.left, top: c.top, backgroundColor: c.color, transform: [{ rotate: c.rotate }] },
-                c.round && styles.round,
-              ]}
-            />
-          ))}
-        </View>
         <View style={styles.stars}>
           {([1, 2, 3] as const).map((n) => (
             <Animated.View
               key={n}
-              entering={ZoomIn.delay(150 + n * 160)
+              entering={ZoomIn.delay(150 + n * 220)
                 .springify()
-                .damping(9)}
+                .damping(7)}
               style={n === 2 ? styles.starMiddle : undefined}
             >
+              {n <= stars && <Burst x="50%" y="50%" color={COLORS.gold} delay={250 + n * 220} radius={46} sparks={10} />}
               <Star filled={n <= stars} size={n === 2 ? (compact ? 64 : 76) : compact ? 48 : 56} />
             </Animated.View>
           ))}
@@ -270,12 +269,18 @@ function Results(props: {
           <Text style={styles.endTitle}>{t(locale, TITLE_BY_MODE[props.mode] ?? TITLE_BY_STARS[stars])}</Text>
           <Text style={styles.endHint}>太棒了！</Text>
         </Animated.View>
+        {session.bestCombo >= 3 && (
+          <Animated.View entering={ZoomIn.delay(420).springify()} style={styles.bestRun}>
+            <Flame lit size={18} />
+            <Text style={styles.bestRunText}>{ct(locale, 'bestRun', { n: session.bestCombo })}</Text>
+          </Animated.View>
+        )}
 
         <View style={styles.stats}>
           <StatTile
             delay={500}
             label={t(locale, 'xpEarned')}
-            value={`+${xp}`}
+            value={<Odometer from={0} to={xp} prefix="+" size={22} color={COLORS.goldEdge} delay={700} />}
             color={COLORS.gold}
             edge={COLORS.goldEdge}
             icon={<Coin size={22} />}
@@ -289,6 +294,9 @@ function Results(props: {
           />
           <StatTile delay={740} label={t(locale, 'time')} value={duration} color={COLORS.sky} edge={COLORS.skyEdge} />
         </View>
+        <Animated.View entering={FadeInDown.delay(820)} style={styles.levelBar}>
+          <LevelBar xp={props.totalXp + xp} gained={xp} locale={locale} delay={1000} />
+        </Animated.View>
 
         {listed.length === 0 && !review ? (
           <Animated.View entering={FadeInDown.delay(860)} style={styles.perfect}>
@@ -325,7 +333,7 @@ function MissedRow(props: { item: SessionItem; locale: Locale }) {
   );
 }
 
-function StatTile(props: { label: string; value: string; color: string; edge: string; icon?: ReactNode; delay: number }) {
+function StatTile(props: { label: string; value: ReactNode; color: string; edge: string; icon?: ReactNode; delay: number }) {
   return (
     <Animated.View
       entering={ZoomIn.delay(props.delay).springify()}
@@ -334,7 +342,7 @@ function StatTile(props: { label: string; value: string; color: string; edge: st
       <Text style={styles.statLabel}>{props.label}</Text>
       <View style={styles.statInner}>
         {props.icon}
-        <Text style={[styles.statValue, { color: props.edge }]}>{props.value}</Text>
+        {typeof props.value === 'string' ? <Text style={[styles.statValue, { color: props.edge }]}>{props.value}</Text> : props.value}
       </View>
     </Animated.View>
   );
@@ -370,9 +378,17 @@ const styles = StyleSheet.create({
   endHint: { fontSize: 17, color: COLORS.muted, textAlign: 'center', fontWeight: '700' },
   endButtons: { alignSelf: 'stretch', gap: 12, marginTop: 8 },
   results: { alignItems: 'center', paddingHorizontal: 20, paddingTop: 20, paddingBottom: 24, gap: 14 },
-  confetti: { position: 'absolute', top: 10, left: 0, right: 0, height: 220 },
-  piece: { position: 'absolute', width: 10, height: 16, borderRadius: 3 },
-  round: { width: 12, height: 12, borderRadius: 6 },
+  bestRun: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: '#FFF0E0',
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+  },
+  bestRunText: { fontWeight: '900', color: COLORS.flame, fontSize: 14 },
+  levelBar: { alignSelf: 'stretch' },
   stars: { flexDirection: 'row', alignItems: 'flex-end', gap: 6 },
   starMiddle: { marginBottom: 14 },
   stats: { flexDirection: 'row', gap: 10, alignSelf: 'stretch', justifyContent: 'center' },
