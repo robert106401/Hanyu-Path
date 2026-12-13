@@ -1,0 +1,33 @@
+import type { WordEntry } from '../types';
+
+/** HSK4_U24_WORDS is the vocabulary of HSK 4 unit 24 (reading & writing); every word is 2025 level 4. */
+export const HSK4_U24_WORDS = {
+  小说: { hanzi: '小说', pinyin: 'xiǎoshuō', level: 4, gloss: { en: 'novel; fiction', id: 'novel; cerita fiksi' } },
+  作家: { hanzi: '作家', pinyin: 'zuòjiā', level: 4, gloss: { en: 'writer; author (by profession)', id: 'penulis; pengarang' } },
+  作品: { hanzi: '作品', pinyin: 'zuòpǐn', level: 4, gloss: { en: 'work (of art or writing)', id: 'karya' } },
+  作者: { hanzi: '作者', pinyin: 'zuòzhě', level: 4, gloss: { en: 'author (of a particular text)', id: 'penulis (suatu tulisan)' } },
+  读者: { hanzi: '读者', pinyin: 'dúzhě', level: 4, gloss: { en: 'reader', id: 'pembaca' } },
+  篇: { hanzi: '篇', pinyin: 'piān', level: 4, gloss: { en: '(measure word for essays and articles)', id: '(kata satuan untuk karangan dan artikel)' } },
+  杂志: { hanzi: '杂志', pinyin: 'zázhì', level: 4, gloss: { en: 'magazine', id: 'majalah' } },
+  文章: { hanzi: '文章', pinyin: 'wénzhāng', level: 4, gloss: { en: 'article; essay', id: 'artikel; tulisan' } },
+  图: { hanzi: '图', pinyin: 'tú', level: 4, gloss: { en: 'picture; drawing; chart', id: 'gambar; bagan' } },
+  幅: { hanzi: '幅', pinyin: 'fú', level: 4, gloss: { en: '(measure word for paintings)', id: '(kata satuan untuk lukisan)' } },
+  首: { hanzi: '首', pinyin: 'shǒu', level: 4, gloss: { en: '(measure word for songs and poems)', id: '(kata satuan untuk lagu dan puisi)' } },
+  袋: { hanzi: '袋', pinyin: 'dài', level: 4, gloss: { en: 'bag; (measure word: a bag of)', id: 'kantong; (kata satuan: sekantong)' } },
+  有趣: { hanzi: '有趣', pinyin: 'yǒuqù', level: 4, gloss: { en: 'interesting; amusing', id: 'menarik; lucu' } },
+  无聊: { hanzi: '无聊', pinyin: 'wúliáo', level: 4, gloss: { en: 'boring; bored', id: 'membosankan; bosan' } },
+  笑话: { hanzi: '笑话', pinyin: 'xiàohua', level: 4, gloss: { en: 'joke', id: 'lelucon' } },
+  好笑: { hanzi: '好笑', pinyin: 'hǎoxiào', level: 4, gloss: { en: 'funny', id: 'lucu' } },
+  开玩笑: { hanzi: '开玩笑', pinyin: 'kāi wánxiào', level: 4, gloss: { en: 'to joke; to kid', id: 'bercanda' } },
+  内容: { hanzi: '内容', pinyin: 'nèiróng', level: 4, gloss: { en: 'content', id: 'isi' } },
+  文字: { hanzi: '文字', pinyin: 'wénzì', level: 4, gloss: { en: 'writing system; written words', id: 'aksara; tulisan' } },
+  改: { hanzi: '改', pinyin: 'gǎi', level: 4, gloss: { en: 'to correct; to change', id: 'memperbaiki; mengubah' } },
+  说法: { hanzi: '说法', pinyin: 'shuōfǎ', level: 4, gloss: { en: 'way of saying something; view', id: 'cara mengatakan; pendapat' } },
+  叫作: { hanzi: '叫作', pinyin: 'jiàozuò', level: 4, gloss: { en: 'to be called; to be known as', id: 'disebut' } },
+  引起: { hanzi: '引起', pinyin: 'yǐnqǐ', level: 4, gloss: { en: 'to cause; to arouse (interest)', id: 'menimbulkan; membangkitkan' } },
+  翻译: { hanzi: '翻译', pinyin: 'fānyì', level: 4, gloss: { en: 'to translate; translator', id: 'menerjemahkan; penerjemah' } },
+  之: { hanzi: '之', pinyin: 'zhī', level: 4, gloss: { en: '(formal) of (之一 one of)', id: '(formal) dari (之一 salah satu)' } },
+  者: { hanzi: '者', pinyin: 'zhě', level: 4, gloss: { en: '(suffix) person who … (报名者 applicant)', id: '(akhiran) orang yang … (报名者 pendaftar)' } },
+  就是: { hanzi: '就是', pinyin: 'jiùshì', level: 4, gloss: { en: 'just (do it); exactly (……就是了 that’s all)', id: 'saja; memang (……就是了 begitu saja)' } },
+  等_deng2: { hanzi: '等', pinyin: 'děng', level: 4, gloss: { en: 'and so on; etc.', id: 'dan sebagainya; dll.' } },
+} as const satisfies Record<string, WordEntry>;
