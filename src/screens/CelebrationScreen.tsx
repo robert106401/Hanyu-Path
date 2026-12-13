@@ -170,7 +170,7 @@ function UnitMoment(props: { unit: Unit; progress: Progress; onContinue: () => v
         <Chip label={`HSK ${unit.level} · ${t(locale, 'unit')} ${unitNumber(unit) ?? ''}`} bg={tone.soft} ink={tone.edge} />
         <Text style={[styles.title, { color: COLORS.goldEdge }]}>{ct(locale, 'unitComplete')}</Text>
         <Text style={styles.subtitle}>{unit.title[locale]}</Text>
-        <Text style={styles.cheer}>单元通关！</Text>
+        <Text style={styles.cheer}>太好了！</Text>
       </Animated.View>
       <StatRow stats={stats} />
     </Stage>
@@ -219,7 +219,7 @@ function HskMoment(props: { level: HskLevel; progress: Progress; onContinue: () 
       </Hero>
       <Animated.View entering={FadeInDown.delay(400)} style={styles.words}>
         <Text style={[styles.title, styles.titleBig, { color: '#fff' }]}>{ct(locale, 'hskComplete', { n: level })}</Text>
-        <Text style={[styles.cheer, { color: COLORS.gold }]}>恭喜你！</Text>
+        <Text style={[styles.cheer, { color: COLORS.gold }]}>太好了！</Text>
         <Text style={[styles.hint, { color: '#FFE3DC' }]}>{ct(locale, 'hskCompleteHint', { n: level })}</Text>
       </Animated.View>
       <StatRow stats={stats} light />
