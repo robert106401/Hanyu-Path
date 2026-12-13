@@ -4,7 +4,22 @@ import { getWord, type WordId } from '../content/words';
 import { COLORS, FONT } from '../theme';
 import { HSK1_CORE_SCENES } from './scenes/hsk1-core';
 import { HSK1_U6_SCENES } from './scenes/hsk1-u6';
+import { HSK1_U9_SCENES } from './scenes/hsk1-u9';
 import { HSK1_U10_SCENES } from './scenes/hsk1-u10';
+import { HSK1_U11_SCENES } from './scenes/hsk1-u11';
+import { HSK1_U12_SCENES } from './scenes/hsk1-u12';
+import { HSK1_U13_SCENES } from './scenes/hsk1-u13';
+import { HSK1_U15_SCENES } from './scenes/hsk1-u15';
+import { HSK2_U1_SCENES } from './scenes/hsk2-u1';
+import { HSK2_U2_SCENES } from './scenes/hsk2-u2';
+import { HSK2_U3_SCENES } from './scenes/hsk2-u3';
+import { HSK2_U4_SCENES } from './scenes/hsk2-u4';
+import { HSK2_U5_SCENES } from './scenes/hsk2-u5';
+import { HSK2_U6_SCENES } from './scenes/hsk2-u6';
+import { HSK2_U7_SCENES } from './scenes/hsk2-u7';
+import { HSK2_U8_SCENES } from './scenes/hsk2-u8';
+import { HSK2_U9_SCENES } from './scenes/hsk2-u9';
+import { HSK2_U10_SCENES } from './scenes/hsk2-u10';
 import { HSK2_U11_SCENES } from './scenes/hsk2-u11';
 
 /**
@@ -17,7 +32,22 @@ import { HSK2_U11_SCENES } from './scenes/hsk2-u11';
 const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...HSK1_CORE_SCENES,
   ...HSK1_U6_SCENES,
+  ...HSK1_U9_SCENES,
   ...HSK1_U10_SCENES,
+  ...HSK1_U11_SCENES,
+  ...HSK1_U12_SCENES,
+  ...HSK1_U13_SCENES,
+  ...HSK1_U15_SCENES,
+  ...HSK2_U1_SCENES,
+  ...HSK2_U2_SCENES,
+  ...HSK2_U3_SCENES,
+  ...HSK2_U4_SCENES,
+  ...HSK2_U5_SCENES,
+  ...HSK2_U6_SCENES,
+  ...HSK2_U7_SCENES,
+  ...HSK2_U8_SCENES,
+  ...HSK2_U9_SCENES,
+  ...HSK2_U10_SCENES,
   ...HSK2_U11_SCENES,
 };
 
