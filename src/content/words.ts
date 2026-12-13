@@ -26,6 +26,7 @@ import { HSK2_U10_WORDS } from './vocab/hsk2-u10';
 import { HSK2_U11_WORDS } from './vocab/hsk2-u11';
 import { HSK2_U12_WORDS } from './vocab/hsk2-u12';
 import { HSK2_U13_WORDS } from './vocab/hsk2-u13';
+import { HSK4_U7_WORDS } from './vocab/hsk4-u7';
 import { HSK3_U3_WORDS } from './vocab/hsk3-u3';
 import { HSK4_U22_WORDS } from './vocab/hsk4-u22';
 import { HSK3_U2_WORDS } from './vocab/hsk3-u2';
@@ -126,6 +127,7 @@ export const WORDS = {
   ...HSK4_U2_WORDS,
   ...HSK4_U29_WORDS,
   ...HSK4_U39_WORDS,
+  ...HSK4_U7_WORDS,
 } as const satisfies Record<string, WordEntry>;
 
 /** WordId is any key of the vocabulary list, checked at compile time. */
