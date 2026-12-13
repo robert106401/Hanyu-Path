@@ -95,14 +95,14 @@ export const HSK1_SET2: ExamPaper = {
           kind: PartKind.ReadMatchPicture,
           boards: [
             {
-              options: ['唱', '出租车', '米饭', '茶', '写', '小朋友'],
+              options: ['唱', '出租车', '茶', '写', '米饭', '小朋友'],
               example: { prompt: '她 喜欢 唱 歌 。', answer: 0 },
               items: [
                 { prompt: '我们 在 前 边 坐 出租车 吧 。', answer: 1 },
-                { prompt: '我 中午 吃 了 一些 米饭 。', answer: 2 },
-                { prompt: '老师 喜欢 喝 茶 。', answer: 3 },
+                { prompt: '我 中午 吃 了 一些 米饭 。', answer: 4 },
+                { prompt: '老师 喜欢 喝 茶 。', answer: 2 },
                 { prompt: '小朋友 们 在 外边 玩 呢 。', answer: 5 },
-                { prompt: '我 在 写 汉字 。', answer: 4 },
+                { prompt: '我 在 写 汉字 。', answer: 3 },
               ],
             },
           ],
@@ -127,13 +127,13 @@ export const HSK1_SET2: ExamPaper = {
           kind: PartKind.FillBlank,
           boards: [
             {
-              options: ['喝', '后', '多少', '认识', '都', '能'],
-              example: { prompt: '你 （） 他 吗 ？', answer: 3 },
+              options: ['都', '喝', '后', '多少', '认识', '能'],
+              example: { prompt: '你 （） 他 吗 ？', answer: 4 },
               items: [
-                { prompt: '妈妈 ， 我 想 （） 牛奶 。', answer: 0 },
-                { prompt: '这 本 书 （） 钱 ？', answer: 2 },
-                { prompt: '我 和 妹妹 （） 喜欢 看 电影 。', answer: 4 },
-                { prompt: '医院 （） 边 有 一 家 超市 。', answer: 1 },
+                { prompt: '妈妈 ， 我 想 （） 牛奶 。', answer: 1 },
+                { prompt: '这 本 书 （） 钱 ？', answer: 3 },
+                { prompt: '我 和 妹妹 （） 喜欢 看 电影 。', answer: 0 },
+                { prompt: '医院 （） 边 有 一 家 超市 。', answer: 2 },
                 { prompt: '你 明天 （） 来 我 家 吗 ？', answer: 5 },
               ],
             },

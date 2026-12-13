@@ -131,14 +131,14 @@ export const HSK2_SET1: ExamPaper = {
           kind: PartKind.FillBlank,
           boards: [
             {
-              options: ['因为', '离', '别', '已经', '一起', '次'],
-              example: { prompt: '晚上 我们 （） 去 看 电影 吧 。', answer: 4 },
+              options: ['次', '一起', '别', '因为', '已经', '离'],
+              example: { prompt: '晚上 我们 （） 去 看 电影 吧 。', answer: 1 },
               items: [
-                { prompt: '我 家 （） 学校 不 远 ， 走路 十 分钟 。', answer: 1 },
+                { prompt: '我 家 （） 学校 不 远 ， 走路 十 分钟 。', answer: 5 },
                 { prompt: '外面 下雨 了 ， 你 （） 出去 了 。', answer: 2 },
-                { prompt: '他 （） 回 家 了 ， 你 明天 再 来 吧 。', answer: 3 },
-                { prompt: '这 个 电影 我 看 过_guo 两 （） 。', answer: 5 },
-                { prompt: '（） 今天 下雨 ， 所以 我 没有 去 跑步 。', answer: 0 },
+                { prompt: '他 （） 回 家 了 ， 你 明天 再 来 吧 。', answer: 4 },
+                { prompt: '这 个 电影 我 看 过_guo 两 （） 。', answer: 0 },
+                { prompt: '（） 今天 下雨 ， 所以 我 没有 去 跑步 。', answer: 3 },
               ],
             },
           ],
@@ -226,14 +226,14 @@ export const HSK2_SET1: ExamPaper = {
           kind: PartKind.Component,
           boards: [
             {
-              options: ['子', '生', '月', '木', '也', '青'],
-              example: { prompt: { word: '他们', syllables: ['tā', 'men'], char: 0, given: '亻', side: 'left' }, answer: 4 },
+              options: ['青', '也', '月', '子', '木', '生'],
+              example: { prompt: { word: '他们', syllables: ['tā', 'men'], char: 0, given: '亻', side: 'left' }, answer: 1 },
               items: [
-                { prompt: { word: '好吃', syllables: ['hǎo', 'chī'], char: 0, given: '女', side: 'left' }, answer: 0 },
-                { prompt: { word: '姓名', syllables: ['xìng', 'míng'], char: 0, given: '女', side: 'left' }, answer: 1 },
+                { prompt: { word: '好吃', syllables: ['hǎo', 'chī'], char: 0, given: '女', side: 'left' }, answer: 3 },
+                { prompt: { word: '姓名', syllables: ['xìng', 'míng'], char: 0, given: '女', side: 'left' }, answer: 5 },
                 { prompt: { word: '明天', syllables: ['míng', 'tiān'], char: 0, given: '日', side: 'left' }, answer: 2 },
-                { prompt: { word: '休息', syllables: ['xiū', 'xi'], char: 0, given: '亻', side: 'left' }, answer: 3 },
-                { prompt: { word: '晴', syllables: ['qíng'], char: 0, given: '日', side: 'left' }, answer: 5 },
+                { prompt: { word: '休息', syllables: ['xiū', 'xi'], char: 0, given: '亻', side: 'left' }, answer: 4 },
+                { prompt: { word: '晴', syllables: ['qíng'], char: 0, given: '日', side: 'left' }, answer: 0 },
               ],
             },
           ],

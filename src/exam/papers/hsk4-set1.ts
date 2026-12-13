@@ -320,27 +320,27 @@ export const HSK4_SET1: ExamPaper = {
           kind: PartKind.FillBlank,
           boards: [
             {
-              options: ['推迟', '仔细', '尽管', '温度', '适应'],
+              options: ['尽管', '推迟', '温度', '适应', '仔细'],
               items: [
                 {
                   prompt: '他 刚 来 北京 的 时候 ， 很 不 （） 这里 的 气候 。',
-                  answer: 4,
+                  answer: 3,
                 },
                 {
                   prompt: '因为 下 大 雨 ， 比赛 （） 到 下 周 举行 。',
-                  answer: 0,
-                },
-                {
-                  prompt: '请 你 （） 检查 一下 ， 看 看 还 有 没有 错误 。',
                   answer: 1,
                 },
                 {
+                  prompt: '请 你 （） 检查 一下 ， 看 看 还 有 没有 错误 。',
+                  answer: 4,
+                },
+                {
                   prompt: '（） 外面 下 着 大 雨 ， 他 还是 按时 到 了 公司 。',
-                  answer: 2,
+                  answer: 0,
                 },
                 {
                   prompt: '今天 的 （） 比 昨天 低 了 很 多 ， 出门 多 穿 一点儿 衣服 。',
-                  answer: 3,
+                  answer: 2,
                 },
               ],
             },

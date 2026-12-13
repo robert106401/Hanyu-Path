@@ -35,14 +35,14 @@ export const HSK1_SET1: ExamPaper = {
           kind: PartKind.ListenMatch,
           boards: [
             {
-              options: ['出租车', '医院', '猫', '水果', '电影', '包子'],
-              example: { prompt: { talk: '男：你 的 小 猫 真 漂亮 ！ | 女：谢谢 ！' }, answer: 2 },
+              options: ['出租车', '包子', '水果', '猫', '电影', '医院'],
+              example: { prompt: { talk: '男：你 的 小 猫 真 漂亮 ！ | 女：谢谢 ！' }, answer: 3 },
               items: [
-                { prompt: { talk: '女：请问 ， 医院 在 哪儿 ？ | 男：在 那边 。' }, answer: 1 },
+                { prompt: { talk: '女：请问 ， 医院 在 哪儿 ？ | 男：在 那边 。' }, answer: 5 },
                 { prompt: { talk: '男：我们 坐 出租车 去 吧 。 | 女：好 。' }, answer: 0 },
-                { prompt: { talk: '女：你 想 买 什么 ？ | 男：我 想 买 一些 水果 。' }, answer: 3 },
+                { prompt: { talk: '女：你 想 买 什么 ？ | 男：我 想 买 一些 水果 。' }, answer: 2 },
                 { prompt: { talk: '男：明天 下午 去 看 电影 ， 怎么样 ？ | 女：太 好 了 ！' }, answer: 4 },
-                { prompt: { talk: '女：包子 好吃 吗 ？ | 男：很 好吃 ， 你 也 吃 一 个 吧 。' }, answer: 5 },
+                { prompt: { talk: '女：包子 好吃 吗 ？ | 男：很 好吃 ， 你 也 吃 一 个 吧 。' }, answer: 1 },
               ],
             },
           ],
@@ -91,14 +91,14 @@ export const HSK1_SET1: ExamPaper = {
           kind: PartKind.ReadMatchPicture,
           boards: [
             {
-              options: ['狗', '飞机', '起床', '苹果', '书', '做饭'],
-              example: { prompt: '妈妈 在 看 书 呢 。', answer: 4 },
+              options: ['做饭', '书', '起床', '狗', '苹果', '飞机'],
+              example: { prompt: '妈妈 在 看 书 呢 。', answer: 1 },
               items: [
-                { prompt: '我 家 有 一 只 小 狗 。', answer: 0 },
-                { prompt: '明天 我 坐 飞机 去 中国 。', answer: 1 },
+                { prompt: '我 家 有 一 只 小 狗 。', answer: 3 },
+                { prompt: '明天 我 坐 飞机 去 中国 。', answer: 5 },
                 { prompt: '早上 七 点 ， 我 起床 了 。', answer: 2 },
-                { prompt: '这些 苹果 很 便宜 。', answer: 3 },
-                { prompt: '爸爸 正在 做饭 。', answer: 5 },
+                { prompt: '这些 苹果 很 便宜 。', answer: 4 },
+                { prompt: '爸爸 正在 做饭 。', answer: 0 },
               ],
             },
           ],
@@ -150,8 +150,8 @@ export const HSK1_SET1: ExamPaper = {
             },
             {
               prompt: { text: '这 个 杯子 太 小 了 ， 我 想 买 个 大 杯子 。', star: '他 觉得 这 个 杯子 怎么样 ？' },
-              options: ['很 大', '太 小 了', '很 漂亮'],
-              answer: 1,
+              options: ['很 大', '很 漂亮', '太 小 了'],
+              answer: 2,
             },
             {
               prompt: { text: '我 星期日 上午 去 商店 买 衣服 ， 下午 在 家 休息 。', star: '星期日 下午 他 做 什么 ？' },
@@ -165,8 +165,8 @@ export const HSK1_SET1: ExamPaper = {
             },
             {
               prompt: { text: '明天 是 星期天 ， 学生 们 不 上课 。', star: '学生 们 明天 上课 吗 ？' },
-              options: ['上课', '不 上课', '上午 上课'],
-              answer: 1,
+              options: ['上课', '上午 上课', '不 上课'],
+              answer: 2,
             },
           ],
         },

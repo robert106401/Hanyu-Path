@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { getWord, WORDS, type WordId } from '../src/content/words';
-import { BLANK, hanziCount, paperQuestions, PUNCT, textOf, tokensOf, TURN, turnsOf, wordOfToken, WRITE_MARK } from '../src/exam/paper';
+import { BLANK, hanziCount, paperQuestions, partQuestions, PUNCT, textOf, tokensOf, TURN, turnsOf, wordOfToken, WRITE_MARK } from '../src/exam/paper';
 import { EXAM_PAPERS } from '../src/exam/papers';
 import { EXAM_SPECS, type PartSpec } from '../src/exam/spec';
 import { PartKind, type Ask, type Board, type ExamPaper, type Line, type Part } from '../src/exam/types';
@@ -262,6 +262,54 @@ function checkExamples(where: string, part: Part, spec: PartSpec) {
   }
 }
 
+/**
+ * checkAnswerOrder keeps the answer key from following a pattern a test taker
+ * could spot. On an A–F board the questions must not take the options in their
+ * printed order (or its reverse), nor may a cloze passage's gaps. In a part of separate choices no letter may
+ * come three times running, take much more than its share, or go unused.
+ */
+function checkAnswerOrder(where: string, part: Part, spec: PartSpec) {
+  const keyed = partQuestions(part, 0, 0, 1).flatMap((q) => (q.no > 0 && q.expected.kind === 'choice' ? [{ board: q.board, index: q.expected.index }] : []));
+  if ('boards' in part) {
+    part.boards.forEach((_, b) => {
+      const seq = keyed.filter((q) => q.board === b).map((q) => q.index);
+      if (longestRun(seq, 1) >= seq.length - 1 || longestRun(seq, -1) >= seq.length - 1)
+        fail(`${where} board ${b + 1}`, `answers ${letters(seq)} nearly follow the printed order of the options`);
+    });
+    return;
+  }
+  if (part.kind === PartKind.Cloze) {
+    part.items.forEach((passage, i) => {
+      const n = passage.answers.length;
+      if (longestRun(passage.answers, 1) === n || longestRun(passage.answers, -1) === n)
+        fail(`${where} passage ${i + 1}`, `gaps take the sentences in their printed order ${letters(passage.answers)}`);
+    });
+    return;
+  }
+  const seq = keyed.map((q) => q.index);
+  if (seq.length === 0) return;
+  const options = spec.options ?? 3;
+  if (/(.)\1\1/.test(letters(seq))) fail(where, `answers ${letters(seq)} repeat one letter three times running`);
+  const cap = Math.ceil(seq.length / options) + 1;
+  for (let o = 0; o < options; o++) {
+    const used = seq.filter((a) => a === o).length;
+    if (used > cap) fail(where, `answers ${letters(seq)} use ${LETTERS_AF[o]} ${used} times, at most ${cap}`);
+    if (used === 0 && seq.length >= 2 * options) fail(where, `answers ${letters(seq)} never use ${LETTERS_AF[o]}`);
+  }
+}
+
+/** longestRun measures the longest subsequence of `seq` that rises (dir 1) or falls (dir -1). */
+function longestRun(seq: readonly number[], dir: 1 | -1): number {
+  const best = seq.map(() => 1);
+  seq.forEach((a, i) => {
+    for (let j = 0; j < i; j++) if ((a - seq[j]) * dir > 0) best[i] = Math.max(best[i], best[j] + 1);
+  });
+  return Math.max(0, ...best);
+}
+
+const LETTERS_AF = 'ABCDEF';
+const letters = (seq: readonly number[]) => seq.map((i) => LETTERS_AF[i]).join('');
+
 for (const paper of EXAM_PAPERS) {
   const spec = EXAM_SPECS[paper.level];
   const before = failures;
@@ -287,6 +335,7 @@ for (const paper of EXAM_PAPERS) {
       } else if (partSpec.boards) fail(where, 'official part uses an A–F board');
       checkExamples(where, part, partSpec);
       checkPart(paper, where, part, partSpec);
+      checkAnswerOrder(where, part, partSpec);
     });
   });
   const numbered = paperQuestions(paper).filter((q) => q.no > 0);
