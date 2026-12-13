@@ -144,7 +144,7 @@ export const HSK2_UNIT8: Unit = {
     },
     {
       id: 'hsk2-u8-l2',
-      title: { en: 'Not feeling well', id: 'Tidak enak badan' },
+      title: { en: 'Feeling sick', id: 'Merasa sakit' },
       teaches: ['身体', '舒服', '手', '疼', '累'],
       exercises: [
         {
