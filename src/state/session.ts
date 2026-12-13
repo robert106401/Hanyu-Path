@@ -17,6 +17,8 @@ export type Session = {
   hearts: number;
   graded: number;
   combo: number;
+  /** bestCombo is the longest run of correct answers in this attempt. */
+  bestCombo: number;
   wrong: number;
   missed: readonly string[];
   phase: SessionPhase;
@@ -35,6 +37,7 @@ export const startSession = (items: readonly SessionItem[]): Session => ({
   hearts: MAX_HEARTS,
   graded: 0,
   combo: 0,
+  bestCombo: 0,
   wrong: 0,
   missed: [],
   phase: { kind: 'answering' },
@@ -48,7 +51,10 @@ export function sessionReducer(s: Session, action: SessionAction): Session {
     case 'graded': {
       if (s.phase.kind !== 'answering') return s;
       const phase: SessionPhase = { kind: 'feedback', correct: action.correct };
-      if (action.correct) return { ...s, graded: s.graded + 1, combo: s.combo + 1, phase };
+      if (action.correct) {
+        const combo = s.combo + 1;
+        return { ...s, graded: s.graded + 1, combo, bestCombo: Math.max(s.bestCombo, combo), phase };
+      }
       const item = s.queue[s.position];
       return {
         ...s,
