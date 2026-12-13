@@ -74,10 +74,19 @@ for (const unit of COURSE) {
     if (!pictured.has(id)) fail(`${unit.id}: ${id} has no picture in src/components/scenes/`);
   }
 
-  // An HSK N unit (N ≥ 2) may use every lower-level word, and teach only the level-N words and senses its plan gives it.
+  // An HSK N unit (N ≥ 2) may use every lower-level word and the level-N words and senses
+  // its plan gives units 1..k-1 (so units can be built in parallel, in any merge order),
+  // and teach only the level-N words and senses its plan gives it.
   const plan = plans.get(unit.level);
+  const allowed = new Set(known);
   if (plan) {
-    for (const id of Object.keys(WORDS) as WordId[]) if (getWord(id).level < unit.level) known.add(id);
+    const earlier = Object.entries(plan.units).filter(([n]) => Number(n) < (number ?? 0)).flatMap(([, ws]) => ws);
+    const earlierSenses = Object.entries(plan.senses ?? {}).filter(([n]) => Number(n) < (number ?? 0)).flatMap(([, ids]) => ids);
+    for (const id of Object.keys(WORDS) as WordId[]) {
+      const { level, hanzi } = getWord(id);
+      if (level < unit.level) allowed.add(id);
+      else if (level === unit.level && (senseLevel.has(id) ? earlierSenses.includes(id) : earlier.includes(hanzi))) allowed.add(id);
+    }
     const mine = plan.units[String(number)] ?? [];
     const mySenses = plan.senses?.[String(number)] ?? [];
     const taughtHanzi = taught.filter((id) => !senseLevel.has(id)).map((id) => getWord(id).hanzi);
@@ -90,7 +99,8 @@ for (const unit of COURSE) {
     for (const id of mySenses) if (!taught.includes(id as WordId)) fail(`${unit.id}: assigned sense ${id} is never taught`);
   }
 
-  const issues = checkUnit(unit, known);
+  const issues = checkUnit(unit, allowed);
+  for (const id of taught) known.add(id);
   for (const { lesson, exercise, message } of issues) fail(`${unit.id} / ${lesson} #${exercise}: ${message}`);
   if (failures === before) console.log(`✓ ${unit.id}: ${unit.lessons.length} lessons, no issues`);
 }
