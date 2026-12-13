@@ -3,7 +3,7 @@ import { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
 import type { HSK1_U6_WORDS } from '../../content/vocab/hsk1-u6';
 import { COLORS, FONT } from '../../theme';
 import { LiArt, RinaArt } from '../characters';
-import { Hand, House, INK, MapBackdrop, MapPin, Place, School, Sparkle } from '../sceneKit';
+import { Hand, House, INK, Place, School, Sparkle } from '../sceneKit';
 
 const TAXI = '#FFC23D';
 const ROAD = '#6E6A78';
@@ -210,24 +210,6 @@ function StopSign(props: { x: number; y: number; train?: boolean }) {
   );
 }
 
-/** Crossroads draws two roads crossing, seen from above. */
-function Crossroads() {
-  return (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={GRASS} />
-      <Rect x={58} y={0} width={44} height={120} fill={ROAD} />
-      <Rect x={0} y={38} width={160} height={44} fill={ROAD} />
-      <Path d="M80 4 v24 M80 92 v24 M4 60 h40 M116 60 h40" stroke="#fff" strokeWidth={3} strokeDasharray="8 6" />
-      {[0, 1, 2, 3, 4].map((i) => (
-        <G key={i}>
-          <Rect x={62 + i * 8} y={30} width={5} height={6} fill="#fff" />
-          <Rect x={62 + i * 8} y={84} width={5} height={6} fill="#fff" />
-        </G>
-      ))}
-    </G>
-  );
-}
-
 /** ForkScene draws a road that splits in two, seen from above, with one branch lit up for 左边 or 右边. */
 function ForkScene(props: { side: 'left' | 'right' }) {
   const left = props.side === 'left';
@@ -261,13 +243,6 @@ export const HSK1_U6_SCENES: Record<keyof typeof HSK1_U6_WORDS, () => ReactNode>
       <Path d="M0 96 h160 v10 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill={GRASS} />
       <Car x={64} y={50} scale={0.92} color="#3E7CC4" />
       <Sparkle x={148} y={36} />
-    </G>
-  ),
-  汽车: () => (
-    <G>
-      <StreetBackdrop />
-      <Cloud x={14} y={14} />
-      <Car x={22} y={36} scale={1.16} color={COLORS.red} />
     </G>
   ),
   火车: () => (
@@ -527,15 +502,6 @@ export const HSK1_U6_SCENES: Record<keyof typeof HSK1_U6_WORDS, () => ReactNode>
     </G>
   ),
 
-  地图: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
-      <MapBackdrop />
-      <House x={22} y={70} scale={0.3} />
-      <Path d="M40 86 Q60 62 80 70 T118 52" stroke={COLORS.red} strokeWidth={3} strokeDasharray="5 5" fill="none" />
-      <MapPin x={122} y={24} />
-    </G>
-  ),
   前边: () => (
     <G>
       <StreetBackdrop />
@@ -568,28 +534,6 @@ export const HSK1_U6_SCENES: Record<keyof typeof HSK1_U6_WORDS, () => ReactNode>
       </G>
       <Circle cx={124} cy={74} r={30} fill={COLORS.goldSoft} stroke={COLORS.gold} strokeWidth={4} />
       <House x={100} y={50} scale={0.6} heart />
-    </G>
-  ),
-  路口: () => (
-    <G>
-      <Crossroads />
-      <Circle cx={80} cy={60} r={20} fill="none" stroke={COLORS.gold} strokeWidth={4} />
-      <Rect x={110} y={6} width={14} height={30} rx={4} fill={INK} />
-      <Circle cx={117} cy={14} r={4} fill={COLORS.red} />
-      <Circle cx={117} cy={28} r={4} fill={COLORS.jade} />
-    </G>
-  ),
-  马路: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
-      <Path d="M0 50 h160 v56 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill={ROAD} />
-      <Path d="M0 50 h160" stroke={INK} strokeWidth={2} />
-      <Path d="M6 82 h20 M40 82 h20 M74 82 h20 M108 82 h20 M142 82 h14" stroke="#fff" strokeWidth={3} />
-      <Car x={14} y={46} scale={0.56} color={COLORS.red} />
-      <Car x={90} y={82} scale={0.56} color={TAXI} taxi />
-      <Rect x={20} y={14} width={20} height={36} fill="#FFF3D6" stroke={INK} strokeWidth={1.6} />
-      <Rect x={44} y={24} width={26} height={26} fill="#FFE3C2" stroke={INK} strokeWidth={1.6} />
-      <Rect x={104} y={8} width={22} height={42} fill="#E6F4FF" stroke={INK} strokeWidth={1.6} />
     </G>
   ),
   远: () => (

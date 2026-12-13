@@ -3,7 +3,6 @@ import type { WordEntry } from '../types';
 /** HSK1_U6_WORDS is the vocabulary of HSK 1 unit 6: transport, directions and asking the way. */
 export const HSK1_U6_WORDS = {
   车: { hanzi: '车', pinyin: 'chē', level: 1, gloss: { en: 'vehicle; car', id: 'kendaraan; mobil' } },
-  汽车: { hanzi: '汽车', pinyin: 'qìchē', level: 1, gloss: { en: 'car', id: 'mobil' } },
   火车: { hanzi: '火车', pinyin: 'huǒchē', level: 1, gloss: { en: 'train', id: 'kereta api' } },
   飞机: { hanzi: '飞机', pinyin: 'fēijī', level: 1, gloss: { en: 'plane', id: 'pesawat' } },
   坐: { hanzi: '坐', pinyin: 'zuò', level: 1, gloss: { en: 'to sit; to travel by', id: 'duduk; naik (kendaraan)' } },
@@ -28,14 +27,11 @@ export const HSK1_U6_WORDS = {
   车上: { hanzi: '车上', pinyin: 'chē shang', level: 1, gloss: { en: 'on the train, bus or car', id: 'di dalam kendaraan' } },
   路上: { hanzi: '路上', pinyin: 'lù shang', level: 1, gloss: { en: 'on the way', id: 'di jalan' } },
 
-  地图: { hanzi: '地图', pinyin: 'dìtú', level: 1, gloss: { en: 'map', id: 'peta' } },
   前边: { hanzi: '前边', pinyin: 'qiánbian', level: 1, gloss: { en: 'in front; ahead', id: 'depan' } },
   后边: { hanzi: '后边', pinyin: 'hòubian', level: 1, gloss: { en: 'behind', id: 'belakang' } },
   左边: { hanzi: '左边', pinyin: 'zuǒbian', level: 1, gloss: { en: 'left side', id: 'sebelah kiri' } },
   右边: { hanzi: '右边', pinyin: 'yòubian', level: 1, gloss: { en: 'right side', id: 'sebelah kanan' } },
 
   旁边: { hanzi: '旁边', pinyin: 'pángbiān', level: 1, gloss: { en: 'beside; next to', id: 'samping; sebelah' } },
-  路口: { hanzi: '路口', pinyin: 'lùkǒu', level: 1, gloss: { en: 'crossroads', id: 'persimpangan' } },
-  马路: { hanzi: '马路', pinyin: 'mǎlù', level: 1, gloss: { en: 'street', id: 'jalan raya' } },
   远: { hanzi: '远', pinyin: 'yuǎn', level: 1, gloss: { en: 'far', id: 'jauh' } },
 } as const satisfies Record<string, WordEntry>;

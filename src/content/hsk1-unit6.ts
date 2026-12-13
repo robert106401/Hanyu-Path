@@ -6,40 +6,35 @@ const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ t
  * HSK1_UNIT6 teaches getting around: vehicles, 坐 + vehicle, 从…到…,
  * 怎么 + verb, direction words and 远/不远. Story: on Sunday Rina and Li Ming
  * take the train and a taxi to Teacher Wang's home, asking the way and
- * reading a map. All text is original.
+ * finding places by left, right, front and back. All text is original.
  */
 export const HSK1_UNIT6: Unit = {
   id: 'hsk1-u6',
   level: 1,
   title: { en: 'Getting around', id: 'Bepergian' },
   scene: {
-    en: 'Say how you travel, ask the way and read a map',
-    id: 'Menyebut cara bepergian, menanyakan jalan, dan membaca peta',
+    en: 'Say how you travel, ask the way and say where places are',
+    id: 'Menyebut cara bepergian, menanyakan jalan, dan menyebut letak tempat',
   },
   emblem: '走路',
   lessons: [
     {
       id: 'hsk1-u6-l1',
       title: { en: 'Cars, trains & planes', id: 'Mobil, kereta & pesawat' },
-      teaches: ['车', '汽车', '火车', '飞机', '坐'],
+      teaches: ['车', '火车', '飞机', '坐'],
       exercises: [
         {
           kind: K.NewWord,
           word: '车',
           example: say(['这', '是', '我', '爸爸', '的', '车', '。'], "This is my dad's car.", 'Ini mobil ayah saya.'),
         },
-        {
-          kind: K.NewWord,
-          word: '汽车',
-          example: say(['我', '家', '有', '汽车', '。'], 'My family has a car.', 'Keluarga saya punya mobil.'),
-        },
         { kind: K.NewWord, word: '火车' },
-        { kind: K.Listen, word: '火车', options: ['火车', '汽车', '米饭'] },
+        { kind: K.Listen, word: '火车', options: ['火车', '飞机', '米饭'] },
         { kind: K.NewWord, word: '飞机' },
         {
           kind: K.NewWord,
           word: '坐',
-          example: say(['我', '坐', '汽车', '去', '学校', '。'], 'I go to school by car.', 'Saya naik mobil ke sekolah.'),
+          example: say(['我', '坐', '火车', '去', '学校', '。'], 'I take the train to school.', 'Saya naik kereta ke sekolah.'),
         },
         {
           kind: K.Grammar,
@@ -51,7 +46,7 @@ export const HSK1_UNIT6: Unit = {
               id: '坐 berarti "duduk", juga "naik": 坐火车 artinya "naik kereta". Sebutkan 坐 + kendaraan dulu, lalu 去 + tempat. Untuk bertanya kendaraannya, letakkan 什么 setelah 坐.',
             },
             examples: [
-              say(['丽娜', '坐', '汽车', '去', '学校', '。'], 'Rina goes to school by car.', 'Rina naik mobil ke sekolah.'),
+              say(['丽娜', '坐', '车', '去', '学校', '。'], 'Rina goes to school by car.', 'Rina naik mobil ke sekolah.'),
               say(['李明', '坐', '飞机', '去', '中国', '。'], 'Li Ming flies to China.', 'Li Ming naik pesawat ke Tiongkok.'),
               say(['你', '坐', '什么', '去', '？'], 'How are you getting there?', 'Kamu naik apa ke sana?'),
             ],
@@ -59,10 +54,10 @@ export const HSK1_UNIT6: Unit = {
         },
         {
           kind: K.Build,
-          sentence: say(['丽娜', '坐', '汽车', '去', '学校', '。'], 'Rina goes to school by car.', 'Rina naik mobil ke sekolah.'),
+          sentence: say(['丽娜', '坐', '车', '去', '学校', '。'], 'Rina goes to school by car.', 'Rina naik mobil ke sekolah.'),
           distractors: ['做', '在'],
         },
-        { kind: K.ChooseMeaning, word: '飞机', options: ['飞机', '火车', '汽车'] },
+        { kind: K.ChooseMeaning, word: '飞机', options: ['飞机', '火车', '车'] },
         {
           kind: K.Respond,
           speaker: Character.Li,
@@ -86,7 +81,7 @@ export const HSK1_UNIT6: Unit = {
         { kind: K.Tone, word: '坐', options: ['zuō', 'zuǒ', 'zuò'] },
         { kind: K.Speak, sentence: say(['我', '坐', '火车', '去', '。'], "I'm going by train.", 'Saya naik kereta ke sana.') },
         { kind: K.Write, word: '车', char: '车' },
-        { kind: K.Match, words: ['车', '汽车', '火车', '飞机', '坐'] },
+        { kind: K.Match, words: ['车', '火车', '飞机', '坐'] },
       ],
     },
     {
@@ -240,7 +235,7 @@ export const HSK1_UNIT6: Unit = {
           example: say(['车站', '在', '哪儿', '？'], 'Where is the station?', 'Di mana stasiunnya?'),
         },
         { kind: K.NewWord, word: '站', example: say(['火车', '站'], 'train station', 'stasiun kereta') },
-        { kind: K.Listen, word: '车站', options: ['车站', '汽车', '茶'] },
+        { kind: K.Listen, word: '车站', options: ['车站', '火车', '茶'] },
         {
           kind: K.Respond,
           speaker: Character.Li,
@@ -349,14 +344,9 @@ export const HSK1_UNIT6: Unit = {
     },
     {
       id: 'hsk1-u6-l5',
-      title: { en: 'Reading the map', id: 'Membaca peta' },
-      teaches: ['地图', '前边', '后边', '左边', '右边'],
+      title: { en: 'Which side?', id: 'Sebelah mana?' },
+      teaches: ['前边', '后边', '左边', '右边'],
       exercises: [
-        {
-          kind: K.NewWord,
-          word: '地图',
-          example: say(['这', '是', '雅加达', '地图', '。'], 'This is a map of Jakarta.', 'Ini peta Jakarta.'),
-        },
         {
           kind: K.NewWord,
           word: '前边',
@@ -443,21 +433,15 @@ export const HSK1_UNIT6: Unit = {
           ),
         },
         { kind: K.Write, word: '左边', char: '左' },
-        { kind: K.Match, words: ['地图', '前边', '后边', '左边', '右边'] },
+        { kind: K.Match, words: ['前边', '后边', '左边', '右边'] },
       ],
     },
     {
       id: 'hsk1-u6-l6',
       title: { en: 'Almost there', id: 'Hampir sampai' },
-      teaches: ['马路', '路口', '旁边', '远'],
+      teaches: ['旁边', '远'],
       exercises: [
-        { kind: K.NewWord, word: '马路' },
-        {
-          kind: K.NewWord,
-          word: '路口',
-          example: say(['我', '在', '路口', '下车', '。'], "I'll get out at the crossroads.", 'Saya turun di persimpangan.'),
-        },
-        { kind: K.ChooseHanzi, word: '马路', options: ['马路', '路口', '走路'] },
+        { kind: K.ChooseHanzi, word: '旁边', options: ['旁边', '前边', '后边'] },
         {
           kind: K.NewWord,
           word: '旁边',
@@ -467,13 +451,13 @@ export const HSK1_UNIT6: Unit = {
             'Rumah guru di samping restoran.',
           ),
         },
-        { kind: K.Listen, word: '旁边', options: ['旁边', '前边', '马路'] },
+        { kind: K.Listen, word: '旁边', options: ['旁边', '前边', '右边'] },
         {
           kind: K.Build,
           sentence: say(
-            ['老师', '家', '在', '路口', '旁边', '。'],
-            "The teacher's home is by the crossroads.",
-            'Rumah guru di dekat persimpangan.',
+            ['老师', '家', '在', '车站', '旁边', '。'],
+            "The teacher's home is next to the station.",
+            'Rumah guru di samping stasiun.',
           ),
           distractors: ['哪儿', '是'],
         },
@@ -544,7 +528,7 @@ export const HSK1_UNIT6: Unit = {
           ),
         },
         { kind: K.Write, word: '远', char: '远' },
-        { kind: K.Match, words: ['马路', '路口', '旁边', '远', '地图'] },
+        { kind: K.Match, words: ['旁边', '远', '左边', '右边', '车站'] },
       ],
     },
     {
@@ -579,14 +563,14 @@ export const HSK1_UNIT6: Unit = {
           sentence: say(['去', '机场', '怎么', '走', '？'], 'How do I get to the airport?', 'Bagaimana jalan ke bandara?'),
           distractors: ['什么', '坐'],
         },
-        { kind: K.ChooseHanzi, word: '地图', options: ['地图', '路口', '机场'] },
+        { kind: K.ChooseHanzi, word: '机场', options: ['机场', '飞机', '车站'] },
         {
           kind: K.Respond,
           speaker: Character.Li,
           prompt: say(['车站', '在', '哪儿', '？'], 'Where is the station?', 'Stasiunnya di mana?'),
           options: [
             say(['我', '去', '车站', '。'], "I'm going to the station.", 'Saya pergi ke stasiun.'),
-            say(['我', '坐', '汽车', '。'], "I'm going by car.", 'Saya naik mobil.'),
+            say(['我', '坐', '车', '。'], "I'm going by car.", 'Saya naik mobil.'),
             say(['车站', '在', '学校', '旁边', '。'], 'The station is next to the school.', 'Stasiunnya di samping sekolah.'),
           ],
           answer: 2,
@@ -611,7 +595,7 @@ export const HSK1_UNIT6: Unit = {
           ),
         },
         { kind: K.Write, word: '走路', char: '路' },
-        { kind: K.Match, words: ['坐', '打车', '开车', '走路', '地图'] },
+        { kind: K.Match, words: ['坐', '打车', '开车', '走路', '火车'] },
       ],
     },
   ],
