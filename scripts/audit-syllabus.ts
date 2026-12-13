@@ -75,7 +75,7 @@ for (const u of COURSE) {
   const cards: string[] = [];
   for (const l of u.lessons) for (const ex of l.exercises) if (ex.kind === 'grammar') cards.push(ex.card.title.en);
   const nums = cards.map((t) => {
-    const m = /〔(一级|二级)\s*([\d、,\s–-]+)〕/.exec(t);
+    const m = /〔(一级|二级|三级)\s*([\d、,\s–-]+)〕/.exec(t);
     return m ? `${m[1]}:${m[2].trim()}` : `NO-NUMBER: ${t}`;
   });
   say(`- ${u.id} (HSK ${u.level}): ${nums.join(' | ')}`);
@@ -86,7 +86,7 @@ for (const u of COURSE)
   for (const l of u.lessons)
     for (const ex of l.exercises) {
       if (ex.kind !== 'grammar') continue;
-      const m = /〔(?:一级|二级)\s*([^〕]+)〕/.exec(ex.card.title.en);
+      const m = /〔(?:一级|二级|三级)\s*([^〕]+)〕/.exec(ex.card.title.en);
       if (!m) continue;
       for (const [, a, b] of m[1].matchAll(/(\d+)(?:\s*[–-]\s*(\d+))?/g))
         for (let n = Number(a); n <= Number(b ?? a); n++) carded.set(n, [...(carded.get(n) ?? []), u.id]);
