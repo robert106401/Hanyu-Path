@@ -1,0 +1,347 @@
+import { useReducer, useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../components/Text';
+import { Button, ButtonTone } from '../components/ui';
+import type { Locale } from '../content/types';
+import { stopChinese } from '../audio';
+import { PartMode, PartView } from '../exam/ExamParts';
+import { partSize, paperQuestions, scorePaper, type Response } from '../exam/paper';
+import { playRecording, recordingOf, type Recording } from '../exam/recording';
+import { EXAM_SPECS } from '../exam/spec';
+import { et, SECTION_NAMES } from '../exam/strings';
+import { SectionKind, type ExamPaper } from '../exam/types';
+import { COLORS, FONT } from '../theme';
+
+const LEVEL_NAMES = { 1: '一级', 2: '二级' } as const;
+const SET_NAMES = ['一', '二', '三', '四'] as const;
+
+/**
+ * Stage is where the learner is in a paper. During a section, `cue` is the
+ * recording step being played, or null once the recording has ended (and
+ * always null outside listening).
+ */
+type Stage =
+  | { step: 'intro' }
+  | { step: 'section'; section: number; endsAt: number; page: number; cue: number | null }
+  | { step: 'report' };
+
+type State = { stage: Stage; responses: Readonly<Record<number, Response>>; now: number };
+
+type Action =
+  | { type: 'started'; now: number }
+  | { type: 'cued'; index: number }
+  | { type: 'recordingEnded' }
+  | { type: 'answered'; no: number; response: Response }
+  | { type: 'paged'; page: number }
+  | { type: 'ticked'; now: number }
+  | { type: 'sectionFinished'; now: number };
+
+/** examReducer moves through a paper; a section ends when its time is up or the learner finishes it. */
+function examReducer(paper: ExamPaper) {
+  const minutes = EXAM_SPECS[paper.level].sections.map((s) => s.minutes);
+  const enter = (section: number, now: number): Stage =>
+    section >= paper.sections.length
+      ? { step: 'report' }
+      : {
+          step: 'section',
+          section,
+          endsAt: now + minutes[section] * 60_000,
+          page: 0,
+          cue: paper.sections[section].kind === SectionKind.Listening ? 0 : null,
+        };
+  return (state: State, action: Action): State => {
+    const { stage } = state;
+    switch (action.type) {
+      case 'started':
+        return { ...state, now: action.now, stage: enter(0, action.now) };
+      case 'answered':
+        return { ...state, responses: { ...state.responses, [action.no]: action.response } };
+      case 'ticked': {
+        const over = stage.step === 'section' && stage.cue === null && action.now >= stage.endsAt;
+        return { ...state, now: action.now, stage: over ? enter(stage.section + 1, action.now) : stage };
+      }
+      case 'sectionFinished':
+        return stage.step === 'section' ? { ...state, now: action.now, stage: enter(stage.section + 1, action.now) } : state;
+    }
+    if (stage.step !== 'section') return state;
+    switch (action.type) {
+      case 'cued':
+        return { ...state, stage: { ...stage, cue: action.index } };
+      case 'recordingEnded':
+        return { ...state, stage: { ...stage, cue: null, page: 0 } };
+      case 'paged':
+        return { ...state, stage: { ...stage, page: action.page } };
+    }
+  };
+}
+
+type Props = { paper: ExamPaper; locale: Locale; onExit: () => void; onRetry: () => void };
+
+/**
+ * ExamScreen runs one mock paper like the real test: the listening recording
+ * plays straight through (each question twice), every section is timed, and
+ * handing in shows an estimated score with every answer marked.
+ */
+export function ExamScreen(props: Props) {
+  const { paper, locale } = props;
+  const spec = EXAM_SPECS[paper.level];
+  const [state, dispatch] = useReducer(examReducer(paper), { stage: { step: 'intro' }, responses: {}, now: Date.now() });
+  const [cues] = useState(() => recordingOf(paper, 0, spec.listening));
+  const recording = useRef<Recording | null>(null);
+  const clock = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const start = () => {
+    dispatch({ type: 'started', now: Date.now() });
+    clock.current = setInterval(() => dispatch({ type: 'ticked', now: Date.now() }), 1000);
+    recording.current = playRecording(
+      cues,
+      spec.listening,
+      (index) => dispatch({ type: 'cued', index }),
+      () => dispatch({ type: 'recordingEnded' }),
+    );
+  };
+  const halt = () => {
+    recording.current?.stop();
+    stopChinese();
+    if (clock.current) clearInterval(clock.current);
+  };
+  const leave = (next: () => void) => {
+    halt();
+    next();
+  };
+
+  const title = `HSK（${LEVEL_NAMES[paper.level]}）模拟考试 · 第${SET_NAMES[paper.set - 1]}套`;
+  const { stage } = state;
+
+  if (stage.step === 'intro')
+    return (
+      <View style={styles.screen}>
+        <ScrollView contentContainerStyle={styles.body}>
+          <Text style={styles.title}>{title}</Text>
+          <View style={styles.table}>
+            {spec.sections.map((s) => (
+              <View key={s.kind} style={styles.tableRow}>
+                <Text style={styles.tableName}>
+                  {SECTION_NAMES[s.kind].zh} · {SECTION_NAMES[s.kind].gloss[locale]}
+                </Text>
+                <Text style={styles.tableCell}>
+                  {s.parts.reduce((n, p) => n + p.count, 0)} {et(locale, 'questions')}
+                </Text>
+                <Text style={styles.tableCell}>
+                  {s.kind === SectionKind.Listening ? '≈' : ''}
+                  {s.minutes} {et(locale, 'minutes')}
+                </Text>
+              </View>
+            ))}
+            <View style={[styles.tableRow, styles.tableTotal]}>
+              <Text style={styles.tableName}>总计 · {et(locale, 'total')}</Text>
+              <Text style={styles.tableCell}>
+                {spec.questions} {et(locale, 'questions')}
+              </Text>
+              <Text style={styles.tableCell}>
+                ≈{spec.totalMinutes} {et(locale, 'minutes')}
+              </Text>
+            </View>
+          </View>
+          <Text style={styles.hint}>{et(locale, 'beginHint')}</Text>
+        </ScrollView>
+        <View style={styles.footer}>
+          <Button label={et(locale, 'begin')} onPress={start} />
+          <Button label={et(locale, 'done')} tone={ButtonTone.Quiet} onPress={props.onExit} />
+        </View>
+      </View>
+    );
+
+  if (stage.step === 'report') return <Report paper={paper} title={title} state={state} locale={locale} onExit={() => leave(props.onExit)} onRetry={() => leave(props.onRetry)} />;
+
+  const section = paper.sections[stage.section];
+  const firstOf = (part: number) => paperQuestions(paper).find((q) => q.section === stage.section && q.part === part && q.no > 0)?.no ?? 1;
+  const cue = stage.cue === null ? null : cues[stage.cue];
+  const left = Math.max(0, stage.endsAt - state.now);
+  const isLastPage = stage.page === section.parts.length - 1;
+  const isLastSection = stage.section === paper.sections.length - 1;
+  const asked = section.parts.reduce((n, p) => n + partSize(p), 0);
+  const answered = paperQuestions(paper).filter((q) => q.section === stage.section && q.no > 0 && state.responses[q.no] !== undefined).length;
+  const answer = (no: number, response: Response) => dispatch({ type: 'answered', no, response });
+
+  return (
+    <View style={styles.screen}>
+      <View style={styles.header}>
+        <Pressable accessibilityRole="button" accessibilityLabel={et(locale, 'quit')} onPress={() => leave(props.onExit)} style={styles.close}>
+          <Text style={styles.closeText}>✕</Text>
+        </Pressable>
+        <View style={styles.headerMid}>
+          <Text style={styles.sectionName}>
+            {SECTION_NAMES[section.kind].zh} · {SECTION_NAMES[section.kind].gloss[locale]}
+          </Text>
+          <Text style={styles.progress}>
+            {answered} / {asked}
+          </Text>
+        </View>
+        <Text style={[styles.timer, left < 60_000 && { color: COLORS.bad }]}>{clockText(left)}</Text>
+      </View>
+
+      <ScrollView key={`${stage.section}-${stage.page}-${stage.cue === null}`} contentContainerStyle={styles.body}>
+        {cue ? (
+          cue.focus ? (
+            <PartView
+              part={section.parts[cue.focus.part]}
+              index={cue.focus.part}
+              section={stage.section}
+              first={firstOf(cue.focus.part)}
+              mode={PartMode.Playing}
+              focus={cue.focus}
+              responses={state.responses}
+              onAnswer={answer}
+              locale={locale}
+            />
+          ) : (
+            <View style={styles.waiting}>
+              <Text style={styles.waitingTitle}>听力 · {SECTION_NAMES[SectionKind.Listening].gloss[locale]}</Text>
+              <Text style={styles.hint}>{et(locale, 'nowPlaying')}…</Text>
+            </View>
+          )
+        ) : (
+          <>
+            {section.kind === SectionKind.Listening && <Text style={styles.notice}>{et(locale, 'listeningDone')}</Text>}
+            <PartView
+              part={section.parts[stage.page]}
+              index={stage.page}
+              section={stage.section}
+              first={firstOf(stage.page)}
+              mode={PartMode.Answer}
+              responses={state.responses}
+              onAnswer={answer}
+              locale={locale}
+            />
+          </>
+        )}
+      </ScrollView>
+
+      {!cue && (
+        <View style={styles.footerRow}>
+          {stage.page > 0 && (
+            <View style={styles.flex}>
+              <Button label={et(locale, 'previous')} tone={ButtonTone.Quiet} onPress={() => dispatch({ type: 'paged', page: stage.page - 1 })} />
+            </View>
+          )}
+          <View style={styles.flex}>
+            {isLastPage ? (
+              <Button
+                label={et(locale, isLastSection ? 'finishExam' : 'finishSection')}
+                tone={isLastSection ? ButtonTone.Good : ButtonTone.Primary}
+                onPress={() => {
+                  if (isLastSection) halt();
+                  dispatch({ type: 'sectionFinished', now: Date.now() });
+                }}
+              />
+            ) : (
+              <Button label={et(locale, 'next')} onPress={() => dispatch({ type: 'paged', page: stage.page + 1 })} />
+            )}
+          </View>
+        </View>
+      )}
+    </View>
+  );
+}
+
+/** clockText shows remaining time as m:ss. */
+function clockText(ms: number): string {
+  const seconds = Math.ceil(ms / 1000);
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+}
+
+/** Report shows the estimated score per section and every part with answers marked and transcripts. */
+function Report(props: { paper: ExamPaper; title: string; state: State; locale: Locale; onExit: () => void; onRetry: () => void }) {
+  const { paper, locale, state } = props;
+  const scores = scorePaper(paper, state.responses);
+  const points = scores.map((s) => Math.round((s.correct / s.total) * 100));
+  const firsts = paperQuestions(paper).filter((q) => q.no > 0);
+  return (
+    <View style={styles.screen}>
+      <ScrollView contentContainerStyle={styles.body}>
+        <Text style={styles.title}>{et(locale, 'report')}</Text>
+        <Text style={styles.subtitle}>{props.title}</Text>
+        <View style={styles.scoreRow}>
+          {scores.map((s, i) => (
+            <View key={s.section.kind} style={styles.scoreCard}>
+              <Text style={styles.scoreName}>{SECTION_NAMES[s.section.kind].zh}</Text>
+              <Text style={styles.scoreValue}>{points[i]}</Text>
+              <Text style={styles.scoreSub}>
+                {s.correct}/{s.total} {et(locale, 'correctCount')}
+              </Text>
+            </View>
+          ))}
+          <View style={[styles.scoreCard, styles.totalCard]}>
+            <Text style={[styles.scoreName, { color: '#fff' }]}>总分</Text>
+            <Text style={[styles.scoreValue, { color: '#fff' }]}>{points.reduce((a, b) => a + b, 0)}</Text>
+            <Text style={[styles.scoreSub, { color: '#fff' }]}>/ {scores.length * 100}</Text>
+          </View>
+        </View>
+        <Text style={styles.hint}>{et(locale, 'unofficial')}</Text>
+        {paper.sections.map((section, s) => (
+          <View key={section.kind} style={styles.reviewSection}>
+            <Text style={styles.reviewTitle}>
+              {SECTION_NAMES[section.kind].zh} · {SECTION_NAMES[section.kind].gloss[locale]}
+            </Text>
+            {section.parts.map((part, p) => (
+              <PartView
+                key={p}
+                part={part}
+                index={p}
+                section={s}
+                first={firsts.find((q) => q.section === s && q.part === p)?.no ?? 1}
+                mode={PartMode.Review}
+                responses={state.responses}
+                onAnswer={() => undefined}
+                locale={locale}
+              />
+            ))}
+          </View>
+        ))}
+      </ScrollView>
+      <View style={styles.footerRow}>
+        <View style={styles.flex}>
+          <Button label={et(locale, 'tryAgain')} tone={ButtonTone.Quiet} onPress={props.onRetry} />
+        </View>
+        <View style={styles.flex}>
+          <Button label={et(locale, 'done')} onPress={props.onExit} />
+        </View>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: COLORS.paper },
+  body: { padding: 16, gap: 16, paddingBottom: 32, maxWidth: 640, width: '100%', alignSelf: 'center' },
+  title: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
+  subtitle: { fontSize: 15, color: COLORS.muted, fontFamily: FONT.hanzi, marginTop: -10 },
+  hint: { fontSize: 14, color: COLORS.muted, lineHeight: 20 },
+  notice: { backgroundColor: COLORS.skySoft, color: COLORS.skyEdge, padding: 10, borderRadius: 12, fontWeight: '800' },
+  table: { backgroundColor: COLORS.card, borderRadius: 14, borderWidth: 1, borderColor: COLORS.line, overflow: 'hidden' },
+  tableRow: { flexDirection: 'row', paddingHorizontal: 12, paddingVertical: 10, borderBottomWidth: 1, borderColor: COLORS.line },
+  tableTotal: { backgroundColor: COLORS.goldSoft, borderBottomWidth: 0 },
+  tableName: { flex: 2, fontWeight: '800', fontFamily: FONT.hanzi },
+  tableCell: { flex: 1, textAlign: 'right', color: COLORS.ink },
+  footer: { padding: 16, gap: 10, maxWidth: 640, width: '100%', alignSelf: 'center' },
+  footerRow: { flexDirection: 'row', gap: 10, padding: 12, borderTopWidth: 1, borderColor: COLORS.line, backgroundColor: COLORS.paper },
+  flex: { flex: 1 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderBottomWidth: 1, borderColor: COLORS.line, gap: 10 },
+  close: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
+  closeText: { fontSize: 20, color: COLORS.muted, fontWeight: '900' },
+  headerMid: { flex: 1 },
+  sectionName: { fontWeight: '900', fontSize: 16, fontFamily: FONT.hanzi },
+  progress: { color: COLORS.muted, fontSize: 12 },
+  timer: { fontWeight: '900', fontSize: 20, fontVariant: ['tabular-nums'] },
+  waiting: { alignItems: 'center', gap: 8, paddingVertical: 40 },
+  waitingTitle: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
+  scoreRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  scoreCard: { flexGrow: 1, minWidth: 90, alignItems: 'center', backgroundColor: COLORS.card, borderRadius: 14, borderWidth: 1, borderColor: COLORS.line, padding: 10 },
+  totalCard: { backgroundColor: COLORS.red, borderColor: COLORS.redEdge },
+  scoreName: { fontWeight: '900', fontFamily: FONT.hanzi },
+  scoreValue: { fontSize: 30, fontWeight: '900' },
+  scoreSub: { fontSize: 12, color: COLORS.muted },
+  reviewSection: { gap: 16 },
+  reviewTitle: { fontSize: 20, fontWeight: '900', fontFamily: FONT.hanzi, marginTop: 8 },
+});

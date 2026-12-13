@@ -1,0 +1,74 @@
+import type { Gloss, Locale } from '../content/types';
+import { PartKind, SectionKind } from './types';
+
+const STRINGS = {
+  mockExams: { en: 'Mock exams', id: 'Simulasi ujian' },
+  mockExamsHint: {
+    en: 'Full papers in the new HSK format (2026): same parts, question counts and times as the real test.',
+    id: 'Soal lengkap format HSK baru (2026): bagian, jumlah soal, dan waktu sama dengan ujian asli.',
+  },
+  set: { en: 'Paper', id: 'Paket' },
+  questions: { en: 'questions', id: 'soal' },
+  minutes: { en: 'min', id: 'mnt' },
+  begin: { en: 'Start the exam', id: 'Mulai ujian' },
+  beginHint: {
+    en: 'Listening starts right away and plays like the real recording: each question twice, no pausing. Turn your sound on.',
+    id: 'Bagian mendengar langsung dimulai seperti rekaman asli: tiap soal diputar dua kali, tanpa jeda. Nyalakan suara.',
+  },
+  quit: { en: 'Leave exam', id: 'Keluar ujian' },
+  example: { en: 'Example', id: 'Contoh' },
+  next: { en: 'Next part', id: 'Bagian berikutnya' },
+  previous: { en: 'Previous', id: 'Sebelumnya' },
+  finishSection: { en: 'Finish section', id: 'Selesai bagian' },
+  finishExam: { en: 'Hand in', id: 'Kumpulkan' },
+  nowPlaying: { en: 'Recording is playing', id: 'Rekaman sedang diputar' },
+  listeningDone: {
+    en: 'The recording has ended. Check your listening answers until time runs out.',
+    id: 'Rekaman selesai. Periksa jawaban mendengar sampai waktu habis.',
+  },
+  question: { en: 'Question', id: 'Soal' },
+  typeHere: { en: 'Type here', id: 'Ketik di sini' },
+  report: { en: 'Score report', id: 'Laporan nilai' },
+  total: { en: 'Total', id: 'Total' },
+  unofficial: {
+    en: 'Estimated score: each section is out of 100 by the share of correct answers. The official score scale and pass mark for the new HSK have not been published.',
+    id: 'Nilai perkiraan: tiap bagian bernilai 100 menurut persentase jawaban benar. Skala nilai dan batas lulus resmi HSK baru belum diumumkan.',
+  },
+  yourAnswer: { en: 'Your answer', id: 'Jawabanmu' },
+  answerKey: { en: 'Answer', id: 'Kunci' },
+  noAnswer: { en: '—', id: '—' },
+  transcript: { en: 'Recording', id: 'Rekaman' },
+  tryAgain: { en: 'Retake', id: 'Ulangi' },
+  done: { en: 'Done', id: 'Selesai' },
+  correctCount: { en: 'correct', id: 'benar' },
+} as const satisfies Record<string, Gloss>;
+
+/** ExamStringKey names a mock-exam interface string. */
+export type ExamStringKey = keyof typeof STRINGS;
+
+/** et returns a mock-exam interface string in the learner's language. */
+export const et = (locale: Locale, key: ExamStringKey): string => STRINGS[key][locale];
+
+/** SECTION_NAMES gives each section's name as printed on the paper, with a translation. */
+export const SECTION_NAMES: Record<SectionKind, { zh: string; gloss: Gloss }> = {
+  [SectionKind.Listening]: { zh: '听力', gloss: { en: 'Listening', id: 'Mendengar' } },
+  [SectionKind.Reading]: { zh: '阅读', gloss: { en: 'Reading', id: 'Membaca' } },
+  [SectionKind.Writing]: { zh: '书写', gloss: { en: 'Writing', id: 'Menulis' } },
+};
+
+/** PART_HINTS tells the learner what to do in each part, in their language. */
+export const PART_HINTS: Record<PartKind, Gloss> = {
+  [PartKind.ListenPicture]: { en: 'Listen and choose the matching picture.', id: 'Dengarkan dan pilih gambar yang sesuai.' },
+  [PartKind.ListenReply]: { en: 'Listen to the question and choose the best reply.', id: 'Dengarkan pertanyaan dan pilih jawaban yang paling tepat.' },
+  [PartKind.ListenMatch]: { en: 'Listen to each dialogue and choose its picture.', id: 'Dengarkan tiap dialog dan pilih gambarnya.' },
+  [PartKind.ListenQuestion]: { en: 'Listen, then answer the question.', id: 'Dengarkan, lalu jawab pertanyaannya.' },
+  [PartKind.ReadMatchPicture]: { en: 'Choose the picture that matches each sentence.', id: 'Pilih gambar yang sesuai dengan tiap kalimat.' },
+  [PartKind.ReadMatchReply]: { en: 'Choose the reply that matches each sentence.', id: 'Pilih jawaban yang cocok untuk tiap kalimat.' },
+  [PartKind.FillBlank]: { en: 'Choose the word that fills each gap.', id: 'Pilih kata untuk mengisi tiap titik-titik.' },
+  [PartKind.ReadQuestion]: { en: 'Read, then answer the ★ question.', id: 'Baca, lalu jawab pertanyaan ★.' },
+  [PartKind.Component]: { en: 'Choose the missing part of each character.', id: 'Pilih bagian karakter yang hilang.' },
+  [PartKind.WriteHanzi]: { en: 'Write the character for the pinyin.', id: 'Tulis karakter sesuai pinyinnya.' },
+};
+
+/** PART_NUMERALS names parts as the paper does: 第一部分 … */
+export const PART_NUMERALS = ['一', '二', '三', '四'] as const;

@@ -1,0 +1,15 @@
+import { HSK1_SET1 } from './papers/hsk1-set1';
+import { HSK1_SET2 } from './papers/hsk1-set2';
+import { HSK2_SET1 } from './papers/hsk2-set1';
+import { HSK2_SET2 } from './papers/hsk2-set2';
+import type { ExamLevel, ExamPaper } from './types';
+
+/** EXAM_PAPERS lists every mock paper; `npm run check:exams` holds each to the official structure. */
+export const EXAM_PAPERS: readonly ExamPaper[] = [HSK1_SET1, HSK1_SET2, HSK2_SET1, HSK2_SET2];
+
+/** papersOf lists one level's mock papers in set order. */
+export const papersOf = (level: number): ExamPaper[] =>
+  EXAM_PAPERS.filter((p) => p.level === level).sort((a, b) => a.set - b.set);
+
+/** hasExams tells whether a course level offers mock exams. */
+export const hasExams = (level: number): level is ExamLevel => papersOf(level).length > 0;

@@ -53,3 +53,42 @@ export function speakChinese(text: string, slow = false): void {
   };
   speakFrom(0);
 }
+
+/** Read is how one exam line is voiced: speaking rate and voice pitch (1 is normal). */
+export type Read = { rate: number; pitch: number };
+
+/**
+ * readChinese reads one line and resolves when it has been spoken, so a mock
+ * exam can time the recording line by line. Without a voice it waits roughly
+ * as long as the line would take, so the exam still runs on schedule.
+ */
+export function readChinese(text: string, read: Read): Promise<void> {
+  const synth = window.speechSynthesis;
+  const fallbackMs = Math.max(1200, text.length * 320);
+  if (!synth) return new Promise((done) => setTimeout(done, fallbackMs));
+  synth.cancel();
+  ++playback;
+  return new Promise((done) => {
+    const utterance = new SpeechSynthesisUtterance(text);
+    const voice = mandarinVoice();
+    utterance.lang = voice?.lang ?? 'zh-CN';
+    utterance.voice = voice;
+    utterance.rate = read.rate;
+    utterance.pitch = read.pitch;
+    // Some browsers drop the end event; the guard makes sure the recording never stalls.
+    const guard = setTimeout(done, fallbackMs * 3);
+    const finish = () => {
+      clearTimeout(guard);
+      done();
+    };
+    utterance.onend = finish;
+    utterance.onerror = finish;
+    synth.speak(utterance);
+  });
+}
+
+/** stopChinese silences whatever is being read. */
+export function stopChinese(): void {
+  ++playback;
+  window.speechSynthesis?.cancel();
+}
