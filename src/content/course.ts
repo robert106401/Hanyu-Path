@@ -53,6 +53,7 @@ import { HSK4_UNIT3 } from './hsk4-unit3';
 import { HSK4_UNIT4 } from './hsk4-unit4';
 import { HSK4_UNIT5 } from './hsk4-unit5';
 import { HSK4_UNIT6 } from './hsk4-unit6';
+import { HSK4_UNIT8 } from './hsk4-unit8';
 import { HSK4_UNIT9 } from './hsk4-unit9';
 import { HSK4_UNIT10 } from './hsk4-unit10';
 import { HSK4_UNIT11 } from './hsk4-unit11';
@@ -85,7 +86,6 @@ import { HSK4_UNIT37 } from './hsk4-unit37';
 import { HSK4_UNIT38 } from './hsk4-unit38';
 import { HSK4_UNIT39 } from './hsk4-unit39';
 import { HSK4_UNIT40 } from './hsk4-unit40';
-import { HSK4_UNIT8 } from './hsk4-unit8';
 import type { Unit } from './types';
 
 /**
