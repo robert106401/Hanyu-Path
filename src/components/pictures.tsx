@@ -62,6 +62,7 @@ import { HSK4_U29_SCENES } from './scenes/hsk4-u29';
 import { HSK4_U39_SCENES } from './scenes/hsk4-u39';
 import { HSK4_U30_SCENES } from './scenes/hsk4-u30';
 import { HSK4_U5_SCENES } from './scenes/hsk4-u5';
+import { HSK4_U10_SCENES } from './scenes/hsk4-u10';
 
 /**
  * SCENES holds one illustration per word, drawn in a 160×120 box. Each unit
@@ -96,6 +97,7 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...HSK2_U12_SCENES,
   ...HSK2_U13_SCENES,
   ...HSK3_U3_SCENES,
+  ...HSK4_U10_SCENES,
   ...HSK4_U22_SCENES,
   ...HSK3_U2_SCENES,
   ...HSK4_U26_SCENES,
