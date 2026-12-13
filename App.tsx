@@ -6,7 +6,9 @@ import { findItem, lessonItems, type SessionItem } from './src/content/lookup';
 import type { Lesson } from './src/content/types';
 import { accounts, AccountStatus, useAccount } from './src/account/account';
 import { Tab, TabBar } from './src/components/TabBar';
+import type { ExamPaper } from './src/exam/types';
 import { AccountScreen } from './src/screens/AccountScreen';
+import { ExamScreen } from './src/screens/ExamScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
 import { PathScreen } from './src/screens/PathScreen';
 import { SessionMode, SessionScreen, type SessionResult } from './src/screens/SessionScreen';
@@ -32,7 +34,8 @@ type Route =
   | { screen: 'home'; tab: Tab }
   | { screen: 'lesson'; lesson: Lesson; attempt: number }
   | { screen: 'review'; items: readonly SessionItem[]; attempt: number }
-  | { screen: 'srs'; items: readonly SessionItem[]; attempt: number };
+  | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
+  | { screen: 'exam'; paper: ExamPaper; attempt: number };
 
 export default function App() {
   return (
@@ -126,6 +129,18 @@ function Main() {
     );
   }
 
+  if (route.screen === 'exam') {
+    return (
+      <ExamScreen
+        key={`${route.paper.id}-${route.attempt}`}
+        paper={route.paper}
+        locale={progress.locale}
+        onExit={() => setRoute({ screen: 'home', tab: Tab.Learn })}
+        onRetry={() => setRoute({ screen: 'exam', paper: route.paper, attempt: Date.now() })}
+      />
+    );
+  }
+
   if (route.screen === 'srs') {
     return (
       <SessionScreen
@@ -154,6 +169,7 @@ function Main() {
             progress={progress}
             onLocale={(locale) => apply({ type: 'localeChanged', locale })}
             onStart={(lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() })}
+            onExam={(paper) => setRoute({ screen: 'exam', paper, attempt: Date.now() })}
           />
         )}
         {tab === Tab.Words && (

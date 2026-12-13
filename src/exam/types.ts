@@ -1,0 +1,112 @@
+import type { WordId } from '../content/words';
+
+/**
+ * Line is one written or spoken line of a mock exam, stored as space-separated
+ * word ids and punctuation (`我 很 喜欢 这 本 书 。`) so pinyin comes from the
+ * word list and `npm run check:exams` can level-check every word. In a blank
+ * line, `（）` marks the gap of a fill-in item and `_茶` marks a word the
+ * learner writes from its pinyin.
+ */
+export type Line = string;
+
+/**
+ * Talk is what one listening item says: either one narrator line, or a
+ * dialogue written `男：… | 女：…` so each turn is read in its own voice.
+ */
+export type Talk = string;
+
+/** ExamLevel lists the HSK levels that have mock exams. */
+export type ExamLevel = 1 | 2;
+
+/** PartKind names every question type of the new HSK levels 1–2 papers. */
+export const PartKind = {
+  /** Hear a phrase or sentence, pick one of three pictures. */
+  ListenPicture: 'listen_picture',
+  /** Hear a question, pick one of three written replies. */
+  ListenReply: 'listen_reply',
+  /** Hear a dialogue, pick its picture from a shared A–F board. */
+  ListenMatch: 'listen_match',
+  /** Hear a sentence or dialogue and a question, pick one of three written answers. */
+  ListenQuestion: 'listen_question',
+  /** Read a sentence, pick its picture from a shared A–F board. */
+  ReadMatchPicture: 'read_match_picture',
+  /** Read a sentence, pick its reply from a shared A–F board. */
+  ReadMatchReply: 'read_match_reply',
+  /** Fill the gap with a word from a shared A–F board. */
+  FillBlank: 'fill_blank',
+  /** Read a sentence and a ★ question, pick one of three answers. */
+  ReadQuestion: 'read_question',
+  /** Complete a character by picking its missing component from a shared A–F board. */
+  Component: 'component',
+  /** Write the character whose pinyin is shown above the gap. */
+  WriteHanzi: 'write_hanzi',
+} as const;
+export type PartKind = (typeof PartKind)[keyof typeof PartKind];
+
+/** SectionKind names the three sections of an HSK paper. */
+export const SectionKind = { Listening: 'listening', Reading: 'reading', Writing: 'writing' } as const;
+export type SectionKind = (typeof SectionKind)[keyof typeof SectionKind];
+
+/** Pick is a three-option question whose answer is the index of the right option. */
+type Pick<Prompt, Option> = { prompt: Prompt; options: readonly [Option, Option, Option]; answer: number };
+
+/** Matched is one question answered with the index of an option on its group's board. */
+type Matched<Prompt> = { prompt: Prompt; answer: number };
+
+/**
+ * Board is a set of A–F (or A–E) options shared by several questions; the
+ * example, when present, uses one option, and every other option is the
+ * answer to exactly one question, as on the official paper.
+ */
+export type Board<Option, Prompt> = {
+  options: readonly Option[];
+  example?: Matched<Prompt>;
+  items: readonly Matched<Prompt>[];
+};
+
+/** Heard is a listening prompt; `question` is read after the talk as 问：… */
+export type Heard = { talk: Talk; question?: Line };
+
+/** Read is a reading prompt with its ★ question or statement stem. */
+export type Read = { text: Line; star: Line };
+
+/** Piece asks for the missing component of one character of a word. */
+export type Piece = {
+  word: WordId;
+  /** Pinyin of each character, printed above the boxes. */
+  syllables: readonly string[];
+  /** Index of the incomplete character within the word. */
+  char: number;
+  /** The component that is shown. */
+  given: string;
+  /** Which side of the character the shown component sits on. */
+  side: 'left' | 'right';
+};
+
+/**
+ * Part is one numbered part of a section. Each variant carries exactly the
+ * data its question type needs, with its official example first.
+ */
+export type Part =
+  | { kind: typeof PartKind.ListenPicture; example: Pick<Heard, WordId>; items: readonly Pick<Heard, WordId>[] }
+  | { kind: typeof PartKind.ListenReply; example: Pick<Heard, Line>; items: readonly Pick<Heard, Line>[] }
+  | { kind: typeof PartKind.ListenMatch; boards: readonly Board<WordId, Heard>[] }
+  | { kind: typeof PartKind.ListenQuestion; example: Pick<Heard, Line>; items: readonly Pick<Heard, Line>[] }
+  | { kind: typeof PartKind.ReadMatchPicture; boards: readonly Board<WordId, Line>[] }
+  | { kind: typeof PartKind.ReadMatchReply; boards: readonly Board<Line, Line>[] }
+  | { kind: typeof PartKind.FillBlank; boards: readonly Board<WordId, Line>[] }
+  | { kind: typeof PartKind.ReadQuestion; example: Pick<Read, Line>; items: readonly Pick<Read, Line>[] }
+  | { kind: typeof PartKind.Component; boards: readonly Board<string, Piece>[] }
+  | { kind: typeof PartKind.WriteHanzi; example: Line; items: readonly Line[] };
+
+/** Section is one timed section of a paper. */
+export type Section = { kind: SectionKind; parts: readonly Part[] };
+
+/** ExamPaper is one complete mock paper. */
+export type ExamPaper = {
+  id: string;
+  level: ExamLevel;
+  /** Set number shown to learners, e.g. 1 for 第一套. */
+  set: number;
+  sections: readonly Section[];
+};

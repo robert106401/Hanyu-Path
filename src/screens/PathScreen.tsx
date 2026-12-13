@@ -7,6 +7,9 @@ import { Text } from '../components/Text';
 import { Chip, Coin, Flame, Press3D, SpeechBubble } from '../components/ui';
 import { COURSE, unitNumber } from '../content/course';
 import { Locale, type Lesson } from '../content/types';
+import { MockExamCard } from '../exam/MockExamCard';
+import { hasExams } from '../exam/papers';
+import type { ExamPaper } from '../exam/types';
 import { LOCALE_LABELS, t } from '../i18n';
 import type { Progress } from '../state/progress';
 import { COLORS, FONT } from '../theme';
@@ -33,6 +36,7 @@ type Props = {
   progress: Progress;
   onLocale: (locale: Locale) => void;
   onStart: (lesson: Lesson) => void;
+  onExam: (paper: ExamPaper) => void;
 };
 
 /** PathScreen is the home screen: streak and XP, then each unit's winding lesson path. */
@@ -155,6 +159,9 @@ export function PathScreen(props: Props) {
                   <Lantern size={44} />
                 </View>
               </View>
+              {unit.level !== COURSE[ui + 1]?.level && hasExams(unit.level) && (
+                <MockExamCard level={unit.level} locale={locale} onOpen={props.onExam} />
+              )}
             </View>
           );
         })}
