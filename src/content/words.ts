@@ -56,6 +56,7 @@ import { HSK4_U21_WORDS } from './vocab/hsk4-u21';
 import { HSK3_U13_WORDS } from './vocab/hsk3-u13';
 import { HSK3_U14_WORDS } from './vocab/hsk3-u14';
 import { HSK3_U15_WORDS } from './vocab/hsk3-u15';
+import { HSK4_U23_WORDS } from './vocab/hsk4-u23';
 import { HSK4_U34_WORDS } from './vocab/hsk4-u34';
 import { HSK4_U35_WORDS } from './vocab/hsk4-u35';
 import { HSK3_U9_WORDS } from './vocab/hsk3-u9';
@@ -127,6 +128,7 @@ export const WORDS = {
   ...HSK3_U13_WORDS,
   ...HSK3_U14_WORDS,
   ...HSK3_U15_WORDS,
+  ...HSK4_U23_WORDS,
   ...HSK4_U34_WORDS,
   ...HSK4_U35_WORDS,
   ...HSK3_U9_WORDS,
