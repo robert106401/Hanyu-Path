@@ -4,9 +4,8 @@ const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ t
 
 /**
  * HSK4_UNIT21 teaches running errands with 2025 level 1–3 words and this
- * unit's level-4 words only. Grammar: 〔四级 332〕……，好……, 〔四级 288〕X 就是了.
- * 〔四级 327〕要是……，（就）……，否则…… needs 要是 (unit 10) and 否则 (unit 13);
- * its card is added once those units are merged.
+ * unit's level-4 words (plus 要是 and 否则 from units 10 and 13). Grammar:
+ * 〔四级 332〕……，好……, 〔四级 327〕要是……，（就）……，否则……, 〔四级 288〕X 就是了.
  * Story: Rina opens a bank card, sends a parcel home to Jakarta, has a repairman
  * check the air conditioner in her rented flat, and writes back to her mum about money.
  * All text is original.
@@ -292,6 +291,29 @@ export const HSK4_UNIT21: Unit = {
         },
         { kind: K.ChooseHanzi, word: '说明', options: ['说明', '说明书', '数量'] },
         {
+          kind: K.Grammar,
+          card: {
+            title: { en: '〔四级 327〕 要是……，就……，否则…… "if … then …, otherwise …"', id: '〔四级 327〕 要是……，就……，否则…… "kalau … maka …, kalau tidak …"' },
+            pattern: '要是 + condition，（就）+ what to do，否则 + what happens if not',
+            rule: {
+              en: '要是 means "if". The middle part (often with 就) says what you should do; 否则 "otherwise" then says what will happen if you do not: 要是想快点儿寄到，就今天寄，否则要等到下个星期.',
+              id: '要是 berarti "kalau". Bagian tengah (sering dengan 就) menyatakan apa yang sebaiknya dilakukan; 否则 "kalau tidak" lalu menyatakan akibatnya kalau tidak dilakukan: 要是想快点儿寄到，就今天寄，否则要等到下个星期.',
+            },
+            examples: [
+              say(
+                ['要是', '你', '想', '快', '一点儿', '寄', '到', '，', '就', '今天', '寄', '，', '否则', '要', '等', '到', '下', '个', '星期', '。'],
+                'If you want it to arrive sooner, send it today; otherwise you will have to wait until next week.',
+                'Kalau mau cepat sampai, kirim hari ini; kalau tidak, harus menunggu sampai minggu depan.',
+              ),
+              say(
+                ['要是', '你', '想', '办', '卡', '，', '就', '带', '上', '护照', '，', '否则', '银行', '不', '给', '你', '办', '。'],
+                'If you want to open a card, bring your passport; otherwise the bank will not do it for you.',
+                'Kalau mau membuat kartu, bawa paspor; kalau tidak, bank tidak akan membuatkannya.',
+              ),
+            ],
+          },
+        },
+        {
           kind: K.Build,
           sentence: say(
             ['我', '给', '弟弟', '寄', '了', '一', '个', '新', '手机', '。'],
@@ -568,6 +590,15 @@ export const HSK4_UNIT21: Unit = {
             say(['七', '百', '块', '。'], 'Seven hundred yuan.', 'Tujuh ratus yuan.'),
           ],
           answer: 1,
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['要是', '你', '想', '取', '钱', '，', '就', '早', '一点儿', '去', '，', '否则', '要', '排队', '。'],
+            'If you want to withdraw money, go early; otherwise you will have to queue.',
+            'Kalau mau menarik uang, pergilah lebih awal; kalau tidak, harus antre.',
+          ),
+          distractors: ['存', '吗'],
         },
         { kind: K.Tone, word: '顺序', options: ['shùnxù', 'shūnxù', 'shùnxū'] },
         {

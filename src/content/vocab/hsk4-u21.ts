@@ -21,7 +21,7 @@ export const HSK4_U21_WORDS = {
   说明: { hanzi: '说明', pinyin: 'shuōmíng', level: 4, gloss: { en: 'to explain; explanation', id: 'menjelaskan; penjelasan' } },
   说明书: { hanzi: '说明书', pinyin: 'shuōmíngshū', level: 4, gloss: { en: 'instruction manual', id: 'buku petunjuk' } },
   通知: { hanzi: '通知', pinyin: 'tōngzhī', level: 4, gloss: { en: 'notice; to notify', id: 'pemberitahuan; memberi tahu' } },
-  师傅: { hanzi: '师傅', pinyin: 'shīfu', level: 4, gloss: { en: 'master worker; (polite form of address for a skilled worker or driver)', id: 'tukang; pak (sapaan sopan untuk tukang atau sopir)' } },
+  师傅: { hanzi: '师傅', pinyin: 'shīfu', level: 4, gloss: { en: 'repairman; (polite address for a worker or driver)', id: 'tukang; pak (sapaan untuk tukang atau sopir)' } },
   上门: { hanzi: '上门', pinyin: 'shàngmén', level: 4, gloss: { en: 'to come to the door; home visit', id: 'datang ke rumah' } },
   麻烦: { hanzi: '麻烦', pinyin: 'máfan', level: 4, gloss: { en: 'to trouble (someone); troublesome', id: 'merepotkan; repot' } },
   打扰: { hanzi: '打扰', pinyin: 'dǎrǎo', level: 4, gloss: { en: 'to disturb; excuse me (for interrupting)', id: 'mengganggu; permisi' } },
