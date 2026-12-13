@@ -1,5 +1,6 @@
 import type { WordEntry } from './types';
 import { HSK1_CORE_WORDS } from './vocab/hsk1-core';
+import { HSK1_U10_WORDS } from './vocab/hsk1-u10';
 import { HSK1_U19_WORDS } from './vocab/hsk1-u19';
 
 /**
@@ -9,6 +10,7 @@ import { HSK1_U19_WORDS } from './vocab/hsk1-u19';
  */
 export const WORDS = {
   ...HSK1_CORE_WORDS,
+  ...HSK1_U10_WORDS,
   ...HSK1_U19_WORDS,
 } as const satisfies Record<string, WordEntry>;
 
