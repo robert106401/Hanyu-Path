@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
-import Animated, { BounceIn, FadeInDown } from 'react-native-reanimated';
+import Animated, { BounceIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
+import { levelTone, Medal } from '../celebration/art';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { Lantern, Panda } from '../components/characters';
 import { Text } from '../components/Text';
@@ -120,10 +121,18 @@ export function PathScreen(props: Props) {
                   </Text>
                 </View>
                 <View style={styles.bannerArt}>
-                  <Text style={styles.bannerHanzi}>{unit.emblem}</Text>
-                  <View style={styles.bannerLantern}>
-                    <Lantern size={40} />
-                  </View>
+                  {done === unit.lessons.length ? (
+                    <Animated.View entering={ZoomIn.springify()}>
+                      <Medal emblem={unit.emblem} tone={levelTone(unit.level)} size={64} />
+                    </Animated.View>
+                  ) : (
+                    <>
+                      <Text style={styles.bannerHanzi}>{unit.emblem}</Text>
+                      <View style={styles.bannerLantern}>
+                        <Lantern size={40} />
+                      </View>
+                    </>
+                  )}
                 </View>
               </Animated.View>
 

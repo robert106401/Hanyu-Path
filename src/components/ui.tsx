@@ -8,7 +8,7 @@ import { COLORS, FONT } from '../theme';
 import { Text } from './Text';
 
 /** ButtonTone selects the colour scheme of a Button. */
-export const ButtonTone = { Primary: 'primary', Good: 'good', Bad: 'bad', Quiet: 'quiet' } as const;
+export const ButtonTone = { Primary: 'primary', Good: 'good', Bad: 'bad', Quiet: 'quiet', Reward: 'reward' } as const;
 export type ButtonTone = (typeof ButtonTone)[keyof typeof ButtonTone];
 
 const TONES: Record<ButtonTone, { bg: string; edge: string; ink: string }> = {
@@ -16,6 +16,7 @@ const TONES: Record<ButtonTone, { bg: string; edge: string; ink: string }> = {
   good: { bg: COLORS.jade, edge: COLORS.jadeEdge, ink: '#fff' },
   bad: { bg: COLORS.bad, edge: COLORS.badEdge, ink: '#fff' },
   quiet: { bg: COLORS.card, edge: COLORS.lineEdge, ink: COLORS.muted },
+  reward: { bg: COLORS.gold, edge: COLORS.goldEdge, ink: '#6B4300' },
 };
 
 /** Button is the chunky 3D action button used across the app; it sinks into its edge when pressed. */
