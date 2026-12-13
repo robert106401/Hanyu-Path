@@ -145,3 +145,57 @@ export function Lantern(props: { size?: number }) {
     </Svg>
   );
 }
+
+/** FamilyMember names the people in Rina's family, drawn for the family unit. */
+export const FamilyMember = { Dad: 'dad', Mum: 'mum', Sister: 'sister', Brother: 'brother' } as const;
+export type FamilyMember = (typeof FamilyMember)[keyof typeof FamilyMember];
+
+const FAMILY_SKIN = '#E2AA80';
+
+/** FamilyArt draws one of Rina's family in the same 100×100 style as the main characters. */
+export function FamilyArt(props: { member: FamilyMember }) {
+  switch (props.member) {
+    case FamilyMember.Dad:
+      return (
+        <G>
+          <Path d="M14 100 Q16 72 50 70 Q84 72 86 100 Z" fill="#3E7CC4" />
+          <Path d="M42 70 L50 82 L58 70 Z" fill="#fff" />
+          <Ellipse cx={50} cy={48} rx={21} ry={23} fill={FAMILY_SKIN} />
+          <Path d="M28 44 Q28 20 50 20 Q72 20 72 44 Q66 30 50 30 Q36 30 28 44 Z" fill="#2B2730" />
+          <Face skin={FAMILY_SKIN} />
+          <Path d="M42 58 Q50 54 58 58" stroke="#2B2730" strokeWidth={3} fill="none" strokeLinecap="round" />
+        </G>
+      );
+    case FamilyMember.Mum:
+      return (
+        <G>
+          <Path d="M16 100 Q18 74 50 72 Q82 74 84 100 Z" fill="#C2477A" />
+          <Path d="M22 58 Q20 22 50 20 Q80 22 78 58 Q80 82 64 88 L36 88 Q20 82 22 58 Z" fill="#7A4FA3" />
+          <Ellipse cx={50} cy={52} rx={19} ry={21} fill={FAMILY_SKIN} />
+          <Path d="M31 45 Q34 28 50 28 Q66 28 69 45 Q60 36 50 36 Q40 36 31 45 Z" fill="#5F3C82" />
+          <Face skin={FAMILY_SKIN} />
+        </G>
+      );
+    case FamilyMember.Sister:
+      return (
+        <G>
+          <Path d="M20 100 Q22 76 50 74 Q78 76 80 100 Z" fill="#2DB36B" />
+          <Path d="M28 50 Q26 22 50 22 Q74 22 72 50 L76 84 Q66 88 62 76 L38 76 Q34 88 24 84 Z" fill="#3A2A22" />
+          <Ellipse cx={50} cy={52} rx={18} ry={20} fill={FAMILY_SKIN} />
+          <Path d="M32 46 Q36 30 50 30 Q62 30 68 44 Q56 40 46 34 Q40 42 32 46 Z" fill="#3A2A22" />
+          <Face skin={FAMILY_SKIN} />
+        </G>
+      );
+    case FamilyMember.Brother:
+      return (
+        <G>
+          <Path d="M28 100 Q30 82 50 80 Q70 82 72 100 Z" fill={COLORS.gold} />
+          <Ellipse cx={50} cy={62} rx={16} ry={17} fill={FAMILY_SKIN} />
+          <Path d="M34 58 Q34 42 50 42 Q66 42 66 58 Q60 48 50 50 Q42 48 34 58 Z" fill="#2B2730" />
+          <G transform="translate(50 62) scale(0.8) translate(-50 -52)">
+            <Face skin={FAMILY_SKIN} />
+          </G>
+        </G>
+      );
+  }
+}

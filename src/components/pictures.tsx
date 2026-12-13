@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import Svg, { Circle, Ellipse, G, Path, Rect, Text as SvgText } from 'react-native-svg';
 import type { WordId } from '../content/words';
 import { COLORS, FONT } from '../theme';
-import { LiArt, RinaArt, WangArt } from './characters';
+import { FamilyArt, FamilyMember, LiArt, RinaArt, WangArt } from './characters';
 
 const INK = COLORS.ink;
 
@@ -266,6 +266,99 @@ function School(props: { x: number; y: number }) {
       <Rect x={60} y={42} width={14} height={14} fill="#fff" stroke={INK} strokeWidth={1.6} />
       <Path d="M42 4 v-16" stroke={INK} strokeWidth={2} />
       <Path d="M42 -12 h14 v9 h-14 Z" fill={COLORS.gold} stroke={INK} strokeWidth={1.4} />
+    </G>
+  );
+}
+
+/** House draws a small home with a door and window; heart marks it as someone's own home. */
+function House(props: { x: number; y: number; scale?: number; heart?: boolean }) {
+  return (
+    <G transform={`translate(${props.x} ${props.y}) scale(${props.scale ?? 1})`}>
+      <Rect x={6} y={34} width={68} height={50} fill="#FFF3D6" stroke={INK} strokeWidth={2} />
+      <Path d="M-2 38 L40 4 L82 38 Z" fill={COLORS.red} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+      <Rect x={30} y={56} width={18} height={28} rx={2} fill="#8B5A2B" stroke={INK} strokeWidth={1.8} />
+      <Rect x={54} y={46} width={14} height={14} fill={COLORS.skySoft} stroke={INK} strokeWidth={1.6} />
+      {props.heart && (
+        <Path
+          d="M40 30 c-6 -8 -16 -2 -10 6 l10 9 l10 -9 c6 -8 -4 -14 -10 -6 Z"
+          fill={COLORS.gold}
+          stroke={INK}
+          strokeWidth={1.4}
+        />
+      )}
+    </G>
+  );
+}
+
+/** MapPin draws a location pin, filled with a dot or a question mark. */
+function MapPin(props: { x: number; y: number; question?: boolean }) {
+  return (
+    <G transform={`translate(${props.x} ${props.y})`}>
+      <Path
+        d="M0 0 c-16 0 -24 12 -20 24 c4 10 20 28 20 28 c0 0 16 -18 20 -28 c4 -12 -4 -24 -20 -24 Z"
+        fill={COLORS.red}
+        stroke={INK}
+        strokeWidth={2}
+      />
+      {props.question ? (
+        <SvgText x={0} y={26} fontSize={24} fontWeight="900" fill="#fff" textAnchor="middle" fontFamily={FONT.ui}>
+          ?
+        </SvgText>
+      ) : (
+        <Circle cx={0} cy={18} r={7} fill="#fff" />
+      )}
+    </G>
+  );
+}
+
+/** MapBackdrop draws a simple folded map. */
+function MapBackdrop() {
+  return (
+    <G>
+      <Path
+        d="M14 24 L56 12 L104 24 L146 12 V100 L104 112 L56 100 L14 112 Z"
+        fill="#E8F4E0"
+        stroke={INK}
+        strokeWidth={2}
+        strokeLinejoin="round"
+      />
+      <Path d="M56 12 V100 M104 24 V112" stroke={INK} strokeWidth={1.4} opacity={0.4} />
+      <Path
+        d="M20 80 q30 -20 60 -6 t60 -10"
+        stroke={COLORS.sky}
+        strokeWidth={6}
+        fill="none"
+        opacity={0.6}
+        strokeLinecap="round"
+      />
+    </G>
+  );
+}
+
+/** Pointer draws a pointing hand; near points at an object close by, far at one in the distance. */
+function Pointer(props: { x: number; y: number; flip?: boolean }) {
+  return (
+    <G transform={`translate(${props.x} ${props.y})${props.flip ? ' scale(-1 1)' : ''}`}>
+      <Path
+        d="M0 0 h22 a4 4 0 0 1 0 8 h-8 v6 a4 4 0 0 1 -4 4 h-10 Z"
+        fill="#E9B48C"
+        stroke={INK}
+        strokeWidth={1.8}
+        strokeLinejoin="round"
+      />
+    </G>
+  );
+}
+
+/** SizePair draws a big and a small shape side by side, highlighting one, for 大 and 小. */
+function SizePair(props: { highlight: 'big' | 'small' }) {
+  const on = (which: 'big' | 'small') => (props.highlight === which ? COLORS.red : COLORS.locked);
+  return (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
+      <Circle cx={60} cy={66} r={40} fill={on('big')} stroke={INK} strokeWidth={2.4} />
+      <Circle cx={128} cy={90} r={14} fill={on('small')} stroke={INK} strokeWidth={2.4} />
+      <Path d="M0 106 h160" stroke={INK} strokeWidth={2} />
     </G>
   );
 }
@@ -863,6 +956,225 @@ const SCENES: Record<WordId, () => ReactNode> = {
       <Place x={-6} y={34} size={84}>
         <WangArt />
       </Place>
+    </G>
+  ),
+  家: () => (
+    <G>
+      <Circle cx={80} cy={62} r={54} fill={COLORS.redSoft} />
+      <House x={40} y={20} heart />
+    </G>
+  ),
+  爸爸: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.skySoft} />
+      <Place x={28} y={8} size={104}>
+        <FamilyArt member={FamilyMember.Dad} />
+      </Place>
+    </G>
+  ),
+  妈妈: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.redSoft} />
+      <Place x={28} y={8} size={104}>
+        <FamilyArt member={FamilyMember.Mum} />
+      </Place>
+    </G>
+  ),
+  和: () => (
+    <G>
+      <Place x={-4} y={28} size={80}>
+        <FamilyArt member={FamilyMember.Dad} />
+      </Place>
+      <Place x={84} y={28} size={80}>
+        <FamilyArt member={FamilyMember.Mum} />
+      </Place>
+      <Circle cx={80} cy={64} r={13} fill={COLORS.jade} stroke={INK} strokeWidth={1.8} />
+      <Path d="M80 57 v14 M73 64 h14" stroke="#fff" strokeWidth={3.6} strokeLinecap="round" />
+    </G>
+  ),
+  口: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
+      <Place x={-2} y={40} size={52}>
+        <FamilyArt member={FamilyMember.Dad} />
+      </Place>
+      <Place x={36} y={40} size={52}>
+        <FamilyArt member={FamilyMember.Mum} />
+      </Place>
+      <Place x={74} y={44} size={48}>
+        <RinaArt />
+      </Place>
+      <Place x={110} y={44} size={48}>
+        <FamilyArt member={FamilyMember.Brother} />
+      </Place>
+      {[24, 62, 98, 134].map((x, i) => (
+        <G key={x}>
+          <Circle cx={x} cy={22} r={11} fill={COLORS.red} stroke={INK} strokeWidth={1.6} />
+          <SvgText x={x} y={27} fontSize={14} fontWeight="900" fill="#fff" textAnchor="middle" fontFamily={FONT.ui}>
+            {i + 1}
+          </SvgText>
+        </G>
+      ))}
+    </G>
+  ),
+  姐姐: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.jadeSoft} />
+      <Place x={28} y={8} size={104}>
+        <FamilyArt member={FamilyMember.Sister} />
+      </Place>
+    </G>
+  ),
+  弟弟: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.goldSoft} />
+      <Place x={28} y={8} size={104}>
+        <FamilyArt member={FamilyMember.Brother} />
+      </Place>
+    </G>
+  ),
+  都: () => (
+    <G>
+      {[0, 52, 104].map((x, i) => (
+        <G key={x}>
+          <Place x={x} y={34} size={58}>
+            {i === 1 ? <FamilyArt member={FamilyMember.Sister} /> : i === 0 ? <RinaArt /> : <LiArt />}
+          </Place>
+          <Circle cx={x + 29} cy={24} r={11} fill={COLORS.jade} stroke={INK} strokeWidth={1.6} />
+          <Path d={`M${x + 23} 24 l4 4 l8 -8`} stroke="#fff" strokeWidth={3} fill="none" strokeLinecap="round" />
+        </G>
+      ))}
+    </G>
+  ),
+  大: () => <SizePair highlight="big" />,
+  小: () => <SizePair highlight="small" />,
+  住: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
+      <Path d="M0 102 h160 v4 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill="#9BCB8B" />
+      <House x={50} y={18} />
+      <Place x={4} y={46} size={60}>
+        <RinaArt />
+      </Place>
+    </G>
+  ),
+  在: () => (
+    <G>
+      <MapBackdrop />
+      <MapPin x={80} y={30} />
+      <Path d="M68 86 q12 6 24 0" stroke={INK} strokeWidth={2} fill="none" opacity={0.5} />
+    </G>
+  ),
+  哪儿: () => (
+    <G>
+      <MapBackdrop />
+      <MapPin x={80} y={30} question />
+    </G>
+  ),
+  这: () => (
+    <G>
+      <Place x={-4} y={22} size={96}>
+        <RinaArt />
+      </Place>
+      <Pointer x={78} y={68} />
+      <Rect x={106} y={58} width={32} height={40} rx={4} fill={COLORS.sky} stroke={INK} strokeWidth={2} />
+      <Path d="M114 58 v40" stroke={INK} strokeWidth={2} />
+    </G>
+  ),
+  那: () => (
+    <G>
+      <Path d="M0 100 h160" stroke={INK} strokeWidth={2} />
+      <Place x={-6} y={26} size={86}>
+        <RinaArt />
+      </Place>
+      <Pointer x={72} y={56} />
+      <Path d="M98 60 h12" stroke={COLORS.muted} strokeWidth={3} strokeDasharray="2 5" strokeLinecap="round" />
+      <House x={116} y={58} scale={0.48} />
+    </G>
+  ),
+  工作: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.skySoft} />
+      <Rect x={40} y={44} width={80} height={54} rx={8} fill="#8B5A2B" stroke={INK} strokeWidth={2.4} />
+      <Path d="M64 44 v-10 a6 6 0 0 1 6 -6 h20 a6 6 0 0 1 6 6 v10" stroke={INK} strokeWidth={4} fill="none" />
+      <Path d="M40 66 h80" stroke={INK} strokeWidth={2} />
+      <Rect x={72} y={60} width={16} height={12} rx={2} fill={COLORS.gold} stroke={INK} strokeWidth={1.6} />
+    </G>
+  ),
+  做: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.goldSoft} />
+      <G transform="translate(70 56)">
+        {Array.from({ length: 8 }, (_, i) => (
+          <Rect
+            key={i}
+            x={-6}
+            y={-34}
+            width={12}
+            height={14}
+            rx={2}
+            fill={COLORS.sky}
+            stroke={INK}
+            strokeWidth={1.6}
+            transform={`rotate(${i * 45})`}
+          />
+        ))}
+        <Circle r={24} fill={COLORS.sky} stroke={INK} strokeWidth={2} />
+        <Circle r={9} fill="#fff" stroke={INK} strokeWidth={2} />
+      </G>
+      <Path d="M104 96 L132 68" stroke="#8B5A2B" strokeWidth={7} strokeLinecap="round" />
+      <Rect
+        x={122}
+        y={52}
+        width={26}
+        height={14}
+        rx={3}
+        fill={COLORS.muted}
+        stroke={INK}
+        strokeWidth={1.8}
+        transform="rotate(-45 135 59)"
+      />
+      <Sparkle x={128} y={26} />
+    </G>
+  ),
+  医生: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.jadeSoft} />
+      <Place x={28} y={8} size={104}>
+        <FamilyArt member={FamilyMember.Mum} />
+      </Place>
+      <Path d="M48 120 Q50 96 80 94 Q110 96 112 120 Z" fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <Path d="M70 96 q0 14 10 14 q10 0 10 -14" stroke={INK} strokeWidth={2.4} fill="none" />
+      <Circle cx={80} cy={112} r={4} fill={COLORS.sky} stroke={INK} strokeWidth={1.4} />
+      <Rect x={120} y={18} width={26} height={26} rx={5} fill="#fff" stroke={INK} strokeWidth={1.8} />
+      <Path d="M133 23 v16 M125 31 h16" stroke={COLORS.red} strokeWidth={5} strokeLinecap="round" />
+    </G>
+  ),
+  朋友: () => (
+    <G>
+      <Place x={-2} y={22} size={86}>
+        <RinaArt />
+      </Place>
+      <Place x={76} y={22} size={86}>
+        <LiArt />
+      </Place>
+      <Path
+        d="M80 30 c-7 -9 -19 -2 -12 7 l12 11 l12 -11 c7 -9 -5 -16 -12 -7 Z"
+        fill={COLORS.red}
+        stroke={INK}
+        strokeWidth={1.6}
+      />
+    </G>
+  ),
+  雅加达: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill="#FFE3C2" />
+      <Path d="M0 100 h160 v6 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill="#9BCB8B" />
+      <Path d="M40 100 L56 84 h48 L120 100 Z" fill="#fff" stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+      <Path d="M74 84 L76 30 h8 L86 84 Z" fill="#fff" stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+      <Rect x={72} y={24} width={16} height={7} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <Path d="M80 6 q9 9 0 18 q-9 -9 0 -18" fill={COLORS.gold} stroke={INK} strokeWidth={1.6} />
+      <Path d="M14 100 v-28 h14 v28 M132 100 v-40 h16 v40" fill="#C9D6E8" stroke={INK} strokeWidth={1.8} />
     </G>
   ),
   丽娜: () => (
