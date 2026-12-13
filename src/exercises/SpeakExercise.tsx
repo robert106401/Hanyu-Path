@@ -4,7 +4,7 @@ import Svg, { Path, Rect } from 'react-native-svg';
 import { Avatar } from '../components/characters';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
-import { Button, ButtonTone, HanziLine, Press3D, SpeakButton, SpeechBubble, Title } from '../components/ui';
+import { Button, ButtonTone, HanziLine, Press3D, SpeakButton, SpeechBubble } from '../components/ui';
 import { PASS_SCORE, pronunciationScore } from '../content/pronunciation';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import { Character, type Locale, type Sentence } from '../content/types';
@@ -69,11 +69,11 @@ export function SpeakExercise(props: Props) {
 
   return (
     <ExerciseLayout
+      title={t(locale, 'speak')}
       footer={
         props.graded ? undefined : <Button label={t(locale, 'skipSpeaking')} tone={ButtonTone.Quiet} onPress={props.onAdvance} />
       }
     >
-      <Title>{t(locale, 'speak')}</Title>
       <View style={styles.speaker}>
         <Avatar who={Character.Wang} size={compact ? 72 : 96} />
         <SpeechBubble>

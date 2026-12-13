@@ -168,7 +168,7 @@ function UnitMoment(props: { unit: Unit; progress: Progress; onContinue: () => v
       </Hero>
       <Animated.View entering={FadeInDown.delay(300)} style={styles.words}>
         <Chip label={`HSK ${unit.level} · ${t(locale, 'unit')} ${unitNumber(unit) ?? ''}`} bg={tone.soft} ink={tone.edge} />
-        <Text style={[styles.title, { color: COLORS.goldEdge }]}>{ct(locale, 'unitComplete')}</Text>
+        <Text style={[styles.title, { color: UI.goldInk }]}>{ct(locale, 'unitComplete')}</Text>
         <Text style={styles.subtitle}>{unit.title[locale]}</Text>
         <Text style={styles.cheer}>太好了！</Text>
       </Animated.View>

@@ -159,6 +159,24 @@ export function SpeechBubble(props: { children: ReactNode }) {
   );
 }
 
+/**
+ * ScreenHeader is the large title at the top of each home tab, so Words, the
+ * mistake book and Exams share one size, spacing and place for a counter.
+ */
+export function ScreenHeader(props: { title: string; subtitle?: string; right?: ReactNode }) {
+  return (
+    <View style={styles.screenHeader}>
+      <View style={styles.screenHeaderRow}>
+        <Text style={styles.screenTitle} accessibilityRole="header">
+          {props.title}
+        </Text>
+        {props.right}
+      </View>
+      {props.subtitle && <Text style={styles.screenSubtitle}>{props.subtitle}</Text>}
+    </View>
+  );
+}
+
 /** Title is the instruction line above each exercise. */
 export function Title(props: { children: ReactNode }) {
   return <Text style={styles.title}>{props.children}</Text>;
@@ -244,7 +262,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
   },
-  title: { fontSize: 22, fontWeight: '900', marginBottom: 16 },
+  screenHeader: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 10, gap: 4 },
+  screenHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 36 },
+  screenTitle: { flex: 1, fontSize: 26, lineHeight: 34, fontWeight: '900' },
+  screenSubtitle: { fontSize: 14, lineHeight: 20, color: UI.muted, fontWeight: '600' },
+  title: { fontSize: 22, lineHeight: 30, fontWeight: '900', marginBottom: 16 },
   chip: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, alignSelf: 'flex-start' },
   chipText: { fontSize: 12, fontWeight: '900', letterSpacing: 0.5, textTransform: 'uppercase' },
   coin: {

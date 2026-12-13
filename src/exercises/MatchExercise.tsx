@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { speakChinese } from '../audio';
 import { ExerciseLayout } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
-import { Press3D, Title } from '../components/ui';
+import { Press3D } from '../components/ui';
 import { shuffled } from '../content/sentence';
 import type { Locale } from '../content/types';
 import { getWord, type WordId } from '../content/words';
@@ -80,8 +80,7 @@ export function MatchExercise(props: Props) {
   };
 
   return (
-    <ExerciseLayout>
-      <Title>{t(props.locale, 'match')}</Title>
+    <ExerciseLayout title={t(props.locale, 'match')}>
       <View style={styles.grid}>
         <View style={styles.col}>{columns.hanzi.map((w) => cell(Side.Hanzi, w))}</View>
         <View style={styles.col}>{columns.meaning.map((w) => cell(Side.Meaning, w))}</View>

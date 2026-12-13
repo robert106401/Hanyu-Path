@@ -123,7 +123,7 @@ export function ExamScreen(props: Props) {
     return (
       <View style={styles.screen}>
         <View style={styles.header}>
-          <Pressable accessibilityRole="button" accessibilityLabel={et(locale, 'done')} onPress={props.onExit} style={styles.close}>
+          <Pressable accessibilityRole="button" accessibilityLabel={et(locale, 'done')} onPress={props.onExit} style={({ pressed }) => [styles.close, pressed && styles.pressed]}>
             <Text style={styles.closeText}>✕</Text>
           </Pressable>
         </View>
@@ -173,7 +173,7 @@ export function ExamScreen(props: Props) {
   return (
     <View style={styles.screen}>
       <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel={et(locale, 'quit')} onPress={() => leave(props.onExit)} style={styles.close}>
+        <Pressable accessibilityRole="button" accessibilityLabel={et(locale, 'quit')} onPress={() => leave(props.onExit)} style={({ pressed }) => [styles.close, pressed && styles.pressed]}>
           <Text style={styles.closeText}>✕</Text>
         </Pressable>
         <View style={styles.headerMid}>
@@ -390,7 +390,8 @@ const styles = StyleSheet.create({
   footerRow: { flexDirection: 'row', gap: 10, padding: 12, borderTopWidth: 1, borderColor: UI.line, backgroundColor: UI.bg },
   flex: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, gap: 10 },
-  close: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
+  close: { width: 44, height: 44, borderRadius: 22, marginLeft: -6, alignItems: 'center', justifyContent: 'center' },
+  pressed: { opacity: 0.6, backgroundColor: UI.locked },
   closeText: { fontSize: 20, color: UI.muted, fontWeight: '900' },
   headerMid: { flex: 1 },
   sectionName: { fontWeight: '900', fontSize: 16, fontFamily: FONT.hanzi },

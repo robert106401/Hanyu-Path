@@ -4,7 +4,7 @@ import Svg, { Circle, G, Line, Path, Polyline } from 'react-native-svg';
 import { useUiPalette } from '../appearance/store';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
-import { Press3D, SpeakButton, Title } from '../components/ui';
+import { Press3D, SpeakButton } from '../components/ui';
 import { STROKES } from '../content/strokes';
 import type { Locale } from '../content/types';
 import { getWord, type WordId } from '../content/words';
@@ -131,21 +131,22 @@ export function WriteExercise(props: Props) {
   const current = data.medians[state.done];
 
   return (
-    <ExerciseLayout scrollEnabled={false}>
-      <Title>{t(props.locale, 'write')}</Title>
+    <ExerciseLayout title={t(props.locale, 'write')} scrollEnabled={false}>
       <View style={styles.word}>
         <SpeakButton text={w.hanzi} size={40} />
-        <View>
+        <View style={styles.wordText}>
           <Text style={styles.pinyin}>{w.pinyin}</Text>
-          <Text style={styles.hanzi}>
-            {[...w.hanzi].map((c, i) => (
-              <Text key={i} style={c === props.char ? styles.target : undefined}>
-                {c}
-              </Text>
-            ))}
-          </Text>
+          <View style={styles.wordLine}>
+            <Text style={styles.hanzi}>
+              {[...w.hanzi].map((c, i) => (
+                <Text key={i} style={c === props.char ? styles.target : undefined}>
+                  {c}
+                </Text>
+              ))}
+            </Text>
+            <Text style={styles.meaning}>{w.gloss[props.locale]}</Text>
+          </View>
         </View>
-        <Text style={styles.meaning}>{w.gloss[props.locale]}</Text>
       </View>
 
       <View style={styles.center}>
@@ -198,12 +199,27 @@ export function WriteExercise(props: Props) {
 }
 
 const styles = StyleSheet.create({
-  word: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14 },
-  pinyin: { fontSize: 14, fontWeight: '700', color: UI.muted },
-  hanzi: { fontFamily: FONT.hanzi, fontSize: 26, fontWeight: '700', color: UI.lockedEdge },
+  word: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'center',
+    gap: 12,
+    marginBottom: 16,
+    paddingVertical: 8,
+    paddingLeft: 10,
+    paddingRight: 18,
+    borderRadius: 18,
+    borderWidth: 2,
+    borderColor: UI.line,
+    backgroundColor: UI.surface,
+  },
+  wordText: { flexShrink: 1 },
+  wordLine: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
+  pinyin: { fontSize: 13, fontWeight: '700', color: UI.muted },
+  hanzi: { fontFamily: FONT.hanzi, fontSize: 26, lineHeight: 32, fontWeight: '700', color: UI.lockedEdge },
   target: { color: UI.primary },
   meaning: { fontSize: 15, fontWeight: '700', color: UI.muted, flexShrink: 1 },
-  center: { alignItems: 'center', gap: 10 },
+  center: { alignItems: 'center', gap: 12 },
   canvas: { backgroundColor: UI.surface, borderRadius: 20, borderWidth: 3, borderColor: UI.primary, overflow: 'hidden' },
   hint: { fontSize: 14, fontWeight: '700', color: UI.muted, textAlign: 'center', minHeight: 20 },
   demo: { fontSize: 15, fontWeight: '900', color: COLORS.sky, paddingHorizontal: 18, paddingVertical: 10 },

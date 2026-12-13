@@ -61,6 +61,7 @@ export const UiToken = {
   goodSoft: 'goodSoft',
   badSoft: 'badSoft',
   goldSoft: 'goldSoft',
+  goldInk: 'goldInk',
   skySoft: 'skySoft',
   plumSoft: 'plumSoft',
   bar: 'bar',
@@ -87,6 +88,8 @@ export const CLASSIC_UI: UiPalette = {
   goodSoft: COLORS.jadeSoft,
   badSoft: COLORS.badSoft,
   goldSoft: COLORS.goldSoft,
+  /** goldInk is gold dark enough to read as text on paper and cards. */
+  goldInk: '#A66E00',
   skySoft: COLORS.skySoft,
   plumSoft: COLORS.plumSoft,
   bar: COLORS.card,

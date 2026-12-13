@@ -1,9 +1,9 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
 import { AnswerCard } from '../components/AnswerCard';
 import { Panda } from '../components/characters';
 import { Text } from '../components/Text';
-import { Button, Chip } from '../components/ui';
+import { Button, Chip, ScreenHeader } from '../components/ui';
 import { answerOf, findItem, skillOf } from '../content/lookup';
 import type { Locale } from '../content/types';
 import { t } from '../i18n';
@@ -27,28 +27,63 @@ type Props = {
 export function MistakesScreen(props: Props) {
   const { locale } = props;
   const rows = Object.entries(props.mistakes)
-    .map(([key, entry]) => ({ key, entry, found: findItem(key) }))
-    .filter((r) => r.found !== null)
+    .flatMap(([key, entry]) => {
+      const found = findItem(key);
+      return found ? [{ key, entry, found }] : [];
+    })
     .sort((a, b) => b.entry.count - a.entry.count || b.entry.lastDay.localeCompare(a.entry.lastDay));
 
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
-        <Text style={styles.title}>{t(locale, 'mistakeBook')}</Text>
-        <View style={styles.count}>
-          <Text style={styles.countText}>{rows.length}</Text>
-        </View>
-      </View>
+      <ScreenHeader
+        title={t(locale, 'mistakeBook')}
+        right={
+          rows.length > 0 && (
+            <View style={styles.count}>
+              <Text style={styles.countText}>{rows.length}</Text>
+            </View>
+          )
+        }
+      />
 
+      {rows.length === 0 ? (
+        <Empty locale={locale} />
+      ) : (
+        <List rows={rows} locale={locale} onPractice={props.onPractice} />
+      )}
+    </View>
+  );
+}
+
+type Row = { key: string; entry: MistakeEntry; found: NonNullable<ReturnType<typeof findItem>> };
+
+/** Empty is the clean slate: a cheering panda and what the book will hold, with nothing to press yet. */
+function Empty(props: { locale: Locale }) {
+  return (
+    <View style={styles.empty}>
+      <Animated.View entering={ZoomIn.springify().damping(12)}>
+        <Panda size={150} mood="cheer" />
+      </Animated.View>
+      <Text style={styles.emptyTitle}>{t(props.locale, 'noMistakes')}</Text>
+      <Text style={styles.emptyHint}>{t(props.locale, 'mistakeBookHint')}</Text>
+    </View>
+  );
+}
+
+/** List shows every missed exercise, most-missed first, above the button that practises them. */
+function List(props: { rows: readonly Row[]; locale: Locale; onPractice: (keys: readonly string[]) => void }) {
+  const { rows, locale } = props;
+  return (
+    <>
       <ScrollView style={styles.body} contentContainerStyle={styles.content}>
         <View style={styles.intro}>
-          <Panda size={84} mood={rows.length === 0 ? 'cheer' : 'happy'} />
-          <Text style={styles.introText}>{t(locale, rows.length === 0 ? 'noMistakes' : 'mistakeBookHint')}</Text>
+          <Panda size={72} mood="happy" />
+          <Text style={styles.introText}>{t(locale, 'mistakeBookHint')}</Text>
         </View>
         {rows.map(({ key, entry, found }, i) => {
-          const answer = found && answerOf(found.item.exercise);
-          const skill = found && skillOf(found.item.exercise);
-          if (!found || !answer) return null;
+          const answer = answerOf(found.item.exercise);
+          const skill = skillOf(found.item.exercise);
+          if (!answer) return null;
           return (
             <Animated.View key={key} entering={FadeInDown.delay(i * 50)} style={styles.row}>
               <View style={styles.rowHead}>
@@ -68,27 +103,15 @@ export function MistakesScreen(props: Props) {
       <View style={styles.footer}>
         <Button
           label={t(locale, 'practiceMistakes')}
-          disabled={rows.length === 0}
           onPress={() => props.onPractice(rows.slice(0, REVIEW_SIZE).map((r) => r.key))}
         />
       </View>
-    </View>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: 20,
-    paddingVertical: 14,
-    borderBottomWidth: 2,
-    borderBottomColor: UI.line,
-  },
-  back: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  title: { fontSize: 22, fontWeight: '900', flex: 1 },
   count: {
     backgroundColor: UI.primary,
     borderRadius: 999,
@@ -99,7 +122,10 @@ const styles = StyleSheet.create({
   },
   countText: { color: '#fff', fontWeight: '900', fontSize: 15 },
   body: { flex: 1 },
-  content: { padding: 16, gap: 14 },
+  content: { padding: 16, paddingTop: 4, gap: 14 },
+  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 36, paddingBottom: 48, gap: 10 },
+  emptyTitle: { fontSize: 20, fontWeight: '900', textAlign: 'center', marginTop: 8 },
+  emptyHint: { fontSize: 15, lineHeight: 22, fontWeight: '600', color: UI.muted, textAlign: 'center' },
   intro: {
     flexDirection: 'row',
     alignItems: 'center',
