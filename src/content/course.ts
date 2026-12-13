@@ -62,6 +62,7 @@ import { HSK4_UNIT35 } from './hsk4-unit35';
 import { HSK4_UNIT37 } from './hsk4-unit37';
 import { HSK4_UNIT38 } from './hsk4-unit38';
 import { HSK4_UNIT39 } from './hsk4-unit39';
+import { HSK4_UNIT11 } from './hsk4-unit11';
 import type { Unit } from './types';
 
 /**
@@ -121,6 +122,7 @@ export const COURSE: readonly Unit[] = [
   HSK4_UNIT1,
   HSK4_UNIT2,
   HSK4_UNIT5,
+  HSK4_UNIT11,
   HSK4_UNIT13,
   HSK4_UNIT14,
   HSK4_UNIT15,
