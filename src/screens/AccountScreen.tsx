@@ -3,13 +3,14 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, TextInput, View }
 import Svg, { Path } from 'react-native-svg';
 import { accounts, AccountStatus, SyncState, useAccount, type AccountUser, type AuthError, type AuthResult } from '../account/account';
 import { at, errorText, type AccountStringKey } from '../account/strings';
+import { ThemePicker } from '../appearance/ThemePicker';
 import { Panda } from '../components/characters';
 import { Text } from '../components/Text';
 import { AchievementsPanel } from '../celebration/AchievementsPanel';
 import { Button, ButtonTone, Press3D } from '../components/ui';
 import type { Locale } from '../content/types';
 import type { Progress } from '../state/progress';
-import { COLORS } from '../theme';
+import { COLORS, UI } from '../theme';
 
 /**
  * AccountScreen is the Me tab. Signed-in learners see their profile and sync state on top;
@@ -22,6 +23,7 @@ export function AccountScreen(props: { progress: Progress }) {
   return (
     <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
       {signedIn && <ProfileHeader user={account.user} sync={account.sync} locale={locale} />}
+      <ThemePicker locale={locale} />
       <AchievementsPanel progress={props.progress} />
       <View style={styles.divider} />
       {signedIn && <ProfileActions locale={locale} />}
@@ -94,8 +96,8 @@ function AuthForm(props: { locale: Locale }) {
             label={at(locale, 'google')}
             onPress={() => run(() => accounts.signInWithGoogle())}
             disabled={form.busy}
-            bg={COLORS.card}
-            edge={COLORS.lineEdge}
+            bg={UI.surface}
+            edge={UI.lineEdge}
           >
             <View style={styles.google}>
               <GoogleMark />
@@ -114,7 +116,7 @@ function AuthForm(props: { locale: Locale }) {
         value={email}
         onChangeText={setEmail}
         placeholder={at(locale, 'email')}
-        placeholderTextColor={COLORS.muted}
+        placeholderTextColor={UI.muted}
         autoCapitalize="none"
         autoComplete="email"
         inputMode="email"
@@ -125,7 +127,7 @@ function AuthForm(props: { locale: Locale }) {
           value={password}
           onChangeText={setPassword}
           placeholder={at(locale, form.mode === FormMode.SignUp ? 'password' : 'passwordPlain')}
-          placeholderTextColor={COLORS.muted}
+          placeholderTextColor={UI.muted}
           secureTextEntry
           autoComplete={form.mode === FormMode.SignUp ? 'new-password' : 'current-password'}
           onSubmitEditing={() => ready && submit()}
@@ -158,15 +160,15 @@ function AuthForm(props: { locale: Locale }) {
 function Link(props: { label: string; onPress: () => void; quiet?: boolean }) {
   return (
     <Pressable accessibilityRole="button" onPress={props.onPress} hitSlop={8}>
-      <Text style={[styles.link, props.quiet && { color: COLORS.muted }]}>{props.label}</Text>
+      <Text style={[styles.link, props.quiet && { color: UI.muted }]}>{props.label}</Text>
     </Pressable>
   );
 }
 
 const SYNC_LOOK: Record<SyncState, { key: AccountStringKey; bg: string; ink: string }> = {
-  synced: { key: 'synced', bg: COLORS.jadeSoft, ink: COLORS.jadeEdge },
-  syncing: { key: 'syncing', bg: COLORS.skySoft, ink: COLORS.skyEdge },
-  offline: { key: 'offline', bg: COLORS.goldSoft, ink: COLORS.goldEdge },
+  synced: { key: 'synced', bg: UI.goodSoft, ink: COLORS.jadeEdge },
+  syncing: { key: 'syncing', bg: UI.skySoft, ink: COLORS.skyEdge },
+  offline: { key: 'offline', bg: UI.goldSoft, ink: COLORS.goldEdge },
 };
 
 function ProfileHeader(props: { user: AccountUser; sync: SyncState; locale: Locale }) {
@@ -250,29 +252,29 @@ const styles = StyleSheet.create({
   hero: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 4 },
   heroText: { flex: 1, gap: 4 },
   title: { fontSize: 22, fontWeight: '900' },
-  hint: { fontSize: 14, lineHeight: 19, color: COLORS.muted, fontWeight: '600' },
-  muted: { fontSize: 14, color: COLORS.muted, fontWeight: '600' },
+  hint: { fontSize: 14, lineHeight: 19, color: UI.muted, fontWeight: '600' },
+  muted: { fontSize: 14, color: UI.muted, fontWeight: '600' },
   google: { height: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
   googleText: { fontSize: 16, fontWeight: '800' },
-  divider: { height: 2, backgroundColor: COLORS.line, marginVertical: 8 },
+  divider: { height: 2, backgroundColor: UI.line, marginVertical: 8 },
   orRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  rule: { flex: 1, height: 2, backgroundColor: COLORS.line },
-  or: { fontSize: 13, fontWeight: '800', color: COLORS.muted, textTransform: 'uppercase' },
+  rule: { flex: 1, height: 2, backgroundColor: UI.line },
+  or: { fontSize: 13, fontWeight: '800', color: UI.muted, textTransform: 'uppercase' },
   input: {
     height: 50,
     borderWidth: 2,
-    borderColor: COLORS.line,
+    borderColor: UI.line,
     borderRadius: 14,
     backgroundColor: '#F7F4EF',
     paddingHorizontal: 14,
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.ink,
+    color: UI.ink,
     fontFamily: 'Nunito, system-ui, sans-serif',
   },
   notice: { fontSize: 14, fontWeight: '700', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10 },
-  noticeOk: { color: COLORS.jadeEdge, backgroundColor: COLORS.jadeSoft },
-  noticeBad: { color: COLORS.badEdge, backgroundColor: COLORS.badSoft },
+  noticeOk: { color: COLORS.jadeEdge, backgroundColor: UI.goodSoft },
+  noticeBad: { color: COLORS.badEdge, backgroundColor: UI.badSoft },
   links: { alignItems: 'center', gap: 12, paddingTop: 4 },
   link: { fontSize: 15, fontWeight: '800', color: COLORS.sky },
   profile: { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 4 },
@@ -280,15 +282,15 @@ const styles = StyleSheet.create({
     width: 76,
     height: 76,
     borderRadius: 38,
-    backgroundColor: COLORS.red,
+    backgroundColor: UI.primary,
     borderWidth: 4,
-    borderColor: COLORS.redSoft,
+    borderColor: UI.primarySoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
   avatarText: { fontSize: 34, fontWeight: '900', color: '#fff' },
   sync: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, marginTop: 2 },
   syncText: { fontSize: 12, fontWeight: '800' },
-  danger: { gap: 10, padding: 14, borderRadius: 16, backgroundColor: COLORS.badSoft },
+  danger: { gap: 10, padding: 14, borderRadius: 16, backgroundColor: UI.badSoft },
   dangerText: { fontSize: 14, fontWeight: '700', color: COLORS.badEdge },
 });

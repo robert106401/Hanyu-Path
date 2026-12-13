@@ -9,7 +9,7 @@ import type { Locale } from '../content/types';
 import { getWord } from '../content/words';
 import { t } from '../i18n';
 import { daysUntilDue, dueWords, type Deck } from '../state/srs';
-import { COLORS, FONT } from '../theme';
+import { COLORS, UI, FONT } from '../theme';
 
 /**
  * WordsScreen is the word list: every word in the course grouped by lesson,
@@ -57,8 +57,8 @@ export function WordsScreen(props: { completed: readonly string[]; deck: Deck; l
                       label={w.hanzi}
                       disabled={!open}
                       onPress={() => speakChinese(w.hanzi)}
-                      bg={COLORS.card}
-                      edge={COLORS.line}
+                      bg={UI.surface}
+                      edge={UI.line}
                       style={styles.cell}
                     >
                       <View style={[styles.card, !open && styles.locked]}>
@@ -95,12 +95,12 @@ function DueTag(props: { days: number; locale: Locale }) {
 }
 
 const styles = StyleSheet.create({
-  review: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: COLORS.skySoft, borderRadius: 20, padding: 14 },
-  reviewDone: { backgroundColor: COLORS.jadeSoft },
+  review: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: UI.skySoft, borderRadius: 20, padding: 14 },
+  reviewDone: { backgroundColor: UI.goodSoft },
   reviewText: { flex: 1, gap: 6 },
   reviewTitle: { fontSize: 18, fontWeight: '900' },
-  reviewHint: { fontSize: 14, fontWeight: '700', color: COLORS.muted },
-  due: { marginTop: 4, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 1, backgroundColor: COLORS.jadeSoft },
+  reviewHint: { fontSize: 14, fontWeight: '700', color: UI.muted },
+  due: { marginTop: 4, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 1, backgroundColor: UI.goodSoft },
   dueNow: { backgroundColor: COLORS.sky },
   dueText: { fontSize: 11, fontWeight: '900', color: COLORS.jadeEdge },
   dueNowText: { color: '#fff' },
@@ -112,19 +112,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 14,
     borderBottomWidth: 2,
-    borderBottomColor: COLORS.line,
+    borderBottomColor: UI.line,
   },
   title: { fontSize: 22, fontWeight: '900' },
   count: { fontSize: 16, fontWeight: '900', color: COLORS.goldEdge },
   body: { flex: 1 },
   content: { padding: 16, gap: 20 },
   section: { gap: 10 },
-  sectionTitle: { fontSize: 16, fontWeight: '900', color: COLORS.muted },
+  sectionTitle: { fontSize: 16, fontWeight: '900', color: UI.muted },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   cell: { flexBasis: 100, flexGrow: 1, maxWidth: 160 },
   card: { alignItems: 'center', paddingVertical: 8, paddingHorizontal: 4 },
   locked: { opacity: 0.35 },
-  pinyin: { fontSize: 12, fontWeight: '700', color: COLORS.muted },
+  pinyin: { fontSize: 12, fontWeight: '700', color: UI.muted },
   hanzi: { fontFamily: FONT.hanzi, fontSize: 24, lineHeight: 32, fontWeight: '700' },
-  meaning: { fontSize: 12, fontWeight: '700', color: COLORS.muted },
+  meaning: { fontSize: 12, fontWeight: '700', color: UI.muted },
 });

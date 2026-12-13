@@ -11,7 +11,7 @@ import { playRecording, recordingOf, type Recording } from '../exam/recording';
 import { EXAM_SPECS } from '../exam/spec';
 import { et, LEVEL_NAMES, SECTION_NAMES, sectionName, SET_NAMES } from '../exam/strings';
 import { SectionKind, type ExamPaper } from '../exam/types';
-import { COLORS, FONT } from '../theme';
+import { COLORS, UI, FONT } from '../theme';
 
 
 /**
@@ -335,35 +335,35 @@ function Report(props: {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: COLORS.paper },
+  screen: { flex: 1, backgroundColor: UI.bg },
   body: { padding: 16, gap: 16, paddingBottom: 32, maxWidth: 640, width: '100%', alignSelf: 'center' },
   title: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
-  subtitle: { fontSize: 15, color: COLORS.muted, fontFamily: FONT.hanzi, marginTop: -10 },
-  hint: { fontSize: 14, color: COLORS.muted, lineHeight: 20 },
-  notice: { backgroundColor: COLORS.skySoft, color: COLORS.skyEdge, padding: 10, borderRadius: 12, fontWeight: '800' },
-  table: { backgroundColor: COLORS.card, borderRadius: 14, borderWidth: 1, borderColor: COLORS.line, overflow: 'hidden' },
-  tableRow: { flexDirection: 'row', paddingHorizontal: 12, paddingVertical: 10, borderBottomWidth: 1, borderColor: COLORS.line },
-  tableTotal: { backgroundColor: COLORS.goldSoft, borderBottomWidth: 0 },
+  subtitle: { fontSize: 15, color: UI.muted, fontFamily: FONT.hanzi, marginTop: -10 },
+  hint: { fontSize: 14, color: UI.muted, lineHeight: 20 },
+  notice: { backgroundColor: UI.skySoft, color: COLORS.skyEdge, padding: 10, borderRadius: 12, fontWeight: '800' },
+  table: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, overflow: 'hidden' },
+  tableRow: { flexDirection: 'row', paddingHorizontal: 12, paddingVertical: 10, borderBottomWidth: 1, borderColor: UI.line },
+  tableTotal: { backgroundColor: UI.goldSoft, borderBottomWidth: 0 },
   tableName: { flex: 2, fontWeight: '800', fontFamily: FONT.hanzi },
-  tableCell: { flex: 1, textAlign: 'right', color: COLORS.ink },
+  tableCell: { flex: 1, textAlign: 'right', color: UI.ink },
   footer: { padding: 16, gap: 10, maxWidth: 640, width: '100%', alignSelf: 'center' },
-  footerRow: { flexDirection: 'row', gap: 10, padding: 12, borderTopWidth: 1, borderColor: COLORS.line, backgroundColor: COLORS.paper },
+  footerRow: { flexDirection: 'row', gap: 10, padding: 12, borderTopWidth: 1, borderColor: UI.line, backgroundColor: UI.bg },
   flex: { flex: 1 },
-  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderBottomWidth: 1, borderColor: COLORS.line, gap: 10 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderBottomWidth: 1, borderColor: UI.line, gap: 10 },
   close: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
-  closeText: { fontSize: 20, color: COLORS.muted, fontWeight: '900' },
+  closeText: { fontSize: 20, color: UI.muted, fontWeight: '900' },
   headerMid: { flex: 1 },
   sectionName: { fontWeight: '900', fontSize: 16, fontFamily: FONT.hanzi },
-  progress: { color: COLORS.muted, fontSize: 12 },
+  progress: { color: UI.muted, fontSize: 12 },
   timer: { fontWeight: '900', fontSize: 20, fontVariant: ['tabular-nums'] },
   waiting: { alignItems: 'center', gap: 8, paddingVertical: 40 },
   waitingTitle: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
   scoreRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  scoreCard: { flexGrow: 1, minWidth: 90, alignItems: 'center', backgroundColor: COLORS.card, borderRadius: 14, borderWidth: 1, borderColor: COLORS.line, padding: 10 },
-  totalCard: { backgroundColor: COLORS.red, borderColor: COLORS.redEdge },
+  scoreCard: { flexGrow: 1, minWidth: 90, alignItems: 'center', backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, padding: 10 },
+  totalCard: { backgroundColor: UI.primary, borderColor: UI.primaryEdge },
   scoreName: { fontWeight: '900', fontFamily: FONT.hanzi },
   scoreValue: { fontSize: 30, fontWeight: '900' },
-  scoreSub: { fontSize: 12, color: COLORS.muted },
+  scoreSub: { fontSize: 12, color: UI.muted },
   reviewSection: { gap: 16 },
   reviewTitle: { fontSize: 20, fontWeight: '900', fontFamily: FONT.hanzi, marginTop: 8 },
 });

@@ -4,7 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { speakChinese } from '../audio';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import type { Locale, Sentence } from '../content/types';
-import { COLORS, FONT } from '../theme';
+import { COLORS, UI, FONT } from '../theme';
 import { Text } from './Text';
 
 /** ButtonTone selects the colour scheme of a Button. */
@@ -12,10 +12,10 @@ export const ButtonTone = { Primary: 'primary', Good: 'good', Bad: 'bad', Quiet:
 export type ButtonTone = (typeof ButtonTone)[keyof typeof ButtonTone];
 
 const TONES: Record<ButtonTone, { bg: string; edge: string; ink: string }> = {
-  primary: { bg: COLORS.red, edge: COLORS.redEdge, ink: '#fff' },
+  primary: { bg: UI.primary, edge: UI.primaryEdge, ink: '#fff' },
   good: { bg: COLORS.jade, edge: COLORS.jadeEdge, ink: '#fff' },
   bad: { bg: COLORS.bad, edge: COLORS.badEdge, ink: '#fff' },
-  quiet: { bg: COLORS.card, edge: COLORS.lineEdge, ink: COLORS.muted },
+  quiet: { bg: UI.surface, edge: UI.lineEdge, ink: UI.muted },
   reward: { bg: COLORS.gold, edge: COLORS.goldEdge, ink: '#6B4300' },
 };
 
@@ -23,7 +23,7 @@ const TONES: Record<ButtonTone, { bg: string; edge: string; ink: string }> = {
 export function Button(props: { label: string; onPress: () => void; tone?: ButtonTone; disabled?: boolean }) {
   const disabled = props.disabled ?? false;
   const tone = disabled
-    ? { bg: COLORS.locked, edge: COLORS.lockedEdge, ink: '#A9A296' }
+    ? { bg: UI.locked, edge: UI.lockedEdge, ink: '#A9A296' }
     : TONES[props.tone ?? ButtonTone.Primary];
   return (
     <Press3D
@@ -167,7 +167,7 @@ export function Title(props: { children: ReactNode }) {
 /** Chip shows small metadata such as an HSK level tag. */
 export function Chip(props: { label: string; bg?: string; ink?: string }) {
   return (
-    <View style={[styles.chip, { backgroundColor: props.bg ?? COLORS.goldSoft }]}>
+    <View style={[styles.chip, { backgroundColor: props.bg ?? UI.goldSoft }]}>
       <Text style={[styles.chipText, { color: props.ink ?? COLORS.goldEdge }]}>{props.label}</Text>
     </View>
   );
@@ -220,26 +220,26 @@ const styles = StyleSheet.create({
   press3d: { borderWidth: 2, overflow: 'hidden' },
   sentence: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   flexShrink: { flexShrink: 1 },
-  pinyin: { color: COLORS.muted, fontSize: 15, fontWeight: '700' },
-  hanzi: { fontFamily: FONT.hanzi, fontWeight: '700', color: COLORS.ink },
-  gloss: { color: COLORS.muted, fontSize: 15, marginTop: 2 },
+  pinyin: { color: UI.muted, fontSize: 15, fontWeight: '700' },
+  hanzi: { fontFamily: FONT.hanzi, fontWeight: '700', color: UI.ink },
+  gloss: { color: UI.muted, fontSize: 15, marginTop: 2 },
   bubbleRow: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
   tail: {
     width: 16,
     height: 16,
-    backgroundColor: COLORS.card,
+    backgroundColor: UI.surface,
     borderLeftWidth: 2,
     borderBottomWidth: 2,
-    borderColor: COLORS.line,
+    borderColor: UI.line,
     transform: [{ rotate: '45deg' }],
     marginRight: -9,
     zIndex: 1,
   },
   bubble: {
     flexShrink: 1,
-    backgroundColor: COLORS.card,
+    backgroundColor: UI.surface,
     borderWidth: 2,
-    borderColor: COLORS.line,
+    borderColor: UI.line,
     borderRadius: 18,
     paddingHorizontal: 16,
     paddingVertical: 12,

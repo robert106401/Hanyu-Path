@@ -9,7 +9,7 @@ import type { Locale } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
 import { playSound, SoundEffect } from '../sfx';
-import { COLORS, FONT } from '../theme';
+import { COLORS, UI, FONT } from '../theme';
 
 const Side = { Hanzi: 'hanzi', Meaning: 'meaning' } as const;
 type Side = (typeof Side)[keyof typeof Side];
@@ -28,10 +28,10 @@ function pick(s: MatchState, side: Side, word: WordId): MatchState {
 }
 
 function cellTone(done: boolean, active: boolean, wrong: boolean) {
-  if (done) return { bg: COLORS.paper, edge: COLORS.line, ink: COLORS.locked };
-  if (active) return { bg: COLORS.skySoft, edge: COLORS.sky, ink: COLORS.skyEdge };
-  if (wrong) return { bg: COLORS.badSoft, edge: COLORS.bad, ink: COLORS.badEdge };
-  return { bg: COLORS.card, edge: COLORS.line, ink: COLORS.ink };
+  if (done) return { bg: UI.bg, edge: UI.line, ink: UI.locked };
+  if (active) return { bg: UI.skySoft, edge: COLORS.sky, ink: COLORS.skyEdge };
+  if (wrong) return { bg: UI.badSoft, edge: COLORS.bad, ink: COLORS.badEdge };
+  return { bg: UI.surface, edge: UI.line, ink: UI.ink };
 }
 
 type Props = {

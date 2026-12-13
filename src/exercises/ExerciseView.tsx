@@ -9,7 +9,7 @@ import { sentencePinyin, sentenceText } from '../content/sentence';
 import { Character, ExerciseKind as K, type Exercise, type Locale, type Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
-import { COLORS, FONT } from '../theme';
+import { COLORS, UI, FONT } from '../theme';
 import { BuildExercise } from './BuildExercise';
 import { ChoiceExercise, ChoiceLayout } from './ChoiceExercise';
 import { MatchExercise } from './MatchExercise';
@@ -204,7 +204,7 @@ function NewWordCard(props: { word: WordId; example?: Sentence; locale: Locale; 
     <ExerciseLayout footer={<Button label={t(props.locale, 'continue')} onPress={props.onAdvance} />}>
       <View>
         <View style={styles.chips}>
-          <Chip label={t(props.locale, 'newWord')} bg={COLORS.redSoft} ink={COLORS.redEdge} />
+          <Chip label={t(props.locale, 'newWord')} bg={UI.primarySoft} ink={UI.primaryEdge} />
           <Chip label={`HSK ${w.level}`} />
         </View>
         <View style={styles.wordCard}>
@@ -233,32 +233,32 @@ const styles = StyleSheet.create({
   speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
   bubbleWord: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   bubbleHanzi: { fontFamily: FONT.hanzi, fontSize: 30, fontWeight: '700' },
-  muted: { color: COLORS.muted, fontSize: 15, fontWeight: '600' },
+  muted: { color: UI.muted, fontSize: 15, fontWeight: '600' },
   listen: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 16, paddingVertical: 8 },
   chips: { flexDirection: 'row', gap: 8, marginBottom: 14 },
   wordCard: {
-    backgroundColor: COLORS.card,
+    backgroundColor: UI.surface,
     borderRadius: 28,
     borderWidth: 2,
     borderBottomWidth: 6,
-    borderColor: COLORS.line,
+    borderColor: UI.line,
     paddingBottom: 16,
     alignItems: 'center',
     marginBottom: 16,
     overflow: 'hidden',
   },
-  picture: { alignSelf: 'stretch', alignItems: 'center', backgroundColor: COLORS.paper, paddingVertical: 10, marginBottom: 8 },
-  cardPinyin: { fontSize: 24, color: COLORS.red, fontWeight: '800' },
+  picture: { alignSelf: 'stretch', alignItems: 'center', backgroundColor: UI.bg, paddingVertical: 10, marginBottom: 8 },
+  cardPinyin: { fontSize: 24, color: UI.primary, fontWeight: '800' },
   cardHanzi: { fontSize: 72, lineHeight: 94, fontFamily: FONT.hanzi, fontWeight: '700' },
   cardHanziCompact: { fontSize: 54, lineHeight: 70 },
   cardMeaning: { fontSize: 20, fontWeight: '700', marginBottom: 16 },
   cardButtons: { flexDirection: 'row', gap: 14, alignItems: 'flex-end' },
-  grammar: { borderRadius: 24, borderWidth: 2, borderColor: COLORS.line, backgroundColor: COLORS.card, overflow: 'hidden' },
+  grammar: { borderRadius: 24, borderWidth: 2, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
   grammarHead: { backgroundColor: COLORS.sky, padding: 18, gap: 4 },
   grammarKicker: { color: '#DDF0FF', fontSize: 13, fontWeight: '900', letterSpacing: 1, textTransform: 'uppercase' },
   grammarTitle: { color: '#fff', fontSize: 24, fontWeight: '900' },
   grammarBody: { padding: 18, gap: 16 },
-  pattern: { backgroundColor: COLORS.skySoft, borderRadius: 14, paddingVertical: 12, alignItems: 'center' },
+  pattern: { backgroundColor: UI.skySoft, borderRadius: 14, paddingVertical: 12, alignItems: 'center' },
   patternText: { fontFamily: FONT.hanzi, fontSize: 24, fontWeight: '800', color: COLORS.skyEdge },
   rule: { fontSize: 16, lineHeight: 24 },
   examples: { gap: 14 },

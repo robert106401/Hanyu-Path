@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import type { Answer } from '../content/lookup';
 import type { Locale } from '../content/types';
-import { COLORS, FONT } from '../theme';
+import { FONT, UI } from '../theme';
 import { Text } from './Text';
 import { SpeakButton } from './ui';
 
@@ -13,7 +13,7 @@ import { SpeakButton } from './ui';
 export function AnswerCard(props: { answer: Answer; locale: Locale; tint?: string; compact?: boolean; audio?: boolean }) {
   const { answer } = props;
   return (
-    <View style={[styles.card, { borderColor: props.tint ?? COLORS.line }]}>
+    <View style={[styles.card, { borderColor: props.tint ?? UI.line }]}>
       {(props.audio ?? true) && <SpeakButton text={answer.hanzi} size={props.compact ? 38 : 44} />}
       <View style={styles.text}>
         <Text style={styles.pinyin}>{answer.pinyin}</Text>
@@ -29,14 +29,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
-    backgroundColor: COLORS.card,
+    backgroundColor: UI.surface,
     borderWidth: 2,
     borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
   text: { flexShrink: 1 },
-  pinyin: { color: COLORS.muted, fontSize: 14, fontWeight: '700' },
+  pinyin: { color: UI.muted, fontSize: 14, fontWeight: '700' },
   hanzi: { fontFamily: FONT.hanzi, fontSize: 24, lineHeight: 32, fontWeight: '700' },
-  meaning: { fontSize: 15, fontWeight: '700', color: COLORS.muted },
+  meaning: { fontSize: 15, fontWeight: '700', color: UI.muted },
 });

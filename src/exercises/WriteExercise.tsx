@@ -1,6 +1,7 @@
 import { useRef, useState, type ComponentRef } from 'react';
 import { PanResponder, StyleSheet, View, type GestureResponderEvent } from 'react-native';
 import Svg, { Circle, G, Line, Path, Polyline } from 'react-native-svg';
+import { useUiPalette } from '../appearance/store';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Press3D, SpeakButton, Title } from '../components/ui';
@@ -9,7 +10,7 @@ import type { Locale } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
 import { playSound, SoundEffect } from '../sfx';
-import { COLORS, FONT } from '../theme';
+import { COLORS, UI, FONT } from '../theme';
 
 type Point = readonly [number, number];
 
@@ -115,16 +116,17 @@ export function WriteExercise(props: Props) {
     }),
   );
 
+  const ui = useUiPalette();
   const playDemo = () => {
     data.strokes.forEach((_, i) => setTimeout(() => setState((s) => ({ ...s, demo: i })), i * 550));
     setTimeout(() => setState((s) => ({ ...s, demo: null })), data.strokes.length * 550 + 500);
   };
 
   const strokeFill = (i: number) => {
-    if (state.demo !== null) return i <= state.demo ? COLORS.sky : COLORS.line;
-    if (i < state.done) return COLORS.red;
+    if (state.demo !== null) return i <= state.demo ? COLORS.sky : ui.line;
+    if (i < state.done) return ui.primary;
     if (i === state.done) return state.strokeMisses >= 2 ? '#9CCBF2' : '#E3EEF8';
-    return COLORS.line;
+    return ui.line;
   };
   const current = data.medians[state.done];
 
@@ -187,7 +189,7 @@ export function WriteExercise(props: Props) {
                 state.strokeMisses > 0 ? 'tryStroke' : 'traceHint',
               )}`}
         </Text>
-        <Press3D label={t(props.locale, 'watchStrokes')} onPress={playDemo} bg={COLORS.card} edge={COLORS.line} radius={14}>
+        <Press3D label={t(props.locale, 'watchStrokes')} onPress={playDemo} bg={UI.surface} edge={UI.line} radius={14}>
           <Text style={styles.demo}>{t(props.locale, 'watchStrokes')}</Text>
         </Press3D>
       </View>
@@ -197,12 +199,12 @@ export function WriteExercise(props: Props) {
 
 const styles = StyleSheet.create({
   word: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14 },
-  pinyin: { fontSize: 14, fontWeight: '700', color: COLORS.muted },
-  hanzi: { fontFamily: FONT.hanzi, fontSize: 26, fontWeight: '700', color: COLORS.lockedEdge },
-  target: { color: COLORS.red },
-  meaning: { fontSize: 15, fontWeight: '700', color: COLORS.muted, flexShrink: 1 },
+  pinyin: { fontSize: 14, fontWeight: '700', color: UI.muted },
+  hanzi: { fontFamily: FONT.hanzi, fontSize: 26, fontWeight: '700', color: UI.lockedEdge },
+  target: { color: UI.primary },
+  meaning: { fontSize: 15, fontWeight: '700', color: UI.muted, flexShrink: 1 },
   center: { alignItems: 'center', gap: 10 },
-  canvas: { backgroundColor: COLORS.card, borderRadius: 20, borderWidth: 3, borderColor: COLORS.red, overflow: 'hidden' },
-  hint: { fontSize: 14, fontWeight: '700', color: COLORS.muted, textAlign: 'center', minHeight: 20 },
+  canvas: { backgroundColor: UI.surface, borderRadius: 20, borderWidth: 3, borderColor: UI.primary, overflow: 'hidden' },
+  hint: { fontSize: 14, fontWeight: '700', color: UI.muted, textAlign: 'center', minHeight: 20 },
   demo: { fontSize: 15, fontWeight: '900', color: COLORS.sky, paddingHorizontal: 18, paddingVertical: 10 },
 });

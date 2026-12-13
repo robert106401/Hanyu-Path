@@ -9,7 +9,7 @@ import { isWordToken, shuffled } from '../content/sentence';
 import { Character, type Locale, type Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
-import { COLORS, FONT } from '../theme';
+import { COLORS, UI, FONT } from '../theme';
 
 type Props = {
   sentence: Sentence;
@@ -96,9 +96,9 @@ const TileTone = { Normal: 'normal', Ghost: 'ghost', Answer: 'answer' } as const
 type TileTone = (typeof TileTone)[keyof typeof TileTone];
 
 const TILE_COLORS: Record<TileTone, { bg: string; edge: string; ink: string }> = {
-  [TileTone.Normal]: { bg: COLORS.card, edge: COLORS.line, ink: COLORS.ink },
-  [TileTone.Ghost]: { bg: COLORS.locked, edge: COLORS.locked, ink: 'transparent' },
-  [TileTone.Answer]: { bg: COLORS.jadeSoft, edge: COLORS.jade, ink: COLORS.jadeEdge },
+  [TileTone.Normal]: { bg: UI.surface, edge: UI.line, ink: UI.ink },
+  [TileTone.Ghost]: { bg: UI.locked, edge: UI.locked, ink: 'transparent' },
+  [TileTone.Answer]: { bg: UI.goodSoft, edge: COLORS.jade, ink: COLORS.jadeEdge },
 };
 
 /** Tile is one word tile; a ghost tile keeps its slot in the bank after it has been placed. */
@@ -127,10 +127,10 @@ const styles = StyleSheet.create({
   speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: 4, marginBottom: 16 },
   prompt: { fontSize: 19, fontWeight: '700' },
   answerArea: { minHeight: 140, marginBottom: 24 },
-  rule: { position: 'absolute', left: 0, right: 0, top: 0, height: 2, backgroundColor: COLORS.line },
+  rule: { position: 'absolute', left: 0, right: 0, top: 0, height: 2, backgroundColor: UI.line },
   answerLine: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 8, rowGap: 6, paddingTop: 2 },
   bank: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center' },
   tile: { paddingHorizontal: 12, paddingVertical: 4, alignItems: 'center' },
-  tilePinyin: { fontSize: 12, color: COLORS.muted, fontWeight: '700' },
+  tilePinyin: { fontSize: 12, color: UI.muted, fontWeight: '700' },
   tileText: { fontSize: 24, fontFamily: FONT.hanzi, fontWeight: '600' },
 });

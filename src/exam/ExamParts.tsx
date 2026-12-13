@@ -5,7 +5,7 @@ import { WordPicture } from '../components/pictures';
 import { Text } from '../components/Text';
 import { getWord, type WordId } from '../content/words';
 import type { Locale } from '../content/types';
-import { COLORS, FONT } from '../theme';
+import { COLORS, UI, FONT } from '../theme';
 import {
   boardItem,
   glyphsOf,
@@ -409,7 +409,7 @@ function Answer(props: {
         editable={!props.locked}
         onChangeText={(text) => props.onAnswer(text)}
         placeholder={et(props.locale, 'writeSentence')}
-        placeholderTextColor={COLORS.muted}
+        placeholderTextColor={UI.muted}
         style={[styles.input, styles.sentenceInput]}
         multiline
         maxLength={60}
@@ -426,7 +426,7 @@ function Answer(props: {
           editable={!props.locked}
           onChangeText={(next) => props.onAnswer(next)}
           placeholder={et(props.locale, 'writeEssay')}
-          placeholderTextColor={COLORS.muted}
+          placeholderTextColor={UI.muted}
           style={[styles.input, styles.essayInput]}
           multiline
           maxLength={400}
@@ -458,7 +458,7 @@ function Answer(props: {
         editable={!props.locked}
         onChangeText={(text) => props.onAnswer(text.trim().slice(0, 1))}
         placeholder={et(props.locale, 'typeHere')}
-        placeholderTextColor={COLORS.muted}
+        placeholderTextColor={UI.muted}
         style={styles.input}
         maxLength={4}
         autoCorrect={false}
@@ -547,20 +547,20 @@ const styles = StyleSheet.create({
   ruby: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', flexShrink: 1 },
   rubyCell: { alignItems: 'center', marginRight: 2 },
   lineBreak: { width: '100%', height: 4 },
-  rubyPinyin: { fontSize: 11, color: COLORS.muted, lineHeight: 14 },
-  rubyHanzi: { fontFamily: FONT.hanzi, color: COLORS.ink },
+  rubyPinyin: { fontSize: 11, color: UI.muted, lineHeight: 14 },
+  rubyHanzi: { fontFamily: FONT.hanzi, color: UI.ink },
   star: { color: COLORS.gold, marginRight: 4, alignSelf: 'flex-end', lineHeight: 26 },
   part: { gap: 12 },
   partTitle: { fontSize: 18, fontWeight: '900', fontFamily: FONT.hanzi },
-  partHint: { fontSize: 14, color: COLORS.muted, marginTop: -8 },
+  partHint: { fontSize: 14, color: UI.muted, marginTop: -8 },
   boardBlock: { gap: 12 },
   pictureGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
   pictureCell: {
     alignItems: 'center',
-    backgroundColor: COLORS.card,
+    backgroundColor: UI.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: COLORS.line,
+    borderColor: UI.line,
     padding: 4,
   },
   wordBoard: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
@@ -568,21 +568,21 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-end',
     gap: 4,
-    backgroundColor: COLORS.card,
+    backgroundColor: UI.surface,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: COLORS.line,
+    borderColor: UI.line,
     paddingHorizontal: 10,
     paddingVertical: 6,
   },
   pieceText: { fontSize: 26, fontFamily: FONT.hanzi },
-  lineBoard: { gap: 6, backgroundColor: COLORS.card, borderRadius: 12, borderWidth: 1, borderColor: COLORS.line, padding: 10 },
+  lineBoard: { gap: 6, backgroundColor: UI.surface, borderRadius: 12, borderWidth: 1, borderColor: UI.line, padding: 10 },
   lineOption: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
-  letter: { fontWeight: '900', fontSize: 16, color: COLORS.ink },
-  letterSmall: { fontWeight: '900', fontSize: 13, color: COLORS.muted, marginBottom: 4 },
-  question: { gap: 8, backgroundColor: COLORS.card, borderRadius: 14, borderWidth: 1, borderColor: COLORS.line, padding: 12 },
-  exampleBox: { backgroundColor: COLORS.goldSoft, borderColor: COLORS.gold },
-  wrongBox: { borderColor: COLORS.bad, backgroundColor: COLORS.badSoft },
+  letter: { fontWeight: '900', fontSize: 16, color: UI.ink },
+  letterSmall: { fontWeight: '900', fontSize: 13, color: UI.muted, marginBottom: 4 },
+  question: { gap: 8, backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, padding: 12 },
+  exampleBox: { backgroundColor: UI.goldSoft, borderColor: COLORS.gold },
+  wrongBox: { borderColor: COLORS.bad, backgroundColor: UI.badSoft },
   qHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   qNo: { fontWeight: '900', fontSize: 16 },
   mark: { fontWeight: '900', fontSize: 18 },
@@ -590,7 +590,7 @@ const styles = StyleSheet.create({
   exampleText: { color: '#fff', fontWeight: '900', fontSize: 12 },
   readBlock: { gap: 6 },
   turn: { flexDirection: 'row', alignItems: 'flex-end', gap: 2 },
-  speaker: { fontFamily: FONT.hanzi, fontSize: 16, color: COLORS.muted, lineHeight: 22 },
+  speaker: { fontFamily: FONT.hanzi, fontSize: 16, color: UI.muted, lineHeight: 22 },
   listening: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   listeningText: { color: COLORS.sky, fontWeight: '800' },
   pieceRow: { flexDirection: 'row', gap: 4 },
@@ -599,7 +599,7 @@ const styles = StyleSheet.create({
     width: 54,
     height: 54,
     borderWidth: 1.5,
-    borderColor: COLORS.red,
+    borderColor: UI.primary,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: '#fff',
@@ -613,11 +613,11 @@ const styles = StyleSheet.create({
     marginRight: 3,
     borderWidth: 1.5,
     borderStyle: 'dashed',
-    borderColor: COLORS.muted,
+    borderColor: UI.muted,
     borderRadius: 4,
   },
   letters: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  letterChoice: { fontWeight: '900', fontSize: 18, color: COLORS.ink },
+  letterChoice: { fontWeight: '900', fontSize: 18, color: UI.ink },
   picks: { flexDirection: 'row', gap: 8, justifyContent: 'center' },
   textPicks: { gap: 8 },
   textPick: { flexDirection: 'row', alignItems: 'flex-end', gap: 10 },
@@ -628,14 +628,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 12,
     borderWidth: 2,
-    borderColor: COLORS.lineEdge,
-    backgroundColor: COLORS.paper,
+    borderColor: UI.lineEdge,
+    backgroundColor: UI.bg,
   },
   choiceWide: { paddingHorizontal: 8, paddingVertical: 6, alignItems: 'flex-start' },
   choiceOn: { backgroundColor: COLORS.sky, borderColor: COLORS.skyEdge },
   input: {
     borderWidth: 2,
-    borderColor: COLORS.lineEdge,
+    borderColor: UI.lineEdge,
     borderRadius: 12,
     paddingHorizontal: 12,
     paddingVertical: 8,
@@ -643,14 +643,14 @@ const styles = StyleSheet.create({
     fontFamily: FONT.hanzi,
     width: 160,
     backgroundColor: '#fff',
-    color: COLORS.ink,
+    color: UI.ink,
   },
   key: { color: COLORS.jadeEdge, fontWeight: '900' },
   sentenceTask: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   givenWord: { fontSize: 26, fontFamily: FONT.hanzi, fontWeight: '900' },
-  essayAsk: { fontSize: 17, fontFamily: FONT.hanzi, color: COLORS.ink },
+  essayAsk: { fontSize: 17, fontFamily: FONT.hanzi, color: UI.ink },
   essayInput: { width: '100%', fontSize: 18, minHeight: 180, textAlignVertical: 'top' },
-  counter: { fontSize: 13, color: COLORS.muted, fontWeight: '700' },
-  clozeText: { fontSize: 18, lineHeight: 30, fontFamily: FONT.hanzi, color: COLORS.ink },
+  counter: { fontSize: 13, color: UI.muted, fontWeight: '700' },
+  clozeText: { fontSize: 18, lineHeight: 30, fontFamily: FONT.hanzi, color: UI.ink },
   sentenceInput: { width: '100%', fontSize: 20, minHeight: 56 },
 });

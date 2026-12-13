@@ -1,10 +1,11 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { at } from '../account/strings';
+import { useUiPalette } from '../appearance/store';
 import { et } from '../exam/strings';
 import type { Locale } from '../content/types';
 import { t, type StringKey } from '../i18n';
-import { COLORS } from '../theme';
+import { COLORS, UI, FROSTED } from '../theme';
 import { Text } from './Text';
 
 /** Tab lists the home screen's sections reachable from the bottom bar. */
@@ -62,8 +63,9 @@ export function TabBar(props: {
 }
 
 function TabIcon(props: { tab: Tab; on: boolean }) {
-  const main = props.on ? COLORS.red : COLORS.lockedEdge;
-  const accent = props.on ? COLORS.gold : COLORS.locked;
+  const ui = useUiPalette();
+  const main = props.on ? ui.primary : ui.lockedEdge;
+  const accent = props.on ? COLORS.gold : ui.locked;
   switch (props.tab) {
     case Tab.Learn:
       return (
@@ -117,18 +119,19 @@ function TabIcon(props: { tab: Tab; on: boolean }) {
 
 const styles = StyleSheet.create({
   bar: {
+    ...FROSTED,
     flexDirection: 'row',
     borderTopWidth: 2,
-    borderTopColor: COLORS.line,
-    backgroundColor: COLORS.paper,
+    borderTopColor: UI.line,
+    backgroundColor: UI.bar,
     paddingTop: 6,
     paddingBottom: 8,
   },
   item: { flex: 1, alignItems: 'center', gap: 2, minHeight: 52 },
   iconWrap: { width: 52, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  iconOn: { backgroundColor: COLORS.redSoft, borderWidth: 2, borderColor: '#FFC9C0' },
-  label: { fontSize: 11, fontWeight: '800', color: COLORS.muted },
-  labelOn: { color: COLORS.red },
+  iconOn: { backgroundColor: UI.primarySoft, borderWidth: 2, borderColor: UI.primaryLine },
+  label: { fontSize: 11, fontWeight: '800', color: UI.muted },
+  labelOn: { color: UI.primary },
   badge: {
     position: 'absolute',
     top: -4,
@@ -137,9 +140,9 @@ const styles = StyleSheet.create({
     height: 20,
     borderRadius: 10,
     paddingHorizontal: 5,
-    backgroundColor: COLORS.red,
+    backgroundColor: UI.primary,
     borderWidth: 2,
-    borderColor: COLORS.paper,
+    borderColor: UI.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
