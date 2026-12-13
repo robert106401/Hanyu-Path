@@ -4,7 +4,7 @@ const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ t
 
 /**
  * HSK1_UNIT3 teaches dates, days of the week, clock times and saying when
- * something happens. Story: Rina plans her week and her birthday with Li
+ * something happens. Story: Rina plans her week with Li
  * Ming and Teacher Wang. All text is original.
  */
 export const HSK1_UNIT3: Unit = {
@@ -86,8 +86,8 @@ export const HSK1_UNIT3: Unit = {
     },
     {
       id: 'hsk1-u3-l2',
-      title: { en: 'Days & birthdays', id: 'Hari & ulang tahun' },
-      teaches: ['星期', '星期天', '的', '生日'],
+      title: { en: 'Days & dates', id: 'Hari & tanggal' },
+      teaches: ['星期', '星期天', '的', '年', '日'],
       exercises: [
         { kind: K.NewWord, word: '星期', example: say(['星期', '一'], 'Monday', 'hari Senin') },
         {
@@ -137,49 +137,69 @@ export const HSK1_UNIT3: Unit = {
         },
         {
           kind: K.NewWord,
-          word: '生日',
-          example: say(['明天', '是', '我', '的', '生日', '。'], 'Tomorrow is my birthday.', 'Besok ulang tahun saya.'),
+          word: '年',
+          example: say(
+            ['一', '年', '有', '十', '二', '个', '月', '。'],
+            'A year has twelve months.',
+            'Satu tahun ada dua belas bulan.',
+          ),
         },
-        { kind: K.Listen, word: '生日', options: ['生日', '星期', '学生'] },
+        {
+          kind: K.NewWord,
+          word: '日',
+          example: say(['十', '二', '月', '十', '三', '日'], 'December 13th (written style)', '13 Desember (gaya tulisan)'),
+        },
+        {
+          kind: K.Grammar,
+          card: {
+            title: { en: '〔一级 69〕 Year, month, day, weekday', id: '〔一级 69〕 Tahun, bulan, tanggal, hari' },
+            pattern: '年 + 月 + 日/号 + 星期',
+            rule: {
+              en: 'Chinese dates go from the biggest unit to the smallest: year, month, day, then weekday. 日 is the written word for the day of the month; in speech people usually say 号.',
+              id: 'Tanggal dalam bahasa Mandarin disusun dari satuan terbesar ke terkecil: tahun, bulan, tanggal, lalu hari. 日 adalah kata tulis untuk tanggal; dalam percakapan orang biasanya memakai 号.',
+            },
+            examples: [
+              say(['十', '二', '月', '十', '三', '日', '，', '星期', '六'], 'Saturday, December 13th', 'Sabtu, 13 Desember'),
+              say(
+                ['一', '年', '有', '十', '二', '个', '月', '。'],
+                'A year has twelve months.',
+                'Satu tahun ada dua belas bulan.',
+              ),
+            ],
+          },
+        },
+        { kind: K.Listen, word: '日', options: ['日', '二', '十'] },
         {
           kind: K.Build,
-          sentence: say(
-            ['你', '的', '生日', '是', '几', '月', '几', '号', '？'],
-            'When is your birthday?',
-            'Ulang tahunmu tanggal berapa?',
-          ),
-          distractors: ['岁', '星期'],
+          sentence: say(['我', '的', '老师', '是', '中国', '人', '。'], 'My teacher is Chinese.', 'Guru saya orang Tiongkok.'),
+          distractors: ['也', '很'],
         },
         {
           kind: K.Respond,
           speaker: Character.Wang,
           prompt: say(
-            ['你', '的', '生日', '是', '几', '月', '几', '号', '？'],
-            'When is your birthday?',
-            'Ulang tahunmu tanggal berapa?',
+            ['一', '年', '有', '几', '个', '月', '？'],
+            'How many months are there in a year?',
+            'Satu tahun ada berapa bulan?',
           ),
           options: [
             say(['今天', '星期', '三', '。'], 'Today is Wednesday.', 'Hari ini hari Rabu.'),
-            say(
-              ['我', '的', '生日', '是', '三', '月', '九', '号', '。'],
-              'My birthday is March 9th.',
-              'Ulang tahun saya tanggal 9 Maret.',
-            ),
+            say(['一', '年', '有', '十', '二', '个', '月', '。'], 'A year has twelve months.', 'Satu tahun ada dua belas bulan.'),
             say(['我', '今年', '十', '九', '岁', '。'], 'I am 19 this year.', 'Tahun ini saya berumur 19 tahun.'),
           ],
           answer: 1,
         },
-        { kind: K.Tone, word: '生日', options: ['shēngrì', 'shéngrì', 'shèngrī'] },
+        { kind: K.Tone, word: '年', options: ['niān', 'nián', 'niǎn'] },
         {
           kind: K.Speak,
           sentence: say(
-            ['我', '的', '生日', '是', '五', '月', '二', '十', '号', '。'],
-            'My birthday is May 20th.',
-            'Ulang tahun saya tanggal 20 Mei.',
+            ['今天', '是', '十', '二', '月', '十', '三', '日', '。'],
+            'Today is December 13th.',
+            'Hari ini tanggal 13 Desember.',
           ),
         },
-        { kind: K.Write, word: '生日', char: '日' },
-        { kind: K.Match, words: ['星期', '星期天', '的', '生日', '明天'] },
+        { kind: K.Write, word: '日', char: '日' },
+        { kind: K.Match, words: ['星期', '星期天', '的', '年', '日'] },
       ],
     },
     {
@@ -379,9 +399,9 @@ export const HSK1_UNIT3: Unit = {
         {
           kind: K.Build,
           sentence: say(
-            ['老师', '的', '生日', '是', '十', '月', '十', '号', '。'],
-            "The teacher's birthday is October 10th.",
-            'Ulang tahun guru tanggal 10 Oktober.',
+            ['我', '的', '学校', '是', '中国', '学校', '。'],
+            'My school is a Chinese school.',
+            'Sekolah saya sekolah Tiongkok.',
           ),
           distractors: ['岁', '星期'],
         },
@@ -396,7 +416,7 @@ export const HSK1_UNIT3: Unit = {
           ),
         },
         { kind: K.Write, word: '今天', char: '天' },
-        { kind: K.Match, words: ['月', '星期', '点', '学校', '生日'] },
+        { kind: K.Match, words: ['月', '星期', '点', '学校', '年'] },
       ],
     },
   ],

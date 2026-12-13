@@ -3,7 +3,13 @@
 import { readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { WORDS } from '../src/content/words';
 
-const chars = [...new Set(Object.values(WORDS).filter((w) => !('proper' in w)).flatMap((w) => [...w.hanzi]))].sort();
+const chars = [
+  ...new Set(
+    Object.values(WORDS)
+      .filter((w) => !('proper' in w))
+      .flatMap((w) => [...w.hanzi]),
+  ),
+].sort();
 const entries = chars.map((c) => {
   const data = JSON.parse(readFileSync(`node_modules/hanzi-writer-data/${c}.json`, 'utf8'));
   return `  ${JSON.stringify(c)}: ${JSON.stringify({ strokes: data.strokes, medians: data.medians })},`;

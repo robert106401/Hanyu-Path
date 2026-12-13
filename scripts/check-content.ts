@@ -1,42 +1,32 @@
-import { readFileSync } from 'node:fs';
 import { checkUnit } from '../src/content/check';
 import { COURSE } from '../src/content/course';
-import { WORDS, type WordId } from '../src/content/words';
-
-/**
- * Set phrases the syllabus lists only as their parts. Each is allowed at the
- * highest level of its parts; anything else missing from the list fails.
- */
-const PHRASES: Readonly<Record<string, readonly string[]>> = {
-  你好: ['你', '好'],
-  多大: ['多', '大'],
-};
-
-const { levels } = JSON.parse(readFileSync('data/hsk-levels.json', 'utf8')) as { levels: Record<string, number> };
+import { getWord, WORDS, type WordId } from '../src/content/words';
+import { syllabusLevel } from './hsk-level';
 
 let failed = false;
+const fail = (message: string) => {
+  failed = true;
+  console.log(`✗ ${message}`);
+};
+
+// Every word's level tag must match the 2025 HSK 3.0 syllabus.
 for (const [id, word] of Object.entries(WORDS)) {
   if ('proper' in word) continue;
-  const parts = PHRASES[id];
-  const listed = parts ? Math.max(...parts.map((p) => levels[p] ?? Infinity)) : levels[id];
-  if (listed === word.level) continue;
-  failed = true;
-  console.log(
-    `✗ ${id}: tagged HSK ${word.level}, syllabus says ${listed === undefined || listed === Infinity ? 'not in levels 1–3' : `HSK ${listed}`}`,
-  );
+  const found = syllabusLevel(id);
+  if (!found) {
+    fail(`${id}: not in the HSK 3.0 levels 1–3 list`);
+    continue;
+  }
+  if (found.level !== word.level)
+    fail(`${id}: tagged HSK ${word.level}, syllabus says HSK ${found.level} (${found.parts.join(' + ')})`);
 }
-if (!failed) console.log(`✓ ${Object.keys(WORDS).length} words match the HSK 3.0 level list`);
 
 const known = new Set<WordId>();
 for (const unit of COURSE) {
+  const above = unit.lessons.flatMap((l) => l.teaches).filter((id) => getWord(id).level > unit.level);
+  for (const id of above) fail(`${unit.id}: teaches ${id} (HSK ${getWord(id).level}) in an HSK ${unit.level} unit`);
   const issues = checkUnit(unit, known);
-  if (issues.length === 0) {
-    console.log(`✓ ${unit.id}: ${unit.lessons.length} lessons, no issues`);
-    continue;
-  }
-  failed = true;
-  for (const { lesson, exercise, message } of issues) {
-    console.log(`✗ ${unit.id} / ${lesson} #${exercise}: ${message}`);
-  }
+  for (const { lesson, exercise, message } of issues) fail(`${unit.id} / ${lesson} #${exercise}: ${message}`);
+  if (issues.length === 0 && above.length === 0) console.log(`✓ ${unit.id}: ${unit.lessons.length} lessons, no issues`);
 }
 process.exit(failed ? 1 : 0);

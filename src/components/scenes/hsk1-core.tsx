@@ -560,17 +560,28 @@ export const HSK1_CORE_SCENES: Record<keyof typeof HSK1_CORE_WORDS, () => ReactN
       <Path d="M124 54 h14 M124 62 h14" stroke="#fff" strokeWidth={3} strokeLinecap="round" />
     </G>
   ),
-  生日: () => (
+  年: () => (
     <G>
-      <Circle cx={80} cy={62} r={52} fill={COLORS.goldSoft} />
-      <Cake x={30} y={40} />
-      <Rect x={100} y={66} width={32} height={30} rx={3} fill={COLORS.red} stroke={INK} strokeWidth={2} />
-      <Path d="M116 66 v30 M100 78 h32" stroke={COLORS.gold} strokeWidth={4} />
-      <Path d="M116 66 q-12 -14 -14 -2 q4 6 14 2 q12 -14 14 -2 q-4 6 -14 2" fill={COLORS.gold} stroke={INK} strokeWidth={1.4} />
-      <Sparkle x={26} y={28} color={COLORS.red} />
-      <Sparkle x={134} y={30} r={5} color={COLORS.sky} />
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
+      {Array.from({ length: 12 }, (_, i) => (
+        <Rect
+          key={i}
+          x={22 + (i % 6) * 20}
+          y={52 + Math.floor(i / 6) * 26}
+          width={16}
+          height={20}
+          rx={3}
+          fill={i === 11 ? COLORS.red : '#fff'}
+          stroke={INK}
+          strokeWidth={1.4}
+        />
+      ))}
+      <SvgText x={80} y={38} fontSize={26} fontWeight="900" fill={COLORS.red} textAnchor="middle" fontFamily={FONT.ui}>
+        2026
+      </SvgText>
     </G>
   ),
+  日: () => <CalendarPage month="12" day="13" highlight="day" />,
   现在: () => (
     <G>
       <Circle cx={80} cy={60} r={56} fill={COLORS.redSoft} />

@@ -141,6 +141,67 @@ function Mark(props: { x: number; y: number; label: string; color?: string; size
   );
 }
 
+/** Gauge draws a dial whose needle shows how strong something is, from 0 (none) to 1 (full). */
+function Gauge(props: { level: number; color: string }) {
+  const a = Math.PI * (1 - props.level);
+  const end = { x: 80 + Math.cos(a) * 56, y: 96 - Math.sin(a) * 56 };
+  const tip = { x: 80 + Math.cos(a) * 46, y: 96 - Math.sin(a) * 46 };
+  return (
+    <G>
+      <Path d="M24 96 A56 56 0 0 1 136 96" stroke={COLORS.locked} strokeWidth={16} fill="none" strokeLinecap="round" />
+      <Path d={`M24 96 A56 56 0 0 1 ${end.x} ${end.y}`} stroke={props.color} strokeWidth={16} fill="none" strokeLinecap="round" />
+      <Path d={`M80 96 L${tip.x} ${tip.y}`} stroke={INK} strokeWidth={5} strokeLinecap="round" />
+      <Circle cx={80} cy={96} r={8} fill={INK} />
+    </G>
+  );
+}
+
+/** YearStrip draws three year cards; the highlighted one is last year or next year, the middle is this year. */
+function YearStrip(props: { highlight: 'last' | 'next' }) {
+  const cards = [
+    { x: 8, on: props.highlight === 'last' },
+    { x: 58, on: false },
+    { x: 108, on: props.highlight === 'next' },
+  ];
+  return (
+    <G>
+      <Backdrop color={COLORS.goldSoft} />
+      {cards.map((c) => (
+        <G key={c.x}>
+          <Rect x={c.x} y={34} width={44} height={50} rx={6} fill={c.on ? '#fff' : COLORS.locked} stroke={INK} strokeWidth={2} />
+          <Rect x={c.x} y={34} width={44} height={14} rx={6} fill={c.on ? COLORS.red : COLORS.lockedEdge} />
+          <Path d={`M${c.x + 12} 30 v8 M${c.x + 32} 30 v8`} stroke={INK} strokeWidth={2.4} strokeLinecap="round" />
+        </G>
+      ))}
+      <SvgText x={80} y={74} fontSize={13} fontWeight="900" textAnchor="middle" fill={INK} fontFamily={FONT.hanzi}>
+        今年
+      </SvgText>
+      <Path
+        d={props.highlight === 'last' ? 'M72 102 H30 m8 -6 l-8 6 l8 6' : 'M88 102 H130 m-8 -6 l8 6 l-8 6'}
+        stroke={COLORS.red}
+        strokeWidth={3}
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Sparkle x={props.highlight === 'last' ? 30 : 130} y={22} />
+    </G>
+  );
+}
+
+/** Dress draws a dress about 60×70 with its top-left at x,y. */
+function Dress(props: { x: number; y: number; color: string }) {
+  return (
+    <G transform={`translate(${props.x} ${props.y})`}>
+      <Path d="M20 0 h20 l4 20 l16 50 h-60 l16 -50 Z" fill={props.color} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+      <Path d="M16 20 h28" stroke={INK} strokeWidth={2} />
+      <Circle cx={30} cy={44} r={4} fill="#fff" />
+      <Circle cx={18} cy={60} r={3} fill="#fff" />
+      <Circle cx={42} cy={58} r={3} fill="#fff" />
+    </G>
+  );
+}
+
 /** Backdrop fills the 160×120 scene with a rounded tint. */
 function Backdrop(props: { color: string }) {
   return <Rect x={0} y={0} width={160} height={120} rx={14} fill={props.color} />;
@@ -210,20 +271,6 @@ export const HSK1_U9_SCENES: Record<keyof typeof HSK1_U9_WORDS, () => ReactNode>
     </G>
   ),
 
-  风: () => (
-    <G>
-      <Backdrop color={COLORS.skySoft} />
-      <Path
-        d="M14 40 h70 a12 12 0 1 0 -12 -12 M14 62 h96 a14 14 0 1 1 -14 14 M14 84 h50"
-        stroke={COLORS.sky}
-        strokeWidth={5}
-        fill="none"
-        strokeLinecap="round"
-      />
-      <Path d="M122 30 q14 -4 18 10 q-14 4 -18 -10 Z" fill={COLORS.jade} stroke={INK} strokeWidth={1.6} />
-      <Path d="M132 88 q12 2 12 14 q-12 -2 -12 -14 Z" fill={COLORS.jade} stroke={INK} strokeWidth={1.6} />
-    </G>
-  ),
   天: () => (
     <G>
       <Backdrop color={COLORS.goldSoft} />
@@ -250,14 +297,55 @@ export const HSK1_U9_SCENES: Record<keyof typeof HSK1_U9_WORDS, () => ReactNode>
       <Path d="M0 106 h160" stroke={INK} strokeWidth={2} />
     </G>
   ),
-  比: () => (
+  北京: () => (
     <G>
-      <Backdrop color={HOT_BG} />
-      <Thermometer x={46} y={92} level={0.9} color={COLORS.red} />
-      <Thermometer x={114} y={92} level={0.45} color={COLORS.flame} />
-      <Mark x={80} y={72} label=">" />
+      <Backdrop color={COLORS.skySoft} />
+      <Rect x={22} y={60} width={116} height={46} fill={COLORS.red} stroke={INK} strokeWidth={2} />
+      <Path d="M68 106 v-22 a12 12 0 0 1 24 0 v22 Z" fill="#8B5A2B" stroke={INK} strokeWidth={2} />
+      <Rect x={34} y={42} width={92} height={18} fill={COLORS.red} stroke={INK} strokeWidth={2} />
+      <Path
+        d="M14 44 Q80 30 146 44 L132 34 Q80 22 28 34 Z"
+        fill={COLORS.gold}
+        stroke={INK}
+        strokeWidth={2}
+        strokeLinejoin="round"
+      />
+      <Path
+        d="M28 62 Q80 50 132 62 L122 54 Q80 44 38 54 Z"
+        fill={COLORS.gold}
+        stroke={INK}
+        strokeWidth={2}
+        strokeLinejoin="round"
+      />
+      <Path d="M0 106 h160 v0 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill="#fff" />
+      <Path d="M0 106 h160" stroke={INK} strokeWidth={2} />
+      <Snowflake x={18} y={16} r={6} />
+      <Snowflake x={146} y={18} r={6} />
     </G>
   ),
+  雪: () => (
+    <G>
+      <Backdrop color={COLD_BG} />
+      <Snowflake x={24} y={22} r={8} />
+      <Snowflake x={130} y={26} r={9} />
+      <Snowflake x={70} y={14} r={6} />
+      <Snowflake x={142} y={70} r={6} />
+      <Path
+        d="M0 96 q40 -8 80 0 t80 0 v10 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth={2}
+      />
+      <Circle cx={74} cy={84} r={18} fill="#fff" stroke={INK} strokeWidth={2} />
+      <Circle cx={74} cy={56} r={13} fill="#fff" stroke={INK} strokeWidth={2} />
+      <Circle cx={70} cy={54} r={1.8} fill={INK} />
+      <Circle cx={78} cy={54} r={1.8} fill={INK} />
+      <Path d="M74 58 l8 2 l-8 1 Z" fill={COLORS.flame} />
+      <Path d="M62 66 h24" stroke={COLORS.red} strokeWidth={4} strokeLinecap="round" />
+    </G>
+  ),
+  去年: () => <YearStrip highlight="last" />,
+  明年: () => <YearStrip highlight="next" />,
 
   衣服: () => (
     <G>
@@ -266,14 +354,6 @@ export const HSK1_U9_SCENES: Record<keyof typeof HSK1_U9_WORDS, () => ReactNode>
       <Shirt x={18} y={30} color={COLORS.sky} scale={0.9} />
       <Shirt x={88} y={30} color="#1FA39A" scale={0.9} />
       <Path d="M45 30 v-8 M115 30 v-8" stroke={INK} strokeWidth={2} />
-    </G>
-  ),
-  白: () => (
-    <G>
-      <Backdrop color={COLORS.skySoft} />
-      <Shirt x={40} y={24} color="#fff" scale={1.3} />
-      <Sparkle x={130} y={32} color="#fff" />
-      <Sparkle x={26} y={86} r={5} color="#fff" />
     </G>
   ),
   新: () => (
@@ -316,36 +396,55 @@ export const HSK1_U9_SCENES: Record<keyof typeof HSK1_U9_WORDS, () => ReactNode>
       <Path d="M132 82 c-5 -7 -14 -2 -9 5 l9 8 l9 -8 c5 -7 -4 -12 -9 -5 Z" fill={COLORS.red} stroke={INK} strokeWidth={1.4} />
     </G>
   ),
-  最: () => (
+  件: () => (
     <G>
       <Backdrop color={COLORS.goldSoft} />
-      <Rect x={22} y={78} width={34} height={28} fill={COLORS.locked} stroke={INK} strokeWidth={2} />
-      <Rect x={63} y={46} width={34} height={60} fill={COLORS.red} stroke={INK} strokeWidth={2} />
-      <Rect x={104} y={64} width={34} height={42} fill={COLORS.locked} stroke={INK} strokeWidth={2} />
-      <Path d="M66 38 l6 -16 l8 10 l8 -10 l6 16 Z" fill={COLORS.gold} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
-      <Sparkle x={52} y={26} r={5} />
-      <Sparkle x={112} y={30} r={5} />
+      <Shirt x={44} y={30} color={COLORS.sky} scale={1.2} />
+      <Circle cx={128} cy={30} r={16} fill={COLORS.red} stroke={INK} strokeWidth={2} />
+      <SvgText x={128} y={37} fontSize={20} fontWeight="900" textAnchor="middle" fill="#fff" fontFamily={FONT.ui}>
+        1
+      </SvgText>
+    </G>
+  ),
+  漂亮: () => (
+    <G>
+      <Circle cx={80} cy={62} r={52} fill={COLORS.redSoft} />
+      <Dress x={50} y={22} color="#C2477A" />
+      <Sparkle x={36} y={30} />
+      <Sparkle x={128} y={40} r={5} />
+      <Sparkle x={124} y={92} r={4} color={COLORS.jade} />
+      <Circle cx={32} cy={88} r={6} fill={COLORS.gold} stroke={INK} strokeWidth={1.4} />
     </G>
   ),
 
-  一样: () => (
+  怎么样: () => (
     <G>
-      <Backdrop color={COLORS.jadeSoft} />
-      <Shirt x={10} y={32} color={COLORS.sky} scale={0.85} />
-      <Shirt x={99} y={32} color={COLORS.sky} scale={0.85} />
-      <Mark x={80} y={76} label="=" color={COLORS.jade} size={40} />
+      <Backdrop color={COLORS.skySoft} />
+      <Place x={4} y={40} size={80}>
+        <RinaArt />
+      </Place>
+      <Bubble x={62} y={14} w={90} label="" />
+      <Sun cx={80} cy={28} r={6} />
+      <Cloud x={92} y={18} scale={0.36} />
+      <Drop x={130} y={20} />
+      <SvgText x={146} y={34} fontSize={14} fontWeight="900" textAnchor="middle" fill={COLORS.goldEdge} fontFamily={FONT.ui}>
+        ?
+      </SvgText>
     </G>
   ),
   非常: () => (
     <G>
       <Backdrop color={HOT_BG} />
-      <Path d="M24 96 A56 56 0 0 1 136 96" stroke={COLORS.locked} strokeWidth={16} fill="none" strokeLinecap="round" />
-      <Path d="M24 96 A56 56 0 0 1 136 96" stroke={COLORS.red} strokeWidth={16} fill="none" strokeLinecap="round" />
-      <Path d="M80 96 L132 86" stroke={INK} strokeWidth={5} strokeLinecap="round" />
-      <Circle cx={80} cy={96} r={8} fill={INK} />
+      <Gauge level={1} color={COLORS.red} />
       <Mark x={146} y={56} label="!" size={30} />
       <Sparkle x={140} y={22} />
       <Sparkle x={20} y={30} r={5} />
+    </G>
+  ),
+  有点儿: () => (
+    <G>
+      <Backdrop color={COLORS.goldSoft} />
+      <Gauge level={0.25} color={COLORS.flame} />
     </G>
   ),
   真: () => (
@@ -356,18 +455,6 @@ export const HSK1_U9_SCENES: Record<keyof typeof HSK1_U9_WORDS, () => ReactNode>
       </Place>
       <Hand x={130} y={78} rotate={-10} color="#F3CFAE" />
       <Bubble x={104} y={8} w={46} label="!!" color={COLORS.red} />
-    </G>
-  ),
-  真的: () => (
-    <G>
-      <Place x={0} y={36} size={80}>
-        <RinaArt />
-      </Place>
-      <Place x={80} y={36} size={80}>
-        <LiArt />
-      </Place>
-      <Bubble x={18} y={4} w={36} label="?" color={COLORS.sky} />
-      <Bubble x={100} y={4} w={40} label="✓" color={COLORS.jade} />
     </G>
   ),
 };
