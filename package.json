@@ -30,7 +30,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "check:content": "tsx scripts/check-content.ts",
-    "build:preview": "expo export -p web && node scripts/build-single-html.mjs dist dist/single.html"
+    "build:preview": "expo export -p web && node scripts/build-single-html.mjs dist dist/single.html",
+    "build:web": "expo export -p web"
   },
   "private": true
 }

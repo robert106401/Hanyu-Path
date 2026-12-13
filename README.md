@@ -23,6 +23,10 @@ npm run build:preview          # dist/single.html, a self-contained web preview
 Content is original; *New Concept Chinese* is used only as a structural reference.
 All text is AI-drafted and awaits review by a teaching researcher.
 
+## Deploy (Cloudflare Pages)
+
+Pages builds `main` on every push: build command `npm run build:web`, output directory `dist`, Node from `.node-version`. `public/_headers` is copied into `dist` and sets the microphone permission and long caching for hashed bundles.
+
 ## More
 
 - `npm run build:preview` writes `dist/single.html`; add `--offline` to `scripts/build-single-html.mjs` for a file with no external requests.
