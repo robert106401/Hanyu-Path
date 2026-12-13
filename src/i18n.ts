@@ -79,6 +79,17 @@ const STRINGS = {
   startReview: { en: 'Review now', id: 'Ulas sekarang' },
   dueNow: { en: 'review', id: 'ulang' },
   dayShort: { en: 'd', id: 'hr' },
+  skillSpeaking: { en: 'Speaking', id: 'Berbicara' },
+  speak: { en: 'Say it out loud', id: 'Ucapkan dengan lantang' },
+  tapToSpeak: { en: 'Tap to speak', id: 'Ketuk untuk bicara' },
+  listening: { en: 'Listening…', id: 'Mendengarkan…' },
+  weHeard: { en: 'We heard', id: 'Yang terdengar' },
+  tryAgainSpeak: { en: 'Listen to the model and try again', id: 'Dengarkan contohnya lalu coba lagi' },
+  skipSpeaking: { en: "Can't speak now", id: 'Tidak bisa bicara sekarang' },
+  micUnavailable: {
+    en: 'Speaking practice needs a microphone, which is not available here. You can skip this one.',
+    id: 'Latihan berbicara perlu mikrofon, yang tidak tersedia di sini. Kamu bisa melewati soal ini.',
+  },
   tapToHear: { en: 'Tap to hear', id: 'Ketuk untuk mendengar' },
 } as const satisfies Record<string, Gloss>;
 

@@ -25,6 +25,8 @@ export function wordsUsed(ex: Exercise): WordId[] {
       return [ex.word];
     case K.Build:
       return [...sentenceWords(ex.sentence), ...ex.distractors];
+    case K.Speak:
+      return sentenceWords(ex.sentence);
     case K.Match:
       return [...ex.words];
     case K.Respond:
@@ -64,6 +66,7 @@ function shapeIssues(ex: Exercise): string[] {
     }
     case K.NewWord:
     case K.Grammar:
+    case K.Speak:
       return [];
   }
 }

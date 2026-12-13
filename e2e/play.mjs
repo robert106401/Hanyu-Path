@@ -50,6 +50,7 @@ for (const [li, lesson] of lessons.entries()) {
     if (s.kind === 'next') { await cont(); continue; }
     if (s.kind === 'pick') { await click(s.label); await click('Check'); }
     if (s.kind === 'build') { for (const t of s.tiles) await click(t, true); await click('Check'); }
+    if (s.kind === 'skipSpeak') { await click("Can't speak now"); continue; }
     if (s.kind === 'write') { await sleep(300); await traceChar(s.medians); }
     if (s.kind === 'match') { for (const [h, g] of s.pairs) { await click(h); await click(g); } }
     const txt = await p.evaluate(() => document.body.innerText);

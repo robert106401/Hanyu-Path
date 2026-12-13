@@ -13,6 +13,7 @@ import { COLORS, FONT } from '../theme';
 import { BuildExercise } from './BuildExercise';
 import { ChoiceExercise, ChoiceLayout } from './ChoiceExercise';
 import { MatchExercise } from './MatchExercise';
+import { SpeakExercise } from './SpeakExercise';
 import { WriteExercise } from './WriteExercise';
 
 type Props = {
@@ -163,6 +164,17 @@ export function ExerciseView(props: Props) {
           locale={locale}
           graded={props.graded}
           onGraded={props.onGraded}
+        />
+      );
+
+    case K.Speak:
+      return (
+        <SpeakExercise
+          sentence={ex.sentence}
+          locale={locale}
+          graded={props.graded}
+          onGraded={props.onGraded}
+          onAdvance={props.onAdvance}
         />
       );
 

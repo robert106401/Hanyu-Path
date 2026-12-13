@@ -55,6 +55,7 @@ export const ExerciseKind = {
   Match: 'match',
   Respond: 'respond',
   Write: 'write',
+  Speak: 'speak',
 } as const;
 
 /**
@@ -72,6 +73,7 @@ export type Exercise =
   | { kind: typeof ExerciseKind.Build; sentence: Sentence; distractors: readonly WordId[] }
   | { kind: typeof ExerciseKind.Match; words: readonly WordId[] }
   | { kind: typeof ExerciseKind.Write; word: WordId; char: string }
+  | { kind: typeof ExerciseKind.Speak; sentence: Sentence }
   | {
       kind: typeof ExerciseKind.Respond;
       speaker: Character;

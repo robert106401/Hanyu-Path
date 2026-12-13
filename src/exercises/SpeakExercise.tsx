@@ -1,0 +1,151 @@
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import Svg, { Path, Rect } from 'react-native-svg';
+import { Avatar } from '../components/characters';
+import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
+import { Text } from '../components/Text';
+import { Button, ButtonTone, HanziLine, Press3D, SpeakButton, SpeechBubble, Title } from '../components/ui';
+import { PASS_SCORE, pronunciationScore } from '../content/pronunciation';
+import { sentencePinyin, sentenceText } from '../content/sentence';
+import { Character, type Locale, type Sentence } from '../content/types';
+import { t } from '../i18n';
+import { getRecognizer } from '../speech';
+import { COLORS, FONT } from '../theme';
+
+/** Created once per page; null where the device has no speech recognition at all. */
+const recognizer = getRecognizer();
+
+/** MAX_TRIES is how many attempts a learner gets before the exercise moves on without a penalty. */
+const MAX_TRIES = 3;
+
+/** SpeakState is the phase of one speaking exercise. */
+type SpeakState =
+  | { kind: 'idle'; tries: number; last: { heard: string; score: number } | null }
+  | { kind: 'listening'; tries: number; partial: string }
+  | { kind: 'failed'; tries: number };
+
+type Props = {
+  sentence: Sentence;
+  locale: Locale;
+  graded: boolean;
+  onGraded: (correct: boolean) => void;
+  onAdvance: () => void;
+};
+
+/**
+ * SpeakExercise asks the learner to read a sentence aloud and scores how
+ * well speech recognition understood it. It never costs a heart: after
+ * three tries, or where no microphone is available, the learner can skip.
+ */
+export function SpeakExercise(props: Props) {
+  const compact = useCompact();
+  const { locale } = props;
+  const target = sentenceText(props.sentence);
+  const [state, setState] = useState<SpeakState>({ kind: 'idle', tries: 0, last: null });
+
+  const listen = () => {
+    if (!recognizer) return;
+    const tries = state.tries + 1;
+    setState({ kind: 'listening', tries, partial: '' });
+    recognizer.start({
+      onPartial: (partial) => setState({ kind: 'listening', tries, partial }),
+      onError: () => setState({ kind: 'failed', tries }),
+      onFinal: (heard) => {
+        const score = pronunciationScore(target, heard);
+        setState({ kind: 'idle', tries, last: { heard, score } });
+        if (score >= PASS_SCORE) props.onGraded(true);
+      },
+    });
+  };
+
+  const listening = state.kind === 'listening';
+  const last = state.kind === 'idle' ? state.last : null;
+  const unavailable = !recognizer || state.kind === 'failed';
+  const outOfTries = state.tries >= MAX_TRIES && !listening;
+
+  return (
+    <ExerciseLayout
+      footer={
+        props.graded ? undefined : <Button label={t(locale, 'skipSpeaking')} tone={ButtonTone.Quiet} onPress={props.onAdvance} />
+      }
+    >
+      <Title>{t(locale, 'speak')}</Title>
+      <View style={styles.speaker}>
+        <Avatar who={Character.Wang} size={compact ? 72 : 96} />
+        <SpeechBubble>
+          <View style={styles.row}>
+            <SpeakButton text={target} size={38} />
+            <View style={styles.flexShrink}>
+              <HanziLine hanzi={target} pinyin={sentencePinyin(props.sentence)} size={24} />
+              <Text style={styles.gloss}>{props.sentence.gloss[locale]}</Text>
+            </View>
+          </View>
+        </SpeechBubble>
+      </View>
+
+      <View style={styles.center}>
+        {!props.graded && !unavailable && !outOfTries && (
+          <Press3D
+            label={t(locale, listening ? 'listening' : 'tapToSpeak')}
+            onPress={listening ? () => recognizer.stop() : listen}
+            bg={listening ? COLORS.red : COLORS.sky}
+            edge={listening ? COLORS.redEdge : COLORS.skyEdge}
+            radius={28}
+          >
+            <View style={styles.mic}>
+              <Svg width={40} height={40} viewBox="0 0 24 24">
+                <Rect x={9} y={3} width={6} height={11} rx={3} fill="#fff" />
+                <Path
+                  d="M6 11a6 6 0 0 0 12 0M12 17v4M8.5 21h7"
+                  stroke="#fff"
+                  strokeWidth={2.2}
+                  fill="none"
+                  strokeLinecap="round"
+                />
+              </Svg>
+              <Text style={styles.micText}>{t(locale, listening ? 'listening' : 'tapToSpeak')}</Text>
+            </View>
+          </Press3D>
+        )}
+        {listening && <Text style={styles.heard}>{state.partial || '…'}</Text>}
+        {last && (
+          <View style={[styles.result, { borderColor: last.score >= PASS_SCORE ? COLORS.jade : COLORS.gold }]}>
+            <Text style={[styles.score, { color: last.score >= PASS_SCORE ? COLORS.jadeEdge : COLORS.goldEdge }]}>
+              {last.score}%
+            </Text>
+            <View style={styles.flexShrink}>
+              <Text style={styles.resultLabel}>{t(locale, 'weHeard')}</Text>
+              <Text style={styles.heard}>{last.heard || '…'}</Text>
+              {last.score < PASS_SCORE && !outOfTries && <Text style={styles.gloss}>{t(locale, 'tryAgainSpeak')}</Text>}
+            </View>
+          </View>
+        )}
+        {unavailable && <Text style={styles.note}>{t(locale, 'micUnavailable')}</Text>}
+      </View>
+    </ExerciseLayout>
+  );
+}
+
+const styles = StyleSheet.create({
+  speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: 4, marginBottom: 24 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  flexShrink: { flexShrink: 1 },
+  gloss: { fontSize: 14, fontWeight: '700', color: COLORS.muted, marginTop: 2 },
+  center: { alignItems: 'center', gap: 16 },
+  mic: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 26, paddingVertical: 16 },
+  micText: { color: '#fff', fontSize: 18, fontWeight: '900' },
+  heard: { fontFamily: FONT.hanzi, fontSize: 22, fontWeight: '700' },
+  result: {
+    alignSelf: 'stretch',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    backgroundColor: COLORS.card,
+    borderWidth: 2,
+    borderRadius: 18,
+    padding: 14,
+  },
+  score: { fontSize: 30, fontWeight: '900', minWidth: 76, textAlign: 'center' },
+  resultLabel: { fontSize: 12, fontWeight: '900', color: COLORS.muted, textTransform: 'uppercase', letterSpacing: 0.5 },
+  note: { fontSize: 15, fontWeight: '700', color: COLORS.muted, textAlign: 'center', lineHeight: 22 },
+});

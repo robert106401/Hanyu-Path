@@ -36,6 +36,7 @@ const doStep = async s => {
   if (s.kind === 'next') { try { await click('Continue'); } catch { await click('Got it'); } return; }
   if (s.kind === 'pick') { await click(s.label); await click('Check'); }
   if (s.kind === 'build') { for (const t of s.tiles) await click(t, true); await click('Check'); }
+  if (s.kind === 'skipSpeak') { await click("Can't speak now"); return; }
   if (s.kind === 'write') { await sleep(300); await traceChar(s.medians); }
   if (s.kind === 'match') { for (const [h, g] of s.pairs) { await click(h); await click(g); } }
   await sleep(200); await click('Continue');

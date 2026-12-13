@@ -11,6 +11,7 @@ const steps = COURSE.flatMap((u) => u.lessons).map((l) => ({ title: l.title.en, 
     case 'tone': return { kind: 'pick', label: getWord(e.word).pinyin };
     case 'respond': return { kind: 'pick', label: sentenceText(e.options[e.answer]) };
     case 'build': return { kind: 'build', tiles: e.sentence.tokens.filter((t) => !'，。？！'.includes(t)).map((t) => getWord(t as never).pinyin + '\n' + getWord(t as never).hanzi) };
+    case 'speak': return { kind: 'skipSpeak', target: sentenceText(e.sentence) };
     case 'write': return { kind: 'write', medians: STROKES[e.char].medians };
     case 'match': return { kind: 'match', pairs: e.words.map((w) => [getWord(w).hanzi, getWord(w).gloss.en]) };
   }

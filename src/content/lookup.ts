@@ -42,6 +42,7 @@ export function answerOf(ex: Exercise): Answer | null {
     case K.Write:
       return fromWord(ex.word);
     case K.Build:
+    case K.Speak:
       return fromSentence(ex.sentence);
     case K.Respond:
       return fromSentence(ex.options[ex.answer]);
@@ -60,6 +61,7 @@ export const Skill = {
   Sentences: 'skillSentences',
   Dialogue: 'skillDialogue',
   Writing: 'skillWriting',
+  Speaking: 'skillSpeaking',
 } as const;
 export type Skill = (typeof Skill)[keyof typeof Skill];
 
@@ -79,6 +81,8 @@ export function skillOf(ex: Exercise): Skill | null {
       return Skill.Dialogue;
     case K.Write:
       return Skill.Writing;
+    case K.Speak:
+      return Skill.Speaking;
     case K.NewWord:
     case K.Grammar:
     case K.Match:
