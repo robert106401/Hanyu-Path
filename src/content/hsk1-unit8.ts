@@ -66,8 +66,8 @@ export const HSK1_UNIT8: Unit = {
           kind: K.Grammar,
           card: {
             title: {
-              en: '〔HSK 1 · 26, 63〕 了 at the end: something has changed',
-              id: '〔HSK 1 · 26, 63〕 了 di akhir: ada perubahan',
+              en: '〔一级 26、63〕 了 at the end: something has changed',
+              id: '〔一级 26、63〕 了 di akhir: ada perubahan',
             },
             pattern: 'sentence + 了',
             rule: {
@@ -154,8 +154,8 @@ export const HSK1_UNIT8: Unit = {
           kind: K.Grammar,
           card: {
             title: {
-              en: '〔HSK 1 · 7〕 Verb + object words: 上班, 下班, 上课',
-              id: '〔HSK 1 · 7〕 Kata kerja + objek: 上班, 下班, 上课',
+              en: '〔一级 7〕 Verb + object words: 上班, 下班, 上课',
+              id: '〔一级 7〕 Kata kerja + objek: 上班, 下班, 上课',
             },
             pattern: 'who + time + 上班 / 下班',
             rule: {
@@ -181,7 +181,7 @@ export const HSK1_UNIT8: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 1 · 8〕 Asking when: 什么时候', id: '〔HSK 1 · 8〕 Bertanya kapan: 什么时候' },
+            title: { en: '〔一级 8〕 Asking when: 什么时候', id: '〔一级 8〕 Bertanya kapan: 什么时候' },
             pattern: 'who + 什么时候 + action？',
             rule: {
               en: '什么时候 means "when". Put it where the time goes in the answer: after the person, before the action. To ask for an exact clock time, use 几点 in the same place.',
@@ -268,7 +268,7 @@ export const HSK1_UNIT8: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 1 · 12, 14〕 两点 or 两个小时?', id: '〔HSK 1 · 12, 14〕 两点 atau 两个小时?' },
+            title: { en: '〔一级 12、14〕 两点 or 两个小时?', id: '〔一级 12、14〕 两点 atau 两个小时?' },
             pattern: 'number + 点/分 (clock time) · number + 个小时 / 分钟 (how long)',
             rule: {
               en: '点 and 分 tell you what time it is. 小时 and 分钟 tell you how long something lasts. Hours are counted with 个 (一个小时); minutes need no measure word (十分钟).',
@@ -363,7 +363,7 @@ export const HSK1_UNIT8: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 1 · 15〕 So …! 太 + adjective + 了', id: '〔HSK 1 · 15〕 … sekali! 太 + kata sifat + 了' },
+            title: { en: '〔一级 15〕 So …! 太 + adjective + 了', id: '〔一级 15〕 … sekali! 太 + kata sifat + 了' },
             pattern: '太 + adjective + 了 · 不太 + adjective',
             rule: {
               en: 'Wrap an adjective in 太…了 to say "so …!" or "too …!": 太忙了. With 不 in front, 不太 means "not very", a softer no than 不 on its own: 不太忙. Like 很, neither takes 是.',
@@ -405,8 +405,8 @@ export const HSK1_UNIT8: Unit = {
           kind: K.Grammar,
           card: {
             title: {
-              en: '〔HSK 1 · 17, 64–66〕 Happening now: (正)在 … 呢',
-              id: '〔HSK 1 · 17, 64–66〕 Sedang terjadi: (正)在 … 呢',
+              en: '〔一级 17、64–66〕 Happening now: (正)在 … 呢',
+              id: '〔一级 17、64–66〕 Sedang terjadi: (正)在 … 呢',
             },
             pattern: 'who + 正在/在 + verb (+ 呢)',
             rule: {
@@ -483,7 +483,7 @@ export const HSK1_UNIT8: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 1 · 25, 62〕 Verb + 了: it is done', id: '〔HSK 1 · 25, 62〕 Kata kerja + 了: sudah selesai' },
+            title: { en: '〔一级 25、62〕 Verb + 了: it is done', id: '〔一级 25、62〕 Kata kerja + 了: sudah selesai' },
             pattern: 'who + verb + 了 + number + measure word + thing',
             rule: {
               en: 'Put 了 straight after the verb to show the action is finished, usually with how much: 喝了两杯茶 "drank two cups of tea". This is different from 了 at the end of a sentence, which shows a change: 八点了.',
