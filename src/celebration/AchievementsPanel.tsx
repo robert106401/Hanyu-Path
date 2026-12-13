@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../components/Text';
+import { Section } from '../components/Section';
 import { Coin, Flame } from '../components/ui';
 import { COURSE } from '../content/course';
 import type { HskLevel } from '../content/types';
 import {
   BADGES,
   badgeProgress,
-  learnerLevel,
   levelComplete,
   levelUnits,
   unitComplete,
@@ -15,21 +15,31 @@ import {
 import type { Progress } from '../state/progress';
 import { COLORS, UI } from '../theme';
 import { BadgeSeal, BADGE_TONES, levelTone, Medal, Trophy } from './art';
-import { LevelBar } from './LevelBar';
 import { ct } from './strings';
 
 /** TROPHY_LEVELS are the HSK levels that have a trophy to collect. */
 const TROPHY_LEVELS: readonly HskLevel[] = [1, 2, 3, 4];
 
+/** StatsRow is the Me tab's four headline numbers: streak, best streak, XP and words learned. */
+export function StatsRow(props: { progress: Progress }) {
+  const { locale, streak, xp, deck, feats } = props.progress;
+  return (
+    <View style={styles.stats}>
+      <Stat icon={<Flame lit={streak.days > 0} size={26} />} value={streak.days} label={ct(locale, 'dayStreak')} />
+      <Stat icon={<Flame lit size={26} />} value={Math.max(feats.bestStreak, streak.days)} label={ct(locale, 'bestStreak')} />
+      <Stat icon={<Coin size={24} />} value={xp} label={ct(locale, 'totalXp')} />
+      <Stat icon={<Text style={styles.glyph}>字</Text>} value={Object.keys(deck).length} label={ct(locale, 'wordsLearned')} />
+    </View>
+  );
+}
+
 /**
- * AchievementsPanel is the trophy room at the top of the Me tab: the learner's
- * level, headline numbers, every badge (earned in colour, the rest grey with
- * how far along they are), a medal per unit and a cup per HSK level.
+ * TrophyRoom lists every badge (earned in colour, the rest grey with how far
+ * along they are), a cup per HSK level and a medal per unit, each in its own card.
  */
-export function AchievementsPanel(props: { progress: Progress }) {
+export function TrophyRoom(props: { progress: Progress }) {
   const { progress } = props;
-  const { locale, streak, xp, deck, completed, feats } = progress;
-  const level = learnerLevel(xp).level;
+  const { locale, completed, feats } = progress;
   const earned = BADGES.filter((b) => feats.badges.includes(b.id)).length;
   // Medals are shown for every HSK level the learner has begun, plus the first one.
   const started = new Set(COURSE.filter((u) => u.lessons.some((l) => completed.includes(l.id))).map((u) => u.level));
@@ -38,23 +48,6 @@ export function AchievementsPanel(props: { progress: Progress }) {
 
   return (
     <View style={styles.panel}>
-      <View style={styles.levelCard}>
-        <View style={styles.levelRing}>
-          <Text style={styles.levelLv}>LV</Text>
-          <Text style={styles.levelNum}>{level}</Text>
-        </View>
-        <View style={styles.flex}>
-          <LevelBar xp={xp} locale={locale} />
-        </View>
-      </View>
-
-      <View style={styles.stats}>
-        <Stat icon={<Flame lit={streak.days > 0} size={26} />} value={streak.days} label={ct(locale, 'dayStreak')} />
-        <Stat icon={<Flame lit size={26} />} value={Math.max(feats.bestStreak, streak.days)} label={ct(locale, 'bestStreak')} />
-        <Stat icon={<Coin size={24} />} value={xp} label={ct(locale, 'totalXp')} />
-        <Stat icon={<Text style={styles.glyph}>字</Text>} value={Object.keys(deck).length} label={ct(locale, 'wordsLearned')} />
-      </View>
-
       <Section title={ct(locale, 'badges')} count={`${earned} / ${BADGES.length}`}>
         <View style={styles.grid}>
           {BADGES.map((b) => {
@@ -115,28 +108,14 @@ export function AchievementsPanel(props: { progress: Progress }) {
   );
 }
 
-function Section(props: { title: string; count?: string; children: ReactNode }) {
-  return (
-    <View style={styles.section}>
-      <View style={styles.sectionHead}>
-        <Text style={styles.sectionTitle}>{props.title}</Text>
-        {props.count && <Text style={styles.sectionCount}>{props.count}</Text>}
-      </View>
-      {props.children}
-    </View>
-  );
-}
-
 function Stat(props: { icon: ReactNode; value: number; label: string }) {
   return (
     <View style={styles.stat}>
       <View style={styles.statIcon}>{props.icon}</View>
-      <View style={styles.flex}>
-        <Text style={styles.statValue}>{props.value}</Text>
-        <Text style={styles.statLabel} numberOfLines={1}>
-          {props.label}
-        </Text>
-      </View>
+      <Text style={styles.statValue}>{props.value}</Text>
+      <Text style={styles.statLabel} numberOfLines={2}>
+        {props.label}
+      </Text>
     </View>
   );
 }
@@ -144,50 +123,23 @@ function Stat(props: { icon: ReactNode; value: number; label: string }) {
 const styles = StyleSheet.create({
   panel: { gap: 14 },
   flex: { flex: 1 },
-  levelCard: {
-    flexDirection: 'row',
+  stats: { flexDirection: 'row', gap: 8 },
+  stat: {
+    flex: 1,
     alignItems: 'center',
-    gap: 14,
-    padding: 14,
-    borderRadius: 18,
+    gap: 2,
+    paddingVertical: 12,
+    paddingHorizontal: 4,
     borderWidth: 2,
     borderBottomWidth: 4,
     borderColor: UI.line,
+    borderRadius: 18,
     backgroundColor: UI.surface,
   },
-  levelRing: {
-    width: 62,
-    height: 62,
-    borderRadius: 31,
-    backgroundColor: COLORS.sky,
-    borderWidth: 4,
-    borderColor: UI.skySoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  levelLv: { color: '#fff', fontWeight: '900', fontSize: 10, letterSpacing: 1.5, marginBottom: -4 },
-  levelNum: { color: '#fff', fontWeight: '900', fontSize: 24 },
-  stats: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  stat: {
-    flexBasis: '47%',
-    flexGrow: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    borderWidth: 2,
-    borderColor: UI.line,
-    borderRadius: 16,
-    padding: 12,
-    backgroundColor: UI.surface,
-  },
-  statIcon: { width: 28, alignItems: 'center' },
+  statIcon: { height: 30, alignItems: 'center', justifyContent: 'center' },
   glyph: { fontSize: 20, fontWeight: '900', color: UI.primary },
   statValue: { fontSize: 20, fontWeight: '900' },
-  statLabel: { fontSize: 12, fontWeight: '700', color: UI.muted },
-  section: { gap: 10, marginTop: 4 },
-  sectionHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
-  sectionTitle: { fontSize: 20, fontWeight: '900' },
-  sectionCount: { fontSize: 14, fontWeight: '800', color: UI.muted },
+  statLabel: { fontSize: 11, fontWeight: '700', color: UI.muted, textAlign: 'center', lineHeight: 13 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 14 },
   badge: { width: '33.33%', alignItems: 'center', gap: 4, paddingHorizontal: 4 },
   badgeName: { fontSize: 13, fontWeight: '900', color: UI.muted, textAlign: 'center' },
