@@ -363,6 +363,120 @@ function SizePair(props: { highlight: 'big' | 'small' }) {
   );
 }
 
+/** Bowl draws a rice bowl, optionally heaped with rice and with chopsticks. */
+function Bowl(props: { x: number; y: number; rice?: boolean; chopsticks?: boolean; fill?: string }) {
+  return (
+    <G transform={`translate(${props.x} ${props.y})`}>
+      {props.rice && <Path d="M4 20 q8 -22 28 -20 q20 -2 28 20 Z" fill="#fff" stroke={INK} strokeWidth={1.8} />}
+      {props.fill && <Path d="M4 20 q28 -16 56 0 Z" fill={props.fill} stroke={INK} strokeWidth={1.8} />}
+      <Path d="M0 20 h64 q-4 30 -32 30 q-28 0 -32 -30 Z" fill={COLORS.sky} stroke={INK} strokeWidth={2} />
+      <Path d="M6 30 h52" stroke="#fff" strokeWidth={3} opacity={0.6} />
+      {props.chopsticks && <Path d="M40 -14 L70 18 M48 -18 L74 14" stroke="#8B5A2B" strokeWidth={4} strokeLinecap="round" />}
+    </G>
+  );
+}
+
+/** Cup draws a cup or glass; tea gets a handle and steam, water a clear glass. */
+function Cup(props: { x: number; y: number; drink: 'tea' | 'water'; scale?: number }) {
+  const tea = props.drink === 'tea';
+  return (
+    <G transform={`translate(${props.x} ${props.y}) scale(${props.scale ?? 1})`}>
+      {tea ? (
+        <G>
+          <Path
+            d="M8 -6 q-6 -8 0 -16 M20 -6 q-6 -8 0 -16"
+            stroke={COLORS.muted}
+            strokeWidth={2.4}
+            fill="none"
+            strokeLinecap="round"
+          />
+          <Path d="M36 12 a10 10 0 0 1 0 20" stroke={INK} strokeWidth={3.4} fill="none" />
+          <Path d="M0 4 h40 v26 a12 12 0 0 1 -12 12 h-16 a12 12 0 0 1 -12 -12 Z" fill="#fff" stroke={INK} strokeWidth={2} />
+          <Path d="M3 10 h34" stroke="#B5832C" strokeWidth={6} />
+        </G>
+      ) : (
+        <G>
+          <Path d="M0 0 h36 l-4 50 h-28 Z" fill="#E6F4FF" stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+          <Path d="M2 18 h32 l-2.6 32 h-26.8 Z" fill={COLORS.sky} opacity={0.7} />
+          <Path d="M8 26 v16" stroke="#fff" strokeWidth={3} strokeLinecap="round" />
+        </G>
+      )}
+    </G>
+  );
+}
+
+/** Apple draws a red apple with a leaf. */
+function Apple(props: { x: number; y: number; r?: number }) {
+  const r = props.r ?? 22;
+  return (
+    <G transform={`translate(${props.x} ${props.y})`}>
+      <Path
+        d={`M0 ${-r * 0.7} q${-r * 1.2} ${-r * 0.5} ${-r} ${r * 0.6} q${r * 0.3} ${r * 0.9} ${r} ${r * 0.8} q${r * 0.7} ${r * 0.1} ${r} ${-r * 0.8} q${r * 0.2} ${-r * 1.1} ${-r} ${-r * 0.6} Z`}
+        fill={COLORS.red}
+        stroke={INK}
+        strokeWidth={2}
+      />
+      <Path
+        d={`M0 ${-r * 0.7} q2 ${-r * 0.4} 6 ${-r * 0.6}`}
+        stroke="#8B5A2B"
+        strokeWidth={3}
+        fill="none"
+        strokeLinecap="round"
+      />
+      <Path
+        d={`M3 ${-r * 1.05} q${r * 0.5} ${-r * 0.4} ${r * 0.8} 0 q${-r * 0.4} ${r * 0.3} ${-r * 0.8} 0`}
+        fill="#2DB36B"
+        stroke={INK}
+        strokeWidth={1.4}
+      />
+      <Path
+        d={`M${-r * 0.5} ${-r * 0.1} q2 -8 8 -10`}
+        stroke="#fff"
+        strokeWidth={3}
+        fill="none"
+        strokeLinecap="round"
+        opacity={0.7}
+      />
+    </G>
+  );
+}
+
+/** Coin draws a round coin with a number, used for money words. */
+function MoneyCoin(props: { x: number; y: number; label: string; r?: number }) {
+  const r = props.r ?? 20;
+  return (
+    <G>
+      <Circle cx={props.x} cy={props.y + 3} r={r} fill={COLORS.goldEdge} />
+      <Circle cx={props.x} cy={props.y} r={r} fill={COLORS.gold} stroke={INK} strokeWidth={2} />
+      <Circle cx={props.x} cy={props.y} r={r - 6} fill="none" stroke="#fff" strokeWidth={2} opacity={0.6} />
+      <SvgText
+        x={props.x}
+        y={props.y + r * 0.35}
+        fontSize={r}
+        fontWeight="900"
+        fill={INK}
+        textAnchor="middle"
+        fontFamily={FONT.ui}
+      >
+        {props.label}
+      </SvgText>
+    </G>
+  );
+}
+
+/** Banknote draws a paper note with a value. */
+function Banknote(props: { x: number; y: number; label: string; rotate?: number }) {
+  return (
+    <G transform={`translate(${props.x} ${props.y}) rotate(${props.rotate ?? 0})`}>
+      <Rect x={0} y={0} width={70} height={38} rx={4} fill="#9BD3B0" stroke={INK} strokeWidth={2} />
+      <Circle cx={35} cy={19} r={11} fill="#fff" stroke={INK} strokeWidth={1.4} />
+      <SvgText x={35} y={24} fontSize={13} fontWeight="900" fill={INK} textAnchor="middle" fontFamily={FONT.ui}>
+        {props.label}
+      </SvgText>
+    </G>
+  );
+}
+
 /**
  * SCENES holds one illustration per word, drawn in a 160×120 box. The
  * Record type makes the compiler demand a picture for every new word.
@@ -1175,6 +1289,183 @@ const SCENES: Record<WordId, () => ReactNode> = {
       <Rect x={72} y={24} width={16} height={7} fill="#fff" stroke={INK} strokeWidth={1.6} />
       <Path d="M80 6 q9 9 0 18 q-9 -9 0 -18" fill={COLORS.gold} stroke={INK} strokeWidth={1.6} />
       <Path d="M14 100 v-28 h14 v28 M132 100 v-40 h16 v40" fill="#C9D6E8" stroke={INK} strokeWidth={1.8} />
+    </G>
+  ),
+  吃: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.goldSoft} />
+      <Place x={6} y={18} size={84}>
+        <LiArt />
+      </Place>
+      <Bowl x={84} y={56} rice chopsticks />
+    </G>
+  ),
+  喝: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.skySoft} />
+      <Place x={6} y={18} size={84}>
+        <RinaArt />
+      </Place>
+      <Cup x={96} y={52} drink="water" />
+    </G>
+  ),
+  水: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.skySoft} />
+      <Cup x={62} y={30} drink="water" />
+      <Path d="M118 36 q8 12 0 18 q-8 -6 0 -18" fill={COLORS.sky} stroke={INK} strokeWidth={1.4} />
+      <Path d="M40 70 q6 10 0 14 q-6 -4 0 -14" fill={COLORS.sky} stroke={INK} strokeWidth={1.4} />
+    </G>
+  ),
+  茶: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.jadeSoft} />
+      <Cup x={52} y={46} drink="tea" scale={1.3} />
+      <Path d="M118 30 q12 -6 18 4 q-10 8 -18 -4 Z" fill="#2DB36B" stroke={INK} strokeWidth={1.4} />
+    </G>
+  ),
+  米饭: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.redSoft} />
+      <G transform="translate(80 60) scale(1.4) translate(-32 -22)">
+        <Bowl x={0} y={0} rice chopsticks />
+      </G>
+    </G>
+  ),
+  菜: () => (
+    <G>
+      <Ellipse cx={80} cy={70} rx={62} ry={30} fill="#fff" stroke={INK} strokeWidth={2.4} />
+      <Ellipse cx={80} cy={68} rx={48} ry={20} fill="#F4E9D8" />
+      <Path
+        d="M48 66 q10 -14 22 -2 q-10 10 -22 2 Z M80 58 q14 -10 22 4 q-12 6 -22 -4 Z M90 74 q14 -6 18 6 q-12 4 -18 -6 Z"
+        fill="#2DB36B"
+        stroke={INK}
+        strokeWidth={1.4}
+      />
+      <Circle cx={66} cy={76} r={6} fill={COLORS.red} stroke={INK} strokeWidth={1.2} />
+      <Circle cx={104} cy={62} r={5} fill={COLORS.flame} stroke={INK} strokeWidth={1.2} />
+      <Path
+        d="M60 30 q-6 -8 0 -16 M80 26 q-6 -8 0 -16 M100 30 q-6 -8 0 -16"
+        stroke={COLORS.muted}
+        strokeWidth={2.4}
+        fill="none"
+        strokeLinecap="round"
+      />
+    </G>
+  ),
+  喜欢: () => (
+    <G>
+      <Place x={4} y={22} size={86}>
+        <RinaArt />
+      </Place>
+      <Apple x={118} y={74} />
+      <Path
+        d="M108 30 c-7 -9 -19 -2 -12 7 l12 11 l12 -11 c7 -9 -5 -16 -12 -7 Z"
+        fill={COLORS.red}
+        stroke={INK}
+        strokeWidth={1.6}
+      />
+    </G>
+  ),
+  想: () => (
+    <G>
+      <Place x={0} y={30} size={80}>
+        <LiArt />
+      </Place>
+      <Circle cx={66} cy={40} r={4} fill="#fff" stroke={INK} strokeWidth={1.4} />
+      <Circle cx={76} cy={30} r={6} fill="#fff" stroke={INK} strokeWidth={1.4} />
+      <Ellipse cx={116} cy={42} rx={38} ry={30} fill="#fff" stroke={INK} strokeWidth={2} />
+      <Apple x={104} y={46} r={14} />
+      <Cup x={118} y={30} drink="tea" scale={0.6} />
+    </G>
+  ),
+  苹果: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.jadeSoft} />
+      <Apple x={80} y={66} r={32} />
+    </G>
+  ),
+  要: () => (
+    <G>
+      <Place x={0} y={24} size={84}>
+        <RinaArt />
+      </Place>
+      <Hand x={84} y={52} rotate={-10} color="#E9B48C" />
+      <Rect x={98} y={22} width={50} height={70} rx={6} fill="#fff" stroke={INK} strokeWidth={2} />
+      <Path d="M106 36 h34 M106 50 h26 M106 64 h30 M106 78 h20" stroke={COLORS.muted} strokeWidth={3} strokeLinecap="round" />
+      <Path d="M102 48 l4 4 l7 -8" stroke={COLORS.jade} strokeWidth={3} fill="none" strokeLinecap="round" />
+    </G>
+  ),
+  杯: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
+      <Cup x={22} y={50} drink="tea" />
+      <Cup x={92} y={42} drink="water" />
+      <SvgText x={44} y={30} fontSize={22} fontWeight="900" fill={COLORS.red} textAnchor="middle" fontFamily={FONT.ui}>
+        1
+      </SvgText>
+      <SvgText x={110} y={30} fontSize={22} fontWeight="900" fill={COLORS.red} textAnchor="middle" fontFamily={FONT.ui}>
+        1
+      </SvgText>
+    </G>
+  ),
+  饭店: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
+      <Rect x={26} y={36} width={108} height={70} fill="#FFF3D6" stroke={INK} strokeWidth={2} />
+      <Path d="M20 36 h120 l-8 -16 h-104 Z" fill={COLORS.red} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+      <Path
+        d="M28 36 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth={1.6}
+      />
+      <Rect x={70} y={66} width={20} height={40} rx={2} fill="#8B5A2B" stroke={INK} strokeWidth={1.8} />
+      <Rect x={36} y={60} width={26} height={22} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <Rect x={98} y={60} width={26} height={22} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <Path
+        d="M44 66 v10 M41 66 v4 q3 3 6 0 v-4 M108 66 v10 M114 66 q4 4 0 10"
+        stroke={INK}
+        strokeWidth={1.6}
+        fill="none"
+        strokeLinecap="round"
+      />
+      <Path d="M0 106 h160 v0 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill="#9BCB8B" />
+    </G>
+  ),
+  买: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.redSoft} />
+      <Path d="M48 50 h64 l-6 54 h-52 Z" fill={COLORS.gold} stroke={INK} strokeWidth={2.4} strokeLinejoin="round" />
+      <Path d="M64 50 v-10 a16 16 0 0 1 32 0 v10" stroke={INK} strokeWidth={3.4} fill="none" />
+      <Apple x={70} y={46} r={12} />
+      <Apple x={92} y={44} r={11} />
+    </G>
+  ),
+  多少: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
+      <Rect x={36} y={30} width={88} height={60} rx={8} fill="#fff" stroke={INK} strokeWidth={2} />
+      <Circle cx={124} cy={30} r={8} fill={COLORS.red} stroke={INK} strokeWidth={1.6} />
+      <SvgText x={80} y={74} fontSize={38} fontWeight="900" fill={COLORS.red} textAnchor="middle" fontFamily={FONT.ui}>
+        ¥ ?
+      </SvgText>
+    </G>
+  ),
+  钱: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.jadeSoft} />
+      <Banknote x={34} y={30} label="10" rotate={-8} />
+      <Banknote x={50} y={46} label="20" rotate={6} />
+      <MoneyCoin x={46} y={92} label="1" r={16} />
+      <MoneyCoin x={118} y={88} label="5" r={16} />
+    </G>
+  ),
+  块: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
+      <MoneyCoin x={50} y={62} label="1" r={26} />
+      <Banknote x={86} y={42} label="¥5" />
     </G>
   ),
   丽娜: () => (

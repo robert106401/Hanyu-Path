@@ -102,6 +102,23 @@ export const WORDS = {
   医生: { hanzi: '医生', pinyin: 'yīshēng', level: 1, gloss: { en: 'doctor', id: 'dokter' } },
   朋友: { hanzi: '朋友', pinyin: 'péngyou', level: 1, gloss: { en: 'friend', id: 'teman' } },
 
+  吃: { hanzi: '吃', pinyin: 'chī', level: 1, gloss: { en: 'to eat', id: 'makan' } },
+  喝: { hanzi: '喝', pinyin: 'hē', level: 1, gloss: { en: 'to drink', id: 'minum' } },
+  水: { hanzi: '水', pinyin: 'shuǐ', level: 1, gloss: { en: 'water', id: 'air' } },
+  茶: { hanzi: '茶', pinyin: 'chá', level: 1, gloss: { en: 'tea', id: 'teh' } },
+  米饭: { hanzi: '米饭', pinyin: 'mǐfàn', level: 1, gloss: { en: 'cooked rice', id: 'nasi' } },
+  菜: { hanzi: '菜', pinyin: 'cài', level: 1, gloss: { en: 'dish; vegetables', id: 'masakan; sayur' } },
+  喜欢: { hanzi: '喜欢', pinyin: 'xǐhuan', level: 1, gloss: { en: 'to like', id: 'suka' } },
+  想: { hanzi: '想', pinyin: 'xiǎng', level: 1, gloss: { en: 'to want to', id: 'ingin' } },
+  苹果: { hanzi: '苹果', pinyin: 'píngguǒ', level: 1, gloss: { en: 'apple', id: 'apel' } },
+  要: { hanzi: '要', pinyin: 'yào', level: 1, gloss: { en: 'to want; to order', id: 'mau; pesan' } },
+  杯: { hanzi: '杯', pinyin: 'bēi', level: 1, gloss: { en: 'cup (of)', id: 'gelas; cangkir' } },
+  饭店: { hanzi: '饭店', pinyin: 'fàndiàn', level: 1, gloss: { en: 'restaurant', id: 'restoran' } },
+  买: { hanzi: '买', pinyin: 'mǎi', level: 1, gloss: { en: 'to buy', id: 'membeli' } },
+  多少: { hanzi: '多少', pinyin: 'duōshao', level: 1, gloss: { en: 'how many; how much', id: 'berapa' } },
+  钱: { hanzi: '钱', pinyin: 'qián', level: 1, gloss: { en: 'money', id: 'uang' } },
+  块: { hanzi: '块', pinyin: 'kuài', level: 1, gloss: { en: 'yuan (spoken)', id: 'yuan (lisan)' } },
+
   雅加达: { hanzi: '雅加达', pinyin: 'Yǎjiādá', level: 1, proper: true, gloss: { en: 'Jakarta', id: 'Jakarta' } },
   印度尼西亚: {
     hanzi: '印度尼西亚',
