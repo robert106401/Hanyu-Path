@@ -44,6 +44,8 @@ function shapeIssues(ex: Exercise): string[] {
       if (new Set(ex.options).size !== ex.options.length) issues.push('duplicate options');
       const sounds = ex.options.map((o) => getWord(o).pinyin);
       if (ex.kind === K.Listen && new Set(sounds).size !== sounds.length) issues.push('listening options sound the same');
+      const glosses = ex.options.map((o) => getWord(o).gloss.en);
+      if (ex.kind === K.ChooseMeaning && new Set(glosses).size !== glosses.length) issues.push('options share an English gloss');
       return issues;
     }
     case K.Tone: {
@@ -56,6 +58,7 @@ function shapeIssues(ex: Exercise): string[] {
     }
     case K.Match: {
       if (ex.words.length < 3 || ex.words.length > 5) return ['match needs 3–5 words'];
+      if (new Set(ex.words.map((w) => getWord(w).gloss.en)).size !== ex.words.length) return ['match words share an English gloss'];
       return new Set(ex.words).size === ex.words.length ? [] : ['duplicate match words'];
     }
     case K.Respond:
