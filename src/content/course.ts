@@ -79,8 +79,8 @@ import { HSK4_UNIT36 } from './hsk4-unit36';
 import { HSK4_UNIT37 } from './hsk4-unit37';
 import { HSK4_UNIT38 } from './hsk4-unit38';
 import { HSK4_UNIT39 } from './hsk4-unit39';
-import type { Unit } from './types';
 import { HSK4_UNIT40 } from './hsk4-unit40';
+import type { Unit } from './types';
 
 /**
  * COURSE is the ordered list of units on the learning path: every HSK 1 unit
