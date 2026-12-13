@@ -235,17 +235,6 @@ export const HSK1_U8_SCENES: Record<keyof typeof HSK1_U8_WORDS, () => ReactNode>
       <Sparkle x={86} y={36} />
     </G>
   ),
-  起: () => (
-    <G>
-      <Room />
-      <Clock hour={7} minute={0} part="hour" cx={46} cy={56} r={30} />
-      <Path d="M14 22 q-6 8 -2 16 M78 22 q6 8 2 16" stroke={COLORS.red} strokeWidth={3} fill="none" strokeLinecap="round" />
-      <Place x={86} y={36} size={64}>
-        <RinaArt />
-      </Place>
-      <Arrow from={[146, 70]} to={[146, 28]} color={COLORS.jade} />
-    </G>
-  ),
   起来: () => (
     <G>
       <Room wall={COLORS.redSoft} />
@@ -292,22 +281,6 @@ export const HSK1_U8_SCENES: Record<keyof typeof HSK1_U8_WORDS, () => ReactNode>
       <Arrow from={[68, 100]} to={[90, 100]} />
     </G>
   ),
-  放学: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill="#FFE3C2" />
-      <Circle cx={140} cy={20} r={11} fill={COLORS.flame} stroke={INK} strokeWidth={1.8} />
-      <Path d="M0 96 h160 v10 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill="#9BCB8B" />
-      <G transform="translate(4 36) scale(0.62)">
-        <School x={0} y={0} />
-      </G>
-      <House x={112} y={52} scale={0.56} />
-      <Backpack x={88} y={72} />
-      <Place x={56} y={42} size={54}>
-        <FamilyArt member={FamilyMember.Brother} />
-      </Place>
-      <Arrow from={[84, 108]} to={[108, 108]} />
-    </G>
-  ),
   上班: () => (
     <G>
       <Sky phase={DayPhase.Dawn} />
@@ -338,17 +311,6 @@ export const HSK1_U8_SCENES: Record<keyof typeof HSK1_U8_WORDS, () => ReactNode>
       <Circle cx={120} cy={30} r={18} fill={COLORS.red} stroke={INK} strokeWidth={2} />
       <SvgText x={120} y={38} fontSize={22} fontWeight="900" fill="#fff" textAnchor="middle" fontFamily={FONT.ui}>
         ?
-      </SvgText>
-    </G>
-  ),
-  差: () => (
-    <G>
-      <Circle cx={80} cy={60} r={56} fill={COLORS.goldSoft} />
-      <Path d="M80 60 L57 20.2 A46 46 0 0 1 80 14 Z" fill={COLORS.redSoft} stroke={COLORS.red} strokeWidth={2} />
-      <Clock hour={7} minute={55} part="minute" />
-      <Path d="M80 60 L57 20.2 A46 46 0 0 1 80 14 Z" fill={COLORS.red} opacity={0.25} />
-      <SvgText x={136} y={24} fontSize={14} fontWeight="900" fill={COLORS.red} textAnchor="middle" fontFamily={FONT.ui}>
-        −5
       </SvgText>
     </G>
   ),

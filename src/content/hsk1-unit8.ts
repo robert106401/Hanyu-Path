@@ -4,7 +4,7 @@ const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ t
 
 /**
  * HSK1_UNIT8 teaches the parts of the day, daily routines, asking when with
- * 什么时候, telling the time with 差, and saying how busy or tired you are with 太…了 and 不太.
+ * 什么时候, 小时 versus 点, and saying how busy or tired you are with 太…了 and 不太.
  * Story: a day in Rina's life, from getting up to going to bed, alongside her
  * little brother at school and her mum at work. All text is original.
  */
@@ -21,7 +21,7 @@ export const HSK1_UNIT8: Unit = {
     {
       id: 'hsk1-u8-l1',
       title: { en: 'Good morning', id: 'Selamat pagi' },
-      teaches: ['早上', '起床', '早饭', '起', '起来', '早'],
+      teaches: ['早上', '起床', '早饭', '起来', '早'],
       exercises: [
         { kind: K.NewWord, word: '早上', example: say(['早上', '七', '点'], "7 o'clock in the morning", 'pukul 7 pagi') },
         {
@@ -71,7 +71,6 @@ export const HSK1_UNIT8: Unit = {
           ),
           distractors: ['上午', '喝'],
         },
-        { kind: K.NewWord, word: '起', example: say(['我', '七', '点', '起', '。'], 'I get up at 7.', 'Saya bangun pukul 7.') },
         {
           kind: K.NewWord,
           word: '起来',
@@ -114,7 +113,7 @@ export const HSK1_UNIT8: Unit = {
           ),
           distractors: ['下午', '是'],
         },
-        { kind: K.Tone, word: '起', options: ['qī', 'qí', 'qǐ'] },
+        { kind: K.Tone, word: '早', options: ['zāo', 'záo', 'zǎo'] },
         {
           kind: K.Speak,
           sentence: say(['我', '早上', '七', '点', '起床', '。'], 'I get up at 7 in the morning.', 'Saya bangun pukul 7 pagi.'),
@@ -126,7 +125,7 @@ export const HSK1_UNIT8: Unit = {
     {
       id: 'hsk1-u8-l2',
       title: { en: 'School and work', id: 'Sekolah dan kerja' },
-      teaches: ['上学', '放学', '上班', '下班', '时候', '差'],
+      teaches: ['上学', '上班', '下班', '时候'],
       exercises: [
         {
           kind: K.NewWord,
@@ -137,16 +136,7 @@ export const HSK1_UNIT8: Unit = {
             'Adik laki-laki Rina berangkat sekolah pukul 7.',
           ),
         },
-        {
-          kind: K.NewWord,
-          word: '放学',
-          example: say(
-            ['弟弟', '下午', '两', '点', '放学', '。'],
-            'Her little brother finishes school at 2 p.m.',
-            'Adiknya pulang sekolah pukul 2 siang.',
-          ),
-        },
-        { kind: K.Listen, word: '放学', options: ['放学', '上学', '上课'] },
+        { kind: K.Listen, word: '上班', options: ['上班', '上学', '上课'] },
         {
           kind: K.NewWord,
           word: '上班',
@@ -174,11 +164,11 @@ export const HSK1_UNIT8: Unit = {
             examples: [
               say(['你', '什么', '时候', '上班', '？'], 'When do you go to work?', 'Kapan kamu berangkat kerja?'),
               say(
-                ['弟弟', '什么', '时候', '放学', '？'],
+                ['弟弟', '什么', '时候', '上学', '？'],
                 'When does her little brother finish school?',
                 'Kapan adiknya pulang sekolah?',
               ),
-              say(['他', '下午', '两', '点', '放学', '。'], 'He finishes school at 2 p.m.', 'Dia pulang sekolah pukul 2 siang.'),
+              say(['他', '七', '点', '上学', '。'], 'He goes to school at 7.', 'Dia berangkat sekolah pukul 7.'),
             ],
           },
         },
@@ -202,52 +192,23 @@ export const HSK1_UNIT8: Unit = {
           ],
           answer: 0,
         },
-        {
-          kind: K.NewWord,
-          word: '差',
-          example: say(['差', '五', '分', '八', '点'], 'five to eight (7:55)', 'pukul 8 kurang 5 menit (7.55)'),
-        },
-        {
-          kind: K.Grammar,
-          card: {
-            title: { en: 'Minutes to the hour: 差', id: 'Menit sebelum jam: 差' },
-            pattern: '差 + minutes + 分 + next hour + 点',
-            rule: {
-              en: 'When it is a few minutes before the hour, say 差, then the missing minutes, then the coming hour: 差五分八点 is 7:55. Saying 七点五十五分 is also correct.',
-              id: 'Jika beberapa menit sebelum jam tepat, katakan 差, lalu menit yang kurang, lalu jam berikutnya: 差五分八点 adalah 7.55. 七点五十五分 juga benar.',
-            },
-            examples: [
-              say(
-                ['现在', '差', '五', '分', '九', '点', '。'],
-                'It is five to nine (8:55) now.',
-                'Sekarang pukul 9 kurang 5 menit (8.55).',
-              ),
-              say(['差', '十', '分', '十', '二', '点'], 'ten to twelve (11:50)', 'pukul 12 kurang 10 menit (11.50)'),
-            ],
-          },
-        },
-        { kind: K.ChooseMeaning, word: '差', options: ['差', '半', '分'] },
-        {
-          kind: K.Build,
-          sentence: say(
-            ['现在', '差', '五', '分', '八', '点', '。'],
-            'It is five to eight now.',
-            'Sekarang pukul 8 kurang 5 menit.',
-          ),
-          distractors: ['半', '号'],
-        },
+        { kind: K.ChooseMeaning, word: '下班', options: ['下班', '上班', '上课'] },
         {
           kind: K.Respond,
           speaker: Character.Li,
-          prompt: say(['现在', '几', '点', '？'], 'What time is it now?', 'Sekarang jam berapa?'),
+          prompt: say(
+            ['你', '妈妈', '什么', '时候', '上班', '？'],
+            'When does your mum go to work?',
+            'Kapan ibumu berangkat kerja?',
+          ),
           options: [
-            say(['我', '下午', '上班', '。'], 'I go to work in the afternoon.', 'Saya berangkat kerja sore hari.'),
-            say(['今天', '星期', '一', '。'], 'Today is Monday.', 'Hari ini hari Senin.'),
-            say(['现在', '差', '十', '分', '三', '点', '。'], 'It is ten to three now.', 'Sekarang pukul 3 kurang 10 menit.'),
+            say(['她', '是', '医生', '。'], 'She is a doctor.', 'Dia dokter.'),
+            say(['她', '八', '点', '上班', '。'], 'She goes to work at 8.', 'Dia berangkat kerja pukul 8.'),
+            say(['她', '在', '家', '。'], 'She is at home.', 'Dia di rumah.'),
           ],
-          answer: 2,
+          answer: 1,
         },
-        { kind: K.Tone, word: '差', options: ['chā', 'chá', 'chà'] },
+        { kind: K.Tone, word: '上班', options: ['shàng bān', 'shàng bàn', 'shāng bān'] },
         {
           kind: K.Speak,
           sentence: say(
@@ -257,7 +218,7 @@ export const HSK1_UNIT8: Unit = {
           ),
         },
         { kind: K.Write, word: '上班', char: '班' },
-        { kind: K.Match, words: ['上学', '放学', '上班', '下班', '时候'] },
+        { kind: K.Match, words: ['上学', '上班', '下班', '时候', '早上'] },
       ],
     },
     {
@@ -629,7 +590,7 @@ export const HSK1_UNIT8: Unit = {
           ],
           answer: 0,
         },
-        { kind: K.ChooseMeaning, word: '放学', options: ['放学', '上学', '下班'] },
+        { kind: K.ChooseMeaning, word: '上学', options: ['上学', '上班', '下班'] },
         {
           kind: K.Build,
           sentence: say(
@@ -659,13 +620,13 @@ export const HSK1_UNIT8: Unit = {
         {
           kind: K.Build,
           sentence: say(
-            ['现在', '差', '五', '分', '十', '二', '点', '。'],
-            'It is five to twelve now.',
-            'Sekarang pukul 12 kurang 5 menit.',
+            ['我', '妈妈', '很', '忙', '，', '晚上', '八', '点', '下班', '。'],
+            'My mum is very busy; she finishes work at 8 in the evening.',
+            'Ibu saya sangat sibuk, pulang kerja pukul 8 malam.',
           ),
-          distractors: ['半', '小时'],
+          distractors: ['上学', '吗'],
         },
-        { kind: K.Listen, word: '差', options: ['差', '茶', '菜'] },
+        { kind: K.Listen, word: '晚', options: ['晚', '忙', '菜'] },
         {
           kind: K.Speak,
           sentence: say(

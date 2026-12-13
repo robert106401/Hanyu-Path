@@ -4,17 +4,14 @@ import type { WordEntry } from '../types';
 export const HSK1_U8_WORDS = {
   早上: { hanzi: '早上', pinyin: 'zǎoshang', level: 1, gloss: { en: 'early morning', id: 'pagi hari' } },
   起床: { hanzi: '起床', pinyin: 'qǐ chuáng', level: 1, gloss: { en: 'to get up (out of bed)', id: 'bangun tidur' } },
-  起: { hanzi: '起', pinyin: 'qǐ', level: 1, gloss: { en: 'to get up (short for 起床)', id: 'bangun' } },
   起来: { hanzi: '起来', pinyin: 'qǐlai', level: 1, gloss: { en: 'to get up; to rise', id: 'bangun; berdiri' } },
   早: { hanzi: '早', pinyin: 'zǎo', level: 1, gloss: { en: 'early; good morning!', id: 'pagi-pagi; selamat pagi!' } },
   早饭: { hanzi: '早饭', pinyin: 'zǎofàn', level: 1, gloss: { en: 'breakfast', id: 'sarapan' } },
 
   上学: { hanzi: '上学', pinyin: 'shàng xué', level: 1, gloss: { en: 'to go to school', id: 'berangkat sekolah' } },
-  放学: { hanzi: '放学', pinyin: 'fàng xué', level: 1, gloss: { en: 'to finish school for the day', id: 'pulang sekolah' } },
   上班: { hanzi: '上班', pinyin: 'shàng bān', level: 1, gloss: { en: 'to go to work', id: 'berangkat kerja' } },
   下班: { hanzi: '下班', pinyin: 'xià bān', level: 1, gloss: { en: 'to finish work', id: 'pulang kerja' } },
   时候: { hanzi: '时候', pinyin: 'shíhou', level: 1, gloss: { en: '(point in) time; when', id: 'waktu; saat' } },
-  差: { hanzi: '差', pinyin: 'chà', level: 1, gloss: { en: 'to (before the hour); short of', id: 'kurang (waktu)' } },
 
   中午: { hanzi: '中午', pinyin: 'zhōngwǔ', level: 1, gloss: { en: 'noon; midday', id: 'tengah hari' } },
   午饭: { hanzi: '午饭', pinyin: 'wǔfàn', level: 1, gloss: { en: 'lunch', id: 'makan siang' } },
