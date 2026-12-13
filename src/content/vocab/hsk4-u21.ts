@@ -1,0 +1,33 @@
+import type { WordEntry } from '../types';
+
+/** HSK4_U21_WORDS is the vocabulary of HSK 4 unit 21 (running errands); every word is 2025 level 4. */
+export const HSK4_U21_WORDS = {
+  办事: { hanzi: '办事', pinyin: 'bànshì', level: 4, gloss: { en: 'to run an errand; to get things done', id: 'mengurus keperluan' } },
+  排队: { hanzi: '排队', pinyin: 'páiduì', level: 4, gloss: { en: 'to queue; to line up', id: 'mengantre' } },
+  存: { hanzi: '存', pinyin: 'cún', level: 4, gloss: { en: 'to deposit; to save; to store', id: 'menabung; menyimpan' } },
+  取: { hanzi: '取', pinyin: 'qǔ', level: 4, gloss: { en: 'to take out; to withdraw; to collect', id: 'mengambil; menarik (uang)' } },
+  办理: { hanzi: '办理', pinyin: 'bànlǐ', level: 4, gloss: { en: 'to handle; to apply for (a card, a service)', id: 'mengurus; membuat (kartu, layanan)' } },
+  顺序: { hanzi: '顺序', pinyin: 'shùnxù', level: 4, gloss: { en: 'order; sequence', id: 'urutan' } },
+  表格: { hanzi: '表格', pinyin: 'biǎogé', level: 4, gloss: { en: 'form (to fill in); table', id: 'formulir; tabel' } },
+  表: { hanzi: '表', pinyin: 'biǎo', level: 4, gloss: { en: 'form; table; watch; meter', id: 'formulir; tabel; jam tangan; meteran' } },
+  证明: { hanzi: '证明', pinyin: 'zhèngmíng', level: 4, gloss: { en: 'to prove; proof; certificate', id: 'membuktikan; bukti; surat keterangan' } },
+  会员: { hanzi: '会员', pinyin: 'huìyuán', level: 4, gloss: { en: 'member', id: 'anggota; member' } },
+  费: { hanzi: '费', pinyin: 'fèi', level: 4, gloss: { en: 'fee; charge (电费 electricity bill)', id: 'biaya (电费 tagihan listrik)' } },
+  费用: { hanzi: '费用', pinyin: 'fèiyòng', level: 4, gloss: { en: 'cost; expenses', id: 'biaya; ongkos' } },
+  寄: { hanzi: '寄', pinyin: 'jì', level: 4, gloss: { en: 'to send by post', id: 'mengirim (lewat pos)' } },
+  数: { hanzi: '数', pinyin: 'shǔ', level: 4, gloss: { en: 'to count', id: 'menghitung' } },
+  数量: { hanzi: '数量', pinyin: 'shùliàng', level: 4, gloss: { en: 'quantity; amount', id: 'jumlah' } },
+  算: { hanzi: '算', pinyin: 'suàn', level: 4, gloss: { en: 'to calculate; to work out', id: 'menghitung; menjumlahkan' } },
+  说明: { hanzi: '说明', pinyin: 'shuōmíng', level: 4, gloss: { en: 'to explain; explanation', id: 'menjelaskan; penjelasan' } },
+  说明书: { hanzi: '说明书', pinyin: 'shuōmíngshū', level: 4, gloss: { en: 'instruction manual', id: 'buku petunjuk' } },
+  通知: { hanzi: '通知', pinyin: 'tōngzhī', level: 4, gloss: { en: 'notice; to notify', id: 'pemberitahuan; memberi tahu' } },
+  师傅: { hanzi: '师傅', pinyin: 'shīfu', level: 4, gloss: { en: 'master worker; (polite form of address for a skilled worker or driver)', id: 'tukang; pak (sapaan sopan untuk tukang atau sopir)' } },
+  上门: { hanzi: '上门', pinyin: 'shàngmén', level: 4, gloss: { en: 'to come to the door; home visit', id: 'datang ke rumah' } },
+  麻烦: { hanzi: '麻烦', pinyin: 'máfan', level: 4, gloss: { en: 'to trouble (someone); troublesome', id: 'merepotkan; repot' } },
+  打扰: { hanzi: '打扰', pinyin: 'dǎrǎo', level: 4, gloss: { en: 'to disturb; excuse me (for interrupting)', id: 'mengganggu; permisi' } },
+  不必: { hanzi: '不必', pinyin: 'búbì', level: 4, gloss: { en: 'need not; no need to', id: 'tidak perlu' } },
+  收入: { hanzi: '收入', pinyin: 'shōurù', level: 4, gloss: { en: 'income', id: 'penghasilan' } },
+  省: { hanzi: '省', pinyin: 'shěng', level: 4, gloss: { en: 'to save (money, time); province', id: 'menghemat; provinsi' } },
+  剩: { hanzi: '剩', pinyin: 'shèng', level: 4, gloss: { en: 'to be left over; to remain', id: 'tersisa' } },
+  回信: { hanzi: '回信', pinyin: 'huíxìn', level: 4, gloss: { en: 'to write back; reply letter', id: 'membalas surat; surat balasan' } },
+} as const satisfies Record<string, WordEntry>;
