@@ -7,7 +7,10 @@ export { ShareOutcome } from './share.shared';
  * otherwise copies the message to the clipboard so it can be pasted anywhere.
  */
 export async function shareText(message: string): Promise<ShareOutcome> {
-  const text = `${message}\n${SHARE_URL}`;
+  // Share the address the friend opened the app on, so a link from the
+  // heygulu.com mirror stays on it instead of pointing at pages.dev.
+  const origin = location.protocol.startsWith('http') ? location.origin : SHARE_URL;
+  const text = `${message}\n${origin}`;
   try {
     if (typeof navigator.share === 'function') {
       await navigator.share({ text });
