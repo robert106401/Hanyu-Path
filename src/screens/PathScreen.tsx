@@ -9,9 +9,7 @@ import { Text } from '../components/Text';
 import { Chip, Coin, Flame, Press3D, SpeechBubble } from '../components/ui';
 import { COURSE, unitNumber } from '../content/course';
 import { Locale, type Gloss, type HskLevel, type Lesson, type Unit } from '../content/types';
-import { MockExamCard } from '../exam/MockExamCard';
-import { hasExams } from '../exam/papers';
-import type { ExamPaper } from '../exam/types';
+import { themeOf } from '../components/levelTheme';
 import { LOCALE_LABELS, t } from '../i18n';
 import type { Progress } from '../state/progress';
 import { COLORS, FONT } from '../theme';
@@ -52,15 +50,6 @@ type UnitLook = {
   decor: { kind: Decor; row: number; side: Side } | null;
 };
 
-/** LevelTheme colours one HSK level's tab, cover and unit banners so levels feel like separate stages. */
-type LevelTheme = { bg: string; edge: string; soft: string };
-const LEVEL_THEMES: readonly LevelTheme[] = [
-  { bg: COLORS.red, edge: COLORS.redEdge, soft: '#FFE3DC' },
-  { bg: COLORS.jade, edge: COLORS.jadeEdge, soft: '#DFF7E8' },
-  { bg: COLORS.sky, edge: COLORS.skyEdge, soft: '#E2F2FD' },
-  { bg: '#8B5CF6', edge: '#6D3FD4', soft: '#EEE6FF' },
-];
-const themeOf = (level: HskLevel) => LEVEL_THEMES[(level - 1) % LEVEL_THEMES.length];
 
 /** LEVEL_NAMES describes each HSK level in the learner's language. */
 const LEVEL_NAMES: Record<number, Gloss> = {
@@ -72,9 +61,6 @@ const LEVEL_NAMES: Record<number, Gloss> = {
 
 /** LEVEL_COPY holds the home screen's level wording. */
 const LEVEL_COPY = {
-  units: { en: 'units done', id: 'unit selesai' },
-  jumpTitle: { en: 'Already know this level?', id: 'Sudah menguasai level ini?' },
-  jumpSoon: { en: 'Placement test · coming soon', id: 'Tes penempatan · segera hadir' },
   nextLevel: { en: 'Next level', id: 'Level berikutnya' },
 } satisfies Record<string, Gloss>;
 
@@ -128,7 +114,6 @@ type Props = {
   progress: Progress;
   onLocale: (locale: Locale) => void;
   onStart: (lesson: Lesson) => void;
-  onExam: (paper: ExamPaper) => void;
 };
 
 /** PathScreen is the home screen: streak and XP, then each unit's winding lesson path. */
@@ -193,7 +178,7 @@ export function PathScreen(props: Props) {
       <LevelTabs
         selected={level}
         reached={currentLevel}
-        completedLevels={LEVELS.filter((lv) => COURSE.filter((u) => u.level === lv).every((u) => u.lessons.every((l) => completed.includes(l.id))))}
+        unitsDone={(lv) => COURSE.filter((u) => u.level === lv && u.lessons.every((l) => completed.includes(l.id))).length}
         onSelect={setLevel}
       />
 
@@ -203,13 +188,6 @@ export function PathScreen(props: Props) {
         contentContainerStyle={styles.scroll}
         onLayout={(e) => centreCurrentStop({ viewport: e.nativeEvent.layout.height })}
       >
-        <LevelCover
-          level={level}
-          locale={locale}
-          unitsDone={COURSE.filter((u) => u.level === level && u.lessons.every((l) => completed.includes(l.id))).length}
-          unitCount={COURSE.filter((u) => u.level === level).length}
-          ahead={level > currentLevel}
-        />
         {COURSE.map((unit, ui) => {
           if (unit.level !== level) return null;
           const done = unit.lessons.filter((l) => completed.includes(l.id)).length;
@@ -287,9 +265,6 @@ export function PathScreen(props: Props) {
                   </View>
                 )}
               </View>
-              {unit.level !== COURSE[ui + 1]?.level && hasExams(unit.level) && (
-                <MockExamCard level={unit.level} locale={locale} onOpen={props.onExam} />
-              )}
             </View>
           );
         })}
@@ -301,11 +276,14 @@ export function PathScreen(props: Props) {
   );
 }
 
-/** LevelTabs switches the home path between HSK levels; levels not reached yet show a lock. */
+/**
+ * LevelTabs switches the home path between HSK levels. Each tab carries the level's unit
+ * progress as a thin bar and count; levels not reached yet show a lock, finished ones a tick.
+ */
 function LevelTabs(props: {
   selected: HskLevel;
   reached: HskLevel;
-  completedLevels: readonly HskLevel[];
+  unitsDone: (level: HskLevel) => number;
   onSelect: (level: HskLevel) => void;
 }) {
   return (
@@ -314,49 +292,36 @@ function LevelTabs(props: {
         const on = lv === props.selected;
         const theme = themeOf(lv);
         const locked = lv > props.reached;
+        const total = COURSE.filter((u) => u.level === lv).length;
+        const done = props.unitsDone(lv);
+        const ink = on ? '#fff' : locked ? COLORS.lockedEdge : theme.edge;
         return (
           <Pressable
             key={lv}
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
             accessibilityLabel={`HSK ${lv}`}
+            accessibilityHint={`${done} / ${total}`}
             onPress={() => props.onSelect(lv)}
             style={[
               styles.levelTab,
               { borderColor: on ? theme.edge : COLORS.line, backgroundColor: on ? theme.bg : COLORS.card },
             ]}
           >
-            <Text style={[styles.levelTabText, { color: on ? '#fff' : locked ? COLORS.lockedEdge : theme.edge }]}>HSK {lv}</Text>
-            {locked && <LockIcon color={on ? '#fff' : COLORS.lockedEdge} />}
-            {props.completedLevels.includes(lv) && <CheckIcon color={on ? '#fff' : theme.edge} />}
+            <View style={styles.levelTabHead}>
+              <Text numberOfLines={1} style={[styles.levelTabText, { color: ink }]}>HSK {lv}</Text>
+              {locked && <LockIcon color={ink} />}
+              {done === total && <CheckIcon color={ink} />}
+            </View>
+            <View style={[styles.levelTabTrack, { backgroundColor: on ? '#ffffff55' : COLORS.line }]}>
+              <View style={[styles.levelTabFill, { width: `${(done / total) * 100}%`, backgroundColor: on ? '#fff' : theme.bg }]} />
+            </View>
+            <Text style={[styles.levelTabCount, { color: on ? '#fff' : COLORS.muted }]}>
+              {done}/{total}
+            </Text>
           </Pressable>
         );
       })}
-    </View>
-  );
-}
-
-/** LevelCover heads a level's path with its name, unit progress and, for levels ahead, the placement-test entry. */
-function LevelCover(props: { level: HskLevel; locale: Locale; unitsDone: number; unitCount: number; ahead: boolean }) {
-  const theme = themeOf(props.level);
-  return (
-    <View style={[styles.cover, { backgroundColor: theme.soft, borderColor: theme.bg }]}>
-      <View style={styles.coverHead}>
-        <Text style={[styles.coverLevel, { color: theme.edge }]}>HSK {props.level}</Text>
-        <Text style={[styles.coverName, { color: theme.edge }]}>{LEVEL_NAMES[props.level]?.[props.locale]}</Text>
-      </View>
-      <View style={styles.coverTrack}>
-        <View style={[styles.coverFill, { backgroundColor: theme.bg, width: `${(props.unitsDone / props.unitCount) * 100}%` }]} />
-      </View>
-      <Text style={styles.coverCount}>
-        {props.unitsDone} / {props.unitCount} {LEVEL_COPY.units[props.locale]}
-      </Text>
-      {props.ahead && (
-        <View style={styles.jump}>
-          <Text style={styles.jumpTitle}>{LEVEL_COPY.jumpTitle[props.locale]}</Text>
-          <Text style={styles.jumpSoon}>{LEVEL_COPY.jumpSoon[props.locale]}</Text>
-        </View>
-      )}
     </View>
   );
 }
@@ -379,7 +344,7 @@ function NextLevel(props: { level: HskLevel; locale: Locale; onSelect: (level: H
 
 function LockIcon(props: { color: string }) {
   return (
-    <Svg width={14} height={14} viewBox="0 0 24 24">
+    <Svg width={12} height={12} viewBox="0 0 24 24">
       <Path d="M7 10V7a5 5 0 0 1 10 0v3" stroke={props.color} strokeWidth={3} fill="none" />
       <Path d="M5 10h14v11H5z" fill={props.color} />
     </Svg>
@@ -388,7 +353,7 @@ function LockIcon(props: { color: string }) {
 
 function CheckIcon(props: { color: string }) {
   return (
-    <Svg width={14} height={14} viewBox="0 0 24 24">
+    <Svg width={12} height={12} viewBox="0 0 24 24">
       <Path d="M5 12.5l4.5 4.5L19 7.5" stroke={props.color} strokeWidth={3.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </Svg>
   );
@@ -531,26 +496,20 @@ const styles = StyleSheet.create({
   },
   levelTab: {
     flex: 1,
-    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: 4,
-    paddingVertical: 8,
+    gap: 3,
+    paddingTop: 6,
+    paddingBottom: 4,
+    paddingHorizontal: 4,
     borderRadius: 12,
     borderWidth: 2,
     borderBottomWidth: 4,
   },
+  levelTabHead: { flexDirection: 'row', alignItems: 'center', gap: 3 },
   levelTabText: { fontSize: 14, fontWeight: '900' },
-  cover: { borderRadius: 22, borderWidth: 2, padding: 16, marginBottom: 16, gap: 6 },
-  coverHead: { flexDirection: 'row', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' },
-  coverLevel: { fontSize: 28, fontWeight: '900' },
-  coverName: { fontSize: 16, fontWeight: '800' },
-  coverTrack: { height: 10, borderRadius: 5, backgroundColor: '#ffffffaa', overflow: 'hidden' },
-  coverFill: { height: '100%', borderRadius: 5 },
-  coverCount: { fontSize: 13, fontWeight: '800', color: COLORS.muted },
-  jump: { marginTop: 6, paddingTop: 10, borderTopWidth: 2, borderTopColor: '#ffffffcc', gap: 2 },
-  jumpTitle: { fontSize: 15, fontWeight: '900', color: COLORS.ink },
-  jumpSoon: { fontSize: 13, fontWeight: '700', color: COLORS.muted },
+  levelTabTrack: { alignSelf: 'stretch', height: 5, borderRadius: 3, overflow: 'hidden' },
+  levelTabFill: { height: '100%', borderRadius: 3 },
+  levelTabCount: { fontSize: 10, fontWeight: '800' },
   flexShrink: { flexShrink: 1 },
   banner: {
     backgroundColor: COLORS.red,

@@ -10,6 +10,7 @@ import type { ExamPaper } from './src/exam/types';
 import { AccountScreen } from './src/screens/AccountScreen';
 import { CelebrationScreen, playMomentSound } from './src/screens/CelebrationScreen';
 import { ExamScreen } from './src/screens/ExamScreen';
+import { ExamsScreen } from './src/screens/ExamsScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
 import { PathScreen } from './src/screens/PathScreen';
 import { SessionMode, SessionScreen, type SessionResult } from './src/screens/SessionScreen';
@@ -157,8 +158,9 @@ function Main() {
         key={`${route.paper.id}-${route.attempt}`}
         paper={route.paper}
         locale={progress.locale}
-        onExit={() => setRoute({ screen: 'home', tab: Tab.Learn })}
+        onExit={() => setRoute({ screen: 'home', tab: Tab.Exams })}
         onRetry={() => setRoute({ screen: 'exam', paper: route.paper, attempt: Date.now() })}
+        onHandedIn={(attempt) => apply({ type: 'examFinished', paperId: route.paper.id, attempt })}
       />
     );
   }
@@ -191,7 +193,6 @@ function Main() {
             progress={progress}
             onLocale={(locale) => apply({ type: 'localeChanged', locale })}
             onStart={(lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() })}
-            onExam={(paper) => setRoute({ screen: 'exam', paper, attempt: Date.now() })}
           />
         )}
         {tab === Tab.Words && (
@@ -210,6 +211,13 @@ function Main() {
               const items = keys.flatMap((k) => findItem(k)?.item ?? []);
               setRoute({ screen: 'review', items, attempt: Date.now() });
             }}
+          />
+        )}
+        {tab === Tab.Exams && (
+          <ExamsScreen
+            locale={progress.locale}
+            exams={progress.exams}
+            onStart={(paper) => setRoute({ screen: 'exam', paper, attempt: Date.now() })}
           />
         )}
         {tab === Tab.Me && <AccountScreen progress={progress} />}

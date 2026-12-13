@@ -16,7 +16,15 @@ export type Progress = {
   /** deck holds the FSRS memory card of every learned word. */
   deck: Deck;
   feats: Feats;
+  /** exams holds every handed-in mock paper, by paper id, oldest first. */
+  exams: Readonly<Record<string, readonly ExamAttempt[]>>;
 };
+
+/** ExamAttempt is one handed-in mock paper: when, the points per section and the total out of max. */
+export type ExamAttempt = { at: string; points: readonly number[]; total: number; max: number };
+
+/** EXAM_HISTORY caps how many attempts are kept per paper. */
+const EXAM_HISTORY = 20;
 
 /**
  * Feats keeps the achievement records that cannot be worked out from the rest
@@ -48,7 +56,8 @@ export type ProgressAction =
   | { type: 'wordsReviewed'; results: readonly { word: string; remembered: boolean }[]; xp: number; today: string; now: Date }
   | { type: 'reviewFinished'; mastered: readonly string[]; xp: number; today: string; now: Date }
   | { type: 'mistakeRecorded'; key: string; today: string }
-  | { type: 'localeChanged'; locale: Locale };
+  | { type: 'localeChanged'; locale: Locale }
+  | { type: 'examFinished'; paperId: string; attempt: ExamAttempt };
 
 const STORAGE_KEY = 'hanyu.progress.v1';
 
@@ -62,6 +71,7 @@ const INITIAL: Progress = {
   mistakes: {},
   deck: {},
   feats: NO_FEATS,
+  exams: {},
 };
 
 /** localDay returns the learner's local calendar day as YYYY-MM-DD. */
@@ -88,6 +98,10 @@ function applyAction(state: Progress, action: ProgressAction): Progress {
   switch (action.type) {
     case 'localeChanged':
       return { ...state, locale: action.locale };
+    case 'examFinished': {
+      const attempts = [...(state.exams[action.paperId] ?? []), action.attempt].slice(-EXAM_HISTORY);
+      return { ...state, exams: { ...state.exams, [action.paperId]: attempts } };
+    }
     case 'mistakeRecorded': {
       const count = (state.mistakes[action.key]?.count ?? 0) + 1;
       return { ...state, mistakes: { ...state.mistakes, [action.key]: { count, lastDay: action.today } } };
@@ -144,6 +158,20 @@ function parseFeats(raw: unknown, p: Progress): Progress {
   return { ...p, feats };
 }
 
+const isAttempt = (v: unknown): v is ExamAttempt => {
+  if (!v || typeof v !== 'object') return false;
+  const a: Partial<Record<keyof ExamAttempt, unknown>> = v;
+  return typeof a.at === 'string' && typeof a.total === 'number' && typeof a.max === 'number' && Array.isArray(a.points);
+};
+
+/** parseExams reads stored mock-exam attempts, dropping malformed ones. */
+function parseExams(raw: unknown): Progress['exams'] {
+  if (!raw || typeof raw !== 'object') return {};
+  return Object.fromEntries(
+    Object.entries(raw).flatMap(([id, list]) => (Array.isArray(list) ? [[id, list.filter(isAttempt)]] : [])),
+  );
+}
+
 /** parseProgress reads stored progress JSON, dropping anything malformed; it is shared by device and cloud storage. */
 export function parseProgress(raw: string | null): Progress {
   if (!raw) return INITIAL;
@@ -157,6 +185,7 @@ export function parseProgress(raw: string | null): Progress {
       mistakes: data.mistakes && typeof data.mistakes === 'object' ? data.mistakes : {},
       deck: data.deck && typeof data.deck === 'object' ? data.deck : {},
       feats: NO_FEATS,
+      exams: parseExams(data.exams),
     };
     return parseFeats(data.feats, base);
   } catch {
@@ -233,6 +262,12 @@ export function mergeProgress(device: Progress, cloud: Progress): Progress {
     lessonMs: { ...cloud.feats.lessonMs, ...device.feats.lessonMs },
   };
 
+  const exams: Record<string, readonly ExamAttempt[]> = { ...cloud.exams };
+  for (const [id, mine] of Object.entries(device.exams)) {
+    const seen = new Map([...(exams[id] ?? []), ...mine].map((a) => [a.at, a]));
+    exams[id] = [...seen.values()].sort((a, b) => a.at.localeCompare(b.at)).slice(-EXAM_HISTORY);
+  }
+
   return {
     locale: device.locale,
     xp: Math.max(device.xp, cloud.xp),
@@ -241,5 +276,6 @@ export function mergeProgress(device: Progress, cloud: Progress): Progress {
     mistakes,
     deck,
     feats,
+    exams,
   };
 }

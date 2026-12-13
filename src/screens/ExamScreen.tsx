@@ -6,6 +6,7 @@ import type { Locale } from '../content/types';
 import { stopChinese } from '../audio';
 import { PartMode, PartView } from '../exam/ExamParts';
 import { partSize, paperQuestions, scorePaper, type Response } from '../exam/paper';
+import type { ExamAttempt } from '../state/progress';
 import { playRecording, recordingOf, type Recording } from '../exam/recording';
 import { EXAM_SPECS } from '../exam/spec';
 import { et, SECTION_NAMES } from '../exam/strings';
@@ -75,7 +76,14 @@ function examReducer(paper: ExamPaper) {
   };
 }
 
-type Props = { paper: ExamPaper; locale: Locale; onExit: () => void; onRetry: () => void };
+type Props = {
+  paper: ExamPaper;
+  locale: Locale;
+  onExit: () => void;
+  onRetry: () => void;
+  /** onHandedIn records the attempt when the learner leaves the score report. */
+  onHandedIn: (attempt: ExamAttempt) => void;
+};
 
 /**
  * ExamScreen runs one mock paper like the real test: the listening recording
@@ -152,7 +160,7 @@ export function ExamScreen(props: Props) {
       </View>
     );
 
-  if (stage.step === 'report') return <Report paper={paper} title={title} state={state} locale={locale} onExit={() => leave(props.onExit)} onRetry={() => leave(props.onRetry)} />;
+  if (stage.step === 'report') return <Report paper={paper} title={title} state={state} locale={locale} onExit={(a) => leave(() => { props.onHandedIn(a); props.onExit(); })} onRetry={(a) => leave(() => { props.onHandedIn(a); props.onRetry(); })} />;
 
   const section = paper.sections[stage.section];
   const firstOf = (part: number) => paperQuestions(paper).find((q) => q.section === stage.section && q.part === part && q.no > 0)?.no ?? 1;
@@ -252,11 +260,24 @@ function clockText(ms: number): string {
 }
 
 /** Report shows the estimated score per section and every part with answers marked and transcripts. */
-function Report(props: { paper: ExamPaper; title: string; state: State; locale: Locale; onExit: () => void; onRetry: () => void }) {
+function Report(props: {
+  paper: ExamPaper;
+  title: string;
+  state: State;
+  locale: Locale;
+  onExit: (attempt: ExamAttempt) => void;
+  onRetry: (attempt: ExamAttempt) => void;
+}) {
   const { paper, locale, state } = props;
   const scores = scorePaper(paper, state.responses);
   const points = scores.map((s) => Math.round((s.correct / s.total) * 100));
   const firsts = paperQuestions(paper).filter((q) => q.no > 0);
+  const attempt = (): ExamAttempt => ({
+    at: new Date().toISOString(),
+    points,
+    total: points.reduce((a, b) => a + b, 0),
+    max: scores.length * 100,
+  });
   return (
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={styles.body}>
@@ -302,10 +323,10 @@ function Report(props: { paper: ExamPaper; title: string; state: State; locale: 
       </ScrollView>
       <View style={styles.footerRow}>
         <View style={styles.flex}>
-          <Button label={et(locale, 'tryAgain')} tone={ButtonTone.Quiet} onPress={props.onRetry} />
+          <Button label={et(locale, 'tryAgain')} tone={ButtonTone.Quiet} onPress={() => props.onRetry(attempt())} />
         </View>
         <View style={styles.flex}>
-          <Button label={et(locale, 'done')} onPress={props.onExit} />
+          <Button label={et(locale, 'done')} onPress={() => props.onExit(attempt())} />
         </View>
       </View>
     </View>

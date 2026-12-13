@@ -3,6 +3,12 @@ import { PartKind, SectionKind } from './types';
 
 const STRINGS = {
   mockExams: { en: 'Mock exams', id: 'Simulasi ujian' },
+  tabExams: { en: 'Exams', id: 'Ujian' },
+  best: { en: 'Best', id: 'Terbaik' },
+  attempts: { en: 'attempts', id: 'kali' },
+  notTaken: { en: 'Not taken yet', id: 'Belum dicoba' },
+  startPaper: { en: 'Start', id: 'Mulai' },
+  comingSoon: { en: 'Mock papers coming soon', id: 'Simulasi segera hadir' },
   mockExamsHint: {
     en: 'Full papers in the new HSK format (2026): same parts, question counts and times as the real test.',
     id: 'Soal lengkap format HSK baru (2026): bagian, jumlah soal, dan waktu sama dengan ujian asli.',
