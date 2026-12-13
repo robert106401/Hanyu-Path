@@ -90,6 +90,10 @@ const STRINGS = {
     en: 'Speaking practice needs a microphone, which is not available here. You can skip this one.',
     id: 'Latihan berbicara perlu mikrofon, yang tidak tersedia di sini. Kamu bisa melewati soal ini.',
   },
+  openInBrowser: {
+    en: 'Speaking practice does not work inside {app}. Tap the ··· menu and choose "Open in browser", or skip this one.',
+    id: 'Latihan berbicara tidak berfungsi di dalam {app}. Ketuk menu ··· lalu pilih "Buka di browser", atau lewati soal ini.',
+  },
   tapToHear: { en: 'Tap to hear', id: 'Ketuk untuk mendengar' },
 } as const satisfies Record<string, Gloss>;
 

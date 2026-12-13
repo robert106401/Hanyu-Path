@@ -9,11 +9,15 @@ import { PASS_SCORE, pronunciationScore } from '../content/pronunciation';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import { Character, type Locale, type Sentence } from '../content/types';
 import { t } from '../i18n';
+import { inAppBrowserName } from '../inAppBrowser';
 import { getRecognizer } from '../speech';
 import { COLORS, FONT } from '../theme';
 
 /** Created once per page; null where the device has no speech recognition at all. */
 const recognizer = getRecognizer();
+
+/** Set when the page is shown inside a chat app's browser, where the microphone is blocked. */
+const hostApp = inAppBrowserName();
 
 /** MAX_TRIES is how many attempts a learner gets before the exercise moves on without a penalty. */
 const MAX_TRIES = 3;
@@ -60,7 +64,7 @@ export function SpeakExercise(props: Props) {
 
   const listening = state.kind === 'listening';
   const last = state.kind === 'idle' ? state.last : null;
-  const unavailable = !recognizer || state.kind === 'failed';
+  const unavailable = !recognizer || hostApp !== null || state.kind === 'failed';
   const outOfTries = state.tries >= MAX_TRIES && !listening;
 
   return (
@@ -120,7 +124,11 @@ export function SpeakExercise(props: Props) {
             </View>
           </View>
         )}
-        {unavailable && <Text style={styles.note}>{t(locale, 'micUnavailable')}</Text>}
+        {unavailable && (
+          <Text style={styles.note}>
+            {hostApp ? t(locale, 'openInBrowser').replace('{app}', hostApp) : t(locale, 'micUnavailable')}
+          </Text>
+        )}
       </View>
     </ExerciseLayout>
   );

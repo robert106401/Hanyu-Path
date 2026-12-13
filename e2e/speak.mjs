@@ -38,6 +38,7 @@ await p.evaluateOnNewDocument((mode) => {
     stop() {}
   };
 }, mode);
+if (process.argv[4]) await p.setUserAgent(process.argv[4]);
 await p.goto('file:///home/claude/hanyu-preview.html');
 
 await new Promise(r => setTimeout(r, 1200));
@@ -74,6 +75,7 @@ for (const [li, lesson] of lessons.entries()) {
     if (s.kind === 'skipSpeak') {
       await p.evaluate((t) => { window.__target = t; }, s.target);
       const tries = mode === 'wrong' ? 3 : 1;
+      if (process.argv[4]) { await p.screenshot({ path: 'speak-inapp.png' }); await b.close(); process.exit(0); }
       for (let i = 0; i < tries; i++) { await click('Tap to speak'); await sleep(700); await p.screenshot({ path: `speak-${mode}-listening.png` }); await sleep(900); await p.screenshot({ path: `speak-${mode}-result${i}.png` }); }
       console.log(mode, 'lang', await p.evaluate(() => window.__lang), (await p.evaluate(() => document.body.innerText)).replace(/\n/g, ' | ').slice(0, 400));
       await b.close(); process.exit(0);

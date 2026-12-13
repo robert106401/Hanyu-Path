@@ -120,7 +120,6 @@ export function SessionScreen(props: Props) {
           correct={phase.correct}
           combo={session.combo}
           praise={PRAISE[session.position % PRAISE.length]}
-          item={item}
           locale={locale}
           onContinue={() => dispatch({ type: 'advanced' })}
         />
@@ -131,20 +130,12 @@ export function SessionScreen(props: Props) {
 
 /**
  * Feedback is the result sheet that slides up after each answer: a verdict
- * with the mascot's reaction, a streak of correct answers, and the correct
- * answer with audio so every answer, right or wrong, teaches something.
+ * with the mascot's reaction and a streak of correct answers. It carries
+ * no answer text: the question above already highlights the right option.
  */
-function Feedback(props: {
-  correct: boolean;
-  combo: number;
-  praise: StringKey;
-  item: SessionItem;
-  locale: Locale;
-  onContinue: () => void;
-}) {
+function Feedback(props: { correct: boolean; combo: number; praise: StringKey; locale: Locale; onContinue: () => void }) {
   const { correct, locale } = props;
   const compact = useCompact();
-  const answer = answerOf(props.item.exercise);
   const tone = correct
     ? { bg: COLORS.jadeSoft, main: COLORS.jade, ink: COLORS.jadeEdge }
     : { bg: COLORS.badSoft, main: COLORS.bad, ink: COLORS.badEdge };
@@ -173,7 +164,6 @@ function Feedback(props: {
               </Text>
             </Animated.View>
           )}
-          {!correct && <Text style={[styles.answerLabel, { color: tone.ink }]}>{t(locale, 'correctAnswer')}</Text>}
         </View>
         {!compact && (
           <Animated.View entering={ZoomIn.delay(160).springify()} style={styles.reaction}>
@@ -181,11 +171,6 @@ function Feedback(props: {
           </Animated.View>
         )}
       </View>
-      {answer && (
-        <Animated.View entering={FadeInDown.delay(120).duration(220)}>
-          <AnswerCard answer={answer} locale={locale} tint={tone.main} compact={compact} audio={false} />
-        </Animated.View>
-      )}
       <Button label={t(locale, 'continue')} tone={correct ? ButtonTone.Good : ButtonTone.Bad} onPress={props.onContinue} />
     </Animated.View>
   );
@@ -377,7 +362,6 @@ const styles = StyleSheet.create({
   badge: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
   verdictText: { flex: 1, gap: 2 },
   verdict: { fontSize: 24, fontWeight: '900' },
-  answerLabel: { fontSize: 14, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.5 },
   combo: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   comboText: { fontSize: 15, fontWeight: '900', color: COLORS.flame },
   reaction: { marginVertical: -12 },
