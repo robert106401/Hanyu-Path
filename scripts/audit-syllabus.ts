@@ -3,7 +3,7 @@
 // words taught twice, level crossing, coverage of every word and sense of each level the
 // course reaches (1–4), syllabus-unlisted compounds, untaught vocabulary entries, numbered
 // grammar cards (number must belong to the card's level), grammar-point coverage per level,
-// and level-2 的-phrases (……是我的。) inside HSK 1 units.
+// level-4 and level-5+ grammar shapes below the unit's level, and level-2 的-phrases (……是我的。) inside HSK 1 units.
 import { readFileSync } from 'node:fs';
 import { COURSE } from '../src/content/course';
 import { WORDS, getWord, type WordId } from '../src/content/words';
@@ -19,12 +19,13 @@ for (const lv of [3, 4]) {
   for (const id of Object.values(plan.senses ?? {}).flat()) plannedSenses.set(id, lv);
 }
 
-// Grammar point numbers per level, read from the syllabus tables (一级 1–70 … 四级 245–339).
-const LEVEL_NAME: Record<string, number> = { 一级: 1, 二级: 2, 三级: 3, 四级: 4 };
+// Grammar point numbers per level, read from the syllabus tables (一级 1–70 … 四级 245–339, 五级 340 … 七-九级 593).
+const LEVEL_NAME: Record<string, number> = { 一级: 1, 二级: 2, 三级: 3, 四级: 4, 五级: 5, 六级: 6, '七-九级': 7 };
 const grammarLevel = new Map<number, number>();
 for (const [file, fixed] of [
   ['data/hsk-grammar-2025.md', 0],
   ['data/hsk-grammar-2025-level4.md', 4],
+  ['data/hsk-grammar-2025-level5-9.md', 0],
 ] as const) {
   let lv = fixed;
   for (const line of readFileSync(file, 'utf8').split('\n')) {
@@ -168,6 +169,36 @@ for (const u of COURSE) {
       }
     });
 }
+
+// Level-5+ points built from words the course allows (the word check already keeps out 假如, 哪怕, 反而 …).
+// 有着 is listed as a level-4 word, so 388 is not checked; 不A不B is also level-3 point 183.
+const ABOVE_4: [string, RegExp][] = [
+  ['382 动词+不得', /(去|吃|说|碰|动|看)不得/],
+  ['383/364 不得了', /不得了/],
+  ['385 动词/形容词+得+动词短语', /得(跳|哭|笑|走不|睡不|说不出|吃不下|不知道)/],
+  ['389 动词+有+宾语', /(写|挂|刻|印|贴)有/],
+  ['390 把+宾语+一+动词', /把[^，。？！]{1,4}一(关|拉|推|放|拍|扔)[，。！]/],
+  ['394 被/叫/让+宾语+给+动词', /[被叫让][^，。？！]{1,4}给(弄|拿|吃|喝|用|搬|打|偷|借)/],
+  ['408 不……不……（不尝不知道）', /不\S不(知道|行|安全|明白)/],
+  ['409 再……也……（再忙也）', /再(忙|累|贵|难|远|晚|冷|热|好|多|大|小)也/],
+  ['428 啦、嘛', /啦|嘛/],
+  ['434/435 算了、得了', /算了|(?<![吃记觉懂认])得了[。！，]/],
+  ['432 好不容易', /好不容易/],
+  ['525 得要命/要死', /得要命|得要死/],
+  ['526 X都不/没X', /(\S)都[不没]\1/],
+  ['530 别提多……了', /别提/],
+  ['573/575 别说……都、更不用说', /别说[^话]|更不用说/],
+  ['547 罢了、而已', /罢了|而已/],
+];
+say('## Level-5+ grammar shapes in HSK 1–4 units');
+for (const u of COURSE)
+  for (const l of u.lessons)
+    l.exercises.forEach((ex, i) => {
+      for (const t of tokenLists(ex)) {
+        const text = t.join('').replace(/_[a-z0-9]+/g, '');
+        for (const [point, re] of ABOVE_4) if (re.test(text)) say(`- ${u.id} ${l.id} #${i} (${point}): ${text}`);
+      }
+    });
 
 say('## Level-2 的-phrases (的 with no noun after it) in HSK 1 units');
 for (const u of COURSE) {
