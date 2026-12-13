@@ -80,6 +80,7 @@ import { HSK4_UNIT37 } from './hsk4-unit37';
 import { HSK4_UNIT38 } from './hsk4-unit38';
 import { HSK4_UNIT39 } from './hsk4-unit39';
 import type { Unit } from './types';
+import { HSK4_UNIT40 } from './hsk4-unit40';
 
 /**
  * COURSE is the ordered list of units on the learning path: every HSK 1 unit
@@ -170,6 +171,7 @@ export const COURSE: readonly Unit[] = [
   HSK4_UNIT37,
   HSK4_UNIT38,
   HSK4_UNIT39,
+  HSK4_UNIT40,
 ];
 
 /**
