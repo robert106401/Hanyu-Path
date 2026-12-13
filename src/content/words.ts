@@ -26,6 +26,7 @@ import { HSK2_U10_WORDS } from './vocab/hsk2-u10';
 import { HSK2_U11_WORDS } from './vocab/hsk2-u11';
 import { HSK2_U12_WORDS } from './vocab/hsk2-u12';
 import { HSK2_U13_WORDS } from './vocab/hsk2-u13';
+import { HSK3_U3_WORDS } from './vocab/hsk3-u3';
 import { HSK4_U25_WORDS } from './vocab/hsk4-u25';
 import { HSK3_U16_WORDS } from './vocab/hsk3-u16';
 import { HSK3_U17_WORDS } from './vocab/hsk3-u17';
@@ -72,6 +73,7 @@ export const WORDS = {
   ...HSK2_U11_WORDS,
   ...HSK2_U12_WORDS,
   ...HSK2_U13_WORDS,
+  ...HSK3_U3_WORDS,
   ...HSK4_U25_WORDS,
   ...HSK3_U16_WORDS,
   ...HSK3_U17_WORDS,
