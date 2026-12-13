@@ -5,9 +5,8 @@ const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ t
 /**
  * HSK3_UNIT16 follows Rina's flight to Beijing with 2025 level-1 and level-2
  * words and this unit's level-3 words only. Grammar: 〔三级 166〕马上、一直、刚、刚刚,
- * 〔三级 229〕重动句, 〔三级 170〕就4, 〔三级 160〕张. The plan also lists 先 (166)
- * and 才2/才3 (170) here, but 先 and 才 are taught in units 7 and 3, so their
- * cards wait for those units. Story: the plane is late, Li Ming picks Rina up,
+ * 〔三级 229〕重动句, 〔三级 170〕就4, 〔三级 160〕张, 〔三级 166〕先 and
+ * 〔三级 170〕才2/才3 (先 and 才 are taught in units 7 and 3). Story: the plane is late, Li Ming picks Rina up,
  * she stays in a guesthouse and takes photos at Tiananmen. All text is original.
  */
 export const HSK3_UNIT16: Unit = {
@@ -163,6 +162,21 @@ export const HSK3_UNIT16: Unit = {
             examples: [
               say(['我', '坐', '飞机', '坐', '了', '七', '个', '小时', '。'], 'I was on the plane for seven hours.', 'Saya naik pesawat selama tujuh jam.'),
               say(['李明', '等', '丽娜', '等', '了', '两', '个', '小时', '。'], 'Li Ming waited for Rina for two hours.', 'Li Ming menunggu Rina selama dua jam.'),
+            ],
+          },
+        },
+        {
+          kind: K.Grammar,
+          card: {
+            title: { en: '〔三级 166〕 先: first; ahead', id: '〔三级 166〕 先: dulu; lebih dulu' },
+            pattern: '先 + verb',
+            rule: {
+              en: '先 before a verb means doing it first, before something or someone else: 你先走吧 "you go ahead (I\'ll come later)". 李明先到了 "Li Ming got there first".',
+              id: '先 sebelum kata kerja berarti melakukannya lebih dulu: 你先走吧 "kamu pergi dulu saja (saya menyusul)". 李明先到了 "Li Ming tiba lebih dulu".',
+            },
+            examples: [
+              say(['李明', '先', '到', '了', '机场', '。'], 'Li Ming got to the airport first.', 'Li Ming tiba di bandara lebih dulu.'),
+              say(['你', '先', '走', '吧', '，', '我', '马上', '来', '。'], "You go ahead; I'll be right there.", 'Kamu pergi dulu saja, saya segera datang.'),
             ],
           },
         },
@@ -388,6 +402,21 @@ export const HSK3_UNIT16: Unit = {
           },
         },
         {
+          kind: K.Grammar,
+          card: {
+            title: { en: '〔三级 170〕 才: later or less than expected', id: '〔三级 170〕 才: lebih lambat atau lebih sedikit dari dugaan' },
+            pattern: 'time + 才 + verb；才 + number',
+            rule: {
+              en: 'After a time, 才 means "not until; only then", so it feels late or slow: 十点才起飞 "didn\'t take off until ten". It is the opposite of 就 and has no 了 at the end. Before a number, 才 means "only", so the amount feels small: 才五百块 "only 500 kuai".',
+              id: 'Setelah waktu, 才 berarti "baru", jadi terasa lambat: 十点才起飞 "baru lepas landas jam sepuluh". Ini kebalikan 就 dan tidak memakai 了 di akhir. Sebelum bilangan, 才 berarti "hanya", jadi jumlahnya terasa sedikit: 才五百块 "hanya 500 kuai".',
+            },
+            examples: [
+              say(['飞机', '晚点', '了', '，', '晚上', '十', '点', '才', '起飞', '。'], "The plane was late; it didn't take off until ten at night.", 'Pesawatnya terlambat, baru lepas landas jam sepuluh malam.'),
+              say(['这', '个', '相机', '才', '五', '百', '块', '。'], 'This camera was only 500 kuai.', 'Kamera ini hanya 500 kuai.'),
+            ],
+          },
+        },
+        {
           kind: K.Build,
           sentence: say(['李明', '给', '丽娜', '照', '了', '一', '张', '照片', '。'], 'Li Ming took a photo of Rina.', 'Li Ming memotret Rina.'),
           distractors: ['相机', '个'],
@@ -429,6 +458,11 @@ export const HSK3_UNIT16: Unit = {
           kind: K.Build,
           sentence: say(['丽娜', '早上', '六', '点', '就', '起床', '了', '。'], 'Rina was up as early as six in the morning.', 'Rina sudah bangun jam enam pagi.'),
           distractors: ['一直', '吗'],
+        },
+        {
+          kind: K.Build,
+          sentence: say(['飞机', '晚上', '十', '点', '才', '起飞', '。'], "The plane didn't take off until ten at night.", 'Pesawatnya baru lepas landas jam sepuluh malam.'),
+          distractors: ['就', '吗'],
         },
         {
           kind: K.Respond,

@@ -27,13 +27,40 @@ import { HSK2_UNIT11 } from './hsk2-unit11';
 import { HSK2_UNIT12 } from './hsk2-unit12';
 import { HSK2_UNIT13 } from './hsk2-unit13';
 import { HSK3_UNIT1 } from './hsk3-unit1';
+import { HSK3_UNIT2 } from './hsk3-unit2';
+import { HSK3_UNIT3 } from './hsk3-unit3';
 import { HSK3_UNIT4 } from './hsk3-unit4';
+import { HSK3_UNIT5 } from './hsk3-unit5';
 import { HSK3_UNIT7 } from './hsk3-unit7';
+import { HSK3_UNIT8 } from './hsk3-unit8';
+import { HSK3_UNIT9 } from './hsk3-unit9';
 import { HSK3_UNIT10 } from './hsk3-unit10';
+import { HSK3_UNIT11 } from './hsk3-unit11';
+import { HSK3_UNIT12 } from './hsk3-unit12';
+import { HSK3_UNIT13 } from './hsk3-unit13';
+import { HSK3_UNIT14 } from './hsk3-unit14';
+import { HSK3_UNIT15 } from './hsk3-unit15';
 import { HSK3_UNIT16 } from './hsk3-unit16';
+import { HSK3_UNIT17 } from './hsk3-unit17';
+import { HSK3_UNIT18 } from './hsk3-unit18';
 import { HSK4_UNIT1 } from './hsk4-unit1';
+import { HSK4_UNIT2 } from './hsk4-unit2';
+import { HSK4_UNIT5 } from './hsk4-unit5';
 import { HSK4_UNIT13 } from './hsk4-unit13';
 import { HSK4_UNIT27 } from './hsk4-unit27';
+import { HSK4_UNIT14 } from './hsk4-unit14';
+import { HSK4_UNIT15 } from './hsk4-unit15';
+import { HSK4_UNIT21 } from './hsk4-unit21';
+import { HSK4_UNIT22 } from './hsk4-unit22';
+import { HSK4_UNIT25 } from './hsk4-unit25';
+import { HSK4_UNIT29 } from './hsk4-unit29';
+import { HSK4_UNIT30 } from './hsk4-unit30';
+import { HSK4_UNIT33 } from './hsk4-unit33';
+import { HSK4_UNIT34 } from './hsk4-unit34';
+import { HSK4_UNIT35 } from './hsk4-unit35';
+import { HSK4_UNIT37 } from './hsk4-unit37';
+import { HSK4_UNIT38 } from './hsk4-unit38';
+import { HSK4_UNIT39 } from './hsk4-unit39';
 import type { Unit } from './types';
 
 /**
@@ -72,14 +99,41 @@ export const COURSE: readonly Unit[] = [
   HSK2_UNIT13,
   // HSK 3 units go below, in unit order.
   HSK3_UNIT1,
+  HSK3_UNIT2,
+  HSK3_UNIT3,
   HSK3_UNIT4,
+  HSK3_UNIT5,
   HSK3_UNIT7,
+  HSK3_UNIT8,
+  HSK3_UNIT9,
   HSK3_UNIT10,
+  HSK3_UNIT11,
+  HSK3_UNIT12,
+  HSK3_UNIT13,
+  HSK3_UNIT14,
+  HSK3_UNIT15,
   HSK3_UNIT16,
+  HSK3_UNIT17,
+  HSK3_UNIT18,
   // HSK 4 units go below, in unit order.
   HSK4_UNIT1,
+  HSK4_UNIT2,
+  HSK4_UNIT5,
   HSK4_UNIT13,
   HSK4_UNIT27,
+  HSK4_UNIT14,
+  HSK4_UNIT15,
+  HSK4_UNIT21,
+  HSK4_UNIT22,
+  HSK4_UNIT25,
+  HSK4_UNIT29,
+  HSK4_UNIT30,
+  HSK4_UNIT33,
+  HSK4_UNIT34,
+  HSK4_UNIT35,
+  HSK4_UNIT37,
+  HSK4_UNIT38,
+  HSK4_UNIT39,
 ];
 
 /**

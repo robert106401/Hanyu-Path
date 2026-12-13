@@ -1,0 +1,31 @@
+import type { WordEntry } from '../types';
+
+/** HSK4_U22_WORDS is the vocabulary of HSK 4 unit 22 (mishaps & asking for help); every word is 2025 level 4. */
+export const HSK4_U22_WORDS = {
+  掉: { hanzi: '掉', pinyin: 'diào', level: 4, gloss: { en: 'to drop; to fall; to lose', id: 'jatuh; terjatuh; hilang' } },
+  弄: { hanzi: '弄', pinyin: 'nòng', level: 4, gloss: { en: 'to do; to make; to handle (弄丢 to lose)', id: 'membuat; mengerjakan (弄丢 menghilangkan)' } },
+  忽然: { hanzi: '忽然', pinyin: 'hūrán', level: 4, gloss: { en: 'suddenly', id: 'tiba-tiba' } },
+  原来: { hanzi: '原来', pinyin: 'yuánlái', level: 4, gloss: { en: 'so it turns out; original(ly)', id: 'ternyata; semula' } },
+  竟然: { hanzi: '竟然', pinyin: 'jìngrán', level: 4, gloss: { en: 'unexpectedly; actually (to one’s surprise)', id: 'ternyata; sampai-sampai (di luar dugaan)' } },
+  吃惊: { hanzi: '吃惊', pinyin: 'chījīng', level: 4, gloss: { en: 'to be surprised; shocked', id: 'terkejut; kaget' } },
+  警察: { hanzi: '警察', pinyin: 'jǐngchá', level: 4, gloss: { en: 'police; police officer', id: 'polisi' } },
+  喊: { hanzi: '喊', pinyin: 'hǎn', level: 4, gloss: { en: 'to shout; to call out', id: 'berteriak; memanggil' } },
+  冷静: { hanzi: '冷静', pinyin: 'lěngjìng', level: 4, gloss: { en: 'calm; to calm down', id: 'tenang; menenangkan diri' } },
+  情况: { hanzi: '情况', pinyin: 'qíngkuàng', level: 4, gloss: { en: 'situation; what happened', id: 'keadaan; situasi' } },
+  只好: { hanzi: '只好', pinyin: 'zhǐhǎo', level: 4, gloss: { en: 'have no choice but to', id: 'terpaksa' } },
+  也许: { hanzi: '也许', pinyin: 'yěxǔ', level: 4, gloss: { en: 'perhaps; maybe', id: 'mungkin' } },
+  恐怕: { hanzi: '恐怕', pinyin: 'kǒngpà', level: 4, gloss: { en: 'I am afraid (that); probably', id: 'jangan-jangan; khawatirnya' } },
+  怀疑: { hanzi: '怀疑', pinyin: 'huáiyí', level: 4, gloss: { en: 'to suspect; to doubt', id: 'mencurigai; meragukan' } },
+  无法: { hanzi: '无法', pinyin: 'wúfǎ', level: 4, gloss: { en: 'unable to; no way to', id: 'tidak bisa; tidak ada cara' } },
+  差点儿: { hanzi: '差点儿', pinyin: 'chàdiǎnr', level: 4, gloss: { en: 'almost; nearly', id: 'hampir' } },
+  却: { hanzi: '却', pinyin: 'què', level: 4, gloss: { en: 'but; yet (contrary to what you expect)', id: 'namun; malah' } },
+  可惜: { hanzi: '可惜', pinyin: 'kěxī', level: 4, gloss: { en: 'it is a pity; too bad', id: 'sayang sekali' } },
+  后悔: { hanzi: '后悔', pinyin: 'hòuhuǐ', level: 4, gloss: { en: 'to regret', id: 'menyesal' } },
+  巧: { hanzi: '巧', pinyin: 'qiǎo', level: 4, gloss: { en: 'what a coincidence; skilful', id: 'kebetulan; terampil' } },
+  破: { hanzi: '破', pinyin: 'pò', level: 4, gloss: { en: 'broken; torn; to break', id: 'rusak; sobek; memecahkan' } },
+  车速: { hanzi: '车速', pinyin: 'chēsù', level: 4, gloss: { en: 'speed of a vehicle', id: 'kecepatan kendaraan' } },
+  交警: { hanzi: '交警', pinyin: 'jiāojǐng', level: 4, gloss: { en: 'traffic police', id: 'polisi lalu lintas' } },
+  危险: { hanzi: '危险', pinyin: 'wēixiǎn', level: 4, gloss: { en: 'dangerous; danger', id: 'berbahaya; bahaya' } },
+  着火: { hanzi: '着火', pinyin: 'zháohuǒ', level: 4, gloss: { en: 'to catch fire', id: 'terbakar' } },
+  火: { hanzi: '火', pinyin: 'huǒ', level: 4, gloss: { en: 'fire', id: 'api' } },
+} as const satisfies Record<string, WordEntry>;
