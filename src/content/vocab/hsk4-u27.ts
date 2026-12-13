@@ -1,0 +1,37 @@
+import type { WordEntry } from '../types';
+
+/** HSK4_U27_WORDS is the vocabulary of HSK 4 unit 27 (finding a job); every word is 2025 level 4. */
+export const HSK4_U27_WORDS = {
+  招聘: { hanzi: '招聘', pinyin: 'zhāopìn', level: 4, gloss: { en: 'to recruit; to hire', id: 'merekrut' } },
+  打工: { hanzi: '打工', pinyin: 'dǎgōng', level: 4, gloss: { en: 'to work a part-time job', id: 'kerja sambilan' } },
+  单位: { hanzi: '单位', pinyin: 'dānwèi', level: 4, gloss: { en: 'workplace; employer', id: 'tempat kerja; instansi' } },
+  部门: { hanzi: '部门', pinyin: 'bùmén', level: 4, gloss: { en: 'department', id: 'bagian; departemen' } },
+  人员: { hanzi: '人员', pinyin: 'rényuán', level: 4, gloss: { en: 'staff; personnel', id: 'staf; personel' } },
+  条件: { hanzi: '条件', pinyin: 'tiáojiàn', level: 4, gloss: { en: 'requirement; condition', id: 'syarat; kondisi' } },
+  符合: { hanzi: '符合', pinyin: 'fúhé', level: 4, gloss: { en: 'to meet; to fit', id: 'memenuhi; sesuai' } },
+  毕业: { hanzi: '毕业', pinyin: 'bìyè', level: 4, gloss: { en: 'to graduate', id: 'lulus' } },
+  毕业生: { hanzi: '毕业生', pinyin: 'bìyèshēng', level: 4, gloss: { en: 'graduate', id: 'lulusan' } },
+  能够: { hanzi: '能够', pinyin: 'nénggòu', level: 4, gloss: { en: 'to be able to', id: 'mampu; dapat' } },
+  工资: { hanzi: '工资', pinyin: 'gōngzī', level: 4, gloss: { en: 'wages; pay', id: 'gaji; upah' } },
+  正式: { hanzi: '正式', pinyin: 'zhèngshì', level: 4, gloss: { en: 'formal; official', id: 'resmi' } },
+  暂时: { hanzi: '暂时', pinyin: 'zànshí', level: 4, gloss: { en: 'for the time being', id: 'untuk sementara' } },
+  目前: { hanzi: '目前', pinyin: 'mùqián', level: 4, gloss: { en: 'at present', id: 'saat ini' } },
+  专门: { hanzi: '专门', pinyin: 'zhuānmén', level: 4, gloss: { en: 'specially; specialised', id: 'khusus' } },
+  经验: { hanzi: '经验', pinyin: 'jīngyàn', level: 4, gloss: { en: 'experience (know-how)', id: 'pengalaman (keahlian)' } },
+  经历: {
+    hanzi: '经历',
+    pinyin: 'jīnglì',
+    level: 4,
+    gloss: { en: 'experience (what you went through)', id: 'pengalaman (yang dialami)' },
+  },
+  从中: { hanzi: '从中', pinyin: 'cóngzhōng', level: 4, gloss: { en: 'from it; out of it', id: 'darinya' } },
+  缺少: { hanzi: '缺少', pinyin: 'quēshǎo', level: 4, gloss: { en: 'to lack', id: 'kurang; kekurangan' } },
+  缺: { hanzi: '缺', pinyin: 'quē', level: 4, gloss: { en: 'to be short of', id: 'kekurangan' } },
+  应聘: { hanzi: '应聘', pinyin: 'yìngpìn', level: 4, gloss: { en: 'to apply for a job', id: 'melamar kerja' } },
+  联系: { hanzi: '联系', pinyin: 'liánxì', level: 4, gloss: { en: 'to contact', id: 'menghubungi' } },
+  竞争: { hanzi: '竞争', pinyin: 'jìngzhēng', level: 4, gloss: { en: 'competition; to compete', id: 'persaingan; bersaing' } },
+  考虑: { hanzi: '考虑', pinyin: 'kǎolǜ', level: 4, gloss: { en: 'to think over; to consider', id: 'mempertimbangkan' } },
+  接受: { hanzi: '接受', pinyin: 'jiēshòu', level: 4, gloss: { en: 'to accept', id: 'menerima' } },
+  既然: { hanzi: '既然', pinyin: 'jìrán', level: 4, gloss: { en: 'since; now that', id: 'karena (sudah)' } },
+  并且: { hanzi: '并且', pinyin: 'bìngqiě', level: 4, gloss: { en: 'and also; moreover', id: 'dan juga; lagi pula' } },
+} as const satisfies Record<string, WordEntry>;

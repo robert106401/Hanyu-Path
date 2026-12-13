@@ -26,6 +26,8 @@ import { HSK2_U10_SCENES } from './scenes/hsk2-u10';
 import { HSK2_U11_SCENES } from './scenes/hsk2-u11';
 import { HSK2_U12_SCENES } from './scenes/hsk2-u12';
 import { HSK2_U13_SCENES } from './scenes/hsk2-u13';
+import { HSK4_U28_SCENES } from './scenes/hsk4-u28';
+import { HSK4_U27_SCENES } from './scenes/hsk4-u27';
 import { HSK3_U3_SCENES } from './scenes/hsk3-u3';
 import { HSK4_U22_SCENES } from './scenes/hsk4-u22';
 import { HSK4_U24_SCENES } from './scenes/hsk4-u24';
@@ -33,6 +35,9 @@ import { HSK3_U2_SCENES } from './scenes/hsk3-u2';
 import { HSK4_U26_SCENES } from './scenes/hsk4-u26';
 import { HSK4_U25_SCENES } from './scenes/hsk4-u25';
 import { HSK3_U16_SCENES } from './scenes/hsk3-u16';
+import { HSK3_U19_SCENES } from './scenes/hsk3-u19';
+import { HSK3_U20_SCENES } from './scenes/hsk3-u20';
+import { HSK3_U21_SCENES } from './scenes/hsk3-u21';
 import { HSK3_U17_SCENES } from './scenes/hsk3-u17';
 import { HSK3_U4_SCENES } from './scenes/hsk3-u4';
 import { HSK3_U6_SCENES } from './scenes/hsk3-u6';
@@ -54,8 +59,10 @@ import { HSK4_U21_SCENES } from './scenes/hsk4-u21';
 import { HSK3_U13_SCENES } from './scenes/hsk3-u13';
 import { HSK3_U14_SCENES } from './scenes/hsk3-u14';
 import { HSK3_U15_SCENES } from './scenes/hsk3-u15';
+import { HSK4_U23_SCENES } from './scenes/hsk4-u23';
 import { HSK4_U34_SCENES } from './scenes/hsk4-u34';
 import { HSK4_U35_SCENES } from './scenes/hsk4-u35';
+import { HSK4_U36_SCENES } from './scenes/hsk4-u36';
 import { HSK3_U9_SCENES } from './scenes/hsk3-u9';
 import { HSK4_U38_SCENES } from './scenes/hsk4-u38';
 import { HSK4_U2_SCENES } from './scenes/hsk4-u2';
@@ -63,6 +70,9 @@ import { HSK4_U29_SCENES } from './scenes/hsk4-u29';
 import { HSK4_U39_SCENES } from './scenes/hsk4-u39';
 import { HSK4_U30_SCENES } from './scenes/hsk4-u30';
 import { HSK4_U5_SCENES } from './scenes/hsk4-u5';
+import { HSK4_U6_SCENES } from './scenes/hsk4-u6';
+import { HSK4_U31_SCENES } from './scenes/hsk4-u31';
+import { HSK4_U16_SCENES } from './scenes/hsk4-u16';
 
 /**
  * SCENES holds one illustration per word, drawn in a 160×120 box. Each unit
@@ -96,6 +106,8 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...HSK2_U11_SCENES,
   ...HSK2_U12_SCENES,
   ...HSK2_U13_SCENES,
+  ...HSK4_U28_SCENES,
+  ...HSK4_U27_SCENES,
   ...HSK3_U3_SCENES,
   ...HSK4_U22_SCENES,
   ...HSK4_U24_SCENES,
@@ -103,6 +115,9 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...HSK4_U26_SCENES,
   ...HSK4_U25_SCENES,
   ...HSK3_U16_SCENES,
+  ...HSK3_U19_SCENES,
+  ...HSK3_U20_SCENES,
+  ...HSK3_U21_SCENES,
   ...HSK3_U17_SCENES,
   ...HSK3_U4_SCENES,
   ...HSK3_U6_SCENES,
@@ -124,8 +139,10 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...HSK3_U13_SCENES,
   ...HSK3_U14_SCENES,
   ...HSK3_U15_SCENES,
+  ...HSK4_U23_SCENES,
   ...HSK4_U34_SCENES,
   ...HSK4_U35_SCENES,
+  ...HSK4_U36_SCENES,
   ...HSK3_U9_SCENES,
   ...HSK4_U38_SCENES,
   ...HSK4_U2_SCENES,
@@ -133,6 +150,9 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...HSK4_U39_SCENES,
   ...HSK4_U30_SCENES,
   ...HSK4_U5_SCENES,
+  ...HSK4_U6_SCENES,
+  ...HSK4_U31_SCENES,
+  ...HSK4_U16_SCENES,
 };
 
 /** WordPicture shows the illustration for a word, so every new word is learned with an image. */
