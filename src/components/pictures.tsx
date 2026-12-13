@@ -37,6 +37,7 @@ import { HSK3_U7_SCENES } from './scenes/hsk3-u7';
 import { HSK3_U1_SCENES } from './scenes/hsk3-u1';
 import { HSK3_U10_SCENES } from './scenes/hsk3-u10';
 import { HSK3_U11_SCENES } from './scenes/hsk3-u11';
+import { HSK3_U12_SCENES } from './scenes/hsk3-u12';
 import { HSK4_U13_SCENES } from './scenes/hsk4-u13';
 import { HSK4_U14_SCENES } from './scenes/hsk4-u14';
 import { HSK4_U1_SCENES } from './scenes/hsk4-u1';
@@ -98,6 +99,7 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...HSK3_U1_SCENES,
   ...HSK3_U10_SCENES,
   ...HSK3_U11_SCENES,
+  ...HSK3_U12_SCENES,
   ...HSK4_U13_SCENES,
   ...HSK4_U14_SCENES,
   ...HSK4_U1_SCENES,
