@@ -1,0 +1,71 @@
+import type { WordEntry } from '../types';
+
+/** HSK4_U1_WORDS is the vocabulary of HSK 4 unit 1 (new semester & study habits). Every word is 2025 HSK level 4. */
+export const HSK4_U1_WORDS = {
+  寒假: { hanzi: '寒假', pinyin: 'hánjià', level: 4, gloss: { en: 'winter vacation', id: 'libur musim dingin' } },
+  日记: { hanzi: '日记', pinyin: 'rìjì', level: 4, gloss: { en: 'diary', id: 'buku harian' } },
+  继续: { hanzi: '继续', pinyin: 'jìxù', level: 4, gloss: { en: 'to continue', id: 'melanjutkan' } },
+  重新: {
+    hanzi: '重新',
+    pinyin: 'chóngxīn',
+    level: 4,
+    gloss: { en: 'again; anew; from the start', id: '(dari) awal lagi; ulang' },
+  },
+  再次: { hanzi: '再次', pinyin: 'zàicì', level: 4, gloss: { en: 'once again; a second time', id: 'sekali lagi' } },
+  计划: { hanzi: '计划', pinyin: 'jìhuà', level: 4, gloss: { en: 'plan; to plan', id: 'rencana; merencanakan' } },
+  将要: {
+    hanzi: '将要',
+    pinyin: 'jiāngyào',
+    level: 4,
+    gloss: { en: 'to be going to; will soon', id: 'akan (segera)' },
+  },
+  将: { hanzi: '将', pinyin: 'jiāng', level: 4, gloss: { en: 'will; shall (formal)', id: 'akan (formal)' } },
+  改变: { hanzi: '改变', pinyin: 'gǎibiàn', level: 4, gloss: { en: 'to change', id: 'mengubah; perubahan' } },
+  养成: {
+    hanzi: '养成',
+    pinyin: 'yǎngchéng',
+    level: 4,
+    gloss: { en: 'to form (a habit)', id: 'membentuk (kebiasaan)' },
+  },
+  信心: {
+    hanzi: '信心',
+    pinyin: 'xìnxīn',
+    level: 4,
+    gloss: { en: 'confidence; faith', id: 'kepercayaan diri; keyakinan' },
+  },
+  首先: { hanzi: '首先', pinyin: 'shǒuxiān', level: 4, gloss: { en: 'first (of all)', id: 'pertama-tama' } },
+  其次: { hanzi: '其次', pinyin: 'qícì', level: 4, gloss: { en: 'next; secondly', id: 'kedua; selanjutnya' } },
+  积累: {
+    hanzi: '积累',
+    pinyin: 'jīlěi',
+    level: 4,
+    gloss: { en: 'to build up; to accumulate', id: 'mengumpulkan sedikit demi sedikit' },
+  },
+  基础: { hanzi: '基础', pinyin: 'jīchǔ', level: 4, gloss: { en: 'foundation; basis', id: 'dasar; fondasi' } },
+  基本: { hanzi: '基本', pinyin: 'jīběn', level: 4, gloss: { en: 'basic', id: 'dasar; pokok' } },
+  基本上: {
+    hanzi: '基本上',
+    pinyin: 'jīběnshàng',
+    level: 4,
+    gloss: { en: 'basically; mostly', id: 'pada dasarnya; hampir semua' },
+  },
+  例子: { hanzi: '例子', pinyin: 'lìzi', level: 4, gloss: { en: 'example', id: 'contoh' } },
+  举例: { hanzi: '举例', pinyin: 'jǔlì', level: 4, gloss: { en: 'to give an example', id: 'memberi contoh' } },
+  例如: { hanzi: '例如', pinyin: 'lìrú', level: 4, gloss: { en: 'for example; such as', id: 'misalnya; seperti' } },
+  知识: { hanzi: '知识', pinyin: 'zhīshi', level: 4, gloss: { en: 'knowledge', id: 'pengetahuan' } },
+  做法: {
+    hanzi: '做法',
+    pinyin: 'zuòfǎ',
+    level: 4,
+    gloss: { en: 'way of doing; method; recipe', id: 'cara (membuat/melakukan)' },
+  },
+  普通话: {
+    hanzi: '普通话',
+    pinyin: 'pǔtōnghuà',
+    level: 4,
+    gloss: { en: 'Mandarin (standard Chinese)', id: 'bahasa Mandarin standar' },
+  },
+  流利: { hanzi: '流利', pinyin: 'liúlì', level: 4, gloss: { en: 'fluent', id: 'lancar; fasih' } },
+  自信: { hanzi: '自信', pinyin: 'zìxìn', level: 4, gloss: { en: 'self-confident; confidence', id: 'percaya diri' } },
+  加油: { hanzi: '加油', pinyin: 'jiāyóu', level: 4, gloss: { en: 'come on!; keep going!', id: 'ayo!; semangat!' } },
+} as const satisfies Record<string, WordEntry>;
