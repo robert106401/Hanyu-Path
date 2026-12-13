@@ -1,11 +1,12 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { checkUnit } from '../src/content/check';
-import { COURSE } from '../src/content/course';
+import { COURSE, unitNumber } from '../src/content/course';
 import { getWord, WORDS, type WordId } from '../src/content/words';
 import { syllabusLevel } from './hsk-level';
 
-let failed = false;
+let failures = 0;
 const fail = (message: string) => {
-  failed = true;
+  failures++;
   console.log(`✗ ${message}`);
 };
 
@@ -21,12 +22,46 @@ for (const [id, word] of Object.entries(WORDS)) {
     fail(`${id}: tagged HSK ${word.level}, syllabus says HSK ${found.level} (${found.parts.join(' + ')})`);
 }
 
+// The HSK 2 plan must hand out every level-2 word exactly once.
+const { units: hsk2Plan } = JSON.parse(readFileSync('data/hsk2-units-2025.json', 'utf8')) as { units: Record<string, string[]> };
+const { levels } = JSON.parse(readFileSync('data/hsk-levels-2025.json', 'utf8')) as { levels: Record<string, number> };
+const planned = Object.values(hsk2Plan).flat();
+for (const w of planned) if (levels[w] !== 2) fail(`hsk2 plan: ${w} is not a 2025 level-2 word`);
+for (const w of new Set(planned)) if (planned.indexOf(w) !== planned.lastIndexOf(w)) fail(`hsk2 plan: ${w} is assigned twice`);
+for (const [w, level] of Object.entries(levels)) if (level === 2 && !planned.includes(w)) fail(`hsk2 plan: ${w} is not assigned`);
+
+// Every taught word needs a picture; scene files key their drawings by the word.
+const pictured = new Set(
+  readdirSync('src/components/scenes').flatMap((f) =>
+    [...readFileSync(`src/components/scenes/${f}`, 'utf8').matchAll(/^ {2}'?([^\s:'/]+)'?: \(\) =>/gm)].map((m) => m[1]),
+  ),
+);
+
 const known = new Set<WordId>();
 for (const unit of COURSE) {
-  const above = unit.lessons.flatMap((l) => l.teaches).filter((id) => getWord(id).level > unit.level);
-  for (const id of above) fail(`${unit.id}: teaches ${id} (HSK ${getWord(id).level}) in an HSK ${unit.level} unit`);
+  const before = failures;
+  const number = unitNumber(unit);
+  if (!number) fail(`${unit.id}: id must be hsk${unit.level}-u<number>`);
+  const taught = unit.lessons.flatMap((l) => l.teaches);
+  for (const id of taught) {
+    const { level, proper } = getWord(id);
+    if (level > unit.level) fail(`${unit.id}: teaches ${id} (HSK ${level}) in an HSK ${unit.level} unit`);
+    if (!proper && level < unit.level)
+      fail(`${unit.id}: teaches ${id} (HSK ${level}) again; lower-level words are not new words here`);
+    if (!pictured.has(id)) fail(`${unit.id}: ${id} has no picture in src/components/scenes/`);
+  }
+
+  // HSK 2 units may use every level-1 word, and teach only the level-2 words the plan gives them.
+  if (unit.level === 2) {
+    for (const id of Object.keys(WORDS) as WordId[]) if (getWord(id).level === 1) known.add(id);
+    const mine = hsk2Plan[String(number)] ?? [];
+    for (const id of taught)
+      if (!getWord(id).proper && !mine.includes(id)) fail(`${unit.id}: ${id} is not assigned to HSK 2 unit ${number}`);
+    for (const w of mine) if (!(taught as string[]).includes(w)) fail(`${unit.id}: assigned word ${w} is never taught`);
+  }
+
   const issues = checkUnit(unit, known);
   for (const { lesson, exercise, message } of issues) fail(`${unit.id} / ${lesson} #${exercise}: ${message}`);
-  if (issues.length === 0 && above.length === 0) console.log(`✓ ${unit.id}: ${unit.lessons.length} lessons, no issues`);
+  if (failures === before) console.log(`✓ ${unit.id}: ${unit.lessons.length} lessons, no issues`);
 }
-process.exit(failed ? 1 : 0);
+process.exit(failures > 0 ? 1 : 0);
