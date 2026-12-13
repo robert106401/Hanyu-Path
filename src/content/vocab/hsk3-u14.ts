@@ -1,0 +1,38 @@
+import type { WordEntry } from '../types';
+
+/** HSK3_U14_WORDS is the vocabulary of HSK 3 unit 14 (lost & found); every word is 2025 level 3, and 还_huan is the level-3 reading huán. */
+export const HSK3_U14_WORDS = {
+  不见: { hanzi: '不见', pinyin: 'bújiàn', level: 3, gloss: { en: 'to be missing; gone', id: 'hilang; tidak kelihatan' } },
+  丢: { hanzi: '丢', pinyin: 'diū', level: 3, gloss: { en: 'to lose', id: 'hilang; kehilangan' } },
+  着急: { hanzi: '着急', pinyin: 'zháojí', level: 3, gloss: { en: 'worried; anxious', id: 'cemas; gelisah' } },
+  急: { hanzi: '急', pinyin: 'jí', level: 3, gloss: { en: 'anxious; in a hurry', id: 'tergesa-gesa; cemas' } },
+  怎么办: { hanzi: '怎么办', pinyin: 'zěnme bàn', level: 3, gloss: { en: 'what to do?', id: 'bagaimana ini?' } },
+  好像: { hanzi: '好像', pinyin: 'hǎoxiàng', level: 3, gloss: { en: 'to seem; as if', id: 'sepertinya' } },
+  被: { hanzi: '被', pinyin: 'bèi', level: 3, gloss: { en: '(passive marker: by)', id: '(penanda pasif: di-, oleh)' } },
+  发生: { hanzi: '发生', pinyin: 'fāshēng', level: 3, gloss: { en: 'to happen', id: 'terjadi' } },
+  奇怪: { hanzi: '奇怪', pinyin: 'qíguài', level: 3, gloss: { en: 'strange', id: 'aneh' } },
+  突然: { hanzi: '突然', pinyin: 'tūrán', level: 3, gloss: { en: 'suddenly', id: 'tiba-tiba' } },
+  心里: { hanzi: '心里', pinyin: 'xīnli', level: 3, gloss: { en: "in one's heart; inside", id: 'di dalam hati' } },
+  帮助: { hanzi: '帮助', pinyin: 'bāngzhù', level: 3, gloss: { en: 'to help; help', id: 'membantu; bantuan' } },
+  办法: { hanzi: '办法', pinyin: 'bànfǎ', level: 3, gloss: { en: 'way; method', id: 'cara; jalan keluar' } },
+  解决: { hanzi: '解决', pinyin: 'jiějué', level: 3, gloss: { en: 'to solve', id: 'menyelesaikan' } },
+  办: { hanzi: '办', pinyin: 'bàn', level: 3, gloss: { en: 'to handle; to do', id: 'mengurus; mengerjakan' } },
+  不用: { hanzi: '不用', pinyin: 'búyòng', level: 3, gloss: { en: 'no need to', id: 'tidak perlu' } },
+  信: { hanzi: '信', pinyin: 'xìn', level: 3, gloss: { en: 'letter', id: 'surat' } },
+  封: {
+    hanzi: '封',
+    pinyin: 'fēng',
+    level: 3,
+    gloss: { en: '(measure word for letters)', id: '(kata bantu bilangan untuk surat)' },
+  },
+  收: { hanzi: '收', pinyin: 'shōu', level: 3, gloss: { en: 'to receive; to put away', id: 'menerima; menyimpan' } },
+  收到: { hanzi: '收到', pinyin: 'shōudào', level: 3, gloss: { en: 'to receive', id: 'menerima' } },
+  难过: { hanzi: '难过', pinyin: 'nánguò', level: 3, gloss: { en: 'sad; upset', id: 'sedih' } },
+  遇到: { hanzi: '遇到', pinyin: 'yùdào', level: 3, gloss: { en: 'to run into; to meet', id: 'bertemu (tanpa sengaja)' } },
+  借: { hanzi: '借', pinyin: 'jiè', level: 3, gloss: { en: 'to borrow; to lend', id: 'meminjam; meminjamkan' } },
+  还_huan: { hanzi: '还', pinyin: 'huán', level: 3, gloss: { en: 'to give back', id: 'mengembalikan' } },
+  发现: { hanzi: '发现', pinyin: 'fāxiàn', level: 3, gloss: { en: 'to find out; to discover', id: 'menemukan; mengetahui' } },
+  以为: { hanzi: '以为', pinyin: 'yǐwéi', level: 3, gloss: { en: 'to think (wrongly)', id: 'mengira' } },
+  忘记: { hanzi: '忘记', pinyin: 'wàngjì', level: 3, gloss: { en: 'to forget', id: 'lupa' } },
+  请假: { hanzi: '请假', pinyin: 'qǐngjià', level: 3, gloss: { en: 'to ask for leave', id: 'minta izin (tidak masuk)' } },
+} as const satisfies Record<string, WordEntry>;
