@@ -64,6 +64,11 @@ export interface AccountService {
   deleteAccount(locale: Locale): Promise<AuthResult>;
   /** push uploads progress shortly after it changes; it is ignored for guests and before the first merge. */
   push(progress: Progress): void;
+  /**
+   * prefetch downloads the sign-in code without starting it (no request to Google), so that a later
+   * tap on "Continue with Google" opens its popup straight away instead of being blocked as too slow.
+   */
+  prefetch(): void;
 }
 
 /** NO_ACCOUNTS stands in until the Firebase project is configured: everyone learns as a guest. */
@@ -78,6 +83,7 @@ const NO_ACCOUNTS: AccountService = {
   signOut: async () => undefined,
   deleteAccount: async () => ({ ok: false, error: AuthError.Unknown }),
   push: () => undefined,
+  prefetch: () => undefined,
 };
 const OFF: AccountSnapshot = { account: { status: AccountStatus.Off }, revision: 0, progress: null };
 
@@ -92,7 +98,10 @@ class DeferredAccounts implements AccountService {
   private listeners = new Set<() => void>();
   private ready: Promise<AccountService> | null = null;
 
-  constructor(private load: () => Promise<AccountService>) {
+  constructor(
+    private load: () => Promise<AccountService>,
+    private code: () => Promise<unknown>,
+  ) {
     const used = accountUsedBefore();
     this.state = { account: { status: used ? AccountStatus.Loading : AccountStatus.Guest }, revision: 0, progress: null };
     if (used) void this.start();
@@ -111,7 +120,11 @@ class DeferredAccounts implements AccountService {
   }
 
   private emit() {
-    this.state = this.real?.snapshot() ?? this.state;
+    const next = this.real?.snapshot() ?? this.state;
+    // A guest's first sign-in attempt must keep the form on screen (with its error, if any) while Firebase starts up.
+    const restoring = this.state.account.status === AccountStatus.Loading;
+    const masked = next.account.status === AccountStatus.Loading && !restoring;
+    this.state = masked ? { ...next, account: { status: AccountStatus.Guest } } : next;
     this.listeners.forEach((l) => l());
   }
 
@@ -138,6 +151,7 @@ class DeferredAccounts implements AccountService {
     return result;
   };
   push = (progress: Progress) => this.real?.push(progress);
+  prefetch = () => void this.code().catch(() => undefined);
 }
 
 /**
@@ -149,7 +163,8 @@ const EMULATOR = process.env.EXPO_PUBLIC_FIREBASE_EMULATOR;
 function connect(): AccountService {
   const config = EMULATOR ? { apiKey: 'demo-key', projectId: 'demo-hanyu', authDomain: 'localhost' } : FIREBASE_CONFIG;
   if (!config) return NO_ACCOUNTS;
-  return new DeferredAccounts(async () => (await import('./firebaseAccounts')).createFirebaseAccounts(config, EMULATOR));
+  const code = () => import('./firebaseAccounts');
+  return new DeferredAccounts(async () => (await code()).createFirebaseAccounts(config, EMULATOR), code);
 }
 
 /** accounts is the app-wide account service, created once at start-up. */
