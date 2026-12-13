@@ -1,15 +1,18 @@
-import Svg from 'react-native-svg';
+import Svg, { Rect, Text as SvgText } from 'react-native-svg';
 import type { ReactNode } from 'react';
-import type { WordId } from '../content/words';
+import { getWord, type WordId } from '../content/words';
+import { COLORS, FONT } from '../theme';
 import { HSK1_CORE_SCENES } from './scenes/hsk1-core';
 import { HSK1_U10_SCENES } from './scenes/hsk1-u10';
 
 /**
  * SCENES holds one illustration per word, drawn in a 160×120 box. Each unit
- * keeps its drawings in its own file under scenes/; the Record type makes the
- * compiler demand a picture for every word in the vocabulary.
+ * keeps its drawings in its own file under scenes/, typed so the compiler
+ * demands a picture for every word that unit teaches. Level-1 words that no
+ * merged unit teaches yet have no drawing; `npm run check:content` fails if a
+ * taught word lacks one.
  */
-const SCENES: Record<WordId, () => ReactNode> = {
+const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...HSK1_CORE_SCENES,
   ...HSK1_U10_SCENES,
 };
@@ -19,7 +22,19 @@ export function WordPicture(props: { word: WordId; width?: number }) {
   const width = props.width ?? 200;
   return (
     <Svg width={width} height={(width * 120) / 160} viewBox="0 0 160 120">
-      {SCENES[props.word]()}
+      {SCENES[props.word]?.() ?? <HanziCard word={props.word} />}
     </Svg>
+  );
+}
+
+/** HanziCard stands in for a word whose unit is not merged yet: the hanzi on a soft card. */
+function HanziCard(props: { word: WordId }) {
+  return (
+    <>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
+      <SvgText x={80} y={78} fontSize={48} fontWeight="900" fill={COLORS.ink} textAnchor="middle" fontFamily={FONT.hanzi}>
+        {getWord(props.word).hanzi}
+      </SvgText>
+    </>
   );
 }

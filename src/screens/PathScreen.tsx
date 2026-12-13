@@ -4,7 +4,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 import { Lantern, Panda } from '../components/characters';
 import { Text } from '../components/Text';
 import { Chip, Coin, Flame, Press3D, SpeechBubble } from '../components/ui';
-import { COURSE } from '../content/course';
+import { COURSE, unitNumber } from '../content/course';
 import { Locale, type Lesson } from '../content/types';
 import { LOCALE_LABELS, t } from '../i18n';
 import type { Progress } from '../state/progress';
@@ -69,9 +69,14 @@ export function PathScreen(props: Props) {
           const done = unit.lessons.filter((l) => completed.includes(l.id)).length;
           return (
             <View key={unit.id}>
+              {unit.level !== COURSE[ui - 1]?.level && <Text style={styles.levelTitle}>HSK {unit.level}</Text>}
               <Animated.View entering={FadeInDown.duration(400)} style={styles.banner}>
                 <View style={styles.bannerText}>
-                  <Chip label={`HSK ${unit.level} · ${t(locale, 'unit')} ${ui + 1}`} bg="#ffffff33" ink="#fff" />
+                  <Chip
+                    label={`HSK ${unit.level} · ${t(locale, 'unit')} ${unitNumber(unit) ?? ui + 1}`}
+                    bg="#ffffff33"
+                    ink="#fff"
+                  />
                   <Text style={styles.bannerTitle}>{unit.title[locale]}</Text>
                   <Text style={styles.bannerScene}>{unit.scene[locale]}</Text>
                   <View style={styles.unitTrack}>
@@ -256,6 +261,7 @@ const styles = StyleSheet.create({
   switchOn: { backgroundColor: COLORS.sky },
   switchText: { fontWeight: '900', color: COLORS.muted, fontSize: 14 },
   scroll: { padding: 16, paddingBottom: 48 },
+  levelTitle: { fontSize: 22, fontWeight: '900', color: COLORS.ink, marginTop: 8, marginBottom: 10 },
   flexShrink: { flexShrink: 1 },
   banner: {
     backgroundColor: COLORS.red,
