@@ -1,7 +1,8 @@
 import { readChinese } from '../audio';
-import { heardOf, partQuestions, partSize, textOf, turnsOf, Voice, type Question } from './paper';
+import { heardOf, itemOf, partQuestions, partSize, textOf, turnsOf, Voice, type Question } from './paper';
 import type { ListeningPlan } from './spec';
-import type { ExamPaper, Heard } from './types';
+import { LEVEL_NAMES } from './strings';
+import { PartKind, type ExamPaper, type Heard } from './types';
 
 /** Spoken is one line of the recording in one voice. */
 type Spoken = { text: string; voice: Voice };
@@ -15,6 +16,8 @@ export type Cue = {
   focus: Question | null;
   announce: readonly Spoken[];
   play: readonly Spoken[];
+  /** Read once after the plays: a passage question. */
+  after: readonly Spoken[];
   pauseMs: number;
 };
 
@@ -22,7 +25,6 @@ export type Cue = {
 const PITCH: Record<Voice, number> = { man: 0.75, woman: 1.15 };
 
 const NUMERALS = ['一', '二', '三', '四'] as const;
-const LEVEL_NAMES = { 1: '一级', 2: '二级' } as const;
 
 const narrate = (text: string): Spoken => ({ text, voice: Voice.Woman });
 
@@ -46,24 +48,40 @@ export function recordingOf(paper: ExamPaper, section: number, plan: ListeningPl
       focus: null,
       announce: [narrate(`大家好！欢迎参加HSK（${level}）考试。HSK（${level}）听力考试分${NUMERALS[parts.length - 1]}部分，共${total}题。请大家注意，听力考试现在开始。`)],
       play: [],
+      after: [],
       pauseMs: 1000,
     },
   ];
+  const times = plan.plays === 1 ? '一次' : '两次';
   let first = 1;
   parts.forEach((part, p) => {
     const size = partSize(part);
-    const qs = partQuestions(part, section, p, first);
-    qs.forEach((q, i) => {
+    const last = first + size - 1;
+    partQuestions(part, section, p, first).forEach((q, i) => {
       const heard = heardOf(part, q);
       if (!heard) return;
-      const intro = i === 0 ? [narrate(`第${NUMERALS[p]}部分，一共${size}个题，每题听两次。`), narrate('例如：')] : [];
-      const start = q.no === first ? [narrate(`现在开始第${first}到${first + size - 1}题：`)] : [];
-      const number = q.no > 0 ? [narrate(`${q.no}．`)] : [];
-      cues.push({ focus: q, announce: [...intro, ...start, ...number], play: spokenOf(heard), pauseMs: q.no === 0 ? 2000 : plan.answerGapMs });
+      const intro = i === 0 ? [narrate(`第${NUMERALS[p]}部分，一共${size}个题，每题听${times}。`)] : [];
+      const example = q.no === 0 && (q.sub ?? 0) === 0 ? [narrate('例如：')] : [];
+      const start = q.no === first ? [narrate(`现在开始第${first}到${last}题：`)] : [];
+      const number = q.no > 0 ? `${q.no}．` : '';
+      if (part.kind !== PartKind.ListenPassage) {
+        const announce = [...intro, ...example, ...start, ...(number ? [narrate(number)] : [])];
+        cues.push({ focus: q, announce, play: spokenOf(heard), after: [], pauseMs: q.no === 0 ? 2000 : plan.answerGapMs });
+        return;
+      }
+      const passage = itemOf(part, q);
+      const ask = narrate(`${number}${textOf(passage.asks[q.sub ?? 0].ask)}`);
+      const pauseMs = q.no === 0 ? 2000 : plan.answerGapMs;
+      if ((q.sub ?? 0) > 0) {
+        cues.push({ focus: q, announce: [ask], play: [], after: [], pauseMs });
+        return;
+      }
+      const span = passage.asks.length > 1 && q.no > 0 ? [narrate(`第${q.no}到${q.no + passage.asks.length - 1}题是根据下面一段话：`)] : [];
+      cues.push({ focus: q, announce: [...intro, ...example, ...start, ...span], play: spokenOf(heard), after: [ask], pauseMs });
     });
     first += size;
   });
-  cues.push({ focus: null, announce: [narrate('听力考试现在结束。')], play: [], pauseMs: 0 });
+  cues.push({ focus: null, announce: [narrate('听力考试现在结束。')], play: [], after: [], pauseMs: 0 });
   return cues;
 }
 
@@ -93,6 +111,7 @@ export function playRecording(cues: readonly Cue[], plan: ListeningPlan, onCue: 
         if (n > 0) await wait(plan.repeatGapMs);
         await say(cue.play);
       }
+      await say(cue.after);
       if (stopped) return;
       await wait(cue.pauseMs);
     }
