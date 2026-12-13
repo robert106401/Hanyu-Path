@@ -144,12 +144,12 @@ export const HSK3_UNIT6: Unit = {
           kind: K.Grammar,
           card: {
             title: { en: '〔三级 215、217〕把 when you move in', id: '〔三级 215、217〕把 waktu pindahan' },
-            pattern: '把 + thing + 放在 + place · 把 + thing + 关 + 了',
+            pattern: '把 + thing + 放在 + place · 把 + thing + 关 + 好',
             rule: {
               en: 'Moving day is full of 把 sentences: say the thing after 把, then what you do with it and where it ends up.',
               id: 'Hari pindahan penuh kalimat 把: sebutkan bendanya setelah 把, lalu apa yang dilakukan dan di mana jadinya.',
             },
-            examples: [sofaHere, say(['请', '把', '空调', '关', '了', '。'], 'Please turn off the air-con.', 'Tolong matikan AC-nya.')],
+            examples: [sofaHere, say(['请', '把', '空调', '关', '好', '。'], 'Please switch the air-con off properly.', 'Tolong matikan AC-nya dengan benar.')],
           },
         },
         { kind: K.Listen, word: '灯', options: ['灯', '电', '关'] },
