@@ -35,10 +35,10 @@ import { HSK3_UNIT8 } from './hsk3-unit8';
 import { HSK3_UNIT9 } from './hsk3-unit9';
 import { HSK3_UNIT10 } from './hsk3-unit10';
 import { HSK3_UNIT11 } from './hsk3-unit11';
+import { HSK3_UNIT12 } from './hsk3-unit12';
 import { HSK3_UNIT13 } from './hsk3-unit13';
 import { HSK3_UNIT14 } from './hsk3-unit14';
 import { HSK3_UNIT15 } from './hsk3-unit15';
-import { HSK3_UNIT12 } from './hsk3-unit12';
 import { HSK3_UNIT16 } from './hsk3-unit16';
 import { HSK3_UNIT17 } from './hsk3-unit17';
 import { HSK3_UNIT18 } from './hsk3-unit18';
@@ -101,10 +101,10 @@ export const COURSE: readonly Unit[] = [
   HSK3_UNIT9,
   HSK3_UNIT10,
   HSK3_UNIT11,
+  HSK3_UNIT12,
   HSK3_UNIT13,
   HSK3_UNIT14,
   HSK3_UNIT15,
-  HSK3_UNIT12,
   HSK3_UNIT16,
   HSK3_UNIT17,
   HSK3_UNIT18,
