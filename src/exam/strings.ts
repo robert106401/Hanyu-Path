@@ -21,6 +21,10 @@ const STRINGS = {
     en: 'Listening starts right away and plays like the real recording: each question twice, no pausing. Turn your sound on.',
     id: 'Bagian mendengar langsung dimulai seperti rekaman asli: tiap soal diputar dua kali, tanpa jeda. Nyalakan suara.',
   },
+  beginHintOnce: {
+    en: 'Listening starts right away and plays like the real recording: each question once, no pausing. Turn your sound on.',
+    id: 'Bagian mendengar langsung dimulai seperti rekaman asli: tiap soal diputar sekali, tanpa jeda. Nyalakan suara.',
+  },
   quit: { en: 'Leave exam', id: 'Keluar ujian' },
   example: { en: 'Example', id: 'Contoh' },
   next: { en: 'Next', id: 'Berikutnya' },
@@ -36,6 +40,18 @@ const STRINGS = {
   },
   question: { en: 'Question', id: 'Soal' },
   typeHere: { en: 'Type here', id: 'Ketik di sini' },
+  writeSentence: { en: 'Write your sentence', id: 'Tulis kalimatmu' },
+  writeEssay: { en: 'Write your essay here', id: 'Tulis karanganmu di sini' },
+  characters: { en: 'characters', id: 'karakter' },
+  essayNote: {
+    en: 'The essay cannot be marked here: it counts if it reaches the length. Compare it with the reference answer, or ask a teacher.',
+    id: 'Karangan tidak bisa dinilai di sini: dihitung jika panjangnya cukup. Bandingkan dengan contoh jawaban, atau tanyakan guru.',
+  },
+  reference: { en: 'Reference answer', id: 'Contoh jawaban' },
+  sentenceNote: {
+    en: 'Sentences are marked loosely: counted if they use the word, are long enough and end with 。？or！. Compare with the reference answer.',
+    id: 'Kalimat dinilai longgar: dihitung jika memakai kata itu, cukup panjang, dan diakhiri 。？atau！. Bandingkan dengan contoh jawaban.',
+  },
   report: { en: 'Score report', id: 'Laporan nilai' },
   total: { en: 'Total', id: 'Total' },
   unofficial: {
@@ -64,6 +80,10 @@ export const SECTION_NAMES: Record<SectionKind, { zh: string; gloss: Gloss }> = 
   [SectionKind.Writing]: { zh: '书写', gloss: { en: 'Writing', id: 'Menulis' } },
 };
 
+/** sectionName names a section as that level's paper prints it: the writing section is 书写 up to HSK 3 and 写作 from HSK 4. */
+export const sectionName = (kind: SectionKind, level: number): { zh: string; gloss: Gloss } =>
+  kind === SectionKind.Writing && level >= 4 ? { ...SECTION_NAMES[kind], zh: '写作' } : SECTION_NAMES[kind];
+
 /** PART_HINTS tells the learner what to do in each part, in their language. */
 export const PART_HINTS: Record<PartKind, Gloss> = {
   [PartKind.ListenPicture]: { en: 'Listen and choose the matching picture.', id: 'Dengarkan dan pilih gambar yang sesuai.' },
@@ -76,7 +96,18 @@ export const PART_HINTS: Record<PartKind, Gloss> = {
   [PartKind.ReadQuestion]: { en: 'Read, then answer the ★ question.', id: 'Baca, lalu jawab pertanyaan ★.' },
   [PartKind.Component]: { en: 'Choose the missing part of each character.', id: 'Pilih bagian karakter yang hilang.' },
   [PartKind.WriteHanzi]: { en: 'Write the character for the pinyin.', id: 'Tulis karakter sesuai pinyinnya.' },
+  [PartKind.ListenPassage]: { en: 'Listen, then answer the questions.', id: 'Dengarkan, lalu jawab pertanyaannya.' },
+  [PartKind.ReadPassage]: { en: 'Read each passage and answer the ★ questions.', id: 'Baca tiap bacaan dan jawab pertanyaan ★.' },
+  [PartKind.WriteSentence]: { en: 'Look at the picture and write a sentence with the word.', id: 'Lihat gambar dan tulis kalimat dengan kata itu.' },
+  [PartKind.Cloze]: { en: 'Choose the sentence that fills each numbered gap.', id: 'Pilih kalimat untuk mengisi tiap titik-titik bernomor.' },
+  [PartKind.WriteEssay]: { en: 'Write a short essay on the topic.', id: 'Tulis karangan pendek sesuai topik.' },
 };
+
+/** LEVEL_NAMES gives each HSK level's name as printed on the paper: 一级, 二级 … */
+export const LEVEL_NAMES: Record<number, string> = { 1: '一级', 2: '二级', 3: '三级', 4: '四级', 5: '五级', 6: '六级' };
 
 /** PART_NUMERALS names parts as the paper does: 第一部分 … */
 export const PART_NUMERALS = ['一', '二', '三', '四'] as const;
+
+/** SET_NAMES names papers as 第一套, 第二套 … */
+export const SET_NAMES = ['一', '二', '三', '四', '五', '六'] as const;

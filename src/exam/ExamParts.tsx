@@ -6,9 +6,23 @@ import { Text } from '../components/Text';
 import { getWord, type WordId } from '../content/words';
 import type { Locale } from '../content/types';
 import { COLORS, FONT } from '../theme';
-import { boardItem, glyphsOf, heardOf, isCorrect, LETTERS, partQuestions, turnsOf, type Question, type Response } from './paper';
+import {
+  boardItem,
+  glyphsOf,
+  hanziCount,
+  heardOf,
+  isCorrect,
+  itemOf,
+  LETTERS,
+  partQuestions,
+  turnsOf,
+  type Expected,
+  type Glyph,
+  type Question,
+  type Response,
+} from './paper';
 import { et, PART_HINTS, PART_NUMERALS } from './strings';
-import { PartKind, type Heard, type Line, type Part, type Piece } from './types';
+import { PartKind, type Ask, type Heard, type Line, type Part, type Piece } from './types';
 
 /**
  * Mode says how a part is shown: answering it, listening to one question of
@@ -32,23 +46,48 @@ type PartProps = {
   responses: Readonly<Record<number, Response>>;
   onAnswer: (no: number, response: Response) => void;
   locale: Locale;
+  /** Whether lines carry pinyin: HSK 1–2 papers print it over every word, HSK 3 and up only over a gap to write. */
+  ruby: boolean;
 };
 
-/** RubyLine prints a line the way HSK 1–2 papers do: pinyin above every word, gaps as （ ）. */
-export function RubyLine(props: { line: Line; size?: number; star?: boolean; inverse?: boolean }) {
+/** CLOSING marks punctuation that must not begin a printed line. */
+const CLOSING = new Set(['，', '。', '？', '！', '：', '、', '”']);
+
+/** RubyLine prints a line word by word, with pinyin above each word when `ruby` is on. */
+export function RubyLine(props: { line: Line; size?: number; star?: boolean; inverse?: boolean; ruby?: boolean }) {
   const size = props.size ?? 20;
   const ink = props.inverse ? { color: '#fff' } : null;
+  const ruby = props.ruby ?? true;
+  const glyphs = glyphsOf(props.line);
+  const lifted = ruby || glyphs.some((g) => g.kind === 'gap' && g.pinyin);
+  // Closing punctuation rides on the cell before it, so a line never starts with ， or 。
+  const trails = (g: Glyph | undefined) => g?.kind === 'punct' && CLOSING.has(g.text);
   return (
     <View style={styles.ruby}>
       {props.star && <Text style={[styles.star, { fontSize: size }]}>★</Text>}
-      {glyphsOf(props.line).map((g, i) => (
-        <View key={i} style={styles.rubyCell}>
-          <Text style={[styles.rubyPinyin, ink]}>{g.kind === 'word' ? g.pinyin : g.kind === 'gap' ? (g.pinyin ?? ' ') : ' '}</Text>
-          <Text style={[styles.rubyHanzi, { fontSize: size, lineHeight: size * 1.3 }, ink]}>
-            {g.kind === 'word' ? g.hanzi : g.kind === 'punct' ? g.text : '（　　）'}
-          </Text>
-        </View>
-      ))}
+      {glyphs.map((g, i) => {
+        if (g.kind === 'break') return <View key={i} style={styles.lineBreak} />;
+        if (i > 0 && glyphs[i - 1].kind !== 'break' && trails(g)) return null;
+        let tail = '';
+        for (let j = i + 1; j < glyphs.length; j++) {
+          const next = glyphs[j];
+          if (next.kind !== 'punct' || !CLOSING.has(next.text)) break;
+          tail += next.text;
+        }
+        return (
+          <View key={i} style={styles.rubyCell}>
+            {lifted && (
+              <Text style={[styles.rubyPinyin, ink]}>
+                {g.kind === 'word' && ruby ? g.pinyin : g.kind === 'gap' ? (g.pinyin ?? ' ') : ' '}
+              </Text>
+            )}
+            <Text style={[styles.rubyHanzi, { fontSize: size, lineHeight: size * 1.3 }, ink]}>
+              {g.kind === 'word' ? g.hanzi : g.kind === 'punct' ? g.text : '（　　）'}
+              {tail}
+            </Text>
+          </View>
+        );
+      })}
     </View>
   );
 }
@@ -70,7 +109,7 @@ export function PartView(props: PartProps) {
       <View style={styles.partHead}>
         <Text style={styles.partTitle}>第{PART_NUMERALS[props.index]}部分</Text>
         <Text style={styles.partRange}>
-          {props.first}–{last}
+          {last > props.first ? `${props.first}–${last}` : props.first}
         </Text>
       </View>
       <Text style={styles.partHint}>{PART_HINTS[part.kind][props.locale]}</Text>
@@ -80,22 +119,23 @@ export function PartView(props: PartProps) {
             if (mine.length === 0) return null;
             return (
               <View key={b} style={styles.boardBlock}>
-                <BoardOptions part={part} board={b} />
+                <BoardOptions part={part} board={b} ruby={props.ruby} />
                 {mine.map((q) => (
                   <QuestionRow key={`${q.board}-${q.item}`} q={q} {...props} />
                 ))}
               </View>
             );
           })
-        : shown.map((q) => <QuestionRow key={q.item} q={q} {...props} />)}
+        : shown.map((q) => <QuestionRow key={`${q.item}-${q.sub ?? 0}`} q={q} {...props} />)}
     </View>
   );
 }
 
-const same = (a: Question, b?: Question) => !!b && a.part === b.part && a.item === b.item && a.board === b.board && a.section === b.section;
+const same = (a: Question, b?: Question) =>
+  !!b && a.part === b.part && a.item === b.item && a.board === b.board && a.section === b.section;
 
 /** BoardOptions prints a shared A–F board: pictures in a grid, or lettered lines. */
-function BoardOptions(props: { part: Part; board: number }) {
+function BoardOptions(props: { part: Part; board: number; ruby: boolean }) {
   const { part } = props;
   if (!('boards' in part)) return null;
   const options = part.boards[props.board].options;
@@ -127,7 +167,7 @@ function BoardOptions(props: { part: Part; board: number }) {
         {(options as readonly WordId[]).map((word, i) => (
           <View key={i} style={styles.wordChip}>
             <Text style={styles.letterSmall}>{LETTERS[i]}</Text>
-            <RubyLine line={word} size={18} />
+            <RubyLine line={word} size={18} ruby={props.ruby} />
           </View>
         ))}
       </View>
@@ -137,7 +177,7 @@ function BoardOptions(props: { part: Part; board: number }) {
       {(options as readonly Line[]).map((line, i) => (
         <View key={i} style={styles.lineOption}>
           <Text style={styles.letter}>{LETTERS[i]}</Text>
-          <RubyLine line={line} size={18} />
+          <RubyLine line={line} size={18} ruby={props.ruby} />
         </View>
       ))}
     </View>
@@ -164,7 +204,9 @@ function QuestionRow(props: PartProps & { q: Question }) {
           <Text style={styles.qNo}>{q.no}</Text>
         </View>
       )}
-      {mark && <Text style={[styles.mark, { color: mark === 'good' ? COLORS.jade : COLORS.bad }]}>{mark === 'good' ? '✓' : '✗'}</Text>}
+      {mark && (
+        <Text style={[styles.mark, { color: mark === 'good' ? COLORS.jade : COLORS.bad }]}>{mark === 'good' ? '✓' : '✗'}</Text>
+      )}
     </View>
   );
 
@@ -172,41 +214,131 @@ function QuestionRow(props: PartProps & { q: Question }) {
     <View style={[styles.question, example && styles.exampleBox, mark === 'bad' && styles.wrongBox]}>
       {head}
       <Prompt {...props} />
-      <Answer part={part} q={q} response={response} onAnswer={answer} locked={locked} mode={mode} locale={props.locale} />
-      {mark === 'bad' && <Key q={q} part={part} locale={props.locale} />}
+      <Answer
+        part={part}
+        q={q}
+        response={response}
+        onAnswer={answer}
+        locked={locked}
+        mode={mode}
+        locale={props.locale}
+        ruby={props.ruby}
+      />
+      {(mark === 'bad' || (mode === PartMode.Review && (q.expected.kind === 'sentence' || q.expected.kind === 'essay'))) && (
+        <Key q={q} part={part} locale={props.locale} />
+      )}
     </View>
   );
 }
 
 /** exampleResponse fills the example with its answer, as the paper prints 正确答案. */
-const exampleResponse = (q: Question): Response => (q.expected.kind === 'choice' ? q.expected.index : q.expected.text);
+const exampleResponse = (q: Question): Response => keyOf(q.expected);
+
+/** keyOf is the answer a question expects: an option index, a character, or the reference sentence. */
+const keyOf = (expected: Expected): Response =>
+  expected.kind === 'choice' ? expected.index : expected.kind === 'text' ? expected.text : expected.reference;
+
+/** askOf finds the passage question a question points at. */
+function askOf(part: Part, q: Question): Ask | null {
+  if (part.kind !== PartKind.ListenPassage && part.kind !== PartKind.ReadPassage) return null;
+  return itemOf(part, q).asks[q.sub ?? 0] ?? null;
+}
 
 /** Prompt shows what a question gives: a sentence to read, or, for listening, a speaker icon (the transcript in review). */
 function Prompt(props: PartProps & { q: Question }) {
-  const { part, q, mode } = props;
+  const { part, q, mode, ruby } = props;
   const heard = heardOf(part, q);
-  if (heard) return mode === PartMode.Review || q.no === 0 ? <Transcript heard={heard} /> : <Listening playing={mode === PartMode.Playing} locale={props.locale} />;
+  const ask = askOf(part, q);
+  const opensPassage = (q.sub ?? 0) === 0;
+  if (heard) {
+    const reveal = mode === PartMode.Review || q.no === 0;
+    return (
+      <View style={styles.readBlock}>
+        {opensPassage &&
+          (reveal ? (
+            <Transcript heard={heard} ruby={ruby} />
+          ) : (
+            <Listening playing={mode === PartMode.Playing} locale={props.locale} />
+          ))}
+        {ask && reveal && <RubyLine line={ask.ask} ruby={ruby} size={17} />}
+      </View>
+    );
+  }
   switch (part.kind) {
     case PartKind.ReadMatchPicture:
     case PartKind.ReadMatchReply:
     case PartKind.FillBlank:
-      return <RubyLine line={boardItem(part.boards, q).prompt} />;
+      return <RubyLine line={boardItem(part.boards, q).prompt} ruby={ruby} />;
     case PartKind.ReadQuestion: {
-      const it = q.item < 0 ? part.example : part.items[q.item];
+      const it = itemOf(part, q);
       return (
         <View style={styles.readBlock}>
-          <RubyLine line={it.prompt.text} />
-          <RubyLine line={it.prompt.star} star />
+          <RubyLine line={it.prompt.text} ruby={ruby} />
+          <RubyLine line={it.prompt.star} star ruby={ruby} />
         </View>
       );
     }
+    case PartKind.ReadPassage:
+      return (
+        <View style={styles.readBlock}>
+          {opensPassage && <RubyLine line={itemOf(part, q).body} ruby={ruby} />}
+          {ask && <RubyLine line={ask.ask} star ruby={ruby} />}
+        </View>
+      );
     case PartKind.Component:
       return <PieceView piece={boardItem(part.boards, q).prompt} />;
     case PartKind.WriteHanzi:
-      return <RubyLine line={q.item < 0 ? part.example : part.items[q.item]} />;
+      return <RubyLine line={itemOf(part, q)} ruby={ruby} />;
+    case PartKind.WriteSentence: {
+      const it = itemOf(part, q);
+      return (
+        <View style={styles.sentenceTask}>
+          <WordPicture word={it.picture} width={140} />
+          <Text style={styles.givenWord}>{getWord(it.word).hanzi}</Text>
+        </View>
+      );
+    }
+    case PartKind.Cloze: {
+      const text = part.items[q.item];
+      if ((q.sub ?? 0) > 0) return null;
+      return (
+        <View style={styles.readBlock}>
+          <ClozeBody body={text.body} first={q.no} />
+          <View style={styles.lineBoard}>
+            {text.options.map((line, i) => (
+              <View key={i} style={styles.lineOption}>
+                <Text style={styles.letter}>{LETTERS[i]}</Text>
+                <RubyLine line={line} size={18} ruby={ruby} />
+              </View>
+            ))}
+          </View>
+        </View>
+      );
+    }
+    case PartKind.WriteEssay: {
+      const essay = part.items[q.item];
+      return (
+        <View style={styles.readBlock}>
+          <Text style={styles.essayAsk}>请写一篇不少于{essay.minChars}字的短文，</Text>
+          <RubyLine line={essay.topic} ruby={ruby} />
+        </View>
+      );
+    }
     default:
       return null;
   }
+}
+
+/** ClozeBody prints a 四级 cloze passage with its gaps numbered by question, as the paper prints （58）. */
+function ClozeBody(props: { body: Line; first: number }) {
+  let gap = props.first;
+  return (
+    <Text style={styles.clozeText}>
+      {glyphsOf(props.body)
+        .map((g) => (g.kind === 'word' ? g.hanzi : g.kind === 'punct' ? g.text : g.kind === 'gap' ? `（${gap++}）＿＿＿＿` : ''))
+        .join('')}
+    </Text>
+  );
 }
 
 /** Listening stands in for a prompt the learner only hears. */
@@ -215,7 +347,13 @@ function Listening(props: { playing: boolean; locale: Locale }) {
     <View style={styles.listening}>
       <Svg width={22} height={22} viewBox="0 0 24 24">
         <Path d="M3 9v6h4l5 4V5L7 9H3z" fill={props.playing ? COLORS.sky : COLORS.lockedEdge} />
-        <Path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke={props.playing ? COLORS.sky : COLORS.lockedEdge} strokeWidth={2.2} fill="none" strokeLinecap="round" />
+        <Path
+          d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"
+          stroke={props.playing ? COLORS.sky : COLORS.lockedEdge}
+          strokeWidth={2.2}
+          fill="none"
+          strokeLinecap="round"
+        />
       </Svg>
       {props.playing && <Text style={styles.listeningText}>{et(props.locale, 'nowPlaying')}</Text>}
     </View>
@@ -223,19 +361,19 @@ function Listening(props: { playing: boolean; locale: Locale }) {
 }
 
 /** Transcript prints a listening prompt as the paper's script does: 男：… 女：… 问：… */
-function Transcript(props: { heard: Heard }) {
+function Transcript(props: { heard: Heard; ruby: boolean }) {
   return (
     <View style={styles.readBlock}>
       {turnsOf(props.heard.talk).map((t, i) => (
         <View key={i} style={styles.turn}>
           {t.marked && <Text style={styles.speaker}>{t.voice === 'man' ? '男：' : '女：'}</Text>}
-          <RubyLine line={t.line} size={17} />
+          <RubyLine line={t.line} size={17} ruby={props.ruby} />
         </View>
       ))}
       {props.heard.question && (
         <View style={styles.turn}>
           <Text style={styles.speaker}>问：</Text>
-          <RubyLine line={props.heard.question} size={17} />
+          <RubyLine line={props.heard.question} size={17} ruby={props.ruby} />
         </View>
       )}
     </View>
@@ -267,8 +405,66 @@ function PieceView(props: { piece: Piece }) {
 }
 
 /** Answer is the control for one question: three options, A–F letters, or a box for a written character. */
-function Answer(props: { part: Part; q: Question; response?: Response; onAnswer: (r: Response) => void; locked: boolean; mode: PartMode; locale: Locale }) {
+function Answer(props: {
+  part: Part;
+  q: Question;
+  response?: Response;
+  onAnswer: (r: Response) => void;
+  locked: boolean;
+  mode: PartMode;
+  locale: Locale;
+  ruby: boolean;
+}) {
   const { part, q } = props;
+  if (part.kind === PartKind.WriteSentence)
+    return (
+      <TextInput
+        value={typeof props.response === 'string' ? props.response : ''}
+        editable={!props.locked}
+        onChangeText={(text) => props.onAnswer(text)}
+        placeholder={et(props.locale, 'writeSentence')}
+        placeholderTextColor={COLORS.muted}
+        style={[styles.input, styles.sentenceInput]}
+        multiline
+        maxLength={60}
+        autoCorrect={false}
+      />
+    );
+  if (part.kind === PartKind.WriteEssay) {
+    const text = typeof props.response === 'string' ? props.response : '';
+    const { minChars } = part.items[q.item];
+    return (
+      <View style={styles.readBlock}>
+        <TextInput
+          value={text}
+          editable={!props.locked}
+          onChangeText={(next) => props.onAnswer(next)}
+          placeholder={et(props.locale, 'writeEssay')}
+          placeholderTextColor={COLORS.muted}
+          style={[styles.input, styles.essayInput]}
+          multiline
+          maxLength={400}
+          autoCorrect={false}
+        />
+        <Text style={[styles.counter, hanziCount(text) >= minChars && { color: COLORS.jadeEdge }]}>
+          {hanziCount(text)} / {minChars} {et(props.locale, 'characters')}
+        </Text>
+        {props.mode === PartMode.Review && <Text style={styles.counter}>{et(props.locale, 'essayNote')}</Text>}
+      </View>
+    );
+  }
+  if (part.kind === PartKind.Cloze) {
+    const count = part.items[q.item].options.length;
+    return (
+      <View style={styles.letters}>
+        {LETTERS.slice(0, count).map((letter, i) => (
+          <Choice key={letter} on={props.response === i} locked={props.locked} onPress={() => props.onAnswer(i)}>
+            <Text style={[styles.letterChoice, props.response === i && { color: '#fff' }]}>{letter}</Text>
+          </Choice>
+        ))}
+      </View>
+    );
+  }
   if (part.kind === PartKind.WriteHanzi)
     return (
       <TextInput
@@ -295,7 +491,7 @@ function Answer(props: { part: Part; q: Question; response?: Response; onAnswer:
     );
   }
   if (part.kind === PartKind.ListenPicture) {
-    const it = q.item < 0 ? part.example : part.items[q.item];
+    const it = itemOf(part, q);
     return (
       <View style={styles.picks}>
         {it.options.map((word, i) => (
@@ -307,19 +503,32 @@ function Answer(props: { part: Part; q: Question; response?: Response; onAnswer:
       </View>
     );
   }
-  const it = q.item < 0 ? part.example : part.items[q.item];
+  const options: readonly Line[] = askOf(part, q)?.options ?? pickOptions(part, q);
   return (
     <View style={styles.textPicks}>
-      {(it.options as readonly Line[]).map((line, i) => (
+      {options.map((line, i) => (
         <Choice key={i} on={props.response === i} locked={props.locked} onPress={() => props.onAnswer(i)} wide>
           <View style={styles.textPick}>
             <Text style={[styles.letter, props.response === i && { color: '#fff' }]}>{LETTERS[i]}</Text>
-            <RubyLine line={line} size={18} inverse={props.response === i} />
+            <RubyLine line={line} size={18} inverse={props.response === i} ruby={props.ruby} />
           </View>
         </Choice>
       ))}
     </View>
   );
+}
+
+/** pickOptions lists the written options of a three- or four-way question. */
+function pickOptions(part: Part, q: Question): readonly Line[] {
+  switch (part.kind) {
+    case PartKind.ListenReply:
+    case PartKind.ReadQuestion:
+      return itemOf<{ options: readonly Line[] }>(part, q).options;
+    case PartKind.ListenQuestion:
+      return itemOf(part, q).options;
+    default:
+      return [];
+  }
 }
 
 /** Choice is one selectable answer; the picked one fills sky blue like the app's other exercises. */
@@ -342,7 +551,8 @@ function Key(props: { q: Question; part: Part; locale: Locale }) {
   const { expected } = props.q;
   return (
     <Text style={styles.key}>
-      {et(props.locale, 'answerKey')}: {expected.kind === 'choice' ? LETTERS[expected.index] : expected.text}
+      {et(props.locale, expected.kind === 'sentence' || expected.kind === 'essay' ? 'reference' : 'answerKey')}:{' '}
+      {expected.kind === 'choice' ? LETTERS[expected.index] : String(keyOf(expected))}
     </Text>
   );
 }
@@ -350,6 +560,7 @@ function Key(props: { q: Question; part: Part; locale: Locale }) {
 const styles = StyleSheet.create({
   ruby: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', flexShrink: 1 },
   rubyCell: { alignItems: 'center', marginRight: 2 },
+  lineBreak: { width: '100%', height: 4 },
   rubyPinyin: { fontSize: 11, color: COLORS.muted, lineHeight: 14 },
   rubyHanzi: { fontFamily: FONT.hanzi, color: COLORS.ink },
   star: { color: COLORS.gold, marginRight: 4, alignSelf: 'flex-end', lineHeight: 26 },
@@ -384,7 +595,15 @@ const styles = StyleSheet.create({
   listeningText: { color: COLORS.sky, fontWeight: '800' },
   pieceRow: { flexDirection: 'row', gap: 4 },
   pieceCol: { alignItems: 'center' },
-  tian: { width: 54, height: 54, borderWidth: 1.5, borderColor: COLORS.red, alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff' },
+  tian: {
+    width: 54,
+    height: 54,
+    borderWidth: 1.5,
+    borderColor: COLORS.red,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#fff',
+  },
   tianChar: { fontSize: 34, fontFamily: FONT.hanzi },
   split: { flexDirection: 'row', width: '100%', height: '100%', alignItems: 'center' },
   given: { flex: 1, textAlign: 'center', fontSize: 30, fontFamily: FONT.hanzi },
@@ -394,10 +613,37 @@ const styles = StyleSheet.create({
   picks: { flexDirection: 'row', gap: 8 },
   textPicks: { gap: 8 },
   textPick: { flexDirection: 'row', alignItems: 'flex-end', gap: 10 },
-  choice: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 12, borderWidth: 2, borderColor: COLORS.lineEdge, backgroundColor: COLORS.paper },
+  choice: {
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: COLORS.lineEdge,
+    backgroundColor: COLORS.paper,
+  },
   choiceWide: { paddingHorizontal: 8, paddingVertical: 6, alignItems: 'flex-start' },
   choiceFill: { flex: 1, paddingVertical: 6 },
   choiceOn: { backgroundColor: COLORS.sky, borderColor: COLORS.skyEdge },
-  input: { borderWidth: 2, borderColor: COLORS.lineEdge, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8, fontSize: 24, fontFamily: FONT.hanzi, width: 160, backgroundColor: '#fff', color: COLORS.ink },
+  input: {
+    borderWidth: 2,
+    borderColor: COLORS.lineEdge,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    fontSize: 24,
+    fontFamily: FONT.hanzi,
+    width: 160,
+    backgroundColor: '#fff',
+    color: COLORS.ink,
+  },
   key: { color: COLORS.jadeEdge, fontWeight: '900' },
+  sentenceTask: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  givenWord: { fontSize: 26, fontFamily: FONT.hanzi, fontWeight: '900' },
+  essayAsk: { fontSize: 17, fontFamily: FONT.hanzi, color: COLORS.ink },
+  essayInput: { width: '100%', fontSize: 18, minHeight: 180, textAlignVertical: 'top' },
+  counter: { fontSize: 13, color: COLORS.muted, fontWeight: '700' },
+  clozeText: { fontSize: 18, lineHeight: 30, fontFamily: FONT.hanzi, color: COLORS.ink },
+  sentenceInput: { width: '100%', fontSize: 20, minHeight: 56 },
 });

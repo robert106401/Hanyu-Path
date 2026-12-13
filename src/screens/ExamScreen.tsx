@@ -9,12 +9,10 @@ import { partSize, paperQuestions, scorePaper, type Response } from '../exam/pap
 import type { ExamAttempt } from '../state/progress';
 import { playRecording, recordingOf, type Recording } from '../exam/recording';
 import { EXAM_SPECS } from '../exam/spec';
-import { et, SECTION_NAMES } from '../exam/strings';
+import { et, LEVEL_NAMES, SECTION_NAMES, sectionName, SET_NAMES } from '../exam/strings';
 import { SectionKind, type ExamPaper } from '../exam/types';
 import { COLORS, FONT } from '../theme';
 
-const LEVEL_NAMES = { 1: '一级', 2: '二级' } as const;
-const SET_NAMES = ['一', '二', '三', '四'] as const;
 
 /**
  * Stage is where the learner is in a paper. During a section, `cue` is the
@@ -134,8 +132,8 @@ export function ExamScreen(props: Props) {
           <View style={styles.tiles}>
             {spec.sections.map((s) => (
               <View key={s.kind} style={styles.tile}>
-                <Text style={styles.tileName}>{SECTION_NAMES[s.kind].zh}</Text>
-                <Text style={styles.tileGloss}>{SECTION_NAMES[s.kind].gloss[locale]}</Text>
+                <Text style={styles.tileName}>{sectionName(s.kind, paper.level).zh}</Text>
+                <Text style={styles.tileGloss}>{sectionName(s.kind, paper.level).gloss[locale]}</Text>
                 <Text style={styles.tileValue}>{s.parts.reduce((n, p) => n + p.count, 0)}</Text>
                 <Text style={styles.tileGloss}>{et(locale, 'questions')}</Text>
                 <Text style={styles.tileTime}>
@@ -148,7 +146,7 @@ export function ExamScreen(props: Props) {
           <Text style={styles.total}>
             {et(locale, 'total')} · {spec.questions} {et(locale, 'questions')} · ≈{spec.totalMinutes} {et(locale, 'minutes')}
           </Text>
-          <Text style={styles.hint}>{et(locale, 'beginHint')}</Text>
+          <Text style={styles.hint}>{et(locale, spec.listening.plays === 1 ? 'beginHintOnce' : 'beginHint')}</Text>
         </ScrollView>
         <View style={styles.footer}>
           <Button label={et(locale, 'begin')} onPress={start} />
@@ -180,7 +178,7 @@ export function ExamScreen(props: Props) {
         </Pressable>
         <View style={styles.headerMid}>
           <Text style={styles.sectionName}>
-            {SECTION_NAMES[section.kind].zh} · {SECTION_NAMES[section.kind].gloss[locale]}
+            {sectionName(section.kind, paper.level).zh} · {sectionName(section.kind, paper.level).gloss[locale]}
           </Text>
           <Text style={styles.progress}>
             {answered} / {asked}
@@ -208,6 +206,7 @@ export function ExamScreen(props: Props) {
               responses={state.responses}
               onAnswer={answer}
               locale={locale}
+              ruby={paper.level <= 2}
             />
           ) : (
             <View style={styles.waiting}>
@@ -226,6 +225,7 @@ export function ExamScreen(props: Props) {
             responses={state.responses}
             onAnswer={answer}
             locale={locale}
+            ruby={paper.level <= 2}
           />
         )}
       </ScrollView>
@@ -319,7 +319,7 @@ function Report(props: {
         <View style={styles.scoreRow}>
           {scores.map((s, i) => (
             <View key={s.section.kind} style={styles.scoreCard}>
-              <Text style={styles.scoreName}>{SECTION_NAMES[s.section.kind].zh}</Text>
+              <Text style={styles.scoreName}>{sectionName(s.section.kind, paper.level).zh}</Text>
               <Text style={styles.scoreValue}>{points[i]}</Text>
               <Text style={styles.scoreSub}>
                 {s.correct}/{s.total} {et(locale, 'correctCount')}
@@ -336,7 +336,7 @@ function Report(props: {
         {paper.sections.map((section, s) => (
           <View key={section.kind} style={styles.reviewSection}>
             <Text style={styles.reviewTitle}>
-              {SECTION_NAMES[section.kind].zh} · {SECTION_NAMES[section.kind].gloss[locale]}
+              {sectionName(section.kind, paper.level).zh} · {sectionName(section.kind, paper.level).gloss[locale]}
             </Text>
             {section.parts.map((part, p) => (
               <PartView
@@ -349,6 +349,7 @@ function Report(props: {
                 responses={state.responses}
                 onAnswer={() => undefined}
                 locale={locale}
+                ruby={paper.level <= 2}
               />
             ))}
           </View>
