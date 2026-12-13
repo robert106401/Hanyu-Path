@@ -9,6 +9,7 @@ import { HSK1_U10_SCENES } from './scenes/hsk1-u10';
 import { HSK1_U11_SCENES } from './scenes/hsk1-u11';
 import { HSK1_U12_SCENES } from './scenes/hsk1-u12';
 import { HSK1_U13_SCENES } from './scenes/hsk1-u13';
+import { HSK2_U1_SCENES } from './scenes/hsk2-u1';
 
 /**
  * SCENES holds one illustration per word, drawn in a 160×120 box. Each unit
@@ -25,6 +26,7 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...HSK1_U11_SCENES,
   ...HSK1_U12_SCENES,
   ...HSK1_U13_SCENES,
+  ...HSK2_U1_SCENES,
 };
 
 /** WordPicture shows the illustration for a word, so every new word is learned with an image. */
