@@ -122,38 +122,34 @@ export function ExamScreen(props: Props) {
   if (stage.step === 'intro')
     return (
       <View style={styles.screen}>
+        <View style={styles.header}>
+          <Pressable accessibilityRole="button" accessibilityLabel={et(locale, 'done')} onPress={props.onExit} style={styles.close}>
+            <Text style={styles.closeText}>✕</Text>
+          </Pressable>
+        </View>
         <ScrollView contentContainerStyle={styles.body}>
           <Text style={styles.title}>{title}</Text>
-          <View style={styles.table}>
+          <View style={styles.tiles}>
             {spec.sections.map((s) => (
-              <View key={s.kind} style={styles.tableRow}>
-                <Text style={styles.tableName}>
-                  {sectionName(s.kind, paper.level).zh} · {sectionName(s.kind, paper.level).gloss[locale]}
-                </Text>
-                <Text style={styles.tableCell}>
-                  {s.parts.reduce((n, p) => n + p.count, 0)} {et(locale, 'questions')}
-                </Text>
-                <Text style={styles.tableCell}>
+              <View key={s.kind} style={styles.tile}>
+                <Text style={styles.tileName}>{sectionName(s.kind, paper.level).zh}</Text>
+                <Text style={styles.tileGloss}>{sectionName(s.kind, paper.level).gloss[locale]}</Text>
+                <Text style={styles.tileValue}>{s.parts.reduce((n, p) => n + p.count, 0)}</Text>
+                <Text style={styles.tileGloss}>{et(locale, 'questions')}</Text>
+                <Text style={styles.tileTime}>
                   {s.kind === SectionKind.Listening ? '≈' : ''}
                   {s.minutes} {et(locale, 'minutes')}
                 </Text>
               </View>
             ))}
-            <View style={[styles.tableRow, styles.tableTotal]}>
-              <Text style={styles.tableName}>总计 · {et(locale, 'total')}</Text>
-              <Text style={styles.tableCell}>
-                {spec.questions} {et(locale, 'questions')}
-              </Text>
-              <Text style={styles.tableCell}>
-                ≈{spec.totalMinutes} {et(locale, 'minutes')}
-              </Text>
-            </View>
           </View>
+          <Text style={styles.total}>
+            {et(locale, 'total')} · {spec.questions} {et(locale, 'questions')} · ≈{spec.totalMinutes} {et(locale, 'minutes')}
+          </Text>
           <Text style={styles.hint}>{et(locale, spec.listening.plays === 1 ? 'beginHintOnce' : 'beginHint')}</Text>
         </ScrollView>
         <View style={styles.footer}>
           <Button label={et(locale, 'begin')} onPress={start} />
-          <Button label={et(locale, 'done')} tone={ButtonTone.Quiet} onPress={props.onExit} />
         </View>
       </View>
     );
@@ -161,13 +157,17 @@ export function ExamScreen(props: Props) {
   if (stage.step === 'report') return <Report paper={paper} title={title} state={state} locale={locale} onExit={(a) => leave(() => { props.onHandedIn(a); props.onExit(); })} onRetry={(a) => leave(() => { props.onHandedIn(a); props.onRetry(); })} />;
 
   const section = paper.sections[stage.section];
+  const pages = paperQuestions(paper).filter((q) => q.section === stage.section && q.no > 0);
+  const page = pages[Math.min(stage.page, pages.length - 1)];
   const firstOf = (part: number) => paperQuestions(paper).find((q) => q.section === stage.section && q.part === part && q.no > 0)?.no ?? 1;
   const cue = stage.cue === null ? null : cues[stage.cue];
   const left = Math.max(0, stage.endsAt - state.now);
-  const isLastPage = stage.page === section.parts.length - 1;
+  const isLastPage = stage.page >= pages.length - 1;
   const isLastSection = stage.section === paper.sections.length - 1;
   const asked = section.parts.reduce((n, p) => n + partSize(p), 0);
-  const answered = paperQuestions(paper).filter((q) => q.section === stage.section && q.no > 0 && state.responses[q.no] !== undefined).length;
+  const answered = pages.filter((q) => state.responses[q.no] !== undefined).length;
+  const heardAnswered = !!cue?.focus && cue.focus.no > 0 && state.responses[cue.focus.no] !== undefined;
+  const listeningOver = section.kind === SectionKind.Listening && !cue;
   const answer = (no: number, response: Response) => dispatch({ type: 'answered', no, response });
 
   return (
@@ -182,12 +182,18 @@ export function ExamScreen(props: Props) {
           </Text>
           <Text style={styles.progress}>
             {answered} / {asked}
+            {listeningOver ? ` · ${et(locale, 'recordingEnded')}` : ''}
           </Text>
         </View>
         <Text style={[styles.timer, left < 60_000 && { color: COLORS.bad }]}>{clockText(left)}</Text>
       </View>
+      <QuestionStrip
+        pages={pages.map((q) => ({ no: q.no, done: state.responses[q.no] !== undefined }))}
+        current={cue ? -1 : stage.page}
+        onJump={cue ? undefined : (i) => dispatch({ type: 'paged', page: i })}
+      />
 
-      <ScrollView key={`${stage.section}-${stage.page}-${stage.cue === null}`} contentContainerStyle={styles.body}>
+      <ScrollView key={`${stage.section}-${stage.page}-${stage.cue === null}`} contentContainerStyle={[styles.body, cue && styles.bodyCentred]}>
         {cue ? (
           cue.focus ? (
             <PartView
@@ -209,23 +215,28 @@ export function ExamScreen(props: Props) {
             </View>
           )
         ) : (
-          <>
-            {section.kind === SectionKind.Listening && <Text style={styles.notice}>{et(locale, 'listeningDone')}</Text>}
-            <PartView
-              part={section.parts[stage.page]}
-              index={stage.page}
-              section={stage.section}
-              first={firstOf(stage.page)}
-              mode={PartMode.Answer}
-              responses={state.responses}
-              onAnswer={answer}
-              locale={locale}
-              ruby={paper.level <= 2}
-            />
-          </>
+          <PartView
+            part={section.parts[page.part]}
+            index={page.part}
+            section={stage.section}
+            first={firstOf(page.part)}
+            mode={PartMode.Answer}
+            focus={page}
+            responses={state.responses}
+            onAnswer={answer}
+            locale={locale}
+            ruby={paper.level <= 2}
+          />
         )}
       </ScrollView>
 
+      {heardAnswered && (
+        <View style={styles.footerRow}>
+          <View style={styles.flex}>
+            <Button label={et(locale, 'nextQuestion')} onPress={() => recording.current?.skip()} />
+          </View>
+        </View>
+      )}
       {!cue && (
         <View style={styles.footerRow}>
           {stage.page > 0 && (
@@ -233,7 +244,7 @@ export function ExamScreen(props: Props) {
               <Button label={et(locale, 'previous')} tone={ButtonTone.Quiet} onPress={() => dispatch({ type: 'paged', page: stage.page - 1 })} />
             </View>
           )}
-          <View style={styles.flex}>
+          <View style={styles.wide}>
             {isLastPage ? (
               <Button
                 label={et(locale, isLastSection ? 'finishExam' : 'finishSection')}
@@ -249,6 +260,28 @@ export function ExamScreen(props: Props) {
           </View>
         </View>
       )}
+    </View>
+  );
+}
+
+/**
+ * QuestionStrip is a segmented bar of the section's questions: answered ones fill in,
+ * the current one is darker, and tapping a segment jumps to that question.
+ */
+function QuestionStrip(props: { pages: readonly { no: number; done: boolean }[]; current: number; onJump?: (index: number) => void }) {
+  return (
+    <View style={styles.strip}>
+      {props.pages.map((p, i) => (
+        <Pressable
+          key={p.no}
+          accessibilityRole="button"
+          accessibilityLabel={`${p.no}`}
+          disabled={!props.onJump}
+          onPress={() => props.onJump?.(i)}
+          hitSlop={{ top: 10, bottom: 10 }}
+          style={[styles.segment, p.done && styles.segmentDone, i === props.current && styles.segmentOn]}
+        />
+      ))}
     </View>
   );
 }
@@ -340,16 +373,23 @@ const styles = StyleSheet.create({
   title: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
   subtitle: { fontSize: 15, color: COLORS.muted, fontFamily: FONT.hanzi, marginTop: -10 },
   hint: { fontSize: 14, color: COLORS.muted, lineHeight: 20 },
-  notice: { backgroundColor: COLORS.skySoft, color: COLORS.skyEdge, padding: 10, borderRadius: 12, fontWeight: '800' },
-  table: { backgroundColor: COLORS.card, borderRadius: 14, borderWidth: 1, borderColor: COLORS.line, overflow: 'hidden' },
-  tableRow: { flexDirection: 'row', paddingHorizontal: 12, paddingVertical: 10, borderBottomWidth: 1, borderColor: COLORS.line },
-  tableTotal: { backgroundColor: COLORS.goldSoft, borderBottomWidth: 0 },
-  tableName: { flex: 2, fontWeight: '800', fontFamily: FONT.hanzi },
-  tableCell: { flex: 1, textAlign: 'right', color: COLORS.ink },
+  tiles: { flexDirection: 'row', gap: 8 },
+  tile: { flex: 1, alignItems: 'center', backgroundColor: COLORS.card, borderRadius: 16, borderWidth: 2, borderColor: COLORS.line, paddingVertical: 12, gap: 1 },
+  tileName: { fontSize: 18, fontWeight: '900', fontFamily: FONT.hanzi },
+  tileGloss: { fontSize: 12, color: COLORS.muted, fontWeight: '700' },
+  tileValue: { fontSize: 30, fontWeight: '900', color: COLORS.red, marginTop: 6 },
+  tileTime: { fontSize: 13, fontWeight: '800', color: COLORS.ink, marginTop: 6 },
+  total: { fontSize: 14, fontWeight: '800', color: COLORS.ink, textAlign: 'center' },
+  strip: { flexDirection: 'row', gap: 3, paddingHorizontal: 12, paddingVertical: 8, borderBottomWidth: 1, borderColor: COLORS.line },
+  segment: { flex: 1, height: 6, borderRadius: 3, backgroundColor: COLORS.line },
+  segmentDone: { backgroundColor: COLORS.sky },
+  segmentOn: { backgroundColor: COLORS.ink },
+  wide: { flex: 2 },
+  bodyCentred: { flexGrow: 1, justifyContent: 'center' },
   footer: { padding: 16, gap: 10, maxWidth: 640, width: '100%', alignSelf: 'center' },
   footerRow: { flexDirection: 'row', gap: 10, padding: 12, borderTopWidth: 1, borderColor: COLORS.line, backgroundColor: COLORS.paper },
   flex: { flex: 1 },
-  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderBottomWidth: 1, borderColor: COLORS.line, gap: 10 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, gap: 10 },
   close: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
   closeText: { fontSize: 20, color: COLORS.muted, fontWeight: '900' },
   headerMid: { flex: 1 },
