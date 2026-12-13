@@ -1,0 +1,31 @@
+import type { WordEntry } from '../types';
+
+/** HSK3_U16_WORDS is the vocabulary of HSK 3 unit 16 (arriving in Beijing); every word is 2025 level 3 except the place name 天安门. */
+export const HSK3_U16_WORDS = {
+  检票: { hanzi: '检票', pinyin: 'jiǎnpiào', level: 3, gloss: { en: 'to check tickets', id: 'memeriksa tiket' } },
+  晚点: { hanzi: '晚点', pinyin: 'wǎndiǎn', level: 3, gloss: { en: 'to be late (of a plane or train)', id: 'terlambat (pesawat, kereta)' } },
+  起飞: { hanzi: '起飞', pinyin: 'qǐfēi', level: 3, gloss: { en: 'to take off', id: 'lepas landas' } },
+  马上: { hanzi: '马上', pinyin: 'mǎshàng', level: 3, gloss: { en: 'right away; at once', id: 'segera' } },
+  一直: { hanzi: '一直', pinyin: 'yìzhí', level: 3, gloss: { en: 'all along; the whole time', id: 'terus-menerus; sejak tadi' } },
+  离开: { hanzi: '离开', pinyin: 'líkāi', level: 3, gloss: { en: 'to leave', id: 'meninggalkan' } },
+  刚: { hanzi: '刚', pinyin: 'gāng', level: 3, gloss: { en: 'just (a moment ago)', id: 'baru saja' } },
+  刚刚: { hanzi: '刚刚', pinyin: 'gānggāng', level: 3, gloss: { en: 'only just; just now', id: 'barusan' } },
+  直到: { hanzi: '直到', pinyin: 'zhídào', level: 3, gloss: { en: 'until', id: 'sampai; hingga' } },
+  外地: { hanzi: '外地', pinyin: 'wàidì', level: 3, gloss: { en: 'another city; out of town', id: 'luar kota; daerah lain' } },
+  接: { hanzi: '接', pinyin: 'jiē', level: 3, gloss: { en: 'to pick up (someone)', id: 'menjemput' } },
+  宾馆: { hanzi: '宾馆', pinyin: 'bīnguǎn', level: 3, gloss: { en: 'guesthouse; hotel', id: 'wisma; hotel' } },
+  城市: { hanzi: '城市', pinyin: 'chéngshì', level: 3, gloss: { en: 'city', id: 'kota' } },
+  市: { hanzi: '市', pinyin: 'shì', level: 3, gloss: { en: 'city (in names, e.g. Beijing City)', id: 'kota (dalam nama)' } },
+  地方: { hanzi: '地方', pinyin: 'dìfang', level: 3, gloss: { en: 'place', id: 'tempat' } },
+  不久: { hanzi: '不久', pinyin: 'bùjiǔ', level: 3, gloss: { en: 'soon; not long after', id: 'tidak lama kemudian' } },
+  天安门: { hanzi: '天安门', pinyin: "Tiān'ānmén", level: 3, proper: true, gloss: { en: 'Tiananmen', id: 'Tiananmen' } },
+  听说: { hanzi: '听说', pinyin: 'tīngshuō', level: 3, gloss: { en: 'to hear (that); it is said', id: 'dengar-dengar; kabarnya' } },
+  有名: { hanzi: '有名', pinyin: 'yǒumíng', level: 3, gloss: { en: 'famous', id: 'terkenal' } },
+  游客: { hanzi: '游客', pinyin: 'yóukè', level: 3, gloss: { en: 'tourist; visitor', id: 'wisatawan' } },
+  后来: { hanzi: '后来', pinyin: 'hòulái', level: 3, gloss: { en: 'afterwards; later on', id: 'kemudian; belakangan' } },
+  相机: { hanzi: '相机', pinyin: 'xiàngjī', level: 3, gloss: { en: 'camera', id: 'kamera' } },
+  照相: { hanzi: '照相', pinyin: 'zhàoxiàng', level: 3, gloss: { en: 'to take photos', id: 'memotret; berfoto' } },
+  照: { hanzi: '照', pinyin: 'zhào', level: 3, gloss: { en: 'to take (a photo); to shine on', id: 'memotret; menyinari' } },
+  照片: { hanzi: '照片', pinyin: 'zhàopiàn', level: 3, gloss: { en: 'photo', id: 'foto' } },
+  张: { hanzi: '张', pinyin: 'zhāng', level: 3, gloss: { en: '(measure word for flat things: photos, tickets)', id: '(kata bantu untuk benda pipih: foto, tiket)' } },
+} as const satisfies Record<string, WordEntry>;

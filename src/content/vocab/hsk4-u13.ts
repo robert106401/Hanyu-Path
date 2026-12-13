@@ -1,0 +1,188 @@
+import type { WordEntry } from '../types';
+
+/** HSK4_U13_WORDS is the vocabulary of HSK 4 unit 13 (setting off on the trip); every word is 2025 level 4. */
+export const HSK4_U13_WORDS = {
+  航班: {
+    hanzi: '航班',
+    pinyin: 'hángbān',
+    level: 4,
+    gloss: { en: 'flight', id: 'penerbangan' },
+  },
+  旅客: {
+    hanzi: '旅客',
+    pinyin: 'lǚkè',
+    level: 4,
+    gloss: { en: 'passenger; traveller', id: 'penumpang' },
+  },
+  大厅: {
+    hanzi: '大厅',
+    pinyin: 'dàtīng',
+    level: 4,
+    gloss: { en: 'hall; lobby', id: 'aula; lobi' },
+  },
+  广播: {
+    hanzi: '广播',
+    pinyin: 'guǎngbō',
+    level: 4,
+    gloss: { en: 'announcement; broadcast', id: 'pengumuman; siaran' },
+  },
+  登机: {
+    hanzi: '登机',
+    pinyin: 'dēngjī',
+    level: 4,
+    gloss: { en: 'to board a plane', id: 'naik pesawat (boarding)' },
+  },
+  入口: {
+    hanzi: '入口',
+    pinyin: 'rùkǒu',
+    level: 4,
+    gloss: { en: 'entrance', id: 'pintu masuk' },
+  },
+  安检: {
+    hanzi: '安检',
+    pinyin: 'ānjiǎn',
+    level: 4,
+    gloss: { en: 'security check', id: 'pemeriksaan keamanan' },
+  },
+  背包: {
+    hanzi: '背包',
+    pinyin: 'bēibāo',
+    level: 4,
+    gloss: { en: 'backpack', id: 'ransel' },
+  },
+  千克: {
+    hanzi: '千克',
+    pinyin: 'qiānkè',
+    level: 4,
+    gloss: { en: 'kilogram', id: 'kilogram' },
+  },
+  克: {
+    hanzi: '克',
+    pinyin: 'kè',
+    level: 4,
+    gloss: { en: 'gram', id: 'gram' },
+  },
+  超过: {
+    hanzi: '超过',
+    pinyin: 'chāoguò',
+    level: 4,
+    gloss: { en: 'to exceed; more than', id: 'melebihi' },
+  },
+  重: {
+    hanzi: '重',
+    pinyin: 'zhòng',
+    level: 4,
+    gloss: { en: 'heavy', id: 'berat' },
+  },
+  赶: {
+    hanzi: '赶',
+    pinyin: 'gǎn',
+    level: 4,
+    gloss: { en: 'to rush for; to try to catch', id: 'mengejar (waktu)' },
+  },
+  赶紧: {
+    hanzi: '赶紧',
+    pinyin: 'gǎnjǐn',
+    level: 4,
+    gloss: { en: 'hurry up and; without delay', id: 'cepat-cepat' },
+  },
+  赶快: {
+    hanzi: '赶快',
+    pinyin: 'gǎnkuài',
+    level: 4,
+    gloss: { en: 'quickly; at once', id: 'segera' },
+  },
+  来得及: {
+    hanzi: '来得及',
+    pinyin: 'láidejí',
+    level: 4,
+    gloss: { en: 'there is still time', id: 'masih sempat' },
+  },
+  来不及: {
+    hanzi: '来不及',
+    pinyin: 'láibují',
+    level: 4,
+    gloss: { en: 'too late; no time left', id: 'tidak sempat' },
+  },
+  否则: {
+    hanzi: '否则',
+    pinyin: 'fǒuzé',
+    level: 4,
+    gloss: { en: 'otherwise', id: 'kalau tidak' },
+  },
+  错过: {
+    hanzi: '错过',
+    pinyin: 'cuòguò',
+    level: 4,
+    gloss: {
+      en: 'to miss (a chance, a flight)',
+      id: 'ketinggalan; melewatkan',
+    },
+  },
+  赶上: {
+    hanzi: '赶上',
+    pinyin: 'gǎnshàng',
+    level: 4,
+    gloss: { en: 'to catch (in time)', id: 'terkejar; sempat naik' },
+  },
+  准时: {
+    hanzi: '准时',
+    pinyin: 'zhǔnshí',
+    level: 4,
+    gloss: { en: 'on time; punctual', id: 'tepat waktu' },
+  },
+  按时: {
+    hanzi: '按时',
+    pinyin: 'ànshí',
+    level: 4,
+    gloss: { en: 'at the set time', id: 'sesuai waktu' },
+  },
+  迟: {
+    hanzi: '迟',
+    pinyin: 'chí',
+    level: 4,
+    gloss: { en: 'late', id: 'terlambat' },
+  },
+  秒: {
+    hanzi: '秒',
+    pinyin: 'miǎo',
+    level: 4,
+    gloss: { en: 'second (of time)', id: 'detik' },
+  },
+  转机: {
+    hanzi: '转机',
+    pinyin: 'zhuǎnjī',
+    level: 4,
+    gloss: { en: 'to change planes', id: 'transit (ganti pesawat)' },
+  },
+  降落: {
+    hanzi: '降落',
+    pinyin: 'jiàngluò',
+    level: 4,
+    gloss: { en: 'to land', id: 'mendarat' },
+  },
+  座位: {
+    hanzi: '座位',
+    pinyin: 'zuòwèi',
+    level: 4,
+    gloss: { en: 'seat', id: 'tempat duduk' },
+  },
+  出口: {
+    hanzi: '出口',
+    pinyin: 'chūkǒu',
+    level: 4,
+    gloss: { en: 'exit', id: 'pintu keluar' },
+  },
+  正好: {
+    hanzi: '正好',
+    pinyin: 'zhènghǎo',
+    level: 4,
+    gloss: { en: 'just in time; just right', id: 'pas; kebetulan' },
+  },
+  重_chong2: {
+    hanzi: '重',
+    pinyin: 'chóng',
+    level: 4,
+    gloss: { en: 'again; anew', id: 'ulang; lagi' },
+  },
+} as const satisfies Record<string, WordEntry>;
