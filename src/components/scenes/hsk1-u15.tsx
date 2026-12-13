@@ -306,7 +306,7 @@ export const HSK1_U15_SCENES: Record<keyof typeof HSK1_U15_WORDS, () => ReactNod
   小学生: () => (
     <G>
       <Circle cx={70} cy={62} r={52} fill={COLORS.goldSoft} />
-      <Place x={18} y={22} size={100}>
+      <Place x={4} y={-8} size={130}>
         <FamilyArt member={FamilyMember.Brother} />
       </Place>
       <Rect x={112} y={70} width={26} height={34} rx={6} fill={COLORS.red} stroke={INK} strokeWidth={2} />
@@ -426,8 +426,8 @@ export const HSK1_U15_SCENES: Record<keyof typeof HSK1_U15_WORDS, () => ReactNod
       <Figure x={60} y={98} color={COLORS.red} />
       <Figure x={102} y={98} color={COLORS.sky} />
       <Figure x={130} y={98} color={COLORS.sky} woman />
-      <Cup x={34} y={8} drink="tea" scale={0.5} />
-      <Cup x={108} y={6} drink="water" scale={0.5} />
+      <Cup x={34} y={16} drink="tea" scale={0.5} />
+      <Cup x={108} y={10} drink="water" scale={0.4} />
     </G>
   ),
   有些: () => (
