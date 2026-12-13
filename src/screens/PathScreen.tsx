@@ -1,4 +1,5 @@
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useRef } from 'react';
+import { Pressable, ScrollView, StyleSheet, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
 import Animated, { BounceIn, FadeInDown } from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { Lantern, Panda } from '../components/characters';
@@ -19,6 +20,14 @@ const ROW = 140;
 const WIGGLE = [0, 52, 74, 40, -24] as const;
 /** TRAIL_WIDTH is the drawing width of the trail, centred on the screen. */
 const TRAIL_WIDTH = 320;
+/** NODE_CENTER is how far below its row's top a lesson stop's circle centre sits (ring margin + half ring). */
+const NODE_CENTER = 70;
+
+/**
+ * CurrentStopLayout collects the measurements needed to centre the current lesson:
+ * the viewport height, the unit's offset in the scroll content and the path's offset in the unit.
+ */
+type CurrentStopLayout = { lessonId?: string; viewport?: number; unitY?: number; pathY?: number; done: boolean };
 
 type Props = {
   progress: Progress;
@@ -36,6 +45,24 @@ export function PathScreen(props: Props) {
     if (completed.includes(lesson.id)) return NodeState.Done;
     return lessons.indexOf(lesson) === firstOpen ? NodeState.Current : NodeState.Locked;
   };
+
+  // The home screen remounts every time the learner comes back from a lesson, so centring the
+  // current stop once its layout is known covers both the first open and the return trip.
+  // The scroll view is keyed by the current lesson, so a cloud merge that moves it re-measures and re-centres.
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const layout = useRef<CurrentStopLayout>({ done: false });
+  const currentId = lessons[firstOpen]?.id;
+  const currentUnit = COURSE.findIndex((u) => u.lessons.some((l) => l.id === currentId));
+  const currentRow = currentUnit < 0 ? -1 : COURSE[currentUnit].lessons.findIndex((l) => l.id === currentId);
+  const centreCurrentStop = (patch: Partial<CurrentStopLayout>) => {
+    if (layout.current.lessonId !== currentId) layout.current = { lessonId: currentId, done: false };
+    const l = Object.assign(layout.current, patch);
+    if (l.done || l.viewport === undefined || l.unitY === undefined || l.pathY === undefined) return;
+    l.done = true;
+    const stopY = l.unitY + l.pathY + currentRow * ROW + NODE_CENTER;
+    scrollRef.current?.scrollTo({ y: Math.max(0, stopY - l.viewport / 2), animated: false });
+  };
+  const measuredY = (e: LayoutChangeEvent) => e.nativeEvent.layout.y;
 
   return (
     <View style={styles.screen}>
@@ -64,11 +91,17 @@ export function PathScreen(props: Props) {
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView
+        key={currentId}
+        ref={scrollRef}
+        contentContainerStyle={styles.scroll}
+        onLayout={(e) => centreCurrentStop({ viewport: e.nativeEvent.layout.height })}
+      >
         {COURSE.map((unit, ui) => {
           const done = unit.lessons.filter((l) => completed.includes(l.id)).length;
+          const holdsCurrent = ui === currentUnit;
           return (
-            <View key={unit.id}>
+            <View key={unit.id} onLayout={holdsCurrent ? (e) => centreCurrentStop({ unitY: measuredY(e) }) : undefined}>
               {unit.level !== COURSE[ui - 1]?.level && <Text style={styles.levelTitle}>HSK {unit.level}</Text>}
               <Animated.View entering={FadeInDown.duration(400)} style={styles.banner}>
                 <View style={styles.bannerText}>
@@ -94,7 +127,10 @@ export function PathScreen(props: Props) {
                 </View>
               </Animated.View>
 
-              <View style={[styles.path, { height: unit.lessons.length * ROW + 20 }]}>
+              <View
+                style={[styles.path, { height: unit.lessons.length * ROW + 20 }]}
+                onLayout={holdsCurrent ? (e) => centreCurrentStop({ pathY: measuredY(e) }) : undefined}
+              >
                 <Trail count={unit.lessons.length} doneCount={done} />
                 {unit.lessons.map((lesson, i) => (
                   <LessonNode
@@ -138,7 +174,7 @@ export function PathScreen(props: Props) {
 
 /** Trail draws the winding dotted road that links the lesson stops; the walked part is gold. */
 function Trail(props: { count: number; doneCount: number }) {
-  const point = (i: number) => ({ x: TRAIL_WIDTH / 2 + WIGGLE[i % WIGGLE.length], y: i * ROW + 70 });
+  const point = (i: number) => ({ x: TRAIL_WIDTH / 2 + WIGGLE[i % WIGGLE.length], y: i * ROW + NODE_CENTER });
   const segment = (i: number) => {
     const a = point(i);
     const b = point(i + 1);
