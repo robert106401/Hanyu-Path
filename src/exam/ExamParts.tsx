@@ -6,7 +6,21 @@ import { Text } from '../components/Text';
 import { getWord, type WordId } from '../content/words';
 import type { Locale } from '../content/types';
 import { COLORS, FONT } from '../theme';
-import { boardItem, glyphsOf, hanziCount, heardOf, isCorrect, itemOf, LETTERS, partQuestions, turnsOf, type Expected, type Question, type Response } from './paper';
+import {
+  boardItem,
+  glyphsOf,
+  hanziCount,
+  heardOf,
+  isCorrect,
+  itemOf,
+  LETTERS,
+  partQuestions,
+  turnsOf,
+  type Expected,
+  type Glyph,
+  type Question,
+  type Response,
+} from './paper';
 import { et, PART_HINTS, PART_NUMERALS } from './strings';
 import { PartKind, type Ask, type Heard, type Line, type Part, type Piece } from './types';
 
@@ -33,28 +47,44 @@ type PartProps = {
   ruby: boolean;
 };
 
-/** RubyLine prints a line the way HSK 1–2 papers do: pinyin above every word, gaps as （ ）. */
+/** CLOSING marks punctuation that must not begin a printed line. */
+const CLOSING = new Set(['，', '。', '？', '！', '：', '、', '”']);
+
+/** RubyLine prints a line word by word, with pinyin above each word when `ruby` is on. */
 export function RubyLine(props: { line: Line; size?: number; star?: boolean; inverse?: boolean; ruby?: boolean }) {
   const size = props.size ?? 20;
   const ink = props.inverse ? { color: '#fff' } : null;
   const ruby = props.ruby ?? true;
   const glyphs = glyphsOf(props.line);
   const lifted = ruby || glyphs.some((g) => g.kind === 'gap' && g.pinyin);
+  // Closing punctuation rides on the cell before it, so a line never starts with ， or 。
+  const trails = (g: Glyph | undefined) => g?.kind === 'punct' && CLOSING.has(g.text);
   return (
     <View style={styles.ruby}>
       {props.star && <Text style={[styles.star, { fontSize: size }]}>★</Text>}
-      {glyphs.map((g, i) =>
-        g.kind === 'break' ? (
-          <View key={i} style={styles.lineBreak} />
-        ) : (
-        <View key={i} style={styles.rubyCell}>
-          {lifted && <Text style={[styles.rubyPinyin, ink]}>{g.kind === 'word' && ruby ? g.pinyin : g.kind === 'gap' ? (g.pinyin ?? ' ') : ' '}</Text>}
-          <Text style={[styles.rubyHanzi, { fontSize: size, lineHeight: size * 1.3 }, ink]}>
-            {g.kind === 'word' ? g.hanzi : g.kind === 'punct' ? g.text : '（　　）'}
-          </Text>
-        </View>
-        ),
-      )}
+      {glyphs.map((g, i) => {
+        if (g.kind === 'break') return <View key={i} style={styles.lineBreak} />;
+        if (i > 0 && glyphs[i - 1].kind !== 'break' && trails(g)) return null;
+        let tail = '';
+        for (let j = i + 1; j < glyphs.length; j++) {
+          const next = glyphs[j];
+          if (next.kind !== 'punct' || !CLOSING.has(next.text)) break;
+          tail += next.text;
+        }
+        return (
+          <View key={i} style={styles.rubyCell}>
+            {lifted && (
+              <Text style={[styles.rubyPinyin, ink]}>
+                {g.kind === 'word' && ruby ? g.pinyin : g.kind === 'gap' ? (g.pinyin ?? ' ') : ' '}
+              </Text>
+            )}
+            <Text style={[styles.rubyHanzi, { fontSize: size, lineHeight: size * 1.3 }, ink]}>
+              {g.kind === 'word' ? g.hanzi : g.kind === 'punct' ? g.text : '（　　）'}
+              {tail}
+            </Text>
+          </View>
+        );
+      })}
     </View>
   );
 }
@@ -89,7 +119,8 @@ export function PartView(props: PartProps) {
   );
 }
 
-const same = (a: Question, b?: Question) => !!b && a.part === b.part && a.item === b.item && a.board === b.board && a.section === b.section;
+const same = (a: Question, b?: Question) =>
+  !!b && a.part === b.part && a.item === b.item && a.board === b.board && a.section === b.section;
 
 /** BoardOptions prints a shared A–F board: pictures in a grid, or lettered lines. */
 function BoardOptions(props: { part: Part; board: number; ruby: boolean }) {
@@ -159,7 +190,9 @@ function QuestionRow(props: PartProps & { q: Question }) {
       ) : (
         <Text style={styles.qNo}>{q.no}.</Text>
       )}
-      {mark && <Text style={[styles.mark, { color: mark === 'good' ? COLORS.jade : COLORS.bad }]}>{mark === 'good' ? '✓' : '✗'}</Text>}
+      {mark && (
+        <Text style={[styles.mark, { color: mark === 'good' ? COLORS.jade : COLORS.bad }]}>{mark === 'good' ? '✓' : '✗'}</Text>
+      )}
     </View>
   );
 
@@ -167,8 +200,19 @@ function QuestionRow(props: PartProps & { q: Question }) {
     <View style={[styles.question, example && styles.exampleBox, mark === 'bad' && styles.wrongBox]}>
       {head}
       <Prompt {...props} />
-      <Answer part={part} q={q} response={response} onAnswer={answer} locked={locked} mode={mode} locale={props.locale} ruby={props.ruby} />
-      {(mark === 'bad' || (mode === PartMode.Review && (q.expected.kind === 'sentence' || q.expected.kind === 'essay'))) && <Key q={q} part={part} locale={props.locale} />}
+      <Answer
+        part={part}
+        q={q}
+        response={response}
+        onAnswer={answer}
+        locked={locked}
+        mode={mode}
+        locale={props.locale}
+        ruby={props.ruby}
+      />
+      {(mark === 'bad' || (mode === PartMode.Review && (q.expected.kind === 'sentence' || q.expected.kind === 'essay'))) && (
+        <Key q={q} part={part} locale={props.locale} />
+      )}
     </View>
   );
 }
@@ -196,7 +240,12 @@ function Prompt(props: PartProps & { q: Question }) {
     const reveal = mode === PartMode.Review || q.no === 0;
     return (
       <View style={styles.readBlock}>
-        {opensPassage && (reveal ? <Transcript heard={heard} ruby={ruby} /> : <Listening playing={mode === PartMode.Playing} locale={props.locale} />)}
+        {opensPassage &&
+          (reveal ? (
+            <Transcript heard={heard} ruby={ruby} />
+          ) : (
+            <Listening playing={mode === PartMode.Playing} locale={props.locale} />
+          ))}
         {ask && reveal && <RubyLine line={ask.ask} ruby={ruby} size={17} />}
       </View>
     );
@@ -271,7 +320,9 @@ function ClozeBody(props: { body: Line; first: number }) {
   let gap = props.first;
   return (
     <Text style={styles.clozeText}>
-      {glyphsOf(props.body).map((g) => (g.kind === 'word' ? g.hanzi : g.kind === 'punct' ? g.text : g.kind === 'gap' ? `（${gap++}）＿＿＿＿` : '')).join('')}
+      {glyphsOf(props.body)
+        .map((g) => (g.kind === 'word' ? g.hanzi : g.kind === 'punct' ? g.text : g.kind === 'gap' ? `（${gap++}）＿＿＿＿` : ''))
+        .join('')}
     </Text>
   );
 }
@@ -282,7 +333,13 @@ function Listening(props: { playing: boolean; locale: Locale }) {
     <View style={styles.listening}>
       <Svg width={22} height={22} viewBox="0 0 24 24">
         <Path d="M3 9v6h4l5 4V5L7 9H3z" fill={props.playing ? COLORS.sky : COLORS.lockedEdge} />
-        <Path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke={props.playing ? COLORS.sky : COLORS.lockedEdge} strokeWidth={2.2} fill="none" strokeLinecap="round" />
+        <Path
+          d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"
+          stroke={props.playing ? COLORS.sky : COLORS.lockedEdge}
+          strokeWidth={2.2}
+          fill="none"
+          strokeLinecap="round"
+        />
       </Svg>
       {props.playing && <Text style={styles.listeningText}>{et(props.locale, 'nowPlaying')}</Text>}
     </View>
@@ -334,7 +391,16 @@ function PieceView(props: { piece: Piece }) {
 }
 
 /** Answer is the control for one question: three options, A–F letters, or a box for a written character. */
-function Answer(props: { part: Part; q: Question; response?: Response; onAnswer: (r: Response) => void; locked: boolean; mode: PartMode; locale: Locale; ruby: boolean }) {
+function Answer(props: {
+  part: Part;
+  q: Question;
+  response?: Response;
+  onAnswer: (r: Response) => void;
+  locked: boolean;
+  mode: PartMode;
+  locale: Locale;
+  ruby: boolean;
+}) {
   const { part, q } = props;
   if (part.kind === PartKind.WriteSentence)
     return (
@@ -471,7 +537,8 @@ function Key(props: { q: Question; part: Part; locale: Locale }) {
   const { expected } = props.q;
   return (
     <Text style={styles.key}>
-      {et(props.locale, expected.kind === 'sentence' || expected.kind === 'essay' ? 'reference' : 'answerKey')}: {expected.kind === 'choice' ? LETTERS[expected.index] : String(keyOf(expected))}
+      {et(props.locale, expected.kind === 'sentence' || expected.kind === 'essay' ? 'reference' : 'answerKey')}:{' '}
+      {expected.kind === 'choice' ? LETTERS[expected.index] : String(keyOf(expected))}
     </Text>
   );
 }
@@ -488,9 +555,26 @@ const styles = StyleSheet.create({
   partHint: { fontSize: 14, color: COLORS.muted, marginTop: -8 },
   boardBlock: { gap: 12 },
   pictureGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
-  pictureCell: { alignItems: 'center', backgroundColor: COLORS.card, borderRadius: 12, borderWidth: 1, borderColor: COLORS.line, padding: 4 },
+  pictureCell: {
+    alignItems: 'center',
+    backgroundColor: COLORS.card,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: COLORS.line,
+    padding: 4,
+  },
   wordBoard: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  wordChip: { flexDirection: 'row', alignItems: 'flex-end', gap: 4, backgroundColor: COLORS.card, borderRadius: 10, borderWidth: 1, borderColor: COLORS.line, paddingHorizontal: 10, paddingVertical: 6 },
+  wordChip: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: 4,
+    backgroundColor: COLORS.card,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: COLORS.line,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+  },
   pieceText: { fontSize: 26, fontFamily: FONT.hanzi },
   lineBoard: { gap: 6, backgroundColor: COLORS.card, borderRadius: 12, borderWidth: 1, borderColor: COLORS.line, padding: 10 },
   lineOption: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
@@ -511,20 +595,56 @@ const styles = StyleSheet.create({
   listeningText: { color: COLORS.sky, fontWeight: '800' },
   pieceRow: { flexDirection: 'row', gap: 4 },
   pieceCol: { alignItems: 'center' },
-  tian: { width: 54, height: 54, borderWidth: 1.5, borderColor: COLORS.red, alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff' },
+  tian: {
+    width: 54,
+    height: 54,
+    borderWidth: 1.5,
+    borderColor: COLORS.red,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#fff',
+  },
   tianChar: { fontSize: 34, fontFamily: FONT.hanzi },
   split: { flexDirection: 'row', width: '100%', height: '100%', alignItems: 'center' },
   given: { flex: 1, textAlign: 'center', fontSize: 30, fontFamily: FONT.hanzi },
-  missing: { flex: 1, height: '80%', marginRight: 3, borderWidth: 1.5, borderStyle: 'dashed', borderColor: COLORS.muted, borderRadius: 4 },
+  missing: {
+    flex: 1,
+    height: '80%',
+    marginRight: 3,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: COLORS.muted,
+    borderRadius: 4,
+  },
   letters: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   letterChoice: { fontWeight: '900', fontSize: 18, color: COLORS.ink },
   picks: { flexDirection: 'row', gap: 8, justifyContent: 'center' },
   textPicks: { gap: 8 },
   textPick: { flexDirection: 'row', alignItems: 'flex-end', gap: 10 },
-  choice: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 12, borderWidth: 2, borderColor: COLORS.lineEdge, backgroundColor: COLORS.paper },
+  choice: {
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: COLORS.lineEdge,
+    backgroundColor: COLORS.paper,
+  },
   choiceWide: { paddingHorizontal: 8, paddingVertical: 6, alignItems: 'flex-start' },
   choiceOn: { backgroundColor: COLORS.sky, borderColor: COLORS.skyEdge },
-  input: { borderWidth: 2, borderColor: COLORS.lineEdge, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8, fontSize: 24, fontFamily: FONT.hanzi, width: 160, backgroundColor: '#fff', color: COLORS.ink },
+  input: {
+    borderWidth: 2,
+    borderColor: COLORS.lineEdge,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    fontSize: 24,
+    fontFamily: FONT.hanzi,
+    width: 160,
+    backgroundColor: '#fff',
+    color: COLORS.ink,
+  },
   key: { color: COLORS.jadeEdge, fontWeight: '900' },
   sentenceTask: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   givenWord: { fontSize: 26, fontFamily: FONT.hanzi, fontWeight: '900' },
