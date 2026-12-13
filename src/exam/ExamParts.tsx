@@ -6,7 +6,7 @@ import { Text } from '../components/Text';
 import { getWord, type WordId } from '../content/words';
 import type { Locale } from '../content/types';
 import { COLORS, FONT } from '../theme';
-import { boardItem, glyphsOf, heardOf, isCorrect, itemOf, LETTERS, partQuestions, turnsOf, type Expected, type Question, type Response } from './paper';
+import { boardItem, glyphsOf, heardOf, isCorrect, itemOf, LETTERS, partQuestions, turnsOf, type Expected, type Glyph, type Question, type Response } from './paper';
 import { et, PART_HINTS, PART_NUMERALS } from './strings';
 import { PartKind, type Ask, type Heard, type Line, type Part, type Piece } from './types';
 
@@ -33,28 +33,40 @@ type PartProps = {
   ruby: boolean;
 };
 
-/** RubyLine prints a line the way HSK 1–2 papers do: pinyin above every word, gaps as （ ）. */
+/** CLOSING marks punctuation that must not begin a printed line. */
+const CLOSING = new Set(['，', '。', '？', '！', '：', '、', '”']);
+
+/** RubyLine prints a line word by word, with pinyin above each word when `ruby` is on. */
 export function RubyLine(props: { line: Line; size?: number; star?: boolean; inverse?: boolean; ruby?: boolean }) {
   const size = props.size ?? 20;
   const ink = props.inverse ? { color: '#fff' } : null;
   const ruby = props.ruby ?? true;
   const glyphs = glyphsOf(props.line);
   const lifted = ruby || glyphs.some((g) => g.kind === 'gap' && g.pinyin);
+  // Closing punctuation rides on the cell before it, so a line never starts with ， or 。
+  const trails = (g: Glyph | undefined) => g?.kind === 'punct' && CLOSING.has(g.text);
   return (
     <View style={styles.ruby}>
       {props.star && <Text style={[styles.star, { fontSize: size }]}>★</Text>}
-      {glyphs.map((g, i) =>
-        g.kind === 'break' ? (
-          <View key={i} style={styles.lineBreak} />
-        ) : (
-        <View key={i} style={styles.rubyCell}>
-          {lifted && <Text style={[styles.rubyPinyin, ink]}>{g.kind === 'word' && ruby ? g.pinyin : g.kind === 'gap' ? (g.pinyin ?? ' ') : ' '}</Text>}
-          <Text style={[styles.rubyHanzi, { fontSize: size, lineHeight: size * 1.3 }, ink]}>
-            {g.kind === 'word' ? g.hanzi : g.kind === 'punct' ? g.text : '（　　）'}
-          </Text>
-        </View>
-        ),
-      )}
+      {glyphs.map((g, i) => {
+        if (g.kind === 'break') return <View key={i} style={styles.lineBreak} />;
+        if (i > 0 && glyphs[i - 1].kind !== 'break' && trails(g)) return null;
+        let tail = '';
+        for (let j = i + 1; j < glyphs.length; j++) {
+          const next = glyphs[j];
+          if (next.kind !== 'punct' || !CLOSING.has(next.text)) break;
+          tail += next.text;
+        }
+        return (
+          <View key={i} style={styles.rubyCell}>
+            {lifted && <Text style={[styles.rubyPinyin, ink]}>{g.kind === 'word' && ruby ? g.pinyin : g.kind === 'gap' ? (g.pinyin ?? ' ') : ' '}</Text>}
+            <Text style={[styles.rubyHanzi, { fontSize: size, lineHeight: size * 1.3 }, ink]}>
+              {g.kind === 'word' ? g.hanzi : g.kind === 'punct' ? g.text : '（　　）'}
+              {tail}
+            </Text>
+          </View>
+        );
+      })}
     </View>
   );
 }
