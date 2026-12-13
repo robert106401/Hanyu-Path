@@ -3,25 +3,24 @@ import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } fr
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
 /**
- * HSK1_UNIT10 teaches shopping: shops and prices, hundreds and small
- * change, choosing between things and buying gifts. Story: Rina shops at a
- * mall for her younger brother's present, with Li Ming's help. All text is
- * original.
+ * HSK1_UNIT10 teaches shopping with 2025 level-1 words and grammar only:
+ * shops, cheap and expensive, hundreds and thousands, and giving. Story:
+ * Rina shops at the supermarket with Li Ming. All text is original.
  */
 export const HSK1_UNIT10: Unit = {
   id: 'hsk1-u10',
   level: 1,
   title: { en: 'Shopping', id: 'Belanja' },
   scene: {
-    en: 'Ask prices, count money and choose a present at the mall',
-    id: 'Menanyakan harga, menghitung uang, dan memilih hadiah di mal',
+    en: 'Go to the shops, ask if it is cheap, count big numbers and give money',
+    id: 'Pergi ke toko, bertanya murah atau tidak, menghitung angka besar, dan memberi uang',
   },
-  emblem: '商场',
+  emblem: '超市',
   lessons: [
     {
       id: 'hsk1-u10-l1',
-      title: { en: 'At the shop', id: 'Di toko' },
-      teaches: ['商店', '商场', '贵', '少', '还有'],
+      title: { en: 'At the supermarket', id: 'Di supermarket' },
+      teaches: ['商店', '超市', '店', '卖', '多'],
       exercises: [
         {
           kind: K.NewWord,
@@ -32,22 +31,29 @@ export const HSK1_UNIT10: Unit = {
             'Saya pergi ke toko untuk membeli buah.',
           ),
         },
-        { kind: K.NewWord, word: '商场', example: say(['商场', '很', '大', '。'], 'The mall is big.', 'Malnya besar.') },
-        { kind: K.Listen, word: '商场', options: ['商店', '商场', '学校'] },
+        {
+          kind: K.NewWord,
+          word: '超市',
+          example: say(['超市', '很', '大', '。'], 'The supermarket is big.', 'Supermarketnya besar.'),
+        },
+        { kind: K.Listen, word: '超市', options: ['超市', '商店', '学校'] },
         {
           kind: K.Grammar,
           card: {
-            title: { en: 'Going somewhere to do something', id: 'Pergi ke suatu tempat untuk melakukan sesuatu' },
+            title: {
+              en: '〔一级 56〕 Go somewhere to do something',
+              id: '〔一级 56〕 Pergi ke suatu tempat untuk melakukan sesuatu',
+            },
             pattern: '去 + place + verb',
             rule: {
-              en: 'Say where you go first, then what you do there. No word for "to" or "in order to" is needed: 去商店买茶 is "go to the shop to buy tea".',
-              id: 'Sebutkan tempatnya dulu, lalu kegiatannya. Tidak perlu kata "untuk": 去商店买茶 berarti "pergi ke toko untuk membeli teh".',
+              en: 'Say where you go first, then what you do there. No word for "to" or "in order to" is needed: 去超市买茶 is "go to the supermarket to buy tea".',
+              id: 'Sebutkan tempatnya dulu, lalu kegiatannya. Tidak perlu kata "untuk": 去超市买茶 berarti "pergi ke supermarket untuk membeli teh".',
             },
             examples: [
               say(
-                ['我', '去', '商场', '买', '茶', '。'],
-                'I am going to the mall to buy tea.',
-                'Saya pergi ke mal untuk membeli teh.',
+                ['我', '去', '超市', '买', '茶', '。'],
+                'I am going to the supermarket to buy tea.',
+                'Saya pergi ke supermarket untuk membeli teh.',
               ),
               say(
                 ['他', '去', '饭店', '吃', '米饭', '。'],
@@ -60,12 +66,57 @@ export const HSK1_UNIT10: Unit = {
         {
           kind: K.Build,
           sentence: say(
-            ['我', '想', '去', '商场', '买', '茶', '。'],
-            'I want to go to the mall to buy tea.',
-            'Saya ingin pergi ke mal untuk membeli teh.',
+            ['我', '想', '去', '超市', '买', '水', '。'],
+            'I want to go to the supermarket to buy water.',
+            'Saya ingin pergi ke supermarket untuk membeli air.',
           ),
           distractors: ['在', '的'],
         },
+        {
+          kind: K.NewWord,
+          word: '卖',
+          example: say(['超市', '卖', '水果', '。'], 'The supermarket sells fruit.', 'Supermarket menjual buah.'),
+        },
+        {
+          kind: K.NewWord,
+          word: '店',
+          example: say(['这', '个', '店', '卖', '茶', '。'], 'This shop sells tea.', 'Toko ini menjual teh.'),
+        },
+        { kind: K.ChooseMeaning, word: '卖', options: ['卖', '买', '要'] },
+        {
+          kind: K.NewWord,
+          word: '多',
+          example: say(
+            ['超市', '人', '很', '多', '。'],
+            'There are lots of people at the supermarket.',
+            'Di supermarket orangnya banyak.',
+          ),
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Rina,
+          prompt: say(['这', '个', '店', '卖', '什么', '？'], 'What does this shop sell?', 'Toko ini menjual apa?'),
+          options: [
+            say(['这', '个', '店', '卖', '水果', '。'], 'This shop sells fruit.', 'Toko ini menjual buah.'),
+            say(['我', '去', '超市', '。'], 'I am going to the supermarket.', 'Saya pergi ke supermarket.'),
+            say(['我', '喜欢', '喝', '茶', '。'], 'I like drinking tea.', 'Saya suka minum teh.'),
+          ],
+          answer: 0,
+        },
+        { kind: K.Tone, word: '卖', options: ['māi', 'mǎi', 'mài'] },
+        {
+          kind: K.Speak,
+          sentence: say(['超市', '卖', '水果', '。'], 'The supermarket sells fruit.', 'Supermarket menjual buah.'),
+        },
+        { kind: K.Write, word: '卖', char: '卖' },
+        { kind: K.Match, words: ['商店', '超市', '店', '卖', '多'] },
+      ],
+    },
+    {
+      id: 'hsk1-u10-l2',
+      title: { en: 'Cheap or expensive?', id: 'Murah atau mahal?' },
+      teaches: ['贵', '便宜', '少', '一点儿'],
+      exercises: [
         {
           kind: K.NewWord,
           word: '贵',
@@ -73,252 +124,154 @@ export const HSK1_UNIT10: Unit = {
         },
         {
           kind: K.NewWord,
-          word: '少',
-          example: say(['商场', '人', '很', '少', '。'], 'There are few people at the mall.', 'Di mal orangnya sedikit.'),
-        },
-        { kind: K.ChooseMeaning, word: '贵', options: ['贵', '少', '大'] },
-        {
-          kind: K.NewWord,
-          word: '还有',
-          example: say(['你', '还有', '茶', '吗', '？'], 'Do you still have tea?', 'Masih ada teh?'),
-        },
-        {
-          kind: K.Respond,
-          speaker: Character.Rina,
-          prompt: say(['你', '还有', '水果', '吗', '？'], 'Do you still have fruit?', 'Masih ada buah?'),
-          options: [
-            say(['有', '，', '水果', '五', '块', '钱', '。'], 'Yes, the fruit is 5 yuan.', 'Ada, buahnya 5 yuan.'),
-            say(['我', '去', '商场', '。'], 'I am going to the mall.', 'Saya pergi ke mal.'),
-            say(['我', '喜欢', '喝', '茶', '。'], 'I like drinking tea.', 'Saya suka minum teh.'),
-          ],
-          answer: 0,
-        },
-        { kind: K.Tone, word: '贵', options: ['guī', 'guǐ', 'guì'] },
-        { kind: K.Speak, sentence: say(['这', '个', '很', '贵', '。'], 'This one is expensive.', 'Yang ini mahal.') },
-        { kind: K.Write, word: '少', char: '少' },
-        { kind: K.Match, words: ['商店', '商场', '贵', '少', '还有'] },
-      ],
-    },
-    {
-      id: 'hsk1-u10-l2',
-      title: { en: 'Counting money', id: 'Menghitung uang' },
-      teaches: ['百', '零', '元', '毛'],
-      exercises: [
-        { kind: K.NewWord, word: '百', example: say(['一', '百'], '100', '100') },
-        { kind: K.NewWord, word: '零', example: say(['一', '百', '零', '五'], '105', '105') },
-        {
-          kind: K.Grammar,
-          card: {
-            title: { en: 'Hundreds, and 零 for a gap', id: 'Ratusan, dan 零 untuk tempat kosong' },
-            pattern: '三百 · 三百五十 · 三百零五',
-            rule: {
-              en: 'Hundreds work like tens: number + 百. When the tens place is empty, say 零 to fill the gap: 305 is 三百零五. Two hundred is usually 两百.',
-              id: 'Ratusan seperti puluhan: angka + 百. Jika puluhannya kosong, ucapkan 零 untuk mengisinya: 305 adalah 三百零五. Dua ratus biasanya 两百.',
-            },
-            examples: [
-              say(['三', '百'], '300', '300'),
-              say(['三', '百', '五', '十'], '350', '350'),
-              say(['三', '百', '零', '五'], '305', '305'),
-            ],
-          },
-        },
-        { kind: K.Build, sentence: say(['两', '百', '零', '八'], '208', '208'), distractors: ['十', '二'] },
-        { kind: K.Build, sentence: say(['五', '百', '六', '十'], '560', '560'), distractors: ['零', '个'] },
-        { kind: K.NewWord, word: '元', example: say(['十', '元'], '10 yuan', '10 yuan') },
-        { kind: K.NewWord, word: '毛', example: say(['五', '毛'], '0.5 yuan', '0,5 yuan') },
-        {
-          kind: K.Grammar,
-          card: {
-            title: { en: 'Yuan, kuai and mao', id: 'Yuan, kuai, dan mao' },
-            pattern: '元 = 块 · 1 元 = 10 毛',
-            rule: {
-              en: 'Prices are written with 元 but usually spoken with 块. A tenth of a yuan is 毛. 八块五毛 is 8.50; people often drop the last 毛: 八块五.',
-              id: 'Harga ditulis dengan 元 tetapi biasanya diucapkan dengan 块. Sepersepuluh yuan disebut 毛. 八块五毛 adalah 8,50; orang sering menghilangkan 毛 terakhir: 八块五.',
-            },
-            examples: [
-              say(['二', '十', '元'], '20 yuan (written)', '20 yuan (tulisan)'),
-              say(['二', '十', '块'], '20 yuan (spoken)', '20 yuan (lisan)'),
-              say(['八', '块', '五', '毛'], '8.50 yuan', '8,50 yuan'),
-            ],
-          },
-        },
-        { kind: K.Listen, word: '毛', options: ['毛', '百', '零'] },
-        { kind: K.ChooseMeaning, word: '零', options: ['零', '百', '十'] },
-        {
-          kind: K.Respond,
-          speaker: Character.Li,
-          prompt: say(['一', '杯', '茶', '多少', '钱', '？'], 'How much is a cup of tea?', 'Secangkir teh berapa harganya?'),
-          options: [
-            say(['六', '块', '五', '毛', '。'], '6.50 yuan.', '6,50 yuan.'),
-            say(['我', '要', '一', '杯', '茶', '。'], "I'll have a cup of tea.", 'Saya pesan secangkir teh.'),
-            say(['我', '没有', '茶', '。'], "I don't have tea.", 'Saya tidak punya teh.'),
-          ],
-          answer: 0,
-        },
-        {
-          kind: K.Build,
-          sentence: say(['水果', '十', '二', '块', '五', '毛', '。'], 'The fruit is 12.50 yuan.', 'Buahnya 12,50 yuan.'),
-          distractors: ['百', '杯'],
-        },
-        { kind: K.Tone, word: '百', options: ['bāi', 'bái', 'bǎi'] },
-        { kind: K.Speak, sentence: say(['一', '百', '零', '五', '块', '。'], '105 yuan.', '105 yuan.') },
-        { kind: K.Write, word: '百', char: '百' },
-        { kind: K.Match, words: ['百', '零', '元', '毛', '块'] },
-      ],
-    },
-    {
-      id: 'hsk1-u10-l3',
-      title: { en: 'This one or that one?', id: 'Yang ini atau yang itu?' },
-      teaches: ['包', '还是', '试', '别的'],
-      exercises: [
-        { kind: K.NewWord, word: '包', example: say(['这', '个', '包', '很', '大', '。'], 'This bag is big.', 'Tas ini besar.') },
-        {
-          kind: K.NewWord,
-          word: '还是',
+          word: '便宜',
           example: say(
-            ['你', '要', '这', '个', '还是', '那', '个', '？'],
-            'Do you want this one or that one?',
-            'Kamu mau yang ini atau yang itu?',
+            ['超市', '的', '水果', '很', '便宜', '。'],
+            'The fruit at the supermarket is cheap.',
+            'Buah di supermarket murah.',
           ),
         },
+        { kind: K.ChooseMeaning, word: '便宜', options: ['便宜', '贵', '多'] },
         {
           kind: K.Grammar,
           card: {
-            title: { en: '还是 asks "A or B?"', id: '还是 menanyakan "A atau B?"' },
-            pattern: 'A + 还是 + B ？',
+            title: { en: '〔一级 49〕 Asking with "A not A"', id: '〔一级 49〕 Bertanya dengan pola "A tidak A"' },
+            pattern: 'adjective/verb + 不 + adjective/verb ？',
             rule: {
-              en: '还是 offers a choice in a question, so the sentence needs no 吗. Answer by repeating the one you choose.',
-              id: '还是 memberi pilihan dalam pertanyaan, jadi kalimatnya tidak perlu 吗. Jawab dengan mengulang pilihanmu.',
+              en: 'Say the word, then 不, then the word again, and you have a yes/no question: 贵不贵？ means "Is it expensive?". Do not add 吗 to this kind of question.',
+              id: 'Ucapkan kata itu, lalu 不, lalu kata itu lagi, maka jadilah pertanyaan ya/tidak: 贵不贵？ berarti "Mahal tidak?". Jangan tambahkan 吗 pada pertanyaan seperti ini.',
             },
             examples: [
-              say(['你', '喝', '茶', '还是', '喝', '水', '？'], 'Will you drink tea or water?', 'Kamu minum teh atau air?'),
+              say(['水果', '贵', '不', '贵', '？'], 'Is the fruit expensive?', 'Buahnya mahal tidak?'),
               say(
-                ['你', '要', '大', '的', '还是', '小', '的', '？'],
-                'Do you want the big one or the small one?',
-                'Kamu mau yang besar atau yang kecil?',
+                ['你', '去', '不', '去', '超市', '？'],
+                'Are you going to the supermarket?',
+                'Kamu pergi ke supermarket tidak?',
               ),
             ],
           },
         },
         {
           kind: K.Build,
-          sentence: say(
-            ['你', '要', '大', '的', '还是', '小', '的', '？'],
-            'Do you want the big one or the small one?',
-            'Kamu mau yang besar atau yang kecil?',
-          ),
+          sentence: say(['这', '个', '贵', '不', '贵', '？'], 'Is this one expensive?', 'Yang ini mahal tidak?'),
           distractors: ['吗', '很'],
         },
         {
-          kind: K.Respond,
-          speaker: Character.Li,
-          prompt: say(['你', '喝', '茶', '还是', '喝', '水', '？'], 'Will you drink tea or water?', 'Kamu minum teh atau air?'),
-          options: [
-            say(['是', '，', '我', '喝', '。'], 'Yes, I will.', 'Ya, saya minum.'),
-            say(['我', '喝', '茶', '。'], "I'll have tea.", 'Saya minum teh.'),
-            say(['我', '不', '喝', '。'], "I won't drink.", 'Saya tidak minum.'),
-          ],
-          answer: 1,
-        },
-        {
           kind: K.NewWord,
-          word: '试',
+          word: '少',
           example: say(
-            ['我', '想', '试', '这', '个', '包', '。'],
-            'I would like to try this bag.',
-            'Saya ingin mencoba tas ini.',
+            ['超市', '人', '很', '少', '。'],
+            'There are few people at the supermarket.',
+            'Di supermarket orangnya sedikit.',
           ),
         },
-        {
-          kind: K.NewWord,
-          word: '别的',
-          example: say(['你', '还有', '别的', '吗', '？'], 'Do you have any others?', 'Masih ada yang lain?'),
-        },
-        { kind: K.Listen, word: '试', options: ['试', '四', '吃'] },
-        { kind: K.ChooseMeaning, word: '别的', options: ['别的', '还有', '还是'] },
-        {
-          kind: K.Build,
-          sentence: say(
-            ['这', '个', '包', '很', '贵', '，', '你', '还有', '别的', '吗', '？'],
-            'This bag is expensive. Do you have any others?',
-            'Tas ini mahal. Masih ada yang lain?',
-          ),
-          distractors: ['还是', '那'],
-        },
-        { kind: K.Tone, word: '试', options: ['shī', 'shí', 'shì'] },
-        {
-          kind: K.Speak,
-          sentence: say(
-            ['你', '要', '这', '个', '还是', '那', '个', '？'],
-            'Do you want this one or that one?',
-            'Kamu mau yang ini atau yang itu?',
-          ),
-        },
-        { kind: K.Write, word: '包', char: '包' },
-        { kind: K.Match, words: ['包', '还是', '试', '别的', '贵'] },
-      ],
-    },
-    {
-      id: 'hsk1-u10-l4',
-      title: { en: 'A present for my brother', id: 'Hadiah untuk adikku' },
-      teaches: ['钱包', '给', '送', '一点儿', '一些'],
-      exercises: [
-        {
-          kind: K.NewWord,
-          word: '钱包',
-          example: say(['我', '的', '钱包', '很', '小', '。'], 'My wallet is small.', 'Dompet saya kecil.'),
-        },
-        {
-          kind: K.NewWord,
-          word: '给',
-          example: say(['妈妈', '给', '我', '十', '块', '钱', '。'], 'Mum gives me 10 yuan.', 'Ibu memberi saya 10 yuan.'),
-        },
-        {
-          kind: K.NewWord,
-          word: '送',
-          example: say(
-            ['我', '送', '弟弟', '一', '个', '包', '。'],
-            'I give my younger brother a bag as a present.',
-            'Saya memberi adik laki-laki saya sebuah tas sebagai hadiah.',
-          ),
-        },
-        {
-          kind: K.Grammar,
-          card: {
-            title: { en: 'Giving: person first, then the thing', id: 'Memberi: orangnya dulu, lalu bendanya' },
-            pattern: '给 / 送 + person + thing',
-            rule: {
-              en: 'After 给 (give) or 送 (give as a present), name the person, then the thing. 给 before another verb means "for": 我给弟弟买包 is "I buy a bag for my brother".',
-              id: 'Setelah 给 (memberi) atau 送 (memberi hadiah), sebutkan orangnya, lalu bendanya. 给 sebelum kata kerja lain berarti "untuk": 我给弟弟买包 berarti "saya membeli tas untuk adik".',
-            },
-            examples: [
-              say(
-                ['我', '送', '妈妈', '一', '个', '钱包', '。'],
-                'I give mum a wallet as a present.',
-                'Saya memberi ibu sebuah dompet sebagai hadiah.',
-              ),
-              say(
-                ['我', '给', '弟弟', '买', '一', '个', '包', '。'],
-                'I buy a bag for my younger brother.',
-                'Saya membeli sebuah tas untuk adik laki-laki saya.',
-              ),
-            ],
-          },
-        },
-        {
-          kind: K.Build,
-          sentence: say(
-            ['我', '送', '妈妈', '一', '个', '钱包', '。'],
-            'I give mum a wallet as a present.',
-            'Saya memberi ibu sebuah dompet sebagai hadiah.',
-          ),
-          distractors: ['给', '的'],
-        },
-        { kind: K.ChooseHanzi, word: '送', options: ['送', '给', '买'] },
         {
           kind: K.NewWord,
           word: '一点儿',
           example: say(['我', '喝', '一点儿', '水', '。'], "I'll drink a little water.", 'Saya minum sedikit air.'),
+        },
+        {
+          kind: K.Grammar,
+          card: {
+            title: { en: '〔一级 40〕 多 / 少 before a verb', id: '〔一级 40〕 多 / 少 sebelum kata kerja' },
+            pattern: '多 / 少 + verb + 一点儿',
+            rule: {
+              en: '多 and 少 can go before a verb to say "more" or "less": 多吃一点儿 is "eat a bit more", 少买一点儿 is "buy a bit less".',
+              id: '多 dan 少 bisa diletakkan sebelum kata kerja untuk berarti "lebih banyak" atau "lebih sedikit": 多吃一点儿 berarti "makan lebih banyak sedikit", 少买一点儿 berarti "beli lebih sedikit".',
+            },
+            examples: [
+              say(['你', '多', '吃', '一点儿', '。'], 'Eat a bit more.', 'Makanlah lebih banyak sedikit.'),
+              say(['我', '少', '买', '一点儿', '。'], 'I will buy a bit less.', 'Saya beli lebih sedikit.'),
+            ],
+          },
+        },
+        { kind: K.Listen, word: '少', options: ['少', '多', '贵'] },
+        {
+          kind: K.Respond,
+          speaker: Character.Li,
+          prompt: say(
+            ['超市', '的', '茶', '贵', '不', '贵', '？'],
+            'Is the tea at the supermarket expensive?',
+            'Teh di supermarket mahal tidak?',
+          ),
+          options: [
+            say(['不', '贵', '，', '很', '便宜', '。'], "No, it's cheap.", 'Tidak mahal, murah.'),
+            say(['我', '要', '一', '杯', '茶', '。'], "I'll have a cup of tea.", 'Saya pesan secangkir teh.'),
+            say(['超市', '很', '大', '。'], 'The supermarket is big.', 'Supermarketnya besar.'),
+          ],
+          answer: 0,
+        },
+        {
+          kind: K.Build,
+          sentence: say(['你', '多', '吃', '一点儿', '。'], 'Eat a bit more.', 'Makanlah lebih banyak sedikit.'),
+          distractors: ['少', '很'],
+        },
+        { kind: K.Tone, word: '贵', options: ['guī', 'guǐ', 'guì'] },
+        { kind: K.Speak, sentence: say(['这', '个', '贵', '不', '贵', '？'], 'Is this one expensive?', 'Yang ini mahal tidak?') },
+        { kind: K.Write, word: '少', char: '少' },
+        { kind: K.Match, words: ['贵', '便宜', '少', '一点儿', '多'] },
+      ],
+    },
+    {
+      id: 'hsk1-u10-l3',
+      title: { en: 'Big numbers', id: 'Angka besar' },
+      teaches: ['百', '千', '零', '元', '一半'],
+      exercises: [
+        { kind: K.NewWord, word: '百', example: say(['一', '百'], '100', '100') },
+        { kind: K.NewWord, word: '千', example: say(['两', '千'], '2,000', '2.000') },
+        { kind: K.NewWord, word: '零', example: say(['一', '百', '零', '五'], '105', '105') },
+        {
+          kind: K.Grammar,
+          card: {
+            title: { en: '〔一级 11〕 Hundreds, thousands and 零', id: '〔一级 11〕 Ratusan, ribuan, dan 零' },
+            pattern: '三千五百 · 三百零五',
+            rule: {
+              en: 'Hundreds and thousands work like tens: number + 百, number + 千. When a place in the middle is empty, say 零 to fill the gap: 305 is 三百零五. Two hundred and two thousand usually use 两.',
+              id: 'Ratusan dan ribuan seperti puluhan: angka + 百, angka + 千. Jika ada tempat kosong di tengah, ucapkan 零: 305 adalah 三百零五. Dua ratus dan dua ribu biasanya memakai 两.',
+            },
+            examples: [
+              say(['三', '千', '五', '百'], '3,500', '3.500'),
+              say(['三', '百', '零', '五'], '305', '305'),
+              say(['两', '百', '六', '十'], '260', '260'),
+            ],
+          },
+        },
+        { kind: K.Build, sentence: say(['两', '百', '零', '八'], '208', '208'), distractors: ['十', '二'] },
+        { kind: K.Build, sentence: say(['一', '千', '五', '百'], '1,500', '1.500'), distractors: ['零', '个'] },
+        { kind: K.NewWord, word: '元', example: say(['五', '十', '元'], '50 yuan (written)', '50 yuan (tulisan)') },
+        { kind: K.NewWord, word: '一半', example: say(['我', '吃', '一半', '。'], "I'll eat half.", 'Saya makan setengahnya.') },
+        { kind: K.Listen, word: '千', options: ['千', '钱', '七'] },
+        { kind: K.ChooseMeaning, word: '一半', options: ['一半', '一点儿', '多'] },
+        {
+          kind: K.Respond,
+          speaker: Character.Rina,
+          prompt: say(['这', '个', '多少', '钱', '？'], 'How much is this?', 'Ini berapa harganya?'),
+          options: [
+            say(['三', '百', '五', '十', '元', '。'], '350 yuan.', '350 yuan.'),
+            say(['我', '要', '这', '个', '。'], "I'll take this one.", 'Saya mau yang ini.'),
+            say(['我', '没有', '钱', '。'], "I don't have money.", 'Saya tidak punya uang.'),
+          ],
+          answer: 0,
+        },
+        { kind: K.Tone, word: '百', options: ['bāi', 'bái', 'bǎi'] },
+        { kind: K.Speak, sentence: say(['一', '百', '零', '五', '块', '。'], '105 yuan.', '105 yuan.') },
+        { kind: K.Write, word: '千', char: '千' },
+        { kind: K.Match, words: ['百', '千', '零', '元', '一半'] },
+      ],
+    },
+    {
+      id: 'hsk1-u10-l4',
+      title: { en: 'Give me some', id: 'Beri aku sedikit' },
+      teaches: ['给', '一些'],
+      exercises: [
+        {
+          kind: K.NewWord,
+          word: '给',
+          example: say(
+            ['妈妈', '给', '我', '一', '百', '块', '钱', '。'],
+            'Mum gives me 100 yuan.',
+            'Ibu memberi saya 100 yuan.',
+          ),
         },
         {
           kind: K.NewWord,
@@ -329,46 +282,52 @@ export const HSK1_UNIT10: Unit = {
             'Saya ingin membeli beberapa buah.',
           ),
         },
-        { kind: K.Listen, word: '一些', options: ['一些', '一点儿', '钱包'] },
         {
-          kind: K.Respond,
-          speaker: Character.Li,
-          prompt: say(
-            ['你', '给', '弟弟', '买', '什么', '？'],
-            'What are you buying for your younger brother?',
-            'Kamu membeli apa untuk adikmu?',
-          ),
-          options: [
-            say(
-              ['我', '给', '他', '买', '一', '个', '钱包', '。'],
-              "I'm buying him a wallet.",
-              'Saya membelikan dia sebuah dompet.',
-            ),
-            say(['我', '弟弟', '八', '岁', '。'], 'My younger brother is eight.', 'Adik laki-laki saya berumur delapan tahun.'),
-            say(['钱包', '在', '商场', '。'], 'The wallet is at the mall.', 'Dompetnya di mal.'),
-          ],
-          answer: 0,
+          kind: K.Grammar,
+          card: {
+            title: {
+              en: '〔一级 58〕 Giving: person first, then the thing',
+              id: '〔一级 58〕 Memberi: orangnya dulu, lalu bendanya',
+            },
+            pattern: '给 + person + thing',
+            rule: {
+              en: 'After 给, name the person who receives, then the thing: 给我一些水 is "give me some water". There is no word for "to" between them.',
+              id: 'Setelah 给, sebutkan orang yang menerima, lalu bendanya: 给我一些水 berarti "beri saya sedikit air". Tidak ada kata "kepada" di antaranya.',
+            },
+            examples: [
+              say(
+                ['老师', '给', '我', '一', '杯', '茶', '。'],
+                'The teacher gives me a cup of tea.',
+                'Guru memberi saya secangkir teh.',
+              ),
+              say(['你', '给', '我', '一些', '水果', '。'], 'Give me some fruit.', 'Beri saya beberapa buah.'),
+            ],
+          },
         },
         {
           kind: K.Build,
-          sentence: say(
-            ['我', '给', '弟弟', '买', '一', '个', '包', '。'],
-            'I buy a bag for my younger brother.',
-            'Saya membeli sebuah tas untuk adik laki-laki saya.',
-          ),
-          distractors: ['送', '还是'],
+          sentence: say(['妈妈', '给', '我', '一些', '钱', '。'], 'Mum gives me some money.', 'Ibu memberi saya sejumlah uang.'),
+          distractors: ['的', '个'],
+        },
+        { kind: K.Listen, word: '一些', options: ['一些', '一半', '一点儿'] },
+        {
+          kind: K.Respond,
+          speaker: Character.Li,
+          prompt: say(['你', '要', '什么', '？'], 'What would you like?', 'Kamu mau apa?'),
+          options: [
+            say(['给', '我', '一', '杯', '水', '。'], 'Give me a glass of water.', 'Beri saya segelas air.'),
+            say(['我', '是', '学生', '。'], 'I am a student.', 'Saya pelajar.'),
+            say(['超市', '很', '大', '。'], 'The supermarket is big.', 'Supermarketnya besar.'),
+          ],
+          answer: 0,
         },
         { kind: K.Tone, word: '给', options: ['gēi', 'géi', 'gěi'] },
         {
           kind: K.Speak,
-          sentence: say(
-            ['我', '送', '弟弟', '一', '个', '钱包', '。'],
-            'I give my younger brother a wallet as a present.',
-            'Saya memberi adik laki-laki saya sebuah dompet sebagai hadiah.',
-          ),
+          sentence: say(['你', '给', '我', '一些', '水果', '。'], 'Give me some fruit.', 'Beri saya beberapa buah.'),
         },
         { kind: K.Write, word: '给', char: '给' },
-        { kind: K.Match, words: ['钱包', '给', '送', '一点儿', '一些'] },
+        { kind: K.Match, words: ['给', '一些', '一半', '元', '卖'] },
       ],
     },
     {
@@ -376,43 +335,50 @@ export const HSK1_UNIT10: Unit = {
       title: { en: 'Shopping review', id: 'Ulasan belanja' },
       teaches: [],
       exercises: [
-        { kind: K.Listen, word: '商店', options: ['商店', '饭店', '商场'] },
-        { kind: K.Build, sentence: say(['三', '百', '零', '九', '元'], '309 yuan', '309 yuan'), distractors: ['十', '毛'] },
+        { kind: K.Listen, word: '商店', options: ['商店', '饭店', '超市'] },
+        {
+          kind: K.Build,
+          sentence: say(['三', '千', '零', '九', '十', '元'], '3,090 yuan', '3.090 yuan'),
+          distractors: ['百', '个'],
+        },
         {
           kind: K.Respond,
           speaker: Character.Rina,
-          prompt: say(['这', '个', '钱包', '多少', '钱', '？'], 'How much is this wallet?', 'Dompet ini berapa harganya?'),
+          prompt: say(
+            ['超市', '的', '水果', '便宜', '不', '便宜', '？'],
+            'Is the fruit at the supermarket cheap?',
+            'Buah di supermarket murah tidak?',
+          ),
           options: [
-            say(['我', '有', '一', '个', '钱包', '。'], 'I have a wallet.', 'Saya punya sebuah dompet.'),
-            say(['一', '百', '二', '十', '块', '。'], '120 yuan.', '120 yuan.'),
-            say(['我', '想', '试', '。'], 'I want to try.', 'Saya ingin mencoba.'),
+            say(['很', '便宜', '。'], 'Very cheap.', 'Sangat murah.'),
+            say(['我', '去', '超市', '。'], 'I am going to the supermarket.', 'Saya pergi ke supermarket.'),
+            say(['我', '要', '一半', '。'], "I'll take half.", 'Saya mau setengahnya.'),
           ],
-          answer: 1,
+          answer: 0,
         },
-        { kind: K.ChooseMeaning, word: '少', options: ['少', '小', '贵'] },
+        { kind: K.ChooseMeaning, word: '少', options: ['少', '小', '多'] },
         {
           kind: K.Build,
-          sentence: say(['你', '要', '茶', '还是', '水', '？'], 'Would you like tea or water?', 'Kamu mau teh atau air?'),
-          distractors: ['吗', '和'],
+          sentence: say(
+            ['这', '个', '店', '卖', '不', '卖', '茶', '？'],
+            'Does this shop sell tea?',
+            'Toko ini menjual teh tidak?',
+          ),
+          distractors: ['吗', '买'],
         },
         { kind: K.Tone, word: '零', options: ['līng', 'líng', 'lìng'] },
-        { kind: K.ChooseHanzi, word: '还有', options: ['还有', '还是', '没有'] },
-        {
-          kind: K.Build,
-          sentence: say(['妈妈', '给', '我', '一些', '钱', '。'], 'Mum gives me some money.', 'Ibu memberi saya sejumlah uang.'),
-          distractors: ['送', '个'],
-        },
+        { kind: K.ChooseHanzi, word: '便宜', options: ['便宜', '贵', '一点儿'] },
         { kind: K.Listen, word: '贵', options: ['贵', '给', '块'] },
         {
           kind: K.Speak,
           sentence: say(
-            ['这', '个', '包', '很', '贵', '，', '你', '还有', '别的', '吗', '？'],
-            'This bag is expensive. Do you have any others?',
-            'Tas ini mahal. Masih ada yang lain?',
+            ['我', '去', '超市', '买', '一些', '水果', '。'],
+            'I am going to the supermarket to buy some fruit.',
+            'Saya pergi ke supermarket untuk membeli beberapa buah.',
           ),
         },
         { kind: K.Write, word: '商店', char: '店' },
-        { kind: K.Match, words: ['商场', '百', '还是', '钱包', '送'] },
+        { kind: K.Match, words: ['超市', '百', '便宜', '给', '多'] },
       ],
     },
   ],

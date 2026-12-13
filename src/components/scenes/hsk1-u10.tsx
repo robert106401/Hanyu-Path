@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 import { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
 import type { HSK1_U10_WORDS } from '../../content/vocab/hsk1-u10';
 import { COLORS, FONT } from '../../theme';
-import { FamilyArt, FamilyMember, LiArt, RinaArt } from '../characters';
-import { Apple, Banknote, Cup, Hand, INK, MoneyCoin, Place, Sparkle } from '../sceneKit';
+import { FamilyArt, FamilyMember, RinaArt } from '../characters';
+import { Apple, Banknote, Hand, INK, Place, Sparkle } from '../sceneKit';
 
 /** ShoppingBag draws a paper bag with handles in the given colour. */
 function ShoppingBag(props: { x: number; y: number; color: string; scale?: number }) {
@@ -27,18 +27,6 @@ function Handbag(props: { x: number; y: number; color: string; scale?: number })
   );
 }
 
-/** Wallet draws a folded wallet with a note peeking out. */
-function Wallet(props: { x: number; y: number; scale?: number }) {
-  return (
-    <G transform={`translate(${props.x} ${props.y}) scale(${props.scale ?? 1})`}>
-      <Rect x={8} y={-10} width={44} height={20} rx={2} fill="#9BD3B0" stroke={INK} strokeWidth={1.6} />
-      <Rect x={0} y={0} width={64} height={42} rx={8} fill="#8B5A2B" stroke={INK} strokeWidth={2.2} />
-      <Path d="M40 14 h24 v16 h-24 a8 8 0 0 1 0 -16 Z" fill="#A9733F" stroke={INK} strokeWidth={1.8} />
-      <Circle cx={42} cy={22} r={3} fill={COLORS.gold} />
-    </G>
-  );
-}
-
 /** PriceTag draws a hanging price tag with a value. */
 function PriceTag(props: { x: number; y: number; label: string; color?: string }) {
   return (
@@ -48,18 +36,6 @@ function PriceTag(props: { x: number; y: number; label: string; color?: string }
       <SvgText x={38} y={6} fontSize={17} fontWeight="900" fill={INK} textAnchor="middle" fontFamily={FONT.ui}>
         {props.label}
       </SvgText>
-    </G>
-  );
-}
-
-/** GiftBox draws a wrapped present with a bow. */
-function GiftBox(props: { x: number; y: number; scale?: number }) {
-  return (
-    <G transform={`translate(${props.x} ${props.y}) scale(${props.scale ?? 1})`}>
-      <Rect x={0} y={10} width={50} height={40} rx={3} fill={COLORS.red} stroke={INK} strokeWidth={2} />
-      <Rect x={-4} y={2} width={58} height={12} rx={2} fill={COLORS.red} stroke={INK} strokeWidth={2} />
-      <Path d="M25 2 v48" stroke={COLORS.gold} strokeWidth={6} />
-      <Path d="M25 2 q-14 -16 -18 -4 q4 6 18 4 q14 -16 18 -4 q-4 6 -18 4" fill={COLORS.gold} stroke={INK} strokeWidth={1.4} />
     </G>
   );
 }
@@ -84,20 +60,63 @@ export const HSK1_U10_SCENES: Record<keyof typeof HSK1_U10_WORDS, () => ReactNod
       <Path d="M0 106 h160 a0 0 0 0 1 0 0 v0 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill="#9BCB8B" />
     </G>
   ),
-  商场: () => (
+  超市: () => (
     <G>
       <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
-      <Rect x={26} y={20} width={108} height={86} fill="#C9D6E8" stroke={INK} strokeWidth={2} />
-      {[34, 54, 74].map((y) => (
-        <G key={y}>
-          {[36, 60, 84, 108].map((x) => (
-            <Rect key={x} x={x} y={y} width={16} height={12} fill="#fff" stroke={INK} strokeWidth={1.2} />
-          ))}
+      <Rect x={14} y={30} width={132} height={76} fill="#FFF3D6" stroke={INK} strokeWidth={2} />
+      <Rect x={14} y={18} width={132} height={16} fill={COLORS.red} stroke={INK} strokeWidth={2} />
+      {[24, 58, 92, 126].map((x) => (
+        <G key={x}>
+          <Rect x={x} y={44} width={22} height={50} fill="#fff" stroke={INK} strokeWidth={1.2} />
+          <Path d={`M${x} 60 h22 M${x} 76 h22`} stroke={INK} strokeWidth={1.2} />
+          <Circle cx={x + 6} cy={54} r={4} fill={COLORS.jade} />
+          <Circle cx={x + 15} cy={70} r={4} fill={COLORS.gold} />
+          <Circle cx={x + 8} cy={86} r={4} fill={COLORS.sky} />
         </G>
       ))}
-      <Rect x={66} y={88} width={28} height={18} fill={COLORS.sky} stroke={INK} strokeWidth={1.6} />
-      <ShoppingBag x={8} y={74} color={COLORS.red} scale={0.7} />
-      <ShoppingBag x={124} y={74} color={COLORS.gold} scale={0.7} />
+      <ShoppingBag x={112} y={80} color={COLORS.gold} scale={0.55} />
+    </G>
+  ),
+  店: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.goldSoft} />
+      <Rect x={46} y={46} width={68} height={56} fill="#FFF3D6" stroke={INK} strokeWidth={2} />
+      <Rect x={40} y={26} width={80} height={22} rx={4} fill={COLORS.red} stroke={INK} strokeWidth={2} />
+      <SvgText x={80} y={44} fontSize={18} fontWeight="900" fill="#fff" textAnchor="middle" fontFamily={FONT.hanzi}>
+        店
+      </SvgText>
+      <Rect x={70} y={70} width={20} height={32} rx={2} fill="#8B5A2B" stroke={INK} strokeWidth={1.6} />
+    </G>
+  ),
+  卖: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.jadeSoft} />
+      <Place x={4} y={14} size={84}>
+        <FamilyArt member={FamilyMember.Mum} />
+      </Place>
+      <Rect x={10} y={84} width={140} height={26} rx={4} fill="#C8955A" stroke={INK} strokeWidth={2} />
+      <Apple x={104} y={76} r={10} />
+      <Apple x={124} y={76} r={10} />
+      <PriceTag x={92} y={36} label="¥5" color={COLORS.gold} />
+    </G>
+  ),
+  多: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
+      <Rect x={20} y={30} width={52} height={66} rx={8} fill="#fff" stroke={INK} strokeWidth={2} />
+      <Circle cx={46} cy={64} r={7} fill={COLORS.locked} stroke={INK} strokeWidth={1.2} />
+      <Rect x={88} y={30} width={52} height={66} rx={8} fill="#fff" stroke={COLORS.jade} strokeWidth={3} />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <Circle
+          key={i}
+          cx={102 + (i % 2) * 24}
+          cy={46 + Math.floor(i / 2) * 18}
+          r={7}
+          fill={COLORS.jade}
+          stroke={INK}
+          strokeWidth={1.2}
+        />
+      ))}
     </G>
   ),
   贵: () => (
@@ -108,6 +127,21 @@ export const HSK1_U10_SCENES: Record<keyof typeof HSK1_U10_WORDS, () => ReactNod
       <Path
         d="M128 96 v-30 M118 76 l10 -10 l10 10"
         stroke={COLORS.red}
+        strokeWidth={5}
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </G>
+  ),
+  便宜: () => (
+    <G>
+      <Circle cx={80} cy={60} r={52} fill={COLORS.jadeSoft} />
+      <Apple x={50} y={68} r={20} />
+      <PriceTag x={84} y={40} label="¥1" color="#fff" />
+      <Path
+        d="M128 66 v30 M118 86 l10 10 l10 -10"
+        stroke={COLORS.jade}
         strokeWidth={5}
         fill="none"
         strokeLinecap="round"
@@ -134,17 +168,6 @@ export const HSK1_U10_SCENES: Record<keyof typeof HSK1_U10_WORDS, () => ReactNod
       <Circle cx={114} cy={64} r={7} fill={COLORS.red} stroke={INK} strokeWidth={1.2} />
     </G>
   ),
-  还有: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.jadeSoft} />
-      <Path d="M14 96 h132" stroke={INK} strokeWidth={3} />
-      <Apple x={36} y={80} r={14} />
-      <Apple x={66} y={80} r={14} />
-      <Circle cx={110} cy={74} r={20} fill={COLORS.jade} stroke={INK} strokeWidth={2} />
-      <Path d="M110 64 v20 M100 74 h20" stroke="#fff" strokeWidth={4} strokeLinecap="round" />
-      <Apple x={140} y={84} r={10} />
-    </G>
-  ),
   百: () => (
     <G>
       <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
@@ -166,6 +189,16 @@ export const HSK1_U10_SCENES: Record<keyof typeof HSK1_U10_WORDS, () => ReactNod
       ))}
     </G>
   ),
+  千: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
+      <SvgText x={80} y={56} fontSize={46} fontWeight="900" fill={COLORS.red} textAnchor="middle" fontFamily={FONT.ui}>
+        1000
+      </SvgText>
+      <Banknote x={20} y={70} label="¥100" rotate={-4} />
+      <Banknote x={74} y={72} label="¥100" rotate={5} />
+    </G>
+  ),
   零: () => (
     <G>
       <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
@@ -182,54 +215,15 @@ export const HSK1_U10_SCENES: Record<keyof typeof HSK1_U10_WORDS, () => ReactNod
       </SvgText>
     </G>
   ),
-  毛: () => (
+  一半: () => (
     <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
-      <MoneyCoin x={46} y={62} label="1" r={28} />
-      <SvgText x={86} y={70} fontSize={22} fontWeight="900" fill={INK} textAnchor="middle" fontFamily={FONT.ui}>
-        =
-      </SvgText>
-      {Array.from({ length: 10 }, (_, i) => (
-        <Circle
-          key={i}
-          cx={106 + (i % 3) * 16}
-          cy={36 + Math.floor(i / 3) * 16}
-          r={7}
-          fill={COLORS.locked}
-          stroke={INK}
-          strokeWidth={1.2}
-        />
-      ))}
-    </G>
-  ),
-  还是: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
-      <Cup x={20} y={50} drink="tea" />
-      <Cup x={110} y={44} drink="water" />
-      <Circle cx={80} cy={66} r={16} fill={COLORS.gold} stroke={INK} strokeWidth={2} />
-      <SvgText x={80} y={74} fontSize={22} fontWeight="900" fill={INK} textAnchor="middle" fontFamily={FONT.ui}>
-        ?
-      </SvgText>
-    </G>
-  ),
-  别的: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
-      <Handbag x={10} y={46} color={COLORS.locked} scale={0.8} />
-      <Path d="M12 50 l44 42 M56 50 l-44 42" stroke={COLORS.bad} strokeWidth={5} strokeLinecap="round" />
-      <Handbag x={74} y={30} color={COLORS.sky} scale={0.6} />
-      <Handbag x={112} y={56} color={COLORS.jade} scale={0.6} />
-    </G>
-  ),
-  试: () => (
-    <G>
-      <Rect x={96} y={14} width={50} height={92} rx={24} fill={COLORS.skySoft} stroke={INK} strokeWidth={2.4} />
-      <Path d="M108 30 l20 -10 M108 44 l28 -14" stroke="#fff" strokeWidth={4} strokeLinecap="round" />
-      <Place x={0} y={22} size={90}>
-        <RinaArt />
-      </Place>
-      <Handbag x={64} y={70} color="#7A4FA3" scale={0.5} />
+      <Circle cx={80} cy={60} r={52} fill={COLORS.goldSoft} />
+      <Path d="M76 24 a36 36 0 0 0 0 72 Z" fill={COLORS.red} stroke={INK} strokeWidth={2.4} strokeLinejoin="round" />
+      <Path d="M90 24 a36 36 0 0 1 0 72 Z" fill="#FFF3D6" stroke={INK} strokeWidth={2.4} strokeLinejoin="round" />
+      <Path d="M70 40 q-20 20 0 40" stroke="#fff" strokeWidth={3} fill="none" opacity={0.6} />
+      <Circle cx={100} cy={50} r={3} fill={INK} />
+      <Circle cx={104} cy={66} r={3} fill={INK} />
+      <Circle cx={98} cy={80} r={3} fill={INK} />
     </G>
   ),
   一点儿: () => (
@@ -247,18 +241,6 @@ export const HSK1_U10_SCENES: Record<keyof typeof HSK1_U10_WORDS, () => ReactNod
       <Apple x={84} y={66} r={14} />
       <Apple x={110} y={72} r={13} />
       <Apple x={70} y={52} r={12} />
-    </G>
-  ),
-  包: () => (
-    <G>
-      <Circle cx={80} cy={60} r={52} fill={COLORS.redSoft} />
-      <Handbag x={44} y={42} color="#7A4FA3" scale={1.2} />
-    </G>
-  ),
-  钱包: () => (
-    <G>
-      <Circle cx={80} cy={60} r={52} fill={COLORS.jadeSoft} />
-      <Wallet x={44} y={44} scale={1.1} />
     </G>
   ),
   给: () => (
@@ -279,18 +261,6 @@ export const HSK1_U10_SCENES: Record<keyof typeof HSK1_U10_WORDS, () => ReactNod
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-    </G>
-  ),
-  送: () => (
-    <G>
-      <Place x={-6} y={26} size={80}>
-        <LiArt />
-      </Place>
-      <Place x={96} y={44} size={66}>
-        <FamilyArt member={FamilyMember.Brother} />
-      </Place>
-      <GiftBox x={60} y={50} scale={0.9} />
-      <Sparkle x={112} y={30} />
     </G>
   ),
 };

@@ -314,7 +314,7 @@ export const HSK2_UNIT6: Unit = {
             ],
           },
         },
-        { kind: K.Listen, word: '还是', options: ['还是', '还有', '颜色'] },
+        { kind: K.Listen, word: '还是', options: ['还是', '还', '颜色'] },
         {
           kind: K.Build,
           sentence: say(
