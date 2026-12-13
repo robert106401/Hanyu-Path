@@ -25,7 +25,7 @@ All text is AI-drafted and awaits review by a teaching researcher.
 
 ## Deploy (Cloudflare Pages)
 
-Pages builds `main` on every push: build command `npm run build:web`, output directory `dist`, Node from `.node-version`. `public/_headers` is copied into `dist` and sets the microphone permission and long caching for hashed bundles.
+Pages project `hanyu-path` (https://hanyu-path.pages.dev) builds `main` on every push: build command `npx expo export -p web` (same as `npm run build:web`), output directory `dist`, Node from `.node-version`. `public/_headers` is copied into `dist` and sets the microphone permission and long caching for hashed bundles.
 
 ## More
 
