@@ -38,6 +38,7 @@ import { HSK4_U13_WORDS } from './vocab/hsk4-u13';
 import { HSK4_U1_WORDS } from './vocab/hsk4-u1';
 import { HSK4_U37_WORDS } from './vocab/hsk4-u37';
 import { HSK3_U8_WORDS } from './vocab/hsk3-u8';
+import { HSK3_U18_WORDS } from './vocab/hsk3-u18';
 import { HSK4_U33_WORDS } from './vocab/hsk4-u33';
 import { HSK4_U21_WORDS } from './vocab/hsk4-u21';
 
@@ -86,6 +87,7 @@ export const WORDS = {
   ...HSK4_U1_WORDS,
   ...HSK4_U37_WORDS,
   ...HSK3_U8_WORDS,
+  ...HSK3_U18_WORDS,
   ...HSK4_U33_WORDS,
   ...HSK4_U21_WORDS,
 } as const satisfies Record<string, WordEntry>;
