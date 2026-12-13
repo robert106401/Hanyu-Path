@@ -41,6 +41,15 @@ const cardNumbers = (spec: string) =>
     Array.from({ length: Number(b ?? a) - Number(a) + 1 }, (_, i) => Number(a) + i),
   );
 
+// every token list inside an exercise (examples, prompts, options, sentences…)
+const tokenLists = (v: unknown): string[][] => {
+  if (!v || typeof v !== 'object') return [];
+  if (Array.isArray(v)) return v.flatMap(tokenLists);
+  const o = v as Record<string, unknown>;
+  const own = Array.isArray(o.tokens) ? [o.tokens.map(String)] : [];
+  return [...own, ...Object.entries(o).flatMap(([k, x]) => (k === 'tokens' ? [] : tokenLists(x)))];
+};
+
 const out: string[] = [];
 const say = (s: string) => out.push(s);
 
@@ -144,6 +153,21 @@ for (const u of COURSE)
       const m = CARD.exec(ex.card.title.en);
       if (m && LEVEL_NAME[m[1]] > u.level) say(`- ${u.id}: ${ex.card.title.en}`);
     }
+
+say('## Level-4 grammar shapes in HSK 1–3 units (296 动词+得/不+了, 300 把+宾语+动词+了)');
+for (const u of COURSE) {
+  if (u.level > 3) continue;
+  for (const l of u.lessons)
+    l.exercises.forEach((ex, i) => {
+      for (const t of tokenLists(ex)) {
+        const bare把 = t.some(
+          (tok, k) =>
+            tok === '把' && t[k + 3] === '了' && /^[。！？，]$/.test(String(t[k + 4] ?? '。')) && String(t[k + 2]).length === 1,
+        );
+        if (t.includes('了_liao') || bare把) say(`- ${u.id} ${l.id} #${i}: ${t.join('')}`);
+      }
+    });
+}
 
 say('## Level-2 的-phrases (的 with no noun after it) in HSK 1 units');
 for (const u of COURSE) {
