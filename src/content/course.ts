@@ -47,6 +47,7 @@ import { HSK3_UNIT18 } from './hsk3-unit18';
 import { HSK4_UNIT1 } from './hsk4-unit1';
 import { HSK4_UNIT2 } from './hsk4-unit2';
 import { HSK4_UNIT5 } from './hsk4-unit5';
+import { HSK4_UNIT6 } from './hsk4-unit6';
 import { HSK4_UNIT13 } from './hsk4-unit13';
 import { HSK4_UNIT14 } from './hsk4-unit14';
 import { HSK4_UNIT15 } from './hsk4-unit15';
@@ -121,6 +122,7 @@ export const COURSE: readonly Unit[] = [
   HSK4_UNIT1,
   HSK4_UNIT2,
   HSK4_UNIT5,
+  HSK4_UNIT6,
   HSK4_UNIT13,
   HSK4_UNIT14,
   HSK4_UNIT15,
