@@ -1,6 +1,14 @@
 import { readFileSync } from 'node:fs';
 
-const { levels } = JSON.parse(readFileSync('data/hsk-levels-2025.json', 'utf8')) as { levels: Record<string, number> };
+const { levels: listed } = JSON.parse(readFileSync('data/hsk-levels-2025.json', 'utf8')) as { levels: Record<string, number> };
+
+/**
+ * Words the syllabus places through its grammar list rather than its word
+ * list: 一级语法点 13 names 杯 as a level-1 borrowed measure word.
+ */
+const FROM_GRAMMAR: Record<string, number> = { 杯: 1 };
+
+const levels: Record<string, number> = { ...listed, ...FROM_GRAMMAR };
 
 /** LevelSource says how a word's level was found: listed in the syllabus, or built from listed parts. */
 export type LevelSource = { level: number; parts: readonly string[] } | null;
