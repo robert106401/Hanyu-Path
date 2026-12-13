@@ -3,7 +3,7 @@ import { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
 import type { HSK1_U6_WORDS } from '../../content/vocab/hsk1-u6';
 import { COLORS, FONT } from '../../theme';
 import { LiArt, RinaArt } from '../characters';
-import { Hand, House, INK, Place, School, Sparkle } from '../sceneKit';
+import { Hand, House, INK, Place, Pointer, School, Sparkle } from '../sceneKit';
 
 const TAXI = '#FFC23D';
 const ROAD = '#6E6A78';
@@ -166,74 +166,6 @@ function Footprints(props: { x1: number; y1: number; x2: number; y2: number; ste
   );
 }
 
-/** Ticket draws a small travel ticket with a perforated stub. */
-function Ticket(props: { x: number; y: number; rotate?: number }) {
-  return (
-    <G transform={`translate(${props.x} ${props.y}) rotate(${props.rotate ?? 0})`}>
-      <Path
-        d="M0 0 h96 v18 a6 6 0 0 0 0 12 v18 h-96 v-18 a6 6 0 0 0 0 -12 Z"
-        fill={COLORS.goldSoft}
-        stroke={INK}
-        strokeWidth={2}
-        strokeLinejoin="round"
-      />
-      <Path d="M70 4 v40" stroke={INK} strokeWidth={1.4} strokeDasharray="3 3" />
-      <Train x={8} y={10} scale={0.4} />
-      <Path d="M10 38 h46" stroke={COLORS.muted} strokeWidth={2.4} strokeLinecap="round" />
-      <Circle cx={83} cy={24} r={8} fill={COLORS.red} stroke={INK} strokeWidth={1.4} />
-      <Path d="M79 24 l3 3 l5 -6" stroke="#fff" strokeWidth={2} fill="none" strokeLinecap="round" />
-    </G>
-  );
-}
-
-/** StopSign draws a round station sign on a pole, with a train or bus pictogram. */
-function StopSign(props: { x: number; y: number; train?: boolean }) {
-  return (
-    <G transform={`translate(${props.x} ${props.y})`}>
-      <Rect x={-2} y={14} width={4} height={60} fill={COLORS.muted} stroke={INK} strokeWidth={1.2} />
-      <Circle cx={0} cy={12} r={15} fill={COLORS.sky} stroke={INK} strokeWidth={2} />
-      {props.train ? (
-        <G>
-          <Rect x={-7} y={3} width={14} height={14} rx={4} fill="#fff" />
-          <Rect x={-4} y={6} width={8} height={4} fill={COLORS.sky} />
-          <Path d="M-6 21 l3 -4 M6 21 l-3 -4" stroke="#fff" strokeWidth={2} strokeLinecap="round" />
-        </G>
-      ) : (
-        <G>
-          <Rect x={-8} y={4} width={16} height={13} rx={3} fill="#fff" />
-          <Rect x={-6} y={6} width={12} height={5} fill={COLORS.sky} />
-          <Circle cx={-4} cy={19} r={2} fill="#fff" />
-          <Circle cx={4} cy={19} r={2} fill="#fff" />
-        </G>
-      )}
-    </G>
-  );
-}
-
-/** ForkScene draws a road that splits in two, seen from above, with one branch lit up for 左边 or 右边. */
-function ForkScene(props: { side: 'left' | 'right' }) {
-  const left = props.side === 'left';
-  const branch = (toLeft: boolean) =>
-    toLeft
-      ? 'M66 78 L66 62 Q66 40 40 40 L0 40 L0 66 L40 66 Q44 66 44 70 L44 78 Z'
-      : 'M94 78 L94 62 Q94 40 120 40 L160 40 L160 66 L120 66 Q116 66 116 70 L116 78 Z';
-  return (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={GRASS} />
-      <Path d={branch(true)} fill={left ? COLORS.gold : ROAD} stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
-      <Path d={branch(false)} fill={left ? ROAD : COLORS.gold} stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
-      <Path d="M44 120 V70 h72 V120 Z" fill={ROAD} />
-      <Path d="M80 116 v-10 M80 98 v-10" stroke="#fff" strokeWidth={3} />
-      <Arrow x1={80} y1={64} x2={left ? 12 : 148} y2={53} color={COLORS.red} width={7} />
-      <G transform="translate(60 118) rotate(-90) scale(0.42)">
-        <Car x={0} y={0} color={COLORS.sky} />
-      </G>
-      <Rect x={left ? 8 : 112} y={8} width={40} height={24} rx={6} fill="#fff" stroke={INK} strokeWidth={1.6} />
-      <Arrow x1={left ? 40 : 120} y1={20} x2={left ? 16 : 144} y2={20} color={COLORS.red} width={4} />
-    </G>
-  );
-}
-
 /** HSK1_U6_SCENES draws every word taught in HSK 1 unit 6. */
 export const HSK1_U6_SCENES: Record<keyof typeof HSK1_U6_WORDS, () => ReactNode> = {
   车: () => (
@@ -279,18 +211,6 @@ export const HSK1_U6_SCENES: Record<keyof typeof HSK1_U6_WORDS, () => ReactNode>
     </G>
   ),
 
-  从: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
-      <Circle cx={36} cy={66} r={34} fill={COLORS.goldSoft} stroke={COLORS.gold} strokeWidth={4} />
-      <House x={12} y={34} scale={0.6} />
-      <Path d="M70 70 h50" stroke={COLORS.red} strokeWidth={5} strokeDasharray="2 9" strokeLinecap="round" />
-      <Arrow x1={70} y1={70} x2={96} y2={70} />
-      <G opacity={0.45} transform="translate(106 44) scale(0.6)">
-        <School x={0} y={0} />
-      </G>
-    </G>
-  ),
   到: () => (
     <G>
       <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
@@ -334,7 +254,7 @@ export const HSK1_U6_SCENES: Record<keyof typeof HSK1_U6_WORDS, () => ReactNode>
       <Path d="M70 20 h20 M60 30 h40" stroke="#fff" strokeWidth={3} strokeLinecap="round" />
     </G>
   ),
-  打车: () => (
+  出租车: () => (
     <G>
       <StreetBackdrop sky={COLORS.goldSoft} />
       <Car x={62} y={50} scale={0.94} color={TAXI} taxi />
@@ -344,20 +264,6 @@ export const HSK1_U6_SCENES: Record<keyof typeof HSK1_U6_WORDS, () => ReactNode>
       <Hand x={58} y={26} rotate={10} color="#E9B48C" />
     </G>
   ),
-  机场: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
-      <Path d="M0 84 h160 v22 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill={ROAD} />
-      <Path d="M10 102 h20 M44 102 h20 M78 102 h20 M112 102 h20" stroke="#fff" strokeWidth={3} />
-      <Rect x={20} y={36} width={12} height={48} fill="#fff" stroke={INK} strokeWidth={2} />
-      <Path d="M12 36 h28 l-4 -16 h-20 Z" fill={COLORS.skySoft} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
-      <Path d="M10 20 h32" stroke={INK} strokeWidth={3} strokeLinecap="round" />
-      <Rect x={44} y={58} width={50} height={26} fill="#FFF3D6" stroke={INK} strokeWidth={2} />
-      <Path d="M48 66 h42" stroke={COLORS.sky} strokeWidth={6} />
-      <Plane x={118} y={44} scale={0.72} rotate={-14} />
-    </G>
-  ),
-
   怎么: () => (
     <G>
       <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
@@ -374,135 +280,7 @@ export const HSK1_U6_SCENES: Record<keyof typeof HSK1_U6_WORDS, () => ReactNode>
       </SvgText>
     </G>
   ),
-  走: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.jadeSoft} />
-      <Footprints x1={20} y1={104} x2={150} y2={70} steps={7} color={COLORS.jade} />
-      <Place x={30} y={4} size={80}>
-        <LiArt />
-      </Place>
-      <Arrow x1={108} y1={40} x2={148} y2={40} />
-      <Path d="M100 30 h-12 M100 50 h-12" stroke={INK} strokeWidth={2} strokeLinecap="round" opacity={0.4} />
-    </G>
-  ),
-  走路: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
-      <Path d="M0 92 h160 v14 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill={GRASS} />
-      <House x={4} y={40} scale={0.6} />
-      <G transform="translate(104 38) scale(0.62)">
-        <School x={0} y={0} />
-      </G>
-      <Footprints x1={58} y1={100} x2={108} y2={100} steps={6} color={INK} />
-    </G>
-  ),
-  路: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={GRASS} />
-      <Path d="M0 0 h160 v40 h-160 Z" fill={COLORS.skySoft} />
-      <Path d="M0 40 h160" stroke={INK} strokeWidth={1.4} opacity={0.4} />
-      <Path
-        d="M40 120 C50 90 120 92 100 64 C88 48 70 46 78 40 L86 40 C84 46 100 50 112 62 C138 94 76 96 90 120 Z"
-        fill="#D9CBB4"
-        stroke={INK}
-        strokeWidth={2}
-      />
-      <House x={64} y={8} scale={0.42} />
-    </G>
-  ),
-  车站: () => (
-    <G>
-      <StreetBackdrop />
-      <Path d="M30 30 h86 l6 -10 h-98 Z" fill={COLORS.red} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
-      <Rect x={34} y={30} width={4} height={58} fill={COLORS.muted} stroke={INK} strokeWidth={1.2} />
-      <Rect x={108} y={30} width={4} height={58} fill={COLORS.muted} stroke={INK} strokeWidth={1.2} />
-      <Rect x={40} y={34} width={66} height={30} fill={COLORS.skySoft} stroke={INK} strokeWidth={1.4} opacity={0.8} />
-      <Rect x={46} y={72} width={54} height={6} rx={2} fill="#8B5A2B" stroke={INK} strokeWidth={1.4} />
-      <Path d="M52 78 v10 M94 78 v10" stroke={INK} strokeWidth={2} />
-      <StopSign x={138} y={16} />
-    </G>
-  ),
-  站: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
-      <Path d="M8 24 h144 l-8 -14 h-128 Z" fill={COLORS.jade} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
-      <Rect x={14} y={24} width={4} height={50} fill={COLORS.muted} />
-      <Rect x={142} y={24} width={4} height={50} fill={COLORS.muted} />
-      <Train x={14} y={36} scale={0.92} door="open" />
-      <Rect x={0} y={84} width={160} height={12} fill="#D9CBB4" stroke={INK} strokeWidth={1.6} />
-      <Path d="M0 90 h160" stroke={COLORS.gold} strokeWidth={3} strokeDasharray="10 6" />
-      <Path d="M0 96 h160 v10 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill={ROAD} />
-      <StopSign x={140} y={30} train />
-    </G>
-  ),
-
-  车票: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
-      <Ticket x={34} y={44} rotate={-8} />
-      <Hand x={130} y={86} rotate={-60} />
-      <Sparkle x={26} y={28} />
-      <Sparkle x={140} y={22} r={4} color={COLORS.red} />
-    </G>
-  ),
-  上车: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
-      <Rect x={70} y={10} width={84} height={96} rx={8} fill="#fff" stroke={INK} strokeWidth={2} />
-      <Rect x={92} y={22} width={40} height={84} fill="#FFF3D6" stroke={INK} strokeWidth={2} />
-      <Path d="M70 76 h84" stroke={COLORS.red} strokeWidth={5} />
-      <Rect x={0} y={106} width={160} height={14} rx={6} fill="#D9CBB4" />
-      <Place x={4} y={34} size={70}>
-        <RinaArt />
-      </Place>
-      <Arrow x1={62} y1={88} x2={104} y2={60} color={COLORS.jade} width={7} />
-    </G>
-  ),
-  下车: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
-      <Rect x={6} y={10} width={84} height={96} rx={8} fill="#fff" stroke={INK} strokeWidth={2} />
-      <Rect x={28} y={22} width={40} height={84} fill="#FFF3D6" stroke={INK} strokeWidth={2} />
-      <Path d="M6 76 h84" stroke={COLORS.red} strokeWidth={5} />
-      <Rect x={0} y={106} width={160} height={14} rx={6} fill="#D9CBB4" />
-      <Place x={90} y={34} size={70}>
-        <LiArt />
-      </Place>
-      <Arrow x1={56} y1={60} x2={98} y2={88} color={COLORS.red} width={7} />
-    </G>
-  ),
-  车上: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
-      <Rails y={104} />
-      <Path d="M4 14 h132 q20 0 20 30 v54 h-152 Z" fill="#fff" stroke={INK} strokeWidth={2} strokeLinejoin="round" />
-      <Path d="M4 84 h152" stroke={COLORS.red} strokeWidth={6} />
-      <Rect x={20} y={24} width={100} height={54} rx={6} fill={COLORS.skySoft} stroke={INK} strokeWidth={2} />
-      <Place x={22} y={26} size={52}>
-        <RinaArt />
-      </Place>
-      <Place x={68} y={26} size={52}>
-        <LiArt />
-      </Place>
-      {[30, 70, 130].map((cx) => (
-        <Circle key={cx} cx={cx} cy={100} r={6} fill={INK} />
-      ))}
-    </G>
-  ),
-  路上: () => (
-    <G>
-      <StreetBackdrop />
-      <House x={0} y={30} scale={0.66} />
-      <G transform="translate(112 34) scale(0.56)">
-        <School x={0} y={0} />
-      </G>
-      <Car x={52} y={62} scale={0.5} color={COLORS.red} />
-      <Path d="M40 98 h24" stroke={COLORS.gold} strokeWidth={4} strokeDasharray="2 6" strokeLinecap="round" />
-      <Path d="M108 98 h30" stroke="#fff" strokeWidth={4} strokeDasharray="2 6" strokeLinecap="round" opacity={0.6} />
-    </G>
-  ),
-
-  前边: () => (
+  前: () => (
     <G>
       <StreetBackdrop />
       <Car x={4} y={66} scale={0.46} dim />
@@ -512,7 +290,7 @@ export const HSK1_U6_SCENES: Record<keyof typeof HSK1_U6_WORDS, () => ReactNode>
       <Sparkle x={134} y={50} r={5} />
     </G>
   ),
-  后边: () => (
+  后: () => (
     <G>
       <StreetBackdrop />
       <Car x={4} y={58} scale={0.5} color={COLORS.red} />
@@ -522,31 +300,72 @@ export const HSK1_U6_SCENES: Record<keyof typeof HSK1_U6_WORDS, () => ReactNode>
       <Sparkle x={30} y={50} r={5} />
     </G>
   ),
-  左边: () => <ForkScene side="left" />,
-  右边: () => <ForkScene side="right" />,
-
-  旁边: () => (
+  这边: () => (
     <G>
       <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
-      <Path d="M0 98 h160 v8 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill={GRASS} />
-      <G transform="translate(8 26) scale(0.82)">
-        <School x={0} y={0} />
-      </G>
-      <Circle cx={124} cy={74} r={30} fill={COLORS.goldSoft} stroke={COLORS.gold} strokeWidth={4} />
-      <House x={100} y={50} scale={0.6} heart />
-    </G>
-  ),
-  远: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
-      <Path d="M0 60 h160 v46 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill={GRASS} />
-      <Path d="M30 120 L76 60 h8 L130 120 Z" fill={ROAD} />
-      <Path d="M80 114 v-10 M80 94 v-8 M80 78 v-6 M80 68 v-4" stroke="#fff" strokeWidth={3} />
-      <House x={70} y={42} scale={0.24} />
-      <Place x={-6} y={56} size={64}>
+      <Path d="M0 92 h160 v14 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill={GRASS} />
+      <Path d="M68 104 q42 -14 84 0 q-42 14 -84 0 Z" fill={COLORS.gold} opacity={0.7} />
+      <Car x={70} y={58} scale={0.8} color={TAXI} taxi />
+      <Place x={-8} y={30} size={80}>
         <RinaArt />
       </Place>
-      <Path d="M84 40 v-14 l10 4 l-10 4" fill={COLORS.red} stroke={INK} strokeWidth={1.2} strokeLinejoin="round" />
+      <Pointer x={56} y={66} />
+    </G>
+  ),
+  那边: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
+      <Path d="M0 70 h160 v36 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill={GRASS} />
+      <Path d="M0 70 h160" stroke={INK} strokeWidth={1.4} opacity={0.4} />
+      <Circle cx={130} cy={56} r={22} fill={COLORS.goldSoft} stroke={COLORS.gold} strokeWidth={4} />
+      <House x={116} y={38} scale={0.34} />
+      <Path
+        d="M76 70 q24 -18 40 -14"
+        stroke={COLORS.red}
+        strokeWidth={3}
+        strokeDasharray="4 5"
+        fill="none"
+        strokeLinecap="round"
+      />
+      <Place x={-6} y={34} size={80}>
+        <RinaArt />
+      </Place>
+      <Pointer x={62} y={66} />
+    </G>
+  ),
+  外: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.goldSoft} />
+      <Path d="M0 98 h160 v8 a14 14 0 0 1 -14 14 h-132 a14 14 0 0 1 -14 -14 Z" fill={GRASS} />
+      <G transform="translate(4 18) scale(0.86)">
+        <School x={0} y={0} />
+      </G>
+      <Path d="M2 100 h84" stroke={INK} strokeWidth={2} />
+      <Path
+        d="M0 98 v-14 M12 98 v-14 M24 98 v-14 M60 98 v-14 M72 98 v-14 M84 98 v-14 M-2 88 h88"
+        stroke="#8B5A2B"
+        strokeWidth={2.4}
+      />
+      <Circle cx={124} cy={78} r={30} fill="#fff" stroke={COLORS.gold} strokeWidth={4} />
+      <Car x={98} y={70} scale={0.52} color={TAXI} taxi />
+      <Arrow x1={88} y1={40} x2={118} y2={40} color={COLORS.jade} />
+    </G>
+  ),
+  边: () => (
+    <G>
+      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
+      <Rect x={40} y={22} width={80} height={76} rx={6} fill="#fff" stroke={COLORS.lineEdge} strokeWidth={3} />
+      <Path d="M120 22 v76" stroke={COLORS.red} strokeWidth={8} strokeLinecap="round" />
+      <Path
+        d="M136 34 v52 M130 42 l6 -8 l6 8 M130 78 l6 8 l6 -8"
+        stroke={INK}
+        strokeWidth={2.4}
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Sparkle x={128} y={14} r={5} />
+      <Circle cx={80} cy={60} r={6} fill={COLORS.locked} />
     </G>
   ),
 };
