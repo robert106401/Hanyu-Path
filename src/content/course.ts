@@ -32,13 +32,19 @@ import { HSK3_UNIT5 } from './hsk3-unit5';
 import { HSK3_UNIT7 } from './hsk3-unit7';
 import { HSK3_UNIT8 } from './hsk3-unit8';
 import { HSK3_UNIT10 } from './hsk3-unit10';
+import { HSK3_UNIT13 } from './hsk3-unit13';
+import { HSK3_UNIT14 } from './hsk3-unit14';
+import { HSK3_UNIT15 } from './hsk3-unit15';
 import { HSK3_UNIT16 } from './hsk3-unit16';
 import { HSK3_UNIT17 } from './hsk3-unit17';
+import { HSK3_UNIT18 } from './hsk3-unit18';
 import { HSK4_UNIT1 } from './hsk4-unit1';
 import { HSK4_UNIT13 } from './hsk4-unit13';
 import { HSK4_UNIT21 } from './hsk4-unit21';
 import { HSK4_UNIT25 } from './hsk4-unit25';
 import { HSK4_UNIT33 } from './hsk4-unit33';
+import { HSK4_UNIT34 } from './hsk4-unit34';
+import { HSK4_UNIT35 } from './hsk4-unit35';
 import { HSK4_UNIT37 } from './hsk4-unit37';
 import { HSK3_UNIT9 } from './hsk3-unit9';
 import type { Unit } from './types';
@@ -85,14 +91,20 @@ export const COURSE: readonly Unit[] = [
   HSK3_UNIT8,
   HSK3_UNIT9,
   HSK3_UNIT10,
+  HSK3_UNIT13,
+  HSK3_UNIT14,
+  HSK3_UNIT15,
   HSK3_UNIT16,
   HSK3_UNIT17,
+  HSK3_UNIT18,
   // HSK 4 units go below, in unit order.
   HSK4_UNIT1,
   HSK4_UNIT13,
   HSK4_UNIT21,
   HSK4_UNIT25,
   HSK4_UNIT33,
+  HSK4_UNIT34,
+  HSK4_UNIT35,
   HSK4_UNIT37,
 ];
 
