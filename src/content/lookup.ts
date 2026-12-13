@@ -46,9 +46,23 @@ export function answerOf(ex: Exercise): Answer | null {
       return fromSentence(ex.sentence);
     case K.Respond:
       return fromSentence(ex.options[ex.answer]);
+    case K.ListenPassage:
+    case K.ReadPassage:
+      return fromSentence(ex.question.options[ex.question.answer]);
+    case K.Contrast:
+      return fromSentence(ex.sentence);
+    case K.Compose:
+      return fromSentence(ex.model);
     case K.NewWord:
     case K.Grammar:
     case K.Match:
+    case K.Study:
+    case K.Cloze:
+    case K.Insert:
+    case K.Order:
+    case K.Collocate:
+    case K.Essay:
+    case K.Retell:
       return null;
   }
 }
@@ -62,6 +76,8 @@ export const Skill = {
   Dialogue: 'skillDialogue',
   Writing: 'skillWriting',
   Speaking: 'skillSpeaking',
+  Reading: 'skillReading',
+  Words: 'skillWords',
 } as const;
 export type Skill = (typeof Skill)[keyof typeof Skill];
 
@@ -83,9 +99,24 @@ export function skillOf(ex: Exercise): Skill | null {
       return Skill.Writing;
     case K.Speak:
       return Skill.Speaking;
+    case K.ListenPassage:
+      return Skill.Listening;
+    case K.ReadPassage:
+    case K.Cloze:
+    case K.Insert:
+    case K.Order:
+      return Skill.Reading;
+    case K.Contrast:
+      return Skill.Words;
+    case K.Compose:
+      return Skill.Writing;
     case K.NewWord:
     case K.Grammar:
     case K.Match:
+    case K.Study:
+    case K.Collocate:
+    case K.Essay:
+    case K.Retell:
       return null;
   }
 }

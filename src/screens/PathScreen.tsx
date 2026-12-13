@@ -58,6 +58,8 @@ const LEVEL_NAMES: Record<number, Gloss> = {
   2: { en: 'Elementary', id: 'Dasar' },
   3: { en: 'Intermediate', id: 'Menengah' },
   4: { en: 'Upper intermediate', id: 'Menengah atas' },
+  5: { en: 'Advanced', id: 'Mahir' },
+  6: { en: 'Upper advanced', id: 'Mahir atas' },
 };
 
 /** LEVEL_COPY holds the home screen's level wording. */

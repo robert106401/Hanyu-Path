@@ -13,7 +13,9 @@ const fail = (message: string) => {
 // Each HSK level from 2 up hands out its words to units in data/hsk<level>-units-2025.json.
 // `senses` lists word ids for a higher-level reading of a lower-level hanzi
 // (还 huán is level 3 though 还 hái is level 1); those are tagged with the plan's level.
-type UnitPlan = { units: Record<string, string[]>; senses?: Record<string, string[]> };
+// A plan marked `draft` (HSK 5–6 while only sample units exist) hands out some words so far;
+// the full-coverage check runs once the draft flag is removed.
+type UnitPlan = { units: Record<string, string[]>; senses?: Record<string, string[]>; draft?: boolean };
 const { levels } = JSON.parse(readFileSync('data/hsk-levels-2025.json', 'utf8')) as { levels: Record<string, number> };
 const plans = new Map<number, UnitPlan>();
 for (const file of readdirSync('data')) {
@@ -31,6 +33,10 @@ for (const [level, plan] of plans) {
   for (const w of planned) if (levels[w] !== level) fail(`hsk${level} plan: ${w} is not a 2025 level-${level} word`);
   for (const w of new Set(planned))
     if (planned.indexOf(w) !== planned.lastIndexOf(w)) fail(`hsk${level} plan: ${w} is assigned twice`);
+  if (plan.draft) {
+    console.log(`… hsk${level} plan is a draft: ${planned.length} words assigned so far`);
+    continue;
+  }
   for (const [w, l] of Object.entries(levels))
     if (l === level && !planned.includes(w)) fail(`hsk${level} plan: ${w} is not assigned`);
 }
@@ -43,7 +49,7 @@ for (const [id, word] of Object.entries(WORDS)) {
   if ('proper' in word) continue;
   const found = syllabusLevel(word.hanzi);
   if (!found) {
-    fail(`${id}: not in the HSK 3.0 levels 1–4 list`);
+    fail(`${id}: not in the HSK 3.0 levels 1–6 list`);
     continue;
   }
   const expected = senseLevel.get(id) ?? found.level;
@@ -53,7 +59,8 @@ for (const [id, word] of Object.entries(WORDS)) {
     );
 }
 
-// Every taught word needs a picture; scene files key their drawings by the word.
+// Every taught word up to HSK 4 needs a picture; scene files key their drawings by the word.
+// From HSK 5 most new words are abstract, so pictures are optional there.
 const pictured = new Set(
   readdirSync('src/components/scenes').flatMap((f) =>
     [...readFileSync(`src/components/scenes/${f}`, 'utf8').matchAll(/^ {2}'?([^\s:'/]+)'?: \(\) =>/gm)].map((m) => m[1]),
@@ -71,7 +78,7 @@ for (const unit of COURSE) {
     if (level > unit.level) fail(`${unit.id}: teaches ${id} (HSK ${level}) in an HSK ${unit.level} unit`);
     if (!proper && level < unit.level)
       fail(`${unit.id}: teaches ${id} (HSK ${level}) again; lower-level words are not new words here`);
-    if (!pictured.has(id)) fail(`${unit.id}: ${id} has no picture in src/components/scenes/`);
+    if (unit.level <= 4 && !pictured.has(id)) fail(`${unit.id}: ${id} has no picture in src/components/scenes/`);
   }
 
   // An HSK N unit (N ≥ 2) may use every lower-level word and the level-N words and senses

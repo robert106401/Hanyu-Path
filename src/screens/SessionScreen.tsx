@@ -20,7 +20,8 @@ import { useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Button, ButtonTone, Chip, Coin, Flame, Heart, Star } from '../components/ui';
 import { answerOf, skillOf, type SessionItem } from '../content/lookup';
-import type { Locale } from '../content/types';
+import type { HskLevel, Locale } from '../content/types';
+import { pinyinModeFor, ReadingProvider, type ReadingSettings } from '../components/readingMode';
 import { Burst, Confetti, Odometer } from '../celebration/effects';
 import { LevelBar } from '../celebration/LevelBar';
 import { ct } from '../celebration/strings';
@@ -46,6 +47,12 @@ type Props = {
   onExit: () => void;
   onMistake: (key: string) => void;
   onComplete: (result: SessionResult) => void;
+};
+
+/** readingFor sets pinyin and new-word marks from the level of the lesson an item comes from (keys start "hsk4-u…"). */
+const readingFor = (key: string): ReadingSettings => {
+  const level = Number(/^hsk(\d)/.exec(key)?.[1] ?? 1) as HskLevel;
+  return { level, pinyin: pinyinModeFor(level) };
 };
 
 const PRAISE: readonly StringKey[] = ['correct', 'praise2', 'praise3'];
@@ -125,13 +132,15 @@ export function SessionScreen(props: Props) {
 
       <View style={styles.body}>
         <Animated.View key={session.position} entering={FadeInRight.duration(260)} style={styles.body}>
-          <ExerciseView
-            exercise={item.exercise}
-            locale={locale}
-            graded={phase.kind === 'feedback'}
-            onGraded={onGraded}
-            onAdvance={advance}
-          />
+          <ReadingProvider value={readingFor(item.key)}>
+            <ExerciseView
+              exercise={item.exercise}
+              locale={locale}
+              graded={phase.kind === 'feedback'}
+              onGraded={onGraded}
+              onAdvance={advance}
+            />
+          </ReadingProvider>
         </Animated.View>
       </View>
 
