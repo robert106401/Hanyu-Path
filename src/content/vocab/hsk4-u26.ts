@@ -1,0 +1,33 @@
+import type { WordEntry } from '../types';
+
+/** HSK4_U26_WORDS is the vocabulary of HSK 4 unit 26 (society and news); every word is 2025 level 4. */
+export const HSK4_U26_WORDS = {
+  社会: { hanzi: '社会', pinyin: 'shèhuì', level: 4, gloss: { en: 'society', id: 'masyarakat' } },
+  记者: { hanzi: '记者', pinyin: 'jìzhě', level: 4, gloss: { en: 'reporter', id: 'wartawan' } },
+  广告: { hanzi: '广告', pinyin: 'guǎnggào', level: 4, gloss: { en: 'advertisement', id: 'iklan' } },
+  推出: { hanzi: '推出', pinyin: 'tuīchū', level: 4, gloss: { en: 'to launch; to bring out', id: 'meluncurkan' } },
+  提供: { hanzi: '提供', pinyin: 'tígōng', level: 4, gloss: { en: 'to provide', id: 'menyediakan' } },
+  城: { hanzi: '城', pinyin: 'chéng', level: 4, gloss: { en: 'town; city', id: 'kota' } },
+  区: { hanzi: '区', pinyin: 'qū', level: 4, gloss: { en: 'district; area', id: 'distrik; kawasan' } },
+  市区: { hanzi: '市区', pinyin: 'shìqū', level: 4, gloss: { en: 'city centre; urban area', id: 'pusat kota' } },
+  郊区: { hanzi: '郊区', pinyin: 'jiāoqū', level: 4, gloss: { en: 'suburbs', id: 'pinggiran kota' } },
+  国际: { hanzi: '国际', pinyin: 'guójì', level: 4, gloss: { en: 'international', id: 'internasional' } },
+  农村: { hanzi: '农村', pinyin: 'nóngcūn', level: 4, gloss: { en: 'countryside', id: 'pedesaan' } },
+  村: { hanzi: '村', pinyin: 'cūn', level: 4, gloss: { en: 'village', id: 'desa' } },
+  土: { hanzi: '土', pinyin: 'tǔ', level: 4, gloss: { en: 'soil; dust', id: 'tanah; debu' } },
+  普通: { hanzi: '普通', pinyin: 'pǔtōng', level: 4, gloss: { en: 'ordinary', id: 'biasa' } },
+  增加: { hanzi: '增加', pinyin: 'zēngjiā', level: 4, gloss: { en: 'to increase', id: 'bertambah; menambah' } },
+  平常: { hanzi: '平常', pinyin: 'píngcháng', level: 4, gloss: { en: 'usually; normally', id: 'biasanya' } },
+  日常: { hanzi: '日常', pinyin: 'rìcháng', level: 4, gloss: { en: 'daily; everyday', id: 'sehari-hari' } },
+  普遍: { hanzi: '普遍', pinyin: 'pǔbiàn', level: 4, gloss: { en: 'common; widespread', id: 'umum; meluas' } },
+  少见: { hanzi: '少见', pinyin: 'shǎojiàn', level: 4, gloss: { en: 'rare', id: 'jarang terlihat' } },
+  现有: { hanzi: '现有', pinyin: 'xiànyǒu', level: 4, gloss: { en: 'existing; now have', id: 'yang ada sekarang' } },
+  许多: { hanzi: '许多', pinyin: 'xǔduō', level: 4, gloss: { en: 'many; a lot of', id: 'banyak' } },
+  大量: { hanzi: '大量', pinyin: 'dàliàng', level: 4, gloss: { en: 'a large amount', id: 'dalam jumlah besar' } },
+  少量: { hanzi: '少量', pinyin: 'shǎoliàng', level: 4, gloss: { en: 'a small amount', id: 'sedikit' } },
+  其中: { hanzi: '其中', pinyin: 'qízhōng', level: 4, gloss: { en: 'among them', id: 'di antaranya' } },
+  各地: { hanzi: '各地', pinyin: 'gèdì', level: 4, gloss: { en: 'all places; everywhere', id: 'berbagai daerah' } },
+  各种: { hanzi: '各种', pinyin: 'gèzhǒng', level: 4, gloss: { en: 'all kinds of', id: 'berbagai macam' } },
+  多样: { hanzi: '多样', pinyin: 'duōyàng', level: 4, gloss: { en: 'varied; diverse', id: 'beragam' } },
+  甚至: { hanzi: '甚至', pinyin: 'shènzhì', level: 4, gloss: { en: 'even', id: 'bahkan' } },
+} as const satisfies Record<string, WordEntry>;

@@ -1,0 +1,30 @@
+import type { WordEntry } from '../types';
+
+/** HSK3_U7_WORDS is the vocabulary of HSK 3 unit 7 (takeaway & treats); every word is 2025 HSK level 3. */
+export const HSK3_U7_WORDS = {
+  饿: { hanzi: '饿', pinyin: 'è', level: 3, gloss: { en: 'hungry', id: 'lapar' } },
+  渴: { hanzi: '渴', pinyin: 'kě', level: 3, gloss: { en: 'thirsty', id: 'haus' } },
+  饱: { hanzi: '饱', pinyin: 'bǎo', level: 3, gloss: { en: 'full (after eating)', id: 'kenyang' } },
+  特别: { hanzi: '特别', pinyin: 'tèbié', level: 3, gloss: { en: 'especially; very', id: 'sangat; terutama' } },
+  方便面: { hanzi: '方便面', pinyin: 'fāngbiànmiàn', level: 3, gloss: { en: 'instant noodles', id: 'mi instan' } },
+  菜单: { hanzi: '菜单', pinyin: 'càidān', level: 3, gloss: { en: 'menu', id: 'menu' } },
+  外卖: { hanzi: '外卖', pinyin: 'wàimài', level: 3, gloss: { en: 'takeaway; food delivery', id: 'pesan antar makanan' } },
+  先: { hanzi: '先', pinyin: 'xiān', level: 3, gloss: { en: 'first (before something else)', id: 'dulu; lebih dulu' } },
+  然后: { hanzi: '然后', pinyin: 'ránhòu', level: 3, gloss: { en: 'then; after that', id: 'lalu; kemudian' } },
+  鸡: { hanzi: '鸡', pinyin: 'jī', level: 3, gloss: { en: 'chicken', id: 'ayam' } },
+  饮料: { hanzi: '饮料', pinyin: 'yǐnliào', level: 3, gloss: { en: 'drink; beverage', id: 'minuman' } },
+  矿泉水: { hanzi: '矿泉水', pinyin: 'kuàngquánshuǐ', level: 3, gloss: { en: 'mineral water', id: 'air mineral' } },
+  瓶子: { hanzi: '瓶子', pinyin: 'píngzi', level: 3, gloss: { en: 'bottle', id: 'botol' } },
+  或者: { hanzi: '或者', pinyin: 'huòzhě', level: 3, gloss: { en: 'or', id: 'atau' } },
+  或: { hanzi: '或', pinyin: 'huò', level: 3, gloss: { en: 'or (short form of 或者)', id: 'atau (bentuk singkat 或者)' } },
+  请客: { hanzi: '请客', pinyin: 'qǐngkè', level: 3, gloss: { en: 'to treat (pay for others)', id: 'mentraktir' } },
+  客人: { hanzi: '客人', pinyin: 'kèrén', level: 3, gloss: { en: 'guest; customer', id: 'tamu' } },
+  服务: { hanzi: '服务', pinyin: 'fúwù', level: 3, gloss: { en: 'service; to serve', id: 'layanan; melayani' } },
+  新鲜: { hanzi: '新鲜', pinyin: 'xīnxiān', level: 3, gloss: { en: 'fresh', id: 'segar' } },
+  西瓜: { hanzi: '西瓜', pinyin: 'xīguā', level: 3, gloss: { en: 'watermelon', id: 'semangka' } },
+  蛋糕: { hanzi: '蛋糕', pinyin: 'dàngāo', level: 3, gloss: { en: 'cake', id: 'kue' } },
+  糖: { hanzi: '糖', pinyin: 'táng', level: 3, gloss: { en: 'sugar; sweets', id: 'gula; permen' } },
+  甜: { hanzi: '甜', pinyin: 'tián', level: 3, gloss: { en: 'sweet', id: 'manis' } },
+  尝: { hanzi: '尝', pinyin: 'cháng', level: 3, gloss: { en: 'to taste; to try (food)', id: 'mencicipi' } },
+  香蕉: { hanzi: '香蕉', pinyin: 'xiāngjiāo', level: 3, gloss: { en: 'banana', id: 'pisang' } },
+} as const satisfies Record<string, WordEntry>;
