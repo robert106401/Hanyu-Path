@@ -24,7 +24,10 @@ type PartProps = {
   /** Number of the part's first question. */
   first: number;
   mode: PartMode;
-  /** While the recording plays, the question being read. */
+  /**
+   * The one question to show: while the recording plays, the one being read; while
+   * answering, the current page (with the board's example before its first question).
+   */
   focus?: Question;
   responses: Readonly<Record<number, Response>>;
   onAnswer: (no: number, response: Response) => void;
@@ -50,17 +53,26 @@ export function RubyLine(props: { line: Line; size?: number; star?: boolean; inv
   );
 }
 
-/** PartView shows one part of a paper: its heading, example, any shared board and its questions. */
+/**
+ * PartView shows a part of a paper: its heading, any shared board and its questions. With a
+ * focus it shows just that question, so a page fits one screen and the board stays beside it.
+ */
 export function PartView(props: PartProps) {
-  const { part, mode } = props;
+  const { part, mode, focus } = props;
   const questions = partQuestions(part, props.section, props.index, props.first);
-  const shown = mode === PartMode.Playing && props.focus ? questions.filter((q) => same(q, props.focus)) : questions;
+  const focused = focus ? questions.find((q) => same(q, focus)) : undefined;
+  const opensBoard = !!focused && focused.no > 0 && questions.find((q) => q.no > 0 && q.board === focused.board) === focused;
+  const isExampleShown = (q: Question) => mode === PartMode.Answer && opensBoard && q.no === 0 && q.board === focused?.board;
+  const shown = focused ? questions.filter((q) => q === focused || isExampleShown(q)) : questions;
   const last = props.first + questions.filter((q) => q.no > 0).length - 1;
   return (
     <View style={styles.part}>
-      <Text style={styles.partTitle}>
-        第{PART_NUMERALS[props.index]}部分（{props.first}-{last} 题）
-      </Text>
+      <View style={styles.partHead}>
+        <Text style={styles.partTitle}>第{PART_NUMERALS[props.index]}部分</Text>
+        <Text style={styles.partRange}>
+          {props.first}–{last}
+        </Text>
+      </View>
       <Text style={styles.partHint}>{PART_HINTS[part.kind][props.locale]}</Text>
       {'boards' in part
         ? part.boards.map((_, b) => {
@@ -148,7 +160,9 @@ function QuestionRow(props: PartProps & { q: Question }) {
           <Text style={styles.exampleText}>例如 · {et(props.locale, 'example')}</Text>
         </View>
       ) : (
-        <Text style={styles.qNo}>{q.no}.</Text>
+        <View style={styles.qBadge}>
+          <Text style={styles.qNo}>{q.no}</Text>
+        </View>
       )}
       {mark && <Text style={[styles.mark, { color: mark === 'good' ? COLORS.jade : COLORS.bad }]}>{mark === 'good' ? '✓' : '✗'}</Text>}
     </View>
@@ -273,7 +287,7 @@ function Answer(props: { part: Part; q: Question; response?: Response; onAnswer:
     return (
       <View style={styles.letters}>
         {LETTERS.slice(0, count).map((letter, i) => (
-          <Choice key={letter} on={props.response === i} locked={props.locked} onPress={() => props.onAnswer(i)}>
+          <Choice key={letter} on={props.response === i} locked={props.locked} onPress={() => props.onAnswer(i)} fill>
             <Text style={[styles.letterChoice, props.response === i && { color: '#fff' }]}>{letter}</Text>
           </Choice>
         ))}
@@ -285,7 +299,7 @@ function Answer(props: { part: Part; q: Question; response?: Response; onAnswer:
     return (
       <View style={styles.picks}>
         {it.options.map((word, i) => (
-          <Choice key={i} on={props.response === i} locked={props.locked} onPress={() => props.onAnswer(i)} wide>
+          <Choice key={i} on={props.response === i} locked={props.locked} onPress={() => props.onAnswer(i)} fill>
             <WordPicture word={word} width={88} />
             <Text style={[styles.letter, props.response === i && { color: '#fff' }]}>{LETTERS[i]}</Text>
           </Choice>
@@ -309,14 +323,14 @@ function Answer(props: { part: Part; q: Question; response?: Response; onAnswer:
 }
 
 /** Choice is one selectable answer; the picked one fills sky blue like the app's other exercises. */
-function Choice(props: { on: boolean; locked: boolean; onPress: () => void; children: ReactNode; wide?: boolean }) {
+function Choice(props: { on: boolean; locked: boolean; onPress: () => void; children: ReactNode; wide?: boolean; fill?: boolean }) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected: props.on }}
       disabled={props.locked}
       onPress={props.onPress}
-      style={[styles.choice, props.wide && styles.choiceWide, props.on && styles.choiceOn]}
+      style={[styles.choice, props.wide && styles.choiceWide, props.fill && styles.choiceFill, props.on && styles.choiceOn]}
     >
       {props.children}
     </Pressable>
@@ -339,24 +353,27 @@ const styles = StyleSheet.create({
   rubyPinyin: { fontSize: 11, color: COLORS.muted, lineHeight: 14 },
   rubyHanzi: { fontFamily: FONT.hanzi, color: COLORS.ink },
   star: { color: COLORS.gold, marginRight: 4, alignSelf: 'flex-end', lineHeight: 26 },
-  part: { gap: 12 },
-  partTitle: { fontSize: 18, fontWeight: '900', fontFamily: FONT.hanzi },
-  partHint: { fontSize: 14, color: COLORS.muted, marginTop: -8 },
-  boardBlock: { gap: 12 },
-  pictureGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
-  pictureCell: { alignItems: 'center', backgroundColor: COLORS.card, borderRadius: 12, borderWidth: 1, borderColor: COLORS.line, padding: 4 },
+  part: { gap: 14 },
+  partHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  partTitle: { fontSize: 15, fontWeight: '900', fontFamily: FONT.hanzi, color: COLORS.ink },
+  partRange: { fontSize: 12, fontWeight: '900', color: COLORS.muted, backgroundColor: COLORS.line, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  partHint: { fontSize: 14, color: COLORS.muted, marginTop: -10, lineHeight: 19 },
+  boardBlock: { gap: 14 },
+  pictureGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  pictureCell: { width: '31.5%', flexGrow: 1, alignItems: 'center', backgroundColor: COLORS.card, borderRadius: 14, borderWidth: 2, borderColor: COLORS.line, paddingVertical: 4, gap: 2 },
   wordBoard: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  wordChip: { flexDirection: 'row', alignItems: 'flex-end', gap: 4, backgroundColor: COLORS.card, borderRadius: 10, borderWidth: 1, borderColor: COLORS.line, paddingHorizontal: 10, paddingVertical: 6 },
+  wordChip: { width: '31.5%', flexGrow: 1, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 6, backgroundColor: COLORS.card, borderRadius: 12, borderWidth: 2, borderColor: COLORS.line, paddingHorizontal: 8, paddingVertical: 8 },
   pieceText: { fontSize: 26, fontFamily: FONT.hanzi },
-  lineBoard: { gap: 6, backgroundColor: COLORS.card, borderRadius: 12, borderWidth: 1, borderColor: COLORS.line, padding: 10 },
+  lineBoard: { gap: 8, backgroundColor: COLORS.card, borderRadius: 14, borderWidth: 2, borderColor: COLORS.line, padding: 12 },
   lineOption: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
   letter: { fontWeight: '900', fontSize: 16, color: COLORS.ink },
   letterSmall: { fontWeight: '900', fontSize: 13, color: COLORS.muted, marginBottom: 4 },
-  question: { gap: 8, backgroundColor: COLORS.card, borderRadius: 14, borderWidth: 1, borderColor: COLORS.line, padding: 12 },
+  question: { gap: 12, backgroundColor: COLORS.card, borderRadius: 18, borderWidth: 2, borderColor: COLORS.line, padding: 16 },
   exampleBox: { backgroundColor: COLORS.goldSoft, borderColor: COLORS.gold },
   wrongBox: { borderColor: COLORS.bad, backgroundColor: COLORS.badSoft },
   qHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  qNo: { fontWeight: '900', fontSize: 16 },
+  qBadge: { minWidth: 30, height: 30, borderRadius: 15, backgroundColor: COLORS.ink, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
+  qNo: { fontWeight: '900', fontSize: 14, color: '#fff' },
   mark: { fontWeight: '900', fontSize: 18 },
   exampleChip: { backgroundColor: COLORS.gold, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 },
   exampleText: { color: '#fff', fontWeight: '900', fontSize: 12 },
@@ -372,13 +389,14 @@ const styles = StyleSheet.create({
   split: { flexDirection: 'row', width: '100%', height: '100%', alignItems: 'center' },
   given: { flex: 1, textAlign: 'center', fontSize: 30, fontFamily: FONT.hanzi },
   missing: { flex: 1, height: '80%', marginRight: 3, borderWidth: 1.5, borderStyle: 'dashed', borderColor: COLORS.muted, borderRadius: 4 },
-  letters: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  letters: { flexDirection: 'row', gap: 6 },
   letterChoice: { fontWeight: '900', fontSize: 18, color: COLORS.ink },
-  picks: { flexDirection: 'row', gap: 8, justifyContent: 'center' },
+  picks: { flexDirection: 'row', gap: 8 },
   textPicks: { gap: 8 },
   textPick: { flexDirection: 'row', alignItems: 'flex-end', gap: 10 },
   choice: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 12, borderWidth: 2, borderColor: COLORS.lineEdge, backgroundColor: COLORS.paper },
   choiceWide: { paddingHorizontal: 8, paddingVertical: 6, alignItems: 'flex-start' },
+  choiceFill: { flex: 1, paddingVertical: 6 },
   choiceOn: { backgroundColor: COLORS.sky, borderColor: COLORS.skyEdge },
   input: { borderWidth: 2, borderColor: COLORS.lineEdge, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8, fontSize: 24, fontFamily: FONT.hanzi, width: 160, backgroundColor: '#fff', color: COLORS.ink },
   key: { color: COLORS.jadeEdge, fontWeight: '900' },

@@ -1,4 +1,4 @@
-import { readChinese } from '../audio';
+import { readChinese, stopChinese } from '../audio';
 import { heardOf, partQuestions, partSize, textOf, turnsOf, Voice, type Question } from './paper';
 import type { ListeningPlan } from './spec';
 import type { ExamPaper, Heard } from './types';
@@ -67,10 +67,11 @@ export function recordingOf(paper: ExamPaper, section: number, plan: ListeningPl
   return cues;
 }
 
-const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
-
-/** Recording is a running playback that can be stopped. */
-export type Recording = { stop: () => void };
+/**
+ * Recording is a running playback. stop ends it; skip cuts the current cue short (its
+ * remaining plays and answer gap), a practice convenience the real test does not offer.
+ */
+export type Recording = { stop: () => void; skip: () => void };
 
 /**
  * playRecording runs the cues in order, calling onCue as each starts and
@@ -78,26 +79,50 @@ export type Recording = { stop: () => void };
  */
 export function playRecording(cues: readonly Cue[], plan: ListeningPlan, onCue: (index: number) => void, onEnd: () => void): Recording {
   let stopped = false;
-  const say = async (lines: readonly Spoken[]) => {
+  let current = -1;
+  let skipped = -1;
+  let wake: (() => void) | null = null;
+  const live = (index: number) => !stopped && skipped !== index;
+  const wait = (ms: number) =>
+    new Promise<void>((done) => {
+      const timer = setTimeout(() => {
+        wake = null;
+        done();
+      }, ms);
+      wake = () => {
+        clearTimeout(timer);
+        wake = null;
+        done();
+      };
+    });
+  const say = async (lines: readonly Spoken[], index: number) => {
     for (const line of lines) {
-      if (stopped) return;
+      if (!live(index)) return;
       await readChinese(line.text, { rate: plan.rate, pitch: PITCH[line.voice] });
     }
   };
   const run = async () => {
     for (const [index, cue] of cues.entries()) {
       if (stopped) return;
+      current = index;
       onCue(index);
-      await say(cue.announce);
-      for (let n = 0; n < (cue.play.length > 0 ? plan.plays : 0); n++) {
+      await say(cue.announce, index);
+      for (let n = 0; n < (cue.play.length > 0 ? plan.plays : 0) && live(index); n++) {
         if (n > 0) await wait(plan.repeatGapMs);
-        await say(cue.play);
+        await say(cue.play, index);
       }
       if (stopped) return;
-      await wait(cue.pauseMs);
+      if (live(index)) await wait(cue.pauseMs);
     }
     if (!stopped) onEnd();
   };
   void run();
-  return { stop: () => (stopped = true) };
+  return {
+    stop: () => (stopped = true),
+    skip: () => {
+      skipped = current;
+      stopChinese();
+      wake?.();
+    },
+  };
 }
