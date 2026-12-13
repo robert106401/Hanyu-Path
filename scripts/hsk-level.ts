@@ -1,0 +1,37 @@
+import { readFileSync } from 'node:fs';
+
+const { levels: listed } = JSON.parse(readFileSync('data/hsk-levels-2025.json', 'utf8')) as { levels: Record<string, number> };
+
+/**
+ * Words the syllabus places through its grammar list rather than its word
+ * list: 一级语法点 13 names 杯 as a level-1 borrowed measure word.
+ */
+const FROM_GRAMMAR: Record<string, number> = { 杯: 1 };
+
+const levels: Record<string, number> = { ...listed, ...FROM_GRAMMAR };
+
+/** LevelSource says how a word's level was found: listed in the syllabus, or built from listed parts. */
+export type LevelSource = { level: number; parts: readonly string[] } | null;
+
+/**
+ * syllabusLevel looks a word up in the 2025 HSK 3.0 list. A word that is not
+ * listed but splits into listed words (吃饭 = 吃 + 饭, 玩儿 = 玩) gets the
+ * highest level of its parts; the split with the lowest such level wins.
+ * Returns null when no split exists.
+ */
+export function syllabusLevel(word: string): LevelSource {
+  const plain = word.length > 1 && word.endsWith('儿') && !(word in levels) ? word.slice(0, -1) : word;
+  if (plain in levels) return { level: levels[plain], parts: [plain] };
+  const best: (LevelSource | undefined)[] = [{ level: 0, parts: [] }];
+  for (let end = 1; end <= plain.length; end++) {
+    for (let start = 0; start < end; start++) {
+      const prev = best[start];
+      const piece = plain.slice(start, end);
+      if (!prev || !(piece in levels)) continue;
+      const level = Math.max(prev.level, levels[piece]);
+      const current = best[end];
+      if (!current || level < current.level) best[end] = { level, parts: [...prev.parts, piece] };
+    }
+  }
+  return best[plain.length] ?? null;
+}
