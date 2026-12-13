@@ -1,5 +1,5 @@
 {
-  "source": "docs/hsk3-plan.md section 3: the level-3 words each HSK 3 unit teaches (2025 syllabus, 491 words). senses: level-3 readings of lower-level hanzi, keyed by word id; each is tagged level 3 and taught once in its unit.",
+  "source": "docs/hsk3-plan.md section 3: the level-3 words each HSK 3 unit teaches (2025 syllabus, 491 words). senses: level-3 readings of lower-level hanzi, and words a level-3 grammar point brings in (盘 from 161, 来说 from 190/194), keyed by word id; each is tagged level 3 and taught once in its unit.",
   "units": {
     "1": ["矮", "班级", "出生", "聪明", "耳朵", "脚", "可爱", "来自", "老", "老人", "脸", "男人", "男生", "年级", "年轻", "女人", "女生", "胖", "认得", "身高", "瘦", "头发", "像", "学期", "又", "嘴"],
     "2": ["笔记", "笔记本", "遍", "查", "词典", "对话", "黑板", "回答", "记", "节", "句", "句子", "课本", "课文", "练习", "明白", "难题", "铅笔", "清楚", "页", "怎样", "纸", "字典", "作业"],
@@ -32,6 +32,7 @@
     "12": ["会_meeting"],
     "14": ["还_huan"],
     "18": ["地_di"],
-    "20": ["过去_past"]
+    "19": ["盘"],
+    "20": ["过去_past", "来说"]
   }
 }

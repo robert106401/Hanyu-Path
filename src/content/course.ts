@@ -44,24 +44,47 @@ import { HSK3_UNIT15 } from './hsk3-unit15';
 import { HSK3_UNIT16 } from './hsk3-unit16';
 import { HSK3_UNIT17 } from './hsk3-unit17';
 import { HSK3_UNIT18 } from './hsk3-unit18';
+import { HSK3_UNIT19 } from './hsk3-unit19';
+import { HSK3_UNIT20 } from './hsk3-unit20';
+import { HSK3_UNIT21 } from './hsk3-unit21';
 import { HSK4_UNIT1 } from './hsk4-unit1';
 import { HSK4_UNIT2 } from './hsk4-unit2';
+import { HSK4_UNIT3 } from './hsk4-unit3';
+import { HSK4_UNIT4 } from './hsk4-unit4';
 import { HSK4_UNIT5 } from './hsk4-unit5';
+import { HSK4_UNIT6 } from './hsk4-unit6';
+import { HSK4_UNIT9 } from './hsk4-unit9';
+import { HSK4_UNIT10 } from './hsk4-unit10';
+import { HSK4_UNIT11 } from './hsk4-unit11';
+import { HSK4_UNIT12 } from './hsk4-unit12';
 import { HSK4_UNIT13 } from './hsk4-unit13';
 import { HSK4_UNIT14 } from './hsk4-unit14';
 import { HSK4_UNIT15 } from './hsk4-unit15';
+import { HSK4_UNIT16 } from './hsk4-unit16';
+import { HSK4_UNIT17 } from './hsk4-unit17';
+import { HSK4_UNIT18 } from './hsk4-unit18';
+import { HSK4_UNIT19 } from './hsk4-unit19';
+import { HSK4_UNIT20 } from './hsk4-unit20';
 import { HSK4_UNIT21 } from './hsk4-unit21';
 import { HSK4_UNIT22 } from './hsk4-unit22';
+import { HSK4_UNIT23 } from './hsk4-unit23';
+import { HSK4_UNIT24 } from './hsk4-unit24';
 import { HSK4_UNIT25 } from './hsk4-unit25';
 import { HSK4_UNIT26 } from './hsk4-unit26';
+import { HSK4_UNIT27 } from './hsk4-unit27';
+import { HSK4_UNIT28 } from './hsk4-unit28';
 import { HSK4_UNIT29 } from './hsk4-unit29';
 import { HSK4_UNIT30 } from './hsk4-unit30';
+import { HSK4_UNIT31 } from './hsk4-unit31';
+import { HSK4_UNIT32 } from './hsk4-unit32';
 import { HSK4_UNIT33 } from './hsk4-unit33';
 import { HSK4_UNIT34 } from './hsk4-unit34';
 import { HSK4_UNIT35 } from './hsk4-unit35';
+import { HSK4_UNIT36 } from './hsk4-unit36';
 import { HSK4_UNIT37 } from './hsk4-unit37';
 import { HSK4_UNIT38 } from './hsk4-unit38';
 import { HSK4_UNIT39 } from './hsk4-unit39';
+import { HSK4_UNIT40 } from './hsk4-unit40';
 import type { Unit } from './types';
 
 /**
@@ -117,25 +140,48 @@ export const COURSE: readonly Unit[] = [
   HSK3_UNIT16,
   HSK3_UNIT17,
   HSK3_UNIT18,
+  HSK3_UNIT19,
+  HSK3_UNIT20,
+  HSK3_UNIT21,
   // HSK 4 units go below, in unit order.
   HSK4_UNIT1,
   HSK4_UNIT2,
+  HSK4_UNIT3,
+  HSK4_UNIT4,
   HSK4_UNIT5,
+  HSK4_UNIT6,
+  HSK4_UNIT9,
+  HSK4_UNIT10,
+  HSK4_UNIT11,
+  HSK4_UNIT12,
   HSK4_UNIT13,
   HSK4_UNIT14,
   HSK4_UNIT15,
+  HSK4_UNIT16,
+  HSK4_UNIT17,
+  HSK4_UNIT18,
+  HSK4_UNIT19,
+  HSK4_UNIT20,
   HSK4_UNIT21,
   HSK4_UNIT22,
+  HSK4_UNIT23,
+  HSK4_UNIT24,
   HSK4_UNIT25,
   HSK4_UNIT26,
+  HSK4_UNIT27,
+  HSK4_UNIT28,
   HSK4_UNIT29,
   HSK4_UNIT30,
+  HSK4_UNIT31,
+  HSK4_UNIT32,
   HSK4_UNIT33,
   HSK4_UNIT34,
   HSK4_UNIT35,
+  HSK4_UNIT36,
   HSK4_UNIT37,
   HSK4_UNIT38,
   HSK4_UNIT39,
+  HSK4_UNIT40,
 ];
 
 /**

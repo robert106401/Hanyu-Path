@@ -28,6 +28,9 @@ export const COLORS = {
   locked: '#E5E0D8',
   lockedEdge: '#CCC5BA',
   flame: '#FF8A1F',
+  plum: '#9B5DE5',
+  plumEdge: '#7440BF',
+  plumSoft: '#F1E6FD',
 } as const;
 
 /** FONT is the type stack: Nunito for Latin and pinyin, Noto Sans SC for hanzi. */
