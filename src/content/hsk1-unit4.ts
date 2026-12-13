@@ -33,7 +33,7 @@ export const HSK1_UNIT4: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '和 joins people and things', id: '和 menghubungkan orang dan benda' },
+            title: { en: '〔一级 23〕 和 joins people and things', id: '〔一级 23〕 和 menghubungkan orang dan benda' },
             pattern: 'A + 和 + B',
             rule: {
               en: '和 means "and" between two nouns or names. It does not join two sentences: for that, just use a comma.',
@@ -63,7 +63,7 @@ export const HSK1_UNIT4: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: 'Counting your family with 口', id: 'Menghitung anggota keluarga dengan 口' },
+            title: { en: '〔一级 12〕 Counting your family with 口', id: '〔一级 12〕 Menghitung anggota keluarga dengan 口' },
             pattern: '我家有 + number + 口人',
             rule: {
               en: 'To say how many people are in your family, use the measure word 口 ("mouth"), not 个. To ask, use 几: 你家有几口人？',
@@ -146,7 +146,7 @@ export const HSK1_UNIT4: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: 'Adjectives need 很, not 是', id: 'Kata sifat memakai 很, bukan 是' },
+            title: { en: '〔一级 15、43〕 Adjectives need 很, not 是', id: '〔一级 15、43〕 Kata sifat memakai 很, bukan 是' },
             pattern: 'A + 很 + adjective',
             rule: {
               en: 'Describe something with 很 before the adjective, never 是: 我家很大, not 我家是大. Here 很 is light and often just means "is".',
@@ -175,7 +175,7 @@ export const HSK1_UNIT4: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '都 goes before the verb', id: '都 diletakkan sebelum kata kerja' },
+            title: { en: '〔一级 16〕 都 goes before the verb', id: '〔一级 16〕 都 diletakkan sebelum kata kerja' },
             pattern: 'A 和 B + 都 + verb',
             rule: {
               en: 'Name the people first, then put 都 ("all, both") right before the verb or adjective. It never goes at the start of the sentence.',
@@ -248,7 +248,10 @@ export const HSK1_UNIT4: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: 'Questions keep statement order', id: 'Kalimat tanya tetap memakai urutan kalimat biasa' },
+            title: {
+              en: '〔一级 8、48〕 Questions keep statement order',
+              id: '〔一级 8、48〕 Kalimat tanya tetap memakai urutan kalimat biasa',
+            },
             pattern: '你住在哪儿？ → 我住在雅加达。',
             rule: {
               en: 'Chinese does not move question words to the front. Put 哪儿 exactly where the answer will go, and keep the rest of the sentence the same.',

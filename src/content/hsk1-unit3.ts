@@ -27,7 +27,7 @@ export const HSK1_UNIT3: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: 'Dates go from big to small', id: 'Tanggal dari besar ke kecil' },
+            title: { en: '〔一级 69〕 Dates go from big to small', id: '〔一级 69〕 Tanggal dari besar ke kecil' },
             pattern: 'number + 月 + number + 号',
             rule: {
               en: 'Months have no names, only numbers: 一月 is January, 十二月 is December. Say the month first and the day second. To ask, replace each number with 几.',
@@ -93,7 +93,7 @@ export const HSK1_UNIT3: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: 'Weekdays are numbered too', id: 'Hari juga memakai angka' },
+            title: { en: '〔一级 69〕 Weekdays are numbered too', id: '〔一级 69〕 Hari juga memakai angka' },
             pattern: '星期 + 一 … 六 · 星期天',
             rule: {
               en: 'Monday to Saturday are 星期 plus the numbers one to six. Sunday is the exception: 星期天. To ask which day it is, say 星期几.',
@@ -122,7 +122,7 @@ export const HSK1_UNIT3: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '的 shows who something belongs to', id: '的 menunjukkan milik siapa' },
+            title: { en: '〔一级 24〕 的 shows who something belongs to', id: '〔一级 24〕 的 menunjukkan milik siapa' },
             pattern: 'owner + 的 + thing',
             rule: {
               en: 'Put 的 between the owner and what they own: 我的 is "my", 老师的 is "the teacher\'s". With close family, people usually drop it: 我哥哥.',
@@ -219,7 +219,7 @@ export const HSK1_UNIT3: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: 'Telling the time', id: 'Menyebut waktu' },
+            title: { en: '〔一级 70〕 Telling the time', id: '〔一级 70〕 Menyebut waktu' },
             pattern: 'number + 点 + number + 分',
             rule: {
               en: "Say the hour with 点, then the minutes with 分. For half past, use 半 instead of 三十分. Two o'clock is 两点, not 二点.",
@@ -287,7 +287,7 @@ export const HSK1_UNIT3: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: 'Time comes before the action', id: 'Waktu disebut sebelum kegiatan' },
+            title: { en: '〔一级 69、70〕 Time comes before the action', id: '〔一级 69、70〕 Waktu disebut sebelum kegiatan' },
             pattern: 'who + when + action',
             rule: {
               en: 'Say when something happens before the verb, never at the end. Stack time words from big to small: day, then morning or afternoon, then the clock time.',

@@ -52,7 +52,7 @@ export const HSK1_UNIT2: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: 'Bigger numbers are simple maths', id: 'Angka besar itu matematika sederhana' },
+            title: { en: '〔一级 11〕 Bigger numbers are simple maths', id: '〔一级 11〕 Angka besar itu matematika sederhana' },
             pattern: '十一 = 10 + 1 · 二十 = 2 × 10',
             rule: {
               en: 'After 十 (10), just say ten plus the unit: 十一 is 11. For tens, say the number before 十: 二十 is 20. Combine both for the rest: 二十五 is 25.',
@@ -89,7 +89,7 @@ export const HSK1_UNIT2: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: 'Ages need no 是', id: 'Umur tidak perlu 是' },
+            title: { en: '〔一级 14、44〕 Ages need no 是', id: '〔一级 14、44〕 Umur tidak perlu 是' },
             pattern: 'A + 今年 + number + 岁',
             rule: {
               en: 'To give an age, put the number and 岁 straight after the person. Do not add 是. Ask adults 你今年多大？ and small children 你几岁？',
@@ -184,7 +184,7 @@ export const HSK1_UNIT2: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: 'Counting people: number + 个', id: 'Menghitung orang: angka + 个' },
+            title: { en: '〔一级 12、32〕 Counting people: number + 个', id: '〔一级 12、32〕 Menghitung orang: angka + 个' },
             pattern: '有 + number + 个 + noun',
             rule: {
               en: 'Chinese puts a measure word between a number and a noun; 个 is the most common one. Before a measure word, "two" is 两, not 二. To say you do not have something, use 没有 (never 不有).',

@@ -88,7 +88,7 @@ export const HSK1_UNIT1: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: 'Is it…? Add 吗', id: 'Apakah…? Tambahkan 吗' },
+            title: { en: '〔一级 26、47〕 Is it…? Add 吗', id: '〔一级 26、47〕 Apakah…? Tambahkan 吗' },
             pattern: 'A 是 B + 吗？',
             rule: {
               en: 'Chinese verbs never change form. To ask a yes/no question, just put 吗 at the end of a statement. To bounce a question back ("and you?"), use 呢.',
@@ -150,7 +150,7 @@ export const HSK1_UNIT1: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '不 and 也 go before the verb', id: '不 dan 也 di depan kata kerja' },
+            title: { en: '〔一级 19、20〕 不 and 也 go before the verb', id: '〔一级 19、20〕 不 dan 也 di depan kata kerja' },
             pattern: 'A + 也 / 不 + 是 + B',
             rule: {
               en: '不 (not) and 也 (also) always sit right before the verb, never at the end of the sentence. Together: 也不是 = "is not … either".',

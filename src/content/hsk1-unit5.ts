@@ -31,7 +31,10 @@ export const HSK1_UNIT5: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: 'Verb, then what you eat or drink', id: 'Kata kerja, lalu makanan atau minumannya' },
+            title: {
+              en: '〔一级 30、38〕 Verb, then what you eat or drink',
+              id: '〔一级 30、38〕 Kata kerja, lalu makanan atau minumannya',
+            },
             pattern: 'who + 吃/喝 + food or drink',
             rule: {
               en: 'Chinese verbs never change form: 吃 is eat, eats and ate. The food or drink comes right after the verb. To ask what, put 什么 in the same place.',
@@ -84,7 +87,10 @@ export const HSK1_UNIT5: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '喜欢 takes things and actions', id: '喜欢 bisa diikuti benda atau kegiatan' },
+            title: {
+              en: '〔一级 38、42〕 喜欢 takes things and actions',
+              id: '〔一级 38、42〕 喜欢 bisa diikuti benda atau kegiatan',
+            },
             pattern: '喜欢 + noun · 喜欢 + verb',
             rule: {
               en: 'Put what you like straight after 喜欢. It can be a thing (喜欢茶) or an action (喜欢喝茶). Say 不喜欢 for "don\'t like".',
@@ -115,7 +121,10 @@ export const HSK1_UNIT5: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '想 + verb: what you would like to do', id: '想 + kata kerja: yang ingin kamu lakukan' },
+            title: {
+              en: '〔一级 5〕 想 + verb: what you would like to do',
+              id: '〔一级 5〕 想 + kata kerja: yang ingin kamu lakukan',
+            },
             pattern: 'who + 想 + verb + thing',
             rule: {
               en: '想 before a verb means "would like to". It is softer than 要 and very common when you talk about food: 我想吃水果.',
@@ -171,7 +180,7 @@ export const HSK1_UNIT5: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: 'Ordering: 要 + number + 杯', id: 'Memesan: 要 + angka + 杯' },
+            title: { en: '〔一级 5、13〕 Ordering: 要 + number + 杯', id: '〔一级 5、13〕 Memesan: 要 + angka + 杯' },
             pattern: '我要 + number + 杯 + drink',
             rule: {
               en: '要 is how you order: "I\'ll have". Drinks are counted with 杯 instead of 个. Remember 两 for two: 两杯茶.',
@@ -239,7 +248,7 @@ export const HSK1_UNIT5: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: 'Asking and giving prices', id: 'Menanyakan dan menyebut harga' },
+            title: { en: '〔一级 8、67〕 Asking and giving prices', id: '〔一级 8、67〕 Menanyakan dan menyebut harga' },
             pattern: '… 多少钱？ → number + 块（钱）',
             rule: {
               en: 'Ask 多少钱？ after the thing you want. Answer with a number and 块, the everyday word for yuan; 钱 at the end is optional. Use 几 only for small numbers you expect to be under ten.',

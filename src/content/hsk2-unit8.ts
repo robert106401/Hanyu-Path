@@ -323,6 +323,38 @@ export const HSK2_UNIT8: Unit = {
           },
         },
         {
+          kind: K.Grammar,
+          card: {
+            title: { en: '〔二级 97〕因为 + a thing: "because of …"', id: '〔二级 97〕因为 + benda/hal: "karena …"' },
+            pattern: '因为 + noun phrase，result',
+            rule: {
+              en: '因为 can also stand before just a thing or an event, like "because of" in English. Put the noun right after 因为, then a comma and the result. 所以 is usually left out here.',
+              id: '因为 juga bisa diletakkan sebelum benda atau peristiwa saja, seperti "karena …". Letakkan kata bendanya langsung setelah 因为, lalu koma dan akibatnya. Di sini 所以 biasanya tidak dipakai.',
+            },
+            examples: [
+              say(
+                ['因为', '工作', '，', '爸爸', '今天', '不', '在', '家', '。'],
+                'Because of work, Dad is not home today.',
+                'Karena pekerjaan, ayah hari ini tidak di rumah.',
+              ),
+              say(
+                ['因为', '考试', '，', '我们', '今天', '不', '去', '饭店', '。'],
+                'Because of the exam, we are not going to the restaurant today.',
+                'Karena ujian, hari ini kami tidak pergi ke restoran.',
+              ),
+            ],
+          },
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['因为', '工作', '，', '爸爸', '今天', '不', '在', '家', '。'],
+            'Because of work, Dad is not home today.',
+            'Karena pekerjaan, ayah hari ini tidak di rumah.',
+          ),
+          distractors: ['所以', '都'],
+        },
+        {
           kind: K.NewWord,
           word: '一会儿',
           example: say(['你', '休息', '一会儿', '吧', '。'], 'Rest for a little while.', 'Istirahatlah sebentar.'),
