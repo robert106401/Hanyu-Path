@@ -12,6 +12,13 @@ export const ThemeId = {
 } as const;
 export type ThemeId = (typeof ThemeId)[keyof typeof ThemeId];
 
+/**
+ * HomeLayout is how the home screen lays out lessons: Map is the winding game-style
+ * trail, List the structured course outline. Learners pick it apart from the theme.
+ */
+export const HomeLayout = { Map: 'map', List: 'list' } as const;
+export type HomeLayout = (typeof HomeLayout)[keyof typeof HomeLayout];
+
 /** DEFAULT_THEME is the look a new learner sees: the calm Standard look, not the playful kids' one. */
 export const DEFAULT_THEME: ThemeId = ThemeId.Standard;
 
@@ -215,4 +222,7 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
 /** APPEARANCE_STRINGS is the copy of the theme picker. */
 export const APPEARANCE_STRINGS = {
   title: { en: 'Appearance', id: 'Tampilan' },
+  homeLayout: { en: 'Home screen', id: 'Layar beranda' },
+  map: { en: 'Trail map', id: 'Peta jalur' },
+  list: { en: 'Course outline', id: 'Daftar materi' },
 } as const satisfies Record<string, Gloss>;

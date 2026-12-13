@@ -13,7 +13,8 @@ import { themeOf } from '../components/levelTheme';
 import { LOCALE_LABELS, t } from '../i18n';
 import type { Progress } from '../state/progress';
 import { COLORS, UI, FONT, ThemeStyle } from '../theme';
-import { useThemeStyle, useUiPalette } from '../appearance/store';
+import { useHomeLayout, useThemeStyle, useUiPalette } from '../appearance/store';
+import { HomeLayout } from '../appearance/themes';
 import { getWord } from '../content/words';
 
 const NodeState = { Done: 'done', Current: 'current', Locked: 'locked' } as const;
@@ -113,10 +114,10 @@ const STEP = 74;
 /** STEP_CARD is the height of a timeline lesson card; its middle is where the stop is centred. */
 const STEP_CARD = 62;
 
-/** GEOMETRY is where each style puts its lesson stops, for centring the current one on screen. */
-const GEOMETRY: Record<ThemeStyle, { row: number; center: number }> = {
-  playful: { row: ROW, center: NODE_CENTER },
-  refined: { row: STEP, center: STEP_CARD / 2 },
+/** GEOMETRY is where each layout puts its lesson stops, for centring the current one on screen. */
+const GEOMETRY: Record<HomeLayout, { row: number; center: number }> = {
+  map: { row: ROW, center: NODE_CENTER },
+  list: { row: STEP, center: STEP_CARD / 2 },
 };
 
 /**
@@ -134,9 +135,11 @@ type Props = {
 /** PathScreen is the home screen: streak and XP, then each unit's winding lesson path. */
 export function PathScreen(props: Props) {
   const { locale, completed, xp, streak } = props.progress;
-  const style = useThemeStyle();
-  const refined = style === ThemeStyle.Refined;
-  const geo = GEOMETRY[style];
+  // The theme decides how unit headers and the mascot look; the learner's layout pick decides map or outline.
+  const refined = useThemeStyle() === ThemeStyle.Refined;
+  const homeLayout = useHomeLayout();
+  const outline = homeLayout === HomeLayout.List;
+  const geo = GEOMETRY[homeLayout];
   const lessons = COURSE.flatMap((u) => u.lessons);
   const firstOpen = lessons.findIndex((l) => !completed.includes(l.id));
 
@@ -155,7 +158,7 @@ export function PathScreen(props: Props) {
   const currentRow = currentUnit < 0 ? -1 : COURSE[currentUnit].lessons.findIndex((l) => l.id === currentId);
   const currentLevel = COURSE[currentUnit]?.level ?? LEVELS[LEVELS.length - 1];
   const [level, setLevel] = useState<HskLevel>(currentLevel);
-  const viewKey = `${level}-${currentId}-${style}`;
+  const viewKey = `${level}-${currentId}-${homeLayout}`;
   const centreCurrentStop = (patch: Partial<CurrentStopLayout>) => {
     if (layout.current.key !== viewKey) layout.current = { key: viewKey, done: false };
     const l = Object.assign(layout.current, patch);
@@ -263,7 +266,7 @@ export function PathScreen(props: Props) {
                 </Animated.View>
               )}
 
-              {refined ? (
+              {outline ? (
                 <View style={styles.timeline} onLayout={holdsCurrent ? (e) => centreCurrentStop({ pathY: measuredY(e) }) : undefined}>
                   {unit.lessons.map((lesson, i) => (
                     <LessonStep
@@ -294,6 +297,7 @@ export function PathScreen(props: Props) {
                       onStart={() => props.onStart(lesson)}
                     />
                   ))}
+                  {!refined && (
                   <View style={[styles.mascot, { top: mascotTop, [look.mascot.side]: 0 }]}>
                     <View style={styles.cheer}>
                       <SpeechBubble>
@@ -302,7 +306,8 @@ export function PathScreen(props: Props) {
                     </View>
                     <PathPanda pose={look.mascot.pose} emblem={unit.emblem} />
                   </View>
-                  {look.decor && (
+                  )}
+                  {!refined && look.decor && (
                     <View style={[styles.decor, { top: look.decor.row * ROW + 30, [look.decor.side]: 6 }]}>
                       <PathDecor kind={look.decor.kind} />
                     </View>
