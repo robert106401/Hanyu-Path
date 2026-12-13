@@ -10,6 +10,7 @@ import { HSK1_UNIT10 } from './hsk1-unit10';
 import { HSK1_UNIT11 } from './hsk1-unit11';
 import { HSK1_UNIT12 } from './hsk1-unit12';
 import { HSK1_UNIT13 } from './hsk1-unit13';
+import { HSK1_UNIT14 } from './hsk1-unit14';
 import { HSK1_UNIT15 } from './hsk1-unit15';
 import { HSK2_UNIT1 } from './hsk2-unit1';
 import { HSK2_UNIT2 } from './hsk2-unit2';
@@ -43,6 +44,7 @@ export const COURSE: readonly Unit[] = [
   HSK1_UNIT11,
   HSK1_UNIT12,
   HSK1_UNIT13,
+  HSK1_UNIT14,
   HSK1_UNIT15,
   // HSK 2 units go below, in unit order.
   HSK2_UNIT1,
