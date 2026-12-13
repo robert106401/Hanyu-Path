@@ -260,11 +260,7 @@ export const HSK1_UNIT7: Unit = {
         {
           kind: K.NewWord,
           word: '那个',
-          example: say(
-            ['那个', '电脑', '是', '老师', '的', '。'],
-            "That computer is Teacher Wang's.",
-            'Komputer itu milik Guru Wang.',
-          ),
+          example: say(['那个', '电脑', '很', '大', '。'], 'That computer is big.', 'Komputer itu besar.'),
         },
         {
           kind: K.Grammar,
@@ -272,13 +268,13 @@ export const HSK1_UNIT7: Unit = {
             title: { en: '〔一级 10〕这个 and 那个', id: '〔一级 10〕这个 dan 那个' },
             pattern: '这个 / 那个 + thing',
             rule: {
-              en: '这个 "this one" points at something near you, 那个 "that one" at something further away. Put a noun after them (这个手机) or use them alone (那个是我的). To ask "which one?", use 哪个.',
-              id: '这个 "yang ini" menunjuk benda yang dekat, 那个 "yang itu" menunjuk benda yang lebih jauh. Letakkan kata benda setelahnya (这个手机) atau pakai sendiri (那个是我的). Untuk bertanya "yang mana?", pakai 哪个.',
+              en: '这个 "this one" points at something near you, 那个 "that one" at something further away. Put a noun after them (这个手机) or use them alone (那个是我的手机). To ask "which one?", use 哪个.',
+              id: '这个 "yang ini" menunjuk benda yang dekat, 那个 "yang itu" menunjuk benda yang lebih jauh. Letakkan kata benda setelahnya (这个手机) atau pakai sendiri (那个是我的手机). Untuk bertanya "yang mana?", pakai 哪个.',
             },
             examples: [
               say(['这个', '是', '我', '的', '手机', '。'], 'This one is my phone.', 'Yang ini ponsel saya.'),
               say(['那个', '人', '是', '我', '的', '老师', '。'], 'That person is my teacher.', 'Orang itu guru saya.'),
-              say(['哪个', '是', '你', '的', '？'], 'Which one is yours?', 'Yang mana punyamu?'),
+              say(['哪个', '是', '你', '的', '手机', '？'], 'Which one is your phone?', 'Yang mana ponselmu?'),
             ],
           },
         },
@@ -298,7 +294,7 @@ export const HSK1_UNIT7: Unit = {
           speaker: Character.Wang,
           prompt: say(['哪个', '是', '你', '的', '手机', '？'], 'Which one is your phone?', 'Yang mana ponselmu?'),
           options: [
-            say(['这个', '是', '我', '的', '。'], 'This one is mine.', 'Yang ini punya saya.'),
+            say(['这个', '是', '我', '的', '手机', '。'], 'This one is my phone.', 'Yang ini ponsel saya.'),
             say(['我', '想', '买', '手机', '。'], 'I want to buy a phone.', 'Saya ingin membeli ponsel.'),
             say(['我', '不', '喜欢', '喝', '茶', '。'], "I don't like drinking tea.", 'Saya tidak suka minum teh.'),
           ],
@@ -328,7 +324,7 @@ export const HSK1_UNIT7: Unit = {
           options: [
             say(['不', '想', '，', '我', '想', '喝', '茶', '。'], "No, I'd like some tea.", 'Tidak, saya mau minum teh.'),
             say(['电视', '在', '房间', '里', '。'], 'The TV is in the room.', 'Televisinya ada di dalam kamar.'),
-            say(['那个', '是', '我', '的', '。'], "That one's mine.", 'Yang itu punya saya.'),
+            say(['那个', '是', '我', '的', '手机', '。'], 'That one is my phone.', 'Yang itu ponsel saya.'),
           ],
           answer: 0,
         },
@@ -336,9 +332,9 @@ export const HSK1_UNIT7: Unit = {
         {
           kind: K.Speak,
           sentence: say(
-            ['这个', '电脑', '是', '我', '的', '，', '那个', '是', '老师', '的', '。'],
-            "This computer is mine; that one is Teacher Wang's.",
-            'Komputer ini punya saya, yang itu punya Guru Wang.',
+            ['这个', '是', '我', '的', '电脑', '，', '那个', '是', '老师', '的', '电脑', '。'],
+            "This one is my computer; that one is Teacher Wang's computer.",
+            'Yang ini komputer saya, yang itu komputer Guru Wang.',
           ),
         },
         { kind: K.Write, word: '开', char: '开' },

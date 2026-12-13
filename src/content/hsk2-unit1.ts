@@ -45,8 +45,8 @@ export const HSK2_UNIT1: Unit = {
           kind: K.Grammar,
           card: {
             title: {
-              en: '〔HSK 2 · 145〕 Number + measure word as an order',
-              id: '〔HSK 2 · 145〕 Angka + kata bilangan sebagai urutan',
+              en: '〔二级 145〕 Number + measure word as an order',
+              id: '〔二级 145〕 Angka + kata bilangan sebagai urutan',
             },
             pattern: '二班 · 三号',
             rule: {
@@ -76,7 +76,7 @@ export const HSK2_UNIT1: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 2 · 81〕 Measure words 间 and 位', id: '〔HSK 2 · 81〕 Kata bilangan 间 dan 位' },
+            title: { en: '〔二级 81〕 Measure words 间 and 位', id: '〔二级 81〕 Kata bilangan 间 dan 位' },
             pattern: '一间教室 · 一位老师',
             rule: {
               en: 'Rooms are counted with 间. 位 counts people politely, so use it for teachers, guests and older people; 个 is the everyday word.',
@@ -145,7 +145,7 @@ export const HSK2_UNIT1: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 1 · 1〕 Surnames and 小 + surname', id: '〔HSK 1 · 1〕 Marga dan 小 + marga' },
+            title: { en: '〔一级 1〕 Surnames and 小 + surname', id: '〔一级 1〕 Marga dan 小 + marga' },
             pattern: '你姓什么？ · 小高 · 王老师',
             rule: {
               en: 'Ask a surname with 姓什么 and answer 姓 + surname. Classmates call a young person 小 + surname (小高); for a teacher or an older person say surname + title (王老师, 高奶奶). 高 also means "tall".',
@@ -198,7 +198,7 @@ export const HSK2_UNIT1: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 2 · 81〕 名 for members of a group', id: '〔HSK 2 · 81〕 名 untuk anggota kelompok' },
+            title: { en: '〔二级 81〕 名 for members of a group', id: '〔二级 81〕 名 untuk anggota kelompok' },
             pattern: '一名学生 · 一名医生',
             rule: {
               en: '名 counts people by their role: students, doctors, members. It sounds a little formal, like on a list or a form; in chat 个 is fine.',
@@ -275,7 +275,7 @@ export const HSK2_UNIT1: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 2 · 125〕 Person + body part + adjective', id: '〔HSK 2 · 125〕 Orang + bagian tubuh + sifat' },
+            title: { en: '〔二级 125〕 Person + body part + adjective', id: '〔二级 125〕 Orang + bagian tubuh + sifat' },
             pattern: '他 + 个子 + 很高',
             rule: {
               en: 'To describe someone, name the person, then the part, then what it is like: 他个子很高 "he is tall", literally "he, height very tall". No 的 is needed.',
@@ -305,7 +305,7 @@ export const HSK2_UNIT1: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 2 · 79〕 Doubled adjectives', id: '〔HSK 2 · 79〕 Kata sifat berulang' },
+            title: { en: '〔二级 79〕 Doubled adjectives', id: '〔二级 79〕 Kata sifat berulang' },
             pattern: '高高的 · 大大的',
             rule: {
               en: 'Say an adjective twice and add 的 to paint a lively picture: 大大的眼睛 "big, big eyes". A doubled adjective never takes 很.',
@@ -324,7 +324,7 @@ export const HSK2_UNIT1: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 2 · 116〕 Descriptions without a verb', id: '〔HSK 2 · 116〕 Deskripsi tanpa kata kerja' },
+            title: { en: '〔二级 116〕 Descriptions without a verb', id: '〔二级 116〕 Deskripsi tanpa kata kerja' },
             pattern: '她 + 大眼睛',
             rule: {
               en: 'A short description can follow the person directly, with no 是 or 有: 她大眼睛 "she has big eyes". It is common when you list how someone looks.',
@@ -401,7 +401,7 @@ export const HSK2_UNIT1: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 2 · 129〕 有 for "as much as"', id: '〔HSK 2 · 129〕 有 untuk "sampai"' },
+            title: { en: '〔二级 129〕 有 for "as much as"', id: '〔二级 129〕 有 untuk "sampai"' },
             pattern: 'A + 有 + number ？',
             rule: {
               en: '有 before an age, price or amount asks whether something reaches it: 爷爷有八十岁吗？ "Is grandpa as old as eighty?" Answer 有 or 没有.',
@@ -459,8 +459,8 @@ export const HSK2_UNIT1: Unit = {
           kind: K.Grammar,
           card: {
             title: {
-              en: '〔HSK 2 · 117〕 "The one who …": verb phrase + 的 + noun',
-              id: '〔HSK 2 · 117〕 "Yang sedang …": frasa kerja + 的 + benda',
+              en: '〔二级 117〕 "The one who …": verb phrase + 的 + noun',
+              id: '〔二级 117〕 "Yang sedang …": frasa kerja + 的 + benda',
             },
             pattern: '写字 + 的 + 女孩儿',
             rule: {
@@ -490,7 +490,7 @@ export const HSK2_UNIT1: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 2 · 105〕 的 standing in for a noun', id: '〔HSK 2 · 105〕 的 menggantikan benda' },
+            title: { en: '〔二级 105〕 的 standing in for a noun', id: '〔二级 105〕 的 menggantikan benda' },
             pattern: '大的 · 小高的 · 写字的',
             rule: {
               en: 'When everyone knows what you mean, drop the noun after 的: 大的 "the big one", 小高的 "Xiao Gao’s".',

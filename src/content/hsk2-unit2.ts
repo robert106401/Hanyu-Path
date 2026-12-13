@@ -43,7 +43,7 @@ export const HSK2_UNIT2: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 2 · 113〕 要……了: about to happen', id: '〔HSK 2 · 113〕 要……了: akan segera terjadi' },
+            title: { en: '〔二级 113〕 要……了: about to happen', id: '〔二级 113〕 要……了: akan segera terjadi' },
             pattern: '要 + verb + 了',
             rule: {
               en: 'Put 要 before the verb and 了 at the end to say something is about to happen: 要考试了 "the exam is coming up".',
@@ -155,8 +155,8 @@ export const HSK2_UNIT2: Unit = {
           kind: K.Grammar,
           card: {
             title: {
-              en: '〔HSK 2 · 118〕 Verb + result: 听懂, 写错, 学会',
-              id: '〔HSK 2 · 118〕 Kata kerja + hasil: 听懂, 写错, 学会',
+              en: '〔二级 118〕 Verb + result: 听懂, 写错, 学会',
+              id: '〔二级 118〕 Kata kerja + hasil: 听懂, 写错, 学会',
             },
             pattern: 'verb + 懂 / 错 / 会',
             rule: {
@@ -195,7 +195,7 @@ export const HSK2_UNIT2: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 2 · 73〕 Doubled verbs: "have a quick …"', id: '〔HSK 2 · 73〕 Kata kerja berulang: "coba …"' },
+            title: { en: '〔二级 73〕 Doubled verbs: "have a quick …"', id: '〔二级 73〕 Kata kerja berulang: "coba …"' },
             pattern: '看看 · 说一说 · 想想',
             rule: {
               en: 'Say a verb twice, or put 一 between the two, to make it short and relaxed: 看看 "take a look", 说一说 "say a little". It makes requests sound softer.',
@@ -271,7 +271,7 @@ export const HSK2_UNIT2: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 2 · 88 · 127〕 别: "don’t"', id: '〔HSK 2 · 88 · 127〕 别: "jangan"' },
+            title: { en: '〔二级 88、127〕 别: "don’t"', id: '〔二级 88、127〕 别: "jangan"' },
             pattern: '别 + verb',
             rule: {
               en: '别 before a verb tells someone not to do it. It is friendlier than 不要. 别忘了 "don’t forget" is a very common reminder.',
@@ -301,7 +301,7 @@ export const HSK2_UNIT2: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 2 · 103〕 呢 and 吧 at the end', id: '〔HSK 2 · 103〕 呢 dan 吧 di akhir kalimat' },
+            title: { en: '〔二级 103〕 呢 and 吧 at the end', id: '〔二级 103〕 呢 dan 吧 di akhir kalimat' },
             pattern: '……呢？ · ……吧？',
             rule: {
               en: '呢 at the end of a question with 哪儿, 什么 or 怎么 makes it sound softer and more curious. 吧 at the end turns a guess into a question: "…, right?"',
@@ -388,7 +388,7 @@ export const HSK2_UNIT2: Unit = {
         {
           kind: K.Grammar,
           card: {
-            title: { en: '〔HSK 1 · 58〕 教 + person + what', id: '〔HSK 1 · 58〕 教 + orang + apa' },
+            title: { en: '〔一级 58〕 教 + person + what', id: '〔一级 58〕 教 + orang + apa' },
             pattern: '教 + 我们 + 汉字',
             rule: {
               en: 'Like 给, 教 can take two objects: first the person, then what is taught. 教 can also come before another verb: 教我们写字 "teach us to write".',
