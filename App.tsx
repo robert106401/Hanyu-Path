@@ -3,7 +3,9 @@ import { Suspense, use, useState } from 'react';
 import { ActivityIndicator, SafeAreaView, StyleSheet, View } from 'react-native';
 import { findItem, lessonItems, type SessionItem } from './src/content/lookup';
 import type { Lesson } from './src/content/types';
+import { accounts, AccountStatus, useAccount } from './src/account/account';
 import { Tab, TabBar } from './src/components/TabBar';
+import { AccountScreen } from './src/screens/AccountScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
 import { PathScreen } from './src/screens/PathScreen';
 import { SessionMode, SessionScreen, type SessionResult } from './src/screens/SessionScreen';
@@ -11,6 +13,7 @@ import { WordsScreen } from './src/screens/WordsScreen';
 import {
   loadProgress,
   localDay,
+  mergeProgress,
   progressReducer,
   reviewableWords,
   saveProgress,
@@ -54,10 +57,27 @@ function Main() {
   const [route, setRoute] = useState<Route>({ screen: 'home', tab: Tab.Learn });
   const today = () => localDay(new Date());
 
+  // Signing in merges cloud progress and signing out clears it; adopt each new revision once, during render.
+  const session = useAccount();
+  const [adopted, setAdopted] = useState(session.revision);
+  if (session.revision !== adopted) {
+    setAdopted(session.revision);
+    const incoming = session.progress;
+    const signedIn = session.account.status === AccountStatus.SignedIn;
+    if (incoming)
+      setProgress((p) => {
+        const next = signedIn ? mergeProgress(p, incoming) : incoming;
+        saveProgress(next);
+        accounts.push(next);
+        return next;
+      });
+  }
+
   const apply = (action: ProgressAction) =>
     setProgress((p) => {
       const next = progressReducer(p, action);
       saveProgress(next);
+      accounts.push(next);
       return next;
     });
 
@@ -153,12 +173,14 @@ function Main() {
             }}
           />
         )}
+        {tab === Tab.Me && <AccountScreen progress={progress} />}
       </View>
       <TabBar
         tab={tab}
         locale={progress.locale}
         mistakes={Object.keys(progress.mistakes).length}
         due={due}
+        showMe={session.account.status !== AccountStatus.Off}
         onChange={(next) => setRoute({ screen: 'home', tab: next })}
       />
     </View>
