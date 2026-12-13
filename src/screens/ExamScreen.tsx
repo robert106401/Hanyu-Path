@@ -1,5 +1,6 @@
 import { useReducer, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
 import { Text } from '../components/Text';
 import { Button, ButtonTone } from '../components/ui';
 import type { Locale } from '../content/types';
@@ -230,13 +231,7 @@ export function ExamScreen(props: Props) {
         )}
       </ScrollView>
 
-      {heardAnswered && (
-        <View style={styles.footerRow}>
-          <View style={styles.flex}>
-            <Button label={et(locale, 'nextQuestion')} onPress={() => recording.current?.skip()} />
-          </View>
-        </View>
-      )}
+      {cue && <SkipBar shown={heardAnswered} label={et(locale, 'nextQuestion')} onPress={() => recording.current?.skip()} />}
       {!cue && (
         <View style={styles.footerRow}>
           {stage.page > 0 && (
@@ -363,6 +358,24 @@ function Report(props: {
           <Button label={et(locale, 'done')} onPress={() => props.onExit(attempt())} />
         </View>
       </View>
+    </View>
+  );
+}
+
+/**
+ * SkipBar holds the footer's place for the whole recording, so the question
+ * never shifts; the "next question" button fades in there once it is answered.
+ */
+function SkipBar(props: { shown: boolean; label: string; onPress: () => void }) {
+  const fade = useAnimatedStyle(() => ({
+    opacity: withTiming(props.shown ? 1 : 0, { duration: 180 }),
+    transform: [{ translateY: withTiming(props.shown ? 0 : 8, { duration: 180 }) }],
+  }));
+  return (
+    <View style={styles.footerRow}>
+      <Animated.View style={[styles.flex, fade]} pointerEvents={props.shown ? 'auto' : 'none'} aria-hidden={!props.shown}>
+        <Button label={props.label} onPress={props.onPress} />
+      </Animated.View>
     </View>
   );
 }

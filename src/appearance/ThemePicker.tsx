@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
+import { Section } from '../components/Section';
 import { Text } from '../components/Text';
 import type { Locale } from '../content/types';
 import { UI } from '../theme';
@@ -10,8 +11,7 @@ export function ThemePicker(props: { locale: Locale }) {
   const active = useThemeId();
   if (!THEMES_SUPPORTED) return null;
   return (
-    <View style={styles.wrap}>
-      <Text style={styles.title}>{APPEARANCE_STRINGS.title[props.locale]}</Text>
+    <Section title={APPEARANCE_STRINGS.title[props.locale]}>
       <View style={styles.row}>
         {Object.values(ThemeId).map((id) => {
           const theme = THEMES[id];
@@ -36,13 +36,11 @@ export function ThemePicker(props: { locale: Locale }) {
           );
         })}
       </View>
-    </View>
+    </Section>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: 10 },
-  title: { fontSize: 13, fontWeight: '900', letterSpacing: 1, color: UI.muted, textTransform: 'uppercase' },
   row: { flexDirection: 'row', gap: 8 },
   item: {
     flex: 1,
@@ -52,9 +50,8 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 2,
     borderColor: UI.line,
-    backgroundColor: UI.surface,
   },
-  itemOn: { borderColor: UI.primary },
+  itemOn: { borderColor: UI.primary, backgroundColor: UI.primarySoft },
   thumb: { width: 44, height: 60, borderRadius: 10, padding: 5, gap: 4, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(0,0,0,.08)' },
   thumbBar: { height: 12, borderRadius: 4 },
   thumbCard: { flex: 1, borderRadius: 4 },
