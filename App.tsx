@@ -7,6 +7,7 @@ import type { Lesson } from './src/content/types';
 import { accounts, AccountStatus, useAccount } from './src/account/account';
 import { Tab, TabBar } from './src/components/TabBar';
 import { AccountScreen } from './src/screens/AccountScreen';
+import { CelebrationScreen, playMomentSound } from './src/screens/CelebrationScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
 import { PathScreen } from './src/screens/PathScreen';
 import { SessionMode, SessionScreen, type SessionResult } from './src/screens/SessionScreen';
@@ -21,6 +22,7 @@ import {
   type Progress,
   type ProgressAction,
 } from './src/state/progress';
+import { momentsBetween, type Moment } from './src/state/achievements';
 import { buildReview, dueWords, wordOfSrsKey } from './src/state/srs';
 import { COLORS } from './src/theme';
 
@@ -32,7 +34,8 @@ type Route =
   | { screen: 'home'; tab: Tab }
   | { screen: 'lesson'; lesson: Lesson; attempt: number }
   | { screen: 'review'; items: readonly SessionItem[]; attempt: number }
-  | { screen: 'srs'; items: readonly SessionItem[]; attempt: number };
+  | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
+  | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab };
 
 export default function App() {
   return (
@@ -84,6 +87,20 @@ function Main() {
 
   const onMistake = (key: string) => apply({ type: 'mistakeRecorded', key, today: today() });
 
+  // Finishing a session saves it, then plays whatever it earned (a unit, a level, badges, the streak) before going home.
+  const finishSession = (action: ProgressAction, tab: Tab) => {
+    const moments = momentsBetween(progress, progressReducer(progress, action));
+    apply(action);
+    if (moments.length === 0) return setRoute({ screen: 'home', tab });
+    playMomentSound(moments[0]);
+    setRoute({ screen: 'celebrate', moments, tab });
+  };
+
+  if (route.screen === 'celebrate') {
+    const tab = route.tab;
+    return <CelebrationScreen moments={route.moments} progress={progress} onDone={() => setRoute({ screen: 'home', tab })} />;
+  }
+
   if (route.screen === 'lesson') {
     return (
       <SessionScreen
@@ -91,19 +108,24 @@ function Main() {
         items={lessonItems(route.lesson)}
         mode={SessionMode.Lesson}
         locale={progress.locale}
+        totalXp={progress.xp}
         onExit={() => setRoute({ screen: 'home', tab: Tab.Learn })}
         onMistake={onMistake}
-        onComplete={(r: SessionResult) => {
-          apply({
-            type: 'lessonFinished',
-            lessonId: route.lesson.id,
-            teaches: reviewableWords(route.lesson),
-            xp: r.xp,
-            today: today(),
-            now: new Date(),
-          });
-          setRoute({ screen: 'home', tab: Tab.Learn });
-        }}
+        onComplete={(r: SessionResult) =>
+          finishSession(
+            {
+              type: 'lessonFinished',
+              lessonId: route.lesson.id,
+              teaches: reviewableWords(route.lesson),
+              xp: r.xp,
+              perfect: r.missed.length === 0,
+              ms: r.ms,
+              today: today(),
+              now: new Date(),
+            },
+            Tab.Learn,
+          )
+        }
       />
     );
   }
@@ -115,12 +137,12 @@ function Main() {
         items={route.items}
         mode={SessionMode.Review}
         locale={progress.locale}
+        totalXp={progress.xp}
         onExit={() => setRoute({ screen: 'home', tab: Tab.Mistakes })}
         onMistake={onMistake}
         onComplete={(r: SessionResult) => {
           const mastered = r.keys.filter((k) => !r.missed.includes(k));
-          apply({ type: 'reviewFinished', mastered, xp: r.xp, today: today() });
-          setRoute({ screen: 'home', tab: Tab.Mistakes });
+          finishSession({ type: 'reviewFinished', mastered, xp: r.xp, today: today(), now: new Date() }, Tab.Mistakes);
         }}
       />
     );
@@ -133,12 +155,12 @@ function Main() {
         items={route.items}
         mode={SessionMode.Srs}
         locale={progress.locale}
+        totalXp={progress.xp}
         onExit={() => setRoute({ screen: 'home', tab: Tab.Words })}
         onMistake={() => undefined}
         onComplete={(r: SessionResult) => {
           const results = r.keys.map((k) => ({ word: wordOfSrsKey(k), remembered: !r.missed.includes(k) }));
-          apply({ type: 'wordsReviewed', results, xp: r.xp, today: today(), now: new Date() });
-          setRoute({ screen: 'home', tab: Tab.Words });
+          finishSession({ type: 'wordsReviewed', results, xp: r.xp, today: today(), now: new Date() }, Tab.Words);
         }}
       />
     );
