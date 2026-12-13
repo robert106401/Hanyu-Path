@@ -3,7 +3,7 @@ import { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
 import type { HSK1_U8_WORDS } from '../../content/vocab/hsk1-u8';
 import { COLORS, FONT } from '../../theme';
 import { FamilyArt, FamilyMember, LiArt, RinaArt } from '../characters';
-import { Apple, Bowl, Clock, Cup, Hand, House, INK, Place, School, Sparkle } from '../sceneKit';
+import { Bowl, Clock, Cup, DayStrip, Hand, House, INK, Place, School, Sparkle } from '../sceneKit';
 
 /** DayPhase names the part of the day a backdrop shows. */
 const DayPhase = { Dawn: 'dawn', Noon: 'noon', Night: 'night' } as const;
@@ -143,20 +143,6 @@ function Backpack(props: { x: number; y: number }) {
   );
 }
 
-/** Battery draws a battery gauge; low shows one red bar for tiredness. */
-function Battery(props: { x: number; y: number; bars: number }) {
-  const color = props.bars <= 1 ? COLORS.bad : COLORS.jade;
-  return (
-    <G transform={`translate(${props.x} ${props.y})`}>
-      <Rect x={0} y={0} width={44} height={22} rx={4} fill="#fff" stroke={INK} strokeWidth={2} />
-      <Rect x={44} y={6} width={5} height={10} rx={1.5} fill={INK} />
-      {Array.from({ length: props.bars }, (_, i) => (
-        <Rect key={i} x={4 + i * 10} y={4} width={7} height={14} rx={1.5} fill={color} />
-      ))}
-    </G>
-  );
-}
-
 /** Hourglass draws a sand timer, used for words about time passing. */
 function Hourglass(props: { x: number; y: number; scale?: number }) {
   return (
@@ -233,19 +219,6 @@ export const HSK1_U8_SCENES: Record<keyof typeof HSK1_U8_WORDS, () => ReactNode>
       </Place>
       <Path d="M48 76 q30 -10 60 0 v4 h-60 Z" fill={COLORS.sky} stroke={INK} strokeWidth={2} />
       <Sparkle x={86} y={36} />
-    </G>
-  ),
-  起来: () => (
-    <G>
-      <Room wall={COLORS.redSoft} />
-      <Place x={-2} y={26} size={76}>
-        <FamilyArt member={FamilyMember.Mum} />
-      </Place>
-      <Place x={84} y={40} size={60}>
-        <RinaArt />
-      </Place>
-      <Arrow from={[150, 92]} to={[150, 44]} color={COLORS.jade} />
-      <Path d="M72 34 q8 -6 14 0 M70 26 q10 -10 22 0" stroke={COLORS.red} strokeWidth={2.6} fill="none" strokeLinecap="round" />
     </G>
   ),
   早: () => (
@@ -344,6 +317,17 @@ export const HSK1_U8_SCENES: Record<keyof typeof HSK1_U8_WORDS, () => ReactNode>
       </SvgText>
     </G>
   ),
+  分钟: () => (
+    <G>
+      <Circle cx={80} cy={60} r={56} fill={COLORS.jadeSoft} />
+      <Path d="M80 60 L80 14 A46 46 0 0 1 119.8 37 Z" fill={COLORS.jade} opacity={0.35} />
+      <Clock hour={4} minute={10} part="minute" />
+      <Rect x={112} y={92} width={42} height={22} rx={11} fill={COLORS.jade} stroke={INK} strokeWidth={1.6} />
+      <SvgText x={133} y={108} fontSize={13} fontWeight="900" fill="#fff" textAnchor="middle" fontFamily={FONT.ui}>
+        10′
+      </SvgText>
+    </G>
+  ),
   时间: () => (
     <G>
       <Circle cx={80} cy={60} r={54} fill={COLORS.goldSoft} />
@@ -364,16 +348,6 @@ export const HSK1_U8_SCENES: Record<keyof typeof HSK1_U8_WORDS, () => ReactNode>
       <Cup x={124} y={64} drink="tea" scale={0.7} />
     </G>
   ),
-  一会儿: () => (
-    <G>
-      <Circle cx={80} cy={60} r={54} fill={COLORS.jadeSoft} />
-      <Circle cx={80} cy={64} r={38} fill="#fff" stroke={INK} strokeWidth={3} />
-      <Rect x={72} y={14} width={16} height={10} rx={3} fill={INK} />
-      <Path d="M80 64 L80 30 A34 34 0 0 1 97 34.6 Z" fill={COLORS.jade} />
-      <Path d="M80 64 L97 34.6" stroke={INK} strokeWidth={3} strokeLinecap="round" />
-      <Circle cx={80} cy={64} r={4} fill={INK} />
-    </G>
-  ),
 
   忙: () => (
     <G>
@@ -386,16 +360,6 @@ export const HSK1_U8_SCENES: Record<keyof typeof HSK1_U8_WORDS, () => ReactNode>
       <Path d="M123 23 h16 M123 30 h16 M123 37 h10" stroke={COLORS.muted} strokeWidth={2} strokeLinecap="round" />
       <Path d="M14 70 l-8 -4 M14 80 h-10 M128 70 l8 -4 M128 80 h10" stroke={INK} strokeWidth={2.4} strokeLinecap="round" />
       <Path d="M112 50 q4 6 0 10 q-4 -4 0 -10 Z" fill={COLORS.sky} />
-    </G>
-  ),
-  累: () => (
-    <G>
-      <Circle cx={80} cy={60} r={54} fill={COLORS.skySoft} />
-      <Place x={22} y={22} size={92}>
-        <RinaArt />
-      </Place>
-      <Battery x={104} y={20} bars={1} />
-      <Path d="M100 54 q5 8 0 12 q-5 -4 0 -12 Z" fill={COLORS.sky} stroke={INK} strokeWidth={1} />
     </G>
   ),
   太: () => (
@@ -416,6 +380,19 @@ export const HSK1_U8_SCENES: Record<keyof typeof HSK1_U8_WORDS, () => ReactNode>
       <Arrow from={[70, 60]} to={[94, 60]} color={COLORS.jade} />
       <Circle cx={124} cy={60} r={24} fill={COLORS.jade} stroke={INK} strokeWidth={2} />
       <Path d="M112 60 l8 8 l16 -16" stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </G>
+  ),
+  正在: () => (
+    <G>
+      <Room />
+      <Place x={14} y={22} size={80}>
+        <RinaArt />
+      </Place>
+      <Bowl x={80} y={58} rice chopsticks />
+      <Path d="M0 98 h160" stroke={INK} strokeWidth={2} />
+      <Circle cx={134} cy={24} r={15} fill={COLORS.red} stroke={INK} strokeWidth={2} />
+      <Path d="M129 16 l12 8 l-12 8 Z" fill="#fff" />
+      <Path d="M112 18 q-6 6 0 12 M106 14 q-10 10 0 20" stroke={COLORS.red} strokeWidth={2.4} fill="none" strokeLinecap="round" />
     </G>
   ),
   睡: () => (
@@ -458,43 +435,10 @@ export const HSK1_U8_SCENES: Record<keyof typeof HSK1_U8_WORDS, () => ReactNode>
       <Zzz x={70} y={34} color="#fff" />
     </G>
   ),
-  洗: () => (
+  星期日: () => (
     <G>
-      <Circle cx={80} cy={60} r={54} fill={COLORS.skySoft} />
-      <Path
-        d="M54 14 h44 v12 h-12 v10 h-12 v-10 h-20 Z"
-        fill={COLORS.muted}
-        stroke={INK}
-        strokeWidth={2}
-        strokeLinejoin="round"
-      />
-      <Path
-        d="M78 42 q-3 8 0 12 M84 44 q3 8 0 12 M80 60 v6"
-        stroke={COLORS.sky}
-        strokeWidth={3}
-        strokeLinecap="round"
-        fill="none"
-      />
-      <Apple x={80} y={84} r={18} />
-      <Circle cx={56} cy={80} r={6} fill="#fff" stroke={COLORS.sky} strokeWidth={1.6} />
-      <Circle cx={106} cy={74} r={5} fill="#fff" stroke={COLORS.sky} strokeWidth={1.6} />
-      <Circle cx={100} cy={96} r={4} fill="#fff" stroke={COLORS.sky} strokeWidth={1.6} />
-    </G>
-  ),
-  洗手间: () => (
-    <G>
-      <Rect x={0} y={0} width={160} height={120} rx={14} fill={COLORS.skySoft} />
-      <Rect x={50} y={14} width={60} height={100} rx={4} fill="#fff" stroke={INK} strokeWidth={2.4} />
-      <Circle cx={100} cy={66} r={3.5} fill={INK} />
-      <Rect x={58} y={24} width={44} height={30} rx={5} fill={COLORS.sky} stroke={INK} strokeWidth={1.8} />
-      <Circle cx={70} cy={31} r={3} fill="#fff" />
-      <Path d="M66 36 h8 v12 h-8 Z" fill="#fff" />
-      <Path d="M80 26 v26" stroke="#fff" strokeWidth={1.6} />
-      <Circle cx={90} cy={31} r={3} fill="#fff" />
-      <Path d="M90 35 l6 13 h-12 Z" fill="#fff" />
-      <SvgText x={80} y={92} fontSize={18} fontWeight="900" fill={COLORS.sky} textAnchor="middle" fontFamily={FONT.ui}>
-        WC
-      </SvgText>
+      <DayStrip count={7} active={6} labels={['一', '二', '三', '四', '五', '六', '日']} tint={COLORS.jade} />
+      <Circle cx={134} cy={24} r={12} fill={COLORS.gold} stroke={INK} strokeWidth={1.8} />
     </G>
   ),
   睡觉: () => (
