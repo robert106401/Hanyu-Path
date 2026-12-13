@@ -1,4 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
+import './src/webFonts';
 import { Suspense, use, useState } from 'react';
 import { ActivityIndicator, SafeAreaView, StyleSheet, View } from 'react-native';
 import { findItem, lessonItems, type SessionItem } from './src/content/lookup';
