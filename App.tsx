@@ -181,11 +181,7 @@ function Main() {
         mistakes={Object.keys(progress.mistakes).length}
         due={due}
         showMe={session.account.status !== AccountStatus.Off}
-        onChange={(next) => {
-          // Opening Me is the first sign a guest wants an account; only then fetch the sign-in code.
-          if (next === Tab.Me) accounts.prepare();
-          setRoute({ screen: 'home', tab: next });
-        }}
+        onChange={(next) => setRoute({ screen: 'home', tab: next })}
       />
     </View>
   );

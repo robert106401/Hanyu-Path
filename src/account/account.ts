@@ -1,6 +1,4 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
-import { Platform } from 'react-native';
 import type { Locale } from '../content/types';
 import type { Progress } from '../state/progress';
 import { FIREBASE_CONFIG } from './config';
@@ -63,8 +61,6 @@ export interface AccountService {
   signOut(locale: Locale): Promise<void>;
   /** deleteAccount removes the account and its cloud progress, as app stores require. */
   deleteAccount(locale: Locale): Promise<AuthResult>;
-  /** prepare loads the sign-in machinery ahead of use, e.g. when the account screen opens. */
-  prepare(): void;
   /** push uploads progress shortly after it changes; it is ignored for guests and before the first merge. */
   push(progress: Progress): void;
 }
@@ -81,71 +77,30 @@ const NO_ACCOUNTS: AccountService = {
   signOut: async () => undefined,
   deleteAccount: async () => ({ ok: false, error: AuthError.Unknown }),
   push: () => undefined,
-  prepare: () => undefined,
 };
 const OFF: AccountSnapshot = { account: { status: AccountStatus.Off }, revision: 0, progress: null };
 
-/** SESSION_KEY marks a device where someone is signed in, so Firebase loads at start-up only for them. */
-const SESSION_KEY = 'hanyu.account.signedIn';
-
 /**
- * DeferredAccounts keeps Firebase and Google off the network for guests, so the app opens fast
- * everywhere, including where Google is blocked. Firebase loads only on a device that has a
- * signed-in learner, or once a guest opens the account screen. If it cannot load (offline
- * single-file build, blocked network), the learner simply stays a guest.
+ * DeferredAccounts loads Firebase after the first screen is up, so the ~250 KB SDK never delays learning.
+ * Until it arrives the learner counts as loading; if it cannot load (offline single-file build), accounts stay off.
  */
 class DeferredAccounts implements AccountService {
   private real: AccountService | null = null;
-  private loading: Promise<AccountService> | null = null;
-  private hadSession = false;
-  private state: AccountSnapshot = { account: { status: AccountStatus.Guest }, revision: 0, progress: null };
+  private state: AccountSnapshot = { account: { status: AccountStatus.Loading }, revision: 0, progress: null };
   private listeners = new Set<() => void>();
+  private ready: Promise<AccountService>;
 
-  constructor(private load: () => Promise<AccountService>) {
-    AsyncStorage.getItem(SESSION_KEY).then(
-      (flag) => {
-        if (flag !== '1') return;
-        this.hadSession = true;
-        this.set({ ...this.state, account: { status: AccountStatus.Loading } });
-        this.prepare();
-      },
-      () => undefined,
-    );
+  constructor(load: () => Promise<AccountService>) {
+    this.ready = load().catch(() => NO_ACCOUNTS);
+    void this.ready.then((real) => {
+      this.real = real;
+      real.subscribe(() => this.emit());
+      this.emit();
+    });
   }
 
-  prepare = () => void this.ready();
-
-  private ready(): Promise<AccountService> {
-    this.loading ??= this.load()
-      .catch(() => NO_ACCOUNTS)
-      .then((real) => {
-        this.real = real;
-        real.subscribe(() => this.sync());
-        this.sync();
-        return real;
-      });
-    return this.loading;
-  }
-
-  /** sync mirrors the real service; a guest never sees its start-up "loading" state, which would hide the form. */
-  private sync() {
-    if (!this.real) return;
-    const next = this.real.snapshot();
-    const status = next.account.status;
-    if (status === AccountStatus.SignedIn && !this.hadSession) {
-      this.hadSession = true;
-      AsyncStorage.setItem(SESSION_KEY, '1').catch(() => undefined);
-    }
-    if ((status === AccountStatus.Guest || status === AccountStatus.Off) && this.hadSession) {
-      this.hadSession = false;
-      AsyncStorage.removeItem(SESSION_KEY).catch(() => undefined);
-    }
-    const masked = status === AccountStatus.Loading && !this.hadSession;
-    this.set(masked ? { ...next, account: { status: AccountStatus.Guest } } : next);
-  }
-
-  private set(next: AccountSnapshot) {
-    this.state = next;
+  private emit() {
+    this.state = this.real?.snapshot() ?? this.state;
     this.listeners.forEach((l) => l());
   }
 
@@ -156,14 +111,14 @@ class DeferredAccounts implements AccountService {
 
   snapshot = () => this.state;
   get googleAvailable() {
-    return this.real?.googleAvailable ?? Platform.OS === 'web';
+    return this.real?.googleAvailable ?? false;
   }
-  signUp = async (email: string, password: string) => (await this.ready()).signUp(email, password);
-  signIn = async (email: string, password: string) => (await this.ready()).signIn(email, password);
-  signInWithGoogle = async () => (await this.ready()).signInWithGoogle();
-  sendPasswordReset = async (email: string) => (await this.ready()).sendPasswordReset(email);
-  signOut = async (locale: Locale) => (await this.ready()).signOut(locale);
-  deleteAccount = async (locale: Locale) => (await this.ready()).deleteAccount(locale);
+  signUp = async (email: string, password: string) => (await this.ready).signUp(email, password);
+  signIn = async (email: string, password: string) => (await this.ready).signIn(email, password);
+  signInWithGoogle = async () => (await this.ready).signInWithGoogle();
+  sendPasswordReset = async (email: string) => (await this.ready).sendPasswordReset(email);
+  signOut = async (locale: Locale) => (await this.ready).signOut(locale);
+  deleteAccount = async (locale: Locale) => (await this.ready).deleteAccount(locale);
   push = (progress: Progress) => this.real?.push(progress);
 }
 
