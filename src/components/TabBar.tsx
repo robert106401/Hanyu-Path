@@ -1,29 +1,44 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
+import { at } from '../account/strings';
 import type { Locale } from '../content/types';
 import { t, type StringKey } from '../i18n';
 import { COLORS } from '../theme';
 import { Text } from './Text';
 
 /** Tab lists the home screen's sections reachable from the bottom bar. */
-export const Tab = { Learn: 'learn', Words: 'words', Mistakes: 'mistakes' } as const;
+export const Tab = { Learn: 'learn', Words: 'words', Mistakes: 'mistakes', Me: 'me' } as const;
 export type Tab = (typeof Tab)[keyof typeof Tab];
 
-const LABELS: Record<Tab, StringKey> = { learn: 'tabLearn', words: 'tabWords', mistakes: 'mistakeBook' };
+const label = (locale: Locale, tab: Tab): string => {
+  const keys: Record<Exclude<Tab, 'me'>, StringKey> = { learn: 'tabLearn', words: 'tabWords', mistakes: 'mistakeBook' };
+  return tab === Tab.Me ? at(locale, 'tabMe') : t(locale, keys[tab]);
+};
 
-/** TabBar is the bottom navigation between learning, words and the mistake book; badges show pending reviews. */
-export function TabBar(props: { tab: Tab; locale: Locale; mistakes: number; due: number; onChange: (tab: Tab) => void }) {
-  const counts: Record<Tab, number> = { learn: 0, words: props.due, mistakes: props.mistakes };
+/**
+ * TabBar is the bottom navigation between learning, words, the mistake book and the learner's account;
+ * badges show pending reviews. The Me tab only appears when accounts are switched on.
+ */
+export function TabBar(props: {
+  tab: Tab;
+  locale: Locale;
+  mistakes: number;
+  due: number;
+  showMe: boolean;
+  onChange: (tab: Tab) => void;
+}) {
+  const counts: Record<Tab, number> = { learn: 0, words: props.due, mistakes: props.mistakes, me: 0 };
+  const tabs = Object.values(Tab).filter((tab) => tab !== Tab.Me || props.showMe);
   return (
     <View style={styles.bar}>
-      {Object.values(Tab).map((tab) => {
+      {tabs.map((tab) => {
         const on = tab === props.tab;
         return (
           <Pressable
             key={tab}
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
-            accessibilityLabel={t(props.locale, LABELS[tab])}
+            accessibilityLabel={label(props.locale, tab)}
             onPress={() => props.onChange(tab)}
             style={styles.item}
           >
@@ -35,7 +50,7 @@ export function TabBar(props: { tab: Tab; locale: Locale; mistakes: number; due:
                 </View>
               )}
             </View>
-            <Text style={[styles.label, on && styles.labelOn]}>{t(props.locale, LABELS[tab])}</Text>
+            <Text style={[styles.label, on && styles.labelOn]}>{label(props.locale, tab)}</Text>
           </Pressable>
         );
       })}
@@ -76,6 +91,13 @@ function TabIcon(props: { tab: Tab; on: boolean }) {
             strokeLinejoin="round"
           />
           <Path d="M6 6v18" stroke={accent} strokeWidth={3} />
+        </Svg>
+      );
+    case Tab.Me:
+      return (
+        <Svg width={30} height={30} viewBox="0 0 30 30">
+          <Path d="M4 27a11 9 0 0 1 22 0z" fill={main} />
+          <Path d="M15 4a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13z" fill={accent} />
         </Svg>
       );
   }

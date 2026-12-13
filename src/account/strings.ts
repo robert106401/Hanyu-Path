@@ -1,0 +1,78 @@
+import type { Gloss, Locale } from '../content/types';
+import { AuthError } from './account';
+
+const STRINGS = {
+  tabMe: { en: 'Me', id: 'Saya' },
+  saveTitle: { en: 'Save your progress', id: 'Simpan kemajuanmu' },
+  saveHint: {
+    en: 'Create a free account to keep your streak and words safe on any device.',
+    id: 'Buat akun gratis agar runtunan dan kosakatamu aman di perangkat mana pun.',
+  },
+  welcomeBack: { en: 'Welcome back!', id: 'Selamat datang kembali!' },
+  welcomeBackHint: { en: 'Sign in to pick up where you left off.', id: 'Masuk untuk melanjutkan belajarmu.' },
+  resetTitle: { en: 'Reset password', id: 'Atur ulang kata sandi' },
+  resetHint: {
+    en: "Enter your email and we'll send you a link to set a new password.",
+    id: 'Masukkan emailmu dan kami akan mengirim tautan untuk membuat kata sandi baru.',
+  },
+  google: { en: 'Continue with Google', id: 'Lanjutkan dengan Google' },
+  or: { en: 'or', id: 'atau' },
+  email: { en: 'Email', id: 'Email' },
+  password: { en: 'Password (6+ characters)', id: 'Kata sandi (min. 6 karakter)' },
+  passwordPlain: { en: 'Password', id: 'Kata sandi' },
+  createAccount: { en: 'Create account', id: 'Buat akun' },
+  signIn: { en: 'Sign in', id: 'Masuk' },
+  sendLink: { en: 'Send reset link', id: 'Kirim tautan' },
+  haveAccount: { en: 'I already have an account', id: 'Saya sudah punya akun' },
+  needAccount: { en: 'New here? Create an account', id: 'Baru di sini? Buat akun' },
+  forgot: { en: 'Forgot password?', id: 'Lupa kata sandi?' },
+  backToSignIn: { en: 'Back to sign in', id: 'Kembali ke halaman masuk' },
+  linkSent: {
+    en: 'Check your inbox for the reset link.',
+    id: 'Cek kotak masukmu untuk tautan atur ulang.',
+  },
+  learner: { en: 'Learner', id: 'Pelajar' },
+  synced: { en: 'Progress saved to the cloud', id: 'Kemajuan tersimpan di cloud' },
+  syncing: { en: 'Syncing…', id: 'Menyinkronkan…' },
+  offline: { en: 'Offline · will sync later', id: 'Offline · disinkronkan nanti' },
+  streakDays: { en: 'Day streak', id: 'Hari beruntun' },
+  totalXp: { en: 'Total XP', id: 'Total XP' },
+  wordsLearned: { en: 'Words', id: 'Kata' },
+  lessonsDone: { en: 'Lessons', id: 'Pelajaran' },
+  signOut: { en: 'Sign out', id: 'Keluar' },
+  deleteAccount: { en: 'Delete account', id: 'Hapus akun' },
+  deleteWarning: {
+    en: 'This permanently deletes your account and the progress saved in it.',
+    id: 'Ini akan menghapus akunmu beserta kemajuan yang tersimpan secara permanen.',
+  },
+  deleteConfirm: { en: 'Delete forever', id: 'Hapus permanen' },
+  cancel: { en: 'Cancel', id: 'Batal' },
+  loading: { en: 'Checking your account…', id: 'Memeriksa akunmu…' },
+} as const satisfies Record<string, Gloss>;
+
+const ERROR_TEXT: Record<AuthError, Gloss> = {
+  invalidEmail: { en: 'Please enter a valid email address.', id: 'Masukkan alamat email yang valid.' },
+  wrongPassword: { en: 'Email or password is incorrect.', id: 'Email atau kata sandi salah.' },
+  weakPassword: { en: 'Use at least 6 characters for your password.', id: 'Kata sandi minimal 6 karakter.' },
+  emailInUse: {
+    en: 'This email already has an account. Try signing in.',
+    id: 'Email ini sudah punya akun. Coba masuk.',
+  },
+  tooManyTries: { en: 'Too many tries. Please wait a moment.', id: 'Terlalu banyak percobaan. Tunggu sebentar.' },
+  network: { en: 'No connection. Check your internet and try again.', id: 'Tidak ada koneksi. Periksa internetmu lalu coba lagi.' },
+  cancelled: { en: 'Sign-in was cancelled.', id: 'Proses masuk dibatalkan.' },
+  signInAgain: {
+    en: 'For your safety, sign out and sign in again, then retry.',
+    id: 'Demi keamanan, keluar lalu masuk lagi, kemudian coba ulang.',
+  },
+  unknown: { en: 'Something went wrong. Please try again.', id: 'Terjadi kesalahan. Silakan coba lagi.' },
+};
+
+/** AccountStringKey names every string on the account screens. */
+export type AccountStringKey = keyof typeof STRINGS;
+
+/** at returns an account-screen string in the chosen locale; kept apart from i18n.ts so course work does not collide. */
+export const at = (locale: Locale, key: AccountStringKey): string => STRINGS[key][locale];
+
+/** errorText explains a failed account action in the chosen locale. */
+export const errorText = (locale: Locale, error: AuthError): string => ERROR_TEXT[error][locale];
