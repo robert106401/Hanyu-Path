@@ -31,6 +31,18 @@ export function wordsUsed(ex: Exercise): WordId[] {
       return [...ex.words];
     case K.Respond:
       return [ex.prompt, ...ex.options].flatMap(sentenceWords);
+    case K.Chat:
+      return [
+        ...ex.history.map((l) => l.sentence),
+        ex.prompt,
+        ...ex.options.flatMap((o) => (o.reaction ? [o.reply, o.reaction] : [o.reply])),
+      ].flatMap(sentenceWords);
+    case K.Spot:
+      return [ex.material.title, ex.question, ...ex.material.rows.map((r) => r.words)].flatMap(sentenceWords);
+    case K.Overhear:
+      return sentenceWords(ex.audio);
+    case K.Culture:
+      return ex.card.example ? sentenceWords(ex.card.example) : [];
   }
 }
 
@@ -62,7 +74,18 @@ function shapeIssues(ex: Exercise): string[] {
       return new Set(ex.words).size === ex.words.length ? [] : ['duplicate match words'];
     }
     case K.Respond:
+    case K.Overhear:
       return ex.answer >= 0 && ex.answer < ex.options.length ? [] : ['answer index out of range'];
+    case K.Chat: {
+      const issues = ex.answer >= 0 && ex.answer < ex.options.length ? [] : ['answer index out of range'];
+      if (ex.options[ex.answer]?.reaction) issues.push('the right reply must not carry a reaction');
+      ex.options.forEach((o, i) => {
+        if (i !== ex.answer && !o.reaction) issues.push(`wrong reply ${i} has no reaction`);
+      });
+      return issues;
+    }
+    case K.Spot:
+      return ex.answer >= 0 && ex.answer < ex.material.rows.length ? [] : ['answer row out of range'];
     case K.Write: {
       if (!getWord(ex.word).hanzi.includes(ex.char)) return [`${ex.char} is not part of ${ex.word}`];
       return STROKES[ex.char] ? [] : [`no stroke data for ${ex.char}; run scripts/gen-strokes.ts`];
@@ -70,6 +93,7 @@ function shapeIssues(ex: Exercise): string[] {
     case K.NewWord:
     case K.Grammar:
     case K.Speak:
+    case K.Culture:
       return [];
   }
 }

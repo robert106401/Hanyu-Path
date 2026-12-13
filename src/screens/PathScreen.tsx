@@ -16,6 +16,8 @@ import { COLORS, UI, FONT, ThemeStyle } from '../theme';
 import { useHomeLayout, useThemeStyle, useUiPalette } from '../appearance/store';
 import { HomeLayout } from '../appearance/themes';
 import { getWord } from '../content/words';
+import { LIFE, LineId, WORK } from '../content/lines';
+import { ForkSign, levelDone, LifeTown, LineChip, LineMap, WorkTower, whereOnLine } from './lines/LineHome';
 
 const NodeState = { Done: 'done', Current: 'current', Locked: 'locked' } as const;
 type NodeState = (typeof NodeState)[keyof typeof NodeState];
@@ -129,12 +131,14 @@ type CurrentStopLayout = { key?: string; viewport?: number; unitY?: number; path
 type Props = {
   progress: Progress;
   onLocale: (locale: Locale) => void;
+  onLine: (line: LineId) => void;
   onStart: (lesson: Lesson) => void;
 };
 
 /** PathScreen is the home screen: streak and XP, then each unit's winding lesson path. */
 export function PathScreen(props: Props) {
-  const { locale, completed, xp, streak } = props.progress;
+  const { locale, completed, xp, streak, line } = props.progress;
+  const [mapOpen, setMapOpen] = useState(false);
   // The theme decides how unit headers and the mascot look; the learner's layout pick decides map or outline.
   const refined = useThemeStyle() === ThemeStyle.Refined;
   const homeLayout = useHomeLayout();
@@ -178,30 +182,42 @@ export function PathScreen(props: Props) {
   return (
     <View style={styles.screen}>
       <View style={styles.topBar}>
-        <View style={styles.switch}>
-          {Object.values(Locale).map((l) => (
-            <Pressable
-              key={l}
-              accessibilityRole="button"
-              onPress={() => props.onLocale(l)}
-              style={[styles.switchItem, l === locale && styles.switchOn]}
-            >
-              <Text style={[styles.switchText, l === locale && { color: '#fff' }]}>{LOCALE_LABELS[l]}</Text>
-            </Pressable>
-          ))}
-        </View>
-        <View style={styles.stats}>
-          <View style={styles.stat}>
-            <Flame lit={streak.days > 0} size={26} />
-            <Text style={[styles.statText, { color: streak.days > 0 ? COLORS.flame : UI.lockedEdge }]}>{streak.days}</Text>
+        <LineChip
+          line={line}
+          where={whereOnLine(line, currentLevel, completed, locale)}
+          locale={locale}
+          onPress={() => setMapOpen(true)}
+        />
+        <View style={styles.topRight}>
+          <View style={styles.stats}>
+            <View style={styles.stat}>
+              <Flame lit={streak.days > 0} size={26} />
+              <Text style={[styles.statText, { color: streak.days > 0 ? COLORS.flame : UI.lockedEdge }]}>{streak.days}</Text>
+            </View>
+            <View style={styles.stat}>
+              <Coin size={24} />
+              <Text style={[styles.statText, { color: UI.goldInk }]}>{xp}</Text>
+            </View>
           </View>
-          <View style={styles.stat}>
-            <Coin size={24} />
-            <Text style={[styles.statText, { color: UI.goldInk }]}>{xp}</Text>
+          <View style={styles.switch}>
+            {Object.values(Locale).map((l) => (
+              <Pressable
+                key={l}
+                accessibilityRole="button"
+                onPress={() => props.onLocale(l)}
+                style={[styles.switchItem, l === locale && styles.switchOn]}
+              >
+                <Text style={[styles.switchText, l === locale && { color: '#fff' }]}>{LOCALE_LABELS[l]}</Text>
+              </Pressable>
+            ))}
           </View>
         </View>
       </View>
 
+      {line === LineId.Life && <LifeTown line={LIFE} completed={completed} locale={locale} onStart={props.onStart} />}
+      {line === LineId.Work && <WorkTower line={WORK} completed={completed} locale={locale} onStart={props.onStart} />}
+      {line === LineId.Hsk && (
+      <>
       <LevelTabs
         selected={level}
         reached={currentLevel}
@@ -318,9 +334,27 @@ export function PathScreen(props: Props) {
           );
         })}
 
+        {level === 1 && levelDone(1, completed) && <ForkSign line={LIFE} locale={locale} onPress={() => props.onLine(LineId.Life)} />}
+        {level === 3 && levelDone(3, completed) && <ForkSign line={WORK} locale={locale} onPress={() => props.onLine(LineId.Work)} />}
         <NextLevel level={level} locale={locale} onSelect={setLevel} />
         <Text style={styles.note}>{t(locale, 'prototype')}</Text>
       </ScrollView>
+      </>
+      )}
+
+      {mapOpen && (
+        <LineMap
+          line={line}
+          hskLevel={currentLevel}
+          completed={completed}
+          locale={locale}
+          onClose={() => setMapOpen(false)}
+          onSelect={(next) => {
+            setMapOpen(false);
+            props.onLine(next);
+          }}
+        />
+      )}
     </View>
   );
 }
@@ -639,11 +673,12 @@ const styles = StyleSheet.create({
     borderBottomColor: UI.line,
     backgroundColor: UI.bg,
   },
-  stats: { flexDirection: 'row', alignItems: 'center', gap: 18 },
+  topRight: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  stats: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   stat: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   statText: { fontSize: 18, fontWeight: '900' },
   switch: { flexDirection: 'row', borderWidth: 2, borderColor: UI.line, borderRadius: 14, overflow: 'hidden' },
-  switchItem: { paddingHorizontal: 14, paddingVertical: 9, minWidth: 48, alignItems: 'center' },
+  switchItem: { paddingHorizontal: 9, paddingVertical: 6, minWidth: 34, alignItems: 'center' },
   switchOn: { backgroundColor: COLORS.sky },
   switchText: { fontWeight: '900', color: UI.muted, fontSize: 14 },
   scroll: { padding: 16, paddingBottom: 48 },

@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { checkUnit } from '../src/content/check';
 import { COURSE, unitNumber } from '../src/content/course';
+import { TRACK_UNITS } from '../src/content/lines';
+import { SCENE_WORDS_PER_UNIT } from '../src/content/types';
 import { getWord, WORDS, type WordId } from '../src/content/words';
 import { syllabusLevel } from './hsk-level';
 
@@ -41,6 +43,13 @@ for (const [level, plan] of plans) {
 // unless the plan lists that key as a higher-level sense.
 for (const [id, word] of Object.entries(WORDS)) {
   if ('proper' in word) continue;
+  // A scene word is one the syllabus has no place for, not even as a compound of listed words;
+  // a word that splits into listed words is an ordinary word of its level and may not jump ahead as a scene word.
+  if ('scene' in word) {
+    const found = syllabusLevel(word.hanzi);
+    if (found) fail(`${id}: marked as a scene word but the syllabus has it at HSK ${found.level} (${found.parts.join(' + ')})`);
+    continue;
+  }
   const found = syllabusLevel(word.hanzi);
   if (!found) {
     fail(`${id}: not in the HSK 3.0 levels 1–4 list`);
@@ -104,8 +113,36 @@ for (const unit of COURSE) {
   for (const { lesson, exercise, message } of issues) fail(`${unit.id} / ${lesson} #${exercise}: ${message}`);
   if (failures === before) console.log(`✓ ${unit.id}: ${unit.lessons.length} lessons, no issues`);
 }
+// Life and work units: HSK words up to the unit's level are all known (the HSK line teaches them);
+// a unit teaches only scene words and names, at most SCENE_WORDS_PER_UNIT scene words, each with a picture.
+const trackKnown = new Set<WordId>();
+for (const unit of TRACK_UNITS) {
+  const before = failures;
+  if (!/^(life|work)-[a-z0-9-]+$/.test(unit.id)) fail(`${unit.id}: id must start with life- or work-`);
+  if (!unit.goal) fail(`${unit.id}: a life or work unit needs a goal (what the learner can do afterwards)`);
+  const taught = unit.lessons.flatMap((l) => l.teaches);
+  const scene = taught.filter((id) => 'scene' in getWord(id));
+  if (scene.length > SCENE_WORDS_PER_UNIT) fail(`${unit.id}: teaches ${scene.length} scene words, the limit is ${SCENE_WORDS_PER_UNIT}`);
+  for (const id of taught) {
+    const w = getWord(id);
+    if (!('scene' in w) && !w.proper) fail(`${unit.id}: teaches ${id}, an HSK word; life and work units only teach scene words and names`);
+    if ('scene' in w && w.level !== unit.level) fail(`${unit.id}: scene word ${id} is tagged HSK ${w.level}, the unit is HSK ${unit.level}`);
+    if (trackKnown.has(id)) fail(`${unit.id}: ${id} is already taught by an earlier life or work unit`);
+    if (!pictured.has(id)) fail(`${unit.id}: ${id} has no picture in src/components/scenes/`);
+  }
+  const allowed = new Set<WordId>([...known, ...trackKnown]);
+  for (const id of Object.keys(WORDS) as WordId[]) {
+    const w = getWord(id);
+    if (!('scene' in w) && !w.proper && w.level <= unit.level) allowed.add(id);
+  }
+  const issues = checkUnit(unit, allowed);
+  for (const id of taught) trackKnown.add(id);
+  for (const { lesson, exercise, message } of issues) fail(`${unit.id} / ${lesson} #${exercise}: ${message}`);
+  if (failures === before) console.log(`✓ ${unit.id}: ${unit.lessons.length} lessons, ${scene.length} scene words, no issues`);
+}
+
 // Lesson titles must be unique: the path shows them side by side and learners pick lessons by name.
-const titles = COURSE.flatMap((u) => u.lessons.map((l) => ({ unit: u.id, lesson: l.id, title: l.title.en })));
+const titles = [...COURSE, ...TRACK_UNITS].flatMap((u) => u.lessons.map((l) => ({ unit: u.id, lesson: l.id, title: l.title.en })));
 for (const { unit, lesson, title } of titles)
   if (titles.find((t) => t.title === title)?.lesson !== lesson) fail(`${unit} / ${lesson}: lesson title "${title}" is already used`);
 
