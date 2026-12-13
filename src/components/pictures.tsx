@@ -2,6 +2,7 @@ import Svg from 'react-native-svg';
 import type { ReactNode } from 'react';
 import type { WordId } from '../content/words';
 import { HSK1_CORE_SCENES } from './scenes/hsk1-core';
+import { HSK1_U7_SCENES } from './scenes/hsk1-u7';
 import { HSK1_U10_SCENES } from './scenes/hsk1-u10';
 
 /**
@@ -11,6 +12,7 @@ import { HSK1_U10_SCENES } from './scenes/hsk1-u10';
  */
 const SCENES: Record<WordId, () => ReactNode> = {
   ...HSK1_CORE_SCENES,
+  ...HSK1_U7_SCENES,
   ...HSK1_U10_SCENES,
 };
 
