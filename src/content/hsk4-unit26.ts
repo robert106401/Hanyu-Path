@@ -1,0 +1,800 @@
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+
+const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/**
+ * HSK4_UNIT26 is the society-and-news unit: a reporter looks at how a village,
+ * the suburbs and the city centre have changed, and the class compares daily
+ * life in different places. It uses 2025 level 1–3 words, level-4 words the
+ * plan gives units 1–25, and this unit's level-4 words.
+ * Grammar: 〔四级 280〕拿……来说, 〔四级 316〕……，甚至……, 〔四级 337〕number + 来 +
+ * measure word. Syllabus tasks: 读一则新闻, 介绍社会现象. All text is original.
+ */
+export const HSK4_UNIT26: Unit = {
+  id: 'hsk4-u26',
+  level: 4,
+  title: { en: 'Society and news', id: 'Masyarakat dan berita' },
+  scene: {
+    en: 'A reporter looks at how villages, suburbs and the city have changed, and the class compares daily life',
+    id: 'Seorang wartawan melihat perubahan desa, pinggiran dan kota, dan kelas membandingkan kehidupan sehari-hari',
+  },
+  emblem: '新闻',
+  lessons: [
+    {
+      id: 'hsk4-u26-l1',
+      title: { en: 'A reporter comes to school', id: 'Wartawan datang ke sekolah' },
+      teaches: ['社会', '记者', '广告', '推出', '提供'],
+      exercises: [
+        {
+          kind: K.NewWord,
+          word: '社会',
+          example: say(
+            ['科技', '让', '社会', '变化', '很', '大', '。'],
+            'Technology has changed society a lot.',
+            'Teknologi banyak mengubah masyarakat.',
+          ),
+        },
+        { kind: K.Listen, word: '社会', options: ['社会', '机会', '一会儿'] },
+        {
+          kind: K.NewWord,
+          word: '记者',
+          example: say(
+            ['一', '位', '记者', '来', '我们', '学校', '调查', '。'],
+            'A reporter came to our school to do a survey.',
+            'Seorang wartawan datang ke sekolah kami untuk survei.',
+          ),
+        },
+        { kind: K.ChooseMeaning, word: '记者', options: ['记者', '医生', '司机'] },
+        {
+          kind: K.NewWord,
+          word: '广告',
+          example: say(
+            ['电视', '上', '的', '广告', '太', '多', '了', '。'],
+            'There are too many ads on TV.',
+            'Iklan di TV terlalu banyak.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '推出',
+          example: say(
+            ['这', '家', '公司', '推出', '了', '一', '种', '新', '手机', '。'],
+            'This company has brought out a new phone.',
+            'Perusahaan ini meluncurkan ponsel baru.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '提供',
+          example: say(
+            ['这', '家', '饭店', '为', '客人', '提供', '早饭', '。'],
+            'This hotel provides breakfast for guests.',
+            'Hotel ini menyediakan sarapan untuk tamu.',
+          ),
+        },
+        { kind: K.ChooseMeaning, word: '广告', options: ['广告', '报纸', '告诉'] },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['这', '家', '公司', '推出', '了', '新', '手机', '。'],
+            'This company has brought out a new phone.',
+            'Perusahaan ini meluncurkan ponsel baru.',
+          ),
+          distractors: ['提供', '吗'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Li,
+          prompt: say(
+            ['你', '是', '在', '哪儿', '看', '到', '这', '个', '新闻', '的', '？'],
+            'Where did you see this news?',
+            'Di mana kamu melihat berita ini?',
+          ),
+          options: [
+            say(
+              ['电视', '上', '的', '广告', '太', '多', '了', '。'],
+              'There are too many ads on TV.',
+              'Iklan di TV terlalu banyak.',
+            ),
+            say(['是', '在', '手机', '上', '看', '到', '的', '。'], 'I saw it on my phone.', 'Saya melihatnya di ponsel.'),
+            say(['这', '家', '饭店', '提供', '早饭', '。'], 'This hotel provides breakfast.', 'Hotel ini menyediakan sarapan.'),
+          ],
+          answer: 1,
+        },
+        { kind: K.Tone, word: '提供', options: ['tígōng', 'tīgōng', 'tígóng'] },
+        {
+          kind: K.Speak,
+          sentence: say(
+            ['一', '位', '记者', '来', '我们', '学校', '调查', '。'],
+            'A reporter came to our school to do a survey.',
+            'Seorang wartawan datang ke sekolah kami untuk survei.',
+          ),
+        },
+        { kind: K.Write, word: '社会', char: '社' },
+        { kind: K.Match, words: ['社会', '记者', '广告', '推出', '提供'] },
+      ],
+    },
+    {
+      id: 'hsk4-u26-l2',
+      title: { en: 'Downtown or the suburbs?', id: 'Pusat kota atau pinggiran?' },
+      teaches: ['城', '区', '市区', '郊区', '国际'],
+      exercises: [
+        {
+          kind: K.NewWord,
+          word: '城',
+          example: say(['他', '家', '在', '城', '里', '。'], 'His home is in town.', 'Rumahnya di dalam kota.'),
+        },
+        {
+          kind: K.NewWord,
+          word: '区',
+          example: say(
+            ['这', '个', '区', '有', '很', '多', '学校', '。'],
+            'There are many schools in this district.',
+            'Di distrik ini ada banyak sekolah.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '市区',
+          example: say(['市区', '的', '车', '很', '多', '。'], 'There are lots of cars downtown.', 'Di pusat kota banyak mobil.'),
+        },
+        {
+          kind: K.NewWord,
+          word: '郊区',
+          example: say(
+            ['我们', '周末', '去', '郊区', '玩', '。'],
+            'We go to the suburbs at the weekend.',
+            'Akhir pekan kami main ke pinggiran kota.',
+          ),
+        },
+        { kind: K.Listen, word: '郊区', options: ['郊区', '教室', '机场'] },
+        { kind: K.ChooseMeaning, word: '市区', options: ['市区', '郊区', '公园'] },
+        {
+          kind: K.NewWord,
+          word: '国际',
+          example: say(
+            ['北京', '是', '一', '个', '国际', '城市', '。'],
+            'Beijing is an international city.',
+            'Beijing adalah kota internasional.',
+          ),
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['市区', '的', '房子', '比', '郊区', '贵', '。'],
+            'Homes downtown are more expensive than in the suburbs.',
+            'Rumah di pusat kota lebih mahal daripada di pinggiran.',
+          ),
+          distractors: ['城', '吗'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Wang,
+          prompt: say(
+            ['你', '住', '在', '市区', '还是', '郊区', '？'],
+            'Do you live downtown or in the suburbs?',
+            'Kamu tinggal di pusat kota atau di pinggiran?',
+          ),
+          options: [
+            say(
+              ['我', '住', '在', '郊区', '，', '离', '市区', '不', '太', '远', '。'],
+              'I live in the suburbs, not too far from downtown.',
+              'Saya tinggal di pinggiran, tidak terlalu jauh dari pusat kota.',
+            ),
+            say(
+              ['北京', '是', '一', '个', '国际', '城市', '。'],
+              'Beijing is an international city.',
+              'Beijing adalah kota internasional.',
+            ),
+            say(['市区', '的', '车', '很', '多', '。'], 'There are lots of cars downtown.', 'Di pusat kota banyak mobil.'),
+          ],
+          answer: 0,
+        },
+        { kind: K.Tone, word: '市区', options: ['shìqū', 'shíqū', 'shìqǔ'] },
+        {
+          kind: K.Speak,
+          sentence: say(
+            ['北京', '是', '一', '个', '国际', '城市', '。'],
+            'Beijing is an international city.',
+            'Beijing adalah kota internasional.',
+          ),
+        },
+        { kind: K.Write, word: '区', char: '区' },
+        { kind: K.Match, words: ['城', '区', '市区', '郊区', '国际'] },
+      ],
+    },
+    {
+      id: 'hsk4-u26-l3',
+      title: { en: 'A visit to the village', id: 'Berkunjung ke desa' },
+      teaches: ['农村', '村', '土', '普通', '增加'],
+      exercises: [
+        {
+          kind: K.NewWord,
+          word: '农村',
+          example: say(
+            ['我', '爷爷', '住', '在', '农村', '。'],
+            'My grandpa lives in the countryside.',
+            'Kakek saya tinggal di pedesaan.',
+          ),
+        },
+        { kind: K.ChooseMeaning, word: '农村', options: ['农村', '城市', '公园'] },
+        {
+          kind: K.NewWord,
+          word: '村',
+          example: say(
+            ['这', '个', '村', '有', '三', '百', '多', '人', '。'],
+            'This village has over three hundred people.',
+            'Desa ini berpenduduk lebih dari tiga ratus orang.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '土',
+          example: say(
+            ['风', '很', '大', '，', '车', '上', '都', '是', '土', '。'],
+            'It was very windy; the car is covered in dust.',
+            'Anginnya kencang, mobilnya penuh debu.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '普通',
+          example: say(
+            ['他', '是', '一', '个', '普通', '的', '学生', '。'],
+            'He is an ordinary student.',
+            'Ia seorang pelajar biasa.',
+          ),
+        },
+        { kind: K.Listen, word: '普通', options: ['普通', '不同', '不用'] },
+        {
+          kind: K.NewWord,
+          word: '增加',
+          example: say(
+            ['村', '里', '的', '汽车', '增加', '了', '很', '多', '。'],
+            'The number of cars in the village has gone up a lot.',
+            'Mobil di desa bertambah banyak.',
+          ),
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['村', '里', '的', '汽车', '增加', '了', '。'],
+            'There are more cars in the village now.',
+            'Mobil di desa bertambah.',
+          ),
+          distractors: ['土', '吗'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Li,
+          prompt: say(
+            ['你', '爷爷', '奶奶', '住', '在', '哪儿', '？'],
+            'Where do your grandparents live?',
+            'Kakek nenekmu tinggal di mana?',
+          ),
+          options: [
+            say(['风', '很', '大', '。'], "It's very windy.", 'Anginnya kencang.'),
+            say(['增加', '了', '很', '多', '。'], 'It has gone up a lot.', 'Bertambah banyak.'),
+            say(['他们', '住', '在', '农村', '。'], 'They live in the countryside.', 'Mereka tinggal di pedesaan.'),
+          ],
+          answer: 2,
+        },
+        { kind: K.Tone, word: '农村', options: ['nóngcūn', 'nòngcūn', 'nóngcún'] },
+        {
+          kind: K.Speak,
+          sentence: say(
+            ['村', '里', '的', '汽车', '增加', '了', '很', '多', '。'],
+            'The number of cars in the village has gone up a lot.',
+            'Mobil di desa bertambah banyak.',
+          ),
+        },
+        { kind: K.Write, word: '农村', char: '农' },
+        { kind: K.Match, words: ['农村', '村', '土', '普通', '增加'] },
+      ],
+    },
+    {
+      id: 'hsk4-u26-l4',
+      title: { en: 'Everyday life', id: 'Kehidupan sehari-hari' },
+      teaches: ['平常', '日常', '普遍', '少见', '现有'],
+      exercises: [
+        {
+          kind: K.NewWord,
+          word: '平常',
+          example: say(['我', '平常', '七', '点', '起床', '。'], 'I usually get up at seven.', 'Biasanya saya bangun jam tujuh.'),
+        },
+        {
+          kind: K.NewWord,
+          word: '日常',
+          example: say(
+            ['这', '本', '书', '介绍', '中国', '人', '的', '日常', '生活', '。'],
+            "This book describes Chinese people's daily life.",
+            'Buku ini memperkenalkan kehidupan sehari-hari orang Tiongkok.',
+          ),
+        },
+        { kind: K.Listen, word: '日常', options: ['日常', '平常', '非常'] },
+        {
+          kind: K.NewWord,
+          word: '普遍',
+          example: say(
+            ['在', '中国', '，', '用', '手机', '买', '东西', '很', '普遍', '。'],
+            'In China, buying things with your phone is very common.',
+            'Di Tiongkok, belanja pakai ponsel sangat umum.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '少见',
+          example: say(
+            ['这', '种', '鸟', '现在', '很', '少见', '。'],
+            'This kind of bird is rare now.',
+            'Burung jenis ini sekarang jarang terlihat.',
+          ),
+        },
+        { kind: K.ChooseMeaning, word: '少见', options: ['少见', '常见', '再见'] },
+        {
+          kind: K.NewWord,
+          word: '现有',
+          example: say(
+            ['村', '里', '现有', '两', '个', '学校', '。'],
+            'The village now has two schools.',
+            'Desa itu sekarang punya dua sekolah.',
+          ),
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['用', '手机', '买', '东西', '很', '普遍', '。'],
+            'Buying things with your phone is very common.',
+            'Belanja pakai ponsel sangat umum.',
+          ),
+          distractors: ['少见', '吗'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Wang,
+          prompt: say(
+            ['你', '平常', '怎么', '去', '学校', '？'],
+            'How do you usually get to school?',
+            'Biasanya kamu ke sekolah naik apa?',
+          ),
+          options: [
+            say(
+              ['我', '平常', '坐', '地铁', '去', '学校', '。'],
+              'I usually take the subway to school.',
+              'Biasanya saya naik kereta bawah tanah ke sekolah.',
+            ),
+            say(['这', '种', '鸟', '很', '少见', '。'], 'This kind of bird is rare.', 'Burung jenis ini jarang terlihat.'),
+            say(
+              ['村', '里', '现有', '两', '个', '学校', '。'],
+              'The village now has two schools.',
+              'Desa itu sekarang punya dua sekolah.',
+            ),
+          ],
+          answer: 0,
+        },
+        { kind: K.Tone, word: '普遍', options: ['pǔbiàn', 'pùbiàn', 'pǔbiān'] },
+        {
+          kind: K.Speak,
+          sentence: say(
+            ['在', '中国', '，', '用', '手机', '买', '东西', '很', '普遍', '。'],
+            'In China, buying things with your phone is very common.',
+            'Di Tiongkok, belanja pakai ponsel sangat umum.',
+          ),
+        },
+        { kind: K.Write, word: '普遍', char: '普' },
+        { kind: K.Match, words: ['平常', '日常', '普遍', '少见', '现有'] },
+      ],
+    },
+    {
+      id: 'hsk4-u26-l5',
+      title: { en: 'About twenty people', id: 'Sekitar dua puluh orang' },
+      teaches: ['许多', '大量', '少量', '其中'],
+      exercises: [
+        {
+          kind: K.NewWord,
+          word: '许多',
+          example: say(
+            ['许多', '人', '喜欢', '在', '网上', '买', '东西', '。'],
+            'Many people like to shop online.',
+            'Banyak orang suka belanja online.',
+          ),
+        },
+        { kind: K.ChooseMeaning, word: '许多', options: ['许多', '一点儿', '大家'] },
+        {
+          kind: K.NewWord,
+          word: '大量',
+          example: say(
+            ['每', '天', '都', '有', '大量', '的', '新闻', '。'],
+            'There is a huge amount of news every day.',
+            'Setiap hari ada banyak sekali berita.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '少量',
+          example: say(
+            ['做', '这', '个', '菜', '只', '要', '放', '少量', '的', '糖', '。'],
+            'This dish only needs a little sugar.',
+            'Masakan ini hanya perlu sedikit gula.',
+          ),
+        },
+        { kind: K.ChooseMeaning, word: '大量', options: ['大量', '少量', '大家'] },
+        {
+          kind: K.NewWord,
+          word: '其中',
+          example: say(
+            ['我们', '班', '有', '二', '十', '个', '学生', '，', '其中', '五', '个', '是', '外国', '人', '。'],
+            'Our class has twenty students; five of them are foreigners.',
+            'Kelas kami ada dua puluh murid, lima di antaranya orang asing.',
+          ),
+        },
+        { kind: K.Listen, word: '其中', options: ['其中', '其实', '起床'] },
+        {
+          kind: K.Grammar,
+          card: {
+            title: { en: '〔四级 337〕 Number + 来 + measure word: about', id: '〔四级 337〕 Angka + 来 + kata satuan: sekitar' },
+            pattern: '十 / 二十 / 三百 + 来 + measure word',
+            rule: {
+              en: 'Put 来 after a round number (ten, twenty, a hundred…) and before the measure word to mean "about, a little under or over": 二十来个学生 "about twenty students". Do not use it after a number like 5 or 23.',
+              id: 'Letakkan 来 setelah angka bulat (sepuluh, dua puluh, seratus…) dan sebelum kata satuan untuk arti "sekitar, kurang lebih": 二十来个学生 "sekitar dua puluh murid". Jangan dipakai setelah angka seperti 5 atau 23.',
+            },
+            examples: [
+              say(
+                ['教室', '里', '有', '二', '十', '来', '个', '学生', '。'],
+                'There are about twenty students in the classroom.',
+                'Di kelas ada sekitar dua puluh murid.',
+              ),
+              say(
+                ['他', '看', '起来', '三', '十', '来', '岁', '。'],
+                'He looks about thirty.',
+                'Ia terlihat sekitar tiga puluh tahun.',
+              ),
+            ],
+          },
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['教室', '里', '有', '二', '十', '来', '个', '学生', '。'],
+            'There are about twenty students in the classroom.',
+            'Di kelas ada sekitar dua puluh murid.',
+          ),
+          distractors: ['少量', '吗'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Li,
+          prompt: say(
+            ['你们', '班', '有', '多少', '学生', '？'],
+            'How many students are in your class?',
+            'Ada berapa murid di kelasmu?',
+          ),
+          options: [
+            say(
+              ['每', '天', '都', '有', '大量', '的', '新闻', '。'],
+              'There is a huge amount of news every day.',
+              'Setiap hari ada banyak sekali berita.',
+            ),
+            say(
+              ['有', '二', '十', '来', '个', '，', '其中', '五', '个', '是', '外国', '人', '。'],
+              'About twenty; five of them are foreigners.',
+              'Sekitar dua puluh, lima di antaranya orang asing.',
+            ),
+            say(['只', '要', '放', '少量', '的', '糖', '。'], 'It only needs a little sugar.', 'Hanya perlu sedikit gula.'),
+          ],
+          answer: 1,
+        },
+        { kind: K.Tone, word: '许多', options: ['xǔduō', 'xúduō', 'xǔduó'] },
+        {
+          kind: K.Speak,
+          sentence: say(
+            ['许多', '人', '喜欢', '在', '网上', '买', '东西', '。'],
+            'Many people like to shop online.',
+            'Banyak orang suka belanja online.',
+          ),
+        },
+        { kind: K.Write, word: '许多', char: '许' },
+        { kind: K.Match, words: ['许多', '大量', '少量', '其中'] },
+      ],
+    },
+    {
+      id: 'hsk4-u26-l6',
+      title: { en: 'Different places, different habits', id: 'Lain tempat, lain kebiasaan' },
+      teaches: ['各地', '各种', '多样', '甚至'],
+      exercises: [
+        {
+          kind: K.NewWord,
+          word: '各地',
+          example: say(
+            ['中国', '各地', '的', '天气', '很', '不', '一样', '。'],
+            'The weather is very different in different parts of China.',
+            'Cuaca di berbagai daerah Tiongkok sangat berbeda.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '各种',
+          example: say(
+            ['超市', '里', '有', '各种', '水果', '。'],
+            'The supermarket has all kinds of fruit.',
+            'Di supermarket ada berbagai macam buah.',
+          ),
+        },
+        { kind: K.ChooseMeaning, word: '各种', options: ['各种', '各地', '一些'] },
+        {
+          kind: K.NewWord,
+          word: '多样',
+          example: say(
+            ['这', '个', '城市', '的', '文化', '很', '多样', '。'],
+            'The culture of this city is very diverse.',
+            'Budaya kota ini sangat beragam.',
+          ),
+        },
+        {
+          kind: K.Grammar,
+          card: {
+            title: { en: '〔四级 280〕 拿……来说: take … for example', id: '〔四级 280〕 拿……来说: ambil … sebagai contoh' },
+            pattern: 'general point，拿 + example + 来说，…',
+            rule: {
+              en: 'First say something general, then pick one example with 拿……来说 "take … for example" and explain it. The example sits between 拿 and 来说.',
+              id: 'Pertama katakan hal umum, lalu ambil satu contoh dengan 拿……来说 "ambil … sebagai contoh" dan jelaskan. Contohnya diletakkan di antara 拿 dan 来说.',
+            },
+            examples: [
+              say(
+                [
+                  '各地',
+                  '的',
+                  '天气',
+                  '很',
+                  '不',
+                  '一样',
+                  '，',
+                  '拿',
+                  '一',
+                  '月',
+                  '来说',
+                  '，',
+                  '北京',
+                  '很',
+                  '冷',
+                  '，',
+                  '南方',
+                  '不',
+                  '冷',
+                  '。',
+                ],
+                'The weather differs from place to place: take January, Beijing is cold but the south is not.',
+                'Cuaca tiap daerah berbeda, ambil contoh Januari, Beijing dingin, sedangkan di selatan tidak dingin.',
+              ),
+              say(
+                [
+                  '科技',
+                  '让',
+                  '生活',
+                  '更',
+                  '方便',
+                  '了',
+                  '，',
+                  '拿',
+                  '买',
+                  '东西',
+                  '来说',
+                  '，',
+                  '在',
+                  '网上',
+                  '就',
+                  '可以',
+                  '买',
+                  '。',
+                ],
+                'Technology has made life easier: take shopping, you can do it online.',
+                'Teknologi membuat hidup lebih mudah, ambil contoh belanja, bisa dilakukan online.',
+              ),
+            ],
+          },
+        },
+        {
+          kind: K.NewWord,
+          word: '甚至',
+          example: say(
+            ['他', '很', '忙', '，', '甚至', '没有', '时间', '吃', '饭', '。'],
+            "He is so busy he doesn't even have time to eat.",
+            'Ia sangat sibuk, bahkan tidak punya waktu untuk makan.',
+          ),
+        },
+        { kind: K.Listen, word: '甚至', options: ['甚至', '什么', '生日'] },
+        {
+          kind: K.Grammar,
+          card: {
+            title: { en: '〔四级 316〕 ……，甚至……: even', id: '〔四级 316〕 ……，甚至……: bahkan' },
+            pattern: 'A，甚至 + B (B goes further than A)',
+            rule: {
+              en: '甚至 starts the second part and adds something that goes even further than the first part, often something surprising. 也 or 都 often follows the subject after 甚至.',
+              id: '甚至 memulai bagian kedua dan menambahkan hal yang lebih jauh dari bagian pertama, sering kali sesuatu yang mengejutkan. Setelah subjek sesudah 甚至 sering ada 也 atau 都.',
+            },
+            examples: [
+              say(
+                ['他', '很', '喜欢', '中国', '菜', '，', '甚至', '每', '天', '都', '吃', '。'],
+                'He loves Chinese food; he even eats it every day.',
+                'Ia sangat suka masakan Tiongkok, bahkan makan setiap hari.',
+              ),
+              say(
+                ['这', '个', '新闻', '许多', '人', '都', '知道', '，', '甚至', '小孩儿', '也', '知道', '。'],
+                'Many people know this news; even children know it.',
+                'Banyak orang tahu berita ini, bahkan anak kecil juga tahu.',
+              ),
+            ],
+          },
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['超市', '里', '有', '各种', '水果', '。'],
+            'The supermarket has all kinds of fruit.',
+            'Di supermarket ada berbagai macam buah.',
+          ),
+          distractors: ['各地', '吗'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Wang,
+          prompt: say(
+            ['中国', '各地', '的', '生活', '习惯', '一样', '吗', '？'],
+            'Are living habits the same all over China?',
+            'Apakah kebiasaan hidup di berbagai daerah Tiongkok sama?',
+          ),
+          options: [
+            say(
+              ['超市', '里', '有', '各种', '水果', '。'],
+              'The supermarket has all kinds of fruit.',
+              'Di supermarket ada berbagai macam buah.',
+            ),
+            say(
+              ['他', '甚至', '没有', '时间', '吃', '饭', '。'],
+              "He doesn't even have time to eat.",
+              'Ia bahkan tidak punya waktu untuk makan.',
+            ),
+            say(
+              ['不', '一样', '，', '拿', '吃', '饭', '来说', '，', '南方', '人', '喜欢', '吃', '米饭', '。'],
+              'No: take eating, people in the south like rice.',
+              'Tidak sama, ambil contoh makan, orang selatan suka nasi.',
+            ),
+          ],
+          answer: 2,
+        },
+        { kind: K.Tone, word: '多样', options: ['duōyàng', 'duóyàng', 'duōyáng'] },
+        {
+          kind: K.Speak,
+          sentence: say(
+            ['中国', '各地', '的', '天气', '很', '不', '一样', '。'],
+            'The weather is very different in different parts of China.',
+            'Cuaca di berbagai daerah Tiongkok sangat berbeda.',
+          ),
+        },
+        { kind: K.Write, word: '各地', char: '各' },
+        { kind: K.Match, words: ['各地', '各种', '多样', '甚至'] },
+      ],
+    },
+    {
+      id: 'hsk4-u26-l7',
+      title: { en: 'Review: reading the news', id: 'Ulasan: membaca berita' },
+      teaches: [],
+      exercises: [
+        { kind: K.ChooseHanzi, word: '记者', options: ['记者', '社会', '广告'] },
+        { kind: K.Listen, word: '提供', options: ['提供', '推出', '普通'] },
+        {
+          kind: K.Respond,
+          speaker: Character.Wang,
+          prompt: say(
+            [
+              '记者',
+              '调查',
+              '了',
+              '一',
+              '个',
+              '农村',
+              '。',
+              '十',
+              '年',
+              '前',
+              '，',
+              '村',
+              '里',
+              '只',
+              '有',
+              '少量',
+              '的',
+              '汽车',
+              '。',
+              '现在',
+              '，',
+              '村',
+              '里',
+              '的',
+              '汽车',
+              '增加',
+              '了',
+              '很',
+              '多',
+              '，',
+              '甚至',
+              '比',
+              '郊区',
+              '还',
+              '多',
+              '。',
+              '许多',
+              '年轻',
+              '人',
+              '也',
+              '回',
+              '村',
+              '里',
+              '工作',
+              '了',
+              '。',
+              '现在',
+              '村',
+              '里',
+              '的',
+              '汽车',
+              '怎么样',
+              '？',
+            ],
+            'A reporter looked into a village. Ten years ago there were only a few cars there. Now the number of cars has gone up a lot, and there are even more than in the suburbs. Many young people have also come back to work in the village. How about the cars in the village now?',
+            'Seorang wartawan menyelidiki sebuah desa. Sepuluh tahun lalu di desa hanya ada sedikit mobil. Sekarang mobil di desa bertambah banyak, bahkan lebih banyak daripada di pinggiran kota. Banyak anak muda juga kembali bekerja di desa. Bagaimana mobil di desa sekarang?',
+          ),
+          options: [
+            say(['还是', '很', '少', '。'], 'Still very few.', 'Masih sangat sedikit.'),
+            say(['村', '里', '没有', '汽车', '。'], 'There are no cars in the village.', 'Di desa tidak ada mobil.'),
+            say(
+              ['增加', '了', '很', '多', '，', '比', '郊区', '还', '多', '。'],
+              'Many more, even more than in the suburbs.',
+              'Bertambah banyak, lebih banyak daripada di pinggiran.',
+            ),
+          ],
+          answer: 2,
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['许多', '年轻', '人', '回', '农村', '工作', '了', '。'],
+            'Many young people have gone back to work in the countryside.',
+            'Banyak anak muda kembali bekerja di pedesaan.',
+          ),
+          distractors: ['甚至', '城'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Li,
+          prompt: say(
+            ['现在', '社会', '上', '有', '什么', '新', '变化', '？'],
+            'What new changes are there in society now?',
+            'Ada perubahan baru apa di masyarakat sekarang?',
+          ),
+          options: [
+            say(['我', '平常', '七', '点', '起床', '。'], 'I usually get up at seven.', 'Biasanya saya bangun jam tujuh.'),
+            say(
+              ['用', '手机', '买', '东西', '越', '来', '越', '普遍', '了', '。'],
+              'Buying things with phones is more and more common.',
+              'Belanja pakai ponsel makin umum.',
+            ),
+            say(['这', '种', '鸟', '很', '少见', '。'], 'This kind of bird is rare.', 'Burung jenis ini jarang terlihat.'),
+          ],
+          answer: 1,
+        },
+        { kind: K.Tone, word: '增加', options: ['zēngjiā', 'zèngjiā', 'zēngjiá'] },
+        {
+          kind: K.Speak,
+          sentence: say(
+            ['记者', '调查', '了', '农村', '的', '变化', '。'],
+            'The reporter looked into the changes in the countryside.',
+            'Wartawan menyelidiki perubahan di pedesaan.',
+          ),
+        },
+        { kind: K.Write, word: '推出', char: '推' },
+        { kind: K.Match, words: ['社会', '广告', '提供', '城', '土'] },
+      ],
+    },
+  ],
+};
