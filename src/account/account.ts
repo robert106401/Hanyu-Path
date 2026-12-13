@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import type { Locale } from '../content/types';
 import type { Progress } from '../state/progress';
 import { FIREBASE_CONFIG } from './config';
+import { accountUsedBefore, forgetAccountUse, GOOGLE_SIGN_IN, rememberAccountUse } from './usage';
 
 /** AccountStatus says whether accounts exist at all and, if so, whether someone is signed in. */
 export const AccountStatus = { Off: 'off', Loading: 'loading', Guest: 'guest', SignedIn: 'signedIn' } as const;
@@ -81,22 +82,32 @@ const NO_ACCOUNTS: AccountService = {
 const OFF: AccountSnapshot = { account: { status: AccountStatus.Off }, revision: 0, progress: null };
 
 /**
- * DeferredAccounts loads Firebase after the first screen is up, so the ~250 KB SDK never delays learning.
- * Until it arrives the learner counts as loading; if it cannot load (offline single-file build), accounts stay off.
+ * DeferredAccounts loads Firebase only when it is needed: at start-up if this device has signed in
+ * before, otherwise on the first account action. Guests on the web therefore never contact Google,
+ * which keeps the app usable where Google is blocked. If Firebase cannot load, accounts stay off.
  */
 class DeferredAccounts implements AccountService {
   private real: AccountService | null = null;
-  private state: AccountSnapshot = { account: { status: AccountStatus.Loading }, revision: 0, progress: null };
+  private state: AccountSnapshot;
   private listeners = new Set<() => void>();
-  private ready: Promise<AccountService>;
+  private ready: Promise<AccountService> | null = null;
 
-  constructor(load: () => Promise<AccountService>) {
-    this.ready = load().catch(() => NO_ACCOUNTS);
+  constructor(private load: () => Promise<AccountService>) {
+    const used = accountUsedBefore();
+    this.state = { account: { status: used ? AccountStatus.Loading : AccountStatus.Guest }, revision: 0, progress: null };
+    if (used) void this.start();
+  }
+
+  private start(): Promise<AccountService> {
+    if (this.ready) return this.ready;
+    rememberAccountUse();
+    this.ready = this.load().catch(() => NO_ACCOUNTS);
     void this.ready.then((real) => {
       this.real = real;
       real.subscribe(() => this.emit());
       this.emit();
     });
+    return this.ready;
   }
 
   private emit() {
@@ -111,14 +122,21 @@ class DeferredAccounts implements AccountService {
 
   snapshot = () => this.state;
   get googleAvailable() {
-    return this.real?.googleAvailable ?? false;
+    return this.real?.googleAvailable ?? GOOGLE_SIGN_IN;
   }
-  signUp = async (email: string, password: string) => (await this.ready).signUp(email, password);
-  signIn = async (email: string, password: string) => (await this.ready).signIn(email, password);
-  signInWithGoogle = async () => (await this.ready).signInWithGoogle();
-  sendPasswordReset = async (email: string) => (await this.ready).sendPasswordReset(email);
-  signOut = async (locale: Locale) => (await this.ready).signOut(locale);
-  deleteAccount = async (locale: Locale) => (await this.ready).deleteAccount(locale);
+  signUp = async (email: string, password: string) => (await this.start()).signUp(email, password);
+  signIn = async (email: string, password: string) => (await this.start()).signIn(email, password);
+  signInWithGoogle = async () => (await this.start()).signInWithGoogle();
+  sendPasswordReset = async (email: string) => (await this.start()).sendPasswordReset(email);
+  signOut = async (locale: Locale) => {
+    await (await this.start()).signOut(locale);
+    forgetAccountUse();
+  };
+  deleteAccount = async (locale: Locale) => {
+    const result = await (await this.start()).deleteAccount(locale);
+    if (result.ok) forgetAccountUse();
+    return result;
+  };
   push = (progress: Progress) => this.real?.push(progress);
 }
 
