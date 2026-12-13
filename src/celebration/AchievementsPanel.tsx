@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../components/Text';
 import { Section } from '../components/Section';
-import { Coin, Flame } from '../components/ui';
+import { Coin, Flame, useCardShape } from '../components/ui';
 import { COURSE } from '../content/course';
 import type { HskLevel } from '../content/types';
 import {
@@ -110,7 +110,7 @@ export function TrophyRoom(props: { progress: Progress }) {
 
 function Stat(props: { icon: ReactNode; value: number; label: string }) {
   return (
-    <View style={styles.stat}>
+    <View style={[styles.stat, useCardShape()]}>
       <View style={styles.statIcon}>{props.icon}</View>
       <Text style={styles.statValue}>{props.value}</Text>
       <Text style={styles.statLabel} numberOfLines={2}>

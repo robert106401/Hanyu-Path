@@ -3,6 +3,7 @@ import Svg, { Path } from 'react-native-svg';
 import { levelTint, themeOf } from '../components/levelTheme';
 import { Text } from '../components/Text';
 import { Press3D, ScreenHeader } from '../components/ui';
+import { useThemeStyle } from '../appearance/store';
 import { COURSE } from '../content/course';
 import { Locale, type HskLevel } from '../content/types';
 import { hasExams, papersOf } from '../exam/papers';
@@ -10,7 +11,7 @@ import { EXAM_SPECS } from '../exam/spec';
 import { et } from '../exam/strings';
 import type { ExamPaper } from '../exam/types';
 import type { ExamAttempt, Progress } from '../state/progress';
-import { COLORS, UI, FONT } from '../theme';
+import { COLORS, UI, FONT, ThemeStyle } from '../theme';
 
 /** LEVELS lists the HSK levels the course covers; each gets a section, with or without papers yet. */
 const LEVELS: readonly HskLevel[] = [...new Set(COURSE.map((u) => u.level))];
@@ -40,8 +41,10 @@ export function ExamsScreen(props: Props) {
 /** LevelExams is one level's block: its papers, or a coming-soon line for levels without papers yet. */
 function LevelExams(props: { level: HskLevel } & Props) {
   const theme = themeOf(props.level);
+  // The refined look drops the tinted, outlined block: the level name heads a plain list of papers.
+  const refined = useThemeStyle() === ThemeStyle.Refined;
   return (
-    <View style={[styles.level, { backgroundColor: levelTint(props.level), borderColor: theme.bg }]}>
+    <View style={[styles.level, refined ? styles.levelPlain : { backgroundColor: levelTint(props.level), borderColor: theme.bg }]}>
       <Text style={[styles.levelName, { color: theme.edge }]}>HSK {props.level}</Text>
       {hasExams(props.level) ? (
         papersOf(props.level).map((paper) => (
@@ -59,9 +62,10 @@ function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly
   const { paper, locale, attempts } = props;
   const spec = EXAM_SPECS[paper.level];
   const theme = themeOf(paper.level);
+  const refined = useThemeStyle() === ThemeStyle.Refined;
   const best = attempts.reduce<ExamAttempt | null>((b, a) => (!b || a.total > b.total ? a : b), null);
   return (
-    <View style={styles.paper}>
+    <View style={[styles.paper, refined && styles.paperQuiet]}>
       <View style={styles.paperHead}>
         <View style={styles.flex}>
           <Text style={styles.paperName}>
@@ -71,7 +75,7 @@ function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly
             {spec.questions} {et(locale, 'questions')} · ≈{spec.totalMinutes} {et(locale, 'minutes')}
           </Text>
         </View>
-        <Press3D label={`${et(locale, 'startPaper')} ${et(locale, 'set')} ${paper.set}`} onPress={() => props.onStart(paper)} bg={theme.bg} edge={theme.edge} radius={14}>
+        <Press3D label={`${et(locale, 'startPaper')} ${et(locale, 'set')} ${paper.set}`} onPress={() => props.onStart(paper)} bg={refined ? UI.primary : theme.bg} edge={refined ? UI.primaryEdge : theme.edge} radius={refined ? undefined : 14}>
           <Text style={styles.start}>{et(locale, 'startPaper')}</Text>
         </Press3D>
       </View>
@@ -121,9 +125,11 @@ const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
   body: { padding: 16, paddingTop: 4, gap: 14, paddingBottom: 40 },
   level: { borderRadius: 20, borderWidth: 2, padding: 14, gap: 10 },
+  levelPlain: { borderWidth: 0, paddingHorizontal: 0, paddingVertical: 4 },
   levelName: { fontSize: 22, fontWeight: '900' },
   soon: { fontSize: 14, fontWeight: '700', color: UI.muted },
   paper: { backgroundColor: UI.surface, borderRadius: 16, borderWidth: 2, borderColor: UI.line, padding: 12, gap: 8 },
+  paperQuiet: { borderWidth: 1.5, padding: 14 },
   paperHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   flex: { flex: 1 },
   paperName: { fontSize: 18, fontWeight: '900', color: UI.ink },

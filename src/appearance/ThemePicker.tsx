@@ -41,9 +41,10 @@ export function ThemePicker(props: { locale: Locale }) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: 8 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   item: {
-    flex: 1,
+    flexBasis: '30%',
+    flexGrow: 1,
     alignItems: 'center',
     gap: 6,
     paddingVertical: 8,

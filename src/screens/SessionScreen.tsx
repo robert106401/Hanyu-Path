@@ -28,7 +28,8 @@ import { ExerciseView } from '../exercises/ExerciseView';
 import { t, type StringKey } from '../i18n';
 import { playSound, SoundEffect } from '../sfx';
 import { sessionAccuracy, sessionReducer, sessionStars, sessionXp, startSession, type Session } from '../state/session';
-import { COLORS, UI } from '../theme';
+import { COLORS, ThemeStyle, UI } from '../theme';
+import { useThemeStyle } from '../appearance/store';
 
 /** SessionMode tells a normal lesson apart from a mistake-book review and a spaced (FSRS) word review. */
 export const SessionMode = { Lesson: 'lesson', Review: 'review', Srs: 'srs' } as const;
@@ -76,7 +77,7 @@ export function SessionScreen(props: Props) {
     return (
       <View style={[styles.screen, styles.end]}>
         <Animated.View entering={ZoomIn.springify()}>
-          <Panda size={170} mood="sad" />
+          <Panda size={170} mood="sad" decorative />
         </Animated.View>
         <Text style={styles.endTitle}>{t(locale, 'outOfHearts')}</Text>
         <Text style={styles.endHint}>{t(locale, 'outOfHeartsHint')}</Text>
@@ -187,7 +188,7 @@ function Feedback(props: { correct: boolean; combo: number; praise: StringKey; l
         </View>
         {!compact && (
           <Animated.View entering={ZoomIn.delay(160).springify()} style={styles.reaction}>
-            <Panda size={64} mood={correct ? 'cheer' : 'sad'} />
+            <Panda size={64} mood={correct ? 'cheer' : 'sad'} decorative />
           </Animated.View>
         )}
       </View>
@@ -199,10 +200,12 @@ function Feedback(props: { correct: boolean; combo: number; praise: StringKey; l
 /** ProgressBar animates toward the share of the session already done. */
 function ProgressBar(props: { value: number }) {
   const fill = useAnimatedStyle(() => ({ width: withSpring(`${props.value * 100}%`, { damping: 18 }) }), [props.value]);
+  // The refined look uses a slim bar without the glossy highlight.
+  const refined = useThemeStyle() === ThemeStyle.Refined;
   return (
-    <View style={styles.track}>
+    <View style={[styles.track, refined && styles.trackSlim]}>
       <Animated.View style={[styles.fill, fill]}>
-        <View style={styles.shine} />
+        {!refined && <View style={styles.shine} />}
       </Animated.View>
     </View>
   );
@@ -235,6 +238,7 @@ function Results(props: {
   const [ms] = useState(() => Date.now() - props.startedAt);
   const duration = formatDuration(ms);
   const compact = useCompact();
+  const refined = useThemeStyle() === ThemeStyle.Refined;
   const stars = sessionStars(session);
   const xp = sessionXp(session);
   const keys = [...new Set(session.queue.map((i) => i.key))];
@@ -263,10 +267,10 @@ function Results(props: {
           ))}
         </View>
         <Animated.View entering={ZoomIn.springify().damping(10)}>
-          <Panda size={compact ? 110 : 150} mood="cheer" />
+          <Panda size={compact ? 110 : 150} mood="cheer" decorative />
         </Animated.View>
         <Animated.View entering={FadeIn.delay(250)}>
-          <Text style={styles.endTitle}>{t(locale, TITLE_BY_MODE[props.mode] ?? TITLE_BY_STARS[stars])}</Text>
+          <Text style={[styles.endTitle, refined && { color: UI.ink }]}>{t(locale, TITLE_BY_MODE[props.mode] ?? TITLE_BY_STARS[stars])}</Text>
           <Text style={styles.endHint}>太棒了！</Text>
         </Animated.View>
         {session.bestCombo >= 3 && (
@@ -334,12 +338,14 @@ function MissedRow(props: { item: SessionItem; locale: Locale }) {
 }
 
 function StatTile(props: { label: string; value: ReactNode; color: string; edge: string; icon?: ReactNode; delay: number }) {
+  // The refined look keeps tiles white with a hairline, and the colour only in the label.
+  const refined = useThemeStyle() === ThemeStyle.Refined;
   return (
     <Animated.View
       entering={ZoomIn.delay(props.delay).springify()}
-      style={[styles.stat, { backgroundColor: props.color, borderColor: props.edge }]}
+      style={[styles.stat, refined ? styles.statQuiet : { backgroundColor: props.color, borderColor: props.edge }]}
     >
-      <Text style={styles.statLabel}>{props.label}</Text>
+      <Text style={[styles.statLabel, refined && { color: props.edge }]}>{props.label}</Text>
       <View style={styles.statInner}>
         {props.icon}
         {typeof props.value === 'string' ? <Text style={[styles.statValue, { color: props.edge }]}>{props.value}</Text> : props.value}
@@ -353,6 +359,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 16, paddingVertical: 10 },
   close: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.6, backgroundColor: UI.locked },
+  trackSlim: { height: 12, borderRadius: 6 },
   track: { flex: 1, height: 18, borderRadius: 9, backgroundColor: UI.locked, overflow: 'hidden' },
   fill: { height: '100%', backgroundColor: COLORS.jade, borderRadius: 9 },
   shine: { position: 'absolute', top: 4, left: 8, right: 8, height: 4, borderRadius: 2, backgroundColor: '#ffffff55' },
@@ -402,6 +409,7 @@ const styles = StyleSheet.create({
   stars: { flexDirection: 'row', alignItems: 'flex-end', gap: 6 },
   starMiddle: { marginBottom: 14 },
   stats: { flexDirection: 'row', gap: 10, alignSelf: 'stretch', justifyContent: 'center' },
+  statQuiet: { borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface, paddingTop: 4 },
   stat: { borderWidth: 2, borderRadius: 16, overflow: 'hidden', flex: 1, maxWidth: 150 },
   statLabel: {
     textAlign: 'center',

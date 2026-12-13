@@ -35,11 +35,32 @@ export const COLORS = {
   plumSoft: '#F1E6FD',
 } as const;
 
-/** FONT is the type stack: Nunito for Latin and pinyin, Noto Sans SC for hanzi. */
+/** FONT is the playful type stack: Nunito for Latin and pinyin, Noto Sans SC for hanzi. */
 export const FONT = {
   ui: 'Nunito, "Noto Sans SC", system-ui, sans-serif',
   hanzi: '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif',
 } as const;
+
+/**
+ * FONT_SYSTEM is the Standard look's UI type: the phone's own sans serif (SF Pro,
+ * Roboto, Segoe UI), which reads as a serious tool and costs no download.
+ */
+export const FONT_SYSTEM =
+  '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif';
+
+/**
+ * UI_FONT is the font every Text uses. On the web it follows the theme through a
+ * CSS variable; native builds keep Nunito until they get theme support.
+ */
+export const UI_FONT = Platform.OS === 'web' ? `var(--hp-font, ${FONT.ui})` : FONT.ui;
+
+/**
+ * ThemeStyle is how a theme draws shapes beyond colour. Playful is the original
+ * chunky look with the panda mascot, capitals and heavy type, now the kids' theme;
+ * Refined has thin edges, sentence-case labels, lighter weights and no mascot.
+ */
+export const ThemeStyle = { Playful: 'playful', Refined: 'refined' } as const;
+export type ThemeStyle = (typeof ThemeStyle)[keyof typeof ThemeStyle];
 
 /**
  * UiToken names each colour that changes with the app theme. Illustrations keep

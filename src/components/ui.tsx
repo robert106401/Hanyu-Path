@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { speakChinese } from '../audio';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import type { Locale, Sentence } from '../content/types';
-import { COLORS, UI, FONT } from '../theme';
+import { useThemeStyle } from '../appearance/store';
+import { COLORS, UI, FONT, ThemeStyle } from '../theme';
 import { Text } from './Text';
 
 /** ButtonTone selects the colour scheme of a Button. */
@@ -41,6 +42,15 @@ export function Button(props: { label: string; onPress: () => void; tone?: Butto
   );
 }
 
+/**
+ * EDGE is how deep a pressable's bottom edge is in each style: the playful look is
+ * chunky, the refined one keeps only a hairline lip so cards still read as tappable.
+ */
+const EDGE: Record<ThemeStyle, { border: number; up: number; down: number; radius: number }> = {
+  playful: { border: 2, up: 5, down: 2, radius: 16 },
+  refined: { border: 1.5, up: 3, down: 1.5, radius: 12 },
+};
+
 /** Press3D wraps any content in a card that sinks into its bottom edge when pressed. */
 export function Press3D(props: {
   children: ReactNode;
@@ -52,6 +62,7 @@ export function Press3D(props: {
   label?: string;
   style?: object;
 }) {
+  const edge = EDGE[useThemeStyle()];
   return (
     <Pressable
       accessibilityRole="button"
@@ -69,9 +80,10 @@ export function Press3D(props: {
               {
                 backgroundColor: props.bg,
                 borderColor: props.edge,
-                borderRadius: props.radius ?? 16,
-                borderBottomWidth: down ? 2 : 5,
-                marginTop: down ? 3 : 0,
+                borderWidth: edge.border,
+                borderRadius: props.radius ?? edge.radius,
+                borderBottomWidth: down ? edge.down : edge.up,
+                marginTop: down ? edge.up - edge.down : 0,
               },
             ]}
           >
@@ -83,16 +95,31 @@ export function Press3D(props: {
   );
 }
 
+/** REFINED_CARD is the refined look's card outline: an even hairline and a moderate corner. */
+const REFINED_CARD: ViewStyle = { borderWidth: 1.5, borderBottomWidth: 1.5, borderRadius: 16 };
+
+/**
+ * useCardShape returns the outline override for static cards (sections, tiles, the word
+ * card): none in the playful look, which keeps its thick bottom edge, and a hairline in
+ * the refined one. Append it after a card's own style.
+ */
+export function useCardShape(): ViewStyle | null {
+  return useThemeStyle() === ThemeStyle.Refined ? REFINED_CARD : null;
+}
+
 /** SpeakButton plays Mandarin audio for the given text; the slow variant shows a snail. */
 export function SpeakButton(props: { text: string; size?: number; slow?: boolean }) {
   const size = props.size ?? 44;
   const slow = props.slow ?? false;
+  // The refined look draws an outlined button with a blue glyph instead of a solid blue block.
+  const refined = useThemeStyle() === ThemeStyle.Refined;
+  const glyph = refined ? COLORS.sky : '#fff';
   return (
     <Press3D
       label={slow ? 'Play slowly' : 'Play audio'}
       onPress={() => speakChinese(props.text, slow)}
-      bg={COLORS.sky}
-      edge={COLORS.skyEdge}
+      bg={refined ? UI.surface : COLORS.sky}
+      edge={refined ? UI.lineEdge : COLORS.skyEdge}
       radius={size / 3.5}
     >
       <View style={{ width: size, height: size - 4, alignItems: 'center', justifyContent: 'center' }}>
@@ -100,7 +127,7 @@ export function SpeakButton(props: { text: string; size?: number; slow?: boolean
           {slow ? (
             <Path
               d="M3 18h13a4 4 0 0 0 4-4V8.5a1.2 1.2 0 0 1 2.4 0M7.5 18a5 5 0 1 1 8.5-3.6M12.3 14.4a2 2 0 1 1-2.1-2"
-              stroke="#fff"
+              stroke={glyph}
               strokeWidth={2.2}
               fill="none"
               strokeLinecap="round"
@@ -108,10 +135,10 @@ export function SpeakButton(props: { text: string; size?: number; slow?: boolean
             />
           ) : (
             <>
-              <Path d="M3 9v6h4l5 4V5L7 9H3z" fill="#fff" />
+              <Path d="M3 9v6h4l5 4V5L7 9H3z" fill={glyph} />
               <Path
                 d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"
-                stroke="#fff"
+                stroke={glyph}
                 strokeWidth={2.2}
                 fill="none"
                 strokeLinecap="round"
@@ -235,7 +262,7 @@ const styles = StyleSheet.create({
   buttonSlot: { alignSelf: 'stretch' },
   button: { height: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
   buttonText: { fontSize: 17, fontWeight: '900', letterSpacing: 0.8, textTransform: 'uppercase' },
-  press3d: { borderWidth: 2, overflow: 'hidden' },
+  press3d: { overflow: 'hidden' },
   sentence: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   flexShrink: { flexShrink: 1 },
   pinyin: { color: UI.muted, fontSize: 15, fontWeight: '700' },

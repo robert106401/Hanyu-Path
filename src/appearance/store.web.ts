@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
-import { cssVar, UiToken, type UiPalette } from '../theme';
-import { ThemeId, THEMES, type Theme } from './themes';
+import { cssVar, UiToken, type ThemeStyle, type UiPalette } from '../theme';
+import { DEFAULT_THEME, ThemeId, THEMES, type Theme } from './themes';
 
 const KEY = 'hanyu.theme';
 const STYLE_ID = 'hanyu-theme';
@@ -14,9 +14,9 @@ const isThemeId = (value: string | null): value is ThemeId =>
 const readSaved = (): ThemeId => {
   try {
     const saved = localStorage.getItem(KEY);
-    return isThemeId(saved) ? saved : ThemeId.Classic;
+    return isThemeId(saved) ? saved : DEFAULT_THEME;
   } catch {
-    return ThemeId.Classic;
+    return DEFAULT_THEME;
   }
 };
 
@@ -41,7 +41,7 @@ const css = (id: ThemeId): string => {
   const tints = (theme.levelTints ?? []).map((tint, i) => `--hp-level-tint-${i + 1}:${tint};`).join('');
   const vars = Object.values(UiToken).map((token) => `${cssVar(token)}:${palette[token]};`).join('') + tints;
   return (
-    `:root{${vars}--hp-blur:${blur};color-scheme:${theme.dark ? 'dark' : 'light'};}` +
+    `:root{${vars}--hp-blur:${blur};--hp-font:${theme.font};color-scheme:${theme.dark ? 'dark' : 'light'};}` +
     `html,body{background:${theme.backdrop};}` +
     `#root{background:transparent;}`
   );
@@ -88,4 +88,9 @@ export function useThemeId(): ThemeId {
  */
 export function useUiPalette(): UiPalette {
   return THEMES[useThemeId()].palette;
+}
+
+/** useThemeStyle returns how the current look draws shapes, type and the mascot. */
+export function useThemeStyle(): ThemeStyle {
+  return THEMES[useThemeId()].style;
 }
