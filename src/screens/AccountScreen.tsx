@@ -6,7 +6,8 @@ import { at, errorText, type AccountStringKey } from '../account/strings';
 import { ThemePicker } from '../appearance/ThemePicker';
 import { Panda } from '../components/characters';
 import { Text } from '../components/Text';
-import { AchievementsPanel } from '../celebration/AchievementsPanel';
+import { StatsRow, TrophyRoom } from '../celebration/AchievementsPanel';
+import { LevelBar } from '../celebration/LevelBar';
 import { Button, ButtonTone, Press3D } from '../components/ui';
 import type { Locale } from '../content/types';
 import type { Progress } from '../state/progress';
@@ -21,11 +22,16 @@ export function AccountScreen(props: { progress: Progress }) {
   const locale = props.progress.locale;
   const signedIn = account.status === AccountStatus.SignedIn;
   return (
-    <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
-      {signedIn && <ProfileHeader user={account.user} sync={account.sync} locale={locale} />}
+    <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
+      <ProfileHero
+        user={signedIn ? account.user : null}
+        sync={signedIn ? account.sync : null}
+        xp={props.progress.xp}
+        locale={locale}
+      />
+      <StatsRow progress={props.progress} />
       <ThemePicker locale={locale} />
-      <AchievementsPanel progress={props.progress} />
-      <View style={styles.divider} />
+      <TrophyRoom progress={props.progress} />
       {signedIn && <ProfileActions locale={locale} />}
       {account.status === AccountStatus.Guest && <AuthForm locale={locale} />}
       {account.status === AccountStatus.Loading && (
@@ -81,13 +87,10 @@ function AuthForm(props: { locale: Locale }) {
   const ready = email.includes('@') && (form.mode === FormMode.Reset || password.length > 0);
 
   return (
-    <View style={styles.section}>
-      <View style={styles.hero}>
-        <Panda size={84} mood={form.mode === FormMode.SignIn ? 'cheer' : 'happy'} />
-        <View style={styles.heroText}>
-          <Text style={styles.title}>{at(locale, heading.title)}</Text>
-          <Text style={styles.hint}>{at(locale, heading.hint)}</Text>
-        </View>
+    <View style={styles.card}>
+      <View style={styles.heroText}>
+        <Text style={styles.title}>{at(locale, heading.title)}</Text>
+        <Text style={styles.hint}>{at(locale, heading.hint)}</Text>
       </View>
 
       {form.mode !== FormMode.Reset && accounts.googleAvailable && (
@@ -171,30 +174,47 @@ const SYNC_LOOK: Record<SyncState, { key: AccountStringKey; bg: string; ink: str
   offline: { key: 'offline', bg: UI.goldSoft, ink: COLORS.goldEdge },
 };
 
-function ProfileHeader(props: { user: AccountUser; sync: SyncState; locale: Locale }) {
-  const { locale } = props;
-  const name = props.user.name ?? props.user.email?.split('@')[0] ?? at(locale, 'learner');
-  const look = SYNC_LOOK[props.sync];
+/**
+ * ProfileHero tops the Me tab: a coloured banner, the learner's avatar (the panda
+ * for guests), name, sync state and the bar toward their next level.
+ */
+function ProfileHero(props: { user: AccountUser | null; sync: SyncState | null; xp: number; locale: Locale }) {
+  const { locale, user, sync } = props;
+  const name = user?.name ?? user?.email?.split('@')[0] ?? at(locale, 'learner');
+  const look = sync ? SYNC_LOOK[sync] : null;
   return (
-    <View style={styles.profile}>
-      <View style={styles.avatar}>
-        <Text style={styles.avatarText}>{name.slice(0, 1).toUpperCase()}</Text>
+    <View style={styles.hero}>
+      <View style={styles.banner}>
+        <View style={[styles.bubble, styles.bubbleBig]} />
+        <View style={[styles.bubble, styles.bubbleSmall]} />
+        <Text style={styles.bannerGlyph}>学</Text>
       </View>
-      <View style={styles.heroText}>
-        <Text style={styles.title} numberOfLines={1}>
-          {name}
-        </Text>
-        {props.user.email && (
-          <Text style={styles.muted} numberOfLines={1}>
-            {props.user.email}
-          </Text>
-        )}
-        <View style={[styles.sync, { backgroundColor: look.bg }]}>
-          <Text style={[styles.syncText, { color: look.ink }]}>
-            {props.sync === SyncState.Synced ? '✓ ' : ''}
-            {at(locale, look.key)}
-          </Text>
+      <View style={styles.heroBody}>
+        <View style={styles.avatar}>
+          {user ? <Text style={styles.avatarText}>{name.slice(0, 1).toUpperCase()}</Text> : <Panda size={62} mood="happy" />}
         </View>
+        <View style={[styles.heroText, styles.heroNames]}>
+          <Text style={styles.title} numberOfLines={1}>
+            {name}
+          </Text>
+          {user?.email && (
+            <Text style={styles.muted} numberOfLines={1}>
+              {user.email}
+            </Text>
+          )}
+          {look && sync && (
+            <View style={[styles.sync, { backgroundColor: look.bg }]}>
+              <Text style={[styles.syncText, { color: look.ink }]}>
+                {sync === SyncState.Synced ? '✓ ' : ''}
+                {at(locale, look.key)}
+              </Text>
+            </View>
+          )}
+          {!user && <Text style={styles.muted}>{at(locale, 'saveTitle')}</Text>}
+        </View>
+      </View>
+      <View style={styles.heroLevel}>
+        <LevelBar xp={props.xp} locale={locale} />
       </View>
     </View>
   );
@@ -212,7 +232,7 @@ function ProfileActions(props: { locale: Locale }) {
   };
 
   return (
-    <View style={styles.section}>
+    <View style={styles.card}>
       <Button label={at(locale, 'signOut')} tone={ButtonTone.Quiet} onPress={() => void accounts.signOut(locale)} />
 
       {confirmDelete ? (
@@ -248,15 +268,38 @@ function GoogleMark() {
 const styles = StyleSheet.create({
   center: { alignItems: 'center', justifyContent: 'center', gap: 12, paddingVertical: 24 },
   section: { gap: 12 },
-  form: { padding: 20, gap: 12, maxWidth: 480, width: '100%', alignSelf: 'center' },
-  hero: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 4 },
-  heroText: { flex: 1, gap: 4 },
+  page: { padding: 16, paddingBottom: 28, gap: 14, maxWidth: 480, width: '100%', alignSelf: 'center' },
+  card: {
+    gap: 12,
+    padding: 16,
+    borderRadius: 22,
+    borderWidth: 2,
+    borderBottomWidth: 4,
+    borderColor: UI.line,
+    backgroundColor: UI.surface,
+  },
+  hero: {
+    borderRadius: 24,
+    borderWidth: 2,
+    borderBottomWidth: 4,
+    borderColor: UI.line,
+    backgroundColor: UI.surface,
+    overflow: 'hidden',
+  },
+  banner: { height: 76, backgroundColor: UI.primary, overflow: 'hidden' },
+  bubble: { position: 'absolute', borderRadius: 999, backgroundColor: 'rgba(255,255,255,.14)' },
+  bubbleBig: { width: 150, height: 150, right: -30, top: -70 },
+  bubbleSmall: { width: 70, height: 70, left: 40, top: 30 },
+  bannerGlyph: { position: 'absolute', right: 22, top: 6, fontSize: 52, fontWeight: '900', color: 'rgba(255,255,255,.22)' },
+  heroBody: { flexDirection: 'row', alignItems: 'flex-start', gap: 14, paddingHorizontal: 16, marginTop: -40 },
+  heroLevel: { padding: 16, paddingTop: 12 },
+  heroText: { flex: 1, gap: 3 },
+  heroNames: { marginTop: 44 },
   title: { fontSize: 22, fontWeight: '900' },
   hint: { fontSize: 14, lineHeight: 19, color: UI.muted, fontWeight: '600' },
   muted: { fontSize: 14, color: UI.muted, fontWeight: '600' },
   google: { height: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
   googleText: { fontSize: 16, fontWeight: '800' },
-  divider: { height: 2, backgroundColor: UI.line, marginVertical: 8 },
   orRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   rule: { flex: 1, height: 2, backgroundColor: UI.line },
   or: { fontSize: 13, fontWeight: '800', color: UI.muted, textTransform: 'uppercase' },
@@ -265,7 +308,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: UI.line,
     borderRadius: 14,
-    backgroundColor: '#F7F4EF',
+    backgroundColor: UI.bg,
     paddingHorizontal: 14,
     fontSize: 16,
     fontWeight: '600',
@@ -277,18 +320,17 @@ const styles = StyleSheet.create({
   noticeBad: { color: COLORS.badEdge, backgroundColor: UI.badSoft },
   links: { alignItems: 'center', gap: 12, paddingTop: 4 },
   link: { fontSize: 15, fontWeight: '800', color: COLORS.sky },
-  profile: { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 4 },
   avatar: {
-    width: 76,
-    height: 76,
-    borderRadius: 38,
-    backgroundColor: UI.primary,
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    backgroundColor: COLORS.gold,
     borderWidth: 4,
-    borderColor: UI.primarySoft,
+    borderColor: UI.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarText: { fontSize: 34, fontWeight: '900', color: '#fff' },
+  avatarText: { fontSize: 34, fontWeight: '900', color: '#6B4300' },
   sync: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, marginTop: 2 },
   syncText: { fontSize: 12, fontWeight: '800' },
   danger: { gap: 10, padding: 14, borderRadius: 16, backgroundColor: UI.badSoft },

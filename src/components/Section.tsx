@@ -1,0 +1,32 @@
+import type { ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { UI } from '../theme';
+import { Text } from './Text';
+
+/** Section is a titled card, as used to group the Me tab into tidy blocks. */
+export function Section(props: { title: string; count?: string; children: ReactNode }) {
+  return (
+    <View style={styles.section}>
+      <View style={styles.sectionHead}>
+        <Text style={styles.sectionTitle}>{props.title}</Text>
+        {props.count && <Text style={styles.sectionCount}>{props.count}</Text>}
+      </View>
+      {props.children}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  section: {
+    gap: 12,
+    padding: 16,
+    borderRadius: 22,
+    borderWidth: 2,
+    borderBottomWidth: 4,
+    borderColor: UI.line,
+    backgroundColor: UI.surface,
+  },
+  sectionHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
+  sectionTitle: { fontSize: 18, fontWeight: '900' },
+  sectionCount: { fontSize: 14, fontWeight: '800', color: UI.muted },
+});
