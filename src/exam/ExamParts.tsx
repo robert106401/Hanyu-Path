@@ -205,13 +205,15 @@ function QuestionRow(props: PartProps & { q: Question }) {
         </View>
       )}
       {mark && (
-        <Text style={[styles.mark, { color: mark === 'good' ? COLORS.jade : COLORS.bad }]}>{mark === 'good' ? '✓' : '✗'}</Text>
+        <View style={[styles.markBadge, { backgroundColor: mark === 'good' ? COLORS.jade : COLORS.bad }]}>
+          <Text style={styles.markText}>{mark === 'good' ? '✓' : '✗'}</Text>
+        </View>
       )}
     </View>
   );
 
   return (
-    <View style={[styles.question, example && styles.exampleBox, mark === 'bad' && styles.wrongBox]}>
+    <View style={[styles.question, example && styles.exampleBox, mark === 'good' && styles.rightBox, mark === 'bad' && styles.wrongBox]}>
       {head}
       <Prompt {...props} />
       <Answer
@@ -224,7 +226,7 @@ function QuestionRow(props: PartProps & { q: Question }) {
         locale={props.locale}
         ruby={props.ruby}
       />
-      {(mark === 'bad' || (mode === PartMode.Review && (q.expected.kind === 'sentence' || q.expected.kind === 'essay'))) && (
+      {mode === PartMode.Review && !example && q.expected.kind !== 'choice' && (mark === 'bad' || q.expected.kind === 'sentence' || q.expected.kind === 'essay') && (
         <Key q={q} part={part} locale={props.locale} />
       )}
     </View>
@@ -416,6 +418,12 @@ function Answer(props: {
   ruby: boolean;
 }) {
   const { part, q } = props;
+  const toneOf = (i: number): ChoiceTone => {
+    const picked = props.response === i;
+    if (props.mode !== PartMode.Review || q.expected.kind !== 'choice') return picked ? ChoiceTone.Picked : ChoiceTone.Idle;
+    if (i === q.expected.index) return ChoiceTone.Right;
+    return picked ? ChoiceTone.Wrong : ChoiceTone.Dim;
+  };
   if (part.kind === PartKind.WriteSentence)
     return (
       <TextInput
@@ -458,8 +466,8 @@ function Answer(props: {
     return (
       <View style={styles.letters}>
         {LETTERS.slice(0, count).map((letter, i) => (
-          <Choice key={letter} on={props.response === i} locked={props.locked} onPress={() => props.onAnswer(i)}>
-            <Text style={[styles.letterChoice, props.response === i && { color: '#fff' }]}>{letter}</Text>
+          <Choice key={letter} tone={toneOf(i)} locked={props.locked} onPress={() => props.onAnswer(i)}>
+            <Text style={[styles.letterChoice, isInverse(toneOf(i)) && { color: '#fff' }]}>{letter}</Text>
           </Choice>
         ))}
       </View>
@@ -483,8 +491,8 @@ function Answer(props: {
     return (
       <View style={styles.letters}>
         {LETTERS.slice(0, count).map((letter, i) => (
-          <Choice key={letter} on={props.response === i} locked={props.locked} onPress={() => props.onAnswer(i)} fill>
-            <Text style={[styles.letterChoice, props.response === i && { color: '#fff' }]}>{letter}</Text>
+          <Choice key={letter} tone={toneOf(i)} locked={props.locked} onPress={() => props.onAnswer(i)} fill>
+            <Text style={[styles.letterChoice, isInverse(toneOf(i)) && { color: '#fff' }]}>{letter}</Text>
           </Choice>
         ))}
       </View>
@@ -495,9 +503,9 @@ function Answer(props: {
     return (
       <View style={styles.picks}>
         {it.options.map((word, i) => (
-          <Choice key={i} on={props.response === i} locked={props.locked} onPress={() => props.onAnswer(i)} fill>
+          <Choice key={i} tone={toneOf(i)} locked={props.locked} onPress={() => props.onAnswer(i)} fill>
             <WordPicture word={word} width={88} />
-            <Text style={[styles.letter, props.response === i && { color: '#fff' }]}>{LETTERS[i]}</Text>
+            <Text style={[styles.letter, isInverse(toneOf(i)) && { color: '#fff' }]}>{LETTERS[i]}</Text>
           </Choice>
         ))}
       </View>
@@ -507,10 +515,10 @@ function Answer(props: {
   return (
     <View style={styles.textPicks}>
       {options.map((line, i) => (
-        <Choice key={i} on={props.response === i} locked={props.locked} onPress={() => props.onAnswer(i)} wide>
+        <Choice key={i} tone={toneOf(i)} locked={props.locked} onPress={() => props.onAnswer(i)} wide>
           <View style={styles.textPick}>
-            <Text style={[styles.letter, props.response === i && { color: '#fff' }]}>{LETTERS[i]}</Text>
-            <RubyLine line={line} size={18} inverse={props.response === i} ruby={props.ruby} />
+            <Text style={[styles.letter, isInverse(toneOf(i)) && { color: '#fff' }]}>{LETTERS[i]}</Text>
+            <RubyLine line={line} size={18} inverse={isInverse(toneOf(i))} ruby={props.ruby} />
           </View>
         </Choice>
       ))}
@@ -531,17 +539,42 @@ function pickOptions(part: Part, q: Question): readonly Line[] {
   }
 }
 
+/**
+ * ChoiceTone is how an option is painted: picked while answering, or, in
+ * review, the right answer in green, the learner's wrong pick in red and the
+ * rest faded so the two stand out at a glance.
+ */
+const ChoiceTone = { Idle: 'idle', Picked: 'picked', Right: 'right', Wrong: 'wrong', Dim: 'dim' } as const;
+type ChoiceTone = (typeof ChoiceTone)[keyof typeof ChoiceTone];
+
+/** isInverse tells whether an option's text sits on a filled colour and must turn white. */
+const isInverse = (tone: ChoiceTone) => tone === ChoiceTone.Picked || tone === ChoiceTone.Right || tone === ChoiceTone.Wrong;
+
+const TONE_STYLE = {
+  [ChoiceTone.Idle]: null,
+  [ChoiceTone.Picked]: { backgroundColor: COLORS.sky, borderColor: COLORS.skyEdge },
+  [ChoiceTone.Right]: { backgroundColor: COLORS.jade, borderColor: COLORS.jadeEdge, borderWidth: 3 },
+  [ChoiceTone.Wrong]: { backgroundColor: COLORS.bad, borderColor: COLORS.badEdge, borderWidth: 3 },
+  [ChoiceTone.Dim]: { opacity: 0.45 },
+} as const;
+
 /** Choice is one selectable answer; the picked one fills sky blue like the app's other exercises. */
-function Choice(props: { on: boolean; locked: boolean; onPress: () => void; children: ReactNode; wide?: boolean; fill?: boolean }) {
+function Choice(props: { tone: ChoiceTone; locked: boolean; onPress: () => void; children: ReactNode; wide?: boolean; fill?: boolean }) {
+  const corner = props.tone === ChoiceTone.Right ? '✓' : props.tone === ChoiceTone.Wrong ? '✗' : null;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ selected: props.on }}
+      accessibilityState={{ selected: props.tone !== ChoiceTone.Idle && props.tone !== ChoiceTone.Dim }}
       disabled={props.locked}
       onPress={props.onPress}
-      style={[styles.choice, props.wide && styles.choiceWide, props.fill && styles.choiceFill, props.on && styles.choiceOn]}
+      style={[styles.choice, props.wide && styles.choiceWide, props.fill && styles.choiceFill, TONE_STYLE[props.tone]]}
     >
       {props.children}
+      {corner && (
+        <View style={[styles.corner, { borderColor: props.tone === ChoiceTone.Right ? COLORS.jadeEdge : COLORS.badEdge }]}>
+          <Text style={[styles.cornerText, { color: props.tone === ChoiceTone.Right ? COLORS.jadeEdge : COLORS.badEdge }]}>{corner}</Text>
+        </View>
+      )}
     </Pressable>
   );
 }
@@ -585,7 +618,22 @@ const styles = StyleSheet.create({
   qHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   qBadge: { minWidth: 30, height: 30, borderRadius: 15, backgroundColor: COLORS.ink, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
   qNo: { fontWeight: '900', fontSize: 14, color: '#fff' },
-  mark: { fontWeight: '900', fontSize: 18 },
+  rightBox: { borderColor: COLORS.jade },
+  markBadge: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+  markText: { color: '#fff', fontWeight: '900', fontSize: 17, lineHeight: 20 },
+  corner: {
+    position: 'absolute',
+    top: -9,
+    right: -9,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 2,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  cornerText: { fontWeight: '900', fontSize: 14, lineHeight: 16 },
   exampleChip: { backgroundColor: COLORS.gold, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 },
   exampleText: { color: '#fff', fontWeight: '900', fontSize: 12 },
   readBlock: { gap: 6 },
@@ -625,7 +673,6 @@ const styles = StyleSheet.create({
   },
   choiceWide: { paddingHorizontal: 8, paddingVertical: 6, alignItems: 'flex-start' },
   choiceFill: { flex: 1, paddingVertical: 6 },
-  choiceOn: { backgroundColor: COLORS.sky, borderColor: COLORS.skyEdge },
   input: {
     borderWidth: 2,
     borderColor: COLORS.lineEdge,
