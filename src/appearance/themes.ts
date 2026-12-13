@@ -222,7 +222,13 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
 /** APPEARANCE_STRINGS is the copy of the theme picker. */
 export const APPEARANCE_STRINGS = {
   title: { en: 'Appearance', id: 'Tampilan' },
+  style: { en: 'Style', id: 'Gaya' },
+  standardHint: { en: 'Clean and calm, for everyone', id: 'Rapi dan tenang, untuk semua' },
+  kidsHint: { en: 'Bright, with the panda', id: 'Ceria, bersama panda' },
+  colours: { en: 'More colours', id: 'Warna lain' },
   homeLayout: { en: 'Home screen', id: 'Layar beranda' },
   map: { en: 'Trail map', id: 'Peta jalur' },
+  mapHint: { en: 'Game-style winding path', id: 'Jalur berliku ala gim' },
   list: { en: 'Course outline', id: 'Daftar materi' },
+  listHint: { en: 'Lessons and words at a glance', id: 'Pelajaran dan kata sekilas' },
 } as const satisfies Record<string, Gloss>;
