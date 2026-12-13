@@ -93,6 +93,8 @@ class FirebaseAccounts implements AccountService {
 
   snapshot = () => this.state;
 
+  prefetch = () => undefined;
+
   private set(next: AccountSnapshot) {
     this.state = next;
     this.listeners.forEach((l) => l());

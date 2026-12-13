@@ -182,7 +182,11 @@ function Main() {
         mistakes={Object.keys(progress.mistakes).length}
         due={due}
         showMe={session.account.status !== AccountStatus.Off}
-        onChange={(next) => setRoute({ screen: 'home', tab: next })}
+        onChange={(next) => {
+          // Fetch the sign-in code when Me opens, so Google's popup is not blocked for being slow.
+          if (next === Tab.Me) accounts.prefetch();
+          setRoute({ screen: 'home', tab: next });
+        }}
       />
     </View>
   );
