@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { Avatar } from '../components/characters';
+import { PinyinMode, useReading } from '../components/reading';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
-import { Button, HanziLine, Press3D, SceneHanzi, SentenceView, SpeakButton, useCardShape } from '../components/ui';
+import { Button, HanziLine, Press3D, RubyLine, SceneHanzi, SentenceView, SpeakButton, useCardShape } from '../components/ui';
 import type { WordId } from '../content/words';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import {
@@ -56,6 +57,9 @@ export function ChatExercise(
   },
 ) {
   const [reaction, setReaction] = useState<Sentence | null>(null);
+  const { pinyin } = useReading();
+  // Reply cards carry pinyin where the level shows it; the translation waits until the answer is graded.
+  const pinyinOf = (s: Sentence) => (pinyin === PinyinMode.Always ? sentencePinyin(s) : undefined);
   const keyOf = (o: ChatOption) => sentenceText(o.reply);
   const lines: ChatLine[] = [...props.history, { mine: false, sentence: props.prompt }];
   return (
@@ -74,13 +78,13 @@ export function ChatExercise(
         </View>
       }
       layout={ChoiceLayout.List}
-      choices={props.options.map((o) => ({ key: keyOf(o), main: keyOf(o), sub: o.reply.gloss[props.locale] }))}
+      choices={props.options.map((o) => ({ key: keyOf(o), main: keyOf(o), sub: pinyinOf(o.reply), sentence: o.reply, meaning: o.reply.gloss[props.locale] }))}
       answerKey={keyOf(props.options[props.answer])}
     />
   );
 }
 
-/** ChatBubble is one chat line: the other person's on the left with their avatar, the learner's on the right. */
+/** ChatBubble is one chat line: the other person's on the left, the learner's on the right, as in a messaging app. */
 function ChatBubble(props: { line: ChatLine; speaker: Character; faded?: boolean; puzzled?: boolean }) {
   const text = sentenceText(props.line.sentence);
   if (props.line.mine)
@@ -95,7 +99,6 @@ function ChatBubble(props: { line: ChatLine; speaker: Character; faded?: boolean
     );
   return (
     <View style={[styles.theirsRow, props.faded && styles.faded]}>
-      <Avatar who={props.speaker} size={40} />
       <View style={[styles.bubble, styles.theirs, props.puzzled && styles.puzzled]}>
         {!props.faded && <SpeakButton text={text} size={34} />}
         <View style={styles.flexShrink}>
@@ -174,6 +177,12 @@ const SKINS: Record<MaterialKind, Skin> = {
 export function SpotExercise(props: Graded & { locale: Locale; material: Material; question: Sentence; answer: number }) {
   const [picked, setPicked] = useState<number | null>(null);
   const skin = SKINS[props.material.kind];
+  // Badges share the widest badge's width, so every row's words start at the same edge.
+  const [badgeWidth, setBadgeWidth] = useState(0);
+  const { pinyin } = useReading();
+  // A side leads its row when it numbers the row; on skins with infoAtEnd, other sides go to the row's end.
+  const leads = (side?: string): side is string => !!side && (!skin.infoAtEnd || isRowNumber(side));
+  const badged = skin.badge && props.material.rows.some((r) => leads(r.side));
   const question = sentenceText(props.question);
   const toneOf = (i: number) => {
     if (props.graded && i === props.answer) return { bg: UI.goodSoft, edge: COLORS.jade };
@@ -216,12 +225,31 @@ export function SpotExercise(props: Graded & { locale: Locale; material: Materia
                 edge={tone.edge}
               >
                 <View style={styles.row}>
-                  {skin.badge && row.side && !(skin.infoAtEnd && !isRowNumber(row.side)) && <SideBadge side={row.side} />}
+                  {badged && (
+                    <View
+                      style={[styles.floor, { minWidth: badgeWidth }, !leads(row.side) && styles.floorBlank]}
+                      onLayout={(e) => {
+                        const w = e.nativeEvent.layout.width;
+                        setBadgeWidth((cur) => Math.max(cur, w));
+                      }}
+                    >
+                      {leads(row.side) && <Text style={styles.floorText}>{row.side}</Text>}
+                    </View>
+                  )}
                   <View style={styles.flexGrow}>
-                    <Text style={[styles.rowPinyin, light && styles.signPinyin]}>{sentencePinyin(row.words)}</Text>
-                    <Text style={[styles.rowHanzi, light && styles.signHanzi]}>
-                      <SceneHanzi sentence={row.words} />
-                    </Text>
+                    {pinyin === PinyinMode.Tap ? (
+                      <Text style={[styles.rowHanzi, light && styles.signHanzi]}>
+                        <SceneHanzi sentence={row.words} />
+                      </Text>
+                    ) : (
+                      <RubyLine
+                        sentence={row.words}
+                        size={20}
+                        weight="800"
+                        color={light ? '#fff' : undefined}
+                        pinyinColor={light ? '#B9C3D6' : undefined}
+                      />
+                    )}
                   </View>
                   {row.tag && <Tag tag={row.tag} />}
                   {skin.infoAtEnd && row.side && !isRowNumber(row.side) && <SideBadge side={row.side} />}
@@ -267,7 +295,7 @@ function Tag(props: { tag: MaterialTag }) {
   );
 }
 
-/** VoiceMessage draws a chat voice note: the speaker, a play button and a waveform; its words appear once answered. */
+/** VoiceMessage draws a chat voice note, left-aligned as in a messaging app: a play button and a waveform; its words appear once answered. */
 export function VoiceMessage(props: { speaker: Character; audio: Sentence; locale: Locale; reveal: boolean }) {
   const compact = useCompact();
   const text = sentenceText(props.audio);
@@ -275,7 +303,6 @@ export function VoiceMessage(props: { speaker: Character; audio: Sentence; local
   return (
     <View style={styles.voice}>
       <View style={styles.theirsRow}>
-        <Avatar who={props.speaker} size={compact ? 44 : 52} />
         <View style={[styles.bubble, styles.theirs, styles.voiceBubble]}>
           <SpeakButton text={text} size={compact ? 46 : 52} />
           <View style={styles.wave}>
@@ -492,8 +519,9 @@ const styles = StyleSheet.create({
   rowHanzi: { fontFamily: FONT.hanzi, fontSize: 20, lineHeight: 28, fontWeight: '800', color: UI.ink },
   signPinyin: { color: '#B9C3D6' },
   signHanzi: { color: '#fff' },
-  price: { fontSize: 17, fontWeight: '900', color: '#8A5A1F', minWidth: 44, textAlign: 'right' },
+  price: { fontSize: 17, fontWeight: '900', color: UI.muted, minWidth: 44, textAlign: 'right' },
   floor: { backgroundColor: COLORS.gold, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
+  floorBlank: { backgroundColor: 'transparent' },
   floorText: { fontSize: 15, fontWeight: '900', color: COLORS.ink },
   overhear: { gap: 14 },
   pa: { borderRadius: 18, backgroundColor: '#1F2A3C', overflow: 'hidden' },

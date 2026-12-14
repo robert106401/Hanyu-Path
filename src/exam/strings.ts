@@ -101,6 +101,8 @@ export const PART_HINTS: Record<PartKind, Gloss> = {
   [PartKind.WriteSentence]: { en: 'Look at the picture and write a sentence with the word.', id: 'Lihat gambar dan tulis kalimat dengan kata itu.' },
   [PartKind.Cloze]: { en: 'Choose the sentence that fills each numbered gap.', id: 'Pilih kalimat untuk mengisi tiap titik-titik bernomor.' },
   [PartKind.WriteEssay]: { en: 'Write a short essay on the topic.', id: 'Tulis karangan pendek sesuai topik.' },
+  [PartKind.ClozePick]: { en: 'Choose the word or sentence that fills each numbered gap.', id: 'Pilih kata atau kalimat untuk mengisi tiap titik-titik bernomor.' },
+  [PartKind.Order]: { en: 'Put the paragraphs in order: choose the one that comes at each number.', id: 'Urutkan paragraf: pilih paragraf yang tepat untuk tiap nomor.' },
 };
 
 /** LEVEL_NAMES gives each HSK level's name as printed on the paper: 一级, 二级 … */

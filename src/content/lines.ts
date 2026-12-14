@@ -1,11 +1,28 @@
 import { COURSE } from './course';
 import { LIFE_EAT_MENU } from './tracks/life-eat-menu';
 import { LIFE_GO_METRO } from './tracks/life-go-metro';
+import { LIFE_GO_TAXI } from './tracks/life-go-taxi';
+import { LIFE_GO_TRAIN } from './tracks/life-go-train';
+import { LIFE_GO_AIRPORT } from './tracks/life-go-airport';
 import { LIFE_STAY_HOTEL } from './tracks/life-stay-hotel';
+import { LIFE_STAY_REPAIR } from './tracks/life-stay-repair';
+import { LIFE_STAY_RENT } from './tracks/life-stay-rent';
+import { LIFE_STAY_NEIGHBOUR } from './tracks/life-stay-neighbour';
 import { LIFE_CARE_PHARMACY } from './tracks/life-care-pharmacy';
+import { LIFE_CARE_DOCTOR } from './tracks/life-care-doctor';
+import { LIFE_CARE_ALLERGY } from './tracks/life-care-allergy';
+import { LIFE_CARE_LABEL } from './tracks/life-care-label';
 import { LIFE_FRIENDS_ADD } from './tracks/life-friends-add';
+import { LIFE_SHOP_STORE } from './tracks/life-shop-store';
+import { LIFE_FRIENDS_VISIT } from './tracks/life-friends-visit';
+import { LIFE_FRIENDS_FESTIVAL } from './tracks/life-friends-festival';
+import { LIFE_FRIENDS_PHONE } from './tracks/life-friends-phone';
 import { LIFE_SHOP_SCAN } from './tracks/life-shop-scan';
+import { LIFE_SHOP_RETURN } from './tracks/life-shop-return';
+import { LIFE_SHOP_PARCEL } from './tracks/life-shop-parcel';
 import { LIFE_EAT_HALAL } from './tracks/life-eat-halal';
+import { LIFE_EAT_TEA } from './tracks/life-eat-tea';
+import { LIFE_EAT_DELIVERY } from './tracks/life-eat-delivery';
 import { WORK_FIRST_DAY } from './tracks/work-first-day';
 import { WORK_1F_TASKS } from './tracks/work-1f-tasks';
 import { WORK_1F_MEETING } from './tracks/work-1f-meeting';
@@ -121,8 +138,8 @@ export const LIFE: Line = {
       stops: [
         stop(LIFE_EAT_MENU.id, LIFE_EAT_MENU.title.en, LIFE_EAT_MENU.title.id, 1, LIFE_EAT_MENU),
         stop(LIFE_EAT_HALAL.id, LIFE_EAT_HALAL.title.en, LIFE_EAT_HALAL.title.id, 3, LIFE_EAT_HALAL),
-        stop('life-eat-tea', 'Milk tea, less sugar', 'Teh susu, kurang gula', 2),
-        stop('life-eat-delivery', 'Order a delivery', 'Pesan antar makanan', 3),
+        stop(LIFE_EAT_TEA.id, LIFE_EAT_TEA.title.en, LIFE_EAT_TEA.title.id, 3, LIFE_EAT_TEA),
+        stop(LIFE_EAT_DELIVERY.id, LIFE_EAT_DELIVERY.title.en, LIFE_EAT_DELIVERY.title.id, 4, LIFE_EAT_DELIVERY),
       ],
     },
     {
@@ -130,10 +147,10 @@ export const LIFE: Line = {
       name: { en: 'Go', id: 'Jalan' },
       icon: '🚇',
       stops: [
-        stop('life-go-taxi', 'Take a taxi', 'Naik taksi', 2),
+        stop(LIFE_GO_TAXI.id, LIFE_GO_TAXI.title.en, LIFE_GO_TAXI.title.id, 2, LIFE_GO_TAXI),
         stop(LIFE_GO_METRO.id, LIFE_GO_METRO.title.en, LIFE_GO_METRO.title.id, 3, LIFE_GO_METRO),
-        stop('life-go-train', 'Take the high-speed train', 'Naik kereta cepat', 3),
-        stop('life-go-airport', 'Arrive at the airport', 'Tiba di bandara', 3),
+        stop(LIFE_GO_TRAIN.id, LIFE_GO_TRAIN.title.en, LIFE_GO_TRAIN.title.id, 3, LIFE_GO_TRAIN),
+        stop(LIFE_GO_AIRPORT.id, LIFE_GO_AIRPORT.title.en, LIFE_GO_AIRPORT.title.id, 4, LIFE_GO_AIRPORT),
       ],
     },
     {
@@ -142,9 +159,9 @@ export const LIFE: Line = {
       icon: '🏨',
       stops: [
         stop(LIFE_STAY_HOTEL.id, LIFE_STAY_HOTEL.title.en, LIFE_STAY_HOTEL.title.id, 3, LIFE_STAY_HOTEL),
-        stop('life-stay-repair', 'Get something fixed', 'Minta perbaikan', 3),
-        stop('life-stay-rent', 'Rent a flat', 'Menyewa apartemen', 4),
-        stop('life-stay-neighbour', 'Get on with neighbours', 'Akrab dengan tetangga', 3),
+        stop(LIFE_STAY_REPAIR.id, LIFE_STAY_REPAIR.title.en, LIFE_STAY_REPAIR.title.id, LIFE_STAY_REPAIR.level, LIFE_STAY_REPAIR),
+        stop(LIFE_STAY_RENT.id, LIFE_STAY_RENT.title.en, LIFE_STAY_RENT.title.id, LIFE_STAY_RENT.level, LIFE_STAY_RENT),
+        stop(LIFE_STAY_NEIGHBOUR.id, LIFE_STAY_NEIGHBOUR.title.en, LIFE_STAY_NEIGHBOUR.title.id, LIFE_STAY_NEIGHBOUR.level, LIFE_STAY_NEIGHBOUR),
       ],
     },
     {
@@ -152,10 +169,10 @@ export const LIFE: Line = {
       name: { en: 'Shop', id: 'Belanja' },
       icon: '🛒',
       stops: [
-        stop('life-shop-store', 'At the convenience store', 'Di minimarket', 1),
+        stop(LIFE_SHOP_STORE.id, LIFE_SHOP_STORE.title.en, LIFE_SHOP_STORE.title.id, 1, LIFE_SHOP_STORE),
         stop(LIFE_SHOP_SCAN.id, LIFE_SHOP_SCAN.title.en, LIFE_SHOP_SCAN.title.id, 4, LIFE_SHOP_SCAN),
-        stop('life-shop-return', 'Return something', 'Mengembalikan barang', 3),
-        stop('life-shop-parcel', 'Send a parcel', 'Mengirim paket', 4),
+        stop(LIFE_SHOP_RETURN.id, LIFE_SHOP_RETURN.title.en, LIFE_SHOP_RETURN.title.id, 3, LIFE_SHOP_RETURN),
+        stop(LIFE_SHOP_PARCEL.id, LIFE_SHOP_PARCEL.title.en, LIFE_SHOP_PARCEL.title.id, 4, LIFE_SHOP_PARCEL),
       ],
     },
     {
@@ -164,9 +181,9 @@ export const LIFE: Line = {
       icon: '💊',
       stops: [
         stop(LIFE_CARE_PHARMACY.id, LIFE_CARE_PHARMACY.title.en, LIFE_CARE_PHARMACY.title.id, 3, LIFE_CARE_PHARMACY),
-        stop('life-care-doctor', 'See a doctor', 'Ke dokter', 3),
-        stop('life-care-allergy', 'Allergies and first aid', 'Alergi dan P3K', 3),
-        stop('life-care-label', 'Read a medicine box', 'Membaca kemasan obat', 4),
+        stop(LIFE_CARE_DOCTOR.id, LIFE_CARE_DOCTOR.title.en, LIFE_CARE_DOCTOR.title.id, LIFE_CARE_DOCTOR.level, LIFE_CARE_DOCTOR),
+        stop(LIFE_CARE_ALLERGY.id, LIFE_CARE_ALLERGY.title.en, LIFE_CARE_ALLERGY.title.id, LIFE_CARE_ALLERGY.level, LIFE_CARE_ALLERGY),
+        stop(LIFE_CARE_LABEL.id, LIFE_CARE_LABEL.title.en, LIFE_CARE_LABEL.title.id, LIFE_CARE_LABEL.level, LIFE_CARE_LABEL),
       ],
     },
     {
@@ -175,9 +192,9 @@ export const LIFE: Line = {
       icon: '☕',
       stops: [
         stop(LIFE_FRIENDS_ADD.id, LIFE_FRIENDS_ADD.title.en, LIFE_FRIENDS_ADD.title.id, 3, LIFE_FRIENDS_ADD),
-        stop('life-friends-visit', "Visit a friend's home", 'Bertamu ke rumah teman', 3),
-        stop('life-friends-festival', 'Festival greetings', 'Ucapan hari raya', 3),
-        stop('life-friends-phone', 'Lost your phone', 'Ponsel hilang', 3),
+        stop(LIFE_FRIENDS_VISIT.id, LIFE_FRIENDS_VISIT.title.en, LIFE_FRIENDS_VISIT.title.id, LIFE_FRIENDS_VISIT.level, LIFE_FRIENDS_VISIT),
+        stop(LIFE_FRIENDS_FESTIVAL.id, LIFE_FRIENDS_FESTIVAL.title.en, LIFE_FRIENDS_FESTIVAL.title.id, LIFE_FRIENDS_FESTIVAL.level, LIFE_FRIENDS_FESTIVAL),
+        stop(LIFE_FRIENDS_PHONE.id, LIFE_FRIENDS_PHONE.title.en, LIFE_FRIENDS_PHONE.title.id, LIFE_FRIENDS_PHONE.level, LIFE_FRIENDS_PHONE),
       ],
     },
   ],

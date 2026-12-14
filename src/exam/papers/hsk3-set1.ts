@@ -26,7 +26,7 @@ export const HSK3_SET1: ExamPaper = {
             {
               options: ['筷子', '宾馆', '礼物', '伞', '地图'],
               items: [
-                { prompt: { talk: '男：请问 ， 去 火车 站 怎么 走 ？ | 女：你 看 ， 地图 上 这儿 就 是 ， 往 前 走 五 分钟 。' }, answer: 4 },
+                { prompt: { talk: '男：请问 ， 去 火车 站 怎么 走 ？ | 女：你 看 地图 ， 在 这儿 ， 往 前 走 五 分钟 。' }, answer: 4 },
                 { prompt: { talk: '女：先生 ， 您 住 几 天 ？ | 男：住 三 天 ， 这 是 我 的 护照 。' }, answer: 1 },
                 { prompt: { talk: '男：外面 下雨 了 ， 你 带 伞 了 吗 ？ | 女：带 了 ， 在 我 的 书包 里 。' }, answer: 3 },
                 { prompt: { talk: '女：你 会 用 筷子 吗 ？ | 男：会 ， 我 在 中国 住 了 两 年 ， 早 就 习惯 了 。' }, answer: 0 },
@@ -156,7 +156,7 @@ export const HSK3_SET1: ExamPaper = {
               answer: 0,
             },
             {
-              prompt: { talk: '这 家 宾馆 环境 很 好 ， 离 火车 站 也 近 ， 就 是 房间 有点儿 小 。', question: '关于 这 家 宾馆 ， 可以 知道 什么 ？' },
+              prompt: { talk: '这 家 宾馆 环境 很 好 ， 离 火车 站 也 近 ， 只是 房间 有点儿 小 。', question: '关于 这 家 宾馆 ， 可以 知道 什么 ？' },
               options: ['房间 很 大', '离 火车 站 近', '环境 不 好'],
               answer: 1,
             },

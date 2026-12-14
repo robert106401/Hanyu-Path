@@ -72,6 +72,10 @@ export const Character = {
   Roommate: 'roommate',
   /** Professor is Professor Liu, Rizky's major-class teacher on the study line and later his supervisor. */
   Professor: 'professor',
+  /** Landlord is the owner who shows the learner a flat to rent on the life line. */
+  Landlord: 'landlord',
+  /** Neighbour is the learner's next-door neighbour in their building on the life line. */
+  Neighbour: 'neighbour',
 } as const;
 export type Character = (typeof Character)[keyof typeof Character];
 

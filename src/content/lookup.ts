@@ -1,6 +1,6 @@
 import { ALL_UNITS } from './lines';
 import { sentencePinyin, sentenceText } from './sentence';
-import { ExerciseKind as K, type Exercise, type Gloss, type Lesson, type Sentence } from './types';
+import { ExerciseKind as K, type Exercise, type Gloss, type HskLevel, type Lesson, type Sentence } from './types';
 import { getWord, type WordId } from './words';
 
 /** Answer is the correct answer of an exercise in a form the UI can show and read aloud. */
@@ -15,6 +15,11 @@ export const exerciseKey = (lessonId: string, index: number): string => `${lesso
 /** lessonItems turns a lesson into session items. */
 export const lessonItems = (lesson: Lesson): SessionItem[] =>
   lesson.exercises.map((exercise, i) => ({ key: exerciseKey(lesson.id, i), exercise }));
+
+const UNIT_LEVEL_OF_LESSON = new Map(ALL_UNITS.flatMap((u) => u.lessons.map((l) => [l.id, u.level] as const)));
+
+/** levelOfItem is the HSK level of the unit an exercise key comes from, HSK or life/work/study line alike; 1 when unknown. */
+export const levelOfItem = (key: string): HskLevel => UNIT_LEVEL_OF_LESSON.get(key.split('#')[0]) ?? 1;
 
 /** findItem looks an exercise key up in the course; it returns null when content has since changed. */
 export function findItem(key: string): { lesson: Lesson; item: SessionItem } | null {
