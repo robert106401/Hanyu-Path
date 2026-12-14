@@ -1,0 +1,47 @@
+import type { WordEntry } from '../types';
+
+/**
+ * HSK6_U40_WORDS are the 38 level-6 words of HSK 6 unit 40 (calligraphy and painting),
+ * as data/hsk6-units-2025.json assigns them. Levels follow the 2025 syllabus
+ * in data/hsk-levels-2025.json.
+ */
+export const HSK6_U40_WORDS = {
+  呈现: { hanzi: '呈现', pinyin: 'chéngxiàn', level: 6, gloss: { en: 'to present; to appear', id: 'menampilkan; tampak' } },
+  抽象: { hanzi: '抽象', pinyin: 'chōuxiàng', level: 6, gloss: { en: 'abstract', id: 'abstrak' } },
+  大师: { hanzi: '大师', pinyin: 'dàshī', level: 6, gloss: { en: 'master', id: 'maestro; ahli' } },
+  钢笔: { hanzi: '钢笔', pinyin: 'gāngbǐ', level: 6, gloss: { en: 'fountain pen', id: 'pena' } },
+  高超: { hanzi: '高超', pinyin: 'gāochāo', level: 6, gloss: { en: 'superb', id: 'sangat hebat' } },
+  横: { hanzi: '横', pinyin: 'héng', level: 6, gloss: { en: 'horizontal stroke; horizontal', id: 'goresan mendatar; mendatar' } },
+  绘画: { hanzi: '绘画', pinyin: 'huìhuà', level: 6, gloss: { en: 'painting; to paint', id: 'lukisan; melukis' } },
+  技艺: { hanzi: '技艺', pinyin: 'jìyì', level: 6, gloss: { en: 'skill; artistry', id: 'keterampilan; seni' } },
+  简化: { hanzi: '简化', pinyin: 'jiǎnhuà', level: 6, gloss: { en: 'to simplify', id: 'menyederhanakan' } },
+  精通: { hanzi: '精通', pinyin: 'jīngtōng', level: 6, gloss: { en: 'to master; to be proficient in', id: 'menguasai; mahir' } },
+  精致: { hanzi: '精致', pinyin: 'jīngzhì', level: 6, gloss: { en: 'exquisite', id: 'halus; indah' } },
+  兰花: { hanzi: '兰花', pinyin: 'lánhuā', level: 6, gloss: { en: 'orchid', id: 'anggrek' } },
+  梅花: { hanzi: '梅花', pinyin: 'méihuā', level: 6, gloss: { en: 'plum blossom', id: 'bunga plum' } },
+  描绘: { hanzi: '描绘', pinyin: 'miáohuì', level: 6, gloss: { en: 'to depict', id: 'melukiskan' } },
+  明亮: { hanzi: '明亮', pinyin: 'míngliàng', level: 6, gloss: { en: 'bright', id: 'terang' } },
+  模仿: { hanzi: '模仿', pinyin: 'mófǎng', level: 6, gloss: { en: 'to imitate', id: 'meniru' } },
+  内涵: { hanzi: '内涵', pinyin: 'nèihán', level: 6, gloss: { en: 'connotation; depth', id: 'makna; kedalaman' } },
+  柔软: { hanzi: '柔软', pinyin: 'róuruǎn', level: 6, gloss: { en: 'soft', id: 'lembut' } },
+  散发: { hanzi: '散发', pinyin: 'sànfā', level: 6, gloss: { en: 'to give off', id: 'memancarkan; menyebarkan' } },
+  审美: { hanzi: '审美', pinyin: 'shěnměi', level: 6, gloss: { en: 'aesthetic', id: 'estetika' } },
+  师父: { hanzi: '师父', pinyin: 'shīfu', level: 6, gloss: { en: 'master (teacher of a craft)', id: 'guru (keahlian)' } },
+  视觉: { hanzi: '视觉', pinyin: 'shìjué', level: 6, gloss: { en: 'sense of sight', id: 'penglihatan' } },
+  书画: { hanzi: '书画', pinyin: 'shūhuà', level: 6, gloss: { en: 'calligraphy and painting', id: 'kaligrafi dan lukisan' } },
+  书写: { hanzi: '书写', pinyin: 'shūxiě', level: 6, gloss: { en: 'to write', id: 'menulis' } },
+  竖: { hanzi: '竖', pinyin: 'shù', level: 6, gloss: { en: 'vertical stroke; vertical', id: 'goresan tegak; tegak' } },
+  听觉: { hanzi: '听觉', pinyin: 'tīngjué', level: 6, gloss: { en: 'sense of hearing', id: 'pendengaran' } },
+  图案: { hanzi: '图案', pinyin: 'tú\'àn', level: 6, gloss: { en: 'pattern; design', id: 'pola; motif' } },
+  徒弟: { hanzi: '徒弟', pinyin: 'túdì', level: 6, gloss: { en: 'apprentice', id: 'murid' } },
+  歪: { hanzi: '歪', pinyin: 'wāi', level: 6, gloss: { en: 'crooked', id: 'miring; bengkok' } },
+  弯曲: { hanzi: '弯曲', pinyin: 'wānqū', level: 6, gloss: { en: 'winding; curved', id: 'berkelok; melengkung' } },
+  细致: { hanzi: '细致', pinyin: 'xìzhì', level: 6, gloss: { en: 'careful; meticulous', id: 'teliti; cermat' } },
+  鲜明: { hanzi: '鲜明', pinyin: 'xiānmíng', level: 6, gloss: { en: 'clear-cut; distinct', id: 'jelas; mencolok' } },
+  鲜艳: { hanzi: '鲜艳', pinyin: 'xiānyàn', level: 6, gloss: { en: 'bright-coloured', id: 'cerah warnanya' } },
+  显: { hanzi: '显', pinyin: 'xiǎn', level: 6, gloss: { en: 'to appear; to show', id: 'tampak; menunjukkan' } },
+  形态: { hanzi: '形态', pinyin: 'xíngtài', level: 6, gloss: { en: 'form; shape', id: 'bentuk' } },
+  赞赏: { hanzi: '赞赏', pinyin: 'zànshǎng', level: 6, gloss: { en: 'to admire; to appreciate', id: 'mengagumi; menghargai' } },
+  造型: { hanzi: '造型', pinyin: 'zàoxíng', level: 6, gloss: { en: 'shape; design', id: 'bentuk; desain' } },
+  棕色: { hanzi: '棕色', pinyin: 'zōngsè', level: 6, gloss: { en: 'brown', id: 'cokelat' } },
+} as const satisfies Record<string, WordEntry>;

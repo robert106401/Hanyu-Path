@@ -1,0 +1,240 @@
+unit 6 22
+title Big builds | Proyek besar
+scene Rina writes about a new sea bridge and rail line that link two cities | Rina menulis tentang jembatan laut dan jalur kereta baru yang menghubungkan dua kota
+emblem 桥梁
+doc HSK6_UNIT22 is unit 22 of HSK 6: Rina writes an explanatory piece for her column about a
+doc new bridge across the sea and the high-speed rail line that runs over it, and rides the line
+doc with Li Ming. Uses 2025 levels 1–5 plus HSK 6 units 12–22 words only (units 1–11 words
+doc are not yet in the word list). The syllabus gives this unit no grammar point. All text is original.
+
+const BRIDGE | is Rina's explanatory piece about a new sea bridge, the unit's main reading text.
+ptitle A bridge across the sea | Jembatan di atas laut
+= 以前，从这座海边城市到对面的岛上，只能坐船，要走两个多小时。 | In the past, the only way from this seaside city to the island opposite was by boat, which took over two hours. | Dulu, dari kota pesisir ini ke pulau di seberang hanya bisa naik kapal, dan butuh lebih dari dua jam.
+= 遇到大风天气，船只不能出海，交通就会中断。 | In strong winds, ships couldn't go out to sea, and travel was cut off. | Saat angin kencang, kapal tidak bisa melaut, dan perjalanan pun terputus.
+= 十年前，城市开始规划一座连接两岸的大桥。 | Ten years ago the city began planning a bridge to link the two shores. | Sepuluh tahun lalu, kota ini mulai merencanakan jembatan yang menghubungkan kedua tepi.
+= 这个工地非常庞大，最多的时候有一万多名工人同时在海上工作。 | The construction site was huge; at its peak, over ten thousand workers were working on the sea at once. | Lokasi proyeknya sangat besar; pada puncaknya lebih dari sepuluh ribu pekerja bekerja di laut sekaligus.
+= 海底下有几百个很大的水泥块，它们支撑着整座桥。 | Hundreds of huge cement blocks under the seabed hold up the whole bridge. | Ratusan balok semen besar di dasar laut menopang seluruh jembatan.
+= 桥的每一部分先在岸上做好，再用大船送到海上，一块一块吊上去。 | Each section of the bridge was made on shore, carried out to sea by big ships and lifted into place piece by piece. | Setiap bagian jembatan dibuat dulu di darat, lalu dibawa ke laut dengan kapal besar dan diangkat satu per satu.
+= 桥上不但有汽车走的路面，中间还有一条高铁轨道。 | The bridge carries not only a road for cars but also a high-speed rail track down the middle. | Di atas jembatan tidak hanya ada jalan untuk mobil, tetapi juga rel kereta cepat di tengahnya.
+= 桥两头跟城市的地铁线和机场相连，乘客下了车就能换乘。 | Both ends connect to the city's subway lines and the airport, so passengers can change as soon as they get off. | Kedua ujungnya terhubung dengan jalur kereta bawah tanah dan bandara, jadi penumpang bisa langsung berganti kendaraan.
+= 去年，这座崭新的大桥正式通车了。 | Last year the brand-new bridge officially opened to traffic. | Tahun lalu jembatan baru gres ini resmi dibuka untuk lalu lintas.
+= 现在，高铁的时速超过三百公里，到对面只要二十分钟。 | Now the train runs at over three hundred kilometres an hour and reaches the other side in twenty minutes. | Sekarang kecepatan kereta lebih dari tiga ratus kilometer per jam, dan ke seberang hanya dua puluh menit.
+= 桥上还配备了一流的照明，晚上也能安全运行。 | The bridge is also equipped with first-class lighting, so it runs safely at night too. | Jembatan juga dilengkapi penerangan kelas satu, jadi tetap beroperasi dengan aman di malam hari.
+= 一座桥，把两座城市的生活连在了一起。 | One bridge has joined the lives of two cities together. | Satu jembatan telah menyatukan kehidupan dua kota.
+
+const RIDE | is Rina and Li Ming riding the new line, the unit's listening dialogue.
+ptitle On the new line | Di jalur baru
+= Li: 你看，窗外就是大海，我们已经在桥上了。 | Look, that's the sea outside the window. We're already on the bridge. | Lihat, di luar jendela itu laut. Kita sudah di atas jembatan.
+= Rina: 真快啊！上面写着现在的时速是三百二十公里。 | So fast! It says up there we're doing three hundred and twenty kilometres an hour. | Cepat sekali! Di atas tertulis kecepatannya sekarang tiga ratus dua puluh kilometer per jam.
+= Li: 以前我回老家，要先坐船，再坐汽车，常常要花大半天。 | When I used to go home, I had to take a boat and then a bus. It often took most of the day. | Dulu kalau pulang kampung, aku harus naik kapal dulu, lalu naik bus. Sering makan waktu hampir seharian.
+= Rina: 现在呢？ | And now? | Sekarang?
+= Li: 现在一个小时就到了，而且下了高铁就能换地铁。 | Now it takes an hour, and you can change to the subway as soon as you get off the train. | Sekarang satu jam sudah sampai, dan turun dari kereta cepat bisa langsung naik kereta bawah tanah.
+= Rina: 听说这条线以后还要跟机场对接。 | I heard this line will link up with the airport later. | Kudengar jalur ini nantinya juga akan tersambung dengan bandara.
+= Li: 对，机场那一段还在改造，明年就能通了。 | Yes, the airport section is still being rebuilt. It'll open next year. | Ya, bagian bandara masih direnovasi. Tahun depan sudah bisa dilewati.
+= Rina: 这么宏大的工作，真不容易。 | Such a grand undertaking. It can't have been easy. | Pekerjaan semegah ini, pasti tidak mudah.
+= Li: 是啊，我爸爸说，以前他们想也不敢想。 | True. My dad says in the old days they wouldn't even have dared dream of it. | Benar. Kata ayahku, dulu mereka bahkan tidak berani membayangkannya.
+
+const STATION | is the short story learners retell aloud.
+ptitle The new stadium | Stadion baru
+= 城市东边原来有一片旧工厂。 | There used to be some old factories on the east side of the city. | Dulu di sisi timur kota ada sekumpulan pabrik tua.
+= 前年，旧工厂被拆除了，那里成为了一块空地。 | Two years ago the factories were demolished, and the place became an empty lot. | Dua tahun lalu pabrik-pabrik itu dibongkar, dan tempat itu menjadi lahan kosong.
+= 城市规划在这里打造一个体育场馆。 | The city planned to build a sports stadium there. | Kota merencanakan membangun stadion olahraga di sana.
+= 工地上每天都很繁忙，工人们用水泥和木材一点一点地修。 | The site was busy every day, and the workers built it bit by bit with cement and timber. | Lokasi proyek sibuk setiap hari, dan para pekerja membangunnya sedikit demi sedikit dengan semen dan kayu.
+= 今年夏天，崭新的场馆终于打开了大门。 | This summer the brand-new stadium finally opened its doors. | Musim panas ini stadion baru gres itu akhirnya membuka pintunya.
+
+lesson Planning a big build | Merencanakan proyek besar
+teach 规划 工地 场地 空地 拆除 改造 打造 搭 吊 建筑物
+new 规划 | 城市要先做好规划，再开始修路。 | A city should plan first and then start building roads. | Kota harus membuat rencana dulu, baru mulai membangun jalan.
++ 城市规划 | city planning | perencanaan kota
+new 工地 | 工地上很危险，不能随便进去。 | Construction sites are dangerous; you can't just walk in. | Lokasi proyek berbahaya; tidak boleh sembarangan masuk.
+new 场地 | 我们需要一个比较大的场地。 | We need a fairly large site. | Kami butuh lokasi yang cukup luas.
+mean 场地 | 场地 工地 空地
+new 空地 | 楼后面有一块空地，孩子们常在那里玩。 | Behind the building there's an empty lot where the children often play. | Di belakang gedung ada lahan kosong tempat anak-anak sering bermain.
+listen 空地 | 空地 工地 场地
+new 拆除 | 这些旧房子明年就要拆除了。 | These old houses will be demolished next year. | Rumah-rumah tua ini akan dibongkar tahun depan.
+new 改造 | 这个老车站正在改造。 | This old station is being renovated. | Stasiun tua ini sedang direnovasi.
++ 改造车站 | renovate a station | merenovasi stasiun
+new 打造 | 他们想把这里打造成一个新的城市中心。 | They want to turn this place into a new city centre. | Mereka ingin menjadikan tempat ini pusat kota yang baru.
+listen 打造 | 打造 打扫 打算
+new 搭 | 工人们在空地上搭了几间小房子。 | The workers put up a few small huts on the empty lot. | Para pekerja mendirikan beberapa pondok kecil di lahan kosong.
+new 吊 | 工人们把很重的东西吊到了楼上。 | The workers lifted the heavy things up the building. | Para pekerja mengangkat barang-barang berat ke atas gedung.
+new 建筑物 | 这是城里最高的建筑物。 | This is the tallest building in town. | Ini bangunan tertinggi di kota.
+mean 建筑物 | 建筑物 场地 规划
+colloc 城市 规划 | 改造 车站 | 拆除 房子 | 工地 安全
+build 这些旧房子要拆除了。 | These old houses are going to be demolished. | Rumah-rumah tua ini akan dibongkar. | 打造 空地
+build 他们正在改造这个老车站。 | They are renovating this old station. | Mereka sedang merenovasi stasiun tua ini. | 规划 吊
+respond Friend | 楼旁边那块空地要做什么？ | What's the empty lot next to the building going to be used for? | Lahan kosong di samping gedung itu mau dibuat apa?
+- 我昨天买了一件衣服。 | I bought some clothes yesterday. | Kemarin aku membeli baju.
+* 听说要打造一个小公园。 | I hear they're going to make a small park. | Kudengar akan dibuat taman kecil.
+- 他是我的老师。 | He is my teacher. | Dia guruku.
+match 工地 拆除 搭 吊
+
+lesson Materials and structures | Bahan dan struktur
+teach 水泥 木材 桥梁 支撑 庞大 宏大 崭新 一流 配备 配套
+new 水泥 | 这条路是用水泥修的。 | This road is made of cement. | Jalan ini dibuat dari semen.
+new 木材 | 很多老房子是用木材做的。 | Many old houses are built of timber. | Banyak rumah tua dibangun dari kayu.
+mean 木材 | 木材 水泥 建筑物
+new 桥梁 | 这座城市有很多河，所以桥梁也很多。 | This city has many rivers, so it has many bridges too. | Kota ini punya banyak sungai, jadi jembatannya juga banyak.
+listen 桥梁 | 桥梁 漂亮 商量
+new 支撑 | 下面的几个水泥块支撑着整座楼。 | A few cement blocks underneath hold up the whole building. | Beberapa balok semen di bawahnya menopang seluruh gedung.
+new 庞大 | 这家公司非常庞大，有十万名职员。 | This company is huge, with a hundred thousand staff. | Perusahaan ini sangat besar, dengan seratus ribu pegawai.
+new 宏大 | 他们有一个宏大的计划。 | They have a grand plan. | Mereka punya rencana yang megah.
+contrast 庞大 宏大 | 庞大 describes size or number: something huge, often with a feeling of being heavy or hard to manage, as in 庞大的公司. 宏大 describes plans, ideas or scenes that are grand and inspiring, as in 宏大的计划. | 庞大 menggambarkan ukuran atau jumlah: sesuatu yang sangat besar, sering terasa berat atau sulit diatur, seperti 庞大的公司. 宏大 menggambarkan rencana, gagasan, atau pemandangan yang megah dan mengesankan, seperti 宏大的计划.
+> 这是一个宏大的城市计划。 | This is a grand plan for the city. | Ini rencana kota yang megah.
+new 崭新 | 他们搬进了一座崭新的大楼。 | They moved into a brand-new building. | Mereka pindah ke gedung baru gres.
+new 一流 | 这家医院有一流的医生。 | This hospital has first-class doctors. | Rumah sakit ini punya dokter kelas satu.
+listen 一流 | 一流 一律 一起
+new 配备 | 每辆车上都配备了电脑。 | Every vehicle is equipped with a computer. | Setiap kendaraan dilengkapi komputer.
+new 配套 | 新小区的配套很好，有学校，也有医院。 | The new estate has good facilities, with a school and a hospital. | Kompleks baru itu fasilitas pendukungnya bagus, ada sekolah dan rumah sakit.
++ 配套服务 | supporting services | layanan pendukung
+build 这座桥是用水泥修的。 | This bridge was built with cement. | Jembatan ini dibangun dengan semen. | 木材 支撑
+build 新医院配备了一流的医生。 | The new hospital is staffed with first-class doctors. | Rumah sakit baru dilengkapi dokter-dokter kelas satu. | 崭新 宏大
+respond Colleague | 新办公楼怎么样？ | How's the new office building? | Bagaimana gedung kantor yang baru?
+* 崭新的，配套也很好。 | It's brand-new, and the facilities are good too. | Baru gres, fasilitasnya juga bagus.
+- 我不认识他的妹妹。 | I don't know his younger sister. | Aku tidak kenal adik perempuannya.
+- 今天是星期三。 | Today is Wednesday. | Hari ini hari Rabu.
+match 水泥 桥梁 崭新 一流
+
+lesson Getting around | Bepergian
+teach 轨道 线 时速 运行 航空 繁忙 畅通 中断 封闭 通道
+new 轨道 | 火车在轨道上跑得又快又安全。 | The train runs fast and safely on the tracks. | Kereta melaju cepat dan aman di atas rel.
+new 线 | 坐地铁二号线就能到机场。 | Line 2 of the subway takes you to the airport. | Naik kereta bawah tanah jalur 2 bisa sampai ke bandara.
+new 时速 | 这种高铁的时速是三百五十公里。 | This kind of high-speed train runs at 350 kilometres an hour. | Kereta cepat jenis ini kecepatannya 350 kilometer per jam.
+listen 时速 | 时速 实在 适合
+new 运行 | 新的地铁线下个月开始运行。 | The new subway line starts running next month. | Jalur kereta bawah tanah yang baru mulai beroperasi bulan depan.
+new 航空 | 他在一家航空公司工作。 | He works for an airline. | Dia bekerja di sebuah maskapai penerbangan.
++ 航空公司 | airline | maskapai penerbangan
+new 繁忙 | 早上八点，这条路非常繁忙。 | At eight in the morning this road is extremely busy. | Pukul delapan pagi jalan ini sangat sibuk.
+mean 繁忙 | 繁忙 畅通 封闭
+new 畅通 | 新桥修好以后，交通畅通多了。 | Since the new bridge was finished, traffic flows much more freely. | Sejak jembatan baru selesai, lalu lintas jauh lebih lancar.
+listen 畅通 | 畅通 普通 通知
+new 中断 | 大雨让火车运行中断了两个小时。 | Heavy rain stopped the trains for two hours. | Hujan lebat membuat kereta berhenti beroperasi dua jam.
+new 封闭 | 这条路正在修，暂时封闭了。 | This road is being repaired and is closed for now. | Jalan ini sedang diperbaiki dan untuk sementara ditutup.
+new 通道 | 地铁站里有一条通道直接到商场。 | There's a passage in the subway station that leads straight to the mall. | Di stasiun ada lorong yang langsung menuju mal.
+contrast 中断 封闭 | 中断 means something that was going on stops in the middle, such as travel, a phone call or work. 封闭 means a place is closed off so people cannot get in or through, such as a road or an area. | 中断 berarti sesuatu yang sedang berlangsung berhenti di tengah jalan, seperti perjalanan, telepon, atau pekerjaan. 封闭 berarti suatu tempat ditutup sehingga orang tidak bisa masuk atau lewat, seperti jalan atau kawasan.
+> 下大雪的时候，高速公路封闭了。 | When it snowed heavily, the motorway was closed. | Saat salju lebat, jalan tol ditutup.
+build 这条地铁线下个月开始运行。 | This subway line starts running next month. | Jalur kereta bawah tanah ini mulai beroperasi bulan depan. | 轨道 繁忙
+build 新桥让交通畅通了很多。 | The new bridge has made traffic flow much more freely. | Jembatan baru membuat lalu lintas jauh lebih lancar. | 中断 通道
+respond Rina | 去机场坐哪条线最快？ | Which line is fastest to the airport? | Jalur mana yang paling cepat ke bandara?
+- 我很喜欢坐飞机。 | I really like flying. | Aku sangat suka naik pesawat.
+- 机场很大。 | The airport is big. | Bandaranya besar.
+* 坐二号线，三十分钟就到了。 | Take line 2, it's only thirty minutes. | Naik jalur 2, tiga puluh menit sudah sampai.
+match 轨道 航空 繁忙 通道
+
+lesson Pipes, power and venues | Pipa, listrik, dan gedung
+teach 管道 自来水 水库 照明 路面 场馆 对接 相连 落地
+new 管道 | 工人们在路下面换新的管道。 | The workers are replacing the pipes under the road. | Para pekerja mengganti pipa di bawah jalan.
+new 自来水 | 这个村子去年通了自来水。 | This village got tap water last year. | Desa ini mendapat air ledeng tahun lalu.
+mean 自来水 | 自来水 水库 管道
+new 水库 | 城市的自来水来自山里的水库。 | The city's tap water comes from a reservoir in the mountains. | Air ledeng kota berasal dari waduk di pegunungan.
+listen 水库 | 水库 水果 睡觉
+new 照明 | 晚上，路上的照明非常重要。 | At night, lighting on the roads is very important. | Di malam hari, penerangan jalan sangat penting.
+new 路面 | 下雨以后路面有很多水，开车要小心。 | After rain there is a lot of water on the road, so drive carefully. | Setelah hujan permukaan jalan banyak air, hati-hati menyetir.
+new 场馆 | 为了这次比赛，城市修了几个新场馆。 | The city built several new venues for this competition. | Kota membangun beberapa gedung olahraga baru untuk pertandingan ini.
+listen 场馆 | 场馆 长城 常常
+new 对接 | 这条新线要跟机场的线对接。 | This new line will link up with the airport line. | Jalur baru ini akan tersambung dengan jalur bandara.
+new 相连 | 两座城市由一座大桥相连。 | The two cities are connected by a big bridge. | Dua kota itu terhubung oleh sebuah jembatan besar.
+new 落地 | 这个计划已经从纸上落地了。 | This plan has gone from paper to reality. | Rencana ini sudah terwujud dari atas kertas menjadi kenyataan.
+contrast 对接 相连 | 对接 is an action: two parts are joined so they work together, as in 两条线对接. 相连 describes a state: two things are already connected, as in 两座城市相连. | 对接 adalah tindakan: dua bagian disambungkan agar bisa bekerja bersama, seperti 两条线对接. 相连 menggambarkan keadaan: dua hal sudah terhubung, seperti 两座城市相连.
+> 我们的房间跟客厅相连。 | Our room is connected to the living room. | Kamar kami terhubung dengan ruang tamu.
+build 城市的自来水来自这个水库。 | The city's tap water comes from this reservoir. | Air ledeng kota berasal dari waduk ini. | 管道 照明
+build 两座城市由一座大桥相连。 | The two cities are connected by a big bridge. | Dua kota itu terhubung oleh sebuah jembatan besar. | 对接 路面
+respond Li | 新场馆什么时候能用？ | When can the new venue be used? | Kapan gedung baru bisa dipakai?
+* 下个月就能用了，照明还在装。 | Next month. They're still putting in the lighting. | Bulan depan sudah bisa. Penerangannya masih dipasang.
+- 我住在场馆旁边的饭店。 | I'm staying at the hotel next to the venue. | Aku menginap di hotel di samping gedung itu.
+- 我不会游泳。 | I can't swim. | Aku tidak bisa berenang.
+match 管道 路面 场馆 落地
+
+lesson Reading: a bridge across the sea | Membaca: jembatan di atas laut
+study BRIDGE
+read BRIDGE 1/4 | 以前去对面的岛上有什么问题？ | What was the problem with getting to the island before? | Apa masalahnya dulu untuk ke pulau di seberang?
+- 船票太贵 | Boat tickets were too expensive | Tiket kapal terlalu mahal
+* 只能坐船，大风天交通会中断 | You could only go by boat, and strong winds cut travel off | Hanya bisa naik kapal, dan angin kencang memutus perjalanan
+- 岛上没有路 | There were no roads on the island | Di pulau tidak ada jalan
+- 船只太少 | There were too few ships | Kapalnya terlalu sedikit
+read BRIDGE 2/4 | 大桥的各个部分是怎么做的？ | How were the parts of the bridge built? | Bagaimana bagian-bagian jembatan dibangun?
+- 全部在海上做 | All on the sea | Semuanya dibuat di laut
+- 用木材搭起来 | Put together with timber | Dirakit dengan kayu
+* 先在岸上做好，再送到海上吊上去 | Made on shore, then carried out to sea and lifted into place | Dibuat di darat, lalu dibawa ke laut dan diangkat
+- 从别的国家买来 | Bought from another country | Dibeli dari negara lain
+read BRIDGE 3/4 | 桥上有什么？ | What is on the bridge? | Apa yang ada di atas jembatan?
+* 汽车走的路面和高铁轨道 | A road for cars and a high-speed rail track | Jalan untuk mobil dan rel kereta cepat
+- 只有汽车走的路 | Only a road for cars | Hanya jalan untuk mobil
+- 一个场馆 | A venue | Sebuah gedung olahraga
+- 一个水库 | A reservoir | Sebuah waduk
+read BRIDGE 4/4 | 根据文章，下面哪个是对的？ | According to the text, which is true? | Menurut teks itu, mana yang benar?
+- 大桥还在规划 | The bridge is still being planned | Jembatan masih direncanakan
+- 现在坐高铁到对面要两个小时 | The train now takes two hours to the other side | Kereta sekarang butuh dua jam ke seberang
+- 桥上晚上不能运行 | The bridge can't operate at night | Jembatan tidak bisa beroperasi malam hari
+* 桥两头跟地铁线和机场相连 | Both ends connect to subway lines and the airport | Kedua ujung terhubung dengan jalur kereta bawah tanah dan bandara
+cloze
+> 十年前，城市开始规划一座连接两岸的大桥。 | Ten years ago the city began planning a bridge to link the two shores. | Sepuluh tahun lalu kota mulai merencanakan jembatan yang menghubungkan kedua tepi.
+> 现在，这座崭新的大桥已经正式运行了。 | Now the brand-new bridge is officially in service. | Kini jembatan baru gres itu sudah resmi beroperasi.
+gap 0 规划 | 规划 拆除 改造 封闭
+gap 0 岸 | 岸 线 搭 吊
+gap 1 崭新 | 崭新 繁忙 庞大 畅通
+gap 1 运行 | 运行 落地 对接 支撑
+
+lesson Listening: on the new line | Mendengar: di jalur baru
+hear RIDE 1/3 | 现在高铁的时速是多少？ | How fast is the train going now? | Berapa kecepatan kereta sekarang?
+- 两百公里 | 200 km/h | 200 km/jam
+* 三百二十公里 | 320 km/h | 320 km/jam
+- 一百五十公里 | 150 km/h | 150 km/jam
+- 三百五十公里 | 350 km/h | 350 km/jam
+hear RIDE 2/3 | 以前李明回老家要多长时间？ | How long did it used to take Li Ming to get home? | Dulu berapa lama Li Ming pulang kampung?
+- 一个小时 | An hour | Satu jam
+- 二十分钟 | Twenty minutes | Dua puluh menit
+* 大半天 | Most of the day | Hampir seharian
+- 一个星期 | A week | Seminggu
+hear RIDE 3/3 | 机场那一段怎么样了？ | What about the airport section? | Bagaimana bagian bandara?
+- 已经通了 | It's already open | Sudah dibuka
+* 还在改造，明年能通 | It's being rebuilt and will open next year | Masih direnovasi, tahun depan bisa dibuka
+- 被拆除了 | It's been demolished | Sudah dibongkar
+- 不打算修了 | They won't build it | Tidak jadi dibangun
+order Put the bridge's story in order. | Urutkan kisah jembatan itu.
+> 以前去岛上只能坐船。 | In the past, you could only reach the island by boat. | Dulu ke pulau hanya bisa naik kapal.
+> 城市开始规划一座大桥。 | The city began planning a bridge. | Kota mulai merencanakan sebuah jembatan.
+> 一万多名工人在工地上工作。 | Over ten thousand workers worked on the site. | Lebih dari sepuluh ribu pekerja bekerja di lokasi proyek.
+> 崭新的大桥正式通车了。 | The brand-new bridge opened to traffic. | Jembatan baru gres resmi dibuka untuk lalu lintas.
+> 现在到对面只要二十分钟。 | Now it takes only twenty minutes to the other side. | Sekarang ke seberang hanya dua puluh menit.
+speak 一座桥，把两座城市的生活连在了一起。 | One bridge has joined the lives of two cities together. | Satu jembatan telah menyatukan kehidupan dua kota.
+
+lesson Writing: a change in my city | Menulis: perubahan di kotaku
+insert 1 3
+> 我家附近原来有一条很小的路。 | There used to be a very narrow road near my home. | Dulu di dekat rumahku ada jalan yang sangat sempit.
+> 每天早上，这条路都非常繁忙，常常堵车。 | Every morning the road was extremely busy and often jammed. | Setiap pagi jalan itu sangat sibuk dan sering macet.
+> 前年，城市开始改造这条路。 | Two years ago the city began rebuilding the road. | Dua tahun lalu kota mulai merombak jalan itu.
+> 修路的时候，路封闭了半年，大家都不太方便。 | While it was being rebuilt, the road was closed for half a year, which was inconvenient for everyone. | Selama diperbaiki, jalan ditutup setengah tahun, dan semua orang merasa kurang nyaman.
+> 现在路面大了，照明也好了。 | Now the road is wider and the lighting is better. | Sekarang jalannya lebih lebar dan penerangannya lebih baik.
+> 早上上班，交通畅通多了。 | Going to work in the morning, traffic flows much more freely. | Berangkat kerja pagi hari, lalu lintas jauh lebih lancar.
+x 我妹妹很喜欢吃苹果。 | My younger sister loves apples. | Adik perempuanku sangat suka apel.
+retell STATION | 拆除 空地 打造 繁忙 崭新
+compose 改造 8 | 我们学校的图书馆去年改造了一次。 | Our school library was renovated last year. | Perpustakaan sekolah kami direnovasi tahun lalu.
+essay 150 | Write about a building, road or bridge in your city that has changed: what it was like before, how it was built or rebuilt, and how it has changed people's lives. Write at least 150 characters. | Tulis tentang gedung, jalan, atau jembatan di kotamu yang sudah berubah: seperti apa dulu, bagaimana dibangun atau dirombak, dan bagaimana perubahan itu memengaruhi hidup orang. Tulis minimal 150 karakter. | 改造 畅通 崭新
+check I described what it was like before. | Aku menggambarkan keadaannya dulu.
+check I explained how it was built or rebuilt. | Aku menjelaskan bagaimana dibangun atau dirombak.
+check I said how it has changed people's lives. | Aku menyebutkan bagaimana perubahan itu memengaruhi hidup orang.
+check I used at least three words from this unit. | Aku memakai minimal tiga kata dari unit ini.
+> 我的城市有一个很老的火车站，已经用了五十多年了。 | My city has a very old railway station that has been in use for over fifty years. | Kotaku punya stasiun kereta yang sangat tua, sudah dipakai lebih dari lima puluh tahun.
+> 以前，车站里人很多，通道又小又不安全，坐车非常不方便。 | Before, the station was crowded and the passages were small and unsafe, so travelling was very inconvenient. | Dulu stasiun itu penuh sesak, lorongnya sempit dan tidak aman, sehingga naik kereta sangat tidak nyaman.
+> 三年前，城市决定改造这个老车站。 | Three years ago the city decided to rebuild the old station. | Tiga tahun lalu kota memutuskan merombak stasiun tua itu.
+> 工人们拆除了旧的建筑物，在原来的场地上修了一座崭新的大楼。 | The workers demolished the old buildings and put up a brand-new one on the same site. | Para pekerja membongkar bangunan lama dan mendirikan gedung baru gres di lokasi yang sama.
+> 现在，车站配备了一流的照明，还跟地铁线相连。 | Now the station has first-class lighting and connects to the subway lines. | Sekarang stasiun dilengkapi penerangan kelas satu dan terhubung dengan jalur kereta bawah tanah.
+> 下了火车就能坐地铁，交通畅通多了，附近的商店和饭馆也多了起来。 | You can take the subway as soon as you get off the train, travel is much smoother, and more shops and restaurants have opened nearby. | Turun dari kereta bisa langsung naik kereta bawah tanah, perjalanan jauh lebih lancar, dan toko serta restoran di sekitarnya makin banyak.
+> 每次回家，我都觉得这座城市越来越年轻了。 | Every time I go home, I feel the city is getting younger. | Setiap kali pulang, aku merasa kota ini semakin muda.
+
+lesson Review: big builds | Ulasan: proyek besar
+mean 场馆 | 场馆 场地 管道
+listen 轨道 | 轨道 知道 通道
+colloc 航空 公司 | 城市 规划 | 配套 服务 | 拆除 房子
+contrast 庞大 宏大 | 庞大 describes size or number: something huge, often with a feeling of being heavy or hard to manage, as in 庞大的公司. 宏大 describes plans, ideas or scenes that are grand and inspiring, as in 宏大的计划. | 庞大 menggambarkan ukuran atau jumlah: sesuatu yang sangat besar, sering terasa berat atau sulit diatur, seperti 庞大的公司. 宏大 menggambarkan rencana, gagasan, atau pemandangan yang megah dan mengesankan, seperti 宏大的计划.
+> 这个工地非常庞大。 | This construction site is huge. | Lokasi proyek ini sangat besar.
+compose 畅通 8 | 新路修好以后，交通畅通多了。 | Since the new road was finished, traffic flows much more freely. | Sejak jalan baru selesai, lalu lintas jauh lebih lancar.
+build 工人们把桥的一部分吊了上去。 | The workers lifted part of the bridge up. | Para pekerja mengangkat sebagian jembatan ke atas. | 搭 支撑
+respond Rina | 这条路为什么封闭了？ | Why is this road closed? | Mengapa jalan ini ditutup?
+- 因为我很饿。 | Because I'm hungry. | Karena aku lapar.
+- 因为今天是星期天。 | Because today is Sunday. | Karena hari ini hari Minggu.
+* 因为下面的管道正在改造。 | Because the pipes under it are being replaced. | Karena pipa di bawahnya sedang diganti.
+match 水泥 木材 自来水 照明
+listen 繁忙 | 繁忙 帮忙 放心
+match 时速 中断 相连 落地

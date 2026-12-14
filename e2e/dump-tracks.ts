@@ -20,6 +20,7 @@ function step(e: Exercise) {
     case 'group_reply': return { kind: 'build', tiles: tiles(e.reply.tokens) };
     case 'speak': return { kind: 'skipSpeak' };
     case 'match': return { kind: 'match', pairs: e.words.map((w) => [getWord(w).hanzi, getWord(w).gloss.en]) };
+    case 'order': return { kind: 'order', items: e.items.map(sentenceText) };
     case 'write': return { kind: 'unsupported' };
   }
 }
