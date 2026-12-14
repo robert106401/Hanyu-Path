@@ -93,11 +93,10 @@ for (const unit of COURSE) {
   for (const id of taught) {
     const word = getWord(id);
     const { level, proper } = word;
-    // A learning-line scene word (二维码, 助理…) is tagged with its line's level but belongs to a
-    // higher syllabus level, where the HSK unit that the plan assigns it to teaches it for real.
-    const scene = 'scene' in word;
     if (level > unit.level) fail(`${unit.id}: teaches ${id} (HSK ${level}) in an HSK ${unit.level} unit`);
-    if (!proper && !scene && level < unit.level)
+    // A life or work scene word (助理, 二维码…) that the syllabus places at this unit's level is new here too.
+    const sceneAtLevel = 'scene' in word && syllabusLevel(word.hanzi)?.level === unit.level;
+    if (!proper && level < unit.level && !sceneAtLevel)
       fail(`${unit.id}: teaches ${id} (HSK ${level}) again; lower-level words are not new words here`);
     if (unit.level <= 4 && !pictured.has(id)) fail(`${unit.id}: ${id} has no picture in src/components/scenes/`);
   }
