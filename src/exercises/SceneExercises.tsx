@@ -118,9 +118,17 @@ type Skin = {
   idle: { bg: string; edge: string };
   /** dark marks skins with light text on a dark ground. */
   dark: boolean;
-  /** badge draws the side text as a badge before the words (floors, line numbers); otherwise it is a price at the end. */
+  /** badge draws the side text as a badge (floors, line numbers); otherwise it is a price at the end. */
   badge: boolean;
+  /** infoAtEnd moves a badge that adds information (a time, a count) to the row's end; row numbers stay in front. */
+  infoAtEnd: boolean;
 };
+
+/**
+ * isRowNumber tells a side that numbers the row (1, 3.2, 2F, B) from one that adds information to it
+ * (15:00, 2000+, 305): numbers lead the row like a list, information sits at its end, right-aligned.
+ */
+const isRowNumber = (side: string) => /^([A-Z]|[A-Z]?\d{1,2}(\.\d{1,2})?[A-Z]?)$/.test(side);
 
 /** SKINS gives every material kind its own look, so a menu, a station sign, a notice and a phone screen read as different things. */
 const SKINS: Record<MaterialKind, Skin> = {
@@ -131,6 +139,7 @@ const SKINS: Record<MaterialKind, Skin> = {
     idle: { bg: '#FFFDF6', edge: '#E7DCC3' },
     dark: false,
     badge: false,
+    infoAtEnd: false,
   },
   [MaterialKind.Directory]: {
     copy: { en: 'Find it on the sign', id: 'Cari di papan' },
@@ -139,6 +148,7 @@ const SKINS: Record<MaterialKind, Skin> = {
     idle: { bg: '#2F3A4E', edge: '#46536B' },
     dark: true,
     badge: true,
+    infoAtEnd: false,
   },
   [MaterialKind.Notice]: {
     copy: { en: 'Find it on the notice', id: 'Cari di pemberitahuan' },
@@ -147,6 +157,7 @@ const SKINS: Record<MaterialKind, Skin> = {
     idle: { bg: '#F6F8FB', edge: '#E1E6EE' },
     dark: false,
     badge: true,
+    infoAtEnd: true,
   },
   [MaterialKind.Screen]: {
     copy: { en: 'Find it on the screen', id: 'Cari di layar' },
@@ -155,6 +166,7 @@ const SKINS: Record<MaterialKind, Skin> = {
     idle: { bg: '#FFFFFF', edge: '#DCE1E8' },
     dark: false,
     badge: false,
+    infoAtEnd: false,
   },
 };
 
@@ -204,11 +216,7 @@ export function SpotExercise(props: Graded & { locale: Locale; material: Materia
                 edge={tone.edge}
               >
                 <View style={styles.row}>
-                  {skin.badge && row.side && (
-                    <View style={styles.floor}>
-                      <Text style={styles.floorText}>{row.side}</Text>
-                    </View>
-                  )}
+                  {skin.badge && row.side && !(skin.infoAtEnd && !isRowNumber(row.side)) && <SideBadge side={row.side} />}
                   <View style={styles.flexGrow}>
                     <Text style={[styles.rowPinyin, light && styles.signPinyin]}>{sentencePinyin(row.words)}</Text>
                     <Text style={[styles.rowHanzi, light && styles.signHanzi]}>
@@ -216,6 +224,7 @@ export function SpotExercise(props: Graded & { locale: Locale; material: Materia
                     </Text>
                   </View>
                   {row.tag && <Tag tag={row.tag} />}
+                  {skin.infoAtEnd && row.side && !isRowNumber(row.side) && <SideBadge side={row.side} />}
                   {!skin.badge && row.side && <Text style={styles.price}>{row.side}</Text>}
                 </View>
               </Press3D>
@@ -224,6 +233,15 @@ export function SpotExercise(props: Graded & { locale: Locale; material: Materia
         </View>
       </View>
     </ExerciseLayout>
+  );
+}
+
+/** SideBadge draws a row's side text on a gold badge. */
+function SideBadge(props: { side: string }) {
+  return (
+    <View style={styles.floor}>
+      <Text style={styles.floorText}>{props.side}</Text>
+    </View>
   );
 }
 
