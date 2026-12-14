@@ -5,6 +5,8 @@ import { Text } from './Text';
 /** SCENE_WORD_COPY names scene words the same way everywhere: lessons, the word list and results. */
 export const SCENE_WORD_COPY = {
   tag: { en: 'Scene word · not HSK', id: 'Kata situasi · di luar HSK' },
+  /** short fits the corner of a word card, where the full tag does not. */
+  short: { en: 'Not HSK', id: 'Luar HSK' },
   explain: {
     en: 'Not in the HSK syllabus. Useful for this scene; not counted toward HSK.',
     id: 'Tidak ada di silabus HSK. Berguna untuk situasi ini; tidak dihitung ke HSK.',

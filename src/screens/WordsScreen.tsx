@@ -7,29 +7,39 @@ import { WordPicture } from '../components/pictures';
 import { Text } from '../components/Text';
 import { Panda } from '../components/characters';
 import { Press3D, useCardShape } from '../components/ui';
-import type { LineId } from '../content/lines';
 import type { Locale } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t, type StringKey } from '../i18n';
 import { daysUntilDue, dueWords, type Deck } from '../state/srs';
 import { COLORS, UI, FONT, ThemeStyle, UI_FONT } from '../theme';
+import { SCENE_INK, SCENE_WORD_COPY, SceneWordTag } from '../components/SceneWordTag';
+import { LineId, lineOf } from '../content/lines';
 import {
   currentUnit,
   isDue,
+  knownWords,
   learnedWords,
   searchAll,
-  shelfName,
+  shelfByKey,
+  shelfCount,
   shelvesOf,
+  startingLens,
   startingShelf,
   WordFilter,
-  type UnitWords,
+  WordLens,
 } from './words/wordShelves';
 
 /**
- * WordsView is everything the learner has picked on the page: which shelf (HSK level or
- * line), the search text, the filter, and which units are expanded.
+ * WordsView is everything the learner has picked on the page: the lens (level or topic), which
+ * shelf of it, the search text, the filter, and which units are expanded.
  */
-type WordsView = { shelf: string; query: string; filter: WordFilter; open: ReadonlySet<string> };
+type WordsView = { lens: WordLens; shelf: string; query: string; filter: WordFilter; open: ReadonlySet<string> };
+
+/** LENS_LABELS pairs each lens with its switch label. */
+const LENS_LABELS: readonly { lens: WordLens; label: StringKey }[] = [
+  { lens: WordLens.Level, label: 'lensLevel' },
+  { lens: WordLens.Topic, label: 'lensTopic' },
+];
 
 /** FILTER_LABELS pairs each filter with its chip label. */
 const FILTER_LABELS: readonly { filter: WordFilter; label: StringKey }[] = [
@@ -42,7 +52,19 @@ const FILTER_LABELS: readonly { filter: WordFilter; label: StringKey }[] = [
  * WordBlock is one collapsible block of the list: a unit on a shelf, or one shelf's matches
  * when searching. words is all of its words; shown is what the filter leaves.
  */
-type WordBlock = { id: string; tag: string; title: string; words: readonly WordId[]; learned: number; shown: readonly WordId[] };
+type WordBlock = {
+  id: string;
+  tag: string;
+  /** tagColor colours a line scene's tag in its line colour; HSK tags use the theme colour. */
+  tagColor?: string;
+  title: string;
+  words: readonly WordId[];
+  known: ReadonlySet<WordId>;
+  learned: number;
+  shown: readonly WordId[];
+  /** levelTags marks each HSK word with its level, in line scenes where HSK and scene words mix. */
+  levelTags: boolean;
+};
 
 /**
  * WordsScreen is the learner's word bank. Words are shelved by HSK level and by line (daily
@@ -51,45 +73,57 @@ type WordBlock = { id: string; tag: string; title: string; words: readonly WordI
  * and a filter narrows to learned words or the ones due for review.
  */
 export function WordsScreen(props: { completed: readonly string[]; line: LineId; deck: Deck; locale: Locale; onReview: () => void }) {
-  const { locale, deck } = props;
-  const learned = learnedWords(props.completed);
-  const shelves = shelvesOf(learned);
+  const { locale, deck, completed } = props;
+  const learned = learnedWords(completed);
+  const openAt = (key: string): ReadonlySet<string> => {
+    const unit = currentUnit(shelfByKey(key).units, completed);
+    return new Set(unit ? [unit] : []);
+  };
   const [view, setView] = useState<WordsView>(() => {
-    const shelf = startingShelf(props.completed, props.line);
-    const unit = currentUnit(shelves.find((s) => s.key === shelf)?.units ?? [], props.completed);
-    return { shelf, query: '', filter: WordFilter.All, open: new Set(unit ? [unit] : []) };
+    const lens = startingLens(props.line);
+    const shelf = startingShelf(lens, completed, props.line);
+    return { lens, shelf, query: '', filter: WordFilter.All, open: openAt(shelf) };
   });
   const now = new Date();
   const due = dueWords(deck, now).length;
-  const shelf = shelves.find((s) => s.key === view.shelf) ?? shelves[0];
+  const shelf = shelfByKey(view.shelf);
   const searching = view.query.trim() !== '';
   // The shelf row scrolls sideways on a phone; bring the picked shelf into view once it is laid out.
   const shelfRow = useRef<ScrollViewInstance>(null);
   const revealShelf = (e: LayoutChangeEvent) => shelfRow.current?.scrollTo({ x: Math.max(0, e.nativeEvent.layout.x - CONTENT_PAD), animated: false });
 
-  const keep = (w: WordId): boolean => {
-    if (view.filter === WordFilter.Learned) return learned.has(w);
+  const pool: readonly Omit<WordBlock, 'learned' | 'shown'>[] = searching
+    ? searchAll(view.query).map((g) => ({ id: g.key, tag: '', title: g.name[locale], words: g.words, known: learned, levelTags: false }))
+    : shelf.units.map((u) => ({
+        id: u.unit.id,
+        tag: u.tag[locale],
+        tagColor: u.line === LineId.Hsk ? undefined : lineOf(u.line).color,
+        title: u.unit.title[locale],
+        words: u.words,
+        known: knownWords(u, learned, completed),
+        levelTags: u.line !== LineId.Hsk,
+      }));
+  const keep = (w: WordId, known: ReadonlySet<WordId>): boolean => {
+    if (view.filter === WordFilter.Learned) return known.has(w);
     if (view.filter === WordFilter.Due) return isDue(deck, w, now);
     return true;
   };
-  const pool: readonly { id: string; tag: string; title: string; words: readonly WordId[] }[] = searching
-    ? searchAll(view.query).map((m) => ({ id: m.key, tag: '', title: shelfName(m.shelf, locale), words: m.words }))
-    : shelf.units.map((u: UnitWords) => ({ id: u.unit.id, tag: u.label[locale], title: u.unit.title[locale], words: u.words }));
-  const poolWords = pool.flatMap((b) => b.words);
   const counts: Record<WordFilter, number> = {
-    [WordFilter.All]: poolWords.length,
-    [WordFilter.Learned]: poolWords.filter((w) => learned.has(w)).length,
-    [WordFilter.Due]: poolWords.filter((w) => isDue(deck, w, now)).length,
+    [WordFilter.All]: new Set(pool.flatMap((b) => b.words)).size,
+    [WordFilter.Learned]: new Set(pool.flatMap((b) => b.words.filter((w) => b.known.has(w)))).size,
+    [WordFilter.Due]: new Set(pool.flatMap((b) => b.words.filter((w) => isDue(deck, w, now)))).size,
   };
   const blocks: WordBlock[] = pool
-    .map((b) => ({ ...b, learned: b.words.filter((w) => learned.has(w)).length, shown: b.words.filter(keep) }))
+    .map((b) => ({ ...b, learned: b.words.filter((w) => b.known.has(w)).length, shown: b.words.filter((w) => keep(w, b.known)) }))
     .filter((b) => b.shown.length > 0);
   // A search or the due filter shows a short, chosen set, so every block opens; otherwise the learner decides.
   const expandAll = searching || view.filter === WordFilter.Due;
 
-  const pickShelf = (key: string) => {
-    const unit = currentUnit(shelves.find((s) => s.key === key)?.units ?? [], props.completed);
-    setView({ ...view, shelf: key, open: new Set(unit ? [unit] : []) });
+  const pickShelf = (key: string) => setView({ ...view, shelf: key, open: openAt(key) });
+  const pickLens = (lens: WordLens) => {
+    if (lens === view.lens) return;
+    const key = startingShelf(lens, completed, props.line);
+    setView({ ...view, lens, shelf: key, open: openAt(key) });
   };
   const toggleUnit = (id: string) => {
     const open = new Set(view.open);
@@ -101,20 +135,39 @@ export function WordsScreen(props: { completed: readonly string[]; line: LineId;
     <View style={styles.screen}>
       <ScrollView style={styles.body} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {learned.size > 0 && <ReviewStrip due={due} locale={locale} onReview={props.onReview} />}
-        <ScrollView ref={shelfRow} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.shelves}>
-          {shelves.map((s) => (
-            <ShelfTab
-              key={s.key}
-              name={shelfName(s.shelf, locale)}
-              learned={s.learned}
-              total={s.total}
-              on={!searching && s.key === shelf.key}
-              onPress={() => pickShelf(s.key)}
-              onLayout={s.key === shelf.key ? revealShelf : undefined}
-            />
-          ))}
+        <View style={styles.toolRow}>
+          <SearchBox query={view.query} locale={locale} onChange={(query) => setView({ ...view, query })} />
+          <View style={styles.lens}>
+            {LENS_LABELS.map((l) => (
+              <Pressable
+                key={l.lens}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: view.lens === l.lens }}
+                accessibilityLabel={t(locale, l.label)}
+                onPress={() => pickLens(l.lens)}
+                style={[styles.lensItem, view.lens === l.lens && styles.lensItemOn]}
+              >
+                <Text style={[styles.lensText, view.lens === l.lens && styles.lensTextOn]}>{t(locale, l.label)}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+        <ScrollView key={view.lens} ref={shelfRow} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.shelves}>
+          {shelvesOf(view.lens).map((s) => {
+            const c = shelfCount(s, learned, completed);
+            return (
+              <ShelfTab
+                key={s.key}
+                name={s.name[locale]}
+                learned={c.known}
+                total={c.total}
+                on={!searching && s.key === shelf.key}
+                onPress={() => pickShelf(s.key)}
+                onLayout={s.key === shelf.key ? revealShelf : undefined}
+              />
+            );
+          })}
         </ScrollView>
-        <SearchBox query={view.query} locale={locale} onChange={(query) => setView({ ...view, query })} />
         <View style={styles.filters}>
           {FILTER_LABELS.map((f) => (
             <FilterChip
@@ -134,7 +187,6 @@ export function WordsScreen(props: { completed: readonly string[]; line: LineId;
             key={b.id}
             item={b}
             open={expandAll || view.open.has(b.id)}
-            learnedSet={learned}
             deck={deck}
             now={now}
             locale={locale}
@@ -243,7 +295,6 @@ function FilterChip(props: { label: string; count: number; on: boolean; onPress:
 function UnitBlock(props: {
   item: WordBlock;
   open: boolean;
-  learnedSet: ReadonlySet<WordId>;
   deck: Deck;
   now: Date;
   locale: Locale;
@@ -269,7 +320,9 @@ function UnitBlock(props: {
       >
         <View style={styles.blockTitles}>
           <View style={styles.blockTitleRow}>
-            {item.tag !== '' && <Text style={[styles.blockTag, !started && styles.mutedInk]}>{item.tag}</Text>}
+            {item.tag !== '' && (
+              <Text numberOfLines={1} style={[styles.blockTag, item.tagColor !== undefined && { color: item.tagColor }, !started && styles.mutedInk]}>{item.tag}</Text>
+            )}
             <Text style={[styles.blockTitle, !started && styles.mutedInk]} numberOfLines={1}>
               {item.title}
             </Text>
@@ -287,15 +340,22 @@ function UnitBlock(props: {
           </Svg>
         )}
       </Pressable>
+      {props.open && item.shown.some((w) => getWord(w).scene) && (
+        <View style={styles.sceneNote}>
+          <SceneWordTag locale={locale} compact />
+          <Text style={styles.sceneNoteText}>{SCENE_WORD_COPY.explain[locale]}</Text>
+        </View>
+      )}
       {props.open && (
         <View style={styles.grid}>
           {item.shown.map((id) => (
             <WordCard
               key={id}
               id={id}
-              open={props.learnedSet.has(id)}
+              open={item.known.has(id)}
               days={props.deck[id] ? daysUntilDue(props.deck[id], props.now) : undefined}
               locale={locale}
+              levelTag={item.levelTags}
               style={cell}
             />
           ))}
@@ -306,7 +366,7 @@ function UnitBlock(props: {
 }
 
 /** WordCard is one word: picture, pinyin, hanzi and meaning; learned words play their sound when tapped. */
-function WordCard(props: { id: WordId; open: boolean; days?: number; locale: Locale; style: object }) {
+function WordCard(props: { id: WordId; open: boolean; days?: number; locale: Locale; levelTag: boolean; style: object }) {
   const w = getWord(props.id);
   return (
     <Press3D label={w.hanzi} disabled={!props.open} onPress={() => speakChinese(w.hanzi)} bg={UI.surface} edge={UI.line} style={props.style}>
@@ -314,10 +374,16 @@ function WordCard(props: { id: WordId; open: boolean; days?: number; locale: Loc
         <View style={styles.art}>
           <WordPicture word={props.id} width={76} />
           <View style={styles.corner}>{props.open ? <SoundIcon /> : <LockIcon />}</View>
-          {w.scene && (
-            <View style={styles.sceneTag}>
-              <Text style={styles.sceneText}>{t(props.locale, 'sceneWord')}</Text>
+          {w.scene ? (
+            <View style={[styles.sceneTag, styles.sceneCorner]}>
+              <Text style={styles.sceneCornerText}>{SCENE_WORD_COPY.short[props.locale]}</Text>
             </View>
+          ) : (
+            props.levelTag && (
+              <View style={[styles.sceneTag, styles.levelTag]}>
+                <Text style={styles.levelTagText}>HSK {w.level}</Text>
+              </View>
+            )
           )}
         </View>
         <View style={styles.card}>
@@ -433,6 +499,7 @@ const styles = StyleSheet.create({
   shelfCount: { fontSize: 11, fontWeight: '700', color: UI.muted },
   shelfCountOn: { color: UI.surface, opacity: 0.75 },
   search: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
@@ -456,7 +523,7 @@ const styles = StyleSheet.create({
   blockHead: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 12 },
   blockTitles: { flex: 1, gap: 7 },
   blockTitleRow: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
-  blockTag: { fontSize: 12, fontWeight: '900', color: UI.primary },
+  blockTag: { flexShrink: 0, fontSize: 12, fontWeight: '900', color: UI.primary },
   blockTitle: { flexShrink: 1, fontSize: 15, fontWeight: '800' },
   mutedInk: { color: UI.muted },
   blockTrack: { height: 4, borderRadius: 2, backgroundColor: UI.line, overflow: 'hidden' },
@@ -466,8 +533,19 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GRID_GAP, padding: BLOCK_PAD, paddingTop: 0 },
   art: { height: 68, alignItems: 'center', justifyContent: 'center', backgroundColor: UI.bg, borderBottomWidth: 1, borderBottomColor: UI.line },
   corner: { position: 'absolute', top: 6, right: 6 },
-  sceneTag: { position: 'absolute', top: 5, left: 5, backgroundColor: UI.goldSoft, borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1 },
-  sceneText: { fontSize: 9.5, fontWeight: '900', color: UI.goldInk },
+  sceneTag: { position: 'absolute', top: 5, left: 5 },
+  sceneCorner: { borderRadius: 999, borderWidth: 1, borderColor: SCENE_INK.edge, backgroundColor: SCENE_INK.bg, paddingHorizontal: 5 },
+  sceneCornerText: { fontSize: 9.5, fontWeight: '900', color: SCENE_INK.ink },
+  levelTag: { borderRadius: 999, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: 5 },
+  levelTagText: { fontSize: 9.5, fontWeight: '800', color: UI.muted },
+  sceneNote: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginHorizontal: BLOCK_PAD, marginBottom: 8 },
+  sceneNoteText: { flex: 1, minWidth: 160, fontSize: 12, fontWeight: '600', color: UI.muted },
+  toolRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  lens: { flexDirection: 'row', backgroundColor: UI.locked, borderRadius: 12, padding: 3, height: 42 },
+  lensItem: { justifyContent: 'center', borderRadius: 9, paddingHorizontal: 11 },
+  lensItemOn: { backgroundColor: UI.surface },
+  lensText: { fontSize: 13, fontWeight: '800', color: UI.muted },
+  lensTextOn: { color: UI.ink },
   card: { alignItems: 'center', paddingTop: 5, paddingBottom: 7, paddingHorizontal: 4 },
   locked: { opacity: 0.4 },
   pinyin: { fontSize: 11.5, fontWeight: '700', color: UI.primary },
