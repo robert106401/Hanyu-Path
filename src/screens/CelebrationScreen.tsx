@@ -13,7 +13,8 @@ import { unitNumber } from '../content/course';
 import type { HskLevel, Locale, Unit } from '../content/types';
 import { t } from '../i18n';
 import { playSound, SoundEffect } from '../sfx';
-import { shareText, ShareOutcome } from '../share';
+import { levelCard, STREAK_MILESTONES, streakCard, unitCard, type ShareCard } from '../sharing/card';
+import { ShareSheet } from '../sharing/ShareSheet';
 import { levelUnits, unitStudyMs, unitWords, type Badge, type Moment } from '../state/achievements';
 import type { Progress } from '../state/progress';
 import { COLORS, UI, FONT } from '../theme';
@@ -33,7 +34,7 @@ const MOMENT_SOUND: Record<Moment['kind'], SoundEffect> = {
  */
 export const playMomentSound = (moment: Moment) => playSound(MOMENT_SOUND[moment.kind]);
 
-type Props = { moments: readonly Moment[]; progress: Progress; onDone: () => void };
+type Props = { moments: readonly Moment[]; progress: Progress; onShared: () => void; onDone: () => void };
 
 /**
  * CelebrationScreen plays the celebrations earned by a session one after
@@ -49,22 +50,22 @@ export function CelebrationScreen(props: Props) {
     playMomentSound(following);
     setIndex(index + 1);
   };
-  return <MomentView key={index} moment={moment} progress={props.progress} onContinue={next} />;
+  return <MomentView key={index} moment={moment} progress={props.progress} onShared={props.onShared} onContinue={next} />;
 }
 
-function MomentView(props: { moment: Moment; progress: Progress; onContinue: () => void }) {
-  const { moment, progress, onContinue } = props;
+function MomentView(props: { moment: Moment; progress: Progress; onShared: () => void; onContinue: () => void }) {
+  const { moment, progress, onShared, onContinue } = props;
   switch (moment.kind) {
     case 'unit':
-      return <UnitMoment unit={moment.unit} progress={progress} onContinue={onContinue} />;
+      return <UnitMoment unit={moment.unit} progress={progress} onShared={onShared} onContinue={onContinue} />;
     case 'hsk':
-      return <HskMoment level={moment.level} byTest={moment.byTest} progress={progress} onContinue={onContinue} />;
+      return <HskMoment level={moment.level} byTest={moment.byTest} progress={progress} onShared={onShared} onContinue={onContinue} />;
     case 'levelUp':
       return <LevelUpMoment level={moment.level} locale={progress.locale} onContinue={onContinue} />;
     case 'badges':
       return <BadgesMoment badges={moment.badges} locale={progress.locale} onContinue={onContinue} />;
     case 'streak':
-      return <StreakMoment days={moment.days} today={progress.streak.lastDay} locale={progress.locale} onContinue={onContinue} />;
+      return <StreakMoment days={moment.days} progress={progress} onShared={onShared} onContinue={onContinue} />;
   }
 }
 
@@ -95,19 +96,25 @@ function Hero(props: { children: ReactNode; rays: string; raysOpacity?: number }
   );
 }
 
-/** ShareFooter is Continue plus a Share button that confirms when the message was copied instead of shared. */
-function ShareFooter(props: { locale: Locale; message: string; onContinue: () => void; tone?: ButtonTone; light?: boolean }) {
-  const [copied, setCopied] = useState(false);
-  const share = async () => setCopied((await shareText(props.message)) === ShareOutcome.Copied);
+/**
+ * ShareFooter is Continue plus, when the moment has a card, a Share button that
+ * opens the share sheet with that card.
+ */
+function ShareFooter(props: {
+  locale: Locale;
+  card: ShareCard | null;
+  onShared: () => void;
+  onContinue: () => void;
+  tone?: ButtonTone;
+}) {
+  const [sharing, setSharing] = useState(false);
   return (
     <>
-      {copied && (
-        <Animated.Text entering={FadeIn} style={[styles.copied, props.light && { color: '#fff' }]}>
-          {ct(props.locale, 'copied')}
-        </Animated.Text>
-      )}
       <Button label={t(props.locale, 'continue')} tone={props.tone} onPress={props.onContinue} />
-      <Button label={ct(props.locale, 'share')} tone={ButtonTone.Quiet} onPress={() => void share()} />
+      {props.card && <Button label={ct(props.locale, 'share')} tone={ButtonTone.Quiet} onPress={() => setSharing(true)} />}
+      {props.card && sharing && (
+        <ShareSheet card={props.card} locale={props.locale} onShared={props.onShared} onClose={() => setSharing(false)} />
+      )}
     </>
   );
 }
@@ -133,7 +140,7 @@ function StatRow(props: { stats: readonly { label: string; value: string }[]; li
   );
 }
 
-function UnitMoment(props: { unit: Unit; progress: Progress; onContinue: () => void }) {
+function UnitMoment(props: { unit: Unit; progress: Progress; onShared: () => void; onContinue: () => void }) {
   const { unit, progress } = props;
   const { locale } = progress;
   const compact = useCompact();
@@ -145,7 +152,6 @@ function UnitMoment(props: { unit: Unit; progress: Progress; onContinue: () => v
     ...(ms > 0 ? [{ label: ct(locale, 'time'), value: formatMinutes(ms) }] : []),
     { label: ct(locale, 'lessons'), value: String(unit.lessons.length) },
   ];
-  const message = ct(locale, 'shareUnit', { title: unit.title[locale], level: unit.level, words });
   return (
     <Stage
       bg={UI.bg}
@@ -157,7 +163,7 @@ function UnitMoment(props: { unit: Unit; progress: Progress; onContinue: () => v
           <Burst x="74%" y="34%" color={COLORS.jade} delay={1300} radius={50} />
         </>
       }
-      footer={<ShareFooter locale={locale} message={message} onContinue={props.onContinue} />}
+      footer={<ShareFooter locale={locale} card={unitCard(unit, progress)} onShared={props.onShared} onContinue={props.onContinue} />}
     >
       <Hero rays={COLORS.gold}>
         <Animated.View entering={ZoomIn.delay(100).springify().damping(9)}>
@@ -178,7 +184,7 @@ function UnitMoment(props: { unit: Unit; progress: Progress; onContinue: () => v
   );
 }
 
-function HskMoment(props: { level: HskLevel; byTest: boolean; progress: Progress; onContinue: () => void }) {
+function HskMoment(props: { level: HskLevel; byTest: boolean; progress: Progress; onShared: () => void; onContinue: () => void }) {
   const { level, progress } = props;
   const { locale } = progress;
   const compact = useCompact();
@@ -206,10 +212,10 @@ function HskMoment(props: { level: HskLevel; byTest: boolean; progress: Progress
       footer={
         <ShareFooter
           locale={locale}
-          message={ct(locale, 'shareHsk', { level, words })}
+          card={levelCard(level, progress)}
+          onShared={props.onShared}
           onContinue={props.onContinue}
           tone={ButtonTone.Reward}
-          light
         />
       }
     >
@@ -314,16 +320,27 @@ function BadgesMoment(props: { badges: readonly Badge[]; locale: Locale; onConti
 
 const DAY_MS = 86_400_000;
 
-function StreakMoment(props: { days: number; today: string | null; locale: Locale; onContinue: () => void }) {
-  const { days, locale } = props;
+function StreakMoment(props: { days: number; progress: Progress; onShared: () => void; onContinue: () => void }) {
+  const { days, progress } = props;
+  const { locale } = progress;
   const compact = useCompact();
-  const today = props.today ? new Date(`${props.today}T12:00:00`) : new Date();
+  const today = progress.streak.lastDay ? new Date(`${progress.streak.lastDay}T12:00:00`) : new Date();
   const week = Array.from({ length: 7 }, (_, i) => {
     const back = 6 - i;
     return { day: new Date(today.getTime() - back * DAY_MS).getDay(), lit: back < days, isToday: back === 0 };
   });
   return (
-    <Stage bg={UI.bg} footer={<Button label={t(locale, 'continue')} onPress={props.onContinue} />}>
+    <Stage
+      bg={UI.bg}
+      footer={
+        <ShareFooter
+          locale={locale}
+          card={STREAK_MILESTONES.includes(days) ? streakCard(days, progress) : null}
+          onShared={props.onShared}
+          onContinue={props.onContinue}
+        />
+      }
+    >
       <Hero rays={COLORS.flame} raysOpacity={0.35}>
         <Animated.View entering={ZoomIn.springify().damping(7)}>
           <Pulse scale={1.1}>
@@ -380,7 +397,6 @@ const styles = StyleSheet.create({
   subtitle: { fontSize: 20, fontWeight: '900', textAlign: 'center' },
   cheer: { fontFamily: FONT.hanzi, fontSize: 18, fontWeight: '800', color: UI.primary },
   hint: { fontSize: 16, fontWeight: '700', color: UI.muted, textAlign: 'center', lineHeight: 22 },
-  copied: { textAlign: 'center', fontWeight: '800', color: COLORS.jadeEdge, fontSize: 14 },
   statRow: { flexDirection: 'row', gap: 10, alignSelf: 'stretch', justifyContent: 'center' },
   stat: {
     flex: 1,
