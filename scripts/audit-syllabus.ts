@@ -36,7 +36,7 @@ for (const [file, fixed] of [
   }
 }
 const courseLevels = [...new Set(COURSE.map((u) => u.level))].sort();
-const CARD = /〔(一级|二级|三级|四级)\s*([^〕]+)〕/;
+const CARD = /〔(一级|二级|三级|四级|五级|六级)\s*([^〕]+)〕/;
 const cardNumbers = (spec: string) =>
   [...spec.matchAll(/(\d+)(?:\s*[–-]\s*(\d+))?/g)].flatMap(([, a, b]) =>
     Array.from({ length: Number(b ?? a) - Number(a) + 1 }, (_, i) => Number(a) + i),

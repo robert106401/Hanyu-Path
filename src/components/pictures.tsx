@@ -185,7 +185,11 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...LIFE_SCENES,
 };
 
+/** hasPicture reports whether a word has its own drawing rather than the hanzi stand-in card. */
+export const hasPicture = (word: WordId): boolean => word in SCENES;
+
 /** WordPicture shows the illustration for a word, so every new word is learned with an image. */
+
 export function WordPicture(props: { word: WordId; width?: number }) {
   const width = props.width ?? 200;
   return (

@@ -10,8 +10,11 @@ import { COLORS, UI, FONT } from '../theme';
 /** Choice is one tappable answer: a main line plus an optional small line (pinyin or translation). */
 export type Choice = { key: string; main: string; sub?: string; picture?: ReactNode };
 
-/** ChoiceLayout picks between a list of wide cards and a grid of big hanzi tiles. */
-export const ChoiceLayout = { List: 'list', Hanzi: 'hanzi' } as const;
+/**
+ * ChoiceLayout picks between a list of wide cards, a tighter list for questions under
+ * a passage (so the text keeps more room) and a grid of big hanzi tiles.
+ */
+export const ChoiceLayout = { List: 'list', Compact: 'compact', Hanzi: 'hanzi' } as const;
 export type ChoiceLayout = (typeof ChoiceLayout)[keyof typeof ChoiceLayout];
 
 type Props = {
@@ -39,6 +42,7 @@ export function ChoiceExercise(props: Props) {
   const shakeStyle = useAnimatedStyle(() => ({ transform: [{ translateX: shake.value }] }));
 
   const hanzi = props.layout === ChoiceLayout.Hanzi;
+  const compact = props.layout === ChoiceLayout.Compact;
 
   const check = () => {
     const correct = picked === props.answerKey;
@@ -60,7 +64,7 @@ export function ChoiceExercise(props: Props) {
       footer={<Button label={props.checkLabel} disabled={picked === null || props.graded} onPress={check} />}
     >
       {props.prompt && <View style={styles.prompt}>{props.prompt}</View>}
-      <Animated.View style={[hanzi ? styles.grid : styles.list, shakeStyle]}>
+      <Animated.View style={[hanzi ? styles.grid : compact ? styles.compactList : styles.list, shakeStyle]}>
         {order.map((c, i) => {
           const tone = toneOf(c.key);
           return (
@@ -73,7 +77,7 @@ export function ChoiceExercise(props: Props) {
               edge={tone.edge}
               style={hanzi ? styles.gridCell : undefined}
             >
-              <View style={hanzi ? styles.hanziCard : styles.listCard}>
+              <View style={hanzi ? styles.hanziCard : [styles.listCard, compact && styles.compactCard]}>
                 {!hanzi && (
                   <View style={[styles.index, { borderColor: tone.edge }]}>
                     <Text style={[styles.indexText, { color: tone.ink }]}>{i + 1}</Text>
@@ -82,7 +86,14 @@ export function ChoiceExercise(props: Props) {
                 {hanzi && c.picture}
                 <View style={styles.flexShrink}>
                   {hanzi && c.sub && <Text style={[styles.sub, styles.center]}>{c.sub}</Text>}
-                  <Text style={[hanzi ? styles.hanzi : styles.main, { color: tone.ink }, isChinese(c.main) && styles.cjk]}>
+                  <Text
+                    style={[
+                      hanzi ? styles.hanzi : styles.main,
+                      compact && styles.compactMain,
+                      { color: tone.ink },
+                      isChinese(c.main) && styles.cjk,
+                    ]}
+                  >
                     {c.main}
                   </Text>
                   {!hanzi && c.sub && <Text style={styles.sub}>{c.sub}</Text>}
@@ -101,6 +112,9 @@ const isChinese = (s: string) => /[一-鿿]/.test(s);
 const styles = StyleSheet.create({
   prompt: { marginBottom: 18 },
   list: { gap: 12 },
+  compactList: { gap: 8 },
+  compactCard: { paddingVertical: 8, gap: 12 },
+  compactMain: { fontSize: 16 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'center' },
   gridCell: { flexGrow: 1, flexBasis: 100, maxWidth: 190 },
   listCard: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, paddingHorizontal: 14 },

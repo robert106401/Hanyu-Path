@@ -10,6 +10,8 @@ const LEVEL_THEMES: readonly LevelTheme[] = [
   { bg: COLORS.jade, edge: COLORS.jadeEdge, soft: '#DFF7E8' },
   { bg: COLORS.sky, edge: COLORS.skyEdge, soft: '#E2F2FD' },
   { bg: '#8B5CF6', edge: '#6D3FD4', soft: '#EEE6FF' },
+  { bg: '#D97706', edge: '#A85A04', soft: '#FCEFD9' },
+  { bg: '#0F766E', edge: '#0A5751', soft: '#D8F1EE' },
 ];
 
 /** themeOf returns the colours of an HSK level. */

@@ -15,7 +15,9 @@ const fail = (message: string) => {
 // Each HSK level from 2 up hands out its words to units in data/hsk<level>-units-2025.json.
 // `senses` lists word ids for a higher-level reading of a lower-level hanzi
 // (还 huán is level 3 though 还 hái is level 1); those are tagged with the plan's level.
-type UnitPlan = { units: Record<string, string[]>; senses?: Record<string, string[]> };
+// A plan marked `draft` (HSK 5–6 while only sample units exist) hands out some words so far;
+// the full-coverage check runs once the draft flag is removed.
+type UnitPlan = { units: Record<string, string[]>; senses?: Record<string, string[]>; draft?: boolean };
 const { levels } = JSON.parse(readFileSync('data/hsk-levels-2025.json', 'utf8')) as { levels: Record<string, number> };
 const plans = new Map<number, UnitPlan>();
 for (const file of readdirSync('data')) {
@@ -33,6 +35,10 @@ for (const [level, plan] of plans) {
   for (const w of planned) if (levels[w] !== level) fail(`hsk${level} plan: ${w} is not a 2025 level-${level} word`);
   for (const w of new Set(planned))
     if (planned.indexOf(w) !== planned.lastIndexOf(w)) fail(`hsk${level} plan: ${w} is assigned twice`);
+  if (plan.draft) {
+    console.log(`… hsk${level} plan is a draft: ${planned.length} words assigned so far`);
+    continue;
+  }
   for (const [w, l] of Object.entries(levels))
     if (l === level && !planned.includes(w)) fail(`hsk${level} plan: ${w} is not assigned`);
 }
@@ -43,16 +49,17 @@ for (const [level, plan] of plans) {
 // unless the plan lists that key as a higher-level sense.
 for (const [id, word] of Object.entries(WORDS)) {
   if ('proper' in word) continue;
-  // A scene word is one the syllabus has no place for, not even as a compound of listed words;
-  // a word that splits into listed words is an ordinary word of its level and may not jump ahead as a scene word.
+  // A scene word is one the syllabus places above the line's level (HSK 5–6) or nowhere at all, not even
+  // as a compound of listed words; a word at or below its level is ordinary and may not pose as a scene word.
   if ('scene' in word) {
     const found = syllabusLevel(word.hanzi);
-    if (found) fail(`${id}: marked as a scene word but the syllabus has it at HSK ${found.level} (${found.parts.join(' + ')})`);
+    if (found && found.level <= word.level)
+      fail(`${id}: marked as a scene word but the syllabus has it at HSK ${found.level} (${found.parts.join(' + ')})`);
     continue;
   }
   const found = syllabusLevel(word.hanzi);
   if (!found) {
-    fail(`${id}: not in the HSK 3.0 levels 1–4 list`);
+    fail(`${id}: not in the HSK 3.0 levels 1–6 list`);
     continue;
   }
   const expected = senseLevel.get(id) ?? found.level;
@@ -62,10 +69,13 @@ for (const [id, word] of Object.entries(WORDS)) {
     );
 }
 
-// Every taught word needs a picture; scene files key their drawings by the word.
+// Every taught word up to HSK 4 needs a picture; scene files key their drawings by the word.
+// From HSK 5 most new words are abstract, so pictures are optional there.
 const pictured = new Set(
   readdirSync('src/components/scenes').flatMap((f) =>
-    [...readFileSync(`src/components/scenes/${f}`, 'utf8').matchAll(/^ {2}'?([^\s:'/]+)'?: \(\) =>/gm)].map((m) => m[1]),
+    [...readFileSync(`src/components/scenes/${f}`, 'utf8').matchAll(/^ {2}'?([^\s:'/]+)'?: \(\) =>/gm)].map(
+      (m) => m[1],
+    ),
   ),
 );
 
@@ -80,7 +90,7 @@ for (const unit of COURSE) {
     if (level > unit.level) fail(`${unit.id}: teaches ${id} (HSK ${level}) in an HSK ${unit.level} unit`);
     if (!proper && level < unit.level)
       fail(`${unit.id}: teaches ${id} (HSK ${level}) again; lower-level words are not new words here`);
-    if (!pictured.has(id)) fail(`${unit.id}: ${id} has no picture in src/components/scenes/`);
+    if (unit.level <= 4 && !pictured.has(id)) fail(`${unit.id}: ${id} has no picture in src/components/scenes/`);
   }
 
   // An HSK N unit (N ≥ 2) may use every lower-level word and the level-N words and senses
@@ -89,12 +99,17 @@ for (const unit of COURSE) {
   const plan = plans.get(unit.level);
   const allowed = new Set(known);
   if (plan) {
-    const earlier = Object.entries(plan.units).filter(([n]) => Number(n) < (number ?? 0)).flatMap(([, ws]) => ws);
-    const earlierSenses = Object.entries(plan.senses ?? {}).filter(([n]) => Number(n) < (number ?? 0)).flatMap(([, ids]) => ids);
+    const earlier = Object.entries(plan.units)
+      .filter(([n]) => Number(n) < (number ?? 0))
+      .flatMap(([, ws]) => ws);
+    const earlierSenses = Object.entries(plan.senses ?? {})
+      .filter(([n]) => Number(n) < (number ?? 0))
+      .flatMap(([, ids]) => ids);
     for (const id of Object.keys(WORDS) as WordId[]) {
       const { level, hanzi } = getWord(id);
       if (level < unit.level) allowed.add(id);
-      else if (level === unit.level && (senseLevel.has(id) ? earlierSenses.includes(id) : earlier.includes(hanzi))) allowed.add(id);
+      else if (level === unit.level && (senseLevel.has(id) ? earlierSenses.includes(id) : earlier.includes(hanzi)))
+        allowed.add(id);
     }
     const mine = plan.units[String(number)] ?? [];
     const mySenses = plan.senses?.[String(number)] ?? [];
@@ -105,7 +120,8 @@ for (const unit of COURSE) {
       if (!assigned) fail(`${unit.id}: ${id} is not assigned to HSK ${unit.level} unit ${number}`);
     }
     for (const w of mine) if (!taughtHanzi.includes(w)) fail(`${unit.id}: assigned word ${w} is never taught`);
-    for (const id of mySenses) if (!taught.includes(id as WordId)) fail(`${unit.id}: assigned sense ${id} is never taught`);
+    for (const id of mySenses)
+      if (!taught.includes(id as WordId)) fail(`${unit.id}: assigned sense ${id} is never taught`);
   }
 
   const issues = checkUnit(unit, allowed);
@@ -122,11 +138,14 @@ for (const unit of TRACK_UNITS) {
   if (!unit.goal) fail(`${unit.id}: a life or work unit needs a goal (what the learner can do afterwards)`);
   const taught = unit.lessons.flatMap((l) => l.teaches);
   const scene = taught.filter((id) => 'scene' in getWord(id));
-  if (scene.length > SCENE_WORDS_PER_UNIT) fail(`${unit.id}: teaches ${scene.length} scene words, the limit is ${SCENE_WORDS_PER_UNIT}`);
+  if (scene.length > SCENE_WORDS_PER_UNIT)
+    fail(`${unit.id}: teaches ${scene.length} scene words, the limit is ${SCENE_WORDS_PER_UNIT}`);
   for (const id of taught) {
     const w = getWord(id);
-    if (!('scene' in w) && !w.proper) fail(`${unit.id}: teaches ${id}, an HSK word; life and work units only teach scene words and names`);
-    if ('scene' in w && w.level !== unit.level) fail(`${unit.id}: scene word ${id} is tagged HSK ${w.level}, the unit is HSK ${unit.level}`);
+    if (!('scene' in w) && !w.proper)
+      fail(`${unit.id}: teaches ${id}, an HSK word; life and work units only teach scene words and names`);
+    if ('scene' in w && w.level !== unit.level)
+      fail(`${unit.id}: scene word ${id} is tagged HSK ${w.level}, the unit is HSK ${unit.level}`);
     if (trackKnown.has(id)) fail(`${unit.id}: ${id} is already taught by an earlier life or work unit`);
     if (!pictured.has(id)) fail(`${unit.id}: ${id} has no picture in src/components/scenes/`);
   }
@@ -138,12 +157,16 @@ for (const unit of TRACK_UNITS) {
   const issues = checkUnit(unit, allowed);
   for (const id of taught) trackKnown.add(id);
   for (const { lesson, exercise, message } of issues) fail(`${unit.id} / ${lesson} #${exercise}: ${message}`);
-  if (failures === before) console.log(`✓ ${unit.id}: ${unit.lessons.length} lessons, ${scene.length} scene words, no issues`);
+  if (failures === before)
+    console.log(`✓ ${unit.id}: ${unit.lessons.length} lessons, ${scene.length} scene words, no issues`);
 }
 
 // Lesson titles must be unique: the path shows them side by side and learners pick lessons by name.
-const titles = [...COURSE, ...TRACK_UNITS].flatMap((u) => u.lessons.map((l) => ({ unit: u.id, lesson: l.id, title: l.title.en })));
+const titles = [...COURSE, ...TRACK_UNITS].flatMap((u) =>
+  u.lessons.map((l) => ({ unit: u.id, lesson: l.id, title: l.title.en })),
+);
 for (const { unit, lesson, title } of titles)
-  if (titles.find((t) => t.title === title)?.lesson !== lesson) fail(`${unit} / ${lesson}: lesson title "${title}" is already used`);
+  if (titles.find((t) => t.title === title)?.lesson !== lesson)
+    fail(`${unit} / ${lesson}: lesson title "${title}" is already used`);
 
 process.exit(failures > 0 ? 1 : 0);

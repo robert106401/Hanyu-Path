@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { speakChinese } from '../audio';
@@ -6,6 +6,7 @@ import { sentencePinyin, sentenceText } from '../content/sentence';
 import type { Locale, Sentence } from '../content/types';
 import { useThemeStyle } from '../appearance/store';
 import { COLORS, UI, FONT, ThemeStyle } from '../theme';
+import { PinyinMode, useReading } from './readingMode';
 import { Text } from './Text';
 
 /** ButtonTone selects the colour scheme of a Button. */
@@ -154,11 +155,15 @@ export function SpeakButton(props: { text: string; size?: number; slow?: boolean
 /** HanziLine shows hanzi with pinyin above; used inside bubbles and cards. */
 export function HanziLine(props: { hanzi: string; pinyin: string; size?: number }) {
   const size = props.size ?? 26;
+  const hidden = useReading().pinyin === PinyinMode.Tap;
+  const [revealed, setRevealed] = useState(false);
   return (
-    <View>
-      <Text style={styles.pinyin}>{props.pinyin}</Text>
-      <Text style={[styles.hanzi, { fontSize: size, lineHeight: size * 1.35 }]}>{props.hanzi}</Text>
-    </View>
+    <Pressable disabled={!hidden} onPress={() => setRevealed(!revealed)} accessibilityLabel={props.pinyin}>
+      {(!hidden || revealed) && <Text style={styles.pinyin}>{props.pinyin}</Text>}
+      <Text style={[styles.hanzi, { fontSize: size, lineHeight: size * 1.35 }, hidden && styles.tapHanzi]}>
+        {props.hanzi}
+      </Text>
+    </Pressable>
   );
 }
 
@@ -259,6 +264,7 @@ export function Coin(props: { size?: number }) {
 }
 
 const styles = StyleSheet.create({
+  tapHanzi: { textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: UI.lineEdge },
   buttonSlot: { alignSelf: 'stretch' },
   button: { height: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
   buttonText: { fontSize: 17, fontWeight: '900', letterSpacing: 0.8, textTransform: 'uppercase' },
