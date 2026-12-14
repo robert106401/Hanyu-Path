@@ -26,3 +26,23 @@ export function shuffled<T>(items: readonly T[]): T[] {
   }
   return out;
 }
+
+/**
+ * shuffledAvoiding shuffles like shuffled but draws again (up to 30 times) while the order
+ * would give the answer away, such as a match column lining up with its partner.
+ */
+export function shuffledAvoiding<T>(items: readonly T[], givesAway: (order: readonly T[]) => boolean): T[] {
+  let out = shuffled(items);
+  for (let tries = 0; tries < 30 && givesAway(out); tries++) out = shuffled(items);
+  return out;
+}
+
+/** inOrder tells whether target appears in order within items (gaps allowed). */
+export function inOrder<T>(items: readonly T[], target: readonly T[]): boolean {
+  let next = 0;
+  for (const item of items) if (next < target.length && item === target[next]) next++;
+  return next === target.length;
+}
+
+/** rowsLineUp tells whether any position holds the same item in both columns. */
+export const rowsLineUp = <T,>(a: readonly T[], b: readonly T[]): boolean => a.some((x, i) => x === b[i]);
