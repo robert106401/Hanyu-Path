@@ -8,6 +8,10 @@ import { LIFE_SCENES } from './scenes/life';
 import { WORK_SCENES } from './scenes/work';
 import { WORK_2F_SCENES } from './scenes/work-2f';
 import { WORK_3F_SCENES } from './scenes/work-3f';
+import { WORK_A_SCENES } from './scenes/work-a';
+import { WORK_B_SCENES } from './scenes/work-b';
+import { WORK_C_SCENES } from './scenes/work-c';
+import { WORK_D_SCENES } from './scenes/work-d';
 import { STUDY_SCENES } from './scenes/study';
 import { HSK1_U6_SCENES } from './scenes/hsk1-u6';
 import { HSK1_U7_SCENES } from './scenes/hsk1-u7';
@@ -190,6 +194,10 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...WORK_SCENES,
   ...WORK_2F_SCENES,
   ...WORK_3F_SCENES,
+  ...WORK_A_SCENES,
+  ...WORK_B_SCENES,
+  ...WORK_C_SCENES,
+  ...WORK_D_SCENES,
   ...STUDY_SCENES,
 };
 

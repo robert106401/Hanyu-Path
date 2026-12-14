@@ -46,8 +46,8 @@ const LINE_COPY = {
   company: { en: 'Haixing Tech · Jakarta office', id: 'Haixing Tech · Kantor Jakarta' },
   packs: { en: 'Role packs', id: 'Paket peran' },
   packsHint: {
-    en: 'Office & interpreting · Industrial park · Hotel & retail · Store sales. Opens after floor 1.',
-    id: 'Kantor & penerjemah · Kawasan industri · Hotel & ritel · Penjualan toko. Terbuka setelah lantai 1.',
+    en: 'Departments for the job you want. Pick any; each works best after floor 1.',
+    id: 'Departemen sesuai pekerjaan incaranmu. Pilih mana saja; paling pas setelah lantai 1.',
   },
   dewi: { en: "Dewi's story", id: 'Kisah Dewi' },
   lessons: { en: 'lessons', id: 'pelajaran' },
@@ -255,7 +255,7 @@ export function MetroMap(props: { hskLevel: HskLevel; line: LineId; locale: Loca
       <SvgText x={112} y={ys[2] - 16} fontSize={11.5} fill={WORK.edge} {...label}>
         {WORK.name[props.locale]}
       </SvgText>
-      {WORK.sections.map((s, i) => {
+      {WORK.sections.filter((s) => !s.pack).map((s, i) => {
         const x = 130 + i * 86;
         return (
           <G key={s.id}>
@@ -549,7 +549,7 @@ export function WorkTower(props: LineHomeProps) {
       <Text style={[styles.company, { color: line.edge }]}>{LINE_COPY.company[locale]}</Text>
       <View style={styles.tower}>
         <View style={[styles.roof, { backgroundColor: line.edge }]} />
-        {[...line.sections].reverse().map((s) => {
+        {line.sections.filter((s) => !s.pack).reverse().map((s) => {
           const i = line.sections.indexOf(s);
           const on = i === floor;
           const built = s.stops.filter((st) => st.unit).length;
@@ -587,14 +587,40 @@ export function WorkTower(props: LineHomeProps) {
       </View>
       <EarlyNote line={line} completed={completed} locale={locale} />
       <Text style={styles.sectionLabel}>
-        {LINE_COPY.dewi[locale]} · {section.name[locale]}
+        {section.pack ? section.pack.hint[locale] : LINE_COPY.dewi[locale]} · {section.name[locale]}
       </Text>
       <Stops section={section} {...props} />
       <View style={[styles.packs, cardShape]}>
-        <Text style={styles.packsTitle}>
-          {LINE_COPY.packs[locale]} · {LINE_COPY.soon[locale]}
-        </Text>
+        <Text style={styles.packsTitle}>{LINE_COPY.packs[locale]}</Text>
         <Text style={styles.packsHint}>{LINE_COPY.packsHint[locale]}</Text>
+        <View style={styles.packGrid}>
+          {line.sections.map((s, i) => {
+            if (!s.pack) return null;
+            const on = i === floor;
+            const built = s.stops.some((st) => st.unit);
+            const finished = stopsDone({ ...line, sections: [s] }, completed);
+            return (
+              <Pressable
+                key={s.id}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: on }}
+                accessibilityLabel={s.name[locale]}
+                onPress={() => setFloor(i)}
+                style={[styles.pack, on && { backgroundColor: line.soft, borderColor: line.color }]}
+              >
+                <View style={[styles.packBadge, { backgroundColor: on ? line.color : built ? line.soft : UI.locked }]}>
+                  <Text style={[styles.floorNoText, !on && { color: built ? line.edge : UI.muted }]}>{s.icon}</Text>
+                </View>
+                <Text style={styles.packName} numberOfLines={2}>
+                  {s.name[locale]}
+                </Text>
+                <Text style={styles.floorDetail} numberOfLines={1}>
+                  {built ? `${finished}/${s.stops.length} ${LINE_COPY.units[locale]}` : LINE_COPY.soon[locale]}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
       </View>
     </ScrollView>
   );
@@ -830,7 +856,11 @@ const styles = StyleSheet.create({
   campusTabs: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   campusTab: { borderWidth: 1.5, borderColor: UI.line, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 12, backgroundColor: UI.surface },
   sectionLabel: { fontSize: 13, fontWeight: '900', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 4 },
-  packs: { borderWidth: 1.5, borderColor: UI.line, borderStyle: 'dashed', borderRadius: 16, padding: 12, gap: 4 },
-  packsTitle: { fontSize: 15, fontWeight: '800', color: UI.muted },
+  packs: { borderWidth: 1.5, borderColor: UI.line, borderRadius: 16, padding: 12, gap: 4, backgroundColor: UI.surface },
+  packsTitle: { fontSize: 15, fontWeight: '800' },
+  packGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 6 },
+  pack: { flexBasis: '47%', flexGrow: 1, borderWidth: 1.5, borderColor: UI.line, borderRadius: 12, padding: 10, gap: 4 },
+  packBadge: { width: 30, height: 30, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
+  packName: { fontSize: 14, fontWeight: '800', lineHeight: 18 },
   packsHint: { fontSize: 13, color: UI.muted, lineHeight: 18 },
 });

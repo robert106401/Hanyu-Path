@@ -368,7 +368,7 @@ export function CultureNote(props: { card: CultureCard; locale: Locale; onAdvanc
 }
 
 /** GROUP_NAMES are the name tags shown above messages in a work group chat (names the work line teaches). */
-const GROUP_NAMES: Partial<Record<Character, string>> = { manager: '张经理', colleague: '小陈', client: '林总', recruiter: '周经理', engineer: '王工', teammate: '布迪' };
+const GROUP_NAMES: Partial<Record<Character, string>> = { manager: '张经理', colleague: '小陈', client: '林总', recruiter: '周经理', engineer: '王工', teammate: '布迪', adi: '阿迪', foreman: '刘师傅', putu: '普图' };
 
 /**
  * GroupReplyExercise shows the last messages of a work group chat and asks the learner to

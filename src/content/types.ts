@@ -70,6 +70,14 @@ export const Character = {
   Advisor: 'advisor',
   /** Roommate is Nurlan, Rizky's roommate from Kazakhstan on the study line. */
   Roommate: 'roommate',
+  /** Adi is Dewi's university friend, a technician at the company's Sulawesi factory (work line, industrial-park pack). */
+  Adi: 'adi',
+  /** Foreman is 刘师傅, the Chinese shift foreman at the Sulawesi factory (work line, industrial-park pack). */
+  Foreman: 'foreman',
+  /** Putu is a Balinese hotel and duty-free worker who serves Chinese visitors (work line, hotel & retail pack). */
+  Putu: 'putu',
+  /** Tourist is a visitor from China in Bali (work line, hotel & retail pack). */
+  Tourist: 'tourist',
 } as const;
 export type Character = (typeof Character)[keyof typeof Character];
 

@@ -9,6 +9,10 @@ import { LIFE_WORDS } from './vocab/life';
 import { WORK_WORDS } from './vocab/work';
 import { WORK_2F_WORDS } from './vocab/work-2f';
 import { WORK_3F_WORDS } from './vocab/work-3f';
+import { WORK_A_WORDS } from './vocab/work-a';
+import { WORK_B_WORDS } from './vocab/work-b';
+import { WORK_C_WORDS } from './vocab/work-c';
+import { WORK_D_WORDS } from './vocab/work-d';
 import { STUDY_WORDS } from './vocab/study';
 import { HSK1_CORE_WORDS } from './vocab/hsk1-core';
 import { HSK1_U6_WORDS } from './vocab/hsk1-u6';
@@ -182,6 +186,10 @@ export const WORDS = {
   ...WORK_WORDS,
   ...WORK_2F_WORDS,
   ...WORK_3F_WORDS,
+  ...WORK_A_WORDS,
+  ...WORK_B_WORDS,
+  ...WORK_C_WORDS,
+  ...WORK_D_WORDS,
   ...STUDY_WORDS,
   ...HSK1_CORE_WORDS,
   ...HSK1_U6_WORDS,
