@@ -177,4 +177,147 @@ export const STUDY_SCENES: Record<keyof typeof STUDY_WORDS, () => ReactNode> = {
       <Path d="M80 44 a10 10 0 1 0 8 14 a8 8 0 1 1 -8 -14 Z" fill={COLORS.gold} stroke={INK} strokeWidth={1.2} transform="translate(-50 -26)" />
     </G>
   ),
+  杭州: () => (
+    <G>
+      <Backdrop color="#E4EEF0" />
+      <Path d="M0 54 q20 -22 40 -8 q18 -26 44 -6 q22 -18 40 -2 q18 -10 36 4 v78 h-160 Z" fill="#C9D9CF" />
+      <Path d="M0 74 h160 v46 h-160 Z" fill="#BFD6E2" />
+      <Path d="M16 86 h40 M80 96 h56 M30 106 h34" stroke="#fff" strokeWidth={2} strokeLinecap="round" />
+      <Rect x={98} y={36} width={10} height={38} fill="#E9E1D2" stroke={INK} strokeWidth={1.6} />
+      <Path d="M94 36 l9 -12 l9 12 Z" fill="#B85C4A" stroke={INK} strokeWidth={1.4} strokeLinejoin="round" />
+      <Path d="M92 50 h22 M92 62 h22" stroke={INK} strokeWidth={1.4} />
+      <Path d="M20 74 q24 -14 48 0" fill="none" stroke={INK} strokeWidth={2} />
+      <Path d="M28 74 v-6 M44 74 v-9 M60 74 v-6" stroke={INK} strokeWidth={1.4} />
+      <Sign x={112} y={8} w={40} text="杭州" fill={PLUM} ink="#fff" />
+    </G>
+  ),
+  林晓: () => (
+    <G>
+      <Backdrop color="#F4E8EE" />
+      <Person x={62} y={40} shirt="#C2577A" hair="long" />
+      <Rect x={96} y={30} width={52} height={34} rx={3} fill="#fff" stroke={INK} strokeWidth={1.8} />
+      <Rect x={96} y={30} width={52} height={10} rx={3} fill={PLUM} />
+      <SvgText x={122} y={57} fontSize={11} fontWeight="900" fill={INK} textAnchor="middle" fontFamily={FONT.hanzi}>
+        欢迎
+      </SvgText>
+      <Path d="M100 64 l-6 22" stroke={INK} strokeWidth={2.2} strokeLinecap="round" />
+    </G>
+  ),
+  接机: () => (
+    <G>
+      <Backdrop color="#E9EEF5" />
+      <Rect x={8} y={10} width={64} height={18} rx={3} fill="#2B2F3A" />
+      <SvgText x={40} y={23} fontSize={11} fontWeight="900" fill="#F2C94C" textAnchor="middle" fontFamily={FONT.hanzi}>
+        出口 C →
+      </SvgText>
+      <Path d="M110 18 l18 -6 l4 4 l-14 10 Z" fill="#9AA7B8" stroke={INK} strokeWidth={1.2} strokeLinejoin="round" />
+      <Person x={46} y={52} shirt="#4F6D9A" />
+      <Person x={118} y={52} shirt="#C2577A" hair="long" />
+      <Rect x={86} y={40} width={38} height={22} rx={2} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <Rect x={86} y={40} width={38} height={6} rx={2} fill={PLUM} />
+      <Path d="M92 52 h26 M92 57 h18" stroke={COLORS.lineEdge} strokeWidth={2} strokeLinecap="round" />
+      <Path d="M8 112 h144" stroke={INK} strokeWidth={2} />
+    </G>
+  ),
+  行李箱: () => (
+    <G>
+      <Backdrop color="#ECE8F4" />
+      <Path d="M70 26 v-10 h20 v10" fill="none" stroke={INK} strokeWidth={2.4} strokeLinejoin="round" />
+      <Rect x={52} y={26} width={56} height={74} rx={8} fill="#5B7FA6" stroke={INK} strokeWidth={2} />
+      <Path d="M66 32 v62 M80 32 v62 M94 32 v62" stroke="#3F5F84" strokeWidth={2} />
+      <Rect x={58} y={56} width={14} height={10} rx={2} fill="#F3EBDA" stroke={INK} strokeWidth={1.2} />
+      <Circle cx={62} cy={104} r={5} fill={INK} />
+      <Circle cx={98} cy={104} r={5} fill={INK} />
+      <Path d="M20 110 h120" stroke={INK} strokeWidth={2} />
+    </G>
+  ),
+  学姐: () => (
+    <G>
+      <Backdrop color="#F1EAF4" />
+      <Person x={104} y={36} shirt="#C2577A" hair="long" />
+      <Person x={50} y={50} shirt="#4F6D9A" />
+      <Rect x={124} y={70} width={22} height={28} rx={2} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <Path d="M128 78 h14 M128 84 h14 M128 90 h10" stroke={COLORS.lineEdge} strokeWidth={1.8} strokeLinecap="round" />
+      <Sign x={10} y={10} w={36} text="大二" />
+      <Sign x={10} y={34} w={36} text="大一" fill="#EFE9F6" />
+    </G>
+  ),
+  门禁: () => (
+    <G>
+      <Backdrop color="#E6E9F0" />
+      <Rect x={30} y={22} width={100} height={88} rx={3} fill="#E9E1D2" stroke={INK} strokeWidth={2} />
+      <Rect x={44} y={40} width={34} height={70} fill="#7F8FA6" stroke={INK} strokeWidth={1.8} />
+      <Rect x={82} y={40} width={34} height={70} fill="#7F8FA6" stroke={INK} strokeWidth={1.8} />
+      <Rect x={120} y={60} width={16} height={22} rx={3} fill="#2B2F3A" stroke={INK} strokeWidth={1.4} />
+      <Circle cx={128} cy={68} r={3} fill="#5BC28A" />
+      <Rect x={122} y={8} width={34} height={26} rx={13} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <SvgText x={139} y={26} fontSize={11} fontWeight="900" fill={INK} textAnchor="middle">
+        23:00
+      </SvgText>
+    </G>
+  ),
+  洗衣房: () => (
+    <G>
+      <Backdrop color="#E3EEF4" />
+      {[0, 1, 2].map((i) => (
+        <G key={i}>
+          <Rect x={14 + i * 46} y={40} width={40} height={60} rx={4} fill="#F5F7FA" stroke={INK} strokeWidth={1.8} />
+          <Rect x={14 + i * 46} y={40} width={40} height={12} rx={4} fill="#D5DEE8" stroke={INK} strokeWidth={1.4} />
+          <Circle cx={34 + i * 46} cy={74} r={13} fill="#BFD6E2" stroke={INK} strokeWidth={1.8} />
+          <Path d={`M${26 + i * 46} 76 q8 -6 16 0`} fill="none" stroke="#fff" strokeWidth={2} />
+        </G>
+      ))}
+      <Sign x={46} y={12} w={68} text="洗衣房 1F" fill={PLUM} ink="#fff" />
+    </G>
+  ),
+  居留证: () => (
+    <G>
+      <Backdrop color="#ECE8F4" />
+      <Rect x={28} y={20} width={70} height={90} rx={4} fill="#2E4A6B" stroke={INK} strokeWidth={2} />
+      <Circle cx={63} cy={56} r={12} fill="none" stroke={COLORS.gold} strokeWidth={2} />
+      <Path d="M44 86 h38" stroke={COLORS.gold} strokeWidth={2} strokeLinecap="round" />
+      <Rect x={74} y={34} width={66} height={44} rx={4} fill="#F3EBDA" stroke={INK} strokeWidth={1.8} />
+      <Rect x={80} y={42} width={16} height={20} rx={2} fill="#C9D7EA" stroke={INK} strokeWidth={1.2} />
+      <Path d="M102 46 h30 M102 54 h30 M102 62 h20 M80 70 h52" stroke={COLORS.lineEdge} strokeWidth={2} strokeLinecap="round" />
+    </G>
+  ),
+  验血: () => (
+    <G>
+      <Backdrop color="#F4E9E9" />
+      <Rect x={20} y={70} width={120} height={10} rx={3} fill="#E9E1D2" stroke={INK} strokeWidth={1.6} />
+      <Path d="M28 66 q30 -10 60 0 l2 8 h-62 Z" fill="#D9A27A" stroke={INK} strokeWidth={1.6} />
+      <Rect x={96} y={22} width={12} height={40} rx={5} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <Rect x={96} y={38} width={12} height={24} rx={5} fill="#B8433A" />
+      <Rect x={94} y={18} width={16} height={8} rx={2} fill="#6B8FB8" stroke={INK} strokeWidth={1.2} />
+      <Rect x={118} y={30} width={12} height={32} rx={5} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <Rect x={116} y={26} width={16} height={8} rx={2} fill="#6BAF8A" stroke={INK} strokeWidth={1.2} />
+      <Path d="M56 92 h48" stroke={INK} strokeWidth={2} />
+    </G>
+  ),
+  空腹: () => (
+    <G>
+      <Backdrop color="#F6EEE2" />
+      <Ellipse cx={58} cy={74} rx={34} ry={8} fill="#fff" stroke={INK} strokeWidth={1.8} />
+      <Path d="M30 74 q28 14 56 0" fill="none" stroke={INK} strokeWidth={1.4} />
+      <Path d="M26 42 l64 50" stroke="#B8433A" strokeWidth={4} strokeLinecap="round" />
+      <Rect x={110} y={24} width={36} height={36} rx={18} fill="#fff" stroke={INK} strokeWidth={1.8} />
+      <Path d="M128 30 v12 l8 6" stroke={INK} strokeWidth={2} strokeLinecap="round" fill="none" />
+      <Rect x={112} y={72} width={20} height={30} rx={3} fill="#DCEBFA" stroke={INK} strokeWidth={1.6} />
+      <SvgText x={128} y={116} fontSize={10} fontWeight="900" fill={INK} textAnchor="middle">
+        8:00
+      </SvgText>
+    </G>
+  ),
+  实名: () => (
+    <G>
+      <Backdrop color="#E8EEF4" />
+      <Rect x={18} y={30} width={56} height={74} rx={4} fill="#2E4A6B" stroke={INK} strokeWidth={2} />
+      <Circle cx={46} cy={60} r={11} fill="none" stroke={COLORS.gold} strokeWidth={2} />
+      <Rect x={92} y={18} width={46} height={86} rx={8} fill="#2B2F3A" stroke={INK} strokeWidth={2} />
+      <Rect x={97} y={26} width={36} height={66} rx={3} fill="#F5F7FA" />
+      <Circle cx={115} cy={44} r={8} fill="#C9D7EA" stroke={INK} strokeWidth={1.2} />
+      <Path d="M102 60 h26 M102 68 h26" stroke={COLORS.lineEdge} strokeWidth={2} strokeLinecap="round" />
+      <Path d="M106 80 l6 6 l12 -12" stroke="#2F7D5B" strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </G>
+  ),
 };

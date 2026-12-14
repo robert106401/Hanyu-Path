@@ -14,7 +14,14 @@ import { WORK_1F_CHAT } from './tracks/work-1f-chat';
 import { WORK_1F_DINNER } from './tracks/work-1f-dinner';
 import { WORK_1F_CLIENT } from './tracks/work-1f-client';
 import { STUDY_APPLY_GUIDE } from './tracks/study-apply-guide';
+import { STUDY_ARRIVE_AIRPORT } from './tracks/study-arrive-airport';
+import { STUDY_ARRIVE_CARDS } from './tracks/study-arrive-cards';
+import { STUDY_ARRIVE_COURSES } from './tracks/study-arrive-courses';
+import { STUDY_ARRIVE_ENROL } from './tracks/study-arrive-enrol';
 import { STUDY_ARRIVE_HALAL } from './tracks/study-arrive-halal';
+import { STUDY_ARRIVE_PERMIT } from './tracks/study-arrive-permit';
+import { STUDY_ARRIVE_ROOM } from './tracks/study-arrive-room';
+import { STUDY_ARRIVE_WEEK } from './tracks/study-arrive-week';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
@@ -224,14 +231,14 @@ export const STUDY: Line = {
       name: { en: 'First month', id: 'Bulan pertama' },
       icon: '2',
       stops: [
-        stop('study-arrive-airport', 'Land in Hangzhou', 'Tiba di Hangzhou', 4),
-        stop('study-arrive-enrol', 'Enrol at the university', 'Daftar ulang di kampus', 4),
-        stop('study-arrive-room', 'Move into the residence', 'Pindah ke asrama', 4),
-        stop('study-arrive-permit', 'Health check and residence permit', 'Cek kesehatan dan izin tinggal', 4),
-        stop('study-arrive-cards', 'Bank card and SIM card', 'Kartu bank dan kartu SIM', 4),
+        stop(STUDY_ARRIVE_AIRPORT.id, STUDY_ARRIVE_AIRPORT.title.en, STUDY_ARRIVE_AIRPORT.title.id, 4, STUDY_ARRIVE_AIRPORT),
+        stop(STUDY_ARRIVE_ENROL.id, STUDY_ARRIVE_ENROL.title.en, STUDY_ARRIVE_ENROL.title.id, 4, STUDY_ARRIVE_ENROL),
+        stop(STUDY_ARRIVE_ROOM.id, STUDY_ARRIVE_ROOM.title.en, STUDY_ARRIVE_ROOM.title.id, 4, STUDY_ARRIVE_ROOM),
+        stop(STUDY_ARRIVE_PERMIT.id, STUDY_ARRIVE_PERMIT.title.en, STUDY_ARRIVE_PERMIT.title.id, 4, STUDY_ARRIVE_PERMIT),
+        stop(STUDY_ARRIVE_CARDS.id, STUDY_ARRIVE_CARDS.title.en, STUDY_ARRIVE_CARDS.title.id, 4, STUDY_ARRIVE_CARDS),
         stop(STUDY_ARRIVE_HALAL.id, STUDY_ARRIVE_HALAL.title.en, STUDY_ARRIVE_HALAL.title.id, 4, STUDY_ARRIVE_HALAL),
-        stop('study-arrive-courses', 'Choose courses', 'Memilih mata kuliah', 4),
-        stop('study-arrive-week', 'Challenge: the first week', 'Tantangan: minggu pertama', 4),
+        stop(STUDY_ARRIVE_COURSES.id, STUDY_ARRIVE_COURSES.title.en, STUDY_ARRIVE_COURSES.title.id, 4, STUDY_ARRIVE_COURSES),
+        stop(STUDY_ARRIVE_WEEK.id, STUDY_ARRIVE_WEEK.title.en, STUDY_ARRIVE_WEEK.title.id, 4, STUDY_ARRIVE_WEEK),
       ],
     },
     {

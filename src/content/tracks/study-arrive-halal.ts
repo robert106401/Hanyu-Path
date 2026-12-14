@@ -50,7 +50,8 @@ const RAMADAN: Material = {
  * STUDY_ARRIVE_HALAL is station 2, unit 6 of the study line. In his first week at Haichuan
  * University, Rizky's roommate Nurlan shows him the halal canteen; Rizky asks where to go for
  * Friday prayer, tells Ms Zhou he may be late for a Friday class, and reads the canteen's Ramadan
- * notice. Scene words: 室友, 清真寺, 主麻, 开斋. It reuses 清真, 礼拜 and 斋月 from the life and work
+ * notice. Scene words: 清真寺, 主麻, 开斋 (室友 and 努尔兰 are taught in the airport unit).
+ * It reuses 清真, 礼拜 and 斋月 from the life and work
  * lines and recaps them for learners who start here. All text is original.
  */
 export const STUDY_ARRIVE_HALAL: Unit = {
@@ -70,7 +71,7 @@ export const STUDY_ARRIVE_HALAL: Unit = {
     {
       id: 'study-arrive-halal-l1',
       title: { en: 'My roommate Nurlan', id: 'Teman sekamarku Nurlan' },
-      teaches: ['室友', '努尔兰', '清真寺'],
+      teaches: ['清真寺'],
       exercises: [
         {
           kind: K.NewWord,
