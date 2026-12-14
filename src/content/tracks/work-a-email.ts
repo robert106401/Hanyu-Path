@@ -215,9 +215,9 @@ export const WORK_A_EMAIL: Unit = {
         {
           kind: K.Respond,
           speaker: Character.Client,
-          prompt: say(['黛薇', '，', '不好意思', '，', '回复', '晚', '了', '。', '下', '周', '三', '下午', '两', '点', '可以', '。'], 'Dewi, sorry for the late reply. Next Wednesday at two in the afternoon works.', 'Dewi, maaf terlambat membalas. Rabu depan jam dua siang bisa.'),
+          prompt: say(['回复', '晚', '了', '，', '下', '周', '三', '两', '点', '可以', '。'], 'Sorry for the late reply. Next Wednesday at two works.', 'Maaf terlambat membalas. Rabu depan jam dua bisa.'),
           options: [
-            say(['谢谢', '林总', '！', '那', '就', '下', '周', '三', '下午', '两', '点', '，', '我', '把', '新', '的', '日程', '发', '给', '您', '。'], "Thank you, Mr Lin! Next Wednesday at two, then. I'll send you the new agenda.", 'Terima kasih, Pak Lin! Jadi Rabu depan jam dua siang, agenda barunya saya kirim ke Bapak.'),
+            say(['谢谢', '林总', '！', '那', '就', '下', '周', '三', '两', '点', '。'], 'Thank you, Mr Lin! Next Wednesday at two, then.', 'Terima kasih, Pak Lin! Jadi Rabu depan jam dua.'),
             say(['您', '回复', '得', '太', '晚', '了', '。'], 'You replied far too late.', 'Bapak membalasnya terlalu lambat.'),
             say(['此致', '敬礼', '。'], 'With respect.', 'Hormat kami.'),
           ],

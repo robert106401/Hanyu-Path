@@ -56,9 +56,9 @@ const BROKEN = say(
   'Kenapa mesin fotokopinya mati? Jam sepuluh sudah mulai rapat.',
 );
 const PLAN_B = say(
-  ['这', '台', '坏', '了', '，', '我', '去', '三', '楼', '打印', '，', '二', '十', '分钟', '以内', '送', '到', '。'],
-  "This one is broken. I'll print upstairs on the third floor and bring them within twenty minutes.",
-  'Yang ini rusak. Saya cetak di lantai tiga, dalam dua puluh menit sudah saya antar.',
+  ['这', '台', '坏', '了', '，', '我', '去', '三', '楼', '打印', '。'],
+  "This one is broken. I'll go and print on the third floor.",
+  'Yang ini rusak. Saya cetak di lantai tiga.',
 );
 const WRONG_ONE = say(
   ['你', '发', '给', '我', '的', '是', '草稿', '吧', '？', '价格', '还是', '旧', '的', '。'],
@@ -236,10 +236,10 @@ export const WORK_A_DOCS: Unit = {
         {
           kind: K.Respond,
           speaker: Character.Client,
-          prompt: say(['黛薇', '，', '上', '个', '月', '的', '报表', '能', '再', '发', '我', '一', '份', '吗', '？'], 'Dewi, could you send me last month\'s figures again?', 'Dewi, laporan angka bulan lalu bisa dikirim lagi ke saya?'),
+          prompt: say(['上', '个', '月', '的', '报表', '能', '再', '发', '一', '份', '吗', '？'], 'Could you send last month\'s figures again?', 'Laporan angka bulan lalu bisa dikirim lagi?'),
           options: [
-            say(['好', '的', '，', '林总', '，', '我', '马上', '找', '，', '五', '分钟', '以内', '发', '给', '您', '。'], "Certainly, Mr Lin. I'll find it now and send it within five minutes.", 'Baik, Pak Lin, segera saya cari, dalam lima menit saya kirim.'),
-            say(['电脑', '里', '文件', '太', '多', '了', '，', '我', '找', '不', '到', '。'], "There are too many files on the computer; I can't find it.", 'Berkas di komputer terlalu banyak, saya tidak bisa menemukannya.'),
+            say(['好', '的', '，', '林总', '，', '我', '马上', '发', '给', '您', '。'], "Certainly, Mr Lin. I'll send it to you right away.", 'Baik, Pak Lin, segera saya kirim.'),
+            say(['文件', '太', '多', '了', '，', '我', '找', '不', '到', '。'], "There are too many files; I can't find it.", 'Berkasnya terlalu banyak, saya tidak bisa menemukannya.'),
             say(['复印机', '在', '三', '楼', '。'], 'The photocopier is on the third floor.', 'Mesin fotokopi ada di lantai tiga.'),
           ],
           answer: 0,

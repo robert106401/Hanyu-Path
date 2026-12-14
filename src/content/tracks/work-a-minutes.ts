@@ -33,8 +33,8 @@ const MINUTES: Material = {
   title: say(['星期', '一', '会议', '纪要'], 'Minutes of the Monday meeting', 'Notulen rapat hari Senin'),
   rows: [
     { words: say(['布迪', '，', '联系', '宾馆', '，', '星期', '三'], 'Budi: book the hotel, Wednesday', 'Budi: menghubungi hotel, Rabu') },
-    { words: say(['小陈', '，', '准备', '林总', '的', '材料', '，', '星期', '四'], "Xiao Chen: prepare Mr Lin's papers, Thursday", 'Xiao Chen: menyiapkan bahan Pak Lin, Kamis') },
-    { words: say(['张经理', '，', '去', '工厂', '看', '充电桩', '，', '下', '周'], 'Manager Zhang: see the charging stations at the factory, next week', 'Manajer Zhang: melihat stasiun pengisian di pabrik, minggu depan') },
+    { words: say(['小陈', '，', '林总', '的', '材料', '，', '星期', '四'], "Xiao Chen: Mr Lin's papers, Thursday", 'Xiao Chen: bahan Pak Lin, Kamis') },
+    { words: say(['张经理', '，', '看', '充电桩', '，', '下', '周'], 'Manager Zhang: see the charging stations, next week', 'Manajer Zhang: melihat stasiun pengisian, minggu depan') },
     { words: say(['黛薇', '，', '发', '纪要', '，', '今天'], 'Dewi: send the minutes, today', 'Dewi: mengirim notulen, hari ini') },
   ],
 };
@@ -55,9 +55,9 @@ const DONE_YET = say(
   'Notulennya sudah selesai?',
 );
 const ASK_TIME = say(
-  ['写', '好', '了', '。', '不过', '小陈', '的', '材料', '是', '星期', '四', '还是', '星期', '五', '？', '我', '没有', '听', '清楚', '。'],
-  "Yes. But are Xiao Chen's papers due Thursday or Friday? I didn't catch it.",
-  'Sudah. Tapi bahan Xiao Chen itu hari Kamis atau Jumat? Saya kurang dengar jelas.',
+  ['写', '好', '了', '。', '小陈', '是', '星期', '四', '还是', '星期', '五', '？'],
+  "Yes. Is Xiao Chen's due Thursday or Friday?",
+  'Sudah. Xiao Chen itu hari Kamis atau Jumat?',
 );
 const WHAT_DO_I_DO = say(
   ['黛薇', '，', '刚才', '开会', '的', '时候', '我', '在', '打', '电话', '，', '我', '要', '做', '什么', '？'],
@@ -211,7 +211,7 @@ export const WORK_A_MINUTES: Unit = {
           options: [
             { reply: ASK_TIME },
             {
-              reply: say(['写', '好', '了', '，', '小陈', '的', '时间', '我', '自己', '写', '了', '星期', '五', '。'], "Yes. I put Friday for Xiao Chen myself.", 'Sudah, waktu Xiao Chen saya tulis sendiri hari Jumat.'),
+              reply: say(['小陈', '的', '我', '自己', '写', '了', '星期', '五', '。'], "I put Friday for Xiao Chen myself.", 'Untuk Xiao Chen saya tulis sendiri hari Jumat.'),
               reaction: say(['别', '自己', '写', '，', '不', '清楚', '就', '问', '。', '是', '星期', '四', '。'], "Don't make it up. If you're not sure, ask. It's Thursday.", 'Jangan tulis sendiri, kalau tidak jelas tanya. Hari Kamis.'),
             },
             {

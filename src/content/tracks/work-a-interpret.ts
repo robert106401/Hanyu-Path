@@ -29,29 +29,29 @@ const QUOTE: Material = {
 };
 
 const TOO_LONG = say(
-  ['你', '跟', '他们', '说', '，', '我们', '的', '车', '质量', '很', '好', '，', '价格', '也', '不', '贵', '，', '四', '月', '可以', '交', '车', '，', '买', '得', '多', '还', '可以', '便宜', '一点儿', '。'],
-  'Tell them our cars are well made, the price is fair, we can deliver in April, and buying more makes it cheaper.',
-  'Bilang ke mereka, mobil kita kualitasnya bagus, harganya tidak mahal, April bisa diserahkan, dan beli banyak bisa lebih murah.',
+  ['车', '的', '质量', '好', '，', '价格', '不', '贵', '，', '四', '月', '交', '车', '，', '多', '买', '还', '便宜', '。'],
+  'The cars are well made, the price is fair, delivery is in April, and buying more is cheaper.',
+  'Kualitas mobilnya bagus, harganya tidak mahal, April diserahkan, beli banyak lebih murah.',
 );
 const ONE_BY_ONE = say(
-  ['张经理', '，', '不好意思', '，', '您', '能', '一', '句', '一', '句', '说', '吗', '？', '我', '怕', '翻译', '错', '。'],
-  "Sorry, Manager Zhang, could you say it one sentence at a time? I'm afraid of getting it wrong.",
-  'Maaf, Manajer Zhang, bisa satu kalimat satu kalimat? Saya takut salah menerjemahkan.',
+  ['张经理', '，', '您', '能', '一', '句', '一', '句', '说', '吗', '？'],
+  'Manager Zhang, could you say it one sentence at a time?',
+  'Manajer Zhang, bisa satu kalimat satu kalimat?',
 );
 const HOW_MANY = say(
-  ['他们', '说', '的', '是', '两', '百', '辆', '还是', '两', '千', '辆', '？'],
-  'Did they say two hundred cars or two thousand?',
-  'Mereka bilang dua ratus mobil atau dua ribu?',
+  ['是', '两', '百', '辆', '还是', '两', '千', '辆', '？'],
+  'Was it two hundred cars or two thousand?',
+  'Dua ratus mobil atau dua ribu?',
 );
 const ASK_THEM = say(
-  ['我', '没有', '听', '清楚', '，', '我', '再', '问', '一下', '他们', '。'],
-  "I didn't catch it clearly. I'll ask them again.",
-  'Saya kurang dengar jelas, saya tanyakan lagi ke mereka.',
+  ['我', '没有', '听', '清楚', '，', '再', '问', '一下', '。'],
+  "I didn't catch it clearly. I'll ask again.",
+  'Saya kurang dengar jelas, saya tanyakan lagi.',
 );
 const ONLY_THEIR_WORDS = say(
-  ['我', '现在', '只', '翻译', '他们', '的', '原话', '，', '我', '的', '看法', '会议', '结束', '以后', '再', '告诉', '您', '。'],
-  "Right now I only translate their exact words. I'll tell you my view after the meeting.",
-  'Sekarang saya hanya menerjemahkan kata-kata asli mereka. Pendapat saya saya sampaikan setelah rapat.',
+  ['我', '现在', '只', '翻译', '原话', '，', '看法', '以后', '再', '说', '。'],
+  "Right now I only translate the exact words. My view can wait till later.",
+  'Sekarang saya hanya menerjemahkan kata-kata aslinya. Pendapat saya nanti saja.',
 );
 
 /**
@@ -215,11 +215,11 @@ export const WORK_A_INTERPRET: Unit = {
           kind: K.Chat,
           speaker: Character.Manager,
           history: [],
-          prompt: say(['黛薇', '，', '你', '觉得', '他们', '真', '想', '买', '吗', '？'], 'Dewi, do you think they really want to buy?', 'Dewi, menurutmu mereka benar-benar mau beli?'),
+          prompt: say(['你', '觉得', '他们', '真', '想', '买', '吗', '？'], 'Do you think they really want to buy?', 'Menurutmu mereka benar-benar mau beli?'),
           options: [
             { reply: ONLY_THEIR_WORDS },
             {
-              reply: say(['我', '觉得', '他们', '不', '想', '买', '，', '价格', '太', '高', '了', '。'], "I don't think they want to; the price is too high.", 'Menurut saya mereka tidak mau beli, harganya terlalu tinggi.'),
+              reply: say(['他们', '不', '想', '买', '，', '价格', '太', '高', '了', '。'], "They don't want to buy; the price is too high.", 'Mereka tidak mau beli, harganya terlalu tinggi.'),
               reaction: say(['这个', '等', '会议', '结束', '再', '说', '，', '你', '先', '翻译', '。'], "Save that for after the meeting. Translate first.", 'Itu nanti setelah rapat saja, kamu terjemahkan dulu.'),
             },
             {
