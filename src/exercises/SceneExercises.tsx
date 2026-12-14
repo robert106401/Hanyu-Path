@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { Avatar } from '../components/characters';
 import { PinyinMode, useReading } from '../components/reading';
@@ -40,6 +40,9 @@ const SCENE_COPY = {
   check: { en: 'Check', id: 'Periksa' },
 } satisfies Record<string, Gloss>;
 
+/** SHORT_SCREEN is the window height below which a chat keeps only its latest earlier line. */
+const SHORT_SCREEN = 740;
+
 type Graded = { graded: boolean; onGraded: (correct: boolean) => void };
 
 /**
@@ -61,7 +64,9 @@ export function ChatExercise(
   // Reply cards carry pinyin where the level shows it; the translation waits until the answer is graded.
   const pinyinOf = (s: Sentence) => (pinyin === PinyinMode.Always ? sentencePinyin(s) : undefined);
   const keyOf = (o: ChatOption) => sentenceText(o.reply);
-  const lines: ChatLine[] = [...props.history, { mine: false, sentence: props.prompt }];
+  // On short phones only the latest earlier line stays, so all the replies and Check fit one screen.
+  const kept = useWindowDimensions().height < SHORT_SCREEN ? props.history.slice(-1) : props.history;
+  const lines: ChatLine[] = [...kept, { mine: false, sentence: props.prompt }];
   return (
     <ChoiceExercise
       title={SCENE_COPY.chat[props.locale]}
@@ -413,7 +418,7 @@ export function CultureNote(props: { card: CultureCard; locale: Locale; onAdvanc
 }
 
 /** GROUP_NAMES are the name tags shown above messages in a work group chat (names the work line teaches). */
-const GROUP_NAMES: Partial<Record<Character, string>> = { manager: '张经理', colleague: '小陈', client: '林总', recruiter: '周经理', engineer: '王工', teammate: '布迪' };
+const GROUP_NAMES: Partial<Record<Character, string>> = { manager: '张经理', colleague: '小陈', client: '林总', recruiter: '周经理', engineer: '王工', teammate: '布迪', adi: '阿迪', foreman: '刘师傅', putu: '普图' };
 
 /**
  * GroupReplyExercise shows the last messages of a work group chat and asks the learner to

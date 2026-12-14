@@ -36,6 +36,10 @@ const MONOGRAMS: Record<Character, { glyph: string; color: string }> = {
   professor: { glyph: '刘', color: '#6B4E2E' },
   landlord: { glyph: '房', color: '#7A5C3E' },
   neighbour: { glyph: '邻', color: '#4A7FA0' },
+  adi: { glyph: '迪', color: '#2D6A8F' },
+  foreman: { glyph: '刘', color: '#6B5B2E' },
+  putu: { glyph: '普', color: '#A0522D' },
+  tourist: { glyph: '游', color: '#7A4E8C' },
 };
 
 /** MONOGRAM_SCALE is how much of a portrait's box its monogram disc fills, so layouts keep their size. */

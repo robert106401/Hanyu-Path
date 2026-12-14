@@ -40,7 +40,7 @@ const TEMPLATE: Material = {
  * STUDY_ACADEMIC_LAB is station 4, unit 3 of the study line (HSK 5), the science-side unit. In
  * Professor Liu's lab class Rizky reads the lab rules, heats water with his lab partner Nurlan,
  * records the temperature every minute and writes a short lab report; at the end Professor Liu asks
- * him to help in his lab next term. Scene word: 护目镜 (safety goggles). 步骤 and 仪器 are HSK 6, so the
+ * him to help in his lab next term. It reuses the work line's scene word 护目镜 (safety goggles). 步骤 and 仪器 are HSK 6, so the
  * unit says 过程 and 设备. All text is original.
  */
 export const STUDY_ACADEMIC_LAB: Unit = {
@@ -60,7 +60,7 @@ export const STUDY_ACADEMIC_LAB: Unit = {
     {
       id: 'study-academic-lab-l1',
       title: { en: 'Lab safety words', id: 'Kosakata keselamatan laboratorium' },
-      teaches: ['护目镜'],
+      teaches: [],
       exercises: [
         {
           kind: K.NewWord,
