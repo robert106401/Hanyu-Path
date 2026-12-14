@@ -580,7 +580,7 @@ export const HSK5_UNIT9: Unit = {
           kind: K.NewWord,
           word: '超出',
           example: say(
-            ['包裹', '的', '重', '量', '超出', '了', '要求', '。'],
+            ['包裹', '太', '重', '了', '，', '超出', '了', '要求', '。'],
             'The parcel is over the weight limit.',
             'Berat paketnya melebihi batas.',
           ),
@@ -1309,7 +1309,7 @@ export const HSK5_UNIT9: Unit = {
               'Barang di dalam paket mahal, jadi dia juga membeli asuransi.',
             ),
             say(
-              ['可是', '包裹', '的', '重', '量', '超出', '了', '要求', '。'],
+              ['可是', '包裹', '太', '重', '了', '，', '超出', '了', '要求', '。'],
               'But the parcel was over the weight limit.',
               'Tapi berat paketnya melebihi batas.',
             ),

@@ -726,7 +726,7 @@ export const HSK5_UNIT2: Unit = {
           kind: K.NewWord,
           word: '居民',
           example: say(
-            ['社区', '的', '居民', '大', '多', '是', '年轻', '人', '。'],
+            ['社区', '的', '居民', '大', '部分', '是', '年轻', '人', '。'],
             'Most residents of the community are young people.',
             'Sebagian besar penghuni kompleks ini anak muda.',
           ),
