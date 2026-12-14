@@ -56,21 +56,25 @@ const ctaCheck = async (where) => {
   if (bad.length) offscreen.push(`${where}:${bad.join(',')}`);
 };
 
-// Switch to the line of the first unit with the switch at the top of Learn.
-await click(units[0].id.startsWith('life-') ? 'Daily life' : 'Work');
-await sleep(600);
+// The line home shows one section (district, floor or campus spot) at a time and opens on the first
+// unfinished one; tap the section tabs until the unit's card shows.
+const openSectionOf = async (title) => {
+  const tabs = await p.evaluate(() => [...document.querySelectorAll('[role=tab]')].map((e) => e.getAttribute('aria-label') ?? e.innerText.trim()));
+  // Skip the line switch at the top of Learn: tapping it would leave this line.
+  for (const tab of tabs.filter((t) => !['HSK', 'Daily life', 'Work', 'Study'].includes(t))) {
+    await click(tab);
+    await sleep(300);
+    if (await visible(title)) return;
+  }
+};
 
-// Work units live on floors (1F, 2F, 3F): open the unit's floor before looking for its lessons.
-const openFloor = (id) =>
-  p.evaluate((floor) => {
-    const tab = [...document.querySelectorAll('[role=tab]')].find((e) => (e.getAttribute('aria-label') ?? '').startsWith(floor + ' '));
-    tab?.click();
-  }, (/^work-(\d)f-/.exec(id)?.[1] ?? '1') + 'F');
+// Switch to the line of the first unit with the switch at the top of Learn.
+await click(units[0].id.startsWith('life-') ? 'Daily life' : units[0].id.startsWith('study-') ? 'Study' : 'Work');
+await sleep(600);
 
 for (const unit of units) {
   for (const [li, lesson] of unit.lessons.entries()) {
-    // Back on Learn the tower reopens the first unfinished floor, so pick the unit's floor each time.
-    if (unit.id.startsWith('work-') && !(await visible(unit.title))) { await openFloor(unit.id); await sleep(500); }
+    if (!(await visible(lesson.title)) && !(await visible(unit.title))) await openSectionOf(unit.title);
     if (!(await visible(lesson.title))) await click(unit.title);
     await click(lesson.title);
     for (const [si, s] of lesson.steps.entries()) {

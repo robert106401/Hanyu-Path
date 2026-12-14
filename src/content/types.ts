@@ -62,6 +62,12 @@ export const Character = {
   Customer: 'customer',
   /** Teammate is Budi, Dewi's Indonesian colleague on the work line's third floor. */
   Teammate: 'teammate',
+  /** Ayu is Rizky's classmate on the study line, from Medan, heading for an economics degree. */
+  Ayu: 'ayu',
+  /** Advisor is Ms Zhou, the admissions and international-student teacher of the study line's university. */
+  Advisor: 'advisor',
+  /** Roommate is Nurlan, Rizky's roommate from Kazakhstan on the study line. */
+  Roommate: 'roommate',
 } as const;
 export type Character = (typeof Character)[keyof typeof Character];
 

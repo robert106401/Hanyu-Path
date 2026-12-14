@@ -13,11 +13,13 @@ export type BadgeTone = (typeof BadgeTone)[keyof typeof BadgeTone];
 
 /**
  * BadgeRule says how a badge is earned: by a running count reaching a target,
- * or by finishing a session at a special moment (early morning, late night).
+ * by finishing a session at a special moment (early morning, late night), or
+ * by doing something once that progress does not otherwise record (sharing).
  */
 type BadgeRule =
   | { kind: 'count'; measure: (p: Progress) => number; target: number }
-  | { kind: 'moment'; when: (now: Date) => boolean };
+  | { kind: 'moment'; when: (now: Date) => boolean }
+  | { kind: 'event' };
 
 /** Badge is one collectible achievement, drawn as a medallion stamped with a hanzi. */
 export type Badge = { id: string; glyph: string; tone: BadgeTone; title: Gloss; detail: Gloss; rule: BadgeRule };
@@ -26,6 +28,9 @@ const lessonsDone = (p: Progress) => p.completed.length;
 const wordsLearned = (p: Progress) => Object.keys(p.deck).length;
 const bestStreak = (p: Progress) => Math.max(p.feats.bestStreak, p.streak.days);
 const unitsDone = (p: Progress) => COURSE.filter((u) => unitComplete(p, u)).length;
+
+/** FIRST_SHARE is the badge for sharing a card for the first time; the share action awards it directly. */
+export const FIRST_SHARE = 'first-share';
 
 const count = (measure: (p: Progress) => number, target: number): BadgeRule => ({ kind: 'count', measure, target });
 
@@ -160,6 +165,14 @@ export const BADGES: readonly Badge[] = [
     rule: count((p) => p.xp, 2000),
   },
   {
+    id: FIRST_SHARE,
+    glyph: '引',
+    tone: BadgeTone.Plum,
+    title: { en: 'Guide', id: 'Penunjuk jalan' },
+    detail: { en: 'Share your progress with a friend', id: 'Bagikan pencapaianmu ke teman' },
+    rule: { kind: 'event' },
+  },
+  {
     id: 'early-bird',
     glyph: '早',
     tone: BadgeTone.Plum,
@@ -192,8 +205,11 @@ export function badgeProgress(p: Progress, badge: Badge): { value: number; targe
  * Pass now only when a session has just ended, so moment badges are judged then.
  */
 export function awardBadges(p: Progress, now: Date | null): Progress {
-  const qualifies = (b: Badge) =>
-    b.rule.kind === 'count' ? b.rule.measure(p) >= b.rule.target : now !== null && b.rule.when(now);
+  const qualifies = (b: Badge) => {
+    if (b.rule.kind === 'count') return b.rule.measure(p) >= b.rule.target;
+    if (b.rule.kind === 'moment') return now !== null && b.rule.when(now);
+    return false;
+  };
   const fresh = BADGES.filter((b) => !p.feats.badges.includes(b.id) && qualifies(b)).map((b) => b.id);
   const best = bestStreak(p);
   if (fresh.length === 0 && best === p.feats.bestStreak) return p;
@@ -215,7 +231,7 @@ export const unitStudyMs = (p: Progress, unit: Unit): number =>
  * LEVEL_UNITS is how many units each HSK level has in the syllabus plan, so a
  * level only counts as finished once all of its planned units exist and are done.
  */
-const LEVEL_UNITS: Partial<Record<HskLevel, number>> = { 1: 15, 2: 13, 3: 21, 4: 40 };
+export const LEVEL_UNITS: Partial<Record<HskLevel, number>> = { 1: 15, 2: 13, 3: 21, 4: 40 };
 
 /** levelUnits lists the units of one HSK level that are on the path today. */
 export const levelUnits = (level: number): Unit[] => COURSE.filter((u) => u.level === level);

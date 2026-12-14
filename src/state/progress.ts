@@ -3,7 +3,7 @@ import { COURSE } from '../content/course';
 import { LineId } from '../content/lines';
 import { Locale, type Lesson } from '../content/types';
 import { getWord, type WordId } from '../content/words';
-import { awardBadges } from './achievements';
+import { awardBadges, FIRST_SHARE } from './achievements';
 import { addKnownWords, addWords, reviewWord, type Deck } from './srs';
 
 /** Progress is everything the learner keeps between visits. */
@@ -74,6 +74,7 @@ export type ProgressAction =
   | { type: 'startChosen' }
   | { type: 'testPassed'; units: readonly string[]; known: readonly WordId[]; now: Date }
   | { type: 'goalsChosen'; goals: readonly LineId[]; line: LineId }
+  | { type: 'shared' }
   | { type: 'examFinished'; paperId: string; attempt: ExamAttempt };
 
 const STORAGE_KEY = 'hanyu.progress.v1';
@@ -132,6 +133,8 @@ function applyAction(state: Progress, action: ProgressAction): Progress {
       };
     case 'goalsChosen':
       return { ...state, goals: action.goals, line: action.line };
+    case 'shared':
+      return state.feats.badges.includes(FIRST_SHARE) ? state : { ...state, feats: { ...state.feats, badges: [...state.feats.badges, FIRST_SHARE] } };
     case 'examFinished': {
       const attempts = [...(state.exams[action.paperId] ?? []), action.attempt].slice(-EXAM_HISTORY);
       return { ...state, exams: { ...state.exams, [action.paperId]: attempts } };
