@@ -46,6 +46,9 @@ import { STUDY_ARRIVE_HALAL } from './tracks/study-arrive-halal';
 import { STUDY_ARRIVE_PERMIT } from './tracks/study-arrive-permit';
 import { STUDY_ARRIVE_ROOM } from './tracks/study-arrive-room';
 import { STUDY_ARRIVE_WEEK } from './tracks/study-arrive-week';
+import { STUDY_CLASS_LIBRARY } from './tracks/study-class-library';
+import { STUDY_CLASS_EXAMS } from './tracks/study-class-exams';
+import { STUDY_CLASS_TALK } from './tracks/study-class-talk';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
@@ -275,9 +278,9 @@ export const STUDY: Line = {
         stop('study-class-ask', 'Ask the professor', 'Bertanya kepada dosen', 4),
         stop('study-class-email', 'Email a professor', 'Mengirim email ke dosen', 4),
         stop('study-class-group', 'Group work', 'Kerja kelompok', 4),
-        stop('study-class-library', 'Research in the library', 'Mencari bahan di perpustakaan', 4),
-        stop('study-class-exams', 'Midterms and finals', 'UTS dan UAS', 4),
-        stop('study-class-talk', 'Challenge: a group presentation', 'Tantangan: presentasi kelompok', 4),
+        stop('study-class-library', 'Research in the library', 'Mencari bahan di perpustakaan', 4, STUDY_CLASS_LIBRARY),
+        stop('study-class-exams', 'Midterms and finals', 'UTS dan UAS', 4, STUDY_CLASS_EXAMS),
+        stop('study-class-talk', 'Challenge: a group presentation', 'Tantangan: presentasi kelompok', 4, STUDY_CLASS_TALK),
       ],
     },
     {
