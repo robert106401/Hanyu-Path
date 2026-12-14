@@ -135,8 +135,9 @@ const LIFE_SECTION_TOPIC: Readonly<Record<string, TopicId>> = {
 export type TopicUnit = { unit: Unit; line: LineId };
 
 /**
- * topicUnits gathers a topic's units: its HSK units in course order, then the life or work
- * line scenes built so far. Line scenes join their topic on their own, by district.
+ * topicUnits gathers a topic's units, easiest first: its HSK units in course order with the
+ * life or work line scenes built so far slotted in after the HSK units of their level.
+ * Line scenes join their topic on their own, by district.
  */
 export function topicUnits(topic: TopicId): readonly TopicUnit[] {
   const ids = new Set(TOPICS.find((t) => t.id === topic)?.hskUnits ?? []);
@@ -147,7 +148,7 @@ export function topicUnits(topic: TopicId): readonly TopicUnit[] {
       return home === topic ? s.stops.flatMap((st) => (st.unit ? [{ unit: st.unit, line: line.id }] : [])) : [];
     }),
   );
-  return [...hsk, ...lines];
+  return [...hsk, ...lines].map((t, i) => ({ t, i })).sort((a, b) => a.t.unit.level - b.t.unit.level || a.i - b.i).map(({ t }) => t);
 }
 
 /** untopicedUnits lists HSK units filed under no topic, or under more than one; the content check wants none. */

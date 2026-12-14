@@ -62,6 +62,8 @@ type WordBlock = {
   known: ReadonlySet<WordId>;
   learned: number;
   shown: readonly WordId[];
+  /** levelTags marks each HSK word with its level, in line scenes where HSK and scene words mix. */
+  levelTags: boolean;
 };
 
 /**
@@ -91,7 +93,7 @@ export function WordsScreen(props: { completed: readonly string[]; line: LineId;
   const revealShelf = (e: LayoutChangeEvent) => shelfRow.current?.scrollTo({ x: Math.max(0, e.nativeEvent.layout.x - CONTENT_PAD), animated: false });
 
   const pool: readonly Omit<WordBlock, 'learned' | 'shown'>[] = searching
-    ? searchAll(view.query).map((g) => ({ id: g.key, tag: '', title: g.name[locale], words: g.words, known: learned }))
+    ? searchAll(view.query).map((g) => ({ id: g.key, tag: '', title: g.name[locale], words: g.words, known: learned, levelTags: false }))
     : shelf.units.map((u) => ({
         id: u.unit.id,
         tag: u.tag[locale],
@@ -99,6 +101,7 @@ export function WordsScreen(props: { completed: readonly string[]; line: LineId;
         title: u.unit.title[locale],
         words: u.words,
         known: knownWords(u, learned, completed),
+        levelTags: u.line !== LineId.Hsk,
       }));
   const keep = (w: WordId, known: ReadonlySet<WordId>): boolean => {
     if (view.filter === WordFilter.Learned) return known.has(w);
@@ -318,7 +321,7 @@ function UnitBlock(props: {
         <View style={styles.blockTitles}>
           <View style={styles.blockTitleRow}>
             {item.tag !== '' && (
-              <Text style={[styles.blockTag, item.tagColor !== undefined && { color: item.tagColor }, !started && styles.mutedInk]}>{item.tag}</Text>
+              <Text numberOfLines={1} style={[styles.blockTag, item.tagColor !== undefined && { color: item.tagColor }, !started && styles.mutedInk]}>{item.tag}</Text>
             )}
             <Text style={[styles.blockTitle, !started && styles.mutedInk]} numberOfLines={1}>
               {item.title}
@@ -352,6 +355,7 @@ function UnitBlock(props: {
               open={item.known.has(id)}
               days={props.deck[id] ? daysUntilDue(props.deck[id], props.now) : undefined}
               locale={locale}
+              levelTag={item.levelTags}
               style={cell}
             />
           ))}
@@ -362,7 +366,7 @@ function UnitBlock(props: {
 }
 
 /** WordCard is one word: picture, pinyin, hanzi and meaning; learned words play their sound when tapped. */
-function WordCard(props: { id: WordId; open: boolean; days?: number; locale: Locale; style: object }) {
+function WordCard(props: { id: WordId; open: boolean; days?: number; locale: Locale; levelTag: boolean; style: object }) {
   const w = getWord(props.id);
   return (
     <Press3D label={w.hanzi} disabled={!props.open} onPress={() => speakChinese(w.hanzi)} bg={UI.surface} edge={UI.line} style={props.style}>
@@ -370,10 +374,16 @@ function WordCard(props: { id: WordId; open: boolean; days?: number; locale: Loc
         <View style={styles.art}>
           <WordPicture word={props.id} width={76} />
           <View style={styles.corner}>{props.open ? <SoundIcon /> : <LockIcon />}</View>
-          {w.scene && (
+          {w.scene ? (
             <View style={styles.sceneTag}>
               <SceneWordTag locale={props.locale} compact />
             </View>
+          ) : (
+            props.levelTag && (
+              <View style={[styles.sceneTag, styles.levelTag]}>
+                <Text style={styles.levelTagText}>HSK {w.level}</Text>
+              </View>
+            )
           )}
         </View>
         <View style={styles.card}>
@@ -513,7 +523,7 @@ const styles = StyleSheet.create({
   blockHead: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 12 },
   blockTitles: { flex: 1, gap: 7 },
   blockTitleRow: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
-  blockTag: { fontSize: 12, fontWeight: '900', color: UI.primary },
+  blockTag: { flexShrink: 0, fontSize: 12, fontWeight: '900', color: UI.primary },
   blockTitle: { flexShrink: 1, fontSize: 15, fontWeight: '800' },
   mutedInk: { color: UI.muted },
   blockTrack: { height: 4, borderRadius: 2, backgroundColor: UI.line, overflow: 'hidden' },
@@ -524,6 +534,8 @@ const styles = StyleSheet.create({
   art: { height: 68, alignItems: 'center', justifyContent: 'center', backgroundColor: UI.bg, borderBottomWidth: 1, borderBottomColor: UI.line },
   corner: { position: 'absolute', top: 6, right: 6 },
   sceneTag: { position: 'absolute', top: 5, left: 5 },
+  levelTag: { borderRadius: 999, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: 5 },
+  levelTagText: { fontSize: 9.5, fontWeight: '800', color: UI.muted },
   sceneNote: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginHorizontal: BLOCK_PAD, marginBottom: 8 },
   sceneNoteText: { flex: 1, minWidth: 160, fontSize: 12, fontWeight: '600', color: UI.muted },
   toolRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
