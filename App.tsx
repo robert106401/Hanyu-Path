@@ -16,7 +16,7 @@ import { ExamScreen } from './src/screens/ExamScreen';
 import { ExamsScreen } from './src/screens/ExamsScreen';
 import { ExploreScreen, ExploreSection } from './src/screens/ExploreScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
-import { FirstRun } from './src/screens/onboarding/FirstRun';
+import { FirstRun, type LevelSlot } from './src/screens/onboarding/FirstRun';
 import { PathScreen } from './src/screens/PathScreen';
 import { SessionMode, SessionScreen, type SessionResult } from './src/screens/SessionScreen';
 import { WordsScreen } from './src/screens/WordsScreen';
@@ -133,9 +133,14 @@ function Main() {
   const placedAction = (choice: SkipChoice): ProgressAction =>
     choice.units.length === 0 ? { type: 'startChosen' } : { type: 'testPassed', units: choice.units, known: choice.known, now: new Date() };
 
-  const placement = (next: () => void) => (
+  // The first run asks the level only of a learner who had no start when it opened; stepping back keeps the question there.
+  const [firstRunAsksLevel] = useState(!saved.placed && landing === null);
+
+  const placement = (next: () => void, slot?: Omit<LevelSlot, 'next'>) => (
     <OnboardingFlow
       progress={progress}
+      onBack={slot?.back}
+      step={slot?.step}
       onLocale={(locale) => apply({ type: 'localeChanged', locale })}
       onStartAt={(units) => {
         apply({ type: 'levelChosen', units });
@@ -174,9 +179,11 @@ function Main() {
         <FirstRun
           locale={progress.locale}
           passed={passedLessons(progress)}
+          intro={!firstRunPending}
           onLocale={(locale) => apply({ type: 'localeChanged', locale })}
           onGoals={(goals, line) => apply({ type: 'goalsChosen', goals, line })}
-          level={progress.placed ? undefined : placement}
+          level={firstRunAsksLevel ? ({ next, ...slot }) => placement(next, slot) : undefined}
+          onLevelReopened={() => apply({ type: 'levelReopened' })}
           onDone={() => {
             setFirstRunPending(false);
             setRoute({ screen: 'home', tab: Tab.Learn });

@@ -77,6 +77,11 @@ export type ProgressAction =
   /** levelChosen starts a learner at the level they say they have, skipping the units before it untested. */
   | { type: 'levelChosen'; units: readonly string[] }
   | { type: 'testPassed'; units: readonly string[]; known: readonly WordId[]; now: Date }
+  /**
+   * levelReopened clears where a new learner starts when they step back from the first run's
+   * line map to answer the level question again, so a lower answer is not stacked on a higher one.
+   */
+  | { type: 'levelReopened' }
   | { type: 'goalsChosen'; goals: readonly LineId[]; line: LineId }
   | { type: 'shared' }
   | { type: 'examFinished'; paperId: string; attempt: ExamAttempt };
@@ -129,6 +134,8 @@ function applyAction(state: Progress, action: ProgressAction): Progress {
       return { ...state, line: action.line };
     case 'startChosen':
       return { ...state, placed: true };
+    case 'levelReopened':
+      return { ...state, placed: false, tested: false, skipped: [] };
     case 'levelChosen':
       return { ...state, placed: true, skipped: [...new Set([...state.skipped, ...action.units])] };
     case 'testPassed':

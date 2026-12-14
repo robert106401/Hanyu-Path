@@ -12,11 +12,17 @@ import { pt } from './copy';
  * PageFrame is the frame of every placement page: content that scrolls on its own
  * when the phone is short, and the actions pinned to the bottom so they never leave the screen.
  */
-export function PageFrame(props: { top?: ReactNode; children: ReactNode; footer: ReactNode }) {
+export function PageFrame(props: {
+  top?: ReactNode;
+  /** centered sits a short page a little above the middle of the screen instead of at its top. */
+  centered?: boolean;
+  children: ReactNode;
+  footer: ReactNode;
+}) {
   return (
     <View style={styles.page}>
       {props.top}
-      <ScrollView style={styles.flex} contentContainerStyle={styles.body}>
+      <ScrollView style={styles.flex} contentContainerStyle={[styles.body, props.centered && styles.bodyCentered]}>
         {props.children}
       </ScrollView>
       <View style={styles.footer}>{props.footer}</View>
@@ -102,6 +108,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   page: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center', backgroundColor: UI.bg },
   body: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 20, paddingBottom: 16, gap: 10 },
+  bodyCentered: { justifyContent: 'center', paddingTop: 12, paddingBottom: 44 },
   footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, gap: 4, borderTopWidth: 1, borderTopColor: UI.line },
   head: { gap: 6, marginBottom: 8 },
   kicker: { fontSize: 13, fontWeight: '700', color: UI.muted },

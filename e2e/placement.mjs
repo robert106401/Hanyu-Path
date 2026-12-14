@@ -60,6 +60,9 @@ const answerRight = () => p.evaluate(() => {
 });
 
 // First run: the goal step comes first (pick HSK and Work), then this flow's level step.
+// A fresh start opens with the swipeable intro; skip it to reach the goal question.
+await p.evaluate(() => [...document.querySelectorAll('[role=button]')].find((e) => e.innerText.trim() === 'Skip')?.click());
+await sleep(300);
 await click('Pass HSK exams', { contains: true });
 await click('Work at a Chinese company', { contains: true });
 await click('Continue');

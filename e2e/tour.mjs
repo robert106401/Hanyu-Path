@@ -20,6 +20,9 @@ await p.addInitScript((theme) => { if (!sessionStorage.getItem('seeded')) { loca
 await p.goto('http://localhost:8088/');
 await sleep(1800);
 // A fresh start opens the first-run flow: pick the HSK goal and go straight to Learn.
+// A fresh start opens with the swipeable intro; skip it to reach the goal question.
+await p.evaluate(() => [...document.querySelectorAll('[role=button]')].find((e) => e.innerText.trim() === 'Skip')?.click());
+await sleep(300);
 await p.evaluate(() => document.querySelector('[role=checkbox][aria-label="Pass HSK exams"]')?.click());
 await sleep(200);
 // Goals, then the level step ("I'm new to Chinese" starts at HSK 1 at once), then the line map.
