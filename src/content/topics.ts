@@ -106,8 +106,7 @@ export const TOPICS: readonly Topic[] = [
       'hsk4-u35',
       'hsk4-u36',
       'hsk4-u38',
-      'hsk5-u1',
-    ],
+      'hsk5-u1', 'hsk5-u38'],
   },
   {
     id: TopicId.Time,
