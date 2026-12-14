@@ -7,8 +7,9 @@ import { BRAND_COLORS, markParts } from '../../brand/mark';
 import { themeOf } from '../../components/levelTheme';
 import { Text } from '../../components/Text';
 import { Button } from '../../components/ui';
+import { COURSE } from '../../content/course';
 import { LIFE, LineId, STUDY, WORK, type Line } from '../../content/lines';
-import type { Gloss, HskLevel, Locale } from '../../content/types';
+import { Locale, type Gloss, type HskLevel } from '../../content/types';
 import { FONT, UI, UI_FONT, type UiPalette } from '../../theme';
 import { colorOf, SLOGAN } from '../lines/LineHome';
 
@@ -307,13 +308,21 @@ const SYLLABUS_WORDS: Readonly<Partial<Record<HskLevel, number>>> = { 1: 300, 2:
 /** wordsAt is a level's new-word count, zero for the levels above 6 the course does not teach. */
 const wordsAt = (level: HskLevel) => SYLLABUS_WORDS[level] ?? 0;
 
+/** SYLLABUS_GRAMMAR is how many grammar points the 2025 syllabus lists for HSK 1–6 (points 1–459, data/hsk-grammar-2025*.md). */
+const SYLLABUS_GRAMMAR = 459;
+
+/** HSK_UNITS and HSK_EXERCISES count what the course holds for HSK 1–6, so the page grows with it. */
+const HSK_UNITS = COURSE.length;
+const HSK_EXERCISES = COURSE.reduce((n, u) => n + u.lessons.reduce((m, l) => m + l.exercises.length, 0), 0);
+
 /** SYLLABUS_COPY is the wording on the syllabus page's illustration. */
 const SYLLABUS_COPY = {
   name: { en: 'Aligned to the 2025 HSK syllabus', id: 'Selaras silabus HSK 2025' },
   dates: { en: 'Released Nov 2025 · in force Jul 2026', id: 'Terbit Nov 2025 · berlaku Jul 2026' },
-  covered: { en: 'words covered', id: 'kata tercakup' },
-  above: { en: 'above your level', id: 'di atas levelmu' },
-  format: { en: 'exam format', id: 'format ujian' },
+  words: { en: 'words', id: 'kata' },
+  grammar: { en: 'grammar', id: 'tata bahasa' },
+  units: { en: 'units', id: 'unit' },
+  exercises: { en: 'exercises', id: 'latihan' },
   perLevel: { en: 'New words per level', id: 'Kata baru per level' },
 } satisfies Record<string, Gloss>;
 
@@ -341,15 +350,19 @@ function SyllabusSeal(props: { x: number; y: number }) {
   );
 }
 
-/** SyllabusArt is the syllabus page: the edition with a seal, three plain facts, and the new words level by level. */
+/** count writes a number with the thousands mark of the learner's language: 5,334 in English, 5.334 in Indonesian. */
+const count = (n: number, locale: Locale) => n.toLocaleString(locale === Locale.Id ? 'id-ID' : 'en-US');
+
+/** SyllabusArt is the syllabus page: the edition with a seal, four counts of what is covered, and the new words level by level. */
 function SyllabusArt({ locale, ui }: ArtProps) {
   const red = colorOf(LineId.Hsk);
   const most = Math.max(...HSK_LEVELS.map(wordsAt));
   const total = HSK_LEVELS.reduce((n, l) => n + wordsAt(l), 0);
   const facts = [
-    { big: '100%', small: `${total.toLocaleString('en-US')} ${SYLLABUS_COPY.covered[locale]}` },
-    { big: '0', small: SYLLABUS_COPY.above[locale] },
-    { big: '2025', small: SYLLABUS_COPY.format[locale] },
+    { big: count(total, locale), small: SYLLABUS_COPY.words[locale] },
+    { big: count(SYLLABUS_GRAMMAR, locale), small: SYLLABUS_COPY.grammar[locale] },
+    { big: count(HSK_UNITS, locale), small: SYLLABUS_COPY.units[locale] },
+    { big: count(HSK_EXERCISES, locale), small: SYLLABUS_COPY.exercises[locale] },
   ];
   return (
     <Svg width="100%" height="100%" viewBox="0 0 320 250">
@@ -362,14 +375,14 @@ function SyllabusArt({ locale, ui }: ArtProps) {
         {SYLLABUS_COPY.dates[locale]}
       </SvgText>
       {facts.map((f, i) => {
-        const x = 2 + i * 107;
+        const x = 2 + i * 80;
         return (
-          <G key={f.big}>
-            <Rect x={x} y={76} width={102} height={60} rx={12} fill={ui.surface} stroke={ui.line} strokeWidth={1.5} />
-            <SvgText x={x + 51} y={104} fontSize={21} fill={red} textAnchor="middle" {...artText}>
+          <G key={f.small}>
+            <Rect x={x} y={76} width={76} height={60} rx={12} fill={ui.surface} stroke={ui.line} strokeWidth={1.5} />
+            <SvgText x={x + 38} y={104} fontSize={18} fill={red} textAnchor="middle" {...artText}>
               {f.big}
             </SvgText>
-            <SvgText x={x + 51} y={123} fontSize={10} fill={ui.muted} textAnchor="middle" {...artText} fontWeight="500">
+            <SvgText x={x + 38} y={123} fontSize={10} fill={ui.muted} textAnchor="middle" {...artText} fontWeight="500">
               {f.small}
             </SvgText>
           </G>
@@ -385,7 +398,7 @@ function SyllabusArt({ locale, ui }: ArtProps) {
         return (
           <G key={level}>
             <SvgText x={x + 22} y={228 - h - 6} fontSize={11} fill={ui.ink} textAnchor="middle" {...artText}>
-              {words.toLocaleString('en-US')}
+              {count(words, locale)}
             </SvgText>
             <Rect x={x} y={228 - h} width={44} height={h} rx={6} fill={themeOf(level).bg} />
             <SvgText x={x + 22} y={245} fontSize={11} fill={ui.muted} textAnchor="middle" {...artText}>
