@@ -70,6 +70,7 @@ export const TOPICS: readonly Topic[] = [
       'hsk4-u37',
       'hsk4-u39',
       'hsk5-u30',
+      'hsk5-u31',
     ],
   },
   {
