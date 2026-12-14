@@ -72,10 +72,4 @@ export const HSK5_U35_WORDS = {
   状态: { hanzi: '状态', pinyin: 'zhuàngtài', level: 5, gloss: { en: 'condition; form', id: 'kondisi; performa' } },
   追: { hanzi: '追', pinyin: 'zhuī', level: 5, gloss: { en: 'to chase; to catch up', id: 'mengejar' } },
   姿势: { hanzi: '姿势', pinyin: 'zīshì', level: 5, gloss: { en: 'posture; stance', id: 'postur; sikap tubuh' } },
-  不得了: {
-    hanzi: '不得了',
-    pinyin: 'bùdéliǎo',
-    level: 5,
-    gloss: { en: 'extremely; terribly (after 得)', id: 'luar biasa; sekali (setelah 得)' },
-  },
 } satisfies Record<string, WordEntry>;

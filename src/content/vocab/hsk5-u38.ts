@@ -101,6 +101,4 @@ export const HSK5_U38_WORDS = {
     level: 5,
     gloss: { en: 'to make (a decision, contribution)', id: 'membuat (keputusan); memberi (sumbangsih)' },
   },
-  便: { hanzi: '便', pinyin: 'biàn', level: 5, gloss: { en: 'then; (formal 就)', id: 'lalu; maka (formal)' } },
-  一旦: { hanzi: '一旦', pinyin: 'yídàn', level: 5, gloss: { en: 'once; in case', id: 'sekali; begitu' } },
 } satisfies Record<string, WordEntry>;
