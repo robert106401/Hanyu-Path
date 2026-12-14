@@ -12,12 +12,12 @@ const COPY = {
   name: { en: 'UPER Education', id: 'UPER Education' },
   tagline: { en: 'The Premier Educational Bridge from Indonesia to China', id: 'The Premier Educational Bridge from Indonesia to China' },
   pitchStart: {
-    en: "Planning to study in China? Hanyu Path's official partner helps you choose a university, find scholarships, prepare for HSK and CSCA, and apply.",
-    id: 'Berencana kuliah di Tiongkok? Mitra resmi Hanyu Path membantu memilih universitas, mencari beasiswa, bersiap untuk HSK dan CSCA, serta mendaftar.',
+    en: "Planning to study in China? Mandarin Lines's official partner helps you choose a university, find scholarships, prepare for HSK and CSCA, and apply.",
+    id: 'Berencana kuliah di Tiongkok? Mitra resmi Mandarin Lines membantu memilih universitas, mencari beasiswa, bersiap untuk HSK dan CSCA, serta mendaftar.',
   },
   pitchReady: {
-    en: "You've practised the whole application in Chinese. Ready to do it for real? Hanyu Path's official partner can guide you.",
-    id: 'Kamu sudah berlatih seluruh proses pendaftaran dalam bahasa Mandarin. Siap melakukannya sungguhan? Mitra resmi Hanyu Path siap membimbingmu.',
+    en: "You've practised the whole application in Chinese. Ready to do it for real? Mandarin Lines's official partner can guide you.",
+    id: 'Kamu sudah berlatih seluruh proses pendaftaran dalam bahasa Mandarin. Siap melakukannya sungguhan? Mitra resmi Mandarin Lines siap membimbingmu.',
   },
   open: { en: 'Advice & live classes', id: 'Konsultasi & kelas live' },
   adviceTitle: { en: 'Study-in-China advice', id: 'Konsultasi kuliah di Tiongkok' },
@@ -43,7 +43,7 @@ const COPY = {
 const go = (link: UperLink, locale: Locale) => void Linking.openURL(uperUrl(link, locale));
 
 /**
- * PartnerCard introduces UPER Education, Hanyu Path's official partner, at the foot of the study
+ * PartnerCard introduces UPER Education, Mandarin Lines's official partner, at the foot of the study
  * line's campus. Its pitch follows the learner: an invitation at first, a nudge to apply for real
  * once the application station is done. Tapping it opens a sheet with the two ways in, an advisor
  * on WhatsApp and UPER's live-class enrolment page; both leave the app.

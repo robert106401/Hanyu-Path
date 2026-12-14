@@ -1,4 +1,4 @@
-# Hanyu Path (prototype)
+# Mandarin Lines (prototype)
 
 Duolingo-style Chinese course for overseas learners, aligned to the HSK 3.0 syllabus.
 One Expo (React Native + TypeScript) codebase for web, Android and iOS.

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Hanyu Path",
+    "name": "Mandarin Lines",
     "slug": "hanyu-path",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -21,7 +21,7 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "output": "single",
-      "name": "Hanyu Path",
+      "name": "Mandarin Lines",
       "themeColor": "#E0402F",
       "backgroundColor": "#FFF9F2"
     }

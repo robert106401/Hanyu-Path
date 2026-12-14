@@ -3,7 +3,7 @@ import { ShareOutcome } from './share.shared';
 export { ShareOutcome } from './share.shared';
 
 /** CARD_FILE is the file name a shared or saved card image gets. */
-const CARD_FILE = 'hanyu-path.png';
+const CARD_FILE = 'mandarin-lines.png';
 
 /** cancelled tells a share the learner closed apart from one that failed. */
 const cancelled = (e: unknown) => e instanceof DOMException && e.name === 'AbortError';

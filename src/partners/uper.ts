@@ -1,7 +1,7 @@
 import type { Gloss, Locale } from '../content/types';
 
 /**
- * UPER_TRACKING tags every link to UPER Education so its side can count learners Hanyu Path
+ * UPER_TRACKING tags every link to UPER Education so its side can count learners Mandarin Lines
  * sends. It carries no learner data.
  */
 const UPER_TRACKING = 'utm_source=hanyupath&utm_medium=app&utm_campaign=study_line';
@@ -10,7 +10,7 @@ const UPER_TRACKING = 'utm_source=hanyupath&utm_medium=app&utm_campaign=study_li
 const UPER_WHATSAPP = '6281116612062';
 
 /**
- * UperLink names each place a learner can go at UPER Education, Hanyu Path's official partner
+ * UperLink names each place a learner can go at UPER Education, Mandarin Lines's official partner
  * for study-in-China advice and live online classes. Enrolment happens on UPER's own pages for
  * now; an API link-up can replace these later without touching the screens.
  */
@@ -19,8 +19,8 @@ export type UperLink = (typeof UperLink)[keyof typeof UperLink];
 
 /** WHATSAPP_GREETING is the message pre-filled when a learner opens a chat with UPER's advisors. */
 const WHATSAPP_GREETING: Gloss = {
-  en: "Hi UPER, I'm learning Chinese on Hanyu Path and I'd like advice about studying in China.",
-  id: 'Halo UPER, saya belajar Mandarin di Hanyu Path dan ingin konsultasi kuliah di Tiongkok.',
+  en: "Hi UPER, I'm learning Chinese on Mandarin Lines and I'd like advice about studying in China.",
+  id: 'Halo UPER, saya belajar Mandarin di Mandarin Lines dan ingin konsultasi kuliah di Tiongkok.',
 };
 
 /** uperUrl is the address a link opens, in the learner's language where UPER's site has one. */

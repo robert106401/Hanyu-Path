@@ -1,7 +1,7 @@
 import { Locale, type Gloss } from './content/types';
 
 const STRINGS = {
-  appName: { en: 'Hanyu Path', id: 'Jalur Hanyu' },
+  appName: { en: 'Mandarin Lines', id: 'Mandarin Lines' },
   unit: { en: 'Unit', id: 'Unit' },
   start: { en: 'Start', id: 'Mulai' },
   review: { en: 'Practice again', id: 'Latih lagi' },

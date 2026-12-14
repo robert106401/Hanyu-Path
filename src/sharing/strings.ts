@@ -2,7 +2,7 @@ import type { Gloss, Locale } from '../content/types';
 
 const STRINGS = {
   // Card images
-  brand: { en: 'Hanyu Path', id: 'Hanyu Path' },
+  brand: { en: 'Mandarin Lines', id: 'Mandarin Lines' },
   slogan: { en: 'Your path, your way.', id: 'Jalurmu, pilihanmu.' },
   canSay: { en: 'I can say this now', id: 'Sekarang aku bisa bilang' },
   unitChip: { en: 'HSK {level} · Unit {n}', id: 'HSK {level} · Unit {n}' },
@@ -52,16 +52,16 @@ const STRINGS = {
 
   // Text sent with the image or link
   captionUnit: {
-    en: 'I just finished HSK {level} · Unit {n} on Hanyu Path and can now say “{zh}”. Try the first lesson, it takes 2 minutes:',
-    id: 'Aku baru selesai HSK {level} · Unit {n} di Hanyu Path, sekarang bisa bilang “{zh}”. Coba pelajaran pertamanya, cuma 2 menit:',
+    en: 'I just finished HSK {level} · Unit {n} on Mandarin Lines and can now say “{zh}”. Try the first lesson, it takes 2 minutes:',
+    id: 'Aku baru selesai HSK {level} · Unit {n} di Mandarin Lines, sekarang bisa bilang “{zh}”. Coba pelajaran pertamanya, cuma 2 menit:',
   },
   captionLevel: {
-    en: 'I finished HSK {level} on Hanyu Path! Find your own level in 3 minutes:',
-    id: 'Aku menuntaskan HSK {level} di Hanyu Path! Tes levelmu sendiri, cuma 3 menit:',
+    en: 'I finished HSK {level} on Mandarin Lines! Find your own level in 3 minutes:',
+    id: 'Aku menuntaskan HSK {level} di Mandarin Lines! Tes levelmu sendiri, cuma 3 menit:',
   },
   captionStreak: {
-    en: '{days} days of Chinese in a row on Hanyu Path. Start yours, it is free:',
-    id: '{days} hari berturut-turut belajar Mandarin di Hanyu Path. Mulai juga, gratis:',
+    en: '{days} days of Chinese in a row on Mandarin Lines. Start yours, it is free:',
+    id: '{days} hari berturut-turut belajar Mandarin di Mandarin Lines. Mulai juga, gratis:',
   },
 
   // Share sheet
