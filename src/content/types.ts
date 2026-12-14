@@ -78,6 +78,10 @@ export const Character = {
   Putu: 'putu',
   /** Tourist is a visitor from China in Bali (work line, hotel & retail pack). */
   Tourist: 'tourist',
+  /** Landlord is the owner who shows the learner a flat to rent on the life line. */
+  Landlord: 'landlord',
+  /** Neighbour is the learner's next-door neighbour in their building on the life line. */
+  Neighbour: 'neighbour',
 } as const;
 export type Character = (typeof Character)[keyof typeof Character];
 

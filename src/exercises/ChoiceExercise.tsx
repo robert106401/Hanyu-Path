@@ -8,7 +8,11 @@ import { shuffled } from '../content/sentence';
 import { COLORS, UI, FONT } from '../theme';
 
 /** Choice is one tappable answer: a main line plus an optional small line (pinyin or translation). */
-export type Choice = { key: string; main: string; sub?: string; picture?: ReactNode };
+/**
+ * Choice is one answer card. sub sits under the main text from the start (pinyin, say); meaning is a
+ * translation shown only once the answer is graded, so it teaches without giving the answer away.
+ */
+export type Choice = { key: string; main: string; sub?: string; meaning?: string; picture?: ReactNode };
 
 /**
  * ChoiceLayout picks between a list of wide cards, a tighter list for questions under
@@ -97,6 +101,7 @@ export function ChoiceExercise(props: Props) {
                     {c.main}
                   </Text>
                   {!hanzi && c.sub && <Text style={styles.sub}>{c.sub}</Text>}
+                  {!hanzi && props.graded && c.meaning && <Text style={styles.sub}>{c.meaning}</Text>}
                 </View>
               </View>
             </Press3D>
