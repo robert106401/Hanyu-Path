@@ -1,3 +1,5 @@
+import { reportSilentSpeech } from './audioHelp';
+
 /** Speaking rates; slow is far below normal because some voices compress the range. */
 const RATE = { normal: 0.9, slow: 0.4 } as const;
 
@@ -77,6 +79,27 @@ function utteranceFor(text: string, rate: number, pitch = 1): SpeechSynthesisUtt
   return utterance;
 }
 
+/** START_TIMEOUT_MS is how long a voice may take to start before the tap counts as silent. */
+const START_TIMEOUT_MS = 2500;
+
+/**
+ * watchStart reports a silent tap when the device has voices but none for
+ * Mandarin, or when the utterance never starts while it is still the current
+ * playback. iOS still "starts" speech that the silent switch mutes, so this
+ * catches a missing or broken voice, not the switch.
+ */
+function watchStart(utterance: SpeechSynthesisUtterance, id: number): void {
+  if (voices.length > 0 && !voices.some((v) => v.lang.replace('_', '-').startsWith('zh'))) {
+    reportSilentSpeech();
+    return;
+  }
+  let started = false;
+  utterance.addEventListener('start', () => (started = true));
+  setTimeout(() => {
+    if (!started && id === playback) reportSilentSpeech();
+  }, START_TIMEOUT_MS);
+}
+
 /** wordsOf splits a sentence into words so slow playback can pause between them. */
 function wordsOf(text: string): string[] {
   if (!('Segmenter' in Intl)) return [text];
@@ -99,6 +122,7 @@ export function speakChinese(text: string, slow = false): void {
   const speakFrom = (index: number) => {
     if (id !== playback || index >= queue.length) return;
     const utterance = utteranceFor(queue[index], slow ? RATE.slow : RATE.normal);
+    if (index === 0) watchStart(utterance, id);
     utterance.onend = () => setTimeout(() => speakFrom(index + 1), SLOW_GAP_MS);
     synth.speak(utterance);
   };
