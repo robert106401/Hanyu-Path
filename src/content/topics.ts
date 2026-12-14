@@ -53,12 +53,12 @@ export const TOPICS: readonly Topic[] = [
   {
     id: TopicId.Home,
     name: { en: 'Home', id: 'Rumah' },
-    hskUnits: ['hsk1-u7', 'hsk2-u4', 'hsk3-u5', 'hsk3-u6', 'hsk4-u10', 'hsk4-u21', 'hsk5-u2'],
+    hskUnits: ['hsk1-u7', 'hsk2-u4', 'hsk3-u5', 'hsk3-u6', 'hsk4-u10', 'hsk4-u21', 'hsk5-u2', 'hsk6-u9'],
   },
   {
     id: TopicId.Shop,
     name: { en: 'Shopping', id: 'Belanja' },
-    hskUnits: ['hsk1-u10', 'hsk2-u6', 'hsk3-u8', 'hsk3-u20', 'hsk4-u5', 'hsk5-u7', 'hsk5-u26'],
+    hskUnits: ['hsk1-u10', 'hsk2-u6', 'hsk3-u8', 'hsk3-u20', 'hsk4-u5', 'hsk5-u7', 'hsk5-u26', 'hsk6-u11'],
   },
   {
     id: TopicId.Health,
@@ -102,6 +102,7 @@ export const TOPICS: readonly Topic[] = [
       'hsk6-u5',
       'hsk5-u30',
       'hsk5-u31',
+      'hsk6-u10',
     ],
   },
   {

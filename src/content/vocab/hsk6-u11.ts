@@ -1,0 +1,58 @@
+import type { WordEntry } from '../types';
+
+/**
+ * HSK6_U11_WORDS are the level-6 words of HSK 6 unit 11 (spending, saving and
+ * investing). 余额 is taught here too but is defined once, as a daily-life
+ * scene word, in vocab/life.ts. Levels follow the 2025 syllabus as listed in
+ * data/hsk-levels-2025.json.
+ */
+export const HSK6_U11_WORDS = {
+  昂贵: { hanzi: '昂贵', pinyin: 'ángguì', level: 6, gloss: { en: 'costly; expensive (formal)', id: 'mahal (formal)' } },
+  实惠: { hanzi: '实惠', pinyin: 'shíhuì', level: 6, gloss: { en: 'good value for money', id: 'hemat; sepadan harganya' } },
+  百货: { hanzi: '百货', pinyin: 'bǎihuò', level: 6, gloss: { en: 'general merchandise', id: 'barang kebutuhan sehari-hari' } },
+  店铺: { hanzi: '店铺', pinyin: 'diànpù', level: 6, gloss: { en: 'shop; store', id: 'toko; kios' } },
+  齐全: { hanzi: '齐全', pinyin: 'qíquán', level: 6, gloss: { en: 'complete; well stocked', id: 'lengkap' } },
+  套餐: { hanzi: '套餐', pinyin: 'tàocān', level: 6, gloss: { en: 'set meal; package (plan)', id: 'paket' } },
+  下单: { hanzi: '下单', pinyin: 'xiàdān', level: 6, gloss: { en: 'to place an order', id: 'memesan; membuat pesanan' } },
+  发票: { hanzi: '发票', pinyin: 'fāpiào', level: 6, gloss: { en: 'invoice; official receipt', id: 'faktur; kuitansi resmi' } },
+  券: { hanzi: '券', pinyin: 'quàn', level: 6, gloss: { en: 'coupon; ticket', id: 'kupon; voucher' } },
+  免: { hanzi: '免', pinyin: 'miǎn', level: 6, gloss: { en: 'to exempt; free of', id: 'dibebaskan; gratis' } },
+  账单: { hanzi: '账单', pinyin: 'zhàngdān', level: 6, gloss: { en: 'bill; statement', id: 'tagihan' } },
+  多余: { hanzi: '多余', pinyin: 'duōyú', level: 6, gloss: { en: 'unnecessary; superfluous', id: 'tidak perlu; berlebihan' } },
+  冲动: { hanzi: '冲动', pinyin: 'chōngdòng', level: 6, gloss: { en: 'impulse; impulsive', id: 'dorongan hati; impulsif' } },
+  只顾: { hanzi: '只顾', pinyin: 'zhǐgù', level: 6, gloss: { en: 'to think only of', id: 'hanya memikirkan' } },
+  支出: { hanzi: '支出', pinyin: 'zhīchū', level: 6, gloss: { en: 'expenses; to pay out', id: 'pengeluaran' } },
+  剩余: { hanzi: '剩余', pinyin: 'shèngyú', level: 6, gloss: { en: 'remaining; left over', id: 'sisa' } },
+  扣: { hanzi: '扣', pinyin: 'kòu', level: 6, gloss: { en: 'to deduct', id: 'memotong (uang)' } },
+  款: { hanzi: '款', pinyin: 'kuǎn', level: 6, gloss: { en: 'sum of money; payment', id: 'sejumlah uang; pembayaran' } },
+  分期: { hanzi: '分期', pinyin: 'fēnqī', level: 6, gloss: { en: 'in instalments', id: 'mencicil' } },
+  金额: { hanzi: '金额', pinyin: 'jīn’é', level: 6, gloss: { en: 'amount (of money)', id: 'jumlah uang' } },
+  小气: { hanzi: '小气', pinyin: 'xiǎoqi', level: 6, gloss: { en: 'stingy', id: 'pelit' } },
+  白白: { hanzi: '白白', pinyin: 'báibái', level: 6, gloss: { en: 'in vain; for nothing', id: 'sia-sia' } },
+  算了: { hanzi: '算了', pinyin: 'suànle', level: 6, gloss: { en: 'forget it; let it go', id: 'sudahlah' } },
+  彩票: { hanzi: '彩票', pinyin: 'cǎipiào', level: 6, gloss: { en: 'lottery ticket', id: 'tiket lotre' } },
+  中奖: { hanzi: '中奖', pinyin: 'zhòngjiǎng', level: 6, gloss: { en: 'to win a prize', id: 'menang hadiah' } },
+  抽奖: { hanzi: '抽奖', pinyin: 'chōujiǎng', level: 6, gloss: { en: 'to draw for prizes; lucky draw', id: 'undian berhadiah' } },
+  奖品: { hanzi: '奖品', pinyin: 'jiǎngpǐn', level: 6, gloss: { en: 'prize (object)', id: 'hadiah (barang)' } },
+  金钱: { hanzi: '金钱', pinyin: 'jīnqián', level: 6, gloss: { en: 'money (as a value)', id: 'uang (sebagai nilai)' } },
+  财富: { hanzi: '财富', pinyin: 'cáifù', level: 6, gloss: { en: 'wealth; riches', id: 'kekayaan' } },
+  财物: { hanzi: '财物', pinyin: 'cáiwù', level: 6, gloss: { en: 'valuables; belongings', id: 'harta benda' } },
+  财产: { hanzi: '财产', pinyin: 'cáichǎn', level: 6, gloss: { en: 'property; estate', id: 'harta milik' } },
+  资产: { hanzi: '资产', pinyin: 'zīchǎn', level: 6, gloss: { en: 'assets', id: 'aset' } },
+  占有: { hanzi: '占有', pinyin: 'zhànyǒu', level: 6, gloss: { en: 'to own; to occupy', id: 'menguasai; memiliki' } },
+  持有: { hanzi: '持有', pinyin: 'chíyǒu', level: 6, gloss: { en: 'to hold (shares, documents)', id: 'memegang (saham, dokumen)' } },
+  破产: { hanzi: '破产', pinyin: 'pòchǎn', level: 6, gloss: { en: 'to go bankrupt', id: 'bangkrut' } },
+  理财: { hanzi: '理财', pinyin: 'lǐcái', level: 6, gloss: { en: 'to manage money', id: 'mengelola keuangan' } },
+  理性: { hanzi: '理性', pinyin: 'lǐxìng', level: 6, gloss: { en: 'rational', id: 'rasional' } },
+  储蓄: { hanzi: '储蓄', pinyin: 'chǔxù', level: 6, gloss: { en: 'savings; to save', id: 'tabungan; menabung' } },
+  利息: { hanzi: '利息', pinyin: 'lìxī', level: 6, gloss: { en: 'interest (on money)', id: 'bunga (uang)' } },
+  投资: { hanzi: '投资', pinyin: 'tóuzī', level: 6, gloss: { en: 'to invest; investment', id: 'berinvestasi; investasi' } },
+  收益: { hanzi: '收益', pinyin: 'shōuyì', level: 6, gloss: { en: 'returns; earnings', id: 'keuntungan; hasil' } },
+  基金: { hanzi: '基金', pinyin: 'jījīn', level: 6, gloss: { en: 'fund', id: 'dana; reksa dana' } },
+  股票: { hanzi: '股票', pinyin: 'gǔpiào', level: 6, gloss: { en: 'shares; stock', id: 'saham' } },
+  股市: { hanzi: '股市', pinyin: 'gǔshì', level: 6, gloss: { en: 'stock market', id: 'pasar saham' } },
+  炒股: { hanzi: '炒股', pinyin: 'chǎogǔ', level: 6, gloss: { en: 'to trade shares', id: 'main saham' } },
+  汇款: { hanzi: '汇款', pinyin: 'huìkuǎn', level: 6, gloss: { en: 'to send money; remittance', id: 'mengirim uang; kiriman uang' } },
+  倒闭: { hanzi: '倒闭', pinyin: 'dǎobì', level: 6, gloss: { en: 'to close down (a business)', id: 'gulung tikar' } },
+  不至于: { hanzi: '不至于', pinyin: 'búzhìyú', level: 6, gloss: { en: 'not go so far as to', id: 'tidak sampai' } },
+} as const satisfies Record<string, WordEntry>;
