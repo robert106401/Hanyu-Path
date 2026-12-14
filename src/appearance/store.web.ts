@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { REFINED_ART_CSS } from '../components/artStyle';
 import { cssVar, ThemeStyle, UiToken, type UiPalette } from '../theme';
 import { DEFAULT_THEME, HomeLayout, ThemeId, THEMES, type Theme } from './themes';
 
@@ -44,7 +45,8 @@ const css = (id: ThemeId): string => {
   return (
     `:root{${vars}--hp-blur:${blur};--hp-font:${theme.font};color-scheme:${theme.dark ? 'dark' : 'light'};}` +
     `html,body{background:${theme.backdrop};}` +
-    `#root{background:transparent;}`
+    `#root{background:transparent;}` +
+    (theme.style === ThemeStyle.Refined ? REFINED_ART_CSS : '')
   );
 };
 

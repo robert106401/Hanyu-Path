@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
-import { COLORS, FONT } from '../theme';
+import { useThemeStyle } from '../appearance/store';
+import { COLORS, FONT, ThemeStyle } from '../theme';
 import { INK } from './sceneKit';
 
 /**
@@ -262,6 +263,16 @@ export function HouseFront(props: { x: number; y: number; old?: boolean; scale?:
 
 /** MoodFace draws a round face on its own, for words about feelings. */
 export function MoodFace(props: { x: number; y: number; r: number; mood: Mood; color?: string }) {
+  if (useThemeStyle() === ThemeStyle.Refined) {
+    // The refined look shows the feeling on a person's head instead of an emoji disc.
+    return (
+      <G transform={`translate(${props.x} ${props.y}) scale(${props.r / 14}) translate(-20 -18)`}>
+        <Circle cx={20} cy={18} r={14} fill={SKIN} />
+        <Path d="M6 16 Q8 2 20 3 Q32 2 34 16 Q26 9 20 10 Q12 9 6 16 Z" fill="#2B2730" />
+        <Face mood={props.mood} />
+      </G>
+    );
+  }
   return (
     <G transform={`translate(${props.x} ${props.y}) scale(${props.r / 14}) translate(-20 -18)`}>
       <Circle cx={20} cy={18} r={14} fill={props.color ?? COLORS.gold} stroke={INK} strokeWidth={1.4} />

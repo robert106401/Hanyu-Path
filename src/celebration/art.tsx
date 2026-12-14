@@ -3,7 +3,8 @@ import Svg, { Circle, Defs, Ellipse, LinearGradient, Path, Rect, Stop } from 're
 import { Text } from '../components/Text';
 import type { HskLevel } from '../content/types';
 import { BadgeTone } from '../state/achievements';
-import { COLORS, FONT } from '../theme';
+import { useThemeStyle } from '../appearance/store';
+import { COLORS, FONT, ThemeStyle } from '../theme';
 
 /** Tone is a fill colour with its darker edge and pale wash, as the theme pairs them. */
 export type Tone = { main: string; edge: string; soft: string };
@@ -28,6 +29,24 @@ export const levelTone = (level: HskLevel): Tone => LEVEL_CYCLE[(level - 1) % LE
 
 const LOCKED: Tone = { main: COLORS.locked, edge: COLORS.lockedEdge, soft: '#F4F1EC' };
 
+/**
+ * QUIET_TONES are the refined look's award colours: each playful tone with the
+ * saturation taken down, so awards read as earned marks rather than stickers.
+ */
+const QUIET_TONES: Record<string, Tone> = {
+  [COLORS.jade]: { main: '#3D8F68', edge: '#2E7152', soft: '#E7F1EB' },
+  [COLORS.sky]: { main: '#3F78B3', edge: '#2F5F90', soft: '#E6EEF6' },
+  [COLORS.gold]: { main: '#C29A3E', edge: '#9C7A2C', soft: '#F5EEDD' },
+  [COLORS.plum]: { main: '#7558A8', edge: '#5C4487', soft: '#EEE9F5' },
+  [COLORS.red]: { main: '#B9514A', edge: '#953F39', soft: '#F5E6E4' },
+};
+
+/** quiet maps a tone to its refined counterpart, leaving the locked grey as it is. */
+const quiet = (tone: Tone): Tone => QUIET_TONES[tone.main] ?? tone;
+
+/** useRefined reports whether awards should be drawn in the refined look. */
+const useRefined = () => useThemeStyle() === ThemeStyle.Refined;
+
 /** rosette draws a scalloped seal outline with the given number of bumps around a 50,50 centre. */
 function rosette(bumps: number, outer: number, inner: number): string {
   const step = (Math.PI * 2) / bumps;
@@ -44,6 +63,7 @@ function rosette(bumps: number, outer: number, inner: number): string {
  * unit's emblem hanzi in its HSK level's colour. Locked medals are grey.
  */
 export function Medal(props: { emblem: string; tone: Tone; size: number; locked?: boolean }) {
+  if (useRefined()) return <FlatMedal {...props} />;
   const tone = props.locked ? LOCKED : props.tone;
   const rim = props.locked ? LOCKED : BADGE_TONES.gold;
   const { size } = props;
@@ -72,6 +92,7 @@ export function Medal(props: { emblem: string; tone: Tone; size: number; locked?
 
 /** Trophy is the HSK level cup: a shining gold cup with the level on its plate. */
 export function Trophy(props: { level: HskLevel; size: number; locked?: boolean }) {
+  if (useRefined()) return <FlatTrophy {...props} />;
   const { size } = props;
   const gold = props.locked ? LOCKED : BADGE_TONES.gold;
   const plate = props.locked ? LOCKED : levelTone(props.level);
@@ -107,6 +128,7 @@ export function Trophy(props: { level: HskLevel; size: number; locked?: boolean 
 
 /** BadgeSeal draws a badge as a scalloped seal in its rank colour, stamped with its hanzi; locked seals are grey. */
 export function BadgeSeal(props: { glyph: string; tone: BadgeTone; size: number; locked?: boolean }) {
+  if (useRefined()) return <FlatSeal {...props} />;
   const tone = props.locked ? LOCKED : BADGE_TONES[props.tone];
   const { size } = props;
   return (
@@ -132,10 +154,80 @@ export function BadgeSeal(props: { glyph: string; tone: BadgeTone; size: number;
   );
 }
 
+
+/** FlatMedal is the refined unit medal: a plain disc with a fine inner ring on a two-band ribbon, no shine. */
+function FlatMedal(props: { emblem: string; tone: Tone; size: number; locked?: boolean }) {
+  const tone = props.locked ? LOCKED : quiet(props.tone);
+  const { size } = props;
+  const glyph = size * (props.emblem.length > 1 ? 0.2 : 0.3);
+  return (
+    <View style={{ width: size, height: size * 1.25 }}>
+      <Svg width={size} height={size * 1.25} viewBox="0 0 100 125">
+        <Path d="M31 0 H47 L42 50 H26 Z" fill={tone.edge} />
+        <Path d="M69 0 H53 L58 50 H74 Z" fill={tone.main} />
+        <Circle cx={50} cy={78} r={33} fill={tone.main} />
+        <Circle cx={50} cy={78} r={27} fill="none" stroke={props.locked ? '#fff' : '#ffffff80'} strokeWidth={1.2} />
+      </Svg>
+      <View style={[styles.medalFace, { top: size * 0.47, width: size * 0.62, height: size * 0.62, marginLeft: -size * 0.31 }]}>
+        <Text style={[styles.flatHanzi, { fontSize: glyph, lineHeight: glyph * 1.2, color: props.locked ? '#B7AFA3' : '#fff' }]}>
+          {props.emblem}
+        </Text>
+      </View>
+    </View>
+  );
+}
+
+/** FlatTrophy is the refined HSK cup: a flat geometric cup in muted gold with the level on its plate. */
+function FlatTrophy(props: { level: HskLevel; size: number; locked?: boolean }) {
+  const { size } = props;
+  const gold = props.locked ? LOCKED : quiet(BADGE_TONES.gold);
+  const plate = props.locked ? LOCKED : quiet(levelTone(props.level));
+  return (
+    <View style={{ width: size, height: size * 1.1 }}>
+      <Svg width={size} height={size * 1.1} viewBox="0 0 100 110">
+        <Path d="M24 20 Q8 20 9 34 Q10 48 28 52" stroke={gold.edge} strokeWidth={5} fill="none" strokeLinecap="round" />
+        <Path d="M76 20 Q92 20 91 34 Q90 48 72 52" stroke={gold.edge} strokeWidth={5} fill="none" strokeLinecap="round" />
+        <Path d="M22 10 H78 V30 Q78 62 50 64 Q22 62 22 30 Z" fill={gold.main} />
+        <Path d="M50 10 H78 V30 Q78 62 50 64 Z" fill={gold.edge} opacity={0.35} />
+        <Rect x={45} y={63} width={10} height={15} fill={gold.edge} />
+        <Rect x={33} y={78} width={34} height={8} rx={1.5} fill={gold.main} />
+        <Rect x={22} y={86} width={56} height={18} rx={3} fill={plate.main} />
+      </Svg>
+      <View style={[styles.plate, { top: size * 0.86, height: size * 0.18 }]}>
+        <Text style={[styles.flatPlate, { fontSize: size * 0.1, color: props.locked ? '#B7AFA3' : '#fff' }]}>HSK {props.level}</Text>
+      </View>
+    </View>
+  );
+}
+
+/**
+ * FlatSeal is the refined badge: a square name seal (印章) in its rank colour,
+ * with a fine inner border around the hanzi, like a stamp in a certificate.
+ */
+function FlatSeal(props: { glyph: string; tone: BadgeTone; size: number; locked?: boolean }) {
+  const tone = props.locked ? LOCKED : quiet(BADGE_TONES[props.tone]);
+  const { size } = props;
+  return (
+    <View style={{ width: size, height: size }}>
+      <Svg width={size} height={size} viewBox="0 0 100 100">
+        <Rect x={10} y={10} width={80} height={80} rx={14} fill={props.locked ? '#EFEBE5' : tone.soft} />
+        <Rect x={18} y={18} width={64} height={64} rx={8} fill="none" stroke={props.locked ? '#D8D1C6' : tone.main} strokeWidth={2} />
+      </Svg>
+      <View style={[StyleSheet.absoluteFill, styles.center]}>
+        <Text style={[styles.flatHanzi, { fontSize: size * 0.34, lineHeight: size * 0.42, color: props.locked ? '#C9C1B5' : tone.edge }]}>
+          {props.glyph}
+        </Text>
+      </View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   center: { alignItems: 'center', justifyContent: 'center' },
   medalFace: { position: 'absolute', left: '50%', alignItems: 'center', justifyContent: 'center' },
   hanzi: { fontFamily: FONT.hanzi, fontWeight: '900', textAlign: 'center' },
   plate: { position: 'absolute', left: 0, right: 0, alignItems: 'center', justifyContent: 'center' },
   plateText: { fontWeight: '900', letterSpacing: 1 },
+  flatHanzi: { fontFamily: FONT.hanzi, fontWeight: '600', textAlign: 'center' },
+  flatPlate: { fontWeight: '600', letterSpacing: 0.5 },
 });
