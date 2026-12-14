@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { LIFE, LineId, STUDY, WORK } from '../../content/lines';
+import { CSCA, LIFE, LineId, STUDY, WORK } from '../../content/lines';
 import type { Gloss, Locale } from '../../content/types';
 import { colorOf } from '../lines/LineHome';
 import { ChoiceCard, StepFrame, type StepCount } from './parts';
@@ -12,7 +12,7 @@ const GOAL_COPY = {
   cta: { en: 'Continue', id: 'Lanjut' },
 } satisfies Record<string, Gloss>;
 
-/** GOALS lists one choice per learning line, in the order the lines branch off. */
+/** GOALS lists one choice per learning line, in the order the lines appear on the home screen. */
 const GOALS: readonly { line: LineId; badge: string; soft: string; title: Gloss; detail: Gloss }[] = [
   {
     line: LineId.Hsk,
@@ -40,7 +40,14 @@ const GOALS: readonly { line: LineId; badge: string; soft: string; title: Gloss;
     badge: '留',
     soft: STUDY.soft,
     title: { en: 'Study in China', id: 'Kuliah di Tiongkok' },
-    detail: { en: 'Apply, CSCA, degree classes in Chinese', id: 'Mendaftar, CSCA, kuliah dalam bahasa Mandarin' },
+    detail: { en: 'Apply, settle in, degree classes in Chinese', id: 'Mendaftar, beradaptasi, kuliah dalam bahasa Mandarin' },
+  },
+  {
+    line: LineId.Csca,
+    badge: '测',
+    soft: CSCA.soft,
+    title: { en: 'Prepare for the CSCA', id: 'Persiapan CSCA' },
+    detail: { en: "China's entrance test for bachelor's degrees", id: 'Tes masuk kuliah S1 di Tiongkok' },
   },
 ];
 

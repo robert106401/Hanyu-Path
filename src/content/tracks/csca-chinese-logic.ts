@@ -185,13 +185,13 @@ const gap = (
 });
 
 /**
- * STUDY_CSCA_LOGIC is unit 3 of the study line's CSCA prep pack. Ms Zhou shows how linking words
+ * CSCA_CHINESE_LOGIC is unit 3 of the study line's CSCA prep pack. Ms Zhou shows how linking words
  * carry a paragraph, and Rizky and Ayu rebuild short science and humanities paragraphs: the skill
  * behind the outline's paragraph-building and sentence-completion question types (选词成段, 补全语句).
  * It teaches no new words; every item is original practice, not an official question.
  */
-export const STUDY_CSCA_LOGIC: Unit = {
-  id: "study-csca-logic",
+export const CSCA_CHINESE_LOGIC: Unit = {
+  id: "csca-chinese-logic",
   level: 5,
   title: { en: "Following a paragraph", id: "Memahami alur paragraf" },
   scene: {
@@ -205,7 +205,7 @@ export const STUDY_CSCA_LOGIC: Unit = {
   emblem: "段",
   lessons: [
     {
-      id: "study-csca-logic-l1",
+      id: "csca-chinese-logic-l1",
       title: { en: "Linking words", id: "Kata penghubung" },
       teaches: [],
       exercises: [
@@ -232,7 +232,7 @@ export const STUDY_CSCA_LOGIC: Unit = {
       ],
     },
     {
-      id: "study-csca-logic-l2",
+      id: "csca-chinese-logic-l2",
       title: {
         en: "Ms Zhou's linking chart",
         id: "Bagan kata penghubung Bu Zhou",
@@ -375,7 +375,7 @@ export const STUDY_CSCA_LOGIC: Unit = {
       ],
     },
     {
-      id: "study-csca-logic-l3",
+      id: "csca-chinese-logic-l3",
       title: {
         en: "Rebuild a paragraph with Ayu",
         id: "Menyusun paragraf bersama Ayu",
@@ -606,7 +606,7 @@ export const STUDY_CSCA_LOGIC: Unit = {
       ],
     },
     {
-      id: "study-csca-logic-l4",
+      id: "csca-chinese-logic-l4",
       title: {
         en: "Challenge: follow the logic",
         id: "Tantangan: ikuti logikanya",

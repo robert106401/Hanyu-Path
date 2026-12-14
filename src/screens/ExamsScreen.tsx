@@ -5,7 +5,8 @@ import { Text } from '../components/Text';
 import { Press3D, ScreenHeader } from '../components/ui';
 import { useThemeStyle } from '../appearance/store';
 import { COURSE } from '../content/course';
-import { Locale, type HskLevel } from '../content/types';
+import { CSCA } from '../content/lines';
+import { Locale, type Gloss, type HskLevel } from '../content/types';
 import { hasExams, papersOf } from '../exam/papers';
 import { EXAM_SPECS } from '../exam/spec';
 import { et } from '../exam/strings';
@@ -33,6 +34,7 @@ export function ExamsScreen(props: Props) {
         {LEVELS.map((level) => (
           <LevelExams key={level} level={level} locale={props.locale} exams={props.exams} onStart={props.onStart} />
         ))}
+        <CscaExams locale={props.locale} />
       </ScrollView>
     </View>
   );
@@ -53,6 +55,42 @@ function LevelExams(props: { level: HskLevel } & Props) {
       ) : (
         <Text style={styles.soon}>{et(props.locale, 'comingSoon')}</Text>
       )}
+    </View>
+  );
+}
+
+/** CSCA_PAPERS lists the CSCA subjects and their published format; practice papers come later. */
+const CSCA_PAPERS: readonly { glyph: string; name: Gloss; format: Gloss }[] = [
+  {
+    glyph: '中',
+    name: { en: 'Subject Chinese', id: 'Bahasa Mandarin akademik' },
+    format: { en: '80 questions · 90 minutes · Chinese only', id: '80 soal · 90 menit · hanya bahasa Mandarin' },
+  },
+  ...[
+    { glyph: '数', name: { en: 'Maths', id: 'Matematika' } },
+    { glyph: '物', name: { en: 'Physics', id: 'Fisika' } },
+    { glyph: '化', name: { en: 'Chemistry', id: 'Kimia' } },
+  ].map((p) => ({ ...p, format: { en: '48 questions · 60 minutes · Chinese or English', id: '48 soal · 60 menit · Mandarin atau Inggris' } })),
+];
+
+/** CscaExams is the CSCA block below the HSK levels: each subject's format, with practice papers coming soon. */
+function CscaExams(props: { locale: Locale }) {
+  const refined = useThemeStyle() === ThemeStyle.Refined;
+  return (
+    <View style={[styles.level, refined ? styles.levelPlain : { backgroundColor: CSCA.soft, borderColor: CSCA.color }]}>
+      <Text style={[styles.levelName, { color: CSCA.edge }]}>CSCA</Text>
+      {CSCA_PAPERS.map((p) => (
+        <View key={p.glyph} style={[styles.paper, refined && styles.paperQuiet]}>
+          <View style={styles.paperHead}>
+            <Text style={[styles.cscaGlyph, { color: CSCA.edge }]}>{p.glyph}</Text>
+            <View style={styles.flex}>
+              <Text style={styles.paperName}>{p.name[props.locale]}</Text>
+              <Text style={styles.meta}>{p.format[props.locale]}</Text>
+              <Text style={styles.soon}>{et(props.locale, 'comingSoon')}</Text>
+            </View>
+          </View>
+        </View>
+      ))}
     </View>
   );
 }
@@ -142,4 +180,5 @@ const styles = StyleSheet.create({
   chip: { backgroundColor: UI.goldSoft, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4, alignItems: 'center' },
   chipScore: { fontSize: 15, fontWeight: '900', color: UI.ink, fontFamily: FONT.ui },
   chipDate: { fontSize: 11, color: UI.muted, fontWeight: '700' },
+  cscaGlyph: { fontSize: 24, fontWeight: '900', fontFamily: FONT.hanzi, width: 32, textAlign: 'center' },
 });

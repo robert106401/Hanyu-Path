@@ -63,7 +63,7 @@ const ctaCheck = async (where) => {
 // unfinished one; tap the section tabs until the unit's card shows.
 const openSectionOf = async (title) => {
   // Tabs can reveal more tabs (the work tower's role-pack floor shows its departments), so rescan after each tap.
-  const tried = new Set(['HSK', 'Life', 'Daily life', 'Work', 'Study', 'Learn', 'Review', 'Exams', 'Explore', 'Me']);
+  const tried = new Set(['HSK', 'Life', 'Daily life', 'Work', 'Study', 'CSCA', 'Learn', 'Review', 'Exams', 'Explore', 'Me']);
   let first = null;
   for (;;) {
     const tabs = await p.evaluate(() => [...document.querySelectorAll('[role=tab]')].map((e) => e.getAttribute('aria-label') ?? e.innerText.trim()));
@@ -79,7 +79,7 @@ const openSectionOf = async (title) => {
 };
 
 // Switch to the line of the first unit with the switch at the top of Learn.
-await click(units[0].id.startsWith('life-') ? 'Life' : units[0].id.startsWith('study-') ? 'Study' : 'Work');
+await click(units[0].id.startsWith('life-') ? 'Life' : units[0].id.startsWith('study-') ? 'Study' : units[0].id.startsWith('csca-') ? 'CSCA' : 'Work');
 await sleep(600);
 
 for (const unit of units) {

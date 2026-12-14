@@ -211,13 +211,13 @@ const STEPS: Material = {
 };
 
 /**
- * STUDY_CSCA_READING is unit 4 of the study line's CSCA prep pack. Rizky and Ayu practise the
+ * CSCA_CHINESE_READING is unit 4 of the study line's CSCA prep pack. Rizky and Ayu practise the
  * reading-comprehension type of the CSCA Chinese test on original texts: a humanities passage on
  * the history of paper, a science passage on speed, a lab sheet and an education passage. Facts
  * about the test come only from the verified list in docs/study-plan-2.md. It teaches no new words.
  */
-export const STUDY_CSCA_READING: Unit = {
-  id: 'study-csca-reading',
+export const CSCA_CHINESE_READING: Unit = {
+  id: 'csca-chinese-reading',
   level: 5,
   title: { en: 'Subject reading', id: 'Bacaan bidang studi' },
   scene: {
@@ -231,7 +231,7 @@ export const STUDY_CSCA_READING: Unit = {
   emblem: '读',
   lessons: [
     {
-      id: 'study-csca-reading-l1',
+      id: 'csca-chinese-reading-l1',
       title: { en: 'CSCA reading: key words', id: 'Bacaan CSCA: kata kunci' },
       teaches: [],
       exercises: [
@@ -254,7 +254,7 @@ export const STUDY_CSCA_READING: Unit = {
       ],
     },
     {
-      id: 'study-csca-reading-l2',
+      id: 'csca-chinese-reading-l2',
       title: { en: 'A history text', id: 'Teks sejarah' },
       teaches: [],
       exercises: [
@@ -330,7 +330,7 @@ export const STUDY_CSCA_READING: Unit = {
       ],
     },
     {
-      id: 'study-csca-reading-l3',
+      id: 'csca-chinese-reading-l3',
       title: { en: 'A science text', id: 'Teks sains' },
       teaches: [],
       exercises: [
@@ -545,7 +545,7 @@ export const STUDY_CSCA_READING: Unit = {
       ],
     },
     {
-      id: 'study-csca-reading-l4',
+      id: 'csca-chinese-reading-l4',
       title: {
         en: 'Challenge: subject reading',
         id: 'Tantangan: bacaan bidang studi',

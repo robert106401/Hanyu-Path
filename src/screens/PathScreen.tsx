@@ -16,12 +16,12 @@ import { COLORS, UI, FONT, ThemeStyle } from '../theme';
 import { useHomeLayout, useThemeStyle, useUiPalette } from '../appearance/store';
 import { HomeLayout } from '../appearance/themes';
 import { getWord } from '../content/words';
-import { LIFE, LineId, STUDY, WORK } from '../content/lines';
+import { CSCA, LIFE, LineId, STUDY, WORK } from '../content/lines';
 import { STAGES } from '../content/stages';
 import { currentLesson, currentStageIndex, LessonState, lessonState, levelPassed, passedLessons, unitFinished, unitPassed, unitsToSkip } from '../state/course';
 import { JumpSheet } from './placement/JumpSheet';
 import { pt } from './placement/copy';
-import { CampusMap, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
+import { CampusMap, ExamHall, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
 
 /** NodeState is a lesson stop's look; it is the lesson's place in the course (done, tested out, next, locked). */
 const NodeState = LessonState;
@@ -222,7 +222,10 @@ export function PathScreen(props: Props) {
 
       {line === LineId.Life && <LifeTown line={LIFE} completed={passed} locale={locale} onStart={props.onStart} />}
       {line === LineId.Work && <WorkTower line={WORK} completed={passed} locale={locale} onStart={props.onStart} />}
-      {line === LineId.Study && <CampusMap line={STUDY} completed={passed} locale={locale} onStart={props.onStart} onExplore={props.onExplore} />}
+      {line === LineId.Study && (
+        <CampusMap line={STUDY} completed={passed} locale={locale} onStart={props.onStart} onExplore={props.onExplore} onCsca={() => props.onLine(LineId.Csca)} />
+      )}
+      {line === LineId.Csca && <ExamHall line={CSCA} completed={passed} locale={locale} onStart={props.onStart} />}
       {line === LineId.Hsk && (
       <>
       <LevelTabs

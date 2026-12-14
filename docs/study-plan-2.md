@@ -62,8 +62,8 @@ Professor Liu's lab and Ayu asks her first question in Chinese at a lecture; yea
 - B: study-class-library, -exams, -talk (level 4)
 - C: study-academic-lecture, -textbook, -lab, -article (level 5)
 - D: study-academic-discuss, -paper, -advisor, -final (level 5)
-- E: study-csca-hanzi, -words, -logic (level 5)
-- F: study-csca-reading, -timed (level 5)
+- E: csca-chinese-hanzi, -words, -logic (level 5)
+- F: csca-chinese-reading, -timed (level 5)
 Only edit your own unit files plus additive entries in lines.ts / vocab/study.ts / scenes/study.tsx, to keep merges easy.
 If the checker requires 刘教授 to be taught before use in your units, teach it in your first unit and say so (lead dedupes).
 
