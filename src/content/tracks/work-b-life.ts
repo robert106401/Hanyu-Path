@@ -227,9 +227,9 @@ export const WORK_B_LIFE: Unit = {
         {
           kind: K.Respond,
           speaker: Character.Foreman,
-          prompt: say(['春节', '我', '要', '回', '中国', '两', '个', '星期', '。', '你', '开斋节', '回', '家', '吗', '？'], "I'm going back to China for two weeks at Spring Festival. Are you going home for Lebaran?", 'Saat Imlek saya pulang ke Tiongkok dua minggu. Kamu pulang kampung saat Lebaran?'),
+          prompt: say(['春节', '我', '回', '中国', '。', '你', '开斋节', '回', '家', '吗', '？'], "I'm going back to China for Spring Festival. Are you going home for Lebaran?", 'Saat Imlek saya pulang ke Tiongkok. Kamu pulang saat Lebaran?'),
           options: [
-            say(['回', '，', '我', '已经', '买', '好', '机票', '了', '。', '祝', '您', '春节', '快乐', '！'], "Yes, I've already bought my ticket. Happy Spring Festival!", 'Pulang, tiket sudah saya beli. Selamat Imlek, Pak!'),
+            say(['回', '，', '机票', '买', '好', '了', '。', '春节', '快乐', '！'], "Yes, ticket's bought. Happy Spring Festival!", 'Pulang, tiket sudah dibeli. Selamat Imlek!'),
             say(['春节', '是', '我们', '的', '节日', '。'], 'Spring Festival is our festival.', 'Imlek itu hari raya kami.'),
             say(['沙爹', '很', '便宜', '。'], 'Satay is cheap.', 'Sate murah.'),
           ],

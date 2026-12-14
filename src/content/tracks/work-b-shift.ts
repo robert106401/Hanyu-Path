@@ -20,8 +20,7 @@ const LOG: Material = {
   title: say(['昨天', '晚上', '的', '班'], 'Last night\'s shift', 'Sif tadi malam'),
   rows: [
     { words: say(['完成', '的', '工单'], 'Work orders done', 'Perintah kerja selesai'), side: '12' },
-    { words: say(['还', '没有', '完成', '的', '工单'], 'Work orders still open', 'Perintah kerja belum selesai'), side: '3' },
-    { words: say(['巡检'], 'Inspection rounds', 'Patroli inspeksi'), side: '22:00 · 2:00 · 5:00' },
+    { words: say(['没有', '完成', '的', '工单'], 'Work orders not done', 'Perintah kerja belum selesai'), side: '3' },
     { words: say(['材料', '到', '晚', '了'], 'Materials arrived late', 'Material datang terlambat'), side: '3:10' },
     { words: say(['五', '号', '门', '的', '灯', '坏', '了'], 'Light at door 5 broken', 'Lampu pintu 5 rusak'), side: '4:30' },
   ],
@@ -127,7 +126,7 @@ export const WORK_B_SHIFT: Unit = {
           kind: K.Spot,
           material: LOG,
           question: say(['材料', '几', '点', '到', '的', '？'], 'What time did the materials arrive?', 'Material datang jam berapa?'),
-          answer: 3,
+          answer: 2,
         },
         {
           kind: K.Overhear,
@@ -221,10 +220,10 @@ export const WORK_B_SHIFT: Unit = {
         {
           kind: K.Respond,
           speaker: Character.Engineer,
-          prompt: say(['阿迪', '，', '那', '三', '个', '工单', '今天', '几', '点', '能', '做', '完', '？'], 'Adi, when today can those three work orders be finished?', 'Adi, tiga perintah kerja itu hari ini bisa selesai jam berapa?'),
+          prompt: say(['那', '三', '个', '工单', '几', '点', '能', '做', '完', '？'], 'When can those three work orders be finished?', 'Tiga perintah kerja itu bisa selesai jam berapa?'),
           options: [
-            say(['白天', '的', '同事', '接着', '做', '，', '中午', '十', '二', '点', '以前', '能', '做', '完', '。'], 'The day shift is carrying on with them; they can be done before twelve noon.', 'Rekan sif pagi melanjutkan, sebelum jam dua belas siang bisa selesai.'),
-            say(['我', '下班', '了', '，', '跟', '我', '没有', '关系', '。'], "I'm off work, it's nothing to do with me.", 'Saya sudah pulang, bukan urusan saya.'),
+            say(['白天', '的', '同事', '接着', '做', '，', '十', '二', '点', '以前', '做', '完', '。'], 'The day shift carries on; done before twelve.', 'Sif pagi melanjutkan, selesai sebelum jam dua belas.'),
+            say(['我', '下班', '了', '，', '跟', '我', '没有', '关系', '。'], "I'm off work, not my business.", 'Saya sudah pulang, bukan urusan saya.'),
             say(['五', '号', '门', '的', '灯', '是', '新', '的', '。'], 'The light at door 5 is new.', 'Lampu pintu 5 masih baru.'),
           ],
           answer: 0,
@@ -271,7 +270,7 @@ export const WORK_B_SHIFT: Unit = {
           kind: K.Spot,
           material: LOG,
           question: say(['什么', '东西', '坏', '了', '？'], 'What is broken?', 'Apa yang rusak?'),
-          answer: 4,
+          answer: 3,
         },
         {
           kind: K.Build,
