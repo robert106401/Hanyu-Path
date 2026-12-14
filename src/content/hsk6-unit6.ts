@@ -950,7 +950,7 @@ export const HSK6_UNIT6: Unit = {
     {
       id: 'hsk6-u6-l4',
       title: { en: 'In the kitchen', id: 'Di dapur' },
-      teaches: ['醋', '酱', '酱油', '辣椒', '花生', '面粉', '粉', '香肠', '夹', '泡', '料', '粒', '盘'],
+      teaches: ['醋', '酱', '酱油', '辣椒', '花生', '面粉', '粉', '香肠', '夹', '泡', '料', '粒', '盘_pan6'],
       exercises: [
         {
           kind: K.NewWord,
@@ -1065,12 +1065,33 @@ export const HSK6_UNIT6: Unit = {
         },
         {
           kind: K.NewWord,
-          word: '盘',
+          word: '盘_pan6',
           example: say(
-            ['他', '一', '个人', '吃', '了', '两', '盘', '饺子', '。'],
-            'He ate two plates of dumplings by himself.',
-            'Dia sendirian makan dua piring pangsit.',
+            [
+              '超市',
+              '每',
+              '个',
+              '月',
+              '都',
+              '要',
+              '盘_pan6',
+              '一',
+              '次',
+              '货',
+              '，',
+              '看',
+              '看',
+              '有',
+              '没有',
+              '过期',
+              '的',
+              '食品',
+              '。',
+            ],
+            'The supermarket takes stock every month to check for expired food.',
+            'Supermarket menghitung stok setiap bulan untuk memeriksa makanan kedaluwarsa.',
           ),
+          collocations: [say(['盘_pan6', '货'], 'take stock', 'menghitung stok')],
         },
         { kind: K.Listen, word: '辣椒', options: ['辣椒', '垃圾', '那些'] },
         {
@@ -1079,7 +1100,7 @@ export const HSK6_UNIT6: Unit = {
             ['泡', '茶'],
             ['夹', '菜'],
             ['放', '醋'],
-            ['一', '盘'],
+            ['盘_pan6', '货'],
           ],
         },
         {
