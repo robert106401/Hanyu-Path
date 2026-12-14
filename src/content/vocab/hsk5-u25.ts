@@ -1,0 +1,46 @@
+import type { WordEntry } from '../types';
+
+/**
+ * HSK5_U25_WORDS are the 38 level-5 words HSK 5 unit 25 teaches. Levels follow
+ * the 2025 syllabus as listed in data/hsk-levels-2025.json.
+ */
+export const HSK5_U25_WORDS = {
+  保留: { hanzi: '保留', pinyin: 'bǎoliú', level: 5, gloss: { en: "to keep; to preserve", id: "mempertahankan; menyimpan" } },
+  差别: { hanzi: '差别', pinyin: 'chābié', level: 5, gloss: { en: "difference", id: "perbedaan" } },
+  差距: { hanzi: '差距', pinyin: 'chājù', level: 5, gloss: { en: "gap; disparity", id: "kesenjangan" } },
+  城区: { hanzi: '城区', pinyin: 'chéngqū', level: 5, gloss: { en: "city area; urban district", id: "wilayah kota" } },
+  从而: { hanzi: '从而', pinyin: 'cóng\'ér', level: 5, gloss: { en: "thus; thereby", id: "dengan demikian" } },
+  从前: { hanzi: '从前', pinyin: 'cóngqián', level: 5, gloss: { en: "in the past; formerly", id: "dahulu" } },
+  带动: { hanzi: '带动', pinyin: 'dàidòng', level: 5, gloss: { en: "to drive; to spur on", id: "mendorong; menggerakkan" } },
+  对比: { hanzi: '对比', pinyin: 'duìbǐ', level: 5, gloss: { en: "to compare; contrast", id: "membandingkan; perbandingan" } },
+  发达: { hanzi: '发达', pinyin: 'fādá', level: 5, gloss: { en: "developed", id: "maju; berkembang" } },
+  番茄: { hanzi: '番茄', pinyin: 'fānqié', level: 5, gloss: { en: "tomato", id: "tomat" } },
+  富: { hanzi: '富', pinyin: 'fù', level: 5, gloss: { en: "rich", id: "kaya" } },
+  广场: { hanzi: '广场', pinyin: 'guǎngchǎng', level: 5, gloss: { en: "public square", id: "alun-alun" } },
+  胡同: { hanzi: '胡同', pinyin: 'hútòng', level: 5, gloss: { en: "alley; hutong", id: "gang; hutong" } },
+  黄瓜: { hanzi: '黄瓜', pinyin: 'huánggua', level: 5, gloss: { en: "cucumber", id: "mentimun" } },
+  假如: { hanzi: '假如', pinyin: 'jiǎrú', level: 5, gloss: { en: "if; supposing", id: "seandainya" } },
+  建筑: { hanzi: '建筑', pinyin: 'jiànzhù', level: 5, gloss: { en: "building; architecture", id: "bangunan; arsitektur" } },
+  酒吧: { hanzi: '酒吧', pinyin: 'jiǔbā', level: 5, gloss: { en: "bar", id: "bar" } },
+  劳动: { hanzi: '劳动', pinyin: 'láodòng', level: 5, gloss: { en: "labour; to work", id: "kerja; bekerja" } },
+  粮食: { hanzi: '粮食', pinyin: 'liángshi', level: 5, gloss: { en: "grain; food crops", id: "bahan pangan" } },
+  农民: { hanzi: '农民', pinyin: 'nóngmín', level: 5, gloss: { en: "farmer", id: "petani" } },
+  农业: { hanzi: '农业', pinyin: 'nóngyè', level: 5, gloss: { en: "agriculture", id: "pertanian" } },
+  穷: { hanzi: '穷', pinyin: 'qióng', level: 5, gloss: { en: "poor", id: "miskin" } },
+  人群: { hanzi: '人群', pinyin: 'rénqún', level: 5, gloss: { en: "crowd", id: "kerumunan" } },
+  山区: { hanzi: '山区', pinyin: 'shānqū', level: 5, gloss: { en: "mountain area", id: "daerah pegunungan" } },
+  市民: { hanzi: '市民', pinyin: 'shìmín', level: 5, gloss: { en: "city residents", id: "warga kota" } },
+  四周: { hanzi: '四周', pinyin: 'sìzhōu', level: 5, gloss: { en: "all around", id: "sekeliling" } },
+  缩小: { hanzi: '缩小', pinyin: 'suōxiǎo', level: 5, gloss: { en: "to narrow; to shrink", id: "memperkecil; menyempit" } },
+  土地: { hanzi: '土地', pinyin: 'tǔdì', level: 5, gloss: { en: "land", id: "tanah; lahan" } },
+  土豆: { hanzi: '土豆', pinyin: 'tǔdòu', level: 5, gloss: { en: "potato", id: "kentang" } },
+  围: { hanzi: '围', pinyin: 'wéi', level: 5, gloss: { en: "to surround", id: "mengelilingi" } },
+  县: { hanzi: '县', pinyin: 'xiàn', level: 5, gloss: { en: "county", id: "kabupaten" } },
+  乡: { hanzi: '乡', pinyin: 'xiāng', level: 5, gloss: { en: "township; countryside", id: "desa; kecamatan" } },
+  乡村: { hanzi: '乡村', pinyin: 'xiāngcūn', level: 5, gloss: { en: "countryside; village", id: "pedesaan" } },
+  玉米: { hanzi: '玉米', pinyin: 'yùmǐ', level: 5, gloss: { en: "corn", id: "jagung" } },
+  窄: { hanzi: '窄', pinyin: 'zhǎi', level: 5, gloss: { en: "narrow", id: "sempit" } },
+  中心: { hanzi: '中心', pinyin: 'zhōngxīn', level: 5, gloss: { en: "centre", id: "pusat" } },
+  种植: { hanzi: '种植', pinyin: 'zhòngzhí', level: 5, gloss: { en: "to plant; to grow", id: "menanam" } },
+  总之: { hanzi: '总之', pinyin: 'zǒngzhī', level: 5, gloss: { en: "in short", id: "singkatnya" } },
+} as const satisfies Record<string, WordEntry>;

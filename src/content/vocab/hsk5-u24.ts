@@ -1,0 +1,45 @@
+import type { WordEntry } from '../types';
+
+/**
+ * HSK5_U24_WORDS are the 37 level-5 words HSK 5 unit 24 teaches. Levels follow
+ * the 2025 syllabus as listed in data/hsk-levels-2025.json.
+ */
+export const HSK5_U24_WORDS = {
+  爱护: { hanzi: '爱护', pinyin: 'àihù', level: 5, gloss: { en: "to take good care of", id: "menjaga; merawat" } },
+  采取: { hanzi: '采取', pinyin: 'cǎiqǔ', level: 5, gloss: { en: "to adopt; to take (measures)", id: "mengambil (langkah)" } },
+  彻底: { hanzi: '彻底', pinyin: 'chèdǐ', level: 5, gloss: { en: "thorough; thoroughly", id: "tuntas; sepenuhnya" } },
+  沉: { hanzi: '沉', pinyin: 'chén', level: 5, gloss: { en: "to sink", id: "tenggelam" } },
+  措施: { hanzi: '措施', pinyin: 'cuòshī', level: 5, gloss: { en: "measure; step", id: "langkah; tindakan" } },
+  堆: { hanzi: '堆', pinyin: 'duī', level: 5, gloss: { en: "pile; to pile up", id: "tumpukan; menumpuk" } },
+  发起: { hanzi: '发起', pinyin: 'fāqǐ', level: 5, gloss: { en: "to launch; to initiate", id: "memprakarsai" } },
+  防止: { hanzi: '防止', pinyin: 'fángzhǐ', level: 5, gloss: { en: "to prevent", id: "mencegah" } },
+  分类: { hanzi: '分类', pinyin: 'fēnlèi', level: 5, gloss: { en: "to sort; to classify", id: "memilah; menggolongkan" } },
+  后果: { hanzi: '后果', pinyin: 'hòuguǒ', level: 5, gloss: { en: "consequence", id: "akibat" } },
+  灰: { hanzi: '灰', pinyin: 'huī', level: 5, gloss: { en: "ash; dust", id: "abu; debu" } },
+  回收: { hanzi: '回收', pinyin: 'huíshōu', level: 5, gloss: { en: "to recycle; to collect back", id: "mendaur ulang" } },
+  捡: { hanzi: '捡', pinyin: 'jiǎn', level: 5, gloss: { en: "to pick up", id: "memungut" } },
+  捐: { hanzi: '捐', pinyin: 'juān', level: 5, gloss: { en: "to donate", id: "menyumbang" } },
+  可见: { hanzi: '可见', pinyin: 'kějiàn', level: 5, gloss: { en: "it is clear that", id: "jelaslah bahwa" } },
+  利用: { hanzi: '利用', pinyin: 'lìyòng', level: 5, gloss: { en: "to use; to make use of", id: "memanfaatkan" } },
+  平衡: { hanzi: '平衡', pinyin: 'pínghéng', level: 5, gloss: { en: "balance", id: "keseimbangan" } },
+  破坏: { hanzi: '破坏', pinyin: 'pòhuài', level: 5, gloss: { en: "to damage; to destroy", id: "merusak" } },
+  浅: { hanzi: '浅', pinyin: 'qiǎn', level: 5, gloss: { en: "shallow", id: "dangkal" } },
+  沙子: { hanzi: '沙子', pinyin: 'shāzi', level: 5, gloss: { en: "sand", id: "pasir" } },
+  深度: { hanzi: '深度', pinyin: 'shēndù', level: 5, gloss: { en: "depth", id: "kedalaman" } },
+  生存: { hanzi: '生存', pinyin: 'shēngcún', level: 5, gloss: { en: "to survive", id: "bertahan hidup" } },
+  收集: { hanzi: '收集', pinyin: 'shōují', level: 5, gloss: { en: "to collect", id: "mengumpulkan" } },
+  随手: { hanzi: '随手', pinyin: 'suíshǒu', level: 5, gloss: { en: "casually; without a second thought", id: "seenaknya; begitu saja" } },
+  损害: { hanzi: '损害', pinyin: 'sǔnhài', level: 5, gloss: { en: "to harm", id: "merugikan; merusak" } },
+  提倡: { hanzi: '提倡', pinyin: 'tíchàng', level: 5, gloss: { en: "to advocate", id: "menganjurkan" } },
+  危害: { hanzi: '危害', pinyin: 'wēihài', level: 5, gloss: { en: "to endanger; harm", id: "membahayakan; bahaya" } },
+  威胁: { hanzi: '威胁', pinyin: 'wēixié', level: 5, gloss: { en: "threat; to threaten", id: "ancaman; mengancam" } },
+  维持: { hanzi: '维持', pinyin: 'wéichí', level: 5, gloss: { en: "to maintain", id: "mempertahankan" } },
+  吸管: { hanzi: '吸管', pinyin: 'xīguǎn', level: 5, gloss: { en: "drinking straw", id: "sedotan" } },
+  消失: { hanzi: '消失', pinyin: 'xiāoshī', level: 5, gloss: { en: "to disappear", id: "menghilang" } },
+  行动: { hanzi: '行动', pinyin: 'xíngdòng', level: 5, gloss: { en: "action; to act", id: "tindakan; bertindak" } },
+  一次性: { hanzi: '一次性', pinyin: 'yícìxìng', level: 5, gloss: { en: "disposable; one-time", id: "sekali pakai" } },
+  有害: { hanzi: '有害', pinyin: 'yǒuhài', level: 5, gloss: { en: "harmful", id: "berbahaya" } },
+  造成: { hanzi: '造成', pinyin: 'zàochéng', level: 5, gloss: { en: "to cause (a bad result)", id: "menyebabkan" } },
+  志愿者: { hanzi: '志愿者', pinyin: 'zhìyuànzhě', level: 5, gloss: { en: "volunteer", id: "sukarelawan" } },
+  阻止: { hanzi: '阻止', pinyin: 'zǔzhǐ', level: 5, gloss: { en: "to stop; to prevent", id: "mencegah; menghalangi" } },
+} as const satisfies Record<string, WordEntry>;
