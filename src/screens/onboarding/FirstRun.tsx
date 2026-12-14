@@ -3,55 +3,84 @@ import type { LineId } from '../../content/lines';
 import type { Locale } from '../../content/types';
 import { startingLine } from '../lines/LineHome';
 import { GoalStep } from './GoalStep';
+import { IntroStep } from './IntroStep';
 import { LinesTourStep } from './LinesTourStep';
-import { LocaleSwitch } from './parts';
+import { LocaleSwitch, type StepCount } from './parts';
 
-/** FirstRunStep is where a new learner is in the first-run flow; the tour knows the goals picked. */
+/**
+ * FirstRunStep is where a new learner is in the first-run flow. Every step after the intro
+ * carries the goals picked so far, so stepping back keeps them ticked.
+ */
 type FirstRunStep =
-  | { kind: 'goal' }
+  | { kind: 'intro' }
+  | { kind: 'goal'; goals: readonly LineId[] }
   | { kind: 'level'; goals: readonly LineId[] }
   | { kind: 'tour'; goals: readonly LineId[] };
 
+/** LevelSlot is what the placement step needs from the first run: where to go next or back, and its place in the run. */
+export type LevelSlot = { next: () => void; back: () => void; step: StepCount };
+
 /**
- * FirstRun greets a new learner: what they want Chinese for, then the line map with where they
- * start and how to switch. The level question from the placement work slots in between them.
+ * FirstRun greets a new learner: a short swipeable intro to the app, what they want Chinese for,
+ * then the line map with where they start and how to switch. The level question from the
+ * placement work slots in between them. Each question can step back to the one before.
  */
 export function FirstRun(props: {
   locale: Locale;
   /** passed holds the lessons behind the learner, including any a placement test skipped. */
   passed: readonly string[];
+  /** intro opens the flow with the product pages; a learner who came through a friend's landing page has seen its pitch already. */
+  intro: boolean;
   onLocale: (locale: Locale) => void;
   onGoals: (goals: readonly LineId[], line: LineId) => void;
-  /** level renders the placement step between goals and the tour; it calls next when the learner is placed. */
-  level?: (next: () => void) => ReactNode;
+  /** level renders the placement step between goals and the tour. */
+  level?: (slot: LevelSlot) => ReactNode;
+  /** onLevelReopened clears the start the level step saved, before the learner answers it again. */
+  onLevelReopened: () => void;
   onDone: () => void;
 }) {
-  const [step, setStep] = useState<FirstRunStep>({ kind: 'goal' });
+  const [step, setStep] = useState<FirstRunStep>(props.intro ? { kind: 'intro' } : { kind: 'goal', goals: [] });
   const top = <LocaleSwitch locale={props.locale} onLocale={props.onLocale} />;
+  // The questions are counted without the intro: goals, the level when it is asked, and the line map.
+  const of = props.level ? 3 : 2;
+  const goalBack = props.intro ? () => setStep({ kind: 'intro' }) : undefined;
+
+  if (step.kind === 'intro') return <IntroStep locale={props.locale} top={top} onDone={() => setStep({ kind: 'goal', goals: [] })} />;
 
   if (step.kind === 'goal')
     return (
       <GoalStep
         locale={props.locale}
+        step={{ at: 1, of }}
+        initial={step.goals}
+        onBack={goalBack}
         top={top}
         onPick={(goals) => setStep(props.level ? { kind: 'level', goals } : { kind: 'tour', goals })}
       />
     );
 
-  // The starting line depends on the placement result, so it is settled when the learner reaches the tour.
-  const toTour = (goals: readonly LineId[]) => setStep({ kind: 'tour', goals });
-  if (step.kind === 'level' && props.level) return props.level(() => toTour(step.goals));
+  const { goals } = step;
+  const toGoal = () => setStep({ kind: 'goal', goals });
+  if (step.kind === 'level' && props.level)
+    return props.level({ next: () => setStep({ kind: 'tour', goals }), back: toGoal, step: { at: 2, of } });
 
-  const line = startingLine(step.kind === 'tour' ? step.goals : [], props.passed);
+  // The starting line depends on the placement result, so it is settled when the learner reaches the tour.
+  const line = startingLine(goals, props.passed);
   return (
     <LinesTourStep
       locale={props.locale}
+      step={{ at: of, of }}
+      onBack={() => {
+        if (!props.level) return setStep({ kind: 'goal', goals });
+        props.onLevelReopened();
+        setStep({ kind: 'level', goals });
+      }}
       line={line}
-      goals={step.kind === 'tour' ? step.goals : []}
+      goals={goals}
       passed={props.passed}
       top={top}
       onDone={() => {
-        if (step.kind === 'tour') props.onGoals(step.goals, line);
+        props.onGoals(goals, line);
         props.onDone();
       }}
     />

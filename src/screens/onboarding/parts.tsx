@@ -7,32 +7,61 @@ import { Locale } from '../../content/types';
 import { LOCALE_LABELS } from '../../i18n';
 import { COLORS, FONT, UI } from '../../theme';
 
+/** StepCount is where a question sits in the first run: the at-th of `of` questions, counted from 1. */
+export type StepCount = { at: number; of: number };
+
+/** BACK_LABEL names the back arrow for screen readers. */
+const BACK_LABEL = { en: 'Back', id: 'Kembali' } as const;
+
 /**
- * StepFrame lays out one first-run screen the same way every time: a step count, a title and
- * a hint at the top, the step's own content in the middle (scrolling if it must), and the
- * call to action pinned to the bottom so it never leaves the screen.
+ * QuestionTop is the bar over every first-run question: a back arrow to the step before, the
+ * question's place in the run as a short row of segments, and the host's controls at the right.
+ */
+export function QuestionTop(props: { locale: Locale; onBack?: () => void; step?: StepCount; right?: ReactNode }) {
+  const { step } = props;
+  return (
+    <View style={styles.qTop}>
+      <View style={styles.qSide}>
+        {props.onBack && (
+          <Pressable accessibilityRole="button" accessibilityLabel={BACK_LABEL[props.locale]} onPress={props.onBack} hitSlop={10} style={styles.back}>
+            <Svg width={22} height={22} viewBox="0 0 24 24">
+              <Path d="M15 5l-7 7 7 7" stroke={UI.ink} strokeWidth={2.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            </Svg>
+          </Pressable>
+        )}
+      </View>
+      <View style={styles.segments}>
+        {step &&
+          Array.from({ length: step.of }, (_, i) => <View key={i} style={[styles.segment, i < step.at && styles.segmentOn]} />)}
+      </View>
+      <View style={[styles.qSide, styles.qRight]}>{props.right}</View>
+    </View>
+  );
+}
+
+/**
+ * StepFrame lays out one first-run question the same way every time: the question bar, then the
+ * title, hint and the step's own content sitting a little above the middle of the screen (and
+ * scrolling if the phone is short), with the call to action pinned to the bottom so it never
+ * leaves the screen.
  */
 export function StepFrame(props: {
-  /** step is an optional count such as "1 / 3"; the first-run flow leaves it out because the test makes its length vary. */
-  step?: string;
+  locale: Locale;
+  step?: StepCount;
+  onBack?: () => void;
   title: string;
   hint: string;
   cta: string;
   ctaDisabled?: boolean;
   onCta: () => void;
-  /** top sits at the right of the step count, for the host's language switch. */
+  /** top sits at the right of the question bar, for the host's language switch. */
   top?: ReactNode;
-  /** lead takes the step count's place at the left, for the brand on the very first screen. */
-  lead?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <View style={styles.frame}>
+      <QuestionTop locale={props.locale} onBack={props.onBack} step={props.step} right={props.top} />
       <ScrollView contentContainerStyle={styles.body}>
-        <View style={styles.topRow}>
-          {props.lead ?? <Text style={styles.step}>{props.step ?? ''}</Text>}
-          {props.top}
-        </View>
         <Text style={styles.title} accessibilityRole="header">
           {props.title}
         </Text>
@@ -71,7 +100,7 @@ export function ChoiceCard(props: {
       onPress={props.onPress}
       style={({ pressed }) => [
         styles.card,
-        picked && { borderWidth: 2, padding: 13, borderColor: color, backgroundColor: props.soft },
+        picked && { borderWidth: 2, padding: 15, borderColor: color, backgroundColor: props.soft },
         pressed && styles.pressed,
       ]}
     >
@@ -125,23 +154,29 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   pressed: { opacity: 0.85 },
   frame: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center', backgroundColor: UI.bg },
-  body: { paddingHorizontal: 20, paddingTop: 18, paddingBottom: 16, gap: 10 },
-  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 32 },
-  step: { fontSize: 12.5, fontWeight: '800', color: UI.muted, letterSpacing: 0.4 },
-  title: { fontSize: 24, lineHeight: 30, fontWeight: '700', color: UI.ink, marginTop: 4 },
+  // The question sits a little above the middle: centred, with more room left below than above.
+  body: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 20, paddingTop: 12, paddingBottom: 44, gap: 10 },
+  qTop: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 14, minHeight: 50, gap: 12 },
+  qSide: { flex: 1, flexDirection: 'row', alignItems: 'center' },
+  qRight: { justifyContent: 'flex-end', gap: 14 },
+  back: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', marginLeft: -6 },
+  segments: { flexDirection: 'row', gap: 5 },
+  segment: { width: 22, height: 5, borderRadius: 3, backgroundColor: UI.line },
+  segmentOn: { backgroundColor: UI.primary },
+  title: { fontSize: 26, lineHeight: 32, fontWeight: '700', color: UI.ink },
   hint: { fontSize: 14.5, lineHeight: 20, color: UI.muted, marginBottom: 6 },
   cta: { paddingHorizontal: 20, paddingTop: 10, paddingBottom: 18, borderTopWidth: 1, borderTopColor: UI.line, backgroundColor: UI.bg },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
-    padding: 14,
+    padding: 16,
     borderWidth: 1,
     borderColor: UI.line,
     borderRadius: 14,
     backgroundColor: UI.surface,
   },
-  badge: { width: 48, height: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  badge: { width: 50, height: 50, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   badgeText: { fontFamily: FONT.hanzi, fontSize: 22, fontWeight: '700', color: '#fff' },
   cardTitle: { fontSize: 16, fontWeight: '700', color: UI.ink },
   cardDetail: { fontSize: 13, lineHeight: 18, color: UI.muted, marginTop: 2 },

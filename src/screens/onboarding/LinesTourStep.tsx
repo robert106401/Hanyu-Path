@@ -6,7 +6,7 @@ import { LINES, type LineId } from '../../content/lines';
 import type { Gloss, Locale } from '../../content/types';
 import { COLORS, FONT, UI } from '../../theme';
 import { currentHskLevel, levelDone, MetroMap, SLOGAN } from '../lines/LineHome';
-import { StepFrame } from './parts';
+import { StepFrame, type StepCount } from './parts';
 
 /** TOUR_COPY is the wording of the first-run line map. */
 const TOUR_COPY = {
@@ -27,8 +27,9 @@ const TOUR_COPY = {
  * branch line they picked suits them best, and where to switch lines later on the home screen.
  */
 export function LinesTourStep(props: {
-  step?: string;
+  step?: StepCount;
   locale: Locale;
+  onBack?: () => void;
   line: LineId;
   goals: readonly LineId[];
   /** passed holds the lessons already counted as done, such as those a placement test skipped. */
@@ -40,7 +41,9 @@ export function LinesTourStep(props: {
   const picked = LINES.filter((l) => props.goals.includes(l.id));
   return (
     <StepFrame
+      locale={locale}
       step={props.step}
+      onBack={props.onBack}
       top={props.top}
       title={SLOGAN.hanzi}
       hint={`${SLOGAN.gloss[locale]} ${TOUR_COPY.hint[locale]}`}
