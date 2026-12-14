@@ -1,7 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
+import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { speakChinese } from '../audio';
+import { playbackKey, useIsPlaying } from '../playback';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import type { Locale, Sentence } from '../content/types';
 import { useThemeStyle } from '../appearance/store';
@@ -111,47 +113,95 @@ export function useCardShape(): ViewStyle | null {
   return useThemeStyle() === ThemeStyle.Refined ? REFINED_CARD : null;
 }
 
-/** SpeakButton plays Mandarin audio for the given text; the slow variant shows a snail. */
+/** SPEAKER is the speaker body; WAVE_NEAR and WAVE_FAR are its two sound waves. */
+const SPEAKER = 'M3 9v6h4l5 4V5L7 9H3z';
+const WAVE_NEAR = 'M16 8.5a5 5 0 0 1 0 7';
+const WAVE_FAR = 'M18.5 6a8.5 8.5 0 0 1 0 12';
+const SNAIL = 'M3 18h13a4 4 0 0 0 4-4V8.5a1.2 1.2 0 0 1 2.4 0M7.5 18a5 5 0 1 1 8.5-3.6M12.3 14.4a2 2 0 1 1-2.1-2';
+
+/** WAVE_PULSE fades a sound wave in and out; the far wave runs a beat later, so sound seems to travel out. */
+const WAVE_PULSE = { '0%': { opacity: 0.15 }, '50%': { opacity: 1 }, '100%': { opacity: 0.15 } };
+
+/** HALO_PULSE grows a soft ring out of the button while it plays. */
+const HALO_PULSE = { from: { opacity: 0.55, transform: [{ scale: 1 }] }, to: { opacity: 0, transform: [{ scale: 1.45 }] } };
+
+/** SNAIL_CRAWL nudges the snail back and forth while the slow reading plays. */
+const SNAIL_CRAWL = { '0%': { transform: [{ translateX: -1.5 }] }, '50%': { transform: [{ translateX: 1.5 }] }, '100%': { transform: [{ translateX: -1.5 }] } };
+
+/** Glyph draws one path of the speaker icon on a full-size layer, so layers can animate on their own. */
+function Glyph(props: { size: number; d: string; color: string; fill?: boolean }) {
+  return (
+    <Svg width={props.size} height={props.size} viewBox="0 0 24 24" style={StyleSheet.absoluteFill}>
+      <Path
+        d={props.d}
+        fill={props.fill ? props.color : 'none'}
+        stroke={props.fill ? undefined : props.color}
+        strokeWidth={2.2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
+/**
+ * SpeakButton plays Mandarin audio for the given text; the slow variant shows a snail.
+ * While its sound plays the button fills in, a ring pulses out of it and the waves move,
+ * so the learner sees the tap worked even when the phone is muted.
+ */
 export function SpeakButton(props: { text: string; size?: number; slow?: boolean }) {
   const size = props.size ?? 44;
   const slow = props.slow ?? false;
-  // The refined look draws an outlined button with a blue glyph instead of a solid blue block.
+  const playing = useIsPlaying(playbackKey(props.text, slow));
+  // The refined look draws an outlined button with a blue glyph; playing fills it in like the playful one.
   const refined = useThemeStyle() === ThemeStyle.Refined;
-  const glyph = refined ? COLORS.sky : '#fff';
+  const filled = playing || !refined;
+  const glyph = filled ? '#fff' : COLORS.sky;
+  const icon = size * 0.56;
+  const radius = size / 3.5;
+
   return (
-    <Press3D
-      label={slow ? 'Play slowly' : 'Play audio'}
-      onPress={() => speakChinese(props.text, slow)}
-      bg={refined ? UI.surface : COLORS.sky}
-      edge={refined ? UI.lineEdge : COLORS.skyEdge}
-      radius={size / 3.5}
-    >
-      <View style={{ width: size, height: size - 4, alignItems: 'center', justifyContent: 'center' }}>
-        <Svg width={size * 0.56} height={size * 0.56} viewBox="0 0 24 24">
+    <View>
+      {playing && (
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            styles.halo,
+            { borderRadius: radius + 2, animationName: HALO_PULSE, animationDuration: '1100ms', animationIterationCount: 'infinite' },
+          ]}
+        />
+      )}
+      <Press3D
+        label={slow ? 'Play slowly' : 'Play audio'}
+        onPress={() => speakChinese(props.text, slow)}
+        bg={filled ? (playing ? COLORS.skyEdge : COLORS.sky) : UI.surface}
+        edge={filled ? COLORS.skyEdge : UI.lineEdge}
+        radius={radius}
+      >
+        <View style={{ width: size, height: size - 4, alignItems: 'center', justifyContent: 'center' }}>
           {slow ? (
-            <Path
-              d="M3 18h13a4 4 0 0 0 4-4V8.5a1.2 1.2 0 0 1 2.4 0M7.5 18a5 5 0 1 1 8.5-3.6M12.3 14.4a2 2 0 1 1-2.1-2"
-              stroke={glyph}
-              strokeWidth={2.2}
-              fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            <Animated.View
+              style={[
+                { width: icon, height: icon },
+                playing && { animationName: SNAIL_CRAWL, animationDuration: '1200ms', animationIterationCount: 'infinite' },
+              ]}
+            >
+              <Glyph size={icon} d={SNAIL} color={glyph} />
+            </Animated.View>
           ) : (
-            <>
-              <Path d="M3 9v6h4l5 4V5L7 9H3z" fill={glyph} />
-              <Path
-                d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"
-                stroke={glyph}
-                strokeWidth={2.2}
-                fill="none"
-                strokeLinecap="round"
-              />
-            </>
+            <View style={{ width: icon, height: icon }}>
+              <Glyph size={icon} d={SPEAKER} color={glyph} fill />
+              <Animated.View style={[StyleSheet.absoluteFill, playing && { animationName: WAVE_PULSE, animationDuration: '900ms', animationDelay: '0ms', animationIterationCount: 'infinite' }]}>
+                <Glyph size={icon} d={WAVE_NEAR} color={glyph} />
+              </Animated.View>
+              <Animated.View style={[StyleSheet.absoluteFill, playing && { animationName: WAVE_PULSE, animationDuration: '900ms', animationDelay: '250ms', animationIterationCount: 'infinite' }]}>
+                <Glyph size={icon} d={WAVE_FAR} color={glyph} />
+              </Animated.View>
+            </View>
           )}
-        </Svg>
-      </View>
-    </Press3D>
+        </View>
+      </Press3D>
+    </View>
   );
 }
 
@@ -341,6 +391,7 @@ export function Coin(props: { size?: number }) {
 }
 
 const styles = StyleSheet.create({
+  halo: { position: 'absolute', top: -2, left: -2, right: -2, bottom: -2, borderWidth: 3, borderColor: COLORS.sky },
   sceneWord: {
     color: SCENE_INK.ink,
     textDecorationLine: 'underline',

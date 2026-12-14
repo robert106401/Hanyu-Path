@@ -1,4 +1,5 @@
-import { reportSilentSpeech } from './audioHelp';
+import { noteSpeakerTap, reportSilentSpeech } from './audioHelp';
+import { markAllStopped, markPlaying, markStopped, playbackKey } from './playback';
 
 /** Speaking rates; slow is far below normal because some voices compress the range. */
 const RATE = { normal: 0.9, slow: 0.4 } as const;
@@ -118,12 +119,23 @@ export function speakChinese(text: string, slow = false): void {
   if (!synth) return;
   const id = ++playback;
   const queue = slow ? wordsOf(text) : [text];
+  const key = playbackKey(text, slow);
+  noteSpeakerTap(text);
+  markPlaying(key);
+  // Some voices never send end, so the button stops showing "playing" after a generous guess.
+  const guard = setTimeout(() => finish(), Math.max(3000, text.length * (slow ? 1200 : 450) + 2000));
+  const finish = () => {
+    clearTimeout(guard);
+    if (id === playback) markStopped(key);
+  };
 
   const speakFrom = (index: number) => {
-    if (id !== playback || index >= queue.length) return;
+    if (id !== playback) return;
+    if (index >= queue.length) return finish();
     const utterance = utteranceFor(queue[index], slow ? RATE.slow : RATE.normal);
     if (index === 0) watchStart(utterance, id);
-    utterance.onend = () => setTimeout(() => speakFrom(index + 1), SLOW_GAP_MS);
+    utterance.onend = () => setTimeout(() => speakFrom(index + 1), slow ? SLOW_GAP_MS : 0);
+    utterance.onerror = finish;
     synth.speak(utterance);
   };
   speakFrom(0);
@@ -142,6 +154,7 @@ export function readChinese(text: string, read: Read): Promise<void> {
   const synth = readySynth();
   if (!synth) return new Promise((done) => setTimeout(done, fallbackMs));
   ++playback;
+  markAllStopped();
   return new Promise((done) => {
     const utterance = utteranceFor(text, read.rate, read.pitch);
     // Some browsers drop the end event; the guard makes sure the recording never stalls.
@@ -159,5 +172,6 @@ export function readChinese(text: string, read: Read): Promise<void> {
 /** stopChinese silences whatever is being read. */
 export function stopChinese(): void {
   ++playback;
+  markAllStopped();
   window.speechSynthesis?.cancel();
 }
