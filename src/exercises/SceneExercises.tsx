@@ -5,7 +5,7 @@ import { Avatar } from '../components/characters';
 import { PinyinMode, useReading } from '../components/reading';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
-import { Button, HanziLine, Press3D, SceneHanzi, SentenceView, SpeakButton, useCardShape } from '../components/ui';
+import { Button, HanziLine, Press3D, RubyLine, SceneHanzi, SentenceView, SpeakButton, useCardShape } from '../components/ui';
 import type { WordId } from '../content/words';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import {
@@ -83,7 +83,7 @@ export function ChatExercise(
         </View>
       }
       layout={ChoiceLayout.List}
-      choices={props.options.map((o) => ({ key: keyOf(o), main: keyOf(o), sub: pinyinOf(o.reply), meaning: o.reply.gloss[props.locale] }))}
+      choices={props.options.map((o) => ({ key: keyOf(o), main: keyOf(o), sub: pinyinOf(o.reply), sentence: o.reply, meaning: o.reply.gloss[props.locale] }))}
       answerKey={keyOf(props.options[props.answer])}
     />
   );
@@ -172,6 +172,7 @@ export function SpotExercise(props: Graded & { locale: Locale; material: Materia
   const skin = SKINS[props.material.kind];
   // Badges share the widest badge's width, so every row's words start at the same edge.
   const [badgeWidth, setBadgeWidth] = useState(0);
+  const { pinyin } = useReading();
   const badged = skin.badge && props.material.rows.some((r) => r.side);
   const question = sentenceText(props.question);
   const toneOf = (i: number) => {
@@ -227,10 +228,19 @@ export function SpotExercise(props: Graded & { locale: Locale; material: Materia
                     </View>
                   )}
                   <View style={styles.flexGrow}>
-                    <Text style={[styles.rowPinyin, light && styles.signPinyin]}>{sentencePinyin(row.words)}</Text>
-                    <Text style={[styles.rowHanzi, light && styles.signHanzi]}>
-                      <SceneHanzi sentence={row.words} />
-                    </Text>
+                    {pinyin === PinyinMode.Tap ? (
+                      <Text style={[styles.rowHanzi, light && styles.signHanzi]}>
+                        <SceneHanzi sentence={row.words} />
+                      </Text>
+                    ) : (
+                      <RubyLine
+                        sentence={row.words}
+                        size={20}
+                        weight="800"
+                        color={light ? '#fff' : undefined}
+                        pinyinColor={light ? '#B9C3D6' : undefined}
+                      />
+                    )}
                   </View>
                   {row.tag && <Tag tag={row.tag} />}
                   {!skin.badge && row.side && <Text style={styles.price}>{row.side}</Text>}
@@ -266,7 +276,7 @@ function Tag(props: { tag: MaterialTag }) {
   );
 }
 
-/** VoiceMessage draws a chat voice note: the speaker, a play button and a waveform; its words appear once answered. */
+/** VoiceMessage draws a chat voice note, left-aligned as in a messaging app: a play button and a waveform; its words appear once answered. */
 export function VoiceMessage(props: { speaker: Character; audio: Sentence; locale: Locale; reveal: boolean }) {
   const compact = useCompact();
   const text = sentenceText(props.audio);
@@ -274,7 +284,6 @@ export function VoiceMessage(props: { speaker: Character; audio: Sentence; local
   return (
     <View style={styles.voice}>
       <View style={styles.theirsRow}>
-        <Avatar who={props.speaker} size={compact ? 44 : 52} />
         <View style={[styles.bubble, styles.theirs, styles.voiceBubble]}>
           <SpeakButton text={text} size={compact ? 46 : 52} />
           <View style={styles.wave}>
@@ -491,7 +500,7 @@ const styles = StyleSheet.create({
   rowHanzi: { fontFamily: FONT.hanzi, fontSize: 20, lineHeight: 28, fontWeight: '800', color: UI.ink },
   signPinyin: { color: '#B9C3D6' },
   signHanzi: { color: '#fff' },
-  price: { fontSize: 17, fontWeight: '900', color: '#8A5A1F', minWidth: 44, textAlign: 'right' },
+  price: { fontSize: 17, fontWeight: '900', color: UI.muted, minWidth: 44, textAlign: 'right' },
   floor: { backgroundColor: COLORS.gold, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
   floorBlank: { backgroundColor: 'transparent' },
   floorText: { fontSize: 15, fontWeight: '900', color: COLORS.ink },

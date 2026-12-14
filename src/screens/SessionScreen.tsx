@@ -19,7 +19,7 @@ import { Panda } from '../components/characters';
 import { useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Button, ButtonTone, Chip, Coin, Flame, Heart, Star } from '../components/ui';
-import { answerOf, skillOf, type SessionItem } from '../content/lookup';
+import { answerOf, levelOfItem, skillOf, type SessionItem } from '../content/lookup';
 import type { HskLevel, Locale } from '../content/types';
 import { pinyinModeFor, ReadingProvider, type ReadingSettings } from '../components/readingMode';
 import { Burst, Confetti, Odometer } from '../celebration/effects';
@@ -50,9 +50,12 @@ type Props = {
   onComplete: (result: SessionResult) => void;
 };
 
-/** readingFor sets pinyin and new-word marks from the level of the lesson an item comes from (keys start "hsk4-u…"). */
+/**
+ * readingFor sets pinyin and new-word marks from the level of the unit an item comes from, so the
+ * life, work and study lines thin out pinyin by level exactly as the HSK course does.
+ */
 const readingFor = (key: string): ReadingSettings => {
-  const level = Number(/^hsk(\d)/.exec(key)?.[1] ?? 1) as HskLevel;
+  const level = levelOfItem(key);
   return { level, pinyin: pinyinModeFor(level) };
 };
 

@@ -21,11 +21,11 @@ export const SCENE_WORD_COPY = {
 export const SCENE_INK = { bg: '#FFF4DC', ink: '#8A5A00', edge: '#E9C46A', underline: '#C98A12' } as const;
 
 /** SceneWordTag is the amber pill (smaller when compact, with an explaining line when explain) that marks a word as a scene word outside the HSK syllabus. */
-export function SceneWordTag(props: { locale: Locale; explain?: boolean; compact?: boolean }) {
+export function SceneWordTag(props: { locale: Locale; explain?: boolean; compact?: boolean; large?: boolean }) {
   return (
     <View style={styles.wrap}>
-      <View style={[styles.pill, props.compact && styles.pillCompact]}>
-        <Text style={[styles.label, props.compact && styles.labelCompact]}>{SCENE_WORD_COPY.tag[props.locale]}</Text>
+      <View style={[styles.pill, props.compact && styles.pillCompact, props.large && styles.pillLarge]}>
+        <Text style={[styles.label, props.compact && styles.labelCompact, props.large && styles.labelLarge]}>{SCENE_WORD_COPY.tag[props.locale]}</Text>
       </View>
       {props.explain && <Text style={styles.explain}>{SCENE_WORD_COPY.explain[props.locale]}</Text>}
     </View>
@@ -44,6 +44,8 @@ const styles = StyleSheet.create({
   },
   pillCompact: { paddingHorizontal: 7, paddingVertical: 1 },
   labelCompact: { fontSize: 10.5 },
+  pillLarge: { paddingHorizontal: 14, paddingVertical: 5 },
+  labelLarge: { fontSize: 14 },
   label: { color: SCENE_INK.ink, fontSize: 12, fontWeight: '900', letterSpacing: 0.3 },
   explain: { color: SCENE_INK.ink, fontSize: 13, lineHeight: 18, textAlign: 'center', maxWidth: 300 },
 });

@@ -124,7 +124,7 @@ export const LIFE_SHOP_RETURN: Unit = {
         {
           kind: K.Build,
           sentence: say(['这', '双', '鞋', '有点儿', '小', '，', '我', '想', '换', '大', '一', '号', '的', '。'], "These shoes are a bit small; I'd like a size bigger.", 'Sepatu ini agak kecil, saya mau tukar satu ukuran lebih besar.'),
-          distractors: ['件', '标签'],
+          distractors: ['标签'],
         },
         {
           kind: K.Spot,
