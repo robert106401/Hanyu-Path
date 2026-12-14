@@ -120,6 +120,31 @@ import { HSK6_UNIT23 } from './hsk6-unit23';
 import { HSK6_UNIT24 } from './hsk6-unit24';
 import { HSK6_UNIT25 } from './hsk6-unit25';
 import { HSK6_UNIT26 } from './hsk6-unit26';
+import { HSK5_UNIT40 } from './hsk5-unit40';
+import { HSK5_UNIT39 } from './hsk5-unit39';
+import { HSK5_UNIT38 } from './hsk5-unit38';
+import { HSK5_UNIT37 } from './hsk5-unit37';
+import { HSK5_UNIT36 } from './hsk5-unit36';
+import { HSK5_UNIT35 } from './hsk5-unit35';
+import { HSK5_UNIT34 } from './hsk5-unit34';
+import { HSK5_UNIT33 } from './hsk5-unit33';
+import { HSK5_UNIT32 } from './hsk5-unit32';
+import { HSK6_UNIT1 } from './hsk6-unit1';
+import { HSK6_UNIT2 } from './hsk6-unit2';
+import { HSK6_UNIT3 } from './hsk6-unit3';
+import { HSK6_UNIT4 } from './hsk6-unit4';
+import { HSK6_UNIT34 } from './hsk6-unit34';
+import { HSK6_UNIT35 } from './hsk6-unit35';
+import { HSK6_UNIT36 } from './hsk6-unit36';
+import { HSK6_UNIT37 } from './hsk6-unit37';
+import { HSK6_UNIT38 } from './hsk6-unit38';
+import { HSK6_UNIT39 } from './hsk6-unit39';
+import { HSK6_UNIT40 } from './hsk6-unit40';
+import { HSK6_UNIT41 } from './hsk6-unit41';
+import { HSK6_UNIT42 } from './hsk6-unit42';
+import { HSK6_UNIT43 } from './hsk6-unit43';
+import { HSK6_UNIT44 } from './hsk6-unit44';
+import { HSK6_UNIT45 } from './hsk6-unit45';
 import type { Unit } from './types';
 
 /**
@@ -233,7 +258,20 @@ export const COURSE: readonly Unit[] = [
   HSK5_UNIT19,
   HSK5_UNIT20,
   HSK5_UNIT21,
+  HSK5_UNIT32,
+  HSK5_UNIT33,
+  HSK5_UNIT34,
+  HSK5_UNIT35,
+  HSK5_UNIT36,
+  HSK5_UNIT37,
+  HSK5_UNIT38,
+  HSK5_UNIT39,
+  HSK5_UNIT40,
   // HSK 6 units go below, in unit order.
+  HSK6_UNIT1,
+  HSK6_UNIT2,
+  HSK6_UNIT3,
+  HSK6_UNIT4,
   HSK6_UNIT12,
   HSK6_UNIT13,
   HSK6_UNIT14,
@@ -256,6 +294,18 @@ export const COURSE: readonly Unit[] = [
   HSK6_UNIT31,
   HSK6_UNIT32,
   HSK6_UNIT33,
+  HSK6_UNIT34,
+  HSK6_UNIT35,
+  HSK6_UNIT36,
+  HSK6_UNIT37,
+  HSK6_UNIT38,
+  HSK6_UNIT39,
+  HSK6_UNIT40,
+  HSK6_UNIT41,
+  HSK6_UNIT42,
+  HSK6_UNIT43,
+  HSK6_UNIT44,
+  HSK6_UNIT45,
 ];
 
 /**

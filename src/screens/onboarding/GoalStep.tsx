@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { BrandLockup } from '../../brand/Brand';
 import { LIFE, LineId, STUDY, WORK } from '../../content/lines';
 import type { Gloss, Locale } from '../../content/types';
 import { colorOf } from '../lines/LineHome';
@@ -56,6 +57,7 @@ export function GoalStep(props: { step?: string; locale: Locale; top?: ReactNode
     <StepFrame
       step={props.step}
       top={props.top}
+      lead={<BrandLockup />}
       title={GOAL_COPY.title[locale]}
       hint={GOAL_COPY.hint[locale]}
       cta={GOAL_COPY.cta[locale]}
