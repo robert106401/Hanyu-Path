@@ -3,7 +3,9 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { Text } from '../../components/Text';
 import { Button } from '../../components/ui';
-import { FONT, UI } from '../../theme';
+import { Locale } from '../../content/types';
+import { LOCALE_LABELS } from '../../i18n';
+import { COLORS, FONT, UI } from '../../theme';
 
 /**
  * StepFrame lays out one first-run screen the same way every time: a step count, a title and
@@ -95,7 +97,29 @@ export function ChoiceCard(props: {
   );
 }
 
+/** LocaleSwitch is the small EN / ID toggle at the top of the first screens a new learner sees. */
+export function LocaleSwitch(props: { locale: Locale; onLocale: (locale: Locale) => void }) {
+  return (
+    <View style={styles.switch}>
+      {Object.values(Locale).map((l) => (
+        <Pressable
+          key={l}
+          accessibilityRole="button"
+          onPress={() => props.onLocale(l)}
+          style={[styles.switchItem, l === props.locale && styles.switchOn]}
+        >
+          <Text style={[styles.switchText, l === props.locale && { color: '#fff' }]}>{LOCALE_LABELS[l]}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  switch: { flexDirection: 'row', borderWidth: 1.5, borderColor: UI.line, borderRadius: 12, overflow: 'hidden' },
+  switchItem: { paddingHorizontal: 9, paddingVertical: 5, minWidth: 34, alignItems: 'center' },
+  switchOn: { backgroundColor: COLORS.sky },
+  switchText: { fontWeight: '800', color: UI.muted, fontSize: 13 },
   flex: { flex: 1 },
   pressed: { opacity: 0.85 },
   frame: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center', backgroundColor: UI.bg },
