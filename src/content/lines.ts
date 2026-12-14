@@ -46,6 +46,8 @@ import { STUDY_ARRIVE_HALAL } from './tracks/study-arrive-halal';
 import { STUDY_ARRIVE_PERMIT } from './tracks/study-arrive-permit';
 import { STUDY_ARRIVE_ROOM } from './tracks/study-arrive-room';
 import { STUDY_ARRIVE_WEEK } from './tracks/study-arrive-week';
+import { STUDY_CSCA_READING } from './tracks/study-csca-reading';
+import { STUDY_CSCA_TIMED } from './tracks/study-csca-timed';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
@@ -303,8 +305,8 @@ export const STUDY: Line = {
         stop('study-csca-hanzi', 'Look-alike characters', 'Karakter yang mirip', 5),
         stop('study-csca-words', 'Choosing the right word', 'Memilih kata yang tepat', 5),
         stop('study-csca-logic', 'Following a paragraph', 'Memahami alur paragraf', 5),
-        stop('study-csca-reading', 'Subject reading', 'Bacaan bidang studi', 5),
-        stop('study-csca-timed', 'Timed practice', 'Latihan berwaktu', 5),
+        stop(STUDY_CSCA_READING.id, STUDY_CSCA_READING.title.en, STUDY_CSCA_READING.title.id, 5, STUDY_CSCA_READING),
+        stop(STUDY_CSCA_TIMED.id, STUDY_CSCA_TIMED.title.en, STUDY_CSCA_TIMED.title.id, 5, STUDY_CSCA_TIMED),
       ],
     },
   ],
