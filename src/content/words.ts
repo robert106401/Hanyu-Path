@@ -6,6 +6,12 @@ import { HSK5_ALL_WORDS } from './vocab/hsk5-all';
 import { HSK6_ALL_WORDS } from './vocab/hsk6-all';
 import { TRACK_WORDS } from './vocab/tracks';
 import { LIFE_WORDS } from './vocab/life';
+import { LIFE_EAT_WORDS } from './vocab/life-eat';
+import { LIFE_GO_WORDS } from './vocab/life-go';
+import { LIFE_SHOP_COMPOUNDS, LIFE_SHOP_WORDS } from './vocab/life-shop';
+import { LIFE_FRIENDS_WORDS } from './vocab/life-friends';
+import { LIFE_STAY_WORDS } from './vocab/life-stay';
+import { LIFE_CARE_WORDS } from './vocab/life-care';
 import { WORK_WORDS } from './vocab/work';
 import { WORK_2F_WORDS } from './vocab/work-2f';
 import { WORK_3F_WORDS } from './vocab/work-3f';
@@ -180,6 +186,13 @@ export const WORDS = {
   ...HSK6_ALL_WORDS,
   ...TRACK_WORDS,
   ...LIFE_WORDS,
+  ...LIFE_EAT_WORDS,
+  ...LIFE_GO_WORDS,
+  ...LIFE_SHOP_WORDS,
+  ...LIFE_SHOP_COMPOUNDS,
+  ...LIFE_FRIENDS_WORDS,
+  ...LIFE_STAY_WORDS,
+  ...LIFE_CARE_WORDS,
   ...WORK_WORDS,
   ...WORK_2F_WORDS,
   ...WORK_3F_WORDS,
