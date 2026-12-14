@@ -56,10 +56,11 @@ export const UI_FONT = Platform.OS === 'web' ? `var(--hp-font, ${FONT.ui})` : FO
 
 /**
  * ThemeStyle is how a theme draws shapes beyond colour. Playful is the original
- * chunky look with the panda mascot, capitals and heavy type, now the kids' theme;
- * Refined has thin edges, sentence-case labels, lighter weights and no mascot.
+ * chunky look with the panda mascot, capitals and heavy type; Kids pushes it further
+ * with rounder, thicker buttons for children; Refined has thin edges, sentence-case
+ * labels, lighter weights and no mascot.
  */
-export const ThemeStyle = { Playful: 'playful', Refined: 'refined' } as const;
+export const ThemeStyle = { Playful: 'playful', Kids: 'kids', Refined: 'refined' } as const;
 export type ThemeStyle = (typeof ThemeStyle)[keyof typeof ThemeStyle];
 
 /**

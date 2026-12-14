@@ -114,7 +114,7 @@ function Option(props: { selected: boolean; label: string; hint: string; onPress
  */
 function ThemePreview(props: { theme: Theme }) {
   const p = props.theme.palette;
-  const chunky = props.theme.style === ThemeStyle.Playful;
+  const chunky = props.theme.style !== ThemeStyle.Refined;
   return (
     <View style={[styles.preview, { backgroundColor: props.theme.swatch[0] }]}>
       <View style={styles.previewHead}>

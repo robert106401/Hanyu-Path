@@ -49,6 +49,7 @@ export function Button(props: { label: string; onPress: () => void; tone?: Butto
  */
 const EDGE: Record<ThemeStyle, { border: number; up: number; down: number; radius: number }> = {
   playful: { border: 2, up: 5, down: 2, radius: 16 },
+  kids: { border: 2.5, up: 6, down: 2, radius: 22 },
   refined: { border: 1.5, up: 3, down: 1.5, radius: 12 },
 };
 
