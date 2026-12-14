@@ -190,13 +190,19 @@ const ABOVE_4: [string, RegExp][] = [
   ['573/575 别说……都、更不用说', /别说[^话]|更不用说/],
   ['547 罢了、而已', /罢了|而已/],
 ];
-say('## Level-5+ grammar shapes in HSK 1–4 units');
+// A shape counts only above the unit's own level (五级 340–409, 六级 410–459, 七–九级 460+).
+const pointLevel = (point: string) => {
+  const n = Number(/^\d+/.exec(point)?.[0]);
+  return n >= 460 ? 7 : n >= 410 ? 6 : 5;
+};
+say('## Level-5+ grammar shapes above unit level');
 for (const u of COURSE)
   for (const l of u.lessons)
     l.exercises.forEach((ex, i) => {
       for (const t of tokenLists(ex)) {
         const text = t.join('').replace(/_[a-z0-9]+/g, '');
-        for (const [point, re] of ABOVE_4) if (re.test(text)) say(`- ${u.id} ${l.id} #${i} (${point}): ${text}`);
+        for (const [point, re] of ABOVE_4)
+          if (pointLevel(point) > u.level && re.test(text)) say(`- ${u.id} ${l.id} #${i} (${point}): ${text}`);
       }
     });
 
