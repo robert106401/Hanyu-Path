@@ -50,6 +50,12 @@ export const Character = {
   Manager: 'manager',
   /** Colleague is Dewi's Chinese colleague on the work line. */
   Colleague: 'colleague',
+  /** Staff is a front-line worker on the life line: station staff, a hotel receptionist, a pharmacist, a cashier. */
+  Staff: 'staff',
+  /** Friend is a Chinese friend the learner makes on the life line. */
+  Friend: 'friend',
+  /** Client is the visiting Chinese client Dewi looks after at the end of the work line's first floor. */
+  Client: 'client',
 } as const;
 export type Character = (typeof Character)[keyof typeof Character];
 
@@ -90,6 +96,7 @@ export const ExerciseKind = {
   Spot: 'spot',
   Overhear: 'overhear',
   Culture: 'culture',
+  GroupReply: 'group_reply',
 } as const;
 
 /** Line is one sentence of a passage; dialogue lines name their speaker, narration has none. */
@@ -186,7 +193,18 @@ export type Exercise =
       options: readonly Gloss[];
       answer: number;
     }
-  | { kind: typeof ExerciseKind.Culture; card: CultureCard };
+  | { kind: typeof ExerciseKind.Culture; card: CultureCard }
+  | {
+      /** GroupReply shows a work group chat and asks the learner to build a fitting reply from word tiles. */
+      kind: typeof ExerciseKind.GroupReply;
+      group: Sentence;
+      messages: readonly GroupMessage[];
+      reply: Sentence;
+      distractors: readonly WordId[];
+    };
+
+/** GroupMessage is one message in a work group chat, from one of the story characters. */
+export type GroupMessage = { from: Character; sentence: Sentence };
 
 /** ChatLine is one earlier line of a role-play; mine marks the learner's own lines. */
 export type ChatLine = { mine: boolean; sentence: Sentence };
@@ -206,7 +224,15 @@ export const MaterialTag = { Halal: 'halal', Pork: 'pork' } as const;
 export type MaterialTag = (typeof MaterialTag)[keyof typeof MaterialTag];
 
 /** MaterialKind decides how a piece of material is drawn. */
-export const MaterialKind = { Menu: 'menu', Directory: 'directory' } as const;
+export const MaterialKind = {
+  Menu: 'menu',
+  /** Directory is a dark wayfinding sign: a building directory or a metro station sign. */
+  Directory: 'directory',
+  /** Notice is a printed paper notice or label, such as a hotel info card or a medicine box. */
+  Notice: 'notice',
+  /** Screen is a phone screen, such as a chat profile or a payment page. */
+  Screen: 'screen',
+} as const;
 export type MaterialKind = (typeof MaterialKind)[keyof typeof MaterialKind];
 
 /** Material is a drawn piece of real-life text, made up for the course (never copied from a real business). */

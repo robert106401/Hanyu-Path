@@ -12,7 +12,7 @@ import { getWord, type WordId } from '../content/words';
 import { t, type StringKey } from '../i18n';
 import { daysUntilDue, dueWords, type Deck } from '../state/srs';
 import { COLORS, UI, FONT, ThemeStyle, UI_FONT } from '../theme';
-import { SCENE_WORD_COPY, SceneWordTag } from '../components/SceneWordTag';
+import { SCENE_INK, SCENE_WORD_COPY, SceneWordTag } from '../components/SceneWordTag';
 import { LineId, lineOf } from '../content/lines';
 import {
   currentUnit,
@@ -342,8 +342,8 @@ function UnitBlock(props: {
       </Pressable>
       {props.open && item.shown.some((w) => getWord(w).scene) && (
         <View style={styles.sceneNote}>
-          <SceneWordTag locale={locale} />
-          <Text style={styles.sceneNoteText}>{SCENE_WORD_COPY.note[locale]}</Text>
+          <SceneWordTag locale={locale} compact />
+          <Text style={styles.sceneNoteText}>{SCENE_WORD_COPY.explain[locale]}</Text>
         </View>
       )}
       {props.open && (
@@ -375,8 +375,8 @@ function WordCard(props: { id: WordId; open: boolean; days?: number; locale: Loc
           <WordPicture word={props.id} width={76} />
           <View style={styles.corner}>{props.open ? <SoundIcon /> : <LockIcon />}</View>
           {w.scene ? (
-            <View style={styles.sceneTag}>
-              <SceneWordTag locale={props.locale} compact />
+            <View style={[styles.sceneTag, styles.sceneCorner]}>
+              <Text style={styles.sceneCornerText}>{SCENE_WORD_COPY.short[props.locale]}</Text>
             </View>
           ) : (
             props.levelTag && (
@@ -534,6 +534,8 @@ const styles = StyleSheet.create({
   art: { height: 68, alignItems: 'center', justifyContent: 'center', backgroundColor: UI.bg, borderBottomWidth: 1, borderBottomColor: UI.line },
   corner: { position: 'absolute', top: 6, right: 6 },
   sceneTag: { position: 'absolute', top: 5, left: 5 },
+  sceneCorner: { borderRadius: 999, borderWidth: 1, borderColor: SCENE_INK.edge, backgroundColor: SCENE_INK.bg, paddingHorizontal: 5 },
+  sceneCornerText: { fontSize: 9.5, fontWeight: '900', color: SCENE_INK.ink },
   levelTag: { borderRadius: 999, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: 5 },
   levelTagText: { fontSize: 9.5, fontWeight: '800', color: UI.muted },
   sceneNote: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginHorizontal: BLOCK_PAD, marginBottom: 8 },

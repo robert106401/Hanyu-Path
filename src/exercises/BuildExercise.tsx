@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { LinearTransition, ZoomIn } from 'react-native-reanimated';
 import { Avatar } from '../components/characters';
@@ -17,6 +17,9 @@ type Props = {
   locale: Locale;
   graded: boolean;
   onGraded: (correct: boolean) => void;
+  /** title and prompt replace the default instruction and the speaker asking for a translation, e.g. with a work group chat. */
+  title?: string;
+  prompt?: ReactNode;
 };
 
 /**
@@ -41,18 +44,14 @@ export function BuildExercise(props: Props) {
 
   return (
     <ExerciseLayout
-      title={t(props.locale, 'build')}
+      title={props.title ?? t(props.locale, 'build')}
       footer={<Button label={t(props.locale, 'check')} disabled={placed.length === 0 || props.graded} onPress={check} />}
     >
-      <View style={styles.speaker}>
-        <Avatar who={Character.Rina} size={useCompact() ? 72 : 92} />
-        <SpeechBubble>
-          <Text style={styles.prompt}>{props.sentence.gloss[props.locale]}</Text>
-        </SpeechBubble>
-      </View>
-      <View style={styles.answerArea}>
-        <View style={[styles.rule, { top: 66 }]} />
-        <View style={[styles.rule, { top: 134 }]} />
+      {props.prompt ?? <TranslatePrompt text={props.sentence.gloss[props.locale]} />}
+      {/* With a custom prompt (a group chat) the answer is a short reply, so one ruled line is enough. */}
+      <View style={[styles.answerArea, props.prompt !== undefined && styles.answerShort]}>
+        <View style={[styles.rule, { top: props.prompt === undefined ? 66 : 60 }]} />
+        {props.prompt === undefined && <View style={[styles.rule, { top: 134 }]} />}
         {props.graded && !correct ? (
           <View style={styles.answerLine}>
             {target.map((word, i) => (
@@ -88,6 +87,18 @@ export function BuildExercise(props: Props) {
         ))}
       </View>
     </ExerciseLayout>
+  );
+}
+
+/** TranslatePrompt is the default prompt: Rina asks for the sentence in the learner's language. */
+function TranslatePrompt(props: { text: string }) {
+  return (
+    <View style={styles.speaker}>
+      <Avatar who={Character.Rina} size={useCompact() ? 72 : 92} />
+      <SpeechBubble>
+        <Text style={styles.prompt}>{props.text}</Text>
+      </SpeechBubble>
+    </View>
   );
 }
 
@@ -127,6 +138,7 @@ const styles = StyleSheet.create({
   speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: 4, marginBottom: 16 },
   prompt: { fontSize: 19, fontWeight: '700' },
   answerArea: { minHeight: 140, marginBottom: 24 },
+  answerShort: { minHeight: 64, marginBottom: 10 },
   rule: { position: 'absolute', left: 0, right: 0, top: 0, height: 2, backgroundColor: UI.line },
   answerLine: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 8, rowGap: 6, paddingTop: 2 },
   bank: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center' },

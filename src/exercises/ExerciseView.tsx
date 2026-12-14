@@ -13,7 +13,7 @@ import { COLORS, UI, FONT } from '../theme';
 import { BuildExercise } from './BuildExercise';
 import { ChoiceExercise, ChoiceLayout } from './ChoiceExercise';
 import { MatchExercise } from './MatchExercise';
-import { ChatExercise, CultureNote, OverhearExercise, SpotExercise } from './SceneExercises';
+import { ChatExercise, CultureNote, GroupReplyExercise, OverhearExercise, SpotExercise } from './SceneExercises';
 import { SpeakExercise } from './SpeakExercise';
 import { WriteExercise } from './WriteExercise';
 import { ListenPassageExercise, ReadPassageExercise, RetellExercise, StudyExercise } from './PassageExercises';
@@ -22,6 +22,7 @@ import { ComposeExercise, EssayExercise } from './WritingExercises';
 import { PinyinMode, useReading } from '../components/reading';
 import { hasPicture } from '../components/pictures';
 import { useState } from 'react';
+import { SCENE_INK, SCENE_WORD_COPY, SceneWordTag } from '../components/SceneWordTag';
 
 type Props = {
   exercise: Exercise;
@@ -93,7 +94,10 @@ export function ExerciseView(props: Props) {
             <Speaker who={<Panda size={face} />}>
               <View style={styles.bubbleWord}>
                 <SpeakButton text={w.hanzi} size={38} />
-                <HanziLine hanzi={w.hanzi} pinyin={w.pinyin} size={30} />
+                <View style={styles.wordWithTag}>
+                  <HanziLine hanzi={w.hanzi} pinyin={w.pinyin} size={30} />
+                  {w.scene && <SceneWordTag locale={locale} compact />}
+                </View>
               </View>
             </Speaker>
           }
@@ -290,6 +294,7 @@ export function ExerciseView(props: Props) {
       return (
         <OverhearExercise
           locale={locale}
+          setting={ex.setting}
           graded={props.graded}
           onGraded={props.onGraded}
           speaker={ex.speaker}
@@ -302,6 +307,19 @@ export function ExerciseView(props: Props) {
 
     case K.Culture:
       return <CultureNote card={ex.card} locale={locale} onAdvance={props.onAdvance} />;
+
+    case K.GroupReply:
+      return (
+        <GroupReplyExercise
+          locale={locale}
+          graded={props.graded}
+          onGraded={props.onGraded}
+          group={ex.group}
+          messages={ex.messages}
+          reply={ex.reply}
+          distractors={ex.distractors}
+        />
+      );
   }
 }
 
@@ -357,7 +375,8 @@ function NewWordCard(props: {
       <View>
         <View style={styles.chips}>
           <Chip label={t(props.locale, 'newWord')} bg={UI.primarySoft} ink={UI.primaryEdge} />
-          <Chip label={`HSK ${w.level}`} />
+          {!w.scene && <Chip label={`HSK ${w.level}`} />}
+          {w.scene && <SceneWordTag locale={props.locale} />}
         </View>
         <View style={[styles.wordCard, cardShape]}>
           {picture ? (
@@ -370,6 +389,9 @@ function NewWordCard(props: {
           <Text style={styles.cardPinyin}>{w.pinyin}</Text>
           <Text style={[styles.cardHanzi, compact && styles.cardHanziCompact]}>{w.hanzi}</Text>
           <Text style={styles.cardMeaning}>{w.gloss[props.locale]}</Text>
+          {w.scene && (
+            <Text style={styles.sceneExplain}>{SCENE_WORD_COPY.explain[props.locale]}</Text>
+          )}
           <View style={styles.cardButtons}>
             <SpeakButton text={w.hanzi} size={compact ? 46 : 56} />
             <SpeakButton text={w.hanzi} size={compact ? 46 : 56} slow />
@@ -404,6 +426,8 @@ function NewWordCard(props: {
 }
 
 const styles = StyleSheet.create({
+  wordWithTag: { alignItems: 'flex-start', gap: 4 },
+  sceneExplain: { color: SCENE_INK.ink, fontSize: 13, lineHeight: 18, textAlign: 'center', marginTop: 4, paddingHorizontal: 16 },
   flexShrink: { flexShrink: 1 },
   showText: { fontSize: 15, fontWeight: '800', color: COLORS.sky, paddingVertical: 8 },
   noPicture: { height: 18 },
@@ -426,7 +450,7 @@ const styles = StyleSheet.create({
   bubbleHanzi: { fontFamily: FONT.hanzi, fontSize: 30, fontWeight: '700' },
   muted: { color: UI.muted, fontSize: 15, fontWeight: '600' },
   listen: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 16, paddingVertical: 8 },
-  chips: { flexDirection: 'row', gap: 8, marginBottom: 14 },
+  chips: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 14 },
   wordCard: {
     backgroundColor: UI.surface,
     borderRadius: 28,

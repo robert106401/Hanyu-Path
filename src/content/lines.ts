@@ -1,6 +1,18 @@
 import { COURSE } from './course';
+import { LIFE_EAT_MENU } from './tracks/life-eat-menu';
+import { LIFE_GO_METRO } from './tracks/life-go-metro';
+import { LIFE_STAY_HOTEL } from './tracks/life-stay-hotel';
+import { LIFE_CARE_PHARMACY } from './tracks/life-care-pharmacy';
+import { LIFE_FRIENDS_ADD } from './tracks/life-friends-add';
+import { LIFE_SHOP_SCAN } from './tracks/life-shop-scan';
 import { LIFE_EAT_HALAL } from './tracks/life-eat-halal';
 import { WORK_FIRST_DAY } from './tracks/work-first-day';
+import { WORK_1F_TASKS } from './tracks/work-1f-tasks';
+import { WORK_1F_MEETING } from './tracks/work-1f-meeting';
+import { WORK_1F_LEAVE } from './tracks/work-1f-leave';
+import { WORK_1F_CHAT } from './tracks/work-1f-chat';
+import { WORK_1F_DINNER } from './tracks/work-1f-dinner';
+import { WORK_1F_CLIENT } from './tracks/work-1f-client';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
@@ -51,7 +63,7 @@ export const LIFE: Line = {
       name: { en: 'Eat', id: 'Makan' },
       icon: '🍜',
       stops: [
-        stop('life-eat-menu', 'Order from a menu', 'Memesan dari menu', 1),
+        stop(LIFE_EAT_MENU.id, LIFE_EAT_MENU.title.en, LIFE_EAT_MENU.title.id, 1, LIFE_EAT_MENU),
         stop(LIFE_EAT_HALAL.id, LIFE_EAT_HALAL.title.en, LIFE_EAT_HALAL.title.id, 3, LIFE_EAT_HALAL),
         stop('life-eat-tea', 'Milk tea, less sugar', 'Teh susu, kurang gula', 2),
         stop('life-eat-delivery', 'Order a delivery', 'Pesan antar makanan', 3),
@@ -63,7 +75,7 @@ export const LIFE: Line = {
       icon: '🚇',
       stops: [
         stop('life-go-taxi', 'Take a taxi', 'Naik taksi', 2),
-        stop('life-go-metro', 'Ride the metro', 'Naik kereta bawah tanah', 2),
+        stop(LIFE_GO_METRO.id, LIFE_GO_METRO.title.en, LIFE_GO_METRO.title.id, 3, LIFE_GO_METRO),
         stop('life-go-train', 'Take the high-speed train', 'Naik kereta cepat', 3),
         stop('life-go-airport', 'Arrive at the airport', 'Tiba di bandara', 3),
       ],
@@ -73,7 +85,7 @@ export const LIFE: Line = {
       name: { en: 'Stay', id: 'Tinggal' },
       icon: '🏨',
       stops: [
-        stop('life-stay-hotel', 'Check in at a hotel', 'Check-in di hotel', 2),
+        stop(LIFE_STAY_HOTEL.id, LIFE_STAY_HOTEL.title.en, LIFE_STAY_HOTEL.title.id, 3, LIFE_STAY_HOTEL),
         stop('life-stay-repair', 'Get something fixed', 'Minta perbaikan', 3),
         stop('life-stay-rent', 'Rent a flat', 'Menyewa apartemen', 4),
         stop('life-stay-neighbour', 'Get on with neighbours', 'Akrab dengan tetangga', 3),
@@ -85,7 +97,7 @@ export const LIFE: Line = {
       icon: '🛒',
       stops: [
         stop('life-shop-store', 'At the convenience store', 'Di minimarket', 1),
-        stop('life-shop-scan', 'Pay by scanning', 'Bayar dengan pindai', 4),
+        stop(LIFE_SHOP_SCAN.id, LIFE_SHOP_SCAN.title.en, LIFE_SHOP_SCAN.title.id, 4, LIFE_SHOP_SCAN),
         stop('life-shop-return', 'Return something', 'Mengembalikan barang', 3),
         stop('life-shop-parcel', 'Send a parcel', 'Mengirim paket', 4),
       ],
@@ -95,7 +107,7 @@ export const LIFE: Line = {
       name: { en: 'Health', id: 'Sehat' },
       icon: '💊',
       stops: [
-        stop('life-care-pharmacy', 'At the pharmacy', 'Di apotek', 2),
+        stop(LIFE_CARE_PHARMACY.id, LIFE_CARE_PHARMACY.title.en, LIFE_CARE_PHARMACY.title.id, 3, LIFE_CARE_PHARMACY),
         stop('life-care-doctor', 'See a doctor', 'Ke dokter', 3),
         stop('life-care-allergy', 'Allergies and first aid', 'Alergi dan P3K', 3),
         stop('life-care-label', 'Read a medicine box', 'Membaca kemasan obat', 4),
@@ -106,7 +118,7 @@ export const LIFE: Line = {
       name: { en: 'Friends', id: 'Teman' },
       icon: '☕',
       stops: [
-        stop('life-friends-add', 'Add a new friend', 'Menambah teman baru', 2),
+        stop(LIFE_FRIENDS_ADD.id, LIFE_FRIENDS_ADD.title.en, LIFE_FRIENDS_ADD.title.id, 3, LIFE_FRIENDS_ADD),
         stop('life-friends-visit', "Visit a friend's home", 'Bertamu ke rumah teman', 3),
         stop('life-friends-festival', 'Festival greetings', 'Ucapan hari raya', 3),
         stop('life-friends-phone', 'Lost your phone', 'Ponsel hilang', 3),
@@ -131,12 +143,12 @@ export const WORK: Line = {
       icon: '1F',
       stops: [
         stop(WORK_FIRST_DAY.id, WORK_FIRST_DAY.title.en, WORK_FIRST_DAY.title.id, 3, WORK_FIRST_DAY),
-        stop('work-1f-tasks', 'Take on a task', 'Menerima tugas', 3),
-        stop('work-1f-meeting', 'In a meeting', 'Dalam rapat', 3),
-        stop('work-1f-leave', 'Ask for time off', 'Minta izin', 3),
-        stop('work-1f-chat', 'Work group messages', 'Pesan grup kerja', 3),
-        stop('work-1f-dinner', 'Team dinner', 'Makan malam tim', 3),
-        stop('work-1f-client', 'Challenge: a visiting client', 'Tantangan: tamu klien', 3),
+        stop(WORK_1F_TASKS.id, WORK_1F_TASKS.title.en, WORK_1F_TASKS.title.id, 3, WORK_1F_TASKS),
+        stop(WORK_1F_MEETING.id, WORK_1F_MEETING.title.en, WORK_1F_MEETING.title.id, 3, WORK_1F_MEETING),
+        stop(WORK_1F_LEAVE.id, WORK_1F_LEAVE.title.en, WORK_1F_LEAVE.title.id, 3, WORK_1F_LEAVE),
+        stop(WORK_1F_CHAT.id, WORK_1F_CHAT.title.en, WORK_1F_CHAT.title.id, 3, WORK_1F_CHAT),
+        stop(WORK_1F_DINNER.id, WORK_1F_DINNER.title.en, WORK_1F_DINNER.title.id, 3, WORK_1F_DINNER),
+        stop(WORK_1F_CLIENT.id, WORK_1F_CLIENT.title.en, WORK_1F_CLIENT.title.id, 3, WORK_1F_CLIENT),
       ],
     },
     {
