@@ -46,7 +46,22 @@ import { STUDY_ARRIVE_HALAL } from './tracks/study-arrive-halal';
 import { STUDY_ARRIVE_PERMIT } from './tracks/study-arrive-permit';
 import { STUDY_ARRIVE_ROOM } from './tracks/study-arrive-room';
 import { STUDY_ARRIVE_WEEK } from './tracks/study-arrive-week';
+import { STUDY_CSCA_HANZI } from './tracks/study-csca-hanzi';
+import { STUDY_CSCA_LOGIC } from './tracks/study-csca-logic';
+import { STUDY_CSCA_WORDS } from './tracks/study-csca-words';
+import { STUDY_CLASS_LIBRARY } from './tracks/study-class-library';
+import { STUDY_CLASS_EXAMS } from './tracks/study-class-exams';
+import { STUDY_CLASS_TALK } from './tracks/study-class-talk';
 import { STUDY_CLASS_FIRST } from './tracks/study-class-first';
+import { STUDY_CLASS_ASK } from './tracks/study-class-ask';
+import { STUDY_CLASS_EMAIL } from './tracks/study-class-email';
+import { STUDY_CLASS_GROUP } from './tracks/study-class-group';
+import { STUDY_CSCA_READING } from './tracks/study-csca-reading';
+import { STUDY_CSCA_TIMED } from './tracks/study-csca-timed';
+import { STUDY_ACADEMIC_LECTURE } from './tracks/study-academic-lecture';
+import { STUDY_ACADEMIC_TEXTBOOK } from './tracks/study-academic-textbook';
+import { STUDY_ACADEMIC_LAB } from './tracks/study-academic-lab';
+import { STUDY_ACADEMIC_ARTICLE } from './tracks/study-academic-article';
 import { STUDY_ACADEMIC_DISCUSS } from './tracks/study-academic-discuss';
 import { STUDY_ACADEMIC_PAPER } from './tracks/study-academic-paper';
 import { STUDY_ACADEMIC_ADVISOR } from './tracks/study-academic-advisor';
@@ -277,12 +292,12 @@ export const STUDY: Line = {
       icon: '3',
       stops: [
         stop(STUDY_CLASS_FIRST.id, STUDY_CLASS_FIRST.title.en, STUDY_CLASS_FIRST.title.id, 4, STUDY_CLASS_FIRST),
-        stop('study-class-ask', 'Ask the professor', 'Bertanya kepada dosen', 4),
-        stop('study-class-email', 'Email a professor', 'Mengirim email ke dosen', 4),
-        stop('study-class-group', 'Group work', 'Kerja kelompok', 4),
-        stop('study-class-library', 'Research in the library', 'Mencari bahan di perpustakaan', 4),
-        stop('study-class-exams', 'Midterms and finals', 'UTS dan UAS', 4),
-        stop('study-class-talk', 'Challenge: a group presentation', 'Tantangan: presentasi kelompok', 4),
+        stop(STUDY_CLASS_ASK.id, STUDY_CLASS_ASK.title.en, STUDY_CLASS_ASK.title.id, 4, STUDY_CLASS_ASK),
+        stop(STUDY_CLASS_EMAIL.id, STUDY_CLASS_EMAIL.title.en, STUDY_CLASS_EMAIL.title.id, 4, STUDY_CLASS_EMAIL),
+        stop(STUDY_CLASS_GROUP.id, STUDY_CLASS_GROUP.title.en, STUDY_CLASS_GROUP.title.id, 4, STUDY_CLASS_GROUP),
+        stop('study-class-library', 'Research in the library', 'Mencari bahan di perpustakaan', 4, STUDY_CLASS_LIBRARY),
+        stop('study-class-exams', 'Midterms and finals', 'UTS dan UAS', 4, STUDY_CLASS_EXAMS),
+        stop('study-class-talk', 'Challenge: a group presentation', 'Tantangan: presentasi kelompok', 4, STUDY_CLASS_TALK),
       ],
     },
     {
@@ -290,10 +305,10 @@ export const STUDY: Line = {
       name: { en: 'Academic', id: 'Akademik' },
       icon: '4',
       stops: [
-        stop('study-academic-lecture', 'Take notes at a lecture', 'Mencatat kuliah umum', 5),
-        stop('study-academic-textbook', 'Read a textbook', 'Membaca buku teks', 5),
-        stop('study-academic-lab', 'Lab class (science)', 'Praktikum (sains)', 5),
-        stop('study-academic-article', 'Find the argument (humanities)', 'Menemukan argumen (humaniora)', 5),
+        stop('study-academic-lecture', 'Take notes at a lecture', 'Mencatat kuliah umum', 5, STUDY_ACADEMIC_LECTURE),
+        stop('study-academic-textbook', 'Read a textbook', 'Membaca buku teks', 5, STUDY_ACADEMIC_TEXTBOOK),
+        stop('study-academic-lab', 'Lab class (science)', 'Praktikum (sains)', 5, STUDY_ACADEMIC_LAB),
+        stop('study-academic-article', 'Find the argument (humanities)', 'Menemukan argumen (humaniora)', 5, STUDY_ACADEMIC_ARTICLE),
         stop('study-academic-discuss', 'Speak up in class', 'Berpendapat di kelas', 5, STUDY_ACADEMIC_DISCUSS),
         stop('study-academic-paper', 'Write a short paper', 'Menulis makalah pendek', 5, STUDY_ACADEMIC_PAPER),
         stop('study-academic-advisor', 'Talk with your supervisor', 'Berdiskusi dengan pembimbing', 5, STUDY_ACADEMIC_ADVISOR),
@@ -305,11 +320,11 @@ export const STUDY: Line = {
       name: { en: 'CSCA prep', id: 'Persiapan CSCA' },
       icon: 'C',
       stops: [
-        stop('study-csca-hanzi', 'Look-alike characters', 'Karakter yang mirip', 5),
-        stop('study-csca-words', 'Choosing the right word', 'Memilih kata yang tepat', 5),
-        stop('study-csca-logic', 'Following a paragraph', 'Memahami alur paragraf', 5),
-        stop('study-csca-reading', 'Subject reading', 'Bacaan bidang studi', 5),
-        stop('study-csca-timed', 'Timed practice', 'Latihan berwaktu', 5),
+        stop(STUDY_CSCA_HANZI.id, STUDY_CSCA_HANZI.title.en, STUDY_CSCA_HANZI.title.id, 5, STUDY_CSCA_HANZI),
+        stop(STUDY_CSCA_WORDS.id, STUDY_CSCA_WORDS.title.en, STUDY_CSCA_WORDS.title.id, 5, STUDY_CSCA_WORDS),
+        stop(STUDY_CSCA_LOGIC.id, STUDY_CSCA_LOGIC.title.en, STUDY_CSCA_LOGIC.title.id, 5, STUDY_CSCA_LOGIC),
+        stop(STUDY_CSCA_READING.id, STUDY_CSCA_READING.title.en, STUDY_CSCA_READING.title.id, 5, STUDY_CSCA_READING),
+        stop(STUDY_CSCA_TIMED.id, STUDY_CSCA_TIMED.title.en, STUDY_CSCA_TIMED.title.id, 5, STUDY_CSCA_TIMED),
       ],
     },
   ],

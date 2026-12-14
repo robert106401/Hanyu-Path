@@ -27,6 +27,11 @@ export const STUDY_WORDS = {
   验血: { hanzi: '验血', pinyin: 'yànxiě', level: 4, scene: true, gloss: { en: 'blood test', id: 'tes darah' } },
   空腹: { hanzi: '空腹', pinyin: 'kōngfù', level: 4, scene: true, gloss: { en: 'on an empty stomach', id: 'perut kosong; puasa sebelum tes' } },
   实名: { hanzi: '实名', pinyin: 'shímíng', level: 4, scene: true, gloss: { en: 'under your real name (ID-registered)', id: 'atas nama asli (terdaftar dengan identitas)' } },
+  索书号: { hanzi: '索书号', pinyin: 'suǒshūhào', level: 4, scene: true, gloss: { en: 'call number (library)', id: 'nomor panggil (perpustakaan)' } },
+  续借: { hanzi: '续借', pinyin: 'xùjiè', level: 4, scene: true, gloss: { en: 'to renew a loan', id: 'memperpanjang pinjaman' } },
+  监考: { hanzi: '监考', pinyin: 'jiānkǎo', level: 4, scene: true, gloss: { en: 'exam invigilator; to invigilate', id: 'pengawas ujian; mengawasi ujian' } },
+  作弊: { hanzi: '作弊', pinyin: 'zuòbì', level: 4, scene: true, gloss: { en: 'to cheat (in an exam)', id: 'menyontek; curang' } },
   刘教授: { hanzi: '刘教授', pinyin: 'Liú jiàoshòu', level: 4, proper: true, gloss: { en: 'Professor Liu', id: 'Profesor Liu' } },
   幻灯片: { hanzi: '幻灯片', pinyin: 'huàndēngpiàn', level: 4, scene: true, gloss: { en: 'slides (for a talk or class)', id: 'slide presentasi' } },
+  护目镜: { hanzi: '护目镜', pinyin: 'hùmùjìng', level: 5, scene: true, gloss: { en: 'safety goggles', id: 'kacamata pelindung' } },
 } as const satisfies Record<string, WordEntry>;

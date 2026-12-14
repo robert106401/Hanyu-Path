@@ -340,4 +340,76 @@ export const STUDY_SCENES: Record<keyof typeof STUDY_WORDS, () => ReactNode> = {
       <Path d="M60 88 l-12 22 M100 88 l12 22" stroke={INK} strokeWidth={2} strokeLinecap="round" />
     </G>
   ),
+  索书号: () => (
+    <G>
+      <Backdrop color="#EFE9F6" />
+      <Rect x={14} y={28} width={132} height={6} fill="#B89A76" stroke={INK} strokeWidth={1.6} />
+      <Rect x={14} y={100} width={132} height={6} fill="#B89A76" stroke={INK} strokeWidth={1.6} />
+      {['#4F6D9A', '#C2577A', PLUM, '#2F7D5B', '#C9A03D', '#7F8FA6'].map((c, i) => (
+        <G key={c}>
+          <Rect x={20 + i * 20} y={38} width={16} height={62} fill={c} stroke={INK} strokeWidth={1.6} />
+          <Rect x={22 + i * 20} y={82} width={12} height={10} fill="#fff" stroke={INK} strokeWidth={1} />
+        </G>
+      ))}
+      <Rect x={96} y={50} width={58} height={30} rx={4} fill="#fff" stroke={INK} strokeWidth={1.8} />
+      <SvgText x={125} y={70} fontSize={12} fontWeight="900" fill={INK} textAnchor="middle">
+        TP3-21
+      </SvgText>
+    </G>
+  ),
+  续借: () => (
+    <G>
+      <Backdrop color="#E8EEF4" />
+      <Path d="M20 96 v-56 q20 -8 40 0 q20 -8 40 0 v56 q-20 -8 -40 0 q-20 -8 -40 0 Z" fill="#fff" stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+      <Path d="M60 40 v56" stroke={INK} strokeWidth={1.6} />
+      <Rect x={104} y={30} width={44} height={44} rx={5} fill="#fff" stroke={INK} strokeWidth={1.8} />
+      <Rect x={104} y={30} width={44} height={12} rx={5} fill={PLUM} stroke={INK} strokeWidth={1.4} />
+      <SvgText x={126} y={64} fontSize={15} fontWeight="900" fill={INK} textAnchor="middle">
+        +30
+      </SvgText>
+      <Path d="M112 90 a16 16 0 1 0 24 -6" fill="none" stroke={GREEN} strokeWidth={3} strokeLinecap="round" />
+      <Path d="M134 78 l3 7 l-8 1" fill="none" stroke={GREEN} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+    </G>
+  ),
+  监考: () => (
+    <G>
+      <Backdrop color="#ECEAE4" />
+      <Person x={124} y={22} shirt="#3E4A5C" glasses />
+      {[0, 1].map((r) =>
+        [0, 1, 2].map((c) => (
+          <G key={`${r}-${c}`}>
+            <Rect x={10 + c * 34} y={62 + r * 26} width={28} height={8} fill="#B89A76" stroke={INK} strokeWidth={1.4} />
+            <Rect x={14 + c * 34} y={58 + r * 26} width={14} height={6} fill="#fff" stroke={INK} strokeWidth={1} />
+          </G>
+        )),
+      )}
+      <Rect x={118} y={84} width={34} height={22} rx={3} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <Path d="M135 88 v8 l5 4" stroke={INK} strokeWidth={1.6} fill="none" strokeLinecap="round" />
+    </G>
+  ),
+  作弊: () => (
+    <G>
+      <Backdrop color="#F4E9E9" />
+      <Rect x={16} y={54} width={100} height={10} fill="#B89A76" stroke={INK} strokeWidth={1.6} />
+      <Rect x={30} y={36} width={40} height={18} fill="#fff" stroke={INK} strokeWidth={1.4} />
+      <Path d="M34 42 h30 M34 48 h22" stroke={COLORS.lineEdge} strokeWidth={1.6} strokeLinecap="round" />
+      <Rect x={70} y={70} width={30} height={20} rx={2} fill="#FFF6C9" stroke={INK} strokeWidth={1.4} transform="rotate(-8 85 80)" />
+      <Path d="M74 78 h20 M74 84 h14" stroke={INK} strokeWidth={1.2} strokeLinecap="round" transform="rotate(-8 85 80)" />
+      <Circle cx={128} cy={60} r={22} fill="none" stroke="#B8433A" strokeWidth={4} />
+      <Path d="M113 75 l30 -30" stroke="#B8433A" strokeWidth={4} strokeLinecap="round" />
+    </G>
+  ),
+  护目镜: () => (
+    <G>
+      <Backdrop color="#E8F0EC" />
+      <Path d="M14 56 q-6 -2 -6 8 q0 10 8 8 M146 56 q6 -2 6 8 q0 10 -8 8" stroke={INK} strokeWidth={2} fill="none" />
+      <Path d="M16 52 h128 v24 h-128 Z" fill="#3E4A44" stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+      <Path d="M26 46 h46 q8 0 8 8 v22 q0 8 -8 8 h-38 q-8 0 -8 -8 Z" fill="#CFE6F2" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
+      <Path d="M134 46 h-46 q-8 0 -8 8 v22 q0 8 8 8 h38 q8 0 8 -8 Z" fill="#CFE6F2" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
+      <Path d="M72 80 q8 -10 16 0" stroke={INK} strokeWidth={2.2} fill="#3E4A44" />
+      <Path d="M36 56 l10 -6 M98 56 l10 -6" stroke="#fff" strokeWidth={3} strokeLinecap="round" />
+      <Rect x={52} y={94} width={56} height={18} rx={4} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <Path d="M60 103 h40" stroke={GREEN} strokeWidth={3} strokeLinecap="round" />
+    </G>
+  ),
 };
