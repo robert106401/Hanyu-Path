@@ -1,6 +1,9 @@
 import { COURSE } from './course';
 import { LIFE_EAT_MENU } from './tracks/life-eat-menu';
 import { LIFE_GO_METRO } from './tracks/life-go-metro';
+import { LIFE_GO_TAXI } from './tracks/life-go-taxi';
+import { LIFE_GO_TRAIN } from './tracks/life-go-train';
+import { LIFE_GO_AIRPORT } from './tracks/life-go-airport';
 import { LIFE_STAY_HOTEL } from './tracks/life-stay-hotel';
 import { LIFE_CARE_PHARMACY } from './tracks/life-care-pharmacy';
 import { LIFE_FRIENDS_ADD } from './tracks/life-friends-add';
@@ -110,10 +113,10 @@ export const LIFE: Line = {
       name: { en: 'Go', id: 'Jalan' },
       icon: '🚇',
       stops: [
-        stop('life-go-taxi', 'Take a taxi', 'Naik taksi', 2),
+        stop(LIFE_GO_TAXI.id, LIFE_GO_TAXI.title.en, LIFE_GO_TAXI.title.id, 2, LIFE_GO_TAXI),
         stop(LIFE_GO_METRO.id, LIFE_GO_METRO.title.en, LIFE_GO_METRO.title.id, 3, LIFE_GO_METRO),
-        stop('life-go-train', 'Take the high-speed train', 'Naik kereta cepat', 3),
-        stop('life-go-airport', 'Arrive at the airport', 'Tiba di bandara', 3),
+        stop(LIFE_GO_TRAIN.id, LIFE_GO_TRAIN.title.en, LIFE_GO_TRAIN.title.id, 3, LIFE_GO_TRAIN),
+        stop(LIFE_GO_AIRPORT.id, LIFE_GO_AIRPORT.title.en, LIFE_GO_AIRPORT.title.id, 4, LIFE_GO_AIRPORT),
       ],
     },
     {
