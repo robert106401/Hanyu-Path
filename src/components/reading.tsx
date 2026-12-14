@@ -20,6 +20,9 @@ export const SPEAKER_NAME: Record<Character, string> = {
   [Character.Manager]: '经理',
   [Character.Colleague]: '同事',
   [Character.Waiter]: '服务员',
+  [Character.Staff]: '店员',
+  [Character.Friend]: '朋友',
+  [Character.Client]: '林总',
 };
 
 /** SPEAKER_COLOR gives each character a steady colour in dialogues. */
@@ -30,6 +33,9 @@ export const SPEAKER_COLOR: Record<Character, string> = {
   [Character.Manager]: '#3C4A6B',
   [Character.Colleague]: '#7A5AC8',
   [Character.Waiter]: '#D9822B',
+  [Character.Staff]: '#2E7D8C',
+  [Character.Friend]: '#C2577A',
+  [Character.Client]: '#8C5A2B',
 };
 
 /** Voices tell speakers apart with pitch, since the browser offers one Mandarin voice at best. */
@@ -40,6 +46,9 @@ const VOICE: Record<Character | 'narrator', Read> = {
   [Character.Manager]: { rate: 0.85, pitch: 0.9 },
   [Character.Colleague]: { rate: 0.9, pitch: 1.1 },
   [Character.Waiter]: { rate: 0.9, pitch: 1.05 },
+  [Character.Staff]: { rate: 0.9, pitch: 0.95 },
+  [Character.Friend]: { rate: 0.95, pitch: 1.15 },
+  [Character.Client]: { rate: 0.85, pitch: 0.8 },
   narrator: { rate: 0.88, pitch: 1 },
 };
 

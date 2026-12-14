@@ -5,7 +5,7 @@ import { COLORS, FONT } from '../../theme';
 import { Bowl, INK, Sparkle } from '../sceneKit';
 
 /** Box fills the picture with one background colour. */
-function Box(props: { fill: string }) {
+export function Box(props: { fill: string }) {
   return <Rect x={0} y={0} width={160} height={120} rx={14} fill={props.fill} />;
 }
 
@@ -61,7 +61,7 @@ function Animal(props: { x: number; y: number; kind: 'cow' | 'chicken' | 'pig' |
 }
 
 /** Worker draws a person from the chest up, with an optional headscarf, cap or apron. */
-function Worker(props: { x: number; y: number; shirt: string; scarf?: string; peci?: boolean; apron?: boolean; scale?: number }) {
+export function Worker(props: { x: number; y: number; shirt: string; scarf?: string; peci?: boolean; apron?: boolean; scale?: number }) {
   return (
     <G transform={`translate(${props.x} ${props.y}) scale(${props.scale ?? 1})`}>
       <Path d="M-26 56 q0 -32 26 -32 q26 0 26 32 Z" fill={props.shirt} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
