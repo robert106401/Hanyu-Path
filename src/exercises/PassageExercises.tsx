@@ -188,7 +188,9 @@ export function ListenPassageExercise(props: Graded & { passage: Passage; questi
 export function StudyExercise(props: { passage: Passage; locale: Locale; onAdvance: () => void }) {
   const [translation, setTranslation] = useState(false);
   const [active, setActive] = useState<number | null>(null);
-  const height = Math.max(260, useWindowDimensions().height * 0.52);
+  const window = useWindowDimensions().height;
+  // Leave room for the header, the play/translation row and the footer, so the controls stay visible on small phones.
+  const height = Math.min(window * 0.52, Math.max(220, window - 400));
   useEffect(() => stopPassage, []);
   return (
     <ExerciseLayout

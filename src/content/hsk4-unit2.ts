@@ -1,6 +1,37 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U2_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U2_TEXT: Passage = {
+  title: { en: 'Choosing courses', id: 'Memilih mata kuliah' },
+  lines: [
+    { sentence: say(['新', '学期', '开始', '了', '，', '学院', '给', '我们', '发', '了', '这个', '学期', '的', '课程', '。'], 'The new term has started, and the college gave us this term\'s course list.', 'Semester baru sudah mulai, fakultas memberi kami daftar mata kuliah semester ini.') },
+    { sentence: say(['这个', '学期', '的', '课', '分为', '两', '种', '，', '一', '种', '是', '必须', '上', '的', '，', '一', '种', '是', '可以', '自己', '选', '的', '。'], 'This term\'s classes are divided into two kinds: ones we must take and ones we can choose ourselves.', 'Kelas semester ini dibagi dua: yang wajib diikuti dan yang boleh dipilih sendiri.') },
+    { sentence: say(['我', '选', '了', '口语', '课', '，', '听力', '课', '和', '阅读', '课', '。'], 'I chose speaking, listening and reading classes.', 'Aku memilih kelas berbicara, menyimak, dan membaca.') },
+    { sentence: say(['口语', '课', '的', '教师', '是', '一', '位', '年轻', '的', '教授', '，', '她', '的', '课堂', '非常', '有意思', '。'], 'The speaking teacher is a young professor, and her classes are very interesting.', 'Pengajar kelas berbicara adalah seorang profesor muda, dan kelasnya sangat menarik.') },
+    { sentence: say(['上课', '的', '时候', '，', '她', '常常', '让', '我们', '分为', '小组', '讨论', '问题', '。'], 'In class she often has us split into groups to discuss questions.', 'Di kelas dia sering menyuruh kami berdiskusi dalam kelompok.') },
+    { sentence: say(['语法', '课', '比较', '难', '，', '所以', '我', '每', '天', '都', '要', '预习', '。'], 'The grammar class is harder, so I have to prepare every day.', 'Kelas tata bahasa agak sulit, jadi aku harus belajar dulu setiap hari.') },
+    { sentence: say(['首先', '我', '把', '新', '的', '词语', '读', '几', '遍', '，', '然后', '试', '着', '自己', '做', '练习', '。'], 'First I read the new words a few times, then I try the exercises on my own.', 'Pertama aku membaca kata-kata baru beberapa kali, lalu mencoba mengerjakan latihan sendiri.') },
+    { sentence: say(['下课', '以后', '，', '我', '常常', '去', '图书馆', '自习', '，', '写', '作文', '，', '做', '功课', '。'], 'After class I often go to the library to study on my own, write compositions and do homework.', 'Sesudah kelas aku sering ke perpustakaan untuk belajar mandiri, menulis karangan dan mengerjakan PR.') },
+    { sentence: say(['我', '是', '拿', '奖学金', '来', '中国', '的', '，', '学费', '不用', '我', '自己', '出', '。'], 'I came to China on a scholarship, so I don\'t have to pay the fees myself.', 'Aku datang ke Tiongkok dengan beasiswa, jadi aku tidak perlu membayar uang kuliah sendiri.') },
+    { sentence: say(['所以', '我', '更', '要', '努力', '学习', '，', '以后', '还', '想', '读', '研究生', '。'], 'So I should study even harder, and later I want to do a graduate degree.', 'Jadi aku harus belajar lebih giat, dan nanti aku juga ingin lanjut S2.') },
+  ],
+};
+
+/** HSK4_U2_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U2_TALK: Passage = {
+  title: { en: 'Which class?', id: 'Kelas yang mana?' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '你', '这个', '学期', '选', '了', '几', '门', '课', '？'], 'Rina, how many courses did you pick this term?', 'Rina, berapa mata kuliah yang kamu ambil semester ini?') },
+    { speaker: Character.Rina, sentence: say(['我', '选', '了', '五', '门', '。', '你', '呢', '？'], 'I picked five. And you?', 'Aku ambil lima. Kamu?') },
+    { speaker: Character.Li, sentence: say(['我', '只_zhi', '选', '了', '三', '门', '，', '因为', '我', '还', '要', '帮', '教授', '工作', '。'], 'I only picked three, because I also have to help a professor with his work.', 'Aku hanya ambil tiga, karena aku juga harus membantu pekerjaan profesor.') },
+    { speaker: Character.Rina, sentence: say(['你', '是', '本科', '的', '学生', '，', '也', '可以', '帮', '教授', '工作', '吗', '？'], 'You\'re an undergraduate. Can you help a professor too?', 'Kamu mahasiswa S1, boleh membantu profesor juga?') },
+    { speaker: Character.Li, sentence: say(['可以', '，', '院长', '说', '本科', '的', '学生', '也', '应该', '多', '参加', '。'], 'Yes, the dean says undergraduates should take part more too.', 'Boleh, dekan bilang mahasiswa S1 juga sebaiknya banyak ikut.') },
+    { speaker: Character.Rina, sentence: say(['真', '好', '！', '我', '想', '先', '学', '好', '听力', '，', '别的', '事', '以后', '再', '想', '。'], 'That\'s great! I want to get good at listening first, and think about that later.', 'Bagus! Aku mau menguasai menyimak dulu, yang lain nanti saja.') },
+    { speaker: Character.Li, sentence: say(['听力', '课', '的', '老师', '每', '次', '上课', '都', '点名', '，', '你', '别', '迟到', '。'], 'The listening teacher takes the register every class, so don\'t be late.', 'Guru kelas menyimak selalu mengabsen setiap kelas, jangan terlambat.') },
+  ],
+};
 
 /**
  * HSK4_UNIT2 is Rina choosing courses in her second Beijing term (classes, teachers, degrees, fees), using 2025 level 1–3 words, unit 1's level-4 words and this unit's level-4 words only. Grammar: 〔四级 314〕首先……，然后……. All text is original.
@@ -595,6 +626,106 @@ export const HSK4_UNIT2: Unit = {
         },
         { kind: K.Write, word: '学费', char: '费' },
         { kind: K.Match, words: ['学费', '奖学金', '入学', '专业', '课程'] },
+      ],
+    },
+    {
+      id: 'hsk4-u2-text',
+      title: { en: 'Reading & writing: my timetable', id: 'Membaca & menulis: jadwal kuliahku' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U2_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U2_TEXT,
+          question: {
+            prompt: say(['口语', '课', '的', '老师', '上课', '的', '时候', '常常', '做', '什么', '？'], 'What does the speaking teacher often do in class?', 'Apa yang sering dilakukan guru kelas berbicara di kelas?'),
+            options: [
+              say(['让', '学生', '写', '作文'], 'Has students write compositions', 'Menyuruh murid menulis karangan'),
+              say(['让', '学生', '分为', '小组', '讨论'], 'Has students discuss in groups', 'Menyuruh murid berdiskusi dalam kelompok'),
+              say(['每', '次', '都', '点名'], 'Takes the register every time', 'Selalu mengabsen'),
+              say(['让', '学生', '去', '图书馆'], 'Sends students to the library', 'Menyuruh murid ke perpustakaan'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U2_TEXT,
+          question: {
+            prompt: say(['丽娜', '怎么', '预习', '语法', '课', '？'], 'How does Rina prepare for grammar class?', 'Bagaimana Rina mempersiapkan kelas tata bahasa?'),
+            options: [
+              say(['首先', '做', '练习', '，', '然后', '问', '老师'], 'First do exercises, then ask the teacher', 'Mengerjakan latihan dulu, lalu bertanya pada guru'),
+              say(['和', '朋友', '一起', '讨论'], 'Discuss with a friend', 'Berdiskusi dengan teman'),
+              say(['首先', '读', '新', '的', '词语', '，', '然后', '自己', '做', '练习'], 'First read the new words, then do the exercises herself', 'Membaca kata baru dulu, lalu mengerjakan latihan sendiri'),
+              say(['上课', '以前', '听', '课文'], 'Listen to the text before class', 'Mendengarkan teks sebelum kelas'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U2_TEXT,
+          question: {
+            prompt: say(['为什么', '丽娜', '不用', '自己', '出', '学费', '？'], 'Why doesn\'t Rina have to pay the fees herself?', 'Mengapa Rina tidak perlu membayar uang kuliah sendiri?'),
+            options: [
+              say(['她', '的', '爸爸', '妈妈', '出', '了'], 'Her parents paid', 'Orang tuanya sudah membayar'),
+              say(['学院', '不要', '学费'], 'The college charges no fees', 'Fakultas tidak memungut uang kuliah'),
+              say(['她', '在', '学校', '工作'], 'She works at the school', 'Dia bekerja di sekolah'),
+              say(['她', '拿', '了', '奖学金'], 'She has a scholarship', 'Dia mendapat beasiswa'),
+            ],
+            answer: 3,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U2_TALK,
+          question: {
+            prompt: say(['李明', '为什么', '只_zhi', '选', '了', '三', '门', '课', '？'], 'Why did Li Ming pick only three courses?', 'Mengapa Li Ming hanya mengambil tiga mata kuliah?'),
+            options: [
+              say(['他', '要', '帮', '教授', '工作'], 'He has to help a professor with his work', 'Dia harus membantu pekerjaan profesor'),
+              say(['他', '身体', '不', '好'], 'He isn\'t well', 'Badannya kurang sehat'),
+              say(['他', '要', '回', '家'], 'He has to go home', 'Dia harus pulang'),
+              say(['课程', '太', '难', '了'], 'The courses are too hard', 'Mata kuliahnya terlalu sulit'),
+            ],
+            answer: 0,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U2_TALK,
+          question: {
+            prompt: say(['李明', '让', '丽娜', '注意', '什么', '？'], 'What does Li Ming tell Rina to watch out for?', 'Li Ming menyuruh Rina memperhatikan apa?'),
+            options: [
+              say(['要', '多', '做', '功课'], 'Do more homework', 'Banyak mengerjakan PR'),
+              say(['别', '忘', '了', '带', '书'], 'Don\'t forget her book', 'Jangan lupa membawa buku'),
+              say(['听力', '课', '别', '迟到'], 'Don\'t be late for listening class', 'Jangan terlambat ke kelas menyimak'),
+              say(['要', '去', '找', '院长'], 'Go and see the dean', 'Pergi menemui dekan'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Order,
+          items: [
+            say(['早上', '，', '丽娜', '先', '预习', '语法', '课', '。'], 'In the morning, Rina first prepares for grammar class.', 'Pagi hari, Rina mempersiapkan kelas tata bahasa dulu.'),
+            say(['然后', '她', '去', '上', '口语', '课', '。'], 'Then she goes to speaking class.', 'Lalu dia ikut kelas berbicara.'),
+            say(['在', '课堂', '上', '，', '同学', '们', '分为', '小组', '讨论', '。'], 'In class, the students discuss in groups.', 'Di kelas, para murid berdiskusi dalam kelompok.'),
+            say(['下课', '以后', '，', '她', '去', '图书馆', '自习', '。'], 'After class, she goes to the library to study.', 'Sesudah kelas, dia ke perpustakaan untuk belajar mandiri.'),
+            say(['晚上', '，', '她', '在', '家', '写', '作文', '。'], 'In the evening, she writes a composition at home.', 'Malam hari, dia menulis karangan di rumah.'),
+          ],
+          hint: { en: 'Put Rina\'s study day in order.', id: 'Urutkan hari belajar Rina.' },
+        },
+        {
+          kind: K.Compose,
+          word: '预习',
+          model: say(['上课', '以前', '，', '我', '一般', '会', '预习', '新', '的', '课文', '。'], 'Before class I usually prepare the new text.', 'Sebelum kelas aku biasanya mempelajari teks baru dulu.'),
+          minChars: 8,
+        },
       ],
     },
     {

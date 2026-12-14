@@ -88,15 +88,38 @@ import { HSK4_UNIT38 } from './hsk4-unit38';
 import { HSK4_UNIT39 } from './hsk4-unit39';
 import { HSK4_UNIT40 } from './hsk4-unit40';
 import { HSK5_UNIT1 } from './hsk5-unit1';
+import { HSK5_UNIT12 } from './hsk5-unit12';
+import { HSK5_UNIT13 } from './hsk5-unit13';
+import { HSK5_UNIT14 } from './hsk5-unit14';
+import { HSK5_UNIT15 } from './hsk5-unit15';
+import { HSK5_UNIT16 } from './hsk5-unit16';
+import { HSK5_UNIT17 } from './hsk5-unit17';
+import { HSK5_UNIT18 } from './hsk5-unit18';
+import { HSK5_UNIT19 } from './hsk5-unit19';
+import { HSK5_UNIT20 } from './hsk5-unit20';
+import { HSK5_UNIT21 } from './hsk5-unit21';
+import { HSK6_UNIT12 } from './hsk6-unit12';
+import { HSK6_UNIT13 } from './hsk6-unit13';
+import { HSK6_UNIT14 } from './hsk6-unit14';
+import { HSK6_UNIT15 } from './hsk6-unit15';
+import { HSK6_UNIT16 } from './hsk6-unit16';
+import { HSK6_UNIT17 } from './hsk6-unit17';
+import { HSK6_UNIT18 } from './hsk6-unit18';
+import { HSK6_UNIT19 } from './hsk6-unit19';
+import { HSK6_UNIT20 } from './hsk6-unit20';
+import { HSK6_UNIT21 } from './hsk6-unit21';
+import { HSK6_UNIT22 } from './hsk6-unit22';
 import { HSK6_UNIT1 } from './hsk6-unit1';
-import { HSK6_UNIT11 } from './hsk6-unit11';
-import { HSK6_UNIT10 } from './hsk6-unit10';
 import { HSK6_UNIT9 } from './hsk6-unit9';
+import { HSK6_UNIT10 } from './hsk6-unit10';
+import { HSK6_UNIT11 } from './hsk6-unit11';
 import type { Unit } from './types';
 
 /**
  * COURSE is the ordered list of units on the learning path: every HSK 1 unit
- * by number, then every HSK 2 unit by number (one line per unit).
+ * by number, then every HSK 2 unit by number, and so on up to HSK 6 (one line
+ * per unit). Each level starts after its "HSK N units go below" comment, so
+ * threads writing different units of a level can add lines without clashing.
  */
 export const COURSE: readonly Unit[] = [
   HSK1_UNIT1,
@@ -193,11 +216,32 @@ export const COURSE: readonly Unit[] = [
   HSK4_UNIT40,
   // HSK 5 units go below, in unit order.
   HSK5_UNIT1,
+  HSK5_UNIT12,
+  HSK5_UNIT13,
+  HSK5_UNIT14,
+  HSK5_UNIT15,
+  HSK5_UNIT16,
+  HSK5_UNIT17,
+  HSK5_UNIT18,
+  HSK5_UNIT19,
+  HSK5_UNIT20,
+  HSK5_UNIT21,
   // HSK 6 units go below, in unit order.
   HSK6_UNIT1,
   HSK6_UNIT9,
   HSK6_UNIT10,
   HSK6_UNIT11,
+  HSK6_UNIT12,
+  HSK6_UNIT13,
+  HSK6_UNIT14,
+  HSK6_UNIT15,
+  HSK6_UNIT16,
+  HSK6_UNIT17,
+  HSK6_UNIT18,
+  HSK6_UNIT19,
+  HSK6_UNIT20,
+  HSK6_UNIT21,
+  HSK6_UNIT22,
 ];
 
 /**

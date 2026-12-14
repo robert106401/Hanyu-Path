@@ -1,3 +1,4 @@
+import { HSK3_U3_TEXT } from './hsk3-text/u3';
 import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
@@ -694,6 +695,7 @@ export const HSK3_UNIT3: Unit = {
         { kind: K.Match, words: ['初中', '迟到', '图书馆', '用', '有用'] },
       ],
     },
+    HSK3_U3_TEXT,
     {
       id: 'hsk3-u3-review',
       title: { en: 'Review: study habits', id: 'Ulasan: cara belajar' },

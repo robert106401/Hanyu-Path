@@ -1,11 +1,11 @@
-import { useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useRef, useState, type ReactNode } from 'react';
+import { Animated as RNAnimated, PanResponder, StyleSheet, View, type LayoutRectangle } from 'react-native';
 import Animated, { LinearTransition, ZoomIn } from 'react-native-reanimated';
 import { Avatar } from '../components/characters';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Button, Press3D, SpeechBubble } from '../components/ui';
-import { isWordToken, shuffled } from '../content/sentence';
+import { inOrder, isWordToken, shuffledAvoiding } from '../content/sentence';
 import { Character, type Locale, type Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
@@ -30,11 +30,27 @@ type Props = {
  */
 export function BuildExercise(props: Props) {
   const target = props.sentence.tokens.filter(isWordToken);
-  const [bank] = useState(() => shuffled([...target, ...props.distractors]).map((word, key) => ({ key, word })));
+  // The tiles must not already read the sentence left to right.
+  const [bank] = useState(() =>
+    shuffledAvoiding([...target, ...props.distractors], (o) => inOrder(o, target)).map((word, key) => ({ key, word })),
+  );
   const [placed, setPlaced] = useState<readonly number[]>([]);
   const [correct, setCorrect] = useState(true);
 
   const toggle = (key: number) => setPlaced((p) => (p.includes(key) ? p.filter((k) => k !== key) : [...p, key]));
+  // Where each placed tile sits in the answer line, so a dragged tile knows where it was dropped.
+  const spots = useRef(new Map<number, LayoutRectangle>());
+  // The browser still reports a tap when a drag ends; a tap this soon after a drag is ignored.
+  const lastDrag = useRef(0);
+  const tapPlaced = (key: number) => {
+    if (Date.now() - lastDrag.current > 350) toggle(key);
+  };
+  const drop = (key: number, x: number, y: number) =>
+    setPlaced((p) => {
+      const rest = p.filter((k) => k !== key);
+      const at = dropIndex(rest.map((k) => spots.current.get(k)), x, y);
+      return [...rest.slice(0, at), key, ...rest.slice(at)];
+    });
 
   const check = () => {
     const right = placed.map((k) => bank[k].word).join('|') === target.join('|');
@@ -63,13 +79,24 @@ export function BuildExercise(props: Props) {
         ) : (
           <View style={styles.answerLine}>
             {placed.map((k) => (
-              <Animated.View key={k} entering={ZoomIn.duration(160)} layout={LinearTransition.duration(160)}>
-                <Tile
-                  word={bank[k].word}
-                  onPress={() => toggle(k)}
-                  disabled={props.graded}
-                  tone={props.graded ? TileTone.Answer : TileTone.Normal}
-                />
+              <Animated.View
+                key={k}
+                entering={ZoomIn.duration(160)}
+                layout={LinearTransition.duration(160)}
+                onLayout={(e) => spots.current.set(k, e.nativeEvent.layout)}
+              >
+                <Draggable disabled={props.graded} onMove={() => (lastDrag.current = Date.now())} onDrop={(dx, dy) => {
+                  lastDrag.current = Date.now();
+                  const at = spots.current.get(k);
+                  if (at) drop(k, at.x + at.width / 2 + dx, at.y + at.height / 2 + dy);
+                }}>
+                  <Tile
+                    word={bank[k].word}
+                    onPress={() => tapPlaced(k)}
+                    disabled={props.graded}
+                    tone={props.graded ? TileTone.Answer : TileTone.Normal}
+                  />
+                </Draggable>
               </Animated.View>
             ))}
           </View>
@@ -87,6 +114,60 @@ export function BuildExercise(props: Props) {
         ))}
       </View>
     </ExerciseLayout>
+  );
+}
+
+/**
+ * dropIndex says where a tile dropped at (x, y) goes among the other placed tiles: before the
+ * first tile on its row whose centre lies to the right of x, or before the first tile on a lower row.
+ */
+function dropIndex(rects: readonly (LayoutRectangle | undefined)[], x: number, y: number): number {
+  const at = rects.findIndex((r) => {
+    if (!r) return false;
+    if (y < r.y) return true;
+    return y <= r.y + r.height && x < r.x + r.width / 2;
+  });
+  return at === -1 ? rects.length : at;
+}
+
+/** DRAG_SLOP is how far, in points, a finger must move before a tap on a tile becomes a drag. */
+const DRAG_SLOP = 6;
+
+/**
+ * Draggable lets a placed tile be dragged to a new spot in the answer line; a plain tap still
+ * reaches the tile (and sends it back to the bank). It follows the finger while dragging.
+ */
+function Draggable(props: { children: ReactNode; disabled: boolean; onMove: () => void; onDrop: (dx: number, dy: number) => void }) {
+  const pan = useRef(new RNAnimated.ValueXY()).current;
+  const [dragging, setDragging] = useState(false);
+  const latest = useRef(props);
+  latest.current = props;
+  const responder = useRef(
+    PanResponder.create({
+      onMoveShouldSetPanResponderCapture: (_, g) => !latest.current.disabled && Math.hypot(g.dx, g.dy) > DRAG_SLOP,
+      onPanResponderGrant: () => setDragging(true),
+      onPanResponderMove: (e, g) => {
+        latest.current.onMove();
+        pan.setValue({ x: g.dx, y: g.dy });
+      },
+      onPanResponderRelease: (_, g) => {
+        latest.current.onDrop(g.dx, g.dy);
+        pan.setValue({ x: 0, y: 0 });
+        setDragging(false);
+      },
+      onPanResponderTerminate: () => {
+        pan.setValue({ x: 0, y: 0 });
+        setDragging(false);
+      },
+    }),
+  ).current;
+  return (
+    <RNAnimated.View
+      {...responder.panHandlers}
+      style={[{ transform: pan.getTranslateTransform() }, dragging && styles.dragging]}
+    >
+      {props.children}
+    </RNAnimated.View>
   );
 }
 
@@ -142,6 +223,7 @@ const styles = StyleSheet.create({
   rule: { position: 'absolute', left: 0, right: 0, top: 0, height: 2, backgroundColor: UI.line },
   answerLine: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 8, rowGap: 6, paddingTop: 2 },
   bank: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center' },
+  dragging: { zIndex: 10, opacity: 0.85 },
   tile: { paddingHorizontal: 12, paddingVertical: 4, alignItems: 'center' },
   tilePinyin: { fontSize: 12, color: UI.muted, fontWeight: '700' },
   tileText: { fontSize: 24, fontFamily: FONT.hanzi, fontWeight: '600' },

@@ -9,6 +9,7 @@ import { COURSE } from '../../content/course';
 import { LIFE, LineId, LINES, lineOf, STUDY, WORK, type Line, type LineSection, type LineStop } from '../../content/lines';
 import type { Gloss, HskLevel, Lesson, Locale, Unit } from '../../content/types';
 import { COLORS, FONT, UI } from '../../theme';
+import { PartnerCard } from './PartnerCard';
 
 /** LINE_COPY holds the wording of the line chip, the line map and the branch-line homes. */
 const LINE_COPY = {
@@ -543,8 +544,8 @@ export function WorkTower(props: LineHomeProps) {
               onPress={() => setFloor(i)}
               style={[styles.floor, on && { backgroundColor: line.soft, borderColor: line.color }]}
             >
-              <View style={[styles.floorNo, { backgroundColor: on ? line.color : UI.locked }]}>
-                <Text style={[styles.floorNoText, !on && { color: UI.muted }]}>{s.icon}</Text>
+              <View style={[styles.floorNo, { backgroundColor: on ? line.color : built ? line.soft : UI.locked }]}>
+                <Text style={[styles.floorNoText, !on && { color: built ? line.edge : UI.muted }]}>{s.icon}</Text>
               </View>
               <View style={styles.flex}>
                 <Text style={styles.floorName}>{s.name[locale].replace(/^\dF /, '')}</Text>
@@ -648,6 +649,7 @@ export function CampusMap(props: LineHomeProps) {
         {LINE_COPY.story[locale]} · {section.name[locale]}
       </Text>
       <Stops section={section} {...props} />
+      <PartnerCard line={line} completed={completed} locale={locale} />
     </ScrollView>
   );
 }

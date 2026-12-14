@@ -1,0 +1,240 @@
+unit 6 16
+title Books for the mountains | Buku untuk pegunungan
+scene Rina reports on a book drive for a poor village school in the mountains | Rina meliput penggalangan buku untuk sekolah desa miskin di pegunungan
+emblem 公益
+doc HSK6_UNIT16 is unit 16 of HSK 6: students at Rina's university collect books for a poor
+doc mountain-village school, and Rina writes it up as a news story for her column. Uses 2025
+doc levels 1–5 plus this unit's level-6 words only. The syllabus gives this unit no grammar
+doc point, so the reading lesson has no grammar card. All text is original.
+
+const NEWS | is Rina's news story about the book drive, the unit's main reading text.
+ptitle Three thousand books for a mountain school | Tiga ribu buku untuk sekolah di pegunungan
+= 上个月，我们学校的学生协会号召大家为山里的一个小学捐赠书。 | Last month our university's student association called on everyone to donate books to a primary school in the mountains. | Bulan lalu asosiasi mahasiswa kampus kami menyerukan semua orang menyumbangkan buku untuk sebuah sekolah dasar di pegunungan.
+= 这次公益活动得到了很多同学和老师的支持。 | The charity drive won the support of many students and teachers. | Kegiatan amal ini mendapat dukungan banyak mahasiswa dan dosen.
+= 协会的负责人说，那个小学的图书馆里不到三百本书，而且都很旧了。 | The head of the association said the school library has fewer than three hundred books, and all of them are old. | Ketua asosiasi mengatakan perpustakaan sekolah itu punya kurang dari tiga ratus buku, dan semuanya sudah tua.
+= 那里的孩子很喜欢读书，可是家里比较贫困，买不起新书。 | The children there love reading, but their families are poor and can't afford new books. | Anak-anak di sana suka membaca, tetapi keluarga mereka miskin dan tidak mampu membeli buku baru.
+= 为此，协会在学校里放了几个大箱子，请大家自愿捐赠。 | For this reason the association put several big boxes around the university and asked people to give voluntarily. | Untuk itu, asosiasi menaruh beberapa kotak besar di kampus dan meminta semua orang menyumbang dengan sukarela.
+= 短短两个星期，大伙儿一共捐赠了三千多本书，还有一些同学捐款。 | In just two weeks people gave more than three thousand books, and some students donated money too. | Dalam dua minggu saja, semua orang menyumbangkan lebih dari tiga ribu buku, dan beberapa mahasiswa juga menyumbang uang.
+= 一位老师默默地送来了两百本书，没有留下自己的名字。 | One teacher quietly brought two hundred books without leaving a name. | Seorang dosen diam-diam membawa dua ratus buku tanpa meninggalkan namanya.
+= 一位盲人同学也请朋友帮忙，把自己的书整理好送了过来。 | A blind student also asked a friend to help sort out his books and bring them over. | Seorang mahasiswa tunanetra juga meminta temannya membantu merapikan buku-bukunya lalu mengantarkannya.
+= 上个星期，十几位同学把书送到了山里，发放给孩子们。 | Last week a dozen or so students took the books to the mountains and handed them out to the children. | Minggu lalu belasan mahasiswa membawa buku-buku itu ke pegunungan dan membagikannya kepada anak-anak.
+= 孩子们拿到新书，高兴极了，参加活动的同学们也很受鼓舞。 | The children were overjoyed with the new books, and the students who took part were greatly inspired too. | Anak-anak sangat gembira menerima buku baru, dan para mahasiswa yang ikut juga sangat bersemangat.
+= 一位同学说，做公益不是为了得到回报，看到孩子们笑了就够了。 | One student said you don't do charity for something in return; seeing the children smile is enough. | Seorang mahasiswa berkata, berbuat amal bukan untuk mendapat imbalan; melihat anak-anak tersenyum sudah cukup.
+= 协会希望以后有更多的人乐于参加这样的活动。 | The association hopes more people will be happy to join activities like this in future. | Asosiasi berharap ke depan makin banyak orang senang hati ikut kegiatan seperti ini.
+
+const BOXES | is Rina and Li Ming at the book collection point, the unit's listening dialogue.
+ptitle At the book boxes | Di kotak sumbangan buku
+= Rina: 你也来捐赠书吗？ | Have you come to donate books too? | Kamu juga datang menyumbangkan buku?
+= Li: 对，我带了二十多本，都是我小时候读过_guo的。 | Yes, I've brought over twenty, all ones I read as a child. | Ya, aku bawa lebih dari dua puluh, semuanya buku yang kubaca waktu kecil.
+= Rina: 太好了！多亏大伙儿出力，我们已经收到两千多本了。 | Great! Thanks to everyone pitching in, we've already received over two thousand. | Bagus sekali! Berkat semua orang yang membantu, kami sudah menerima lebih dari dua ribu.
+= Li: 这么多！你们打算什么时候送到山里去？ | That many! When do you plan to take them to the mountains? | Banyak sekali! Kapan kalian berencana mengantarnya ke pegunungan?
+= Rina: 下个星期六。协会还需要几个人协助发放。 | Next Saturday. The association still needs a few people to help hand them out. | Sabtu depan. Asosiasi masih butuh beberapa orang untuk membantu membagikan.
+= Li: 我可以去，需要我做什么？ | I can go. What do you need me to do? | Aku bisa ikut. Apa yang perlu kulakukan?
+= Rina: 帮忙搬书，再给孩子们讲讲故事。 | Help carry the books, and tell the children some stories. | Bantu mengangkat buku, lalu bacakan cerita untuk anak-anak.
+= Li: 没有问题，我很乐于做这样的事。 | No problem, I'm happy to do things like that. | Tidak masalah, aku senang hati melakukan hal seperti itu.
+= Rina: 谢谢你！孩子们一定会很高兴的。 | Thank you! The children will be really happy. | Terima kasih! Anak-anak pasti akan sangat senang.
+
+const DRIVE | is the short story learners retell aloud.
+ptitle The book drive | Penggalangan buku
+= 山里有一个小学，图书馆里的书很少。 | A primary school in the mountains had very few books in its library. | Sebuah sekolah dasar di pegunungan punya sedikit sekali buku di perpustakaannya.
+= 学生协会号召大家为这个学校捐赠书。 | The student association called on everyone to donate books to the school. | Asosiasi mahasiswa menyerukan semua orang menyumbangkan buku untuk sekolah itu.
+= 很多同学自愿参加，两个星期就收到了三千多本书。 | Many students joined of their own accord, and in two weeks over three thousand books came in. | Banyak mahasiswa ikut dengan sukarela, dan dalam dua minggu terkumpul lebih dari tiga ribu buku.
+= 同学们把书送到山里，发放给孩子们。 | The students took the books to the mountains and handed them out to the children. | Para mahasiswa membawa buku ke pegunungan dan membagikannya kepada anak-anak.
+= 看到孩子们这么高兴，大家都很受鼓舞。 | Seeing the children so happy, everyone felt inspired. | Melihat anak-anak begitu gembira, semua orang merasa bersemangat.
+
+lesson Charity drive: a call to help | Kegiatan amal: seruan membantu
+teach 公益 公众 群众 公民 号召 口号 自愿 团体 协会
+new 公益 | 她每个月都参加公益活动。 | She takes part in charity activities every month. | Dia ikut kegiatan amal setiap bulan.
++ 公益活动 | charity activity | kegiatan amal
+new 公众 | 这个图书馆对公众开放。 | This library is open to the public. | Perpustakaan ini terbuka untuk publik.
+new 群众 | 很多群众来参加了这次活动。 | Many members of the public came to this event. | Banyak warga masyarakat datang ke acara ini.
+mean 群众 | 群众 协会 口号
+new 公民 | 每个公民都应该关心自己的城市。 | Every citizen should care about their own city. | Setiap warga negara harus peduli pada kotanya sendiri.
+listen 公民 | 公民 公园 工作
+new 号召 | 学校号召学生们多读书。 | The school calls on students to read more. | Sekolah menyerukan para siswa agar lebih banyak membaca.
+new 口号 | 这次活动的口号很简单，大家都记住了。 | The slogan of this event is simple, and everyone remembered it. | Slogan kegiatan ini sederhana, dan semua orang mengingatnya.
+listen 口号 | 口号 号码 后来
+new 自愿 | 参加这个活动的人都是自愿来的。 | Everyone at this event came of their own accord. | Semua orang di acara ini datang dengan sukarela.
+new 团体 | 很多团体都来帮忙了。 | Many groups came to help. | Banyak kelompok datang membantu.
+new 协会 | 他是学生协会的负责人。 | He is the head of the student association. | Dia ketua asosiasi mahasiswa.
++ 学生协会 | student association | asosiasi mahasiswa
+mean 协会 | 协会 公民 公益
+colloc 公益 活动 | 学生 协会 | 对 公众 | 自愿 参加
+build 学生协会号召大家参加公益活动。 | The student association calls on everyone to join the charity activity. | Asosiasi mahasiswa menyerukan semua orang ikut kegiatan amal. | 口号 公民
+build 参加的人都是自愿来的。 | Everyone who took part came of their own accord. | Semua yang ikut datang dengan sukarela. | 群众 团体
+respond Friend | 这个活动是谁办的？ | Who organized this event? | Siapa yang mengadakan acara ini?
+- 我坐出租车来的。 | I came by taxi. | Aku naik taksi.
+* 是我们学校的学生协会。 | Our university's student association. | Asosiasi mahasiswa kampus kami.
+- 今天是星期三。 | Today is Wednesday. | Hari ini hari Rabu.
+match 公众 号召 口号 团体
+
+lesson Charity drive: giving and receiving | Kegiatan amal: memberi dan menerima
+teach 捐款 捐赠 发放 给予 救助 求助 寻求 协助 互助
+new 捐款 | 很多人给山里的学校捐款。 | Many people donate money to mountain schools. | Banyak orang menyumbang uang untuk sekolah di pegunungan.
+new 捐赠 | 他把自己的书都捐赠给了图书馆。 | He donated all his books to the library. | Dia menyumbangkan semua bukunya ke perpustakaan.
++ 捐赠书 | donate books | menyumbangkan buku
+listen 捐赠 | 捐赠 证明 专门
+new 发放 | 同学们把新书发放给孩子们。 | The students handed the new books out to the children. | Para mahasiswa membagikan buku baru kepada anak-anak.
+new 给予 | 学校给予了这个活动很大的支持。 | The school gave the event strong support. | Sekolah memberikan dukungan besar untuk kegiatan ini.
++ 给予支持 | give support | memberikan dukungan
+new 救助 | 这个协会救助了很多有困难的家庭。 | The association has helped many families in difficulty. | Asosiasi ini sudah menolong banyak keluarga yang kesulitan.
+mean 救助 | 救助 发放 捐款
+new 求助 | 遇到困难的时候，要勇敢地求助。 | When you run into difficulties, be brave and ask for help. | Saat menghadapi kesulitan, beranilah meminta bantuan.
+new 寻求 | 他们正在寻求更多人的支持。 | They are seeking support from more people. | Mereka sedang mencari dukungan dari lebih banyak orang.
+listen 寻求 | 寻求 需要 学期
+new 协助 | 李明协助老师整理书。 | Li Ming is helping the teacher sort the books. | Li Ming membantu guru merapikan buku.
+new 互助 | 邻居之间应该互相帮助，互助才能让生活更好。 | Neighbours should help each other; helping one another makes life better. | Tetangga harus saling membantu; saling membantu membuat hidup lebih baik.
+contrast 捐款 捐赠 | 捐款 means giving money only. 捐赠 means giving things or money, and it is more formal: 捐赠书, 捐赠衣服. | 捐款 berarti menyumbang uang saja. 捐赠 berarti menyumbangkan barang atau uang dan lebih formal: 捐赠书, 捐赠衣服.
+> 很多公司为这个活动捐款。 | Many companies donated money to the event. | Banyak perusahaan menyumbang uang untuk kegiatan ini.
+build 他们把衣服发放给有困难的家庭。 | They handed the clothes out to families in difficulty. | Mereka membagikan pakaian kepada keluarga yang kesulitan. | 求助 互助
+build 协会正在寻求大家的支持。 | The association is seeking everyone's support. | Asosiasi sedang mencari dukungan semua orang. | 给予 救助
+respond Rina | 你可以协助我们发放书吗？ | Could you help us hand out the books? | Bisakah kamu membantu kami membagikan buku?
+* 当然可以，什么时候开始？ | Of course. When do we start? | Tentu bisa. Kapan mulainya?
+- 我不喜欢吃鱼。 | I don't like eating fish. | Aku tidak suka makan ikan.
+- 他已经回家了。 | He has already gone home. | Dia sudah pulang.
+match 捐款 发放 求助 互助
+
+lesson Charity drive: who needs help | Kegiatan amal: siapa yang butuh bantuan
+teach 贫困 残疾 盲人 障碍 可怜 关爱 切实 出于 为此
+new 贫困 | 这个地方以前很贫困。 | This mountain area used to be very poor. | Daerah pegunungan ini dulu sangat miskin.
++ 贫困家庭 | poor family | keluarga miskin
+new 残疾 | 他的腿有残疾，走路不太方便。 | He has a disability in his leg and walking is hard for him. | Kakinya mengalami disabilitas sehingga sulit berjalan.
+new 盲人 | 这本书是给盲人读的。 | This book is for blind readers. | Buku ini untuk pembaca tunanetra.
+listen 盲人 | 盲人 忙 名人
+new 障碍 | 城市里应该减少给残疾人的障碍。 | Cities should reduce the barriers for disabled people. | Kota harus mengurangi hambatan bagi penyandang disabilitas.
+new 可怜 | 那只小狗没有家，真可怜。 | That puppy has no home. Poor thing. | Anak anjing itu tidak punya rumah, kasihan sekali.
+new 关爱 | 孩子们需要更多的关爱。 | Children need more care and love. | Anak-anak butuh lebih banyak kepedulian.
+mean 关爱 | 关爱 障碍 贫困
+new 切实 | 我们要切实地帮助这些孩子。 | We must help these children in a practical way. | Kita harus membantu anak-anak ini secara nyata.
+new 出于 | 他参加活动是出于对孩子的关爱。 | He takes part out of care for children. | Dia ikut kegiatan ini atas dasar kepedulian pada anak-anak.
+listen 出于 | 出于 出去 除了
+new 为此 | 孩子们没有书读，为此，大家开始捐赠书。 | The children had no books to read, so everyone began donating books. | Anak-anak tidak punya buku untuk dibaca; untuk itu semua orang mulai menyumbangkan buku.
+contrast 关爱 可怜 | 关爱 is warm care you give someone: 给孩子关爱. 可怜 describes someone who makes you feel sorry for them, and it can sound as if you look down on them, so 关爱 is kinder when talking about people you help. | 关爱 adalah kepedulian hangat yang kamu berikan: 给孩子关爱. 可怜 menggambarkan orang yang membuatmu kasihan, dan bisa terdengar merendahkan, jadi 关爱 lebih sopan untuk orang yang kamu bantu.
+> 老人们需要大家的关爱。 | The elderly need everyone's care. | Para lansia butuh kepedulian semua orang.
+build 他们要切实地帮助贫困的孩子。 | They want to help poor children in a practical way. | Mereka ingin membantu anak-anak miskin secara nyata. | 可怜 盲人
+build 他这样做是出于关爱。 | He does this out of care. | Dia melakukannya atas dasar kepedulian. | 障碍 为此
+respond Wang | 你为什么想参加这个活动？ | Why do you want to join this activity? | Mengapa kamu ingin ikut kegiatan ini?
+- 因为我明天要考试。 | Because I have an exam tomorrow. | Karena besok aku ujian.
+- 因为外面下雨了。 | Because it's raining outside. | Karena di luar hujan.
+* 因为我想切实地帮助那些孩子。 | Because I want to really help those children. | Karena aku ingin benar-benar membantu anak-anak itu.
+match 贫困 残疾 盲人 障碍
+
+lesson Charity drive: everyone pitches in | Kegiatan amal: semua ikut membantu
+teach 大伙儿 出力 多亏 奉献 默默 乐于 鼓舞 回报 拾
+new 大伙儿 | 大伙儿一起把书搬上了车。 | Everybody loaded the books onto the truck together. | Semua orang bersama-sama mengangkat buku ke mobil.
+new 出力 | 这次活动，每个人都出力了。 | Everyone pitched in for this event. | Untuk kegiatan ini, setiap orang ikut membantu.
++ 出钱出力 | give money and effort | menyumbang uang dan tenaga
+new 多亏 | 多亏大伙儿帮忙，书很快就搬完了。 | Thanks to everyone's help, the books were moved in no time. | Berkat bantuan semua orang, buku-buku cepat selesai diangkut.
+mean 多亏 | 多亏 出力 回报
+new 奉献 | 王老师为山里的孩子奉献了二十年。 | Teacher Wang devoted twenty years to children in the mountains. | Guru Wang mengabdikan dua puluh tahun untuk anak-anak di pegunungan.
+listen 奉献 | 奉献 方便 风景
+new 默默 | 她每年都默默地给学校捐款。 | Every year she quietly donates money to the school. | Setiap tahun dia diam-diam menyumbang uang ke sekolah.
+new 乐于 | 他是一个乐于帮助别人的人。 | He is someone who is happy to help others. | Dia orang yang senang hati membantu orang lain.
++ 乐于帮助别人 | glad to help others | senang menolong orang
+new 鼓舞 | 孩子们的笑让我们很受鼓舞。 | The children's smiles inspired us. | Senyum anak-anak membuat kami bersemangat.
+new 回报 | 帮助别人不是为了回报。 | Helping others isn't about getting something back. | Membantu orang lain bukan demi imbalan.
+listen 回报 | 回报 回答 汇报
+new 拾 | 他在路上拾到一个钱包，马上交给了警察。 | He picked up a wallet in the street and handed it straight to the police. | Dia memungut dompet di jalan dan langsung menyerahkannya ke polisi.
+contrast 多亏 谢谢 | 多亏 says a good result happened thanks to someone or something, and goes at the start of a sentence: 多亏你帮忙，我才…. 谢谢 is simply saying thank you to someone. | 多亏 menyatakan hasil baik terjadi berkat seseorang atau sesuatu, dan diletakkan di awal kalimat: 多亏你帮忙，我才…. 谢谢 hanya ucapan terima kasih kepada seseorang.
+> 多亏你提醒我，我才没有忘。 | Thanks to your reminder, I didn't forget. | Berkat kamu mengingatkanku, aku tidak lupa.
+build 多亏大伙儿出力，活动很成功。 | Thanks to everyone pitching in, the event was a great success. | Berkat semua orang yang membantu, kegiatan itu sangat sukses. | 默默 回报
+build 她是一个乐于奉献的人。 | She is someone glad to give of herself. | Dia orang yang senang mengabdi. | 鼓舞 拾
+respond Li | 这次活动这么成功，你最想感谢谁？ | The event was such a success. Who do you most want to thank? | Kegiatan ini begitu sukses. Siapa yang paling ingin kamu terima kasihi?
+* 多亏大伙儿出力，我要感谢每一个人。 | Everyone pitched in, so I want to thank every single person. | Berkat semua orang yang membantu, aku ingin berterima kasih kepada setiap orang.
+- 我最喜欢春天。 | I like spring best. | Aku paling suka musim semi.
+- 我家有四口人。 | There are four people in my family. | Keluargaku ada empat orang.
+match 大伙儿 默默 鼓舞 拾
+
+lesson Reading: books for the mountains | Membaca: buku untuk pegunungan
+study NEWS
+read NEWS 1/4 | 那个小学的孩子为什么买不起新书？ | Why can't the children at that school afford new books? | Mengapa anak-anak di sekolah itu tidak mampu membeli buku baru?
+- 他们不喜欢读书 | They don't like reading | Mereka tidak suka membaca
+* 家里比较贫困 | Their families are poor | Keluarga mereka miskin
+- 附近没有书店 | There's no bookshop nearby | Tidak ada toko buku di dekat situ
+- 学校不让买书 | The school doesn't let them buy books | Sekolah tidak mengizinkan membeli buku
+read NEWS 2/4 | 两个星期大伙儿一共捐赠了多少本书？ | How many books did people give in two weeks? | Berapa buku yang disumbangkan dalam dua minggu?
+- 两百多本 | Over two hundred | Lebih dari dua ratus
+- 三百多本 | Over three hundred | Lebih dari tiga ratus
+- 两千多本 | Over two thousand | Lebih dari dua ribu
+* 三千多本 | Over three thousand | Lebih dari tiga ribu
+read NEWS 3/4 | 那位老师是怎么捐赠书的？ | How did that teacher give the books? | Bagaimana dosen itu menyumbangkan buku?
+* 默默地送来，没有留下名字 | Quietly, without leaving a name | Diam-diam, tanpa meninggalkan nama
+- 请盲人同学送来 | Had a blind student bring them | Meminta mahasiswa tunanetra mengantarnya
+- 寄到了山里 | Posted them to the mountains | Mengirimkannya ke pegunungan
+- 送给了协会的负责人 | Gave them to the head of the association | Memberikannya kepada ketua asosiasi
+read NEWS 4/4 | 根据文章，下面哪个是对的？ | According to the story, which is true? | Menurut berita itu, mana yang benar?
+- 参加活动的同学都想得到回报 | The students who took part all want something back | Para mahasiswa yang ikut semua ingin imbalan
+- 孩子们拿到新书不太高兴 | The children weren't very happy with the books | Anak-anak kurang senang menerima buku baru
+* 同学们把书送到山里发放给了孩子们 | The students took the books to the mountains and handed them out | Para mahasiswa membawa buku ke pegunungan dan membagikannya
+- 这次活动没有人支持 | Nobody supported the drive | Tidak ada yang mendukung kegiatan ini
+cloze
+> 学生协会号召大家为山里的小学捐赠书，很多同学自愿参加。 | The student association called on everyone to donate books to the mountain school, and many students joined of their own accord. | Asosiasi mahasiswa menyerukan semua orang menyumbangkan buku untuk sekolah di pegunungan, dan banyak mahasiswa ikut dengan sukarela.
+> 同学们把书发放给孩子们，大家都很受鼓舞。 | The students handed the books out to the children, and everyone felt inspired. | Para mahasiswa membagikan buku kepada anak-anak, dan semua orang merasa bersemangat.
+gap 0 号召 | 号召 回报 救助 寻求
+gap 0 自愿 | 自愿 切实 默默 贫困
+gap 1 发放 | 发放 求助 协助 出力
+gap 1 鼓舞 | 鼓舞 关爱 奉献 障碍
+
+lesson Listening: at the book boxes | Mendengar: di kotak sumbangan buku
+hear BOXES 1/3 | 李明带来的书是什么书？ | What books did Li Ming bring? | Buku apa yang dibawa Li Ming?
+- 新买的书 | Newly bought books | Buku yang baru dibeli
+* 他小时候读过_guo的书 | Books he read as a child | Buku yang dia baca waktu kecil
+- 老师的书 | The teacher's books | Buku milik guru
+- 图书馆的书 | Library books | Buku perpustakaan
+hear BOXES 2/3 | 他们什么时候把书送到山里？ | When will they take the books to the mountains? | Kapan mereka mengantar buku ke pegunungan?
+- 明天 | Tomorrow | Besok
+- 这个星期天 | This Sunday | Minggu ini
+* 下个星期六 | Next Saturday | Sabtu depan
+- 下个月 | Next month | Bulan depan
+hear BOXES 3/3 | 丽娜请李明做什么？ | What does Rina ask Li Ming to do? | Apa yang diminta Rina dari Li Ming?
+- 捐款 | Donate money | Menyumbang uang
+- 买新书 | Buy new books | Membeli buku baru
+- 开车 | Drive | Menyetir
+* 搬书和给孩子们讲故事 | Carry books and tell the children stories | Mengangkat buku dan bercerita untuk anak-anak
+order Put the book drive in order. | Urutkan kegiatan penggalangan buku.
+> 山里小学的图书馆里书很少。 | The mountain school's library had few books. | Perpustakaan sekolah di pegunungan punya sedikit buku.
+> 学生协会号召大家捐赠书。 | The student association called for book donations. | Asosiasi mahasiswa menyerukan sumbangan buku.
+> 大伙儿两个星期捐赠了三千多本书。 | People gave over three thousand books in two weeks. | Dalam dua minggu terkumpul lebih dari tiga ribu buku.
+> 十几位同学把书送到了山里。 | A dozen or so students took the books to the mountains. | Belasan mahasiswa membawa buku ke pegunungan.
+> 孩子们拿到新书，高兴极了。 | The children were overjoyed with the new books. | Anak-anak sangat gembira menerima buku baru.
+speak 多亏大伙儿出力，我们已经收到两千多本了。 | Thanks to everyone pitching in, we've already received over two thousand. | Berkat semua orang yang membantu, kami sudah menerima lebih dari dua ribu.
+
+lesson Writing: a time I helped | Menulis: saat aku membantu
+insert 1 4
+> 我们小区有一个互助小组，参加的人都是自愿来的。 | Our neighbourhood has a mutual-help group, and all the members joined voluntarily. | Kompleks kami punya kelompok saling bantu, dan semua anggotanya ikut dengan sukarela.
+> 小组每个星期都去看一位住在楼下的老人。 | Every week the group visits an old man who lives downstairs. | Setiap minggu kelompok itu menjenguk seorang kakek yang tinggal di lantai bawah.
+> 老人一个人住，腿也不太方便。 | He lives alone and has trouble with his legs. | Kakek itu tinggal sendirian dan kakinya kurang baik.
+> 大伙儿帮他买菜，打扫房间，还陪他聊天。 | Everyone helps him shop for food, clean his room and keeps him company. | Semua orang membantunya berbelanja sayur, membersihkan kamar, dan menemaninya mengobrol.
+> 老人常常说，多亏有了这个小组，他的生活方便多了。 | The old man often says that thanks to the group his life is much easier. | Kakek itu sering berkata, berkat kelompok ini hidupnya jauh lebih mudah.
+> 大家觉得，能帮助别人，自己也很快乐。 | Everyone feels that being able to help others makes them happy too. | Semua orang merasa, bisa membantu orang lain juga membuat diri sendiri bahagia.
+x 我家附近新开了一家咖啡店。 | A new café has opened near my home. | Sebuah kafe baru dibuka di dekat rumahku.
+retell DRIVE | 号召 捐赠 自愿 发放 鼓舞
+compose 乐于 8 | 我的朋友是一个乐于帮助别人的人。 | My friend is someone who's happy to help others. | Temanku orang yang senang hati membantu orang lain.
+essay 150 | Write about a time you helped others or joined a charity activity: what you did, why you did it, and how you felt afterwards. Write at least 150 characters. | Tulis tentang saat kamu membantu orang lain atau ikut kegiatan amal: apa yang kamu lakukan, mengapa, dan bagaimana perasaanmu sesudahnya. Tulis minimal 150 karakter. | 公益 出于 鼓舞
+check I said what I did and when. | Aku menyebutkan apa yang kulakukan dan kapan.
+check I explained why I did it. | Aku menjelaskan mengapa aku melakukannya.
+check I said how I felt afterwards. | Aku menyebutkan perasaanku sesudahnya.
+check I used at least three words from this unit. | Aku memakai minimal tiga kata dari unit ini.
+> 去年暑假，我参加了一次公益活动，去山里一个贫困的小学当老师。 | Last summer I joined a charity activity and taught at a primary school in a poor mountain area. | Liburan musim panas tahun lalu aku ikut kegiatan amal dan mengajar di sebuah sekolah dasar di daerah pegunungan yang miskin.
+> 我去那里，一是出于对孩子们的关爱，二是想看看自己能不能切实地帮助别人。 | I went partly out of care for children and partly to see whether I could really help others. | Aku ke sana, pertama atas dasar kepedulian pada anak-anak, kedua ingin melihat apakah aku bisa benar-benar membantu orang lain.
+> 那里的条件很差，学校里没有电脑，书也很少。 | Conditions there were poor: the school had no computers and very few books. | Kondisi di sana buruk; sekolah tidak punya komputer dan bukunya sangat sedikit.
+> 每天上课的时候，孩子们都认真地听，下课了还不停地问问题。 | In class every day the children listened carefully and kept asking questions after class. | Setiap hari di kelas anak-anak mendengarkan dengan serius dan terus bertanya setelah pelajaran usai.
+> 他们的热情让我很受鼓舞。 | Their enthusiasm inspired me. | Semangat mereka membuatku sangat bersemangat.
+> 一个月很快就过去了，离开的时候，孩子们送给我一张他们自己画的画。 | The month flew by, and when I left the children gave me a picture they had drawn themselves. | Sebulan berlalu dengan cepat, dan saat aku pergi anak-anak memberiku gambar yang mereka buat sendiri.
+> 我觉得，做公益不是为了回报，我得到 的 比我给予的多很多。 | I feel charity isn't about getting something back; I received far more than I gave. | Menurutku berbuat amal bukan demi imbalan; yang kudapat jauh lebih banyak daripada yang kuberikan.
+
+lesson Review: books for the mountains | Ulasan: buku untuk pegunungan
+mean 奉献 | 奉献 捐赠 号召
+listen 协助 | 协助 协会 学校
+colloc 公益 活动 | 给予 支持 | 学生 协会 | 贫困 家庭
+contrast 捐款 捐赠 | 捐款 means giving money only. 捐赠 means giving things or money, and it is more formal: 捐赠书, 捐赠衣服. | 捐款 berarti menyumbang uang saja. 捐赠 berarti menyumbangkan barang atau uang dan lebih formal: 捐赠书, 捐赠衣服.
+> 她把自己的衣服捐赠给了贫困的家庭。 | She donated her clothes to poor families. | Dia menyumbangkan pakaiannya kepada keluarga miskin.
+compose 多亏 8 | 多亏朋友们帮忙，我很快就搬完家了。 | Thanks to my friends' help, I finished moving house quickly. | Berkat bantuan teman-teman, aku cepat selesai pindah rumah.
+build 很多人默默地为别人奉献。 | Many people quietly give of themselves for others. | Banyak orang diam-diam mengabdi untuk orang lain. | 求助 口号
+respond Rina | 你觉得做公益最重要的是什么？ | What do you think matters most in charity work? | Menurutmu apa yang paling penting dalam kegiatan amal?
+- 最重要的是多睡觉。 | The most important thing is more sleep. | Yang paling penting banyak tidur.
+* 最重要的是切实地帮助需要帮助的人。 | The most important thing is really helping people who need it. | Yang paling penting benar-benar membantu orang yang membutuhkan.
+- 最重要的是天气好。 | The most important thing is good weather. | Yang paling penting cuacanya bagus.
+match 公民 群众 团体 协会
+listen 关爱 | 关爱 关心 可爱
+match 寻求 给予 为此 出于

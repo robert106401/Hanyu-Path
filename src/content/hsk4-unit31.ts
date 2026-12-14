@@ -1,7 +1,35 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U31_TEXT is the short text of the unit's reading & writing lesson. */
+const U31_TEXT: Passage = {
+  title: { en: 'My first business trip', id: 'Dinas pertamaku' },
+  lines: [
+    { sentence: say(['上', '个', '月', '，', '经理', '带', '丽娜', '去', '南方', '出差', '了', '一', '趟', '。'], 'Last month the manager took Rina on a business trip to the south.', 'Bulan lalu manajer mengajak Rina dinas ke selatan.') },
+    { sentence: say(['出发', '以前', '，', '丽娜', '准备', '了', '毛巾', '，', '牙膏', '和', '纸巾', '，', '还', '带', '了', '几', '件', '衣服', '。'], 'Before leaving, Rina packed a towel, toothpaste and tissues, plus a few clothes.', 'Sebelum berangkat, Rina menyiapkan handuk, pasta gigi, dan tisu, juga beberapa baju.') },
+    { sentence: say(['他们', '早上', '七', '点', '坐', '动车', '出发', '，', '中间', '换乘', '了', '一', '次', '。'], 'They left by bullet train at seven in the morning and changed trains once.', 'Mereka berangkat naik kereta cepat jam tujuh pagi dan ganti kereta sekali.') },
+    { sentence: say(['车', '上', '的', '乘客', '很', '多', '，', '可是', '一', '路', '都', '很', '顺利', '。'], 'There were many passengers, but the whole journey went smoothly.', 'Penumpangnya banyak, tapi perjalanannya lancar.') },
+    { sentence: say(['此次', '出差', '共', '三', '天', '，', '他们', '参观', '了', '两', '个', '工厂', '，', '见', '了', '五', '位', '顾客', '。'], 'The trip was three days in all; they visited two factories and met five customers.', 'Dinas kali ini total tiga hari; mereka mengunjungi dua pabrik dan menemui lima pelanggan.') },
+    { sentence: say(['每', '天', '他们', '至少', '要', '工作', '十', '个', '小时', '，', '晚上', '还', '常常', '加班', '。'], 'Every day they worked at least ten hours and often worked late in the evening too.', 'Setiap hari mereka bekerja minimal sepuluh jam dan malamnya sering lembur.') },
+    { sentence: say(['丽娜', '觉得', '很', '辛苦', '，', '可是', '也', '学', '到', '了', '很', '多', '东西', '。'], 'Rina found it tiring, but she learned a lot.', 'Rina merasa lelah, tapi juga belajar banyak.') },
+    { sentence: say(['最后', '一', '天', '的', '晚上', '，', '顾客', '请', '他们', '吃', '了', '一', '顿', '饭', '。'], 'On the last evening the customers treated them to a meal.', 'Malam terakhir para pelanggan mentraktir mereka makan.') },
+    { sentence: say(['回来', '的', '时候', '，', '丽娜', '顺便', '给', '同事', '们', '买', '了', '一些', '南方', '的', '水果', '。'], 'On the way back Rina bought some southern fruit for her colleagues.', 'Dalam perjalanan pulang Rina sekalian membelikan buah dari selatan untuk rekan-rekannya.') },
+  ],
+};
+
+/** U31_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U31_TALK: Passage = {
+  title: { en: 'On the bullet train', id: 'Di kereta cepat' },
+  lines: [
+    { speaker: Character.Rina, sentence: say(['经理', '，', '我们', '还', '要', '多', '长', '时间', '才', '能', '到', '？'], 'Manager, how much longer until we get there?', 'Pak, masih berapa lama lagi kita sampai?') },
+    { speaker: Character.Manager, sentence: say(['大概', '两', '个', '小时', '以内', '吧', '，', '下', '一', '站', '我们', '要', '换乘', '。'], 'Within about two hours. We change at the next stop.', 'Sekitar dua jam. Di stasiun berikutnya kita ganti kereta.') },
+    { speaker: Character.Rina, sentence: say(['换乘', '的', '时间', '够', '吗', '？', '我们', '的', '行李', '不', '少', '。'], 'Is there enough time to change? We have quite a lot of luggage.', 'Waktu ganti keretanya cukup? Barang bawaan kita lumayan banyak.') },
+    { speaker: Character.Manager, sentence: say(['有', '二', '十', '分钟', '，', '够', '了', '。'], 'Twenty minutes; that\'s enough.', 'Ada dua puluh menit, cukup.') },
+    { speaker: Character.Rina, sentence: say(['明天', '我们', '一共', '要', '见', '几', '位', '顾客', '？'], 'How many customers are we meeting tomorrow in all?', 'Besok kita total menemui berapa pelanggan?') },
+    { speaker: Character.Manager, sentence: say(['三', '位', '。', '明天', '会', '很', '累', '，', '不', '想', '去', '也', '得_dei', '去', '。'], 'Three. It\'ll be tiring tomorrow, but we have to go whether we like it or not.', 'Tiga. Besok akan melelahkan, mau tidak mau harus pergi.') },
+  ],
+};
 /**
  * HSK4_UNIT31 sends Rina on her first business trip with the manager: packing,
  * taking a bullet train and changing trains, three days in the south.
@@ -556,6 +584,45 @@ export const HSK4_UNIT31: Unit = {
         },
         { kind: K.Write, word: '以内', char: '以' },
         { kind: K.Match, words: ['以内', '此次', '售票员', '全', '纸巾'] },
+      ],
+    },
+    {
+      id: 'hsk4-u31-text',
+      title: { en: 'Reading & writing: a trip south', id: 'Membaca & menulis: perjalanan ke selatan' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U31_TEXT },
+        { kind: K.ReadPassage, passage: U31_TEXT, question: { prompt: say(['他们', '是', '怎么', '去', '南方', '的', '？'], 'How did they get to the south?', 'Bagaimana mereka pergi ke selatan?'), options: [say(['坐', '飞机'], 'By plane', 'Naik pesawat'),
+          say(['开车'], 'By car', 'Naik mobil'),
+          say(['坐', '动车', '，', '换乘', '了', '一', '次'], 'By bullet train, changing once', 'Naik kereta cepat, ganti sekali'),
+          say(['坐', '公共', '汽车'], 'By bus', 'Naik bus')], answer: 2 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U31_TEXT, question: { prompt: say(['这', '次', '出差', '他们', '做', '了', '什么', '？'], 'What did they do on the trip?', 'Apa yang mereka lakukan selama dinas?'), options: [say(['参观', '了', '两', '个', '工厂', '，', '见', '了', '五', '位', '顾客'], 'Visited two factories and met five customers', 'Mengunjungi dua pabrik dan menemui lima pelanggan'),
+          say(['参观', '了', '五', '个', '工厂'], 'Visited five factories', 'Mengunjungi lima pabrik'),
+          say(['在', '宾馆', '休息', '了', '三', '天'], 'Rested at the hotel for three days', 'Istirahat di hotel tiga hari'),
+          say(['去', '爬', '山', '了'], 'Went hiking', 'Mendaki gunung')], answer: 0 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U31_TEXT, question: { prompt: say(['丽娜', '给', '同事', '们', '买', '了', '什么', '？'], 'What did Rina buy for her colleagues?', 'Apa yang Rina belikan untuk rekan-rekannya?'), options: [say(['毛巾'], 'Towels', 'Handuk'),
+          say(['茶'], 'Tea', 'Teh'),
+          say(['衣服'], 'Clothes', 'Baju'),
+          say(['南方', '的', '水果'], 'Southern fruit', 'Buah dari selatan')], answer: 3 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U31_TALK, question: { prompt: say(['他们', '换乘', '有', '多', '长', '时间', '？'], 'How long do they have to change trains?', 'Berapa lama waktu mereka untuk ganti kereta?'), options: [say(['五', '分钟'], 'Five minutes', 'Lima menit'),
+          say(['二', '十', '分钟'], 'Twenty minutes', 'Dua puluh menit'),
+          say(['两', '个', '小时'], 'Two hours', 'Dua jam'),
+          say(['一', '个', '小时'], 'An hour', 'Satu jam')], answer: 1 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U31_TALK, question: { prompt: say(['明天', '他们', '要', '见', '几', '位', '顾客', '？'], 'How many customers will they meet tomorrow?', 'Besok mereka menemui berapa pelanggan?'), options: [say(['一', '位'], 'One', 'Satu'),
+          say(['五', '位'], 'Five', 'Lima'),
+          say(['两', '位'], 'Two', 'Dua'),
+          say(['三', '位'], 'Three', 'Tiga')], answer: 3 }, part: { index: 2, of: 2 } },
+        { kind: K.Order, items: [say(['丽娜', '准备', '了', '毛巾', '，', '牙膏', '和', '纸巾', '。'], 'Rina packed a towel, toothpaste and tissues.', 'Rina menyiapkan handuk, pasta gigi, dan tisu.'),
+          say(['他们', '坐', '动车', '出发', '，', '中间', '换乘', '了', '一', '次', '。'], 'They left by bullet train and changed once.', 'Mereka naik kereta cepat dan ganti sekali.'),
+          say(['他们', '参观', '了', '工厂', '，', '见', '了', '顾客', '。'], 'They visited factories and met customers.', 'Mereka mengunjungi pabrik dan menemui pelanggan.'),
+          say(['最后', '一', '天', '的', '晚上', '，', '顾客', '请', '他们', '吃', '饭', '。'], 'On the last evening the customers treated them to dinner.', 'Malam terakhir pelanggan mentraktir mereka makan.'),
+          say(['回来', '的', '时候', '，', '丽娜', '给', '同事', '们', '买', '了', '水果', '。'], 'On the way back Rina bought fruit for her colleagues.', 'Dalam perjalanan pulang Rina membelikan buah untuk rekan-rekannya.')], hint: { en: 'Put the business trip in order.', id: 'Urutkan perjalanan dinas ini.' } },
+        { kind: K.Compose, word: '顺便', model: say(['你', '去', '超市', '的', '时候', '，', '顺便', '帮', '我', '买', '一些', '牛奶', '吧', '。'], 'When you go to the supermarket, could you get me some milk too?', 'Kalau ke supermarket, sekalian belikan aku susu ya.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Write about a trip you took for work, study or family: how did you travel, what did you do, and was it tiring? Write at least 80 characters.', id: 'Tulis tentang perjalanan untuk kerja, belajar, atau keluarga: naik apa, apa yang kamu lakukan, dan apakah melelahkan? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['出差', '顺利', '至少'], checklist: [{ en: 'I said how I travelled.', id: 'Aku menyebutkan naik apa.' }, { en: 'I used a number word (共, 至少, 仅…).', id: 'Aku memakai kata bilangan (共, 至少, 仅…).' }, { en: 'I said how I felt about the trip.', id: 'Aku menyebutkan perasaanku tentang perjalanan itu.' }], model: [say(['去年', '秋天', '，', '我', '跟', '爸爸', '去', '上', '海', '出差', '，', '他', '工作', '，', '我', '帮', '他', '翻译', '。'], 'Last autumn I went to Shanghai with my dad on business; he worked and I translated for him.', 'Musim gugur lalu aku ikut ayah dinas ke Shanghai; dia bekerja dan aku menerjemahkan untuknya.'),
+          say(['我们', '坐', '动车', '去', '，', '路上', '共', '用', '了', '五', '个', '小时', '，', '一', '路', '都', '很', '顺利', '。'], 'We took the bullet train, five hours in all, and everything went smoothly.', 'Kami naik kereta cepat, total lima jam, dan semuanya lancar.'),
+          say(['在', '上', '海', '，', '我们', '每', '天', '至少', '要', '见', '三', '位', '顾客', '，', '晚上', '还', '要', '加班', '。'], 'In Shanghai we met at least three customers a day and worked late in the evening.', 'Di Shanghai kami menemui minimal tiga pelanggan sehari dan malamnya lembur.'),
+          say(['虽然', '很', '辛苦', '，', '但是', '我', '学', '到', '了', '很', '多', '东西', '。'], 'It was tiring, but I learned a lot.', 'Meski melelahkan, aku belajar banyak.'),
+          say(['回来', '的', '时候', '，', '我', '顺便', '给', '妈妈', '买', '了', '一', '件', '礼物', '。'], 'On the way back I also bought my mum a present.', 'Dalam perjalanan pulang aku sekalian membelikan ibu hadiah.')] },
       ],
     },
     {

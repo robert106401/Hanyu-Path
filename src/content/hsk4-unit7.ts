@@ -1,6 +1,37 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U7_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U7_TEXT: Passage = {
+  title: { en: 'Our class dinner', id: 'Makan malam kelas kami' },
+  lines: [
+    { sentence: say(['期中', '考试', '结束', '了', '，', '李明', '邀请', '班', '上', '的', '同学', '周末', '聚餐', '。'], 'Midterms were over, and Li Ming invited everyone to a dinner at the weekend.', 'Ujian tengah semester selesai, Li Ming mengundang semua teman sekelas makan bersama akhir pekan.') },
+    { sentence: say(['大家', '很', '久', '没有', '聚', '了', '，', '都', '很', '高兴', '。'], 'We hadn\'t got together for ages, so everyone was happy.', 'Sudah lama kami tidak berkumpul, jadi semua senang.') },
+    { sentence: say(['去', '哪儿', '吃', '呢', '？', '有', '人', '说', '去', '学校', '食堂', '，', '有', '人', '说', '去', '外面', '的', '餐厅', '。'], 'Where to eat? Some said the school canteen, others a restaurant outside.', 'Makan di mana? Ada yang bilang kantin sekolah, ada yang bilang restoran di luar.') },
+    { sentence: say(['最后', '王', '老师', '出', '了', '一', '个', '好', '主意', '，', '去', '一', '家', '北京', '菜', '餐厅', '。'], 'In the end Teacher Wang had a good idea: a Beijing restaurant.', 'Akhirnya Guru Wang punya ide bagus: restoran masakan Beijing.') },
+    { sentence: say(['那', '天', '晚上', '，', '餐厅', '里', '非常', '热闹', '，', '菜', '放', '了', '一', '桌子', '。'], 'That evening the restaurant was very lively, and the table was covered with dishes.', 'Malam itu restoran sangat ramai, meja penuh dengan masakan.') },
+    { sentence: say(['大家', '一起', '干杯', '，', '有的', '喝', '葡萄酒', '，', '有的', '喝', '果汁', '。'], 'We all raised our glasses, some with wine and some with juice.', 'Kami bersulang bersama, ada yang minum anggur, ada yang minum jus.') },
+    { sentence: say(['我', '不', '喝', '酒', '，', '李明', '就', '给', '我', '倒', '了', '满', '满', '一', '杯', '果汁', '。'], 'I don\'t drink alcohol, so Li Ming poured me a full glass of juice.', 'Aku tidak minum alkohol, jadi Li Ming menuangkan segelas penuh jus untukku.') },
+    { sentence: say(['这', '顿', '饭', '的', '菜', '太', '多', '了', '，', '我们', '八', '个', '人', '吃', '不', '了_liao', '。'], 'There was too much food at this meal for the eight of us to finish.', 'Masakannya terlalu banyak, kami berdelapan tidak sanggup menghabiskannya.') },
+    { sentence: say(['王', '老师', '说', '，', '不', '能', '浪费', '，', '要', '节约', '。'], 'Teacher Wang said we mustn\'t waste food; we should be thrifty.', 'Guru Wang bilang tidak boleh membuang makanan, harus hemat.') },
+    { sentence: say(['所以', '我们', '用', '盒子', '把', '没有', '吃', '完', '的', '菜', '带', '回', '了', '家', '。'], 'So we took the leftovers home in boxes.', 'Jadi kami membawa pulang sisa makanan dengan kotak.') },
+  ],
+};
+
+/** HSK4_U7_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U7_TALK: Passage = {
+  title: { en: 'Who\'s paying?', id: 'Siapa yang bayar?' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '今天', '的', '晚餐', '我', '来', '安排', '吧', '。'], 'Rina, let me take care of dinner today.', 'Rina, makan malam hari ini biar aku yang atur.') },
+    { speaker: Character.Rina, sentence: say(['好', '啊', '，', '吃', '什么', '都', '可以', '，', '你', '随便', '点', '吧', '。'], 'Sure. Anything is fine; order whatever you like.', 'Boleh, makan apa saja boleh, pesan saja sesukamu.') },
+    { speaker: Character.Li, sentence: say(['这', '家', '餐厅', '的', '厨师', '很', '有名', '，', '我们', '点', '两', '份', '烤', '羊肉', '吧', '。'], 'This restaurant\'s chef is famous. Let\'s order two portions of roast lamb.', 'Koki restoran ini terkenal. Kita pesan dua porsi sate kambing panggang, ya.') },
+    { speaker: Character.Rina, sentence: say(['两', '份', '太', '多', '了', '，', '我们', '吃', '不', '了_liao', '。'], 'Two portions is too much; we can\'t finish it.', 'Dua porsi terlalu banyak, kita tidak bisa menghabiskannya.') },
+    { speaker: Character.Li, sentence: say(['那', '就', '点', '一', '份', '，', '再', '要', '一', '个', '汤', '。'], 'Then let\'s order one, and a soup as well.', 'Kalau begitu pesan satu porsi, tambah satu sup.') },
+    { speaker: Character.Rina, sentence: say(['今天', '我', '请', '你', '吧', '，', '上', '次', '是', '你', '付', '的', '钱', '。'], 'Let me treat you today. You paid last time.', 'Hari ini aku traktir, terakhir kali kamu yang bayar.') },
+    { speaker: Character.Li, sentence: say(['别', '客气', '，', '你', '吃', '你', '的', '吧', '，', '我', '已经', '付', '了', '。'], 'Don\'t be polite. Just eat; I\'ve already paid.', 'Jangan sungkan, makan saja, aku sudah bayar.') },
+  ],
+};
 
 /**
  * HSK4_UNIT7 teaches eating out together: inviting, planning, ordering,
@@ -349,6 +380,106 @@ export const HSK4_UNIT7: Unit = {
         { kind: K.Speak, sentence: say(['别', '客气', '，', '多', '吃', '一点儿', '！'], "Don't be shy, have some more!", 'Jangan sungkan, makan lebih banyak!') },
         { kind: K.Write, word: '节约', char: '约' },
         { kind: K.Match, words: ['浪费', '节约', '客气', '桶', '刀'] },
+      ],
+    },
+    {
+      id: 'hsk4-u7-text',
+      title: { en: 'Reading & writing: the class dinner', id: 'Membaca & menulis: makan malam kelas' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U7_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U7_TEXT,
+          question: {
+            prompt: say(['最后', '大家', '去', '哪儿', '聚餐', '了', '？'], 'Where did everyone eat in the end?', 'Akhirnya semua makan di mana?'),
+            options: [
+              say(['学校', '食堂'], 'The school canteen', 'Kantin sekolah'),
+              say(['一', '家', '北京', '菜', '餐厅'], 'A Beijing restaurant', 'Restoran masakan Beijing'),
+              say(['王', '老师', '家'], 'Teacher Wang\'s home', 'Rumah Guru Wang'),
+              say(['李明', '家'], 'Li Ming\'s home', 'Rumah Li Ming'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U7_TEXT,
+          question: {
+            prompt: say(['丽娜', '那', '天', '晚上', '喝', '了', '什么', '？'], 'What did Rina drink that evening?', 'Apa yang diminum Rina malam itu?'),
+            options: [
+              say(['葡萄酒'], 'Wine', 'Anggur'),
+              say(['白酒'], 'Baijiu', 'Baijiu'),
+              say(['果汁'], 'Juice', 'Jus'),
+              say(['茶'], 'Tea', 'Teh'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U7_TEXT,
+          question: {
+            prompt: say(['没有', '吃', '完', '的', '菜', '，', '大家', '是', '怎么', '做', '的', '？'], 'What did everyone do with the leftovers?', 'Apa yang dilakukan semua dengan sisa makanan?'),
+            options: [
+              say(['给', '了', '餐厅'], 'Gave them to the restaurant', 'Memberikannya ke restoran'),
+              say(['给', '了', '李明'], 'Gave them to Li Ming', 'Memberikannya ke Li Ming'),
+              say(['给', '了', '王', '老师'], 'Gave them to Teacher Wang', 'Memberikannya ke Guru Wang'),
+              say(['用', '盒子', '带', '回', '家', '了'], 'Took them home in boxes', 'Membawanya pulang dengan kotak'),
+            ],
+            answer: 3,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U7_TALK,
+          question: {
+            prompt: say(['丽娜', '为什么', '觉得', '两', '份', '烤', '羊肉', '太', '多', '？'], 'Why does Rina think two portions of lamb is too much?', 'Mengapa Rina merasa dua porsi kambing terlalu banyak?'),
+            options: [
+              say(['他们', '吃', '不', '了_liao'], 'They can\'t finish it', 'Mereka tidak bisa menghabiskannya'),
+              say(['太', '贵', '了'], 'It\'s too expensive', 'Terlalu mahal'),
+              say(['她', '不', '喜欢', '烤', '羊肉'], 'She doesn\'t like roast lamb', 'Dia tidak suka sate kambing panggang'),
+              say(['她', '已经', '吃', '饭', '了'], 'She has already eaten', 'Dia sudah makan'),
+            ],
+            answer: 0,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U7_TALK,
+          question: {
+            prompt: say(['今天', '的', '饭', '钱', '是', '谁', '付', '的', '？'], 'Who paid for the meal today?', 'Siapa yang membayar makanan hari ini?'),
+            options: [
+              say(['丽娜'], 'Rina', 'Rina'),
+              say(['李明'], 'Li Ming', 'Li Ming'),
+              say(['他们', '一', '人', '一半'], 'They split it', 'Dibagi dua'),
+              say(['王', '老师'], 'Teacher Wang', 'Guru Wang'),
+            ],
+            answer: 1,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Order,
+          items: [
+            say(['李明', '邀请', '班', '上', '的', '同学', '周末', '聚餐', '。'], 'Li Ming invited the whole class to a weekend dinner.', 'Li Ming mengundang teman sekelas makan bersama akhir pekan.'),
+            say(['王', '老师', '出', '了', '一', '个', '好', '主意', '。'], 'Teacher Wang had a good idea.', 'Guru Wang punya ide bagus.'),
+            say(['大家', '在', '餐厅', '里', '一起', '干杯', '。'], 'Everyone raised their glasses in the restaurant.', 'Semua bersulang di restoran.'),
+            say(['菜', '太', '多', '了', '，', '大家', '吃', '不', '了_liao', '。'], 'There was too much food to finish.', 'Masakannya terlalu banyak, tidak habis.'),
+            say(['他们', '把', '没有', '吃', '完', '的', '菜', '带', '回', '了', '家', '。'], 'They took the leftovers home.', 'Mereka membawa pulang sisa makanan.'),
+          ],
+          hint: { en: 'Put the class dinner in order.', id: 'Urutkan cerita makan malam kelas.' },
+        },
+        {
+          kind: K.Compose,
+          word: '浪费',
+          model: say(['吃', '饭', '的', '时候', '，', '我们', '不', '应该', '浪费', '。'], 'We shouldn\'t waste food when we eat.', 'Saat makan, kita tidak boleh membuang-buang makanan.'),
+          minChars: 8,
+        },
       ],
     },
     {

@@ -1,0 +1,45 @@
+import type { WordEntry } from '../types';
+
+/**
+ * HSK5_U21_WORDS are the level-5 words of HSK 5 unit 21 (A land of many islands).
+ * Levels follow the 2025 syllabus as listed in data/hsk-levels-2025.json.
+ */
+export const HSK5_U21_WORDS = {
+  地理: { hanzi: '地理', pinyin: 'dìlǐ', level: 5, gloss: { en: 'geography', id: 'geografi' } },
+  位于: { hanzi: '位于', pinyin: 'wèiyú', level: 5, gloss: { en: 'to be located in', id: 'terletak di' } },
+  陆地: { hanzi: '陆地', pinyin: 'lùdì', level: 5, gloss: { en: 'land (as opposed to sea)', id: 'daratan' } },
+  面积: { hanzi: '面积', pinyin: 'miànjī', level: 5, gloss: { en: 'area (size)', id: 'luas' } },
+  区域: { hanzi: '区域', pinyin: 'qūyù', level: 5, gloss: { en: 'region; zone', id: 'kawasan; zona' } },
+  地区: { hanzi: '地区', pinyin: 'dìqū', level: 5, gloss: { en: 'area; district', id: 'daerah; wilayah' } },
+  省份: { hanzi: '省份', pinyin: 'shěngfèn', level: 5, gloss: { en: 'province', id: 'provinsi' } },
+  省会: { hanzi: '省会', pinyin: 'shěnghuì', level: 5, gloss: { en: 'provincial capital', id: 'ibu kota provinsi' } },
+  分布: { hanzi: '分布', pinyin: 'fēnbù', level: 5, gloss: { en: 'to be spread over; distribution', id: 'tersebar; sebaran' } },
+  河流: { hanzi: '河流', pinyin: 'héliú', level: 5, gloss: { en: 'river; rivers', id: 'sungai' } },
+  湖: { hanzi: '湖', pinyin: 'hú', level: 5, gloss: { en: 'lake', id: 'danau' } },
+  沙漠: { hanzi: '沙漠', pinyin: 'shāmò', level: 5, gloss: { en: 'desert', id: 'gurun' } },
+  石头: { hanzi: '石头', pinyin: 'shítou', level: 5, gloss: { en: 'stone; rock', id: 'batu' } },
+  优美: { hanzi: '优美', pinyin: 'yōuměi', level: 5, gloss: { en: 'beautiful; graceful', id: 'indah; elok' } },
+  独特: { hanzi: '独特', pinyin: 'dútè', level: 5, gloss: { en: 'unique; distinctive', id: 'unik; khas' } },
+  特有: { hanzi: '特有', pinyin: 'tèyǒu', level: 5, gloss: { en: 'unique to; peculiar to', id: 'khas (hanya ada di)' } },
+  神秘: { hanzi: '神秘', pinyin: 'shénmì', level: 5, gloss: { en: 'mysterious', id: 'misterius' } },
+  古老: { hanzi: '古老', pinyin: 'gǔlǎo', level: 5, gloss: { en: 'ancient; age-old', id: 'kuno; sangat tua' } },
+  传说: { hanzi: '传说', pinyin: 'chuánshuō', level: 5, gloss: { en: 'legend; it is said', id: 'legenda; konon' } },
+  据说: { hanzi: '据说', pinyin: 'jùshuō', level: 5, gloss: { en: 'it is said that', id: 'kabarnya; konon' } },
+  久远: { hanzi: '久远', pinyin: 'jiǔyuǎn', level: 5, gloss: { en: 'far back in time', id: 'sudah sangat lama' } },
+  称为: { hanzi: '称为', pinyin: 'chēngwéi', level: 5, gloss: { en: 'to be called', id: 'disebut' } },
+  宝: { hanzi: '宝', pinyin: 'bǎo', level: 5, gloss: { en: 'treasure; precious', id: 'harta; berharga' } },
+  无数: { hanzi: '无数', pinyin: 'wúshù', level: 5, gloss: { en: 'countless', id: 'tak terhitung' } },
+  众多: { hanzi: '众多', pinyin: 'zhòngduō', level: 5, gloss: { en: 'numerous', id: 'sangat banyak' } },
+  富有: { hanzi: '富有', pinyin: 'fùyǒu', level: 5, gloss: { en: 'rich; full of', id: 'kaya; penuh dengan' } },
+  拥有: { hanzi: '拥有', pinyin: 'yōngyǒu', level: 5, gloss: { en: 'to have; to possess', id: 'memiliki' } },
+  资源: { hanzi: '资源', pinyin: 'zīyuán', level: 5, gloss: { en: 'resources', id: 'sumber daya' } },
+  游览: { hanzi: '游览', pinyin: 'yóulǎn', level: 5, gloss: { en: 'to go sightseeing', id: 'bertamasya; berwisata' } },
+  享受: { hanzi: '享受', pinyin: 'xiǎngshòu', level: 5, gloss: { en: 'to enjoy', id: 'menikmati' } },
+  当地: { hanzi: '当地', pinyin: 'dāngdì', level: 5, gloss: { en: 'local', id: 'setempat' } },
+  特产: { hanzi: '特产', pinyin: 'tèchǎn', level: 5, gloss: { en: 'local speciality', id: 'produk khas daerah' } },
+  靠近: { hanzi: '靠近', pinyin: 'kàojìn', level: 5, gloss: { en: 'to be near; to approach', id: 'dekat dengan; mendekati' } },
+  登: { hanzi: '登', pinyin: 'dēng', level: 5, gloss: { en: 'to climb; to ascend', id: 'mendaki; naik' } },
+  广: { hanzi: '广', pinyin: 'guǎng', level: 5, gloss: { en: 'wide; broad', id: 'luas' } },
+  范围: { hanzi: '范围', pinyin: 'fànwéi', level: 5, gloss: { en: 'scope; range', id: 'cakupan; jangkauan' } },
+  眼: { hanzi: '眼', pinyin: 'yǎn', level: 5, gloss: { en: '(measure word for a look); eye', id: '(kata penggolong untuk melihat); mata' } },
+} satisfies Record<string, WordEntry>;

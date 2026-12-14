@@ -1,7 +1,35 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U36_TEXT is the short text of the unit's reading & writing lesson. */
+const U36_TEXT: Passage = {
+  title: { en: 'Choosing a career', id: 'Memilih profesi' },
+  lines: [
+    { sentence: say(['快', '毕业', '了', '，', '丽娜', '开始', '考虑', '自己', '将来', '做', '什么', '职业', '。'], 'Graduation is near, and Rina has started thinking about what career to choose.', 'Kelulusan sudah dekat, dan Rina mulai memikirkan profesi apa yang akan dipilih.') },
+    { sentence: say(['她', '的', '同学', '有的', '想', '做', '律师', '，', '有的', '想', '做', '生意', '。'], 'Some of her classmates want to be lawyers, some want to go into business.', 'Sebagian temannya ingin jadi pengacara, sebagian ingin berbisnis.') },
+    { sentence: say(['律师', '要', '懂', '法律', '，', '工作', '很', '辛苦', '，', '可是', '收入', '比较', '高', '。'], 'Lawyers must know the law; the work is hard but the income is fairly high.', 'Pengacara harus paham hukum; kerjanya berat tapi penghasilannya cukup tinggi.') },
+    { sentence: say(['做', '生意', '说', '不', '定', '能', '赚', '很', '多', '钱', '，', '可是', '压力', '也', '很', '大', '。'], 'Business might earn a lot of money, but the pressure is high too.', 'Berbisnis mungkin bisa menghasilkan banyak uang, tapi tekanannya juga besar.') },
+    { sentence: say(['丽娜', '觉得', '，', '选', '职业', '一', '方面', '要', '看', '兴趣', '，', '另', '一', '方面', '要', '看', '能力', '。'], 'Rina thinks that in choosing a career you have to look at your interests on the one hand and your abilities on the other.', 'Rina berpendapat memilih profesi di satu sisi harus melihat minat, di sisi lain kemampuan.') },
+    { sentence: say(['她', '对', '法律', '没有', '兴趣', '，', '也', '不', '太', '会', '做', '生意', '。'], 'She has no interest in law and isn\'t very good at business.', 'Dia tidak tertarik pada hukum dan kurang pandai berbisnis.') },
+    { sentence: say(['她', '的', '特点', '是', '会', '说', '中文', '，', '又', '了解', '印度尼西亚', '，', '尤其', '喜欢', '跟', '人', '交流', '。'], 'Her strength is that she speaks Chinese and knows Indonesia, and she especially likes communicating with people.', 'Kelebihannya bisa berbahasa Mandarin dan memahami Indonesia, dan dia sangat suka berkomunikasi dengan orang.') },
+    { sentence: say(['这', '几', '年', '，', '亚洲', '经济', '增长', '很', '快', '，', '中国', '和', '印度尼西亚', '的', '来', '往', '越', '来', '越', '多', '。'], 'In recent years Asia\'s economy has grown fast, and contact between China and Indonesia keeps increasing.', 'Beberapa tahun ini ekonomi Asia tumbuh cepat, dan hubungan Tiongkok dan Indonesia makin erat.') },
+    { sentence: say(['所以', '她', '觉得', '，', '在', '中国', '公司', '做', '翻译', '最', '适合', '自己', '。'], 'So she thinks working as a translator at a Chinese company suits her best.', 'Jadi dia merasa menjadi penerjemah di perusahaan Tiongkok paling cocok untuknya.') },
+  ],
+};
+
+/** U36_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U36_TALK: Passage = {
+  title: { en: 'What suits me', id: 'Yang cocok untukku' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '你', '以后', '想', '做', '什么', '工作', '？'], 'Rina, what job do you want to do later?', 'Rina, nanti kamu ingin kerja apa?') },
+    { speaker: Character.Rina, sentence: say(['我', '想', '做', '翻译', '。', '你', '呢', '？', '你', '学', '的', '是', '法律', '，', '要', '做', '律师', '吗', '？'], 'I want to be a translator. And you? You study law. Will you be a lawyer?', 'Aku ingin jadi penerjemah. Kamu? Kamu belajar hukum, mau jadi pengacara?') },
+    { speaker: Character.Li, sentence: say(['我', '还', '没有', '决定', '。', '我', '对', '经济', '也', '很', '有', '兴趣', '，', '想', '自己', '做', '生意', '。'], 'I haven\'t decided. I\'m also very interested in economics and want to start my own business.', 'Aku belum memutuskan. Aku juga tertarik pada ekonomi dan ingin berbisnis sendiri.') },
+    { speaker: Character.Rina, sentence: say(['做', '生意', '和', '做', '律师', '区别', '很', '大', '啊', '。'], 'Business and law are very different.', 'Berbisnis dan jadi pengacara sangat berbeda.') },
+    { speaker: Character.Li, sentence: say(['是', '啊', '，', '所以', '我', '打算', '先', '在', '律师', '那儿', '工作', '两', '年', '，', '再', '看', '看', '。'], 'Yes, so I plan to work at a law office for two years first and then see.', 'Iya, jadi aku berencana kerja di kantor pengacara dua tahun dulu, baru lihat nanti.') },
+    { speaker: Character.Rina, sentence: say(['这个', '办法', '不错', '，', '一', '方面', '能', '学', '到', '东西', '，', '另', '一', '方面', '也', '能', '赚', '钱', '。'], 'That\'s a good plan: you learn things on the one hand and earn money on the other.', 'Rencana bagus: di satu sisi bisa belajar, di sisi lain bisa dapat uang.') },
+  ],
+};
 /**
  * HSK4_UNIT36 is HSK 4 unit 36: Rina compares careers (lawyer, translator, business)
  * by interest, ability and income. It uses 2025 level 1–3 words, level-4 words of
@@ -446,6 +474,45 @@ export const HSK4_UNIT36: Unit = {
         },
         { kind: K.Write, word: '法', char: '法' },
         { kind: K.Match, words: ['亚洲', '增长', '法', '经济', '生意'] },
+      ],
+    },
+    {
+      id: 'hsk4-u36-text',
+      title: { en: 'Reading & writing: which career?', id: 'Membaca & menulis: profesi yang mana?' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U36_TEXT },
+        { kind: K.ReadPassage, passage: U36_TEXT, question: { prompt: say(['律师', '这个', '职业', '有', '什么', '特点', '？'], 'What is the job of a lawyer like?', 'Seperti apa profesi pengacara?'), options: [say(['不用', '懂', '法律'], 'You don\'t need to know the law', 'Tidak perlu paham hukum'),
+          say(['很', '辛苦', '，', '可是', '收入', '比较', '高'], 'Hard work but fairly high income', 'Berat tapi penghasilannya cukup tinggi'),
+          say(['很', '轻松', '，', '收入', '很', '低'], 'Easy with low income', 'Santai dan penghasilannya rendah'),
+          say(['每', '天', '都', '要', '出差'], 'Business trips every day', 'Dinas setiap hari')], answer: 1 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U36_TEXT, question: { prompt: say(['丽娜', '觉得', '选', '职业', '要', '看', '什么', '？'], 'What does Rina think matters in choosing a career?', 'Menurut Rina apa yang harus dilihat dalam memilih profesi?'), options: [say(['只_zhi', '看', '收入'], 'Only income', 'Hanya penghasilan'),
+          say(['看', '父母', '的', '意见'], 'Parents\' opinions', 'Pendapat orang tua'),
+          say(['兴趣', '和', '能力'], 'Interests and abilities', 'Minat dan kemampuan'),
+          say(['看', '朋友', '做', '什么'], 'What friends do', 'Apa yang dilakukan teman')], answer: 2 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U36_TEXT, question: { prompt: say(['丽娜', '觉得', '什么', '职业', '最', '适合', '自己', '？'], 'Which career does Rina think suits her best?', 'Profesi apa yang menurut Rina paling cocok?'), options: [say(['律师'], 'Lawyer', 'Pengacara'),
+          say(['做', '生意'], 'Business', 'Berbisnis'),
+          say(['老师'], 'Teacher', 'Guru'),
+          say(['在', '中国', '公司', '做', '翻译'], 'Translator at a Chinese company', 'Penerjemah di perusahaan Tiongkok')], answer: 3 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U36_TALK, question: { prompt: say(['李明', '学', '的', '是', '什么', '？'], 'What does Li Ming study?', 'Li Ming belajar apa?'), options: [say(['中文'], 'Chinese', 'Bahasa Mandarin'),
+          say(['经济'], 'Economics', 'Ekonomi'),
+          say(['法律'], 'Law', 'Hukum'),
+          say(['翻译'], 'Translation', 'Penerjemahan')], answer: 2 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U36_TALK, question: { prompt: say(['李明', '打算', '先', '做', '什么', '？'], 'What does Li Ming plan to do first?', 'Apa rencana Li Ming terlebih dulu?'), options: [say(['在', '律师', '那儿', '工作', '两', '年'], 'Work at a law office for two years', 'Bekerja di kantor pengacara dua tahun'),
+          say(['马上', '自己', '做', '生意'], 'Start a business right away', 'Langsung berbisnis sendiri'),
+          say(['去', '印度尼西亚'], 'Go to Indonesia', 'Pergi ke Indonesia'),
+          say(['再', '读', '两', '年', '书'], 'Study two more years', 'Kuliah dua tahun lagi')], answer: 0 }, part: { index: 2, of: 2 } },
+        { kind: K.Insert, lines: [say(['快', '毕业', '了', '，', '丽娜', '开始', '考虑', '自己', '的', '职业', '。'], 'Graduation is near, and Rina has started thinking about her career.', 'Kelulusan sudah dekat, dan Rina mulai memikirkan profesinya.'),
+          say(['她', '觉得', '选', '职业', '一', '方面', '要', '看', '兴趣', '，', '另', '一', '方面', '要', '看', '能力', '。'], 'She thinks a career depends on interests on one hand and abilities on the other.', 'Menurutnya memilih profesi di satu sisi soal minat, di sisi lain soal kemampuan.'),
+          say(['她', '对', '法律', '没有', '兴趣', '，', '也', '不', '太', '会', '做', '生意', '。'], 'She has no interest in law and isn\'t good at business.', 'Dia tidak tertarik pada hukum dan kurang pandai berbisnis.'),
+          say(['可是', '她', '尤其', '喜欢', '跟', '人', '交流', '。'], 'But she especially likes communicating with people.', 'Tapi dia sangat suka berkomunikasi dengan orang.'),
+          say(['所以', '她', '觉得', '做', '翻译', '最', '适合', '自己', '。'], 'So she thinks being a translator suits her best.', 'Jadi menurutnya menjadi penerjemah paling cocok.')], removed: [1, 3], extra: [say(['北京', '的', '冬天', '很', '冷', '。'], 'Beijing\'s winters are cold.', 'Musim dingin di Beijing sangat dingin.')] },
+        { kind: K.Compose, word: '适合', model: say(['这', '件', '衣服', '很', '适合', '你', '，', '你', '穿', '上', '很', '好看', '。'], 'This suits you; you look great in it.', 'Baju ini cocok untukmu, kamu terlihat bagus memakainya.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Write about the career you want: what is it, why does it suit you, and what do you need to do to get there? Write at least 80 characters.', id: 'Tulis tentang profesi yang kamu inginkan: profesi apa, kenapa cocok untukmu, dan apa yang perlu kamu lakukan untuk mencapainya? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['职业', '适合', '能力'], checklist: [{ en: 'I named the career.', id: 'Aku menyebutkan profesinya.' }, { en: 'I gave reasons (一方面……，另一方面……).', id: 'Aku memberi alasan (一方面……，另一方面……).' }, { en: 'I said what I need to do.', id: 'Aku menyebutkan apa yang perlu kulakukan.' }], model: [say(['我', '将来', '想', '做', '一', '名', '中文', '老师', '。'], 'In future I want to be a Chinese teacher.', 'Kelak aku ingin menjadi guru bahasa Mandarin.'),
+          say(['我', '觉得', '这个', '职业', '很', '适合', '我', '。'], 'I think this career suits me.', 'Menurutku profesi ini cocok untukku.'),
+          say(['一', '方面', '，', '我', '对', '中文', '很', '有', '兴趣', '，', '尤其', '喜欢', '中国', '文化', '。'], 'On the one hand I\'m very interested in Chinese, especially Chinese culture.', 'Di satu sisi aku sangat tertarik pada bahasa Mandarin, terutama budaya Tiongkok.'),
+          say(['另', '一', '方面', '，', '我', '很', '有', '耐心', '，', '喜欢', '跟', '孩子', '在', '一起', '。'], 'On the other hand I\'m patient and like being with children.', 'Di sisi lain aku sabar dan suka bersama anak-anak.'),
+          say(['为了', '做', '好', '老师', '，', '我', '还', '要', '加强', '自己', '的', '能力', '，', '多', '读书', '，', '多', '练习', '。'], 'To be a good teacher I still need to strengthen my abilities, read more and practise more.', 'Untuk menjadi guru yang baik aku masih harus meningkatkan kemampuan, banyak membaca dan berlatih.')] },
       ],
     },
     {

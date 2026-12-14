@@ -1,7 +1,35 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U25_TEXT is the short text of the unit's reading & writing lesson. */
+const U25_TEXT: Passage = {
+  title: { en: 'Our class survey', id: 'Survei kelas kami' },
+  lines: [
+    { sentence: say(['上', '个', '星期', '，', '王', '老师', '让', '我们', '做', '一', '个', '小', '调查', '，', '研究', '手机', '对', '学生', '生活', '的', '影响', '。'], 'Last week Teacher Wang had us do a small survey on how phones affect students\' lives.', 'Minggu lalu Bu Wang menyuruh kami membuat survei kecil tentang pengaruh ponsel pada kehidupan siswa.') },
+    { sentence: say(['我们', '一共', '问', '了', '四', '十', '个', '同学', '。'], 'We asked forty classmates in total.', 'Kami bertanya kepada empat puluh teman.') },
+    { sentence: say(['调查', '发现', '，', '大家', '每', '天', '用', '手机', '的', '时间', '差不多', '是', '五', '个', '小时', '，', '是', '十', '年', '前', '的', '两', '倍', '。'], 'The survey found that everyone uses their phone about five hours a day, twice as much as ten years ago.', 'Survei menemukan orang memakai ponsel sekitar lima jam sehari, dua kali lipat dibanding sepuluh tahun lalu.') },
+    { sentence: say(['很', '多', '同学', '说', '，', '手机', '不仅', '可以', '用来', '学习', '，', '还', '便于', '和', '家人', '在', '网上', '见面', '聊', '天', '。'], 'Many classmates said phones are not only useful for studying but also make it easy to video chat with family.', 'Banyak teman bilang ponsel tidak hanya bisa dipakai belajar, tetapi juga memudahkan mengobrol dengan keluarga lewat video.') },
+    { sentence: say(['有', '了', '手机', '，', '获取', '新', '知识', '也', '大大', '加快', '了', '。'], 'With phones, getting new knowledge has also become much faster.', 'Dengan ponsel, memperoleh pengetahuan baru juga jauh lebih cepat.') },
+    { sentence: say(['然而', '，', '手机', '也', '产生', '了', '一些', '新', '问题', '。'], 'However, phones have also brought some new problems.', 'Namun, ponsel juga memunculkan beberapa masalah baru.') },
+    { sentence: say(['有', '百', '分', '之', '六', '十', '的', '同学', '说', '，', '晚上', '用', '手机', '以后', '睡', '不', '好', '。'], 'Sixty per cent of classmates said they sleep badly after using their phone at night.', 'Enam puluh persen teman bilang tidurnya tidak nyenyak setelah memakai ponsel malam hari.') },
+    { sentence: say(['还', '有的', '同学', '说', '，', '上课', '的', '时候', '常常', '想', '看', '手机', '。'], 'Some also said they often want to look at their phone in class.', 'Ada juga yang bilang sering ingin melihat ponsel saat pelajaran.') },
+    { sentence: say(['最后', '我们', '发现', '，', '科技', '对', '生活', '的', '作用', '很', '大', '，', '可是', '要', '看', '我们', '怎么', '使用', '它', '。'], 'In the end we found that technology does a lot for our lives, but it depends on how we use it.', 'Akhirnya kami menyadari teknologi sangat berperan dalam hidup, tapi tergantung cara kita memakainya.') },
+  ],
+};
+
+/** U25_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U25_TALK: Passage = {
+  title: { en: 'After class', id: 'Sepulang kelas' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '你', '觉得', '手机', '对', '我们', '的', '作用', '大', '吗', '？'], 'Rina, do you think phones do a lot for us?', 'Rina, menurutmu ponsel besar perannya bagi kita?') },
+    { speaker: Character.Rina, sentence: say(['很', '大', '。', '我', '每', '天', '都', '用', '手机', '学习', '中文', '，', '效果', '很', '好', '。'], 'A lot. I use mine to study Chinese every day, and it works well.', 'Besar. Aku belajar bahasa Mandarin dengan ponsel setiap hari, hasilnya bagus.') },
+    { speaker: Character.Li, sentence: say(['可是', '我', '晚上', '一', '看', '手机', '就', '睡', '不', '着_zhao2', '。'], 'But whenever I look at my phone at night, I can\'t sleep.', 'Tapi setiap kali aku melihat ponsel malam hari, aku tidak bisa tidur.') },
+    { speaker: Character.Rina, sentence: say(['我', '以前', '也', '是', '这样', '。', '现在', '我', '十', '点', '以后', '就', '不用', '手机', '了', '。'], 'I used to be the same. Now I don\'t use my phone after ten.', 'Dulu aku juga begitu. Sekarang aku tidak memakai ponsel setelah jam sepuluh.') },
+    { speaker: Character.Li, sentence: say(['这个', '办法', '有效', '吗', '？'], 'Does that work?', 'Cara itu manjur?') },
+    { speaker: Character.Rina, sentence: say(['非常', '有效', '，', '实际上', '我', '现在', '睡', '得', '比', '以前', '好多', '了', '。'], 'Very much. Actually I sleep much better than before now.', 'Sangat manjur. Sebenarnya sekarang tidurku jauh lebih nyenyak.') },
+  ],
+};
 /**
  * HSK4_UNIT25 is the science-and-technology unit: in class Rina and her
  * classmates talk about how technology changes life and what new problems it
@@ -625,6 +653,45 @@ export const HSK4_UNIT25: Unit = {
         },
         { kind: K.Write, word: '倍', char: '倍' },
         { kind: K.Match, words: ['调查', '获取', '量', '倍'] },
+      ],
+    },
+    {
+      id: 'hsk4-u25-text',
+      title: { en: 'Reading & writing: phones and us', id: 'Membaca & menulis: ponsel dan kita' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U25_TEXT },
+        { kind: K.ReadPassage, passage: U25_TEXT, question: { prompt: say(['这个', '调查', '研究', '的', '是', '什么', '？'], 'What was the survey about?', 'Survei ini meneliti apa?'), options: [say(['学生', '喜欢', '什么', '课'], 'Which classes students like', 'Pelajaran yang disukai siswa'),
+          say(['手机', '对', '学生', '生活', '的', '影响'], 'How phones affect students\' lives', 'Pengaruh ponsel pada kehidupan siswa'),
+          say(['学生', '的', '家人'], 'Students\' families', 'Keluarga siswa'),
+          say(['学生', '的', '考试', '成绩'], 'Students\' exam results', 'Nilai ujian siswa')], answer: 1 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U25_TEXT, question: { prompt: say(['现在', '大家', '每', '天', '用', '手机', '多', '长', '时间', '？'], 'How long does everyone use their phone a day now?', 'Berapa lama orang memakai ponsel sehari sekarang?'), options: [say(['两', '个', '小时'], 'Two hours', 'Dua jam'),
+          say(['十', '个', '小时'], 'Ten hours', 'Sepuluh jam'),
+          say(['五', '个', '小时'], 'Five hours', 'Lima jam'),
+          say(['四', '十', '分钟'], 'Forty minutes', 'Empat puluh menit')], answer: 2 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U25_TEXT, question: { prompt: say(['根据', '调查', '，', '手机', '产生', '了', '什么', '问题', '？'], 'According to the survey, what problem have phones brought?', 'Menurut survei, masalah apa yang muncul karena ponsel?'), options: [say(['不', '能', '和', '家人', '在', '网上', '见面', '聊', '天'], 'You can\'t video chat with family', 'Tidak bisa mengobrol dengan keluarga lewat video'),
+          say(['学习', '更', '快', '了'], 'Studying got faster', 'Belajar jadi lebih cepat'),
+          say(['不', '能', '获取', '新', '知识'], 'You can\'t get new knowledge', 'Tidak bisa memperoleh pengetahuan baru'),
+          say(['晚上', '用', '手机', '以后', '睡', '不', '好'], 'Sleeping badly after using it at night', 'Tidur tidak nyenyak setelah memakainya malam hari')], answer: 3 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U25_TALK, question: { prompt: say(['丽娜', '每', '天', '用', '手机', '做', '什么', '？'], 'What does Rina use her phone for every day?', 'Untuk apa Rina memakai ponsel setiap hari?'), options: [say(['学习', '中文'], 'Studying Chinese', 'Belajar bahasa Mandarin'),
+          say(['看', '电影'], 'Watching films', 'Menonton film'),
+          say(['给', '妈妈', '打电话'], 'Calling her mum', 'Menelepon ibunya'),
+          say(['玩', '游戏'], 'Playing games', 'Bermain gim')], answer: 0 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U25_TALK, question: { prompt: say(['丽娜', '现在', '为什么', '睡', '得', '比', '以前', '好', '？'], 'Why does Rina sleep better now?', 'Kenapa tidur Rina sekarang lebih nyenyak?'), options: [say(['她', '每', '天', '跑步'], 'She runs every day', 'Dia lari setiap hari'),
+          say(['她', '换', '了', '新', '手机'], 'She got a new phone', 'Dia ganti ponsel baru'),
+          say(['她', '十', '点', '以后', '不用', '手机', '了'], 'She stopped using her phone after ten', 'Dia tidak memakai ponsel setelah jam sepuluh'),
+          say(['她', '晚上', '不', '学习', '了'], 'She stopped studying at night', 'Dia berhenti belajar malam hari')], answer: 2 }, part: { index: 2, of: 2 } },
+        { kind: K.Order, items: [say(['王', '老师', '让', '我们', '做', '一', '个', '小', '调查', '。'], 'Teacher Wang had us do a small survey.', 'Bu Wang menyuruh kami membuat survei kecil.'),
+          say(['我们', '一共', '问', '了', '四', '十', '个', '同学', '。'], 'We asked forty classmates in total.', 'Kami bertanya kepada empat puluh teman.'),
+          say(['很', '多', '同学', '说', '手机', '便于', '和', '家人', '在', '网上', '见面', '聊', '天', '。'], 'Many said phones make it easy to video chat with family.', 'Banyak yang bilang ponsel memudahkan mengobrol dengan keluarga lewat video.'),
+          say(['然而', '，', '手机', '也', '产生', '了', '一些', '新', '问题', '。'], 'However, phones have also brought some new problems.', 'Namun, ponsel juga memunculkan masalah baru.'),
+          say(['最后', '我们', '发现', '，', '要', '看', '我们', '怎么', '使用', '它', '。'], 'In the end we found it depends on how we use it.', 'Akhirnya kami menyadari semua tergantung cara kita memakainya.')], hint: { en: 'Put the survey report in order.', id: 'Urutkan laporan survei ini.' } },
+        { kind: K.Compose, word: '不仅', model: say(['这个', '办法', '不仅', '简单', '，', '而且', '很', '有效', '。'], 'This method is not only simple but also effective.', 'Cara ini tidak hanya mudah, tetapi juga manjur.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Introduce one piece of technology you use: what is it used for, how has it changed your life, and what problems does it bring? Write at least 80 characters.', id: 'Perkenalkan satu teknologi yang kamu pakai: untuk apa, bagaimana ia mengubah hidupmu, dan masalah apa yang ditimbulkannya? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['科技', '不仅', '然而'], checklist: [{ en: 'I said what it is and what it is used for.', id: 'Aku menyebutkan teknologinya dan kegunaannya.' }, { en: 'I said how it changed my life (不仅……，还……).', id: 'Aku menyebutkan bagaimana ia mengubah hidupku (不仅……，还……).' }, { en: 'I gave one problem (然而……).', id: 'Aku menyebutkan satu masalah (然而……).' }], model: [say(['我', '想', '介绍', '一', '种', '科技', '，', '就是', '网上', '地图', '。'], 'I\'d like to introduce a technology: online maps.', 'Aku ingin memperkenalkan satu teknologi, yaitu peta daring.'),
+          say(['网上', '地图', '不仅', '可以', '用来', '找', '路', '，', '还', '能', '告诉', '我们', '坐', '哪', '路', '公共', '汽车', '。'], 'Online maps can not only be used to find the way but also tell us which bus to take.', 'Peta daring tidak hanya bisa dipakai mencari jalan, tetapi juga memberi tahu bus nomor berapa yang harus dinaiki.'),
+          say(['我', '刚', '来', '北京', '的', '时候', '，', '每', '天', '都', '用', '它', '，', '它', '对', '我', '的', '作用', '很', '大', '。'], 'When I first came to Beijing I used it every day; it helped me a lot.', 'Waktu baru datang ke Beijing aku memakainya setiap hari; sangat membantu.'),
+          say(['然而', '，', '它', '也', '有', '问题', '。'], 'However, it has problems too.', 'Namun, ia juga punya masalah.'),
+          say(['有', '了', '它', '以后', '，', '我', '自己', '就', '不', '太', '记', '路', '了', '，', '没有', '手机', '的', '时候', '常常', '找', '不', '到', '地方', '。'], 'Since having it, I hardly remember routes myself, and without my phone I often can\'t find places.', 'Sejak ada itu, aku jarang mengingat jalan sendiri, dan tanpa ponsel aku sering tidak menemukan tempat.')] },
       ],
     },
     {

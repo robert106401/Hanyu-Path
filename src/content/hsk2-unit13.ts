@@ -1,6 +1,87 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** PRESENT is Li Ming giving Rina her present, a listening dialogue for the review. */
+const PRESENT: Passage = {
+  title: { en: 'A present', id: 'Hadiah' },
+  lines: [
+    {
+      speaker: Character.Li,
+      sentence: say(
+        ['丽娜', '，', '生日', '快乐', '！', '这', '是', '我', '给', '你', '的', '手表', '。'],
+        'Happy birthday, Rina! This watch is for you.',
+        'Selamat ulang tahun, Rina! Jam tangan ini untukmu.',
+      ),
+    },
+    {
+      speaker: Character.Rina,
+      sentence: say(
+        ['谢谢', '你', '！', '这个', '手表', '真', '漂亮', '。'],
+        'Thank you! This watch is really pretty.',
+        'Terima kasih! Jam tangan ini cantik sekali.',
+      ),
+    },
+    {
+      speaker: Character.Li,
+      sentence: say(['你', '喜欢', '就', '好', '。'], "I'm glad you like it.", 'Syukurlah kamu suka.'),
+    },
+  ],
+};
+
+/** TAXI is Teacher Wang arriving at the party, a listening dialogue for the review. */
+const TAXI: Passage = {
+  title: { en: 'Teacher Wang arrives', id: 'Guru Wang datang' },
+  lines: [
+    {
+      speaker: Character.Rina,
+      sentence: say(
+        ['王', '老师', '，', '您', '是', '怎么', '来', '的', '？'],
+        'Teacher Wang, how did you get here?',
+        'Guru Wang, Ibu datang naik apa?',
+      ),
+    },
+    {
+      speaker: Character.Wang,
+      sentence: say(['我', '是', '坐', '出租车', '来', '的', '。'], 'I came by taxi.', 'Saya naik taksi.'),
+    },
+    {
+      speaker: Character.Rina,
+      sentence: say(['您', '要', '喝', '茶', '吗', '？'], 'Would you like some tea?', 'Ibu mau minum teh?'),
+    },
+    {
+      speaker: Character.Wang,
+      sentence: say(['好', '，', '谢谢', '你', '。'], 'Yes, thank you.', 'Ya, terima kasih.'),
+    },
+  ],
+};
+
+/** WAITING is everyone waiting for Rina's sister, a listening dialogue for the review. */
+const WAITING: Passage = {
+  title: { en: 'Waiting for my sister', id: 'Menunggu kakak' },
+  lines: [
+    {
+      speaker: Character.Li,
+      sentence: say(['大家', '都', '来', '了', '吗', '？'], 'Is everyone here?', 'Semua sudah datang?'),
+    },
+    {
+      speaker: Character.Rina,
+      sentence: say(
+        ['我', '姐姐', '还', '没有', '来', '，', '她', '说', '七', '点', '到', '。'],
+        "My sister isn't here yet. She said she'd arrive at seven.",
+        'Kakakku belum datang. Katanya dia sampai jam tujuh.',
+      ),
+    },
+    {
+      speaker: Character.Li,
+      sentence: say(
+        ['现在', '六', '点', '半', '，', '我们', '等', '她', '一会儿', '吧', '。'],
+        "It's half past six now. Let's wait for her a bit.",
+        'Sekarang jam setengah tujuh. Ayo kita tunggu dia sebentar.',
+      ),
+    },
+  ],
+};
 
 /**
  * HSK2_UNIT13 is the HSK 2 finale: Rina's birthday party on 17 August, using
@@ -26,7 +107,11 @@ export const HSK2_UNIT13: Unit = {
         {
           kind: K.NewWord,
           word: '生日',
-          example: say(['今天', '是', '丽娜', '的', '生日', '。'], "Today is Rina's birthday.", 'Hari ini ulang tahun Rina.'),
+          example: say(
+            ['今天', '是', '丽娜', '的', '生日', '。'],
+            "Today is Rina's birthday.",
+            'Hari ini ulang tahun Rina.',
+          ),
         },
         {
           kind: K.NewWord,
@@ -180,7 +265,11 @@ export const HSK2_UNIT13: Unit = {
           options: [
             say(['生日', '快乐', '！'], 'Happy birthday!', 'Selamat ulang tahun!'),
             say(['我', '希望', '出国', '。'], 'I hope to go abroad.', 'Saya berharap ke luar negeri.'),
-            say(['不好意思', '，', '我', '今天', '很', '忙', '。'], "Sorry, I've been busy today.", 'Maaf, hari ini saya sibuk.'),
+            say(
+              ['不好意思', '，', '我', '今天', '很', '忙', '。'],
+              "Sorry, I've been busy today.",
+              'Maaf, hari ini saya sibuk.',
+            ),
           ],
           answer: 2,
         },
@@ -242,6 +331,98 @@ export const HSK2_UNIT13: Unit = {
             say(['生日', '快乐', '！'], 'Happy birthday!', 'Selamat ulang tahun!'),
           ],
           answer: 0,
+        },
+        {
+          kind: K.ListenPassage,
+          passage: PRESENT,
+          question: {
+            prompt: say(
+              ['李明', '送', '给', '丽娜', '什么', '？'],
+              'What does Li Ming give Rina?',
+              'Li Ming memberi Rina apa?',
+            ),
+            options: [
+              say(['手表'], 'A watch', 'Jam tangan'),
+              say(['手机'], 'A phone', 'Ponsel'),
+              say(['衣服'], 'Clothes', 'Baju'),
+              say(['书'], 'A book', 'Buku'),
+            ],
+            answer: 0,
+          },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: TAXI,
+          question: {
+            prompt: say(
+              ['王', '老师', '是', '怎么', '来', '的', '？'],
+              'How did Teacher Wang get there?',
+              'Guru Wang datang naik apa?',
+            ),
+            options: [
+              say(['坐', '飞机'], 'By plane', 'Naik pesawat'),
+              say(['坐', '出租车'], 'By taxi', 'Naik taksi'),
+              say(['开车'], 'She drove', 'Menyetir sendiri'),
+              say(['走路'], 'On foot', 'Jalan kaki'),
+            ],
+            answer: 1,
+          },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: WAITING,
+          question: {
+            prompt: say(
+              ['丽娜', '的', '姐姐', '几', '点', '到', '？'],
+              "What time will Rina's sister arrive?",
+              'Kakak Rina sampai jam berapa?',
+            ),
+            options: [
+              say(['六', '点'], "Six o'clock", 'Jam enam'),
+              say(['六', '点', '半'], 'Half past six', 'Jam setengah tujuh'),
+              say(['七', '点'], "Seven o'clock", 'Jam tujuh'),
+              say(['八', '点'], "Eight o'clock", 'Jam delapan'),
+            ],
+            answer: 2,
+          },
+        },
+        {
+          kind: K.Cloze,
+          lines: [
+            say(
+              ['今天', '是', '丽娜', '的', '生日', '，', '大家', '都', '来', '了', '。'],
+              "Today is Rina's birthday, and everyone has come.",
+              'Hari ini ulang tahun Rina, dan semua sudah datang.',
+            ),
+            say(
+              ['李明', '送', '给', '她', '一', '个', '手表', '，', '丽娜', '很', '高兴', '。'],
+              'Li Ming gave her a watch, and Rina was very happy.',
+              'Li Ming memberinya jam tangan, dan Rina sangat senang.',
+            ),
+          ],
+          gaps: [
+            { line: 0, index: 4, options: ['生日', '手表', '快乐', '告诉'] },
+            { line: 1, index: 6, options: ['手表', '生日', '快乐', '告诉'] },
+          ],
+        },
+        {
+          kind: K.Cloze,
+          lines: [
+            say(
+              ['王', '老师', '是', '坐', '出租车', '来', '的', '。'],
+              'Teacher Wang came by taxi.',
+              'Guru Wang datang naik taksi.',
+            ),
+            say(
+              ['我们', '要', '吃', '饭', '了', '，', '大家', '快', '来', '吧', '！'],
+              "We're about to eat. Come quickly, everyone!",
+              'Kita mau makan. Ayo cepat, semuanya!',
+            ),
+          ],
+          gaps: [
+            { line: 0, index: 6, options: ['的', '了', '吗', '呢'] },
+            { line: 1, index: 4, options: ['了', '的', '吗', '呢'] },
+          ],
         },
         { kind: K.Tone, word: '手表', options: ['shǒubiǎo', 'shōubiǎo', 'shǒubiāo'] },
         {

@@ -1,6 +1,37 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U8_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U8_TEXT: Passage = {
+  title: { en: 'A bad cold', id: 'Flu berat' },
+  lines: [
+    { sentence: say(['上', '个', '星期', '北京', '突然', '变', '冷', '了', '，', '我', '感冒', '了', '。'], 'Last week Beijing suddenly turned cold and I caught a cold.', 'Minggu lalu Beijing tiba-tiba menjadi dingin dan aku masuk angin.') },
+    { sentence: say(['一', '开始', '我', '只是', '有点儿', '咳嗽', '，', '没有', '注意', '。'], 'At first I just had a bit of a cough and didn\'t pay attention.', 'Awalnya aku cuma sedikit batuk dan tidak memperhatikannya.') },
+    { sentence: say(['后来', '我', '头痛', '得', '厉害', '，', '晚上', '躺', '在', '床', '上', '，', '怎么', '也', '睡', '不', '着_zhao2', '。'], 'Later my head ached terribly, and at night I lay in bed and couldn\'t get to sleep at all.', 'Lalu kepalaku sakit sekali, malam hari aku berbaring di tempat tidur dan sama sekali tidak bisa tidur.') },
+    { sentence: say(['第', '二', '天', '早上', '醒', '来', '，', '我', '觉得', '全身', '都', '难受', '。'], 'When I woke up the next morning, my whole body felt awful.', 'Esok paginya waktu bangun, seluruh badanku terasa tidak enak.') },
+    { sentence: say(['李明', '看', '我', '病', '得', '这么', '严重', '，', '马上', '带', '我', '去', '了', '医院', '。'], 'Seeing how ill I was, Li Ming took me to hospital straight away.', 'Melihat sakitku begitu parah, Li Ming langsung membawaku ke rumah sakit.') },
+    { sentence: say(['护士', '先', '看', '了', '我', '的', '体温', '，', '比', '正常', '的', '高', '很', '多', '。'], 'The nurse checked my temperature first; it was much higher than normal.', 'Perawat memeriksa suhu badanku dulu; jauh lebih tinggi dari normal.') },
+    { sentence: say(['大夫', '说', '我', '发烧', '了', '，', '还', '好', '来', '得', '及时', '，', '不用', '打针', '。'], 'The doctor said I had a fever, but luckily I came in time, so I didn\'t need an injection.', 'Dokter bilang aku demam, untung datang tepat waktu, jadi tidak perlu disuntik.') },
+    { sentence: say(['他', '让', '我', '回', '家', '多', '喝', '水', '，', '多', '休息', '，', '每', '天', '吃', '药', '。'], 'He told me to go home, drink plenty of water, rest and take my medicine every day.', 'Dia menyuruhku pulang, banyak minum air, banyak istirahat, dan minum obat setiap hari.') },
+    { sentence: say(['在', '家', '休息', '了', '三', '天', '，', '我', '的', '病', '就', '好', '了', '。'], 'After three days\' rest at home I was better.', 'Setelah istirahat tiga hari di rumah, aku sembuh.') },
+    { sentence: say(['妈妈', '是', '医生', '，', '她', '在', '电话', '里', '说', '，', '身体', '不', '舒服', '的', '时候', '一定', '要', '及时', '看病', '。'], 'My mum is a doctor, and she said on the phone that when you feel unwell you must see a doctor in time.', 'Ibuku dokter, dia bilang di telepon bahwa kalau badan tidak enak harus segera berobat.') },
+  ],
+};
+
+/** HSK4_U8_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U8_TALK: Passage = {
+  title: { en: 'At the clinic', id: 'Di klinik' },
+  lines: [
+    { speaker: Character.Wang, sentence: say(['丽娜', '，', '你', '哪儿', '不', '舒服', '？'], 'Rina, where does it hurt?', 'Rina, bagian mana yang sakit?') },
+    { speaker: Character.Rina, sentence: say(['王', '老师', '，', '我', '今天', '早上', '踢', '球', '的', '时候', '受伤', '了', '。'], 'Teacher Wang, I got hurt playing football this morning.', 'Guru Wang, aku cedera waktu main bola tadi pagi.') },
+    { speaker: Character.Wang, sentence: say(['让', '我', '看', '看', '。', '你', '的', '胳膊', '流', '血', '了', '！'], 'Let me see. Your arm is bleeding!', 'Coba kulihat. Lenganmu berdarah!') },
+    { speaker: Character.Rina, sentence: say(['不', '太', '痛', '，', '只是', '流', '了', '一点儿', '血', '。'], 'It doesn\'t hurt much; it\'s just bleeding a little.', 'Tidak terlalu sakit, cuma sedikit berdarah.') },
+    { speaker: Character.Wang, sentence: say(['还是', '去', '医院', '看', '看', '吧', '，', '要', '注意', '卫生', '。'], 'You\'d better have it looked at in hospital. You must keep it clean.', 'Sebaiknya diperiksa di rumah sakit, harus dijaga kebersihannya.') },
+    { speaker: Character.Rina, sentence: say(['好', '的', '，', '我', '下', '了', '课', '就', '去', '。'], 'OK, I\'ll go after class.', 'Baik, aku pergi sesudah kelas.') },
+    { speaker: Character.Wang, sentence: say(['别', '等', '了', '，', '现在', '就', '去', '吧', '，', '我', '和', '你', '一起', '去', '。'], 'Don\'t wait. Go now; I\'ll go with you.', 'Jangan tunggu, pergi sekarang saja, aku temani.') },
+  ],
+};
 
 /**
  * HSK4_UNIT8 teaches symptoms, seeing a doctor and a check-up.
@@ -251,6 +282,106 @@ export const HSK4_UNIT8: Unit = {
         { kind: K.Speak, sentence: say(['别', '担心', '，', '你', '的', '病', '不', '严重', '。'], "Don't worry, your illness isn't serious.", 'Jangan khawatir, penyakitmu tidak parah.') },
         { kind: K.Write, word: '卫生', char: '卫' },
         { kind: K.Match, words: ['血', '流', '严重', '及时', '卫生'] },
+      ],
+    },
+    {
+      id: 'hsk4-u8-text',
+      title: { en: 'Reading & writing: a trip to the doctor', id: 'Membaca & menulis: pergi ke dokter' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U8_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U8_TEXT,
+          question: {
+            prompt: say(['丽娜', '晚上', '为什么', '睡', '不', '着_zhao2', '？'], 'Why couldn\'t Rina sleep at night?', 'Mengapa Rina tidak bisa tidur malam hari?'),
+            options: [
+              say(['她', '太', '饿', '了'], 'She was too hungry', 'Dia terlalu lapar'),
+              say(['她', '头痛', '得', '厉害'], 'Her head ached terribly', 'Kepalanya sakit sekali'),
+              say(['外面', '太', '热闹', '了'], 'It was too noisy outside', 'Di luar terlalu ramai'),
+              say(['她', '在', '准备', '考试'], 'She was preparing for an exam', 'Dia sedang belajar untuk ujian'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U8_TEXT,
+          question: {
+            prompt: say(['大夫', '让', '丽娜', '做', '什么', '？'], 'What did the doctor tell Rina to do?', 'Apa yang disuruh dokter kepada Rina?'),
+            options: [
+              say(['马上', '打针'], 'Have an injection at once', 'Langsung disuntik'),
+              say(['在', '医院', '住', '几', '天'], 'Stay in hospital a few days', 'Dirawat beberapa hari'),
+              say(['多', '喝', '水', '，', '多', '休息'], 'Drink water and rest', 'Banyak minum dan istirahat'),
+              say(['多', '运动'], 'Exercise more', 'Banyak olahraga'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U8_TEXT,
+          question: {
+            prompt: say(['丽娜', '的', '妈妈', '说', '了', '什么', '？'], 'What did Rina\'s mum say?', 'Apa yang dikatakan ibu Rina?'),
+            options: [
+              say(['不', '舒服', '的', '时候', '要', '及时', '看病'], 'See a doctor in time when you\'re unwell', 'Kalau tidak enak badan harus segera berobat'),
+              say(['感冒', '了', '不用', '吃', '药'], 'You don\'t need medicine for a cold', 'Flu tidak perlu obat'),
+              say(['应该', '马上', '回', '家'], 'You should come home at once', 'Harus segera pulang'),
+              say(['北京', '太', '冷', '了'], 'Beijing is too cold', 'Beijing terlalu dingin'),
+            ],
+            answer: 0,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U8_TALK,
+          question: {
+            prompt: say(['丽娜', '哪儿', '受伤', '了', '？'], 'Where is Rina hurt?', 'Bagian mana Rina cedera?'),
+            options: [
+              say(['头'], 'Her head', 'Kepala'),
+              say(['肚子'], 'Her stomach', 'Perut'),
+              say(['胳膊'], 'Her arm', 'Lengan'),
+              say(['鼻子'], 'Her nose', 'Hidung'),
+            ],
+            answer: 2,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U8_TALK,
+          question: {
+            prompt: say(['王', '老师', '让', '丽娜', '什么', '时候', '去', '医院', '？'], 'When does Teacher Wang tell Rina to go to hospital?', 'Kapan Guru Wang menyuruh Rina ke rumah sakit?'),
+            options: [
+              say(['下课', '以后'], 'After class', 'Sesudah kelas'),
+              say(['明天'], 'Tomorrow', 'Besok'),
+              say(['晚上'], 'In the evening', 'Malam hari'),
+              say(['现在'], 'Now', 'Sekarang'),
+            ],
+            answer: 3,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Order,
+          items: [
+            say(['天气', '变', '冷', '了', '，', '丽娜', '感冒', '了', '。'], 'It turned cold and Rina caught a cold.', 'Cuaca jadi dingin dan Rina masuk angin.'),
+            say(['晚上', '她', '头痛', '得', '厉害', '，', '睡', '不', '着_zhao2', '。'], 'At night her head ached terribly and she couldn\'t sleep.', 'Malam hari kepalanya sakit sekali, tidak bisa tidur.'),
+            say(['李明', '带', '她', '去', '了', '医院', '。'], 'Li Ming took her to hospital.', 'Li Ming membawanya ke rumah sakit.'),
+            say(['大夫', '让', '她', '多', '休息', '，', '每', '天', '吃', '药', '。'], 'The doctor told her to rest and take medicine every day.', 'Dokter menyuruhnya istirahat dan minum obat setiap hari.'),
+            say(['三', '天', '以后', '，', '她', '的', '病', '好', '了', '。'], 'Three days later she was better.', 'Tiga hari kemudian dia sembuh.'),
+          ],
+          hint: { en: 'Put Rina\'s illness in order.', id: 'Urutkan cerita sakit Rina.' },
+        },
+        {
+          kind: K.Compose,
+          word: '及时',
+          model: say(['身体', '不', '舒服', '的', '时候', '，', '要', '及时', '去', '医院', '。'], 'When you feel unwell, go to hospital in time.', 'Kalau tidak enak badan, harus segera ke rumah sakit.'),
+          minChars: 8,
+        },
       ],
     },
     {

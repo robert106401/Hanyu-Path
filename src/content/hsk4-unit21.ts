@@ -1,7 +1,39 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U21_TEXT is the short text of the unit's reading & writing lesson. */
+const U21_TEXT: Passage = {
+  title: { en: 'A busy Saturday', id: 'Sabtu yang sibuk' },
+  lines: [
+    { sentence: say(['上', '个', '星期', '六', '，', '丽娜', '有', '很', '多', '事情', '要', '办', '。'], 'Last Saturday Rina had a lot of errands to run.', 'Sabtu lalu Rina punya banyak urusan.') },
+    { sentence: say(['她', '先', '去', '银行', '办理', '银行卡', '，', '银行', '里', '的', '人', '很', '多', '，', '她', '排', '了', '半', '个', '小时', '的', '队', '。'], 'First she went to the bank to get a bank card. It was crowded, and she queued for half an hour.', 'Pertama dia ke bank untuk membuat kartu bank. Banknya ramai, dan dia mengantre setengah jam.') },
+    { sentence: say(['银行', '的', '人', '让', '她', '写', '了', '一', '张', '表格', '，', '还', '要', '看', '她', '的', '护照', '。'], 'The clerk had her fill in a form and also asked to see her passport.', 'Petugas memintanya mengisi formulir dan juga ingin melihat paspornya.') },
+    { sentence: say(['办', '完', '以后', '，', '她', '又', '存', '了', '一些', '钱', '。'], 'When it was done, she also deposited some money.', 'Setelah selesai, dia juga menabung sedikit uang.') },
+    { sentence: say(['然后', '她', '去', '寄', '东西', '，', '她', '给', '妈妈', '寄', '了', '一些', '中国', '茶', '。'], 'Then she went to send a parcel: some Chinese tea for her mum.', 'Lalu dia pergi mengirim paket: teh Tiongkok untuk ibunya.') },
+    { sentence: say(['寄', '到', '雅加达', '的', '费用', '比', '她', '想', '的', '高', '，', '可是', '她', '觉得', '妈妈', '会', '很', '高兴', '。'], 'Sending it to Jakarta cost more than she expected, but she thought her mum would be very happy.', 'Biaya kirim ke Jakarta lebih mahal dari dugaannya, tapi dia yakin ibunya akan senang.') },
+    { sentence: say(['她', '家', '的', '空调', '不', '能', '用', '了', '，', '中午', '她', '接', '到', '一', '个', '通知', '，', '师傅', '下午', '两', '点', '要', '上门', '检查', '。'], 'Her air conditioner had stopped working; at noon she got a notice that a repairman would come at two to check it.', 'AC di rumahnya rusak; siang dia menerima pemberitahuan bahwa tukang akan datang jam dua untuk memeriksanya.') },
+    { sentence: say(['师傅', '来', '了', '以后', '，', '看', '了', '看', '说明书', '，', '一会儿', '空调', '就', '能', '用', '了', '。'], 'The repairman came, looked at the manual, and soon the air conditioner worked again.', 'Tukang datang, melihat buku petunjuk, dan tak lama AC bisa dipakai lagi.') },
+    { sentence: say(['丽娜', '对', '师傅', '说', '麻烦', '您', '了', '，', '师傅', '说', '不必', '客气', '。'], 'Rina thanked the repairman for his trouble, and he said there was no need.', 'Rina berterima kasih karena sudah merepotkan, dan tukang bilang tidak usah sungkan.') },
+    { sentence: say(['晚上', '，', '她', '给', '妈妈', '回信', '，', '告诉', '妈妈', '自己', '这个', '月', '的', '收入', '和', '费用', '。'], 'In the evening she wrote back to her mum, telling her about this month\'s income and costs.', 'Malamnya dia membalas surat ibunya, menceritakan pemasukan dan pengeluarannya bulan ini.') },
+    { sentence: say(['她', '算', '一', '算', '，', '发现', '这个', '月', '还', '剩', '下', '不', '少', '钱', '，', '她', '很', '满意', '。'], 'She did the sums: she still had a fair amount left this month, and she was pleased.', 'Dia menghitung: bulan ini masih tersisa cukup banyak uang, dan dia puas.') },
+  ],
+};
+
+/** U21_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U21_TALK: Passage = {
+  title: { en: 'At the post office', id: 'Di kantor pos' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '你', '拿', '着', '这么', '大', '的', '盒子', '，', '要', '去', '哪儿', '？'], 'Rina, where are you going with such a big box?', 'Rina, mau ke mana bawa kotak sebesar itu?') },
+    { speaker: Character.Rina, sentence: say(['我', '要', '去', '寄', '东西', '，', '给', '我', '妈妈', '寄', '一些', '茶', '。'], 'I\'m going to post it: some tea for my mum.', 'Aku mau mengirim paket, teh untuk ibuku.') },
+    { speaker: Character.Li, sentence: say(['寄', '到', '印度尼西亚', '要', '多', '长', '时间', '？'], 'How long does it take to Indonesia?', 'Berapa lama sampai ke Indonesia?') },
+    { speaker: Character.Rina, sentence: say(['大概', '一', '个', '星期', '。', '要是', '寄', '快', '一点儿', '的', '，', '费用', '就', '高', '很', '多', '。'], 'About a week. If you send it faster, it costs a lot more.', 'Sekitar seminggu. Kalau mau lebih cepat, biayanya jauh lebih mahal.') },
+    { speaker: Character.Li, sentence: say(['那', '你', '打算', '怎么', '寄', '？'], 'So how are you going to send it?', 'Jadi kamu mau kirim yang mana?') },
+    { speaker: Character.Rina, sentence: say(['我', '妈妈', '不', '着急', '，', '我', '寄', '便宜', '的', '就', '是', '了', '。'], 'My mum isn\'t in a hurry, so I\'ll just send it the cheap way.', 'Ibuku tidak buru-buru, jadi aku kirim yang murah saja.') },
+    { speaker: Character.Li, sentence: say(['我', '下午', '也', '要', '去', '银行', '办事', '，', '我们', '一起', '去', '吧', '。'], 'I have to go to the bank this afternoon too. Let\'s go together.', 'Sore ini aku juga mau ke bank, ayo pergi bersama.') },
+    { speaker: Character.Rina, sentence: say(['好', '啊', '，', '不过', '我', '下午', '两', '点', '得_dei', '在', '家', '，', '师傅', '要', '上门', '检查', '空调', '。'], 'Sure, but I have to be home at two: a repairman is coming to check the air conditioner.', 'Boleh, tapi jam dua aku harus di rumah, tukang mau datang memeriksa AC.') },
+  ],
+};
 /**
  * HSK4_UNIT21 teaches running errands with 2025 level 1–3 words and this
  * unit's level-4 words (plus 要是 and 否则 from units 10 and 13). Grammar:
@@ -539,6 +571,45 @@ export const HSK4_UNIT21: Unit = {
         },
         { kind: K.Write, word: '省', char: '省' },
         { kind: K.Match, words: ['收入', '省', '剩', '回信', '存'] },
+      ],
+    },
+    {
+      id: 'hsk4-u21-text',
+      title: { en: 'Reading & writing: a busy Saturday', id: 'Membaca & menulis: Sabtu yang sibuk' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U21_TEXT },
+        { kind: K.ReadPassage, passage: U21_TEXT, question: { prompt: say(['丽娜', '在', '银行', '做', '了', '什么', '？'], 'What did Rina do at the bank?', 'Apa yang Rina lakukan di bank?'), options: [say(['寄', '了', '一些', '茶'], 'She sent some tea', 'Mengirim teh'),
+          say(['办理', '了', '银行卡'], 'She got a bank card', 'Membuat kartu bank'),
+          say(['检查', '了', '空调'], 'She had the air conditioner checked', 'Memeriksa AC'),
+          say(['给', '妈妈', '回信'], 'She wrote back to her mum', 'Membalas surat ibu')], answer: 1 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U21_TEXT, question: { prompt: say(['寄', '东西', '的', '费用', '怎么样', '？'], 'What about the cost of sending the parcel?', 'Bagaimana biaya kirim paketnya?'), options: [say(['很', '便宜'], 'It was cheap', 'Murah'),
+          say(['不', '要', '钱'], 'It was free', 'Gratis'),
+          say(['比', '她', '想', '的', '高'], 'Higher than she expected', 'Lebih mahal dari dugaannya'),
+          say(['妈妈', '给', '她', '钱', '了'], 'Her mum paid', 'Ibunya yang membayar')], answer: 2 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U21_TEXT, question: { prompt: say(['下面', '哪个', '是', '对', '的', '？'], 'Which is true?', 'Mana yang benar?'), options: [say(['师傅', '检查', '了', '一', '天'], 'The repairman took all day', 'Tukang butuh seharian'),
+          say(['丽娜', '这个', '月', '没有', '钱', '了'], 'Rina has no money left this month', 'Uang Rina habis bulan ini'),
+          say(['银行', '里', '人', '很', '少'], 'There were few people at the bank', 'Bank sepi'),
+          say(['丽娜', '这个', '月', '还', '剩', '下', '不', '少', '钱'], 'Rina still has a fair amount left this month', 'Uang Rina bulan ini masih cukup banyak')], answer: 3 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U21_TALK, question: { prompt: say(['丽娜', '为什么', '不', '寄', '快', '一点儿', '的', '？'], 'Why doesn\'t Rina send it the fast way?', 'Kenapa Rina tidak mengirim yang cepat?'), options: [say(['不', '能', '寄', '快', '的'], 'The post office doesn\'t offer it', 'Kantor pos tidak melayani'),
+          say(['妈妈', '不', '着急', '，', '快', '的', '费用', '高'], 'Her mum isn\'t in a hurry and fast costs more', 'Ibunya tidak buru-buru dan yang cepat mahal'),
+          say(['她', '没有', '带', '钱'], 'She didn\'t bring money', 'Dia tidak bawa uang'),
+          say(['茶', '不', '能', '寄'], 'Tea can\'t be posted', 'Teh tidak boleh dikirim')], answer: 1 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U21_TALK, question: { prompt: say(['丽娜', '下午', '两', '点', '要', '做', '什么', '？'], 'What does Rina have to do at two?', 'Apa yang harus Rina lakukan jam dua?'), options: [say(['去', '银行', '办事'], 'Go to the bank', 'Ke bank'),
+          say(['去', '寄', '东西'], 'Go to the post office', 'Ke kantor pos'),
+          say(['给', '妈妈', '打电话'], 'Phone her mum', 'Menelepon ibu'),
+          say(['在', '家', '等', '师傅', '检查', '空调'], 'Wait at home for the repairman', 'Menunggu tukang di rumah')], answer: 3 }, part: { index: 2, of: 2 } },
+        { kind: K.Order, items: [say(['丽娜', '在', '银行', '排队', '，', '办理', '了', '银行卡', '。'], 'Rina queued at the bank and got a bank card.', 'Rina mengantre di bank dan membuat kartu bank.'),
+          say(['她', '给', '妈妈', '寄', '了', '一些', '中国', '茶', '。'], 'She sent her mum some Chinese tea.', 'Dia mengirim teh Tiongkok untuk ibunya.'),
+          say(['中午', '她', '接', '到', '了', '师傅', '要', '上门', '的', '通知', '。'], 'At noon she got a notice that the repairman was coming.', 'Siang dia menerima kabar tukang akan datang.'),
+          say(['师傅', '下午', '来', '检查', '了', '空调', '。'], 'The repairman came in the afternoon to check the air conditioner.', 'Sore tukang datang memeriksa AC.'),
+          say(['晚上', '她', '给', '妈妈', '回信', '。'], 'In the evening she wrote back to her mum.', 'Malamnya dia membalas surat ibunya.')], hint: { en: 'Put Rina\'s Saturday in order.', id: 'Urutkan hari Sabtu Rina.' } },
+        { kind: K.Compose, word: '麻烦', model: say(['麻烦', '你', '帮', '我', '寄', '一下', '这个', '东西', '。'], 'Could you please post this for me?', 'Tolong kirimkan barang ini untukku.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Write about a day when you had many errands to run: where did you go, what did you do, and how did it go? Write at least 80 characters.', id: 'Tulis tentang hari ketika kamu punya banyak urusan: ke mana saja, apa yang kamu lakukan, dan bagaimana hasilnya? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['排队', '费用', '算'], checklist: [{ en: 'I said where I went, in order (先……，然后……).', id: 'Aku menyebutkan ke mana saja, berurutan (先……，然后……).' }, { en: 'I said what I did at each place.', id: 'Aku menyebutkan apa yang kulakukan di setiap tempat.' }, { en: 'I said how I felt at the end of the day.', id: 'Aku menyebutkan perasaanku di akhir hari.' }], model: [say(['上', '个', '星期', '一', '，', '我', '有', '很', '多', '事情', '要', '办', '。'], 'Last Monday I had a lot of errands to run.', 'Senin lalu aku punya banyak urusan.'),
+          say(['我', '先', '去', '银行', '存', '钱', '，', '银行', '里', '人', '很', '多', '，', '我', '排队', '排', '了', '二', '十', '分钟', '。'], 'First I went to the bank to deposit money. It was crowded, and I queued for twenty minutes.', 'Pertama aku ke bank menabung. Banknya ramai, aku mengantre dua puluh menit.'),
+          say(['然后', '我', '去', '学校', '办理', '一', '个', '证明', '，', '老师', '让', '我', '写', '了', '两', '张', '表格', '。'], 'Then I went to the school to get a certificate, and the teacher had me fill in two forms.', 'Lalu aku ke sekolah mengurus surat keterangan, guru memintaku mengisi dua formulir.'),
+          say(['下午', '我', '去', '寄', '书', '，', '寄', '书', '的', '费用', '不', '高', '。'], 'In the afternoon I posted some books; it didn\'t cost much.', 'Sore aku mengirim buku, biayanya tidak mahal.'),
+          say(['晚上', '我', '算', '一', '算', '，', '一', '天', '办', '了', '三', '件', '事', '，', '虽然', '很', '累', '，', '但是', '我', '很', '满意', '。'], 'In the evening I counted up: three errands in one day. I was tired, but pleased.', 'Malamnya kuhitung: tiga urusan dalam sehari. Meski lelah, aku puas.')] },
       ],
     },
     {
