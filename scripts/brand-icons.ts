@@ -9,7 +9,7 @@
  */
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { BRAND_COLORS, ICON_RADIUS, iconTransform, LINE_WIDTH, markParts } from '../src/brand/mark';
+import { BRAND_COLORS, ICON_RADIUS, iconTransform, markParts } from '../src/brand/mark';
 
 /** IconShape is how the icon's background is cut: a rounded square, a full square, or none. */
 type IconShape = 'rounded' | 'square' | 'none';
@@ -22,17 +22,24 @@ const svg = (s: IconSpec): string => {
   const inset = s.inset ?? 1;
   // A maskable web icon may be cropped to a circle, so its mark shrinks around the centre.
   const shrink = `translate(${50 - 50 * inset} ${50 - 50 * inset}) scale(${inset})`;
+  // With no background to fill the station box, a mask keeps the branch lines out of it instead.
+  const hollow = s.shape === 'none';
+  const box = markParts(true).find((p) => p.kind === 'station');
+  const hole =
+    hollow && box?.kind === 'station'
+      ? `<mask id="h" maskUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200"><rect x="-50" y="-50" width="200" height="200" fill="#fff"/><rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="${box.r}" fill="#000"/></mask>`
+      : '';
   const lines = markParts(true)
     .map((p) =>
       p.kind === 'line'
-        ? `<path d="${p.d}" fill="none" stroke="${s.mono ? '#fff' : BRAND_COLORS.lines[p.color]}" stroke-width="${LINE_WIDTH}" stroke-linecap="round" stroke-linejoin="round"/>`
-        : `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${p.r}" fill="${BRAND_COLORS.station}"/>`,
+        ? `<path ${hollow && p.color > 0 ? 'mask="url(#h)" ' : ''}d="${p.d}" fill="none" stroke="${s.mono ? '#fff' : BRAND_COLORS.lines[p.color]}" stroke-width="${p.width}" stroke-linecap="round" stroke-linejoin="round"/>`
+        : `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${p.r}" fill="${hollow ? 'none' : BRAND_COLORS.night}" stroke="${BRAND_COLORS.station}" stroke-width="${p.width}"/>`,
     )
     .join('');
   const bg =
     s.shape === 'none' ? '' : `<rect width="100" height="100" ${s.shape === 'rounded' ? `rx="${ICON_RADIUS}"` : ''} fill="${BRAND_COLORS.night}"/>`;
   const clip = s.shape === 'none' ? '' : `<clipPath id="c"><rect width="100" height="100" ${s.shape === 'rounded' ? `rx="${ICON_RADIUS}"` : ''}/></clipPath>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${s.size}" height="${s.size}"><defs>${clip}<clipPath id="m"><rect width="100" height="100"/></clipPath></defs>${bg}<g clip-path="url(#${clip ? 'c' : 'm'})"><g transform="${shrink}"><g transform="translate(${at.x} ${at.y}) scale(${at.scale})">${lines}</g></g></g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${s.size}" height="${s.size}"><defs>${clip}${hole}<clipPath id="m"><rect width="100" height="100"/></clipPath></defs>${bg}<g clip-path="url(#${clip ? 'c' : 'm'})"><g transform="${shrink}"><g transform="translate(${at.x} ${at.y}) scale(${at.scale})">${lines}</g></g></g></svg>`;
 };
 
 const SPECS: readonly IconSpec[] = [

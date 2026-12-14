@@ -1,4 +1,4 @@
-import { BRAND_COLORS, ICON_RADIUS, iconTransform, LINE_WIDTH, markParts } from '../brand/mark';
+import { BRAND_COLORS, ICON_RADIUS, iconTransform, markParts } from '../brand/mark';
 import { LINES } from '../content/lines';
 import type { Locale } from '../content/types';
 import { SHARE_URL } from '../share.shared';
@@ -146,7 +146,7 @@ function studyTime(locale: Locale, minutes: number): string {
   return st(locale, 'hoursShort', { n: Math.round(minutes / 60) });
 }
 
-/** mark draws the brand icon, the interchange of the four lines on a dark rounded square. */
+/** mark draws the brand icon, the 中-shaped interchange on a dark rounded square. */
 function mark(pen: Pen, x: number, y: number, size: number) {
   const { ctx } = pen;
   const unit = size / 100;
@@ -164,16 +164,18 @@ function mark(pen: Pen, x: number, y: number, size: number) {
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   for (const p of markParts(true)) {
+    ctx.lineWidth = p.width;
     if (p.kind === 'line') {
       ctx.strokeStyle = BRAND_COLORS.lines[p.color];
-      ctx.lineWidth = LINE_WIDTH;
       ctx.stroke(new Path2D(p.d));
       continue;
     }
-    ctx.fillStyle = BRAND_COLORS.station;
     ctx.beginPath();
     ctx.roundRect(p.x, p.y, p.w, p.h, p.r);
+    ctx.fillStyle = BRAND_COLORS.night;
     ctx.fill();
+    ctx.strokeStyle = BRAND_COLORS.station;
+    ctx.stroke();
   }
   ctx.restore();
   // A faint rim keeps the dark square visible on the dark route cards.

@@ -6,13 +6,13 @@ import { Text } from '../components/Text';
 import { Locale } from '../content/types';
 import { t } from '../i18n';
 import { UI } from '../theme';
-import { BRAND_COLORS, ICON_RADIUS, iconTransform, LINE_WIDTH, MARK_VIEWBOX, markParts } from './mark';
+import { BRAND_COLORS, ICON_RADIUS, iconTransform, MARK_VIEWBOX, markParts } from './mark';
 
 /** BRAND_NAME is the wordmark. It is the English app name in every language, like any brand. */
 export const BRAND_NAME = t(Locale.En, 'appName');
 
 /**
- * BrandIcon is the app icon: the interchange mark on a dark rounded square. It keeps its own
+ * BrandIcon is the app icon: the 中-shaped interchange on a dark rounded square. It keeps its own
  * colours in every theme, the same as the icon on the phone's home screen.
  */
 export function BrandIcon(props: { size: number }) {
@@ -30,9 +30,9 @@ export function BrandIcon(props: { size: number }) {
         <G transform={`translate(${at.x} ${at.y}) scale(${at.scale})`}>
           {markParts(true).map((p, i) =>
             p.kind === 'line' ? (
-              <Path key={i} d={p.d} fill="none" stroke={BRAND_COLORS.lines[p.color]} strokeWidth={LINE_WIDTH} strokeLinecap="round" strokeLinejoin="round" />
+              <Path key={i} d={p.d} fill="none" stroke={BRAND_COLORS.lines[p.color]} strokeWidth={p.width} strokeLinecap="round" strokeLinejoin="round" />
             ) : (
-              <Rect key={i} x={p.x} y={p.y} width={p.w} height={p.h} rx={p.r} fill={BRAND_COLORS.station} />
+              <Rect key={i} x={p.x} y={p.y} width={p.w} height={p.h} rx={p.r} fill={BRAND_COLORS.night} stroke={BRAND_COLORS.station} strokeWidth={p.width} />
             ),
           )}
         </G>
@@ -53,15 +53,15 @@ export function BrandSignature() {
   const { x, y, w, h } = MARK_VIEWBOX;
   return (
     <View style={styles.signature}>
-      <Svg width={(14 * w) / h} height={14} viewBox={`${x} ${y} ${w} ${h}`}>
+      <Svg width={(16 * w) / h} height={16} viewBox={`${x} ${y} ${w} ${h}`}>
         {markParts(false).map((p, i) =>
           p.kind === 'line' ? (
             <G key={i}>
-              <Path d={p.d} fill="none" stroke={ui.bg} strokeWidth={LINE_WIDTH + 3.5} strokeLinecap="round" />
-              <Path d={p.d} fill="none" stroke={ui.muted} strokeWidth={LINE_WIDTH} strokeLinecap="round" strokeLinejoin="round" />
+              <Path d={p.d} fill="none" stroke={ui.bg} strokeWidth={p.width + 3.5} strokeLinecap="round" />
+              <Path d={p.d} fill="none" stroke={ui.muted} strokeWidth={p.width} strokeLinecap="round" strokeLinejoin="round" />
             </G>
           ) : (
-            <Rect key={i} x={p.x + 2} y={p.y + 2} width={p.w - 4} height={p.h - 4} rx={p.r - 2} fill={ui.bg} stroke={ui.muted} strokeWidth={4} />
+            <Rect key={i} x={p.x} y={p.y} width={p.w} height={p.h} rx={p.r} fill={ui.bg} stroke={ui.muted} strokeWidth={p.width} />
           ),
         )}
       </Svg>
@@ -72,7 +72,7 @@ export function BrandSignature() {
 
 /**
  * BrandGlyph is the mark in colour without its dark square, for small buttons on light or dark
- * screens (the line map button): the station takes the theme's ink outline and surface fill.
+ * screens (the line map button): the station box takes the theme's ink outline and surface fill.
  */
 export function BrandGlyph(props: { size: number }) {
   const ui = useUiPalette();
@@ -81,9 +81,9 @@ export function BrandGlyph(props: { size: number }) {
     <Svg width={(props.size * w) / h} height={props.size} viewBox={`${x} ${y} ${w} ${h}`}>
       {markParts(false).map((p, i) =>
         p.kind === 'line' ? (
-          <Path key={i} d={p.d} fill="none" stroke={BRAND_COLORS.lines[p.color]} strokeWidth={LINE_WIDTH + 1.5} strokeLinecap="round" strokeLinejoin="round" />
+          <Path key={i} d={p.d} fill="none" stroke={BRAND_COLORS.lines[p.color]} strokeWidth={p.width + 1.5} strokeLinecap="round" strokeLinejoin="round" />
         ) : (
-          <Rect key={i} x={p.x + 2} y={p.y + 2} width={p.w - 4} height={p.h - 4} rx={p.r - 2} fill={ui.surface} stroke={ui.ink} strokeWidth={5} />
+          <Rect key={i} x={p.x} y={p.y} width={p.w} height={p.h} rx={p.r} fill={ui.surface} stroke={ui.ink} strokeWidth={p.width + 1} />
         ),
       )}
     </Svg>
