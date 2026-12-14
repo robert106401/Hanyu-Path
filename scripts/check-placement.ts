@@ -6,7 +6,8 @@
 import assert from 'node:assert/strict';
 import { COURSE } from '../src/content/course';
 import { firstStageOfLevel, STAGES } from '../src/content/stages';
-import { currentLesson, currentStageIndex, LessonState, lessonState, levelPassed, unitsBeforeStage, unitsToSkip } from '../src/state/course';
+import { buildReview, reviewWord } from '../src/state/srs';
+import { wordsToConfirm, currentLesson, currentStageIndex, LessonState, lessonState, levelPassed, unitsBeforeStage, unitsToSkip } from '../src/state/course';
 import {
   jumpPartial,
   jumpQuestionCount,
@@ -86,5 +87,16 @@ const answers: TestAnswer[] = qs.map((question) => ({ question, correct: questio
 assert.equal(jumpPartial(answers), 1);
 assert.equal(jumpPartial(qs.map((question) => ({ question, correct: false }))), null);
 assert.ok(knownWords(answers).length > 0);
+
+// Words of skipped units wait to be confirmed: daily review adds up to ten after due words.
+const toConfirm = wordsToConfirm({ ...placed, deck: {} });
+assert.ok(toConfirm.length > 400);
+const review = buildReview({}, new Date(), toConfirm);
+assert.equal(review.length, 10);
+const now = new Date();
+const knownDeck = reviewWord({}, toConfirm[0], true, now);
+const missedDeck = reviewWord({}, toConfirm[0], false, now);
+assert.ok(new Date(knownDeck[toConfirm[0]].due) > new Date(missedDeck[toConfirm[0]].due));
+assert.equal(wordsToConfirm({ ...placed, deck: knownDeck }).length, toConfirm.length - 1);
 
 console.log(`placement checks passed · ${STAGES.length} stages`);

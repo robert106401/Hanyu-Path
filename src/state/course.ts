@@ -1,6 +1,7 @@
 import { COURSE } from '../content/course';
 import { STAGES } from '../content/stages';
 import type { HskLevel, Lesson, Unit } from '../content/types';
+import { getWord, type WordId } from '../content/words';
 import type { Progress } from './progress';
 
 /**
@@ -66,4 +67,17 @@ export function unitsToSkip(p: CourseProgress, targetStage: number): Unit[] {
 export function unitsBeforeStage(stage: number): Unit[] {
   const stop = STAGES[stage]?.units[0];
   return COURSE.slice(0, stop ? COURSE.indexOf(stop) : COURSE.length);
+}
+
+/**
+ * wordsToConfirm lists, in course order, the words of tested-out units the learner has not shown
+ * they know yet: not in review, and not taught by a lesson they have since finished.
+ */
+export function wordsToConfirm(p: Pick<Progress, 'completed' | 'skipped' | 'deck'>): WordId[] {
+  const words = COURSE.filter((u) => p.skipped.includes(u.id))
+    .flatMap((u) => u.lessons)
+    .filter((l) => !p.completed.includes(l.id))
+    .flatMap((l) => l.teaches)
+    .filter((w) => !getWord(w).proper && !(w in p.deck));
+  return [...new Set(words)];
 }

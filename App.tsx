@@ -18,7 +18,7 @@ import { SessionMode, SessionScreen, type SessionResult } from './src/screens/Se
 import { WordsScreen } from './src/screens/WordsScreen';
 import { OnboardingFlow } from './src/screens/onboarding/OnboardingFlow';
 import { TestScreen, type SkipChoice } from './src/screens/placement/TestScreen';
-import { unitsToSkip } from './src/state/course';
+import { unitsToSkip, wordsToConfirm } from './src/state/course';
 import type { TestSpec } from './src/state/testRun';
 import {
   loadProgress,
@@ -253,7 +253,7 @@ function Main() {
             line={progress.line}
             deck={progress.deck}
             locale={progress.locale}
-            onReview={() => setRoute({ screen: 'srs', items: buildReview(progress.deck, new Date()), attempt: Date.now() })}
+            onReview={() => setRoute({ screen: 'srs', items: buildReview(progress.deck, new Date(), wordsToConfirm(progress)), attempt: Date.now() })}
           />
         )}
         {tab === Tab.Mistakes && (
