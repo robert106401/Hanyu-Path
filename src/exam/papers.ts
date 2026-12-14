@@ -8,6 +8,7 @@ import { HSK3_SET1 } from './papers/hsk3-set1';
 import { HSK3_SET2 } from './papers/hsk3-set2';
 import { HSK4_SET1 } from './papers/hsk4-set1';
 import { HSK4_SET2 } from './papers/hsk4-set2';
+import { HSK5_SET1 } from './papers/hsk5-set1';
 import type { ExamLevel, ExamPaper } from './types';
 
 /** EXAM_PAPERS lists every mock paper; `npm run check:exams` holds each to the official structure. */
@@ -22,6 +23,7 @@ export const EXAM_PAPERS: readonly ExamPaper[] = [
   HSK3_SET2,
   HSK4_SET1,
   HSK4_SET2,
+  HSK5_SET1,
 ];
 
 /** papersOf lists one level's mock papers in set order. */
