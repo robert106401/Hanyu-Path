@@ -5,9 +5,19 @@ import { COLORS, FONT } from '../theme';
 import { HSK1_CORE_SCENES } from './scenes/hsk1-core';
 import { TRACK_SCENES } from './scenes/tracks';
 import { LIFE_SCENES } from './scenes/life';
+import { LIFE_EAT_SCENES } from './scenes/life-eat';
+import { LIFE_GO_SCENES } from './scenes/life-go';
+import { LIFE_SHOP_SCENES } from './scenes/life-shop';
+import { LIFE_FRIENDS_SCENES } from './scenes/life-friends';
+import { LIFE_STAY_SCENES } from './scenes/life-stay';
+import { LIFE_CARE_SCENES } from './scenes/life-care';
 import { WORK_SCENES } from './scenes/work';
 import { WORK_2F_SCENES } from './scenes/work-2f';
 import { WORK_3F_SCENES } from './scenes/work-3f';
+import { WORK_A_SCENES } from './scenes/work-a';
+import { WORK_B_SCENES } from './scenes/work-b';
+import { WORK_C_SCENES } from './scenes/work-c';
+import { WORK_D_SCENES } from './scenes/work-d';
 import { STUDY_SCENES } from './scenes/study';
 import { HSK1_U6_SCENES } from './scenes/hsk1-u6';
 import { HSK1_U7_SCENES } from './scenes/hsk1-u7';
@@ -187,9 +197,19 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...HSK4_U32_SCENES,
   ...TRACK_SCENES,
   ...LIFE_SCENES,
+  ...LIFE_EAT_SCENES,
+  ...LIFE_GO_SCENES,
+  ...LIFE_SHOP_SCENES,
+  ...LIFE_FRIENDS_SCENES,
+  ...LIFE_STAY_SCENES,
+  ...LIFE_CARE_SCENES,
   ...WORK_SCENES,
   ...WORK_2F_SCENES,
   ...WORK_3F_SCENES,
+  ...WORK_A_SCENES,
+  ...WORK_B_SCENES,
+  ...WORK_C_SCENES,
+  ...WORK_D_SCENES,
   ...STUDY_SCENES,
 };
 

@@ -80,7 +80,7 @@ export function SpeakExercise(props: Props) {
           <View style={styles.row}>
             <SpeakButton text={target} size={38} />
             <View style={styles.flexShrink}>
-              <HanziLine hanzi={target} pinyin={sentencePinyin(props.sentence)} size={24} />
+              <HanziLine hanzi={target} pinyin={sentencePinyin(props.sentence)} size={24} sentence={props.sentence} />
               <Text style={styles.gloss}>{props.sentence.gloss[locale]}</Text>
             </View>
           </View>

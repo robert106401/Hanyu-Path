@@ -9,7 +9,7 @@ import { COLORS, UI, FONT, ThemeStyle } from '../theme';
 import { PinyinMode, useReading } from './readingMode';
 import { Text } from './Text';
 import { SCENE_INK } from './SceneWordTag';
-import { getWord, isWordId } from '../content/words';
+import { getWord, isWordId, type WordId } from '../content/words';
 
 /** ButtonTone selects the colour scheme of a Button. */
 export const ButtonTone = { Primary: 'primary', Good: 'good', Bad: 'bad', Quiet: 'quiet', Reward: 'reward' } as const;
@@ -171,11 +171,69 @@ export function SceneHanzi(props: { sentence: Sentence }) {
   });
 }
 
-/** HanziLine shows hanzi with pinyin above; used inside bubbles and cards. Given the sentence, it marks scene words. */
-export function HanziLine(props: { hanzi: string; pinyin: string; size?: number; sentence?: Sentence }) {
+/**
+ * RubyLine sets each word's pinyin right above that word, joined within the word as the national
+ * orthography rules write it, so pinyin and hanzi stay together however the line wraps.
+ * Punctuation rides on the word before it so a line never starts with a comma.
+ */
+export function RubyLine(props: {
+  sentence: Sentence;
+  size: number;
+  color?: string;
+  pinyinColor?: string;
+  weight?: '700' | '800';
+  /** focus is a word to pick out in gold, such as the word a new-word card teaches. */
+  focus?: WordId;
+  /** onlyFocusPinyin leaves the other words bare, for levels that hide pinyin. */
+  onlyFocusPinyin?: boolean;
+}) {
+  const cells: { pinyin: string; hanzi: ReactNode[]; focus: boolean }[] = [];
+  props.sentence.tokens.forEach((t, i) => {
+    const w = isWordId(t) ? getWord(t) : null;
+    const focus = t === props.focus;
+    const pinyin = w && (focus || !props.onlyFocusPinyin) ? w.pinyin : '';
+    const hanzi = w?.scene && !focus ? (
+      <Text key={i} style={styles.sceneWord}>
+        {w.hanzi}
+      </Text>
+    ) : (
+      (w?.hanzi ?? t)
+    );
+    const last = cells[cells.length - 1];
+    if (!w && last) last.hanzi.push(hanzi);
+    else cells.push({ pinyin, hanzi: [hanzi], focus });
+  });
+  const hanziStyle = [
+    styles.hanzi,
+    { fontSize: props.size, lineHeight: props.size * 1.3 },
+    props.color ? { color: props.color } : null,
+    props.weight ? { fontWeight: props.weight } : null,
+  ];
+  return (
+    <View style={styles.ruby}>
+      {cells.map((c, i) => (
+        <View key={i} style={styles.rubyCell}>
+          <Text style={[styles.rubyPinyin, props.pinyinColor ? { color: props.pinyinColor } : null, c.focus && styles.focus]}>
+            {c.pinyin || ' '}
+          </Text>
+          <Text style={[hanziStyle, c.focus && styles.focus]}>{c.hanzi}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** HanziLine shows hanzi with pinyin above, word by word when given the sentence; tap levels hide the pinyin until tapped. */
+export function HanziLine(props: { hanzi: string; pinyin: string; size?: number; sentence?: Sentence; focus?: WordId }) {
   const size = props.size ?? 26;
   const hidden = useReading().pinyin === PinyinMode.Tap;
   const [revealed, setRevealed] = useState(false);
+  if (props.sentence && (!hidden || revealed || props.focus))
+    return (
+      <Pressable disabled={!hidden} onPress={() => setRevealed(!revealed)} accessibilityLabel={props.pinyin}>
+        <RubyLine sentence={props.sentence} size={size} focus={props.focus} onlyFocusPinyin={hidden && !revealed} />
+      </Pressable>
+    );
   return (
     <Pressable disabled={!hidden} onPress={() => setRevealed(!revealed)} accessibilityLabel={props.pinyin}>
       {(!hidden || revealed) && <Text style={styles.pinyin}>{props.pinyin}</Text>}
@@ -187,13 +245,13 @@ export function HanziLine(props: { hanzi: string; pinyin: string; size?: number;
 }
 
 /** SentenceView shows a sentence with pinyin, an optional translation, and a play button. */
-export function SentenceView(props: { sentence: Sentence; locale?: Locale; size?: number }) {
+export function SentenceView(props: { sentence: Sentence; locale?: Locale; size?: number; focus?: WordId }) {
   const text = sentenceText(props.sentence);
   return (
     <View style={styles.sentence}>
       <SpeakButton text={text} size={40} />
       <View style={styles.flexShrink}>
-        <HanziLine hanzi={text} pinyin={sentencePinyin(props.sentence)} size={props.size ?? 22} sentence={props.sentence} />
+        <HanziLine hanzi={text} pinyin={sentencePinyin(props.sentence)} size={props.size ?? 22} sentence={props.sentence} focus={props.focus} />
         {props.locale && <Text style={styles.gloss}>{props.sentence.gloss[props.locale]}</Text>}
       </View>
     </View>
@@ -233,11 +291,11 @@ export function Title(props: { children: ReactNode }) {
   return <Text style={styles.title}>{props.children}</Text>;
 }
 
-/** Chip shows small metadata such as an HSK level tag. */
-export function Chip(props: { label: string; bg?: string; ink?: string }) {
+/** Chip shows small metadata such as an HSK level tag; large is for a card's headline tags. */
+export function Chip(props: { label: string; bg?: string; ink?: string; large?: boolean }) {
   return (
-    <View style={[styles.chip, { backgroundColor: props.bg ?? UI.goldSoft }]}>
-      <Text style={[styles.chipText, { color: props.ink ?? COLORS.goldEdge }]}>{props.label}</Text>
+    <View style={[styles.chip, props.large && styles.chipLarge, { backgroundColor: props.bg ?? UI.goldSoft }]}>
+      <Text style={[styles.chipText, props.large && styles.chipTextLarge, { color: props.ink ?? COLORS.goldEdge }]}>{props.label}</Text>
     </View>
   );
 }
@@ -297,6 +355,10 @@ const styles = StyleSheet.create({
   sentence: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   flexShrink: { flexShrink: 1 },
   pinyin: { color: UI.muted, fontSize: 15, fontWeight: '700' },
+  ruby: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', columnGap: 3 },
+  rubyCell: { alignItems: 'center' },
+  focus: { color: UI.goldInk, fontWeight: '900' },
+  rubyPinyin: { color: UI.muted, fontSize: 13, fontWeight: '700', lineHeight: 17 },
   hanzi: { fontFamily: FONT.hanzi, fontWeight: '700', color: UI.ink },
   gloss: { color: UI.muted, fontSize: 15, marginTop: 2 },
   bubbleRow: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
@@ -327,6 +389,8 @@ const styles = StyleSheet.create({
   title: { fontSize: 22, lineHeight: 30, fontWeight: '900', marginBottom: 16 },
   chip: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, alignSelf: 'flex-start' },
   chipText: { fontSize: 12, fontWeight: '900', letterSpacing: 0.5, textTransform: 'uppercase' },
+  chipLarge: { paddingHorizontal: 14, paddingVertical: 6 },
+  chipTextLarge: { fontSize: 15 },
   coin: {
     backgroundColor: COLORS.gold,
     borderWidth: 2,

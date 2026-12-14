@@ -35,6 +35,7 @@ const isWordId = (token: string): token is WordId => token in WORDS;
 function checkLine(paper: ExamPaper, where: string, line: Line) {
   checkShapes(paper, where, line);
   const tokens = tokensOf(line);
+  checkHidden(paper, where, tokens);
   tokens.forEach((token, i) => {
     if (token === BLANK || token === TURN || (PUNCT as readonly string[]).includes(token)) return;
     const id = wordOfToken(token);
@@ -57,25 +58,60 @@ function checkLine(paper: ExamPaper, where: string, line: Line) {
   });
 }
 
+/** HIDDEN_LEVELS maps every listed syllabus word of two or more characters to its level, for checkHidden. */
+const HIDDEN_LEVELS = new Map(
+  Object.entries((JSON.parse(readFileSync('data/hsk-levels-2025.json', 'utf8')) as { levels: Record<string, number> }).levels).filter(([w]) => w.length > 1),
+);
+
+/**
+ * checkHidden catches a word above the level that segmentation split into lower-level pieces
+ * (当初 → 当 + 初, 吵架 → 吵 + 架): any run of whole tokens that spells a listed word above the
+ * paper's level fails. Only runs that start and end on token boundaries count, so 学生 inside
+ * 大学生 is not mistaken for anything.
+ */
+function checkHidden(paper: ExamPaper, where: string, tokens: readonly string[]) {
+  const hanzi = tokens.map((t) => {
+    const id = wordOfToken(t);
+    return isWordId(id) && !getWord(id).proper ? getWord(id).hanzi : null;
+  });
+  for (let i = 0; i < hanzi.length; i++) {
+    let joined = hanzi[i];
+    for (let j = i + 1; j < hanzi.length && j < i + 4 && joined !== null; j++) {
+      const next = hanzi[j];
+      if (next === null) break;
+      joined += next;
+      const level = HIDDEN_LEVELS.get(joined);
+      if (level !== undefined && level > paper.level && !ALLOWED_SPLITS.has(joined))
+        fail(where, `${tokens.slice(i, j + 1).join(' ')} spells ${joined}, an HSK ${level} word`);
+    }
+  }
+}
+
+/**
+ * ALLOWED_SPLITS are higher-level words whose pieces also make an ordinary low-level phrase:
+ * 一个人 (个人), 才+能 (才能), 学+会 resultative (学会), 得_get+了 (得了 第一名), 一道 题 (道 as measure word).
+ */
+const ALLOWED_SPLITS = new Set<string>(['个人', '才能', '学会', '得了', '一道']);
+
 /** ABOVE_LEVEL lists grammar shapes above a level that can be built from its words, by the highest level they are allowed at. */
 const ABOVE_LEVEL: [number, string, RegExp][] = [
   [3, '四级 300 把+宾语+动词+了 (bare)', /把[^，。？！]{1,4}[^，。？！]了[。！？]/],
   [4, '五级 382 动词+不得', /(去|吃|说|碰|动|看)不得/],
   [4, '五级 383/364 不得了', /不得了/],
   [4, '五级 409 再……也……', /再(忙|累|贵|难|远|晚|冷|热|好|多|大|小)也/],
-  [4, '五级 428 啦、嘛', /啦|嘛/],
-  [4, '五级 434/435 算了、得了', /算了|(?<![吃记觉懂认])得了[。！，]/],
-  [4, '五级 432 好不容易', /好不容易/],
   [4, '五级 385 动词/形容词+得+动词短语', /得(跳|哭|笑|走不|睡不|说不出|吃不下|不知道)/],
   [4, '五级 389 动词+有+宾语', /(写|挂|刻|印|贴)有/],
   [4, '五级 390 把+宾语+一+动词', /把[^，。？！]{1,4}一(关|拉|推|放|拍|扔)[，。！]/],
   [4, '五级 394 被/叫/让+宾语+给+动词', /[被叫让][^，。？！]{1,4}给(弄|拿|吃|喝|用|搬|打|偷|借)/],
   [4, '五级 408 不……不……', /不\S不(知道|行|安全|明白)/],
-  [4, '七-九级 525 得要命/要死', /得要命|得要死/],
-  [4, '七-九级 526 X都不/没X', /(\S)都[不没]\1/],
-  [4, '七-九级 530 别提多……了', /别提/],
-  [4, '七-九级 573/575 别说……都、更不用说', /别说[^话]|更不用说/],
-  [4, '七-九级 547 罢了、而已', /罢了|而已/],
+  [5, '六级 428 啦、嘛', /啦|嘛/],
+  [5, '六级 434/435 算了、得了', /算了|(?<![吃记觉懂认不])得了[。！，]/],
+  [5, '六级 432 好不容易', /好不容易/],
+  [6, '七-九级 525 得要命/要死', /得要命|得要死/],
+  [6, '七-九级 526 X都不/没X', /(\S)都[不没]\1/],
+  [6, '七-九级 530 别提多……了', /别提/],
+  [6, '七-九级 573/575 别说……都、更不用说', /别说[^话]|更不用说/],
+  [6, '七-九级 547 罢了、而已', /罢了|而已/],
 ];
 
 /** checkShapes flags above-level grammar shapes in a line's text. */
@@ -113,8 +149,20 @@ function checkAsk(paper: ExamPaper, where: string, ask: Ask, count: number) {
   ask.options.forEach((o) => checkLine(paper, where, o));
 }
 
-/** ESSAY_CHARS is the least essay length the sample asks for (四级 70 题：不少于 80 字). */
-const ESSAY_CHARS: Record<number, number> = { 4: 80 };
+/**
+ * ESSAY_CHARS is the least length of each essay the sample asks for, in paper order:
+ * 四级 70 题不少于 80 字；五级看图写故事 100 字、命题作文 200 字；六级应用文 150 字、议论文 300 字.
+ */
+const ESSAY_CHARS: Record<number, readonly number[]> = { 4: [80], 5: [100, 200], 6: [150, 300] };
+
+/** STORY_PICTURES is how many pictures a 五级 picture story shows (写作第一部分：根据下面四张图). */
+const STORY_PICTURES = 4;
+
+/** essayIndex counts the essays printed before a part, so each essay is held to its own length. */
+function essayIndex(paper: ExamPaper, part: Part): number {
+  const parts = paper.sections.flatMap((s) => s.parts);
+  return parts.slice(0, parts.indexOf(part)).reduce((n, p) => n + (p.kind === PartKind.WriteEssay ? p.items.length : 0), 0);
+}
 
 /** checkPicture requires a drawing for every picture option. */
 function checkPicture(where: string, word: WordId) {
@@ -185,19 +233,44 @@ function checkPart(paper: ExamPaper, where: string, part: Part, spec: PartSpec) 
         checkLine(paper, where, text.body);
         text.options.forEach((o) => checkLine(paper, where, o));
         const gaps = tokensOf(text.body).filter((t) => t === BLANK).length;
-        if (gaps !== text.options.length || gaps !== text.answers.length)
-          fail(where, `${gaps} gaps, ${text.options.length} options, ${text.answers.length} answers: the sample gives one option per gap`);
-        if ([...text.answers].sort().join() !== text.options.map((_, i) => i).join()) fail(where, `answers ${text.answers.join(',')} must use every option once`);
+        const spare = spec.distractors ?? 0;
+        if (gaps + spare !== text.options.length || gaps !== text.answers.length)
+          fail(where, `${gaps} gaps, ${text.options.length} options, ${text.answers.length} answers: the sample gives one option per gap plus ${spare} left over`);
+        if (new Set(text.answers).size !== text.answers.length || text.answers.some((a) => a < 0 || a >= text.options.length))
+          fail(where, `answers ${text.answers.join(',')} must each use a different option`);
+      }
+      return;
+    case PartKind.ClozePick:
+      for (const text of part.items) {
+        checkLine(paper, where, text.body);
+        const gaps = tokensOf(text.body).filter((t) => t === BLANK).length;
+        if (gaps !== text.gaps.length) fail(where, `${gaps} gaps in the text, ${text.gaps.length} gap questions`);
+        for (const gap of text.gaps) {
+          checkPick(where, gap.options, gap.answer, n);
+          gap.options.forEach((o) => checkLine(paper, where, o));
+        }
+      }
+      return;
+    case PartKind.Order:
+      for (const story of part.items) {
+        story.paragraphs.forEach((p) => checkLine(paper, where, p));
+        if (story.paragraphs.length !== story.order.length) fail(where, `${story.paragraphs.length} paragraphs, ${story.order.length} positions`);
+        if ([...story.order].sort().join() !== story.paragraphs.map((_, i) => i).join()) fail(where, `order ${letters(story.order)} must use every paragraph once`);
       }
       return;
     case PartKind.WriteEssay:
-      for (const essay of part.items) {
+      part.items.forEach((essay, i) => {
         checkLine(paper, where, essay.topic);
         checkLine(paper, where, essay.reference);
-        if (essay.minChars !== ESSAY_CHARS[paper.level]) fail(where, `essay asks for ${essay.minChars} characters, official is ${ESSAY_CHARS[paper.level]}`);
+        const wanted = ESSAY_CHARS[paper.level]?.[essayIndex(paper, part) + i];
+        if (essay.minChars !== wanted) fail(where, `essay asks for ${essay.minChars} characters, official is ${wanted}`);
         const length = hanziCount(textOf(essay.reference));
         if (length < essay.minChars) fail(where, `reference essay has ${length} characters, fewer than ${essay.minChars}`);
-      }
+        const story = paper.level === 5 && essay.minChars === ESSAY_CHARS[5][0];
+        if (story !== Boolean(essay.pictures)) fail(where, story ? `the picture story needs ${STORY_PICTURES} pictures` : 'only the 五级 picture story shows pictures');
+        if (essay.pictures && essay.pictures.length !== STORY_PICTURES) fail(where, `${essay.pictures.length} pictures, official shows ${STORY_PICTURES}`);
+        essay.pictures?.forEach((w) => checkPicture(where, w));
+      });
       return;
     case PartKind.ListenMatch:
       for (const b of part.boards) {
@@ -257,7 +330,7 @@ function checkExamples(where: string, part: Part, spec: PartSpec) {
   const later = 'later' in part ? part.later : undefined;
   if (later?.before !== spec.laterExample) fail(where, `second 示例 before item ${later?.before}, official is before ${spec.laterExample}`);
   if (spec.passages && 'items' in part) {
-    const shape = part.items.map((p) => ('asks' in p ? p.asks.length : 'answers' in p ? p.answers.length : 1));
+    const shape = part.items.map((p) => ('asks' in p ? p.asks.length : 'answers' in p ? p.answers.length : 'gaps' in p ? p.gaps.length : 'order' in p ? p.order.length : 1));
     if (shape.join(',') !== spec.passages.join(',')) fail(where, `passages carry ${shape.join(',')} questions, planned ${spec.passages.join(',')}`);
   }
 }
@@ -283,6 +356,16 @@ function checkAnswerOrder(where: string, part: Part, spec: PartSpec) {
       const n = passage.answers.length;
       if (longestRun(passage.answers, 1) === n || longestRun(passage.answers, -1) === n)
         fail(`${where} passage ${i + 1}`, `gaps take the sentences in their printed order ${letters(passage.answers)}`);
+    });
+    return;
+  }
+  if (part.kind === PartKind.Order) {
+    // The paragraphs are printed shuffled: the story order must not nearly follow A B C D E (or its reverse).
+    // Every order of five has a run of three (the sample's B A E D C too), so a run of four is the limit.
+    part.items.forEach((story, i) => {
+      const n = story.order.length;
+      if (longestRun(story.order, 1) >= n - 1 || longestRun(story.order, -1) >= n - 1)
+        fail(`${where} story ${i + 1}`, `story order ${letters(story.order)} is close to the printed order`);
     });
     return;
   }

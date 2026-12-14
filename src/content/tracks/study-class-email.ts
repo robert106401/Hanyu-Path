@@ -216,7 +216,7 @@ export const STUDY_CLASS_EMAIL: Unit = {
     },
     {
       id: "study-class-email-l2",
-      title: { en: "Read the email", id: "Membaca email" },
+      title: { en: "Read Rizky's email", id: "Membaca email Rizky" },
       teaches: [],
       exercises: [
         {

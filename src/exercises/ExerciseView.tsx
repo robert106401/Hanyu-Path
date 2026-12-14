@@ -38,6 +38,9 @@ export function ExerciseView(props: Props) {
   const compact = useCompact();
   const face = compact ? 72 : 96;
   const shared = { checkLabel: t(locale, 'check'), graded: props.graded, onGraded: props.onGraded };
+  const { pinyin } = useReading();
+  // Answer cards carry pinyin where the level shows it; the translation waits until the answer is graded.
+  const pinyinOf = (s: Sentence) => (pinyin === PinyinMode.Always ? sentencePinyin(s) : undefined);
 
   switch (ex.kind) {
     case K.NewWord:
@@ -177,7 +180,7 @@ export function ExerciseView(props: Props) {
             </Speaker>
           }
           layout={ChoiceLayout.List}
-          choices={ex.options.map((s) => ({ key: sentenceText(s), main: sentenceText(s), sub: s.gloss[locale] }))}
+          choices={ex.options.map((s) => ({ key: sentenceText(s), main: sentenceText(s), sub: pinyinOf(s), sentence: s, meaning: s.gloss[locale] }))}
           answerKey={sentenceText(ex.options[ex.answer])}
         />
       );
@@ -336,7 +339,7 @@ function RespondPrompt(props: { prompt: Sentence; locale: Locale; graded: boolea
       <SpeakButton text={text} size={38} />
       {shown || props.graded ? (
         <View style={styles.flexShrink}>
-          <HanziLine hanzi={text} pinyin={sentencePinyin(props.prompt)} size={22} />
+          <HanziLine hanzi={text} pinyin={sentencePinyin(props.prompt)} size={22} sentence={props.prompt} />
         </View>
       ) : (
         <Text onPress={() => setShown(true)} style={styles.showText}>
@@ -390,9 +393,9 @@ function NewWordCard(props: {
     <ExerciseLayout footer={<Button label={t(props.locale, 'continue')} onPress={props.onAdvance} />}>
       <View>
         <View style={styles.chips}>
-          <Chip label={t(props.locale, 'newWord')} bg={UI.primarySoft} ink={UI.primaryEdge} />
-          {!w.scene && <Chip label={`HSK ${w.level}`} />}
-          {w.scene && <SceneWordTag locale={props.locale} />}
+          <Chip label={t(props.locale, 'newWord')} bg={UI.primarySoft} ink={UI.primaryEdge} large />
+          {!w.scene && <Chip label={`HSK ${w.level}`} large />}
+          {w.scene && <SceneWordTag locale={props.locale} large />}
         </View>
         <View style={[styles.wordCard, cardShape]}>
           <View style={[styles.wordTop, side && picture && styles.wordTopSide]}>
@@ -416,7 +419,7 @@ function NewWordCard(props: {
           </View>
           {props.example && (
             <View style={styles.cardExample}>
-              <SentenceView sentence={props.example} locale={props.locale} size={18} />
+              <SentenceView sentence={props.example} locale={props.locale} size={18} focus={props.word} />
             </View>
           )}
         </View>

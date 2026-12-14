@@ -62,9 +62,16 @@ const ctaCheck = async (where) => {
 // The line home shows one section (district, floor or campus spot) at a time and opens on the first
 // unfinished one; tap the section tabs until the unit's card shows.
 const openSectionOf = async (title) => {
-  const tabs = await p.evaluate(() => [...document.querySelectorAll('[role=tab]')].map((e) => e.getAttribute('aria-label') ?? e.innerText.trim()));
-  // Skip the line switch at the top of Learn: tapping it would leave this line.
-  for (const tab of tabs.filter((t) => !['HSK', 'Life', 'Daily life', 'Work', 'Study'].includes(t))) {
+  // Tabs can reveal more tabs (the work tower's role-pack floor shows its departments), so rescan after each tap.
+  const tried = new Set(['HSK', 'Life', 'Daily life', 'Work', 'Study', 'Learn', 'Review', 'Exams', 'Explore', 'Me']);
+  let first = null;
+  for (;;) {
+    const tabs = await p.evaluate(() => [...document.querySelectorAll('[role=tab]')].map((e) => e.getAttribute('aria-label') ?? e.innerText.trim()));
+    first ??= tabs;
+    // Try tabs a tap revealed first, so a floor's departments are opened before moving on.
+    const tab = tabs.find((t) => !tried.has(t) && !first.includes(t)) ?? tabs.find((t) => !tried.has(t));
+    if (!tab) return;
+    tried.add(tab);
     await click(tab);
     await sleep(300);
     if (await visible(title)) return;

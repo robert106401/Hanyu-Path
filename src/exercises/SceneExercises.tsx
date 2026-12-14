@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { Avatar } from '../components/characters';
+import { PinyinMode, useReading } from '../components/reading';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
-import { Button, HanziLine, Press3D, SceneHanzi, SentenceView, SpeakButton, useCardShape } from '../components/ui';
+import { Button, HanziLine, Press3D, RubyLine, SceneHanzi, SentenceView, SpeakButton, useCardShape } from '../components/ui';
 import type { WordId } from '../content/words';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import {
@@ -39,6 +40,9 @@ const SCENE_COPY = {
   check: { en: 'Check', id: 'Periksa' },
 } satisfies Record<string, Gloss>;
 
+/** SHORT_SCREEN is the window height below which a chat keeps only its latest earlier line. */
+const SHORT_SCREEN = 740;
+
 type Graded = { graded: boolean; onGraded: (correct: boolean) => void };
 
 /**
@@ -56,8 +60,13 @@ export function ChatExercise(
   },
 ) {
   const [reaction, setReaction] = useState<Sentence | null>(null);
+  const { pinyin } = useReading();
+  // Reply cards carry pinyin where the level shows it; the translation waits until the answer is graded.
+  const pinyinOf = (s: Sentence) => (pinyin === PinyinMode.Always ? sentencePinyin(s) : undefined);
   const keyOf = (o: ChatOption) => sentenceText(o.reply);
-  const lines: ChatLine[] = [...props.history, { mine: false, sentence: props.prompt }];
+  // On short phones only the latest earlier line stays, so all the replies and Check fit one screen.
+  const kept = useWindowDimensions().height < SHORT_SCREEN ? props.history.slice(-1) : props.history;
+  const lines: ChatLine[] = [...kept, { mine: false, sentence: props.prompt }];
   return (
     <ChoiceExercise
       title={SCENE_COPY.chat[props.locale]}
@@ -74,13 +83,13 @@ export function ChatExercise(
         </View>
       }
       layout={ChoiceLayout.List}
-      choices={props.options.map((o) => ({ key: keyOf(o), main: keyOf(o), sub: o.reply.gloss[props.locale] }))}
+      choices={props.options.map((o) => ({ key: keyOf(o), main: keyOf(o), sub: pinyinOf(o.reply), sentence: o.reply, meaning: o.reply.gloss[props.locale] }))}
       answerKey={keyOf(props.options[props.answer])}
     />
   );
 }
 
-/** ChatBubble is one chat line: the other person's on the left with their avatar, the learner's on the right. */
+/** ChatBubble is one chat line: the other person's on the left, the learner's on the right, as in a messaging app. */
 function ChatBubble(props: { line: ChatLine; speaker: Character; faded?: boolean; puzzled?: boolean }) {
   const text = sentenceText(props.line.sentence);
   if (props.line.mine)
@@ -95,7 +104,6 @@ function ChatBubble(props: { line: ChatLine; speaker: Character; faded?: boolean
     );
   return (
     <View style={[styles.theirsRow, props.faded && styles.faded]}>
-      <Avatar who={props.speaker} size={40} />
       <View style={[styles.bubble, styles.theirs, props.puzzled && styles.puzzled]}>
         {!props.faded && <SpeakButton text={text} size={34} />}
         <View style={styles.flexShrink}>
@@ -118,9 +126,17 @@ type Skin = {
   idle: { bg: string; edge: string };
   /** dark marks skins with light text on a dark ground. */
   dark: boolean;
-  /** badge draws the side text as a badge before the words (floors, line numbers); otherwise it is a price at the end. */
+  /** badge draws the side text as a badge (floors, line numbers); otherwise it is a price at the end. */
   badge: boolean;
+  /** infoAtEnd moves a badge that adds information (a time, a count) to the row's end; row numbers stay in front. */
+  infoAtEnd: boolean;
 };
+
+/**
+ * isRowNumber tells a side that numbers the row (1, 3.2, 2F, B) from one that adds information to it
+ * (15:00, 2000+, 305): numbers lead the row like a list, information sits at its end, right-aligned.
+ */
+const isRowNumber = (side: string) => /^([A-Z]|[A-Z]?\d{1,2}(\.\d{1,2})?[A-Z]?)$/.test(side);
 
 /** SKINS gives every material kind its own look, so a menu, a station sign, a notice and a phone screen read as different things. */
 const SKINS: Record<MaterialKind, Skin> = {
@@ -131,6 +147,7 @@ const SKINS: Record<MaterialKind, Skin> = {
     idle: { bg: '#FFFDF6', edge: '#E7DCC3' },
     dark: false,
     badge: false,
+    infoAtEnd: false,
   },
   [MaterialKind.Directory]: {
     copy: { en: 'Find it on the sign', id: 'Cari di papan' },
@@ -139,6 +156,7 @@ const SKINS: Record<MaterialKind, Skin> = {
     idle: { bg: '#2F3A4E', edge: '#46536B' },
     dark: true,
     badge: true,
+    infoAtEnd: false,
   },
   [MaterialKind.Notice]: {
     copy: { en: 'Find it on the notice', id: 'Cari di pemberitahuan' },
@@ -147,6 +165,7 @@ const SKINS: Record<MaterialKind, Skin> = {
     idle: { bg: '#F6F8FB', edge: '#E1E6EE' },
     dark: false,
     badge: true,
+    infoAtEnd: true,
   },
   [MaterialKind.Screen]: {
     copy: { en: 'Find it on the screen', id: 'Cari di layar' },
@@ -155,6 +174,7 @@ const SKINS: Record<MaterialKind, Skin> = {
     idle: { bg: '#FFFFFF', edge: '#DCE1E8' },
     dark: false,
     badge: false,
+    infoAtEnd: false,
   },
 };
 
@@ -162,6 +182,12 @@ const SKINS: Record<MaterialKind, Skin> = {
 export function SpotExercise(props: Graded & { locale: Locale; material: Material; question: Sentence; answer: number }) {
   const [picked, setPicked] = useState<number | null>(null);
   const skin = SKINS[props.material.kind];
+  // Badges share the widest badge's width, so every row's words start at the same edge.
+  const [badgeWidth, setBadgeWidth] = useState(0);
+  const { pinyin } = useReading();
+  // A side leads its row when it numbers the row; on skins with infoAtEnd, other sides go to the row's end.
+  const leads = (side?: string): side is string => !!side && (!skin.infoAtEnd || isRowNumber(side));
+  const badged = skin.badge && props.material.rows.some((r) => leads(r.side));
   const question = sentenceText(props.question);
   const toneOf = (i: number) => {
     if (props.graded && i === props.answer) return { bg: UI.goodSoft, edge: COLORS.jade };
@@ -204,18 +230,34 @@ export function SpotExercise(props: Graded & { locale: Locale; material: Materia
                 edge={tone.edge}
               >
                 <View style={styles.row}>
-                  {skin.badge && row.side && (
-                    <View style={styles.floor}>
-                      <Text style={styles.floorText}>{row.side}</Text>
+                  {badged && (
+                    <View
+                      style={[styles.floor, { minWidth: badgeWidth }, !leads(row.side) && styles.floorBlank]}
+                      onLayout={(e) => {
+                        const w = e.nativeEvent.layout.width;
+                        setBadgeWidth((cur) => Math.max(cur, w));
+                      }}
+                    >
+                      {leads(row.side) && <Text style={styles.floorText}>{row.side}</Text>}
                     </View>
                   )}
                   <View style={styles.flexGrow}>
-                    <Text style={[styles.rowPinyin, light && styles.signPinyin]}>{sentencePinyin(row.words)}</Text>
-                    <Text style={[styles.rowHanzi, light && styles.signHanzi]}>
-                      <SceneHanzi sentence={row.words} />
-                    </Text>
+                    {pinyin === PinyinMode.Tap ? (
+                      <Text style={[styles.rowHanzi, light && styles.signHanzi]}>
+                        <SceneHanzi sentence={row.words} />
+                      </Text>
+                    ) : (
+                      <RubyLine
+                        sentence={row.words}
+                        size={20}
+                        weight="800"
+                        color={light ? '#fff' : undefined}
+                        pinyinColor={light ? '#B9C3D6' : undefined}
+                      />
+                    )}
                   </View>
                   {row.tag && <Tag tag={row.tag} />}
+                  {skin.infoAtEnd && row.side && !isRowNumber(row.side) && <SideBadge side={row.side} />}
                   {!skin.badge && row.side && <Text style={styles.price}>{row.side}</Text>}
                 </View>
               </Press3D>
@@ -224,6 +266,15 @@ export function SpotExercise(props: Graded & { locale: Locale; material: Materia
         </View>
       </View>
     </ExerciseLayout>
+  );
+}
+
+/** SideBadge draws a row's side text on a gold badge. */
+function SideBadge(props: { side: string }) {
+  return (
+    <View style={styles.floor}>
+      <Text style={styles.floorText}>{props.side}</Text>
+    </View>
   );
 }
 
@@ -249,7 +300,7 @@ function Tag(props: { tag: MaterialTag }) {
   );
 }
 
-/** VoiceMessage draws a chat voice note: the speaker, a play button and a waveform; its words appear once answered. */
+/** VoiceMessage draws a chat voice note, left-aligned as in a messaging app: a play button and a waveform; its words appear once answered. */
 export function VoiceMessage(props: { speaker: Character; audio: Sentence; locale: Locale; reveal: boolean }) {
   const compact = useCompact();
   const text = sentenceText(props.audio);
@@ -257,7 +308,6 @@ export function VoiceMessage(props: { speaker: Character; audio: Sentence; local
   return (
     <View style={styles.voice}>
       <View style={styles.theirsRow}>
-        <Avatar who={props.speaker} size={compact ? 44 : 52} />
         <View style={[styles.bubble, styles.theirs, styles.voiceBubble]}>
           <SpeakButton text={text} size={compact ? 46 : 52} />
           <View style={styles.wave}>
@@ -368,7 +418,7 @@ export function CultureNote(props: { card: CultureCard; locale: Locale; onAdvanc
 }
 
 /** GROUP_NAMES are the name tags shown above messages in a work group chat (names the work line teaches). */
-const GROUP_NAMES: Partial<Record<Character, string>> = { manager: '张经理', colleague: '小陈', client: '林总', recruiter: '周经理', engineer: '王工', teammate: '布迪' };
+const GROUP_NAMES: Partial<Record<Character, string>> = { manager: '张经理', colleague: '小陈', client: '林总', recruiter: '周经理', engineer: '王工', teammate: '布迪', adi: '阿迪', foreman: '刘师傅', putu: '普图' };
 
 /**
  * GroupReplyExercise shows the last messages of a work group chat and asks the learner to
@@ -474,8 +524,9 @@ const styles = StyleSheet.create({
   rowHanzi: { fontFamily: FONT.hanzi, fontSize: 20, lineHeight: 28, fontWeight: '800', color: UI.ink },
   signPinyin: { color: '#B9C3D6' },
   signHanzi: { color: '#fff' },
-  price: { fontSize: 17, fontWeight: '900', color: '#8A5A1F', minWidth: 44, textAlign: 'right' },
+  price: { fontSize: 17, fontWeight: '900', color: UI.muted, minWidth: 44, textAlign: 'right' },
   floor: { backgroundColor: COLORS.gold, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
+  floorBlank: { backgroundColor: 'transparent' },
   floorText: { fontSize: 15, fontWeight: '900', color: COLORS.ink },
   overhear: { gap: 14 },
   pa: { borderRadius: 18, backgroundColor: '#1F2A3C', overflow: 'hidden' },
