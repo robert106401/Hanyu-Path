@@ -27,4 +27,6 @@ export const STUDY_WORDS = {
   验血: { hanzi: '验血', pinyin: 'yànxiě', level: 4, scene: true, gloss: { en: 'blood test', id: 'tes darah' } },
   空腹: { hanzi: '空腹', pinyin: 'kōngfù', level: 4, scene: true, gloss: { en: 'on an empty stomach', id: 'perut kosong; puasa sebelum tes' } },
   实名: { hanzi: '实名', pinyin: 'shímíng', level: 4, scene: true, gloss: { en: 'under your real name (ID-registered)', id: 'atas nama asli (terdaftar dengan identitas)' } },
+  刘教授: { hanzi: '刘教授', pinyin: 'Liú jiàoshòu', level: 4, proper: true, gloss: { en: 'Professor Liu', id: 'Profesor Liu' } },
+  幻灯片: { hanzi: '幻灯片', pinyin: 'huàndēngpiàn', level: 4, scene: true, gloss: { en: 'slides (for a talk or class)', id: 'slide presentasi' } },
 } as const satisfies Record<string, WordEntry>;
