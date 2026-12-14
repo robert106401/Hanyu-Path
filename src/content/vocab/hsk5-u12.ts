@@ -1,0 +1,45 @@
+import type { WordEntry } from '../types';
+
+/**
+ * HSK5_U12_WORDS are the level-5 words of HSK 5 unit 12 (Raising children).
+ * Levels follow the 2025 syllabus as listed in data/hsk-levels-2025.json.
+ */
+export const HSK5_U12_WORDS = {
+  培养: { hanzi: '培养', pinyin: 'péiyǎng', level: 5, gloss: { en: 'to cultivate; to bring up', id: 'membina; mendidik' } },
+  个性: { hanzi: '个性', pinyin: 'gèxìng', level: 5, gloss: { en: 'personality; individuality', id: 'kepribadian' } },
+  独立: { hanzi: '独立', pinyin: 'dúlì', level: 5, gloss: { en: 'independent', id: 'mandiri' } },
+  注重: { hanzi: '注重', pinyin: 'zhùzhòng', level: 5, gloss: { en: 'to pay attention to; to emphasize', id: 'mementingkan' } },
+  强调: { hanzi: '强调', pinyin: 'qiángdiào', level: 5, gloss: { en: 'to stress; to emphasize', id: 'menekankan' } },
+  子女: { hanzi: '子女', pinyin: 'zǐnǚ', level: 5, gloss: { en: 'sons and daughters; children', id: 'anak-anak (putra-putri)' } },
+  一代: { hanzi: '一代', pinyin: 'yídài', level: 5, gloss: { en: 'a generation', id: 'satu generasi' } },
+  成熟: { hanzi: '成熟', pinyin: 'chéngshú', level: 5, gloss: { en: 'mature; ripe', id: 'matang; dewasa' } },
+  成年: { hanzi: '成年', pinyin: 'chéngnián', level: 5, gloss: { en: 'to come of age; adult', id: 'dewasa (cukup umur)' } },
+  成人: { hanzi: '成人', pinyin: 'chéngrén', level: 5, gloss: { en: 'adult; to grow up', id: 'orang dewasa' } },
+  奖励: { hanzi: '奖励', pinyin: 'jiǎnglì', level: 5, gloss: { en: 'to reward; reward', id: 'memberi hadiah; penghargaan' } },
+  骂: { hanzi: '骂', pinyin: 'mà', level: 5, gloss: { en: 'to scold', id: 'memarahi' } },
+  说服: { hanzi: '说服', pinyin: 'shuōfú', level: 5, gloss: { en: 'to persuade', id: 'meyakinkan; membujuk' } },
+  谈话: { hanzi: '谈话', pinyin: 'tánhuà', level: 5, gloss: { en: 'to talk; conversation', id: 'berbicara; percakapan' } },
+  严肃: { hanzi: '严肃', pinyin: 'yánsù', level: 5, gloss: { en: 'serious; stern', id: 'serius; tegas' } },
+  对待: { hanzi: '对待', pinyin: 'duìdài', level: 5, gloss: { en: 'to treat; to handle', id: 'memperlakukan; menghadapi' } },
+  道理: { hanzi: '道理', pinyin: 'dàolǐ', level: 5, gloss: { en: 'reason; sense', id: 'alasan; nalar' } },
+  适当: { hanzi: '适当', pinyin: 'shìdàng', level: 5, gloss: { en: 'appropriate; suitable', id: 'sesuai; tepat' } },
+  轻重: { hanzi: '轻重', pinyin: 'qīngzhòng', level: 5, gloss: { en: 'weight; relative importance', id: 'bobot; mana yang penting' } },
+  自觉: { hanzi: '自觉', pinyin: 'zìjué', level: 5, gloss: { en: 'on one\'s own initiative; conscious', id: 'atas kesadaran sendiri' } },
+  幼儿园: { hanzi: '幼儿园', pinyin: 'yòu’éryuán', level: 5, gloss: { en: 'kindergarten', id: 'taman kanak-kanak' } },
+  玩具: { hanzi: '玩具', pinyin: 'wánjù', level: 5, gloss: { en: 'toy', id: 'mainan' } },
+  调皮: { hanzi: '调皮', pinyin: 'tiáopí', level: 5, gloss: { en: 'naughty; mischievous', id: 'nakal; usil' } },
+  胆小: { hanzi: '胆小', pinyin: 'dǎnxiǎo', level: 5, gloss: { en: 'timid; cowardly', id: 'penakut' } },
+  牙齿: { hanzi: '牙齿', pinyin: 'yáchǐ', level: 5, gloss: { en: 'tooth; teeth', id: 'gigi' } },
+  扶: { hanzi: '扶', pinyin: 'fú', level: 5, gloss: { en: 'to support with the hand; to help up', id: 'memapah; menopang' } },
+  呀: { hanzi: '呀', pinyin: 'yā', level: 5, gloss: { en: '(particle of surprise or emphasis)', id: '(partikel seruan)' } },
+  单独: { hanzi: '单独', pinyin: 'dāndú', level: 5, gloss: { en: 'alone; on one\'s own', id: 'sendirian' } },
+  早晚: { hanzi: '早晚', pinyin: 'zǎowǎn', level: 5, gloss: { en: 'sooner or later; morning and evening', id: 'cepat atau lambat; pagi dan malam' } },
+  不良: { hanzi: '不良', pinyin: 'bùliáng', level: 5, gloss: { en: 'bad; harmful', id: 'buruk; tidak baik' } },
+  良好: { hanzi: '良好', pinyin: 'liánghǎo', level: 5, gloss: { en: 'good; fine', id: 'baik' } },
+  有益: { hanzi: '有益', pinyin: 'yǒuyì', level: 5, gloss: { en: 'beneficial; useful', id: 'bermanfaat' } },
+  有助于: { hanzi: '有助于', pinyin: 'yǒuzhùyú', level: 5, gloss: { en: 'to help; to be conducive to', id: 'membantu; berguna untuk' } },
+  负担: { hanzi: '负担', pinyin: 'fùdān', level: 5, gloss: { en: 'burden; to bear', id: 'beban; menanggung' } },
+  在乎: { hanzi: '在乎', pinyin: 'zàihu', level: 5, gloss: { en: 'to care about', id: 'peduli; mempedulikan' } },
+  应当: { hanzi: '应当', pinyin: 'yīngdāng', level: 5, gloss: { en: 'should; ought to', id: 'seharusnya' } },
+  退休: { hanzi: '退休', pinyin: 'tuìxiū', level: 5, gloss: { en: 'to retire', id: 'pensiun' } },
+} satisfies Record<string, WordEntry>;
