@@ -21,7 +21,7 @@ import { STAGES } from '../content/stages';
 import { currentLesson, currentStageIndex, LessonState, lessonState, levelPassed, passedLessons, unitFinished, unitsToSkip } from '../state/course';
 import { JumpSheet } from './placement/JumpSheet';
 import { pt } from './placement/copy';
-import { CampusMap, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, WorkTower } from './lines/LineHome';
+import { CampusMap, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
 
 /** NodeState is a lesson stop's look; it is the lesson's place in the course (done, tested out, next, locked). */
 const NodeState = LessonState;
@@ -201,20 +201,23 @@ export function PathScreen(props: Props) {
             <Text style={[styles.statText, { color: UI.goldInk }]}>{xp}</Text>
           </View>
         </View>
-        <View style={styles.switch}>
-          {Object.values(Locale).map((l) => (
-            <Pressable
-              key={l}
-              accessibilityRole="button"
-              onPress={() => props.onLocale(l)}
-              style={[styles.switchItem, l === locale && styles.switchOn]}
-            >
-              <Text style={[styles.switchText, l === locale && { color: '#fff' }]}>{LOCALE_LABELS[l]}</Text>
-            </Pressable>
-          ))}
+        <View style={styles.topRight}>
+          <MapButton locale={locale} onPress={() => setMapOpen(true)} />
+          <View style={styles.switch}>
+            {Object.values(Locale).map((l) => (
+              <Pressable
+                key={l}
+                accessibilityRole="button"
+                onPress={() => props.onLocale(l)}
+                style={[styles.switchItem, l === locale && styles.switchOn]}
+              >
+                <Text style={[styles.switchText, l === locale && { color: '#fff' }]}>{LOCALE_LABELS[l]}</Text>
+              </Pressable>
+            ))}
+          </View>
         </View>
       </View>
-      <LineSwitch line={line} goals={goals} locale={locale} onSelect={props.onLine} onMap={() => setMapOpen(true)} />
+      <LineSwitch line={line} goals={goals} locale={locale} onSelect={props.onLine} />
 
       {line === LineId.Life && <LifeTown line={LIFE} completed={passed} locale={locale} onStart={props.onStart} />}
       {line === LineId.Work && <WorkTower line={WORK} completed={passed} locale={locale} onStart={props.onStart} />}
@@ -516,7 +519,7 @@ function CheckIcon(props: { color: string }) {
 
 /**
  * UnitCard is the refined look's unit header: a plain card with the level tag, the
- * unit's title and scene, a slim progress bar and the unit's emblem in a level-tinted tile.
+ * unit's title and scene, a slim progress bar and the unit's emblem as a small seal at the top right.
  */
 function UnitCard(props: { unit: Unit; index: number; done: number; skipped: boolean; locale: Locale }) {
   const { unit, locale } = props;
@@ -542,9 +545,9 @@ function UnitCard(props: { unit: Unit; index: number; done: number; skipped: boo
         </View>
       </View>
       {complete ? (
-        <Medal emblem={unit.emblem} tone={levelTone(unit.level)} size={60} />
+        <Medal emblem={unit.emblem} tone={levelTone(unit.level)} size={48} />
       ) : (
-        <View style={[styles.emblemTile, { backgroundColor: theme.soft }]}>
+        <View style={[styles.emblemTile, { borderColor: theme.edge }]}>
           <Text style={[styles.emblemText, { color: theme.edge }]}>{unit.emblem}</Text>
         </View>
       )}
@@ -766,6 +769,7 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     backgroundColor: UI.bg,
   },
+  topRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   stats: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   stat: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   statText: { fontSize: 18, fontWeight: '900' },
@@ -822,7 +826,7 @@ const styles = StyleSheet.create({
   path: { alignItems: 'center', marginTop: 24 },
   unitCard: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: 14,
     padding: 16,
     borderRadius: 16,
@@ -837,8 +841,9 @@ const styles = StyleSheet.create({
   unitMeterTrack: { flex: 1, height: 6, borderRadius: 3, backgroundColor: UI.line, overflow: 'hidden' },
   unitMeterFill: { height: '100%', borderRadius: 3 },
   unitMeterCount: { fontSize: 13, fontWeight: '600', color: UI.muted },
-  emblemTile: { width: 60, height: 60, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  emblemText: { fontFamily: FONT.hanzi, fontSize: 30, lineHeight: 38, fontWeight: '700' },
+  // A small seal in the card's top-right corner: a thin level-coloured frame around the unit's hanzi.
+  emblemTile: { minWidth: 46, height: 46, paddingHorizontal: 6, borderRadius: 10, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', opacity: 0.9 },
+  emblemText: { fontFamily: FONT.hanzi, fontSize: 18, lineHeight: 24, fontWeight: '700' },
   timeline: { marginTop: 14, marginBottom: 18 },
   step: { flexDirection: 'row', height: STEP },
   rail: { width: 40, alignItems: 'center' },

@@ -87,6 +87,7 @@ const stop = (id: string, en: string, idn: string, level: HskLevel, unit?: Unit)
 export const LIFE: Line = {
   id: LineId.Life,
   name: { en: 'Daily life', id: 'Hidup sehari-hari' },
+  short: { en: 'Life', id: 'Harian' },
   tagline: { en: 'Real tasks, one scene at a time', id: 'Tugas nyata, satu adegan sekali jalan' },
   color: '#14A08A',
   edge: '#0E7F6C',
