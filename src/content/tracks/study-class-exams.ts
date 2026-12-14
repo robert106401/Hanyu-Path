@@ -163,7 +163,7 @@ export const STUDY_CLASS_EXAMS: Unit = {
             { reply: say(['教授', '，', '第', '五', '课', '的', '这', '个', '题', '我', '还是', '不', '太', '懂', '，', '您', '能', '再', '讲', '一下', '吗', '？'], "Professor, I still don't quite get this problem in lesson five. Could you explain it again?", 'Profesor, soal di bab lima ini saya masih kurang paham. Bisa dijelaskan sekali lagi?') },
             {
               reply: say(['我', '期中', '考', '得', '不', '好', '，', '期末', '不', '想', '考', '了', '。'], "I did badly in the midterm, so I don't want to take the final.", 'UTS saya jelek, jadi saya tidak mau ikut UAS.'),
-              reaction: say(['期中', '只_zhi', '是', '一', '部分', '，', '期末', '好好', '准备', '，', '还', '来', '得', '及', '。'], "The midterm is only one part of it. Prepare well for the final and there's still time.", 'UTS cuma sebagian. Siapkan UAS baik-baik, masih sempat.'),
+              reaction: say(['期中', '只_zhi', '是', '一', '部分', '，', '期末', '好好', '准备', '，', '还', '来得及', '。'], "The midterm is only one part of it. Prepare well for the final and there's still time.", 'UTS cuma sebagian. Siapkan UAS baik-baik, masih sempat.'),
             },
           ],
           answer: 1,

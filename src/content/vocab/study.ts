@@ -31,4 +31,6 @@ export const STUDY_WORDS = {
   续借: { hanzi: '续借', pinyin: 'xùjiè', level: 4, scene: true, gloss: { en: 'to renew a loan', id: 'memperpanjang pinjaman' } },
   监考: { hanzi: '监考', pinyin: 'jiānkǎo', level: 4, scene: true, gloss: { en: 'exam invigilator; to invigilate', id: 'pengawas ujian; mengawasi ujian' } },
   作弊: { hanzi: '作弊', pinyin: 'zuòbì', level: 4, scene: true, gloss: { en: 'to cheat (in an exam)', id: 'menyontek; curang' } },
+  刘教授: { hanzi: '刘教授', pinyin: 'Liú jiàoshòu', level: 4, proper: true, gloss: { en: 'Professor Liu', id: 'Profesor Liu' } },
+  幻灯片: { hanzi: '幻灯片', pinyin: 'huàndēngpiàn', level: 4, scene: true, gloss: { en: 'slides (for a talk or class)', id: 'slide presentasi' } },
 } as const satisfies Record<string, WordEntry>;

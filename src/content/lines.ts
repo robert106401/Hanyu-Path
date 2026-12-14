@@ -49,6 +49,8 @@ import { STUDY_ARRIVE_WEEK } from './tracks/study-arrive-week';
 import { STUDY_CLASS_LIBRARY } from './tracks/study-class-library';
 import { STUDY_CLASS_EXAMS } from './tracks/study-class-exams';
 import { STUDY_CLASS_TALK } from './tracks/study-class-talk';
+import { STUDY_CLASS_FIRST } from './tracks/study-class-first';
+import { STUDY_CLASS_ASK } from './tracks/study-class-ask';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
@@ -274,8 +276,8 @@ export const STUDY: Line = {
       name: { en: 'In class', id: 'Di kelas' },
       icon: '3',
       stops: [
-        stop('study-class-first', 'The first major class', 'Kuliah jurusan pertama', 4),
-        stop('study-class-ask', 'Ask the professor', 'Bertanya kepada dosen', 4),
+        stop(STUDY_CLASS_FIRST.id, STUDY_CLASS_FIRST.title.en, STUDY_CLASS_FIRST.title.id, 4, STUDY_CLASS_FIRST),
+        stop(STUDY_CLASS_ASK.id, STUDY_CLASS_ASK.title.en, STUDY_CLASS_ASK.title.id, 4, STUDY_CLASS_ASK),
         stop('study-class-email', 'Email a professor', 'Mengirim email ke dosen', 4),
         stop('study-class-group', 'Group work', 'Kerja kelompok', 4),
         stop('study-class-library', 'Research in the library', 'Mencari bahan di perpustakaan', 4, STUDY_CLASS_LIBRARY),
