@@ -6,6 +6,7 @@ import { COURSE } from './src/content/course';
 import { findItem, lessonItems, type SessionItem } from './src/content/lookup';
 import type { Lesson } from './src/content/types';
 import { accounts, AccountStatus, useAccount } from './src/account/account';
+import { AudioHelpSheet } from './src/components/AudioHelpSheet';
 import { ReviewSwitch } from './src/components/ReviewSwitch';
 import { Tab, TabBar } from './src/components/TabBar';
 import type { ExamPaper } from './src/exam/types';
@@ -147,235 +148,245 @@ function Main() {
     />
   );
 
-  if (route.screen === 'test') {
-    const { spec } = route;
-    return (
-      <TestScreen
-        key={route.attempt}
-        spec={spec}
-        progress={progress}
-        locale={progress.locale}
-        onLeave={() => setRoute({ screen: 'home', tab: Tab.Learn })}
-        onRetry={() =>
-          setRoute({ screen: 'test', spec: spec.kind === 'jump' ? { ...spec, units: unitsToSkip(progress, spec.target) } : spec, attempt: Date.now() })
-        }
-        onAccept={(choice) =>
-          choice.units.length === 0 ? setRoute({ screen: 'home', tab: Tab.Learn }) : finishSession(placedAction(choice), Tab.Learn)
-        }
-      />
-    );
-  }
+  // The audio help sheet floats over every screen, so the screens are chosen first.
+  const screen = (() => {
+    if (route.screen === 'test') {
+      const { spec } = route;
+      return (
+        <TestScreen
+          key={route.attempt}
+          spec={spec}
+          progress={progress}
+          locale={progress.locale}
+          onLeave={() => setRoute({ screen: 'home', tab: Tab.Learn })}
+          onRetry={() =>
+            setRoute({ screen: 'test', spec: spec.kind === 'jump' ? { ...spec, units: unitsToSkip(progress, spec.target) } : spec, attempt: Date.now() })
+          }
+          onAccept={(choice) =>
+            choice.units.length === 0 ? setRoute({ screen: 'home', tab: Tab.Learn }) : finishSession(placedAction(choice), Tab.Learn)
+          }
+        />
+      );
+    }
 
-  if (route.screen === 'firstRun')
-    return (
-      <FirstRun
-        locale={progress.locale}
-        passed={passedLessons(progress)}
-        onLocale={(locale) => apply({ type: 'localeChanged', locale })}
-        onGoals={(goals, line) => apply({ type: 'goalsChosen', goals, line })}
-        level={progress.placed ? undefined : placement}
-        onDone={() => {
-          setFirstRunPending(false);
-          setRoute({ screen: 'home', tab: Tab.Learn });
-        }}
-      />
-    );
+    if (route.screen === 'firstRun')
+      return (
+        <FirstRun
+          locale={progress.locale}
+          passed={passedLessons(progress)}
+          onLocale={(locale) => apply({ type: 'localeChanged', locale })}
+          onGoals={(goals, line) => apply({ type: 'goalsChosen', goals, line })}
+          level={progress.placed ? undefined : placement}
+          onDone={() => {
+            setFirstRunPending(false);
+            setRoute({ screen: 'home', tab: Tab.Learn });
+          }}
+        />
+      );
 
-  if (route.screen === 'placement') return placement(() => setRoute({ screen: 'firstRun' }));
+    if (route.screen === 'placement') return placement(() => setRoute({ screen: 'firstRun' }));
 
-  if (route.screen === 'landing')
-    return (
-      <LandingScreen
-        invite={route.invite}
-        locale={progress.locale}
-        onLocale={(locale) => apply({ type: 'localeChanged', locale })}
-        onBeginner={() => {
-          apply({ type: 'startChosen' });
-          setRoute({ screen: 'lesson', lesson: COURSE[0].lessons[0], attempt: Date.now() });
-        }}
-        onSomeChinese={() => setRoute({ screen: 'placement' })}
-        onSignIn={() => {
-          setFirstRunPending(false);
-          setRoute({ screen: 'home', tab: Tab.Me });
-        }}
-      />
-    );
+    if (route.screen === 'landing')
+      return (
+        <LandingScreen
+          invite={route.invite}
+          locale={progress.locale}
+          onLocale={(locale) => apply({ type: 'localeChanged', locale })}
+          onBeginner={() => {
+            apply({ type: 'startChosen' });
+            setRoute({ screen: 'lesson', lesson: COURSE[0].lessons[0], attempt: Date.now() });
+          }}
+          onSomeChinese={() => setRoute({ screen: 'placement' })}
+          onSignIn={() => {
+            setFirstRunPending(false);
+            setRoute({ screen: 'home', tab: Tab.Me });
+          }}
+        />
+      );
 
-  // A learner who chose goals before placement existed is asked their level once, on its own.
-  if (!progress.placed) return placement(() => undefined);
+    // A learner who chose goals before placement existed is asked their level once, on its own.
+    if (!progress.placed) return placement(() => undefined);
 
-  if (route.screen === 'celebrate') {
+    if (route.screen === 'celebrate') {
+      const tab = route.tab;
+      return (
+        <CelebrationScreen
+          moments={route.moments}
+          progress={progress}
+          onShared={() => apply({ type: 'shared' })}
+          onDone={() => goHome(tab)}
+        />
+      );
+    }
+
+    if (route.screen === 'lesson') {
+      return (
+        <SessionScreen
+          key={`${route.lesson.id}-${route.attempt}`}
+          items={lessonItems(route.lesson)}
+          mode={SessionMode.Lesson}
+          locale={progress.locale}
+          totalXp={progress.xp}
+          onExit={() => goHome(Tab.Learn)}
+          onMistake={onMistake}
+          onComplete={(r: SessionResult) =>
+            finishSession(
+              {
+                type: 'lessonFinished',
+                lessonId: route.lesson.id,
+                teaches: reviewableWords(route.lesson),
+                xp: r.xp,
+                perfect: r.missed.length === 0,
+                ms: r.ms,
+                today: today(),
+                now: new Date(),
+              },
+              Tab.Learn,
+            )
+          }
+        />
+      );
+    }
+
+    if (route.screen === 'review') {
+      return (
+        <SessionScreen
+          key={`review-${route.attempt}`}
+          items={route.items}
+          mode={SessionMode.Review}
+          locale={progress.locale}
+          totalXp={progress.xp}
+          onExit={() => setRoute({ screen: 'home', tab: Tab.Mistakes })}
+          onMistake={onMistake}
+          onComplete={(r: SessionResult) => {
+            const mastered = r.keys.filter((k) => !r.missed.includes(k));
+            finishSession({ type: 'reviewFinished', mastered, xp: r.xp, today: today(), now: new Date() }, Tab.Mistakes);
+          }}
+        />
+      );
+    }
+
+    if (route.screen === 'exam') {
+      return (
+        <ExamScreen
+          key={`${route.paper.id}-${route.attempt}`}
+          paper={route.paper}
+          locale={progress.locale}
+          onExit={() => setRoute({ screen: 'home', tab: Tab.Exams })}
+          onRetry={() => setRoute({ screen: 'exam', paper: route.paper, attempt: Date.now() })}
+          onHandedIn={(attempt) => apply({ type: 'examFinished', paperId: route.paper.id, attempt })}
+        />
+      );
+    }
+
+    if (route.screen === 'srs') {
+      return (
+        <SessionScreen
+          key={`srs-${route.attempt}`}
+          items={route.items}
+          mode={SessionMode.Srs}
+          locale={progress.locale}
+          totalXp={progress.xp}
+          onExit={() => setRoute({ screen: 'home', tab: Tab.Words })}
+          onMistake={() => undefined}
+          onComplete={(r: SessionResult) => {
+            const results = r.keys.map((k) => ({ word: wordOfSrsKey(k), remembered: !r.missed.includes(k) }));
+            finishSession({ type: 'wordsReviewed', results, xp: r.xp, today: today(), now: new Date() }, Tab.Words);
+          }}
+        />
+      );
+    }
+
     const tab = route.tab;
+    const section = route.section ?? ExploreSection.Courses;
+    const due = dueWords(progress.deck, new Date()).length;
     return (
-      <CelebrationScreen
-        moments={route.moments}
-        progress={progress}
-        onShared={() => apply({ type: 'shared' })}
-        onDone={() => goHome(tab)}
-      />
-    );
-  }
-
-  if (route.screen === 'lesson') {
-    return (
-      <SessionScreen
-        key={`${route.lesson.id}-${route.attempt}`}
-        items={lessonItems(route.lesson)}
-        mode={SessionMode.Lesson}
-        locale={progress.locale}
-        totalXp={progress.xp}
-        onExit={() => goHome(Tab.Learn)}
-        onMistake={onMistake}
-        onComplete={(r: SessionResult) =>
-          finishSession(
-            {
-              type: 'lessonFinished',
-              lessonId: route.lesson.id,
-              teaches: reviewableWords(route.lesson),
-              xp: r.xp,
-              perfect: r.missed.length === 0,
-              ms: r.ms,
-              today: today(),
-              now: new Date(),
-            },
-            Tab.Learn,
-          )
-        }
-      />
-    );
-  }
-
-  if (route.screen === 'review') {
-    return (
-      <SessionScreen
-        key={`review-${route.attempt}`}
-        items={route.items}
-        mode={SessionMode.Review}
-        locale={progress.locale}
-        totalXp={progress.xp}
-        onExit={() => setRoute({ screen: 'home', tab: Tab.Mistakes })}
-        onMistake={onMistake}
-        onComplete={(r: SessionResult) => {
-          const mastered = r.keys.filter((k) => !r.missed.includes(k));
-          finishSession({ type: 'reviewFinished', mastered, xp: r.xp, today: today(), now: new Date() }, Tab.Mistakes);
-        }}
-      />
-    );
-  }
-
-  if (route.screen === 'exam') {
-    return (
-      <ExamScreen
-        key={`${route.paper.id}-${route.attempt}`}
-        paper={route.paper}
-        locale={progress.locale}
-        onExit={() => setRoute({ screen: 'home', tab: Tab.Exams })}
-        onRetry={() => setRoute({ screen: 'exam', paper: route.paper, attempt: Date.now() })}
-        onHandedIn={(attempt) => apply({ type: 'examFinished', paperId: route.paper.id, attempt })}
-      />
-    );
-  }
-
-  if (route.screen === 'srs') {
-    return (
-      <SessionScreen
-        key={`srs-${route.attempt}`}
-        items={route.items}
-        mode={SessionMode.Srs}
-        locale={progress.locale}
-        totalXp={progress.xp}
-        onExit={() => setRoute({ screen: 'home', tab: Tab.Words })}
-        onMistake={() => undefined}
-        onComplete={(r: SessionResult) => {
-          const results = r.keys.map((k) => ({ word: wordOfSrsKey(k), remembered: !r.missed.includes(k) }));
-          finishSession({ type: 'wordsReviewed', results, xp: r.xp, today: today(), now: new Date() }, Tab.Words);
-        }}
-      />
-    );
-  }
-
-  const tab = route.tab;
-  const section = route.section ?? ExploreSection.Courses;
-  const due = dueWords(progress.deck, new Date()).length;
-  return (
-    <View style={styles.home}>
       <View style={styles.home}>
-        {tab === Tab.Learn && (
-          <PathScreen
-            progress={progress}
-            onLocale={(locale) => apply({ type: 'localeChanged', locale })}
-            onLine={(line) => apply({ type: 'lineChanged', line })}
-            onStart={(lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() })}
-            onExplore={() => setRoute({ screen: 'home', tab: Tab.Explore, section: ExploreSection.Express })}
-            onJumpTest={(stage) =>
-              setRoute({ screen: 'test', spec: { kind: 'jump', target: stage, units: unitsToSkip(progress, stage) }, attempt: Date.now() })
-            }
-          />
-        )}
-        {(tab === Tab.Words || tab === Tab.Mistakes) && (
-          <ReviewSwitch
-            tab={tab}
-            locale={progress.locale}
-            due={due}
-            mistakes={Object.keys(progress.mistakes).length}
-            onChange={(next) => setRoute({ screen: 'home', tab: next })}
-          />
-        )}
-        {tab === Tab.Words && (
-          <WordsScreen
-            completed={progress.completed}
-            line={progress.line}
-            deck={progress.deck}
-            toConfirm={wordsToConfirm(progress)}
-            locale={progress.locale}
-            onReview={() => setRoute({ screen: 'srs', items: buildReview(progress.deck, new Date(), wordsToConfirm(progress)), attempt: Date.now() })}
-            onConfirm={(words) => setRoute({ screen: 'srs', items: buildConfirm(progress.deck, words), attempt: Date.now() })}
-          />
-        )}
-        {tab === Tab.Mistakes && (
-          <MistakesScreen
-            mistakes={progress.mistakes}
-            locale={progress.locale}
-            onPractice={(keys) => {
-              const items = keys.flatMap((k) => findItem(k)?.item ?? []);
-              setRoute({ screen: 'review', items, attempt: Date.now() });
-            }}
-          />
-        )}
-        {tab === Tab.Exams && (
-          <ExamsScreen
-            locale={progress.locale}
-            exams={progress.exams}
-            onStart={(paper) => setRoute({ screen: 'exam', paper, attempt: Date.now() })}
-          />
-        )}
-        {tab === Tab.Explore && (
-          <ExploreScreen key={section} section={section} locale={progress.locale} />
-        )}
-        {tab === Tab.Me && (
-          <AccountScreen
-            progress={progress}
-            onLine={(line) => {
-              apply({ type: 'lineChanged', line });
-              setRoute({ screen: 'home', tab: Tab.Learn });
-            }}
-            onGoals={(goals) => apply({ type: 'goalsChosen', goals, line: progress.line })}
-          />
-        )}
+        <View style={styles.home}>
+          {tab === Tab.Learn && (
+            <PathScreen
+              progress={progress}
+              onLocale={(locale) => apply({ type: 'localeChanged', locale })}
+              onLine={(line) => apply({ type: 'lineChanged', line })}
+              onStart={(lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() })}
+              onExplore={() => setRoute({ screen: 'home', tab: Tab.Explore, section: ExploreSection.Express })}
+              onJumpTest={(stage) =>
+                setRoute({ screen: 'test', spec: { kind: 'jump', target: stage, units: unitsToSkip(progress, stage) }, attempt: Date.now() })
+              }
+            />
+          )}
+          {(tab === Tab.Words || tab === Tab.Mistakes) && (
+            <ReviewSwitch
+              tab={tab}
+              locale={progress.locale}
+              due={due}
+              mistakes={Object.keys(progress.mistakes).length}
+              onChange={(next) => setRoute({ screen: 'home', tab: next })}
+            />
+          )}
+          {tab === Tab.Words && (
+            <WordsScreen
+              completed={progress.completed}
+              line={progress.line}
+              deck={progress.deck}
+              toConfirm={wordsToConfirm(progress)}
+              locale={progress.locale}
+              onReview={() => setRoute({ screen: 'srs', items: buildReview(progress.deck, new Date(), wordsToConfirm(progress)), attempt: Date.now() })}
+              onConfirm={(words) => setRoute({ screen: 'srs', items: buildConfirm(progress.deck, words), attempt: Date.now() })}
+            />
+          )}
+          {tab === Tab.Mistakes && (
+            <MistakesScreen
+              mistakes={progress.mistakes}
+              locale={progress.locale}
+              onPractice={(keys) => {
+                const items = keys.flatMap((k) => findItem(k)?.item ?? []);
+                setRoute({ screen: 'review', items, attempt: Date.now() });
+              }}
+            />
+          )}
+          {tab === Tab.Exams && (
+            <ExamsScreen
+              locale={progress.locale}
+              exams={progress.exams}
+              onStart={(paper) => setRoute({ screen: 'exam', paper, attempt: Date.now() })}
+            />
+          )}
+          {tab === Tab.Explore && (
+            <ExploreScreen key={section} section={section} locale={progress.locale} />
+          )}
+          {tab === Tab.Me && (
+            <AccountScreen
+              progress={progress}
+              onLine={(line) => {
+                apply({ type: 'lineChanged', line });
+                setRoute({ screen: 'home', tab: Tab.Learn });
+              }}
+              onGoals={(goals) => apply({ type: 'goalsChosen', goals, line: progress.line })}
+            />
+          )}
+        </View>
+        <TabBar
+          tab={tab}
+          locale={progress.locale}
+          mistakes={Object.keys(progress.mistakes).length}
+          due={due}
+          showMe={session.account.status !== AccountStatus.Off}
+          onChange={(next) => {
+            // Fetch the sign-in code when Me opens, so Google's popup is not blocked for being slow.
+            if (next === Tab.Me) accounts.prefetch();
+            setRoute({ screen: 'home', tab: next });
+          }}
+        />
       </View>
-      <TabBar
-        tab={tab}
-        locale={progress.locale}
-        mistakes={Object.keys(progress.mistakes).length}
-        due={due}
-        showMe={session.account.status !== AccountStatus.Off}
-        onChange={(next) => {
-          // Fetch the sign-in code when Me opens, so Google's popup is not blocked for being slow.
-          if (next === Tab.Me) accounts.prefetch();
-          setRoute({ screen: 'home', tab: next });
-        }}
-      />
-    </View>
+    );
+  })();
+
+  return (
+    <>
+      {screen}
+      <AudioHelpSheet locale={progress.locale} />
+    </>
   );
 }
 
