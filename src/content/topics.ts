@@ -60,7 +60,7 @@ export const TOPICS: readonly Topic[] = [
   {
     id: TopicId.Health,
     name: { en: 'Health & sport', id: 'Sehat & olahraga' },
-    hskUnits: ['hsk1-u14', 'hsk2-u5', 'hsk2-u8', 'hsk3-u4', 'hsk3-u9', 'hsk4-u8', 'hsk4-u9'],
+    hskUnits: ['hsk1-u14', 'hsk2-u5', 'hsk2-u8', 'hsk3-u4', 'hsk3-u9', 'hsk4-u8', 'hsk4-u9', 'hsk6-u31'],
   },
   {
     id: TopicId.People,
@@ -82,6 +82,7 @@ export const TOPICS: readonly Topic[] = [
       'hsk4-u37',
       'hsk4-u39',
       'hsk5-u12',
+      'hsk6-u32',
     ],
   },
   {
@@ -169,6 +170,11 @@ export const TOPICS: readonly Topic[] = [
       'hsk4-u17',
       'hsk4-u25',
       'hsk4-u26',
+      'hsk6-u27',
+      'hsk6-u28',
+      'hsk6-u29',
+      'hsk6-u30',
+      'hsk6-u33',
     ],
   },
 ];

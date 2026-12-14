@@ -719,7 +719,7 @@ export const HSK6_UNIT25: Unit = {
         {
           kind: K.Build,
           sentence: say(
-            ['这', '种', '病', '和', '基因', '有关', '系', '吗', '？'],
+            ['这', '种', '病', '和', '基因', '有', '关系', '吗', '？'],
             'Is this illness related to genes?',
             'Apakah penyakit ini berkaitan dengan gen?',
           ),
@@ -1355,7 +1355,7 @@ export const HSK6_UNIT25: Unit = {
               'Mereka lebih dulu mengajukan hipotesis.',
             ),
             say(
-              ['他们', '到', '海', '边', '考察', '，', '采集', '了', '很', '多大', '米', '。'],
+              ['他们', '到', '海', '边', '考察', '，', '采集', '了', '很', '多', '大米', '。'],
               'They went to the coast and collected lots of rice.',
               'Mereka meninjau ke tepi laut dan mengumpulkan banyak padi.',
             ),

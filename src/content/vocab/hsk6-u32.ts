@@ -1,0 +1,116 @@
+import type { WordEntry } from '../types';
+
+/**
+ * HSK6_U32_WORDS are the 37 level-6 words of HSK 6 unit 32 (diplomacy,
+ * hosting, cultural difference and travel). Levels follow the 2025 syllabus as
+ * listed in data/hsk-levels-2025.json.
+ */
+export const HSK6_U32_WORDS = {
+  外交: {
+    hanzi: '外交',
+    pinyin: 'wàijiāo',
+    level: 6,
+    gloss: { en: 'diplomacy; foreign affairs', id: 'diplomasi; urusan luar negeri' },
+  },
+  大使: { hanzi: '大使', pinyin: 'dàshǐ', level: 6, gloss: { en: 'ambassador', id: 'duta besar' } },
+  官员: { hanzi: '官员', pinyin: 'guānyuán', level: 6, gloss: { en: 'official', id: 'pejabat' } },
+  官方: { hanzi: '官方', pinyin: 'guānfāng', level: 6, gloss: { en: 'official; government', id: 'resmi; pemerintah' } },
+  会见: {
+    hanzi: '会见',
+    pinyin: 'huìjiàn',
+    level: 6,
+    gloss: { en: 'to meet (formally)', id: 'bertemu (secara resmi)' },
+  },
+  联合国: {
+    hanzi: '联合国',
+    pinyin: 'Liánhéguó',
+    level: 6,
+    gloss: { en: 'United Nations', id: 'Perserikatan Bangsa-Bangsa' },
+  },
+  和平: { hanzi: '和平', pinyin: 'hépíng', level: 6, gloss: { en: 'peace; peaceful', id: 'perdamaian; damai' } },
+  团结: { hanzi: '团结', pinyin: 'tuánjié', level: 6, gloss: { en: 'to unite; unity', id: 'bersatu; persatuan' } },
+  国情: {
+    hanzi: '国情',
+    pinyin: 'guóqíng',
+    level: 6,
+    gloss: { en: "a country's conditions and situation", id: 'keadaan negara' },
+  },
+  招待: {
+    hanzi: '招待',
+    pinyin: 'zhāodài',
+    level: 6,
+    gloss: { en: 'to host; to entertain (guests)', id: 'menjamu (tamu)' },
+  },
+  宴会: { hanzi: '宴会', pinyin: 'yànhuì', level: 6, gloss: { en: 'banquet', id: 'jamuan makan' } },
+  好客: { hanzi: '好客', pinyin: 'hàokè', level: 6, gloss: { en: 'hospitable', id: 'ramah kepada tamu' } },
+  周到: {
+    hanzi: '周到',
+    pinyin: 'zhōudào',
+    level: 6,
+    gloss: { en: 'thoughtful; considerate', id: 'penuh perhatian; teliti' },
+  },
+  陪同: { hanzi: '陪同', pinyin: 'péitóng', level: 6, gloss: { en: 'to accompany', id: 'menemani; mendampingi' } },
+  拜访: { hanzi: '拜访', pinyin: 'bàifǎng', level: 6, gloss: { en: 'to pay a visit; to call on', id: 'berkunjung' } },
+  场合: { hanzi: '场合', pinyin: 'chǎnghé', level: 6, gloss: { en: 'occasion; situation', id: 'kesempatan; situasi' } },
+  交际: {
+    hanzi: '交际',
+    pinyin: 'jiāojì',
+    level: 6,
+    gloss: { en: 'social interaction; to socialize', id: 'pergaulan; bergaul' },
+  },
+  交谈: { hanzi: '交谈', pinyin: 'jiāotán', level: 6, gloss: { en: 'to talk; conversation', id: 'bercakap-cakap' } },
+  差异: { hanzi: '差异', pinyin: 'chāyì', level: 6, gloss: { en: 'difference', id: 'perbedaan' } },
+  冲突: { hanzi: '冲突', pinyin: 'chōngtū', level: 6, gloss: { en: 'conflict; to clash', id: 'konflik; berbenturan' } },
+  误解: {
+    hanzi: '误解',
+    pinyin: 'wùjiě',
+    level: 6,
+    gloss: { en: 'to misunderstand; misunderstanding', id: 'salah paham' },
+  },
+  多元: { hanzi: '多元', pinyin: 'duōyuán', level: 6, gloss: { en: 'diverse; pluralistic', id: 'beragam' } },
+  融合: { hanzi: '融合', pinyin: 'rónghé', level: 6, gloss: { en: 'to blend; to merge', id: 'berbaur; menyatu' } },
+  融入: {
+    hanzi: '融入',
+    pinyin: 'róngrù',
+    level: 6,
+    gloss: { en: 'to integrate into; to fit in', id: 'membaur ke dalam' },
+  },
+  外来: { hanzi: '外来', pinyin: 'wàilái', level: 6, gloss: { en: 'foreign; from outside', id: 'dari luar; asing' } },
+  移民: {
+    hanzi: '移民',
+    pinyin: 'yímín',
+    level: 6,
+    gloss: { en: 'to emigrate; immigrant', id: 'beremigrasi; imigran' },
+  },
+  祖国: { hanzi: '祖国', pinyin: 'zǔguó', level: 6, gloss: { en: 'motherland; homeland', id: 'tanah air' } },
+  入境: { hanzi: '入境', pinyin: 'rùjìng', level: 6, gloss: { en: 'to enter a country', id: 'masuk ke suatu negara' } },
+  为期: {
+    hanzi: '为期',
+    pinyin: 'wéiqī',
+    level: 6,
+    gloss: { en: '(to last) for a period of', id: 'berlangsung selama' },
+  },
+  跟随: { hanzi: '跟随', pinyin: 'gēnsuí', level: 6, gloss: { en: 'to follow', id: 'mengikuti' } },
+  同伴: { hanzi: '同伴', pinyin: 'tóngbàn', level: 6, gloss: { en: 'companion; peer', id: 'teman; rekan' } },
+  一道: { hanzi: '一道', pinyin: 'yídào', level: 6, gloss: { en: 'together', id: 'bersama-sama' } },
+  来往: {
+    hanzi: '来往',
+    pinyin: 'láiwǎng',
+    level: 6,
+    gloss: { en: 'to come and go; contact', id: 'berhubungan; datang dan pergi' },
+  },
+  海内外: {
+    hanzi: '海内外',
+    pinyin: 'hǎi nèiwài',
+    level: 6,
+    gloss: { en: 'at home and abroad', id: 'dalam dan luar negeri' },
+  },
+  两岸: {
+    hanzi: '两岸',
+    pinyin: 'liǎng’àn',
+    level: 6,
+    gloss: { en: 'both banks; both sides (of a river or strait)', id: 'kedua tepi' },
+  },
+  内外: { hanzi: '内外', pinyin: 'nèiwài', level: 6, gloss: { en: 'inside and outside', id: 'dalam dan luar' } },
+  至于: { hanzi: '至于', pinyin: 'zhìyú', level: 6, gloss: { en: 'as for; as to', id: 'adapun; mengenai' } },
+} as const satisfies Record<string, WordEntry>;

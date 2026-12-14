@@ -66,8 +66,7 @@ const TALK: Passage = {
           '在',
           '血管',
           '里',
-          '流',
-          '动',
+          '流动',
           '，',
           '一',
           '刻',
@@ -265,8 +264,7 @@ const TALK: Passage = {
           '在',
           '让',
           '血液',
-          '流',
-          '动',
+          '流动',
           '。',
         ],
         'Can you feel it? That beating is your heart making the blood flow.',
@@ -478,7 +476,7 @@ const BALL: Passage = {
     },
     {
       sentence: say(
-        ['孩子', '们', '发现', '，', '这', '跟', '球', '的', '材质', '和', '特性', '有关', '系', '。'],
+        ['孩子', '们', '发现', '，', '这', '跟', '球', '的', '材质', '和', '特性', '有', '关系', '。'],
         "The children found it had to do with the balls' material and properties.",
         'Anak-anak menemukan bahwa itu berkaitan dengan bahan dan sifat bolanya.',
       ),
@@ -604,7 +602,7 @@ export const HSK6_UNIT26: Unit = {
           kind: K.NewWord,
           word: '用处',
           example: say(
-            ['这些', '旧', '报纸', '还', '有用', '处', '，', '别', '扔', '了', '。'],
+            ['这些', '旧', '报纸', '还', '有', '用处', '，', '别', '扔', '了', '。'],
             "These old newspapers are still useful; don't throw them away.",
             'Koran-koran lama ini masih berguna, jangan dibuang.',
           ),
@@ -659,7 +657,7 @@ export const HSK6_UNIT26: Unit = {
         {
           kind: K.Build,
           sentence: say(
-            ['血液', '在', '血管', '里', '流', '动', '。'],
+            ['血液', '在', '血管', '里', '流动', '。'],
             'Blood flows in the blood vessels.',
             'Darah mengalir di pembuluh darah.',
           ),
@@ -943,7 +941,7 @@ export const HSK6_UNIT26: Unit = {
           kind: K.NewWord,
           word: '趣味',
           example: say(
-            ['这', '本', '书', '很', '有趣', '味', '，', '孩子', '们', '都', '爱', '看', '。'],
+            ['这', '本', '书', '很', '有', '趣味', '，', '孩子', '们', '都', '爱', '看', '。'],
             'This book is great fun; children love reading it.',
             'Buku ini sangat menarik, anak-anak suka membacanya.',
           ),
@@ -1024,7 +1022,7 @@ export const HSK6_UNIT26: Unit = {
         {
           kind: K.Build,
           sentence: say(
-            ['这', '本', '科普', '书', '很', '有趣', '味', '。'],
+            ['这', '本', '科普', '书', '很', '有', '趣味', '。'],
             'This popular-science book is great fun.',
             'Buku sains populer ini sangat menarik.',
           ),
@@ -1318,7 +1316,7 @@ export const HSK6_UNIT26: Unit = {
           passage: TALK,
           question: {
             prompt: say(
-              ['李明', '怎么', '让', '孩子', '们', '感觉', '血液', '在', '流', '动', '？'],
+              ['李明', '怎么', '让', '孩子', '们', '感觉', '血液', '在', '流动', '？'],
               'How does Li Ming let the children feel the blood flowing?',
               'Bagaimana Li Ming membuat anak-anak merasakan darah yang mengalir?',
             ),
@@ -1373,8 +1371,7 @@ export const HSK6_UNIT26: Unit = {
                 '在',
                 '血管',
                 '里',
-                '流',
-                '动',
+                '流动',
                 '，',
                 '把',
                 '营养',
@@ -1572,7 +1569,7 @@ export const HSK6_UNIT26: Unit = {
               'Saat menjelaskan juga bisa memperagakan dan membiarkan anak mencoba sendiri.',
             ),
             say(
-              ['这样', '，', '科学', '就', '变', '得', '有趣', '味', '，', '也', '易于', '理解', '了', '。'],
+              ['这样', '，', '科学', '就', '变', '得', '有', '趣味', '，', '也', '易于', '理解', '了', '。'],
               'That way, science becomes fun and easy to understand.',
               'Dengan begitu sains menjadi menarik dan mudah dipahami.',
             ),
