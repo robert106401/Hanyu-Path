@@ -1,70 +1,63 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Svg, { Circle, Path, Rect } from 'react-native-svg';
+import Svg, { Circle, Path } from 'react-native-svg';
 import { Section } from '../components/Section';
 import { Text } from '../components/Text';
 import type { Locale } from '../content/types';
 import { COLORS, ThemeStyle, UI } from '../theme';
-import { setHomeLayout, setTheme, THEMES_SUPPORTED, useHomeLayout, useThemeId, useUiPalette } from './store';
-import { APPEARANCE_STRINGS, HomeLayout, ThemeId, THEMES, type Theme } from './themes';
+import { setTheme, standardColour, THEMES_SUPPORTED, useThemeId } from './store';
+import { APPEARANCE_STRINGS, ThemeId, THEMES, type Theme } from './themes';
 
-/** STYLE_THEMES are the two main looks, shown large with a preview: everyday Standard and the playful Kids look. */
-const STYLE_THEMES: readonly ThemeId[] = [ThemeId.Standard, ThemeId.Classic];
-/** COLOUR_THEMES are the extra colour variations, shown as compact swatches below the main looks. */
-const COLOUR_THEMES: readonly ThemeId[] = [ThemeId.Glass, ThemeId.Tropis, ThemeId.Batik, ThemeId.Malam];
+/** COLOUR_THEMES are the colours of the Standard style: same calm shapes and type, different colours. */
+const COLOUR_THEMES: readonly ThemeId[] = [ThemeId.Standard, ThemeId.Glass, ThemeId.Tropis, ThemeId.Batik, ThemeId.Malam];
 
 /**
- * ThemePicker is the Appearance card on the Me tab: the main look as two previewed
- * cards, extra colour themes as swatches, and the home screen layout. It hides
- * itself where themes are not supported yet.
+ * ThemePicker is the Appearance card on the Me tab. It offers one main choice, the
+ * style (Standard or Kids), which also decides the home screen (course outline or
+ * trail map); Standard then offers its colours. It hides itself where themes are not
+ * supported yet.
  */
 export function ThemePicker(props: { locale: Locale }) {
   const active = useThemeId();
-  const layout = useHomeLayout();
   if (!THEMES_SUPPORTED) return null;
   const s = (key: keyof typeof APPEARANCE_STRINGS) => APPEARANCE_STRINGS[key][props.locale];
+  const kids = THEMES[active].style !== ThemeStyle.Refined;
+  const standardLook = kids ? standardColour() : active;
   return (
     <Section title={s('title')}>
       <Group label={s('style')}>
         <View style={styles.row}>
-          {STYLE_THEMES.map((id) => (
-            <Option
-              key={id}
-              selected={id === active}
-              label={THEMES[id].name[props.locale]}
-              hint={s(id === ThemeId.Standard ? 'standardHint' : 'kidsHint')}
-              onPress={() => setTheme(id)}
-            >
-              <ThemePreview theme={THEMES[id]} />
-            </Option>
-          ))}
+          <Option selected={!kids} label={THEMES.standard.name[props.locale]} hint={s('standardHint')} onPress={() => setTheme(standardLook)}>
+            <ThemePreview theme={THEMES[standardLook]} />
+          </Option>
+          <Option selected={kids} label={THEMES.classic.name[props.locale]} hint={s('kidsHint')} onPress={() => setTheme(ThemeId.Classic)}>
+            <ThemePreview theme={THEMES.classic} />
+          </Option>
         </View>
       </Group>
-
-      <Group label={s('colours')}>
-        <View style={styles.swatches}>
-          {COLOUR_THEMES.map((id) => (
-            <Swatch key={id} theme={THEMES[id]} selected={id === active} label={THEMES[id].name[props.locale]} onPress={() => setTheme(id)} />
-          ))}
-        </View>
-      </Group>
-
-      <Group label={s('homeLayout')}>
-        <View style={styles.row}>
-          {Object.values(HomeLayout).map((option) => (
-            <Option
-              key={option}
-              selected={option === layout}
-              label={s(option)}
-              hint={s(option === HomeLayout.Map ? 'mapHint' : 'listHint')}
-              onPress={() => setHomeLayout(option)}
-            >
-              <LayoutGlyph layout={option} />
-            </Option>
-          ))}
-        </View>
-      </Group>
+      <ColourPicker active={active} locale={props.locale} />
     </Section>
+  );
+}
+
+/** ColourPicker lists the Standard style's colours; it only shows while that style is in use. */
+function ColourPicker(props: { active: ThemeId; locale: Locale }) {
+  if (THEMES[props.active].style !== ThemeStyle.Refined) return null;
+  const s = (key: keyof typeof APPEARANCE_STRINGS) => APPEARANCE_STRINGS[key][props.locale];
+  return (
+    <Group label={s('colours')}>
+      <View style={styles.swatches}>
+        {COLOUR_THEMES.map((id) => (
+          <Swatch
+            key={id}
+            theme={THEMES[id]}
+            selected={id === props.active}
+            label={id === ThemeId.Standard ? s('defaultColour') : THEMES[id].name[props.locale]}
+            onPress={() => setTheme(id)}
+          />
+        ))}
+      </View>
+    </Group>
   );
 }
 
@@ -168,32 +161,6 @@ function Swatch(props: { theme: Theme; selected: boolean; label: string; onPress
         {props.label}
       </Text>
     </Pressable>
-  );
-}
-
-/** LayoutGlyph sketches a home layout: a winding trail of stops, or a list of lessons on a rail. */
-function LayoutGlyph(props: { layout: HomeLayout }) {
-  const ui = useUiPalette();
-  if (props.layout === HomeLayout.Map) {
-    return (
-      <Svg width="100%" height={64} viewBox="0 0 120 64">
-        <Path d="M44 10 C80 14 80 28 70 32 C58 38 52 46 70 54" stroke={ui.lineEdge} strokeWidth={3} strokeDasharray="1 6" strokeLinecap="round" fill="none" />
-        <Circle cx={44} cy={10} r={7} fill={ui.primary} />
-        <Circle cx={72} cy={31} r={8} fill={ui.primary} opacity={0.55} />
-        <Circle cx={70} cy={54} r={7} fill={ui.lineEdge} />
-      </Svg>
-    );
-  }
-  return (
-    <Svg width="100%" height={64} viewBox="0 0 120 64">
-      <Path d="M22 12 V52" stroke={ui.lineEdge} strokeWidth={2} />
-      {[12, 32, 52].map((y, i) => (
-        <Circle key={`dot-${y}`} cx={22} cy={y} r={5} fill={i === 0 ? ui.primary : i === 1 ? ui.surface : ui.lineEdge} stroke={i === 1 ? ui.primary : 'none'} strokeWidth={2} />
-      ))}
-      {[12, 32, 52].map((y, i) => (
-        <Rect key={`row-${y}`} x={34} y={y - 6} width={i === 1 ? 70 : 62} height={12} rx={4} fill={i === 1 ? ui.primarySoft : ui.surface} stroke={i === 1 ? ui.primary : ui.line} strokeWidth={1.5} />
-      ))}
-    </Svg>
   );
 }
 

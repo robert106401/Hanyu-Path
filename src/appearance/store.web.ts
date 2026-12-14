@@ -3,7 +3,6 @@ import { cssVar, ThemeStyle, UiToken, type UiPalette } from '../theme';
 import { DEFAULT_THEME, HomeLayout, ThemeId, THEMES, type Theme } from './themes';
 
 const KEY = 'hanyu.theme';
-const LAYOUT_KEY = 'hanyu.homeLayout';
 const STYLE_ID = 'hanyu-theme';
 
 /** THEMES_SUPPORTED says whether this build can switch themes (the web paints them through CSS variables). */
@@ -48,21 +47,9 @@ const css = (id: ThemeId): string => {
   );
 };
 
-const isLayout = (value: string | null): value is HomeLayout =>
-  value !== null && (Object.values(HomeLayout) as readonly string[]).includes(value);
-
-const readLayout = (): HomeLayout | null => {
-  try {
-    const saved = localStorage.getItem(LAYOUT_KEY);
-    return isLayout(saved) ? saved : null;
-  } catch {
-    return null;
-  }
-};
-
 let current = readSaved();
-/** chosenLayout is the learner's own home layout pick, or null to follow the theme. */
-let chosenLayout = readLayout();
+/** lastColour is the Standard-style colour in use or last used, so Kids → Standard brings it back. */
+let lastColour: ThemeId = THEMES[current].style === ThemeStyle.Refined ? current : DEFAULT_THEME;
 const listeners = new Set<() => void>();
 
 const paint = (id: ThemeId) => {
@@ -77,16 +64,7 @@ paint(current);
 
 /** setTheme switches the whole app to a look at once and remembers it on this device. */
 export function setTheme(id: ThemeId): void {
-  // Moving between the playful and refined styles also returns the home screen to that
-  // style's own layout (map or outline), so the two looks differ as a whole, not just in colour.
-  if (THEMES[id].style !== THEMES[current].style) {
-    chosenLayout = null;
-    try {
-      localStorage.removeItem(LAYOUT_KEY);
-    } catch {
-      // Storage may be blocked; the reset still applies for this visit.
-    }
-  }
+  if (THEMES[id].style === ThemeStyle.Refined) lastColour = id;
   current = id;
   paint(id);
   try {
@@ -97,15 +75,12 @@ export function setTheme(id: ThemeId): void {
   listeners.forEach((notify) => notify());
 }
 
-/** setHomeLayout picks the home screen's lesson layout and remembers it on this device. */
-export function setHomeLayout(layout: HomeLayout): void {
-  chosenLayout = layout;
-  try {
-    localStorage.setItem(LAYOUT_KEY, layout);
-  } catch {
-    // Private modes may block storage; the layout still applies for this visit.
-  }
-  listeners.forEach((notify) => notify());
+/**
+ * standardColour is the Standard-style colour to return to when the learner moves back
+ * from Kids: the one they last used on this device, or the default.
+ */
+export function standardColour(): ThemeId {
+  return lastColour;
 }
 
 const subscribe = (notify: () => void) => {
@@ -131,12 +106,7 @@ export function useThemeStyle(): ThemeStyle {
   return THEMES[useThemeId()].style;
 }
 
-/**
- * useHomeLayout returns the home screen's lesson layout: the learner's own pick, or
- * until they make one, the map for playful themes and the outline for refined ones.
- */
+/** useHomeLayout returns the home screen's lesson layout, which follows the style: the map for Kids, the outline for Standard. */
 export function useHomeLayout(): HomeLayout {
-  const style = useThemeStyle();
-  const chosen = useSyncExternalStore(subscribe, () => chosenLayout);
-  return chosen ?? (style === ThemeStyle.Refined ? HomeLayout.List : HomeLayout.Map);
+  return useThemeStyle() === ThemeStyle.Refined ? HomeLayout.List : HomeLayout.Map;
 }

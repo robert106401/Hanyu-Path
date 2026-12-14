@@ -22,8 +22,10 @@ export function useThemeStyle(): ThemeStyle {
   return ThemeStyle.Playful;
 }
 
-/** setHomeLayout does nothing on native builds. */
-export function setHomeLayout(_layout: HomeLayout): void {}
+/** standardColour is always Classic on native builds, which cannot switch themes yet. */
+export function standardColour(): ThemeId {
+  return ThemeId.Classic;
+}
 
 /** useHomeLayout is always the trail map on native builds, matching their classic look. */
 export function useHomeLayout(): HomeLayout {

@@ -14,7 +14,8 @@ export type ThemeId = (typeof ThemeId)[keyof typeof ThemeId];
 
 /**
  * HomeLayout is how the home screen lays out lessons: Map is the winding game-style
- * trail, List the structured course outline. Learners pick it apart from the theme.
+ * trail, List the structured course outline. It follows the style: Kids gets the map,
+ * Standard and its colours the outline.
  */
 export const HomeLayout = { Map: 'map', List: 'list' } as const;
 export type HomeLayout = (typeof HomeLayout)[keyof typeof HomeLayout];
@@ -117,7 +118,11 @@ const CLOUDS = `url("data:image/svg+xml,${encodeURIComponent(
 /** KIDS_BACKDROP layers the clouds over a sky that warms toward the bottom. */
 const KIDS_BACKDROP = `${CLOUDS}, linear-gradient(180deg, #CDEBFF 0%, #E6F5FF 45%, #FFF6E6 100%) fixed`;
 
-/** THEMES lists every look; Standard is the default and Classic is the original playful look, kept for children. */
+/**
+ * THEMES lists every look. There are two styles: Kids (Classic, the playful look kept
+ * for children) and Standard, which comes in several colours (Standard, Glass, Tropis,
+ * Batik, Malam) that share the same refined shapes and type and differ only in colour.
+ */
 export const THEMES: Readonly<Record<ThemeId, Theme>> = {
   standard: {
     name: { en: 'Standard', id: 'Standar' },
@@ -166,8 +171,8 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
     backdrop: `${GLASS_BACKDROP} fixed`,
     blur: 'blur(24px) saturate(180%)',
     dark: false,
-    style: ThemeStyle.Playful,
-    font: FONT.ui,
+    style: ThemeStyle.Refined,
+    font: FONT_SYSTEM,
     levelTints: ['rgba(255,227,220,.6)', 'rgba(223,247,232,.6)', 'rgba(226,242,253,.6)', 'rgba(238,230,255,.6)'],
     swatch: ['#FFE1D6', '#E9E3FF', COLORS.red],
   },
@@ -190,8 +195,8 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
     backdrop: '#F3FBF6',
     blur: 'none',
     dark: false,
-    style: ThemeStyle.Playful,
-    font: FONT.ui,
+    style: ThemeStyle.Refined,
+    font: FONT_SYSTEM,
     swatch: ['#F3FBF6', '#14B86A', '#FFB800'],
   },
   batik: {
@@ -216,8 +221,8 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
     backdrop: `${MEGA_MENDUNG}, #FBF5EA`,
     blur: 'none',
     dark: false,
-    style: ThemeStyle.Playful,
-    font: FONT.ui,
+    style: ThemeStyle.Refined,
+    font: FONT_SYSTEM,
     swatch: ['#FBF5EA', '#23356B', '#B5562B'],
   },
   malam: {
@@ -246,8 +251,8 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
     backdrop: '#12142A',
     blur: 'none',
     dark: true,
-    style: ThemeStyle.Playful,
-    font: FONT.ui,
+    style: ThemeStyle.Refined,
+    font: FONT_SYSTEM,
     levelTints: ['#2E1D33', '#15302A', '#172A44', '#261E44'],
     swatch: ['#12142A', '#FF4D6D', '#3DDCFF'],
   },
@@ -257,12 +262,8 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
 export const APPEARANCE_STRINGS = {
   title: { en: 'Appearance', id: 'Tampilan' },
   style: { en: 'Style', id: 'Gaya' },
-  standardHint: { en: 'Clean and calm, for everyone', id: 'Rapi dan tenang, untuk semua' },
-  kidsHint: { en: 'Bright, with the panda', id: 'Ceria, bersama panda' },
-  colours: { en: 'More colours', id: 'Warna lain' },
-  homeLayout: { en: 'Home screen', id: 'Layar beranda' },
-  map: { en: 'Trail map', id: 'Peta jalur' },
-  mapHint: { en: 'Game-style winding path', id: 'Jalur berliku ala gim' },
-  list: { en: 'Course outline', id: 'Daftar materi' },
-  listHint: { en: 'Lessons and words at a glance', id: 'Pelajaran dan kata sekilas' },
+  standardHint: { en: 'Calm look, course outline home', id: 'Tampilan tenang, beranda daftar materi' },
+  kidsHint: { en: 'Bright, with the panda and a trail map', id: 'Ceria, dengan panda dan peta jalur' },
+  colours: { en: 'Colour', id: 'Warna' },
+  defaultColour: { en: 'Default', id: 'Bawaan' },
 } as const satisfies Record<string, Gloss>;
