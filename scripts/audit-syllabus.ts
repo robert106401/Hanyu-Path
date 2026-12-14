@@ -199,8 +199,7 @@ const ABOVE_4: [string, RegExp][] = [
   ['547 罢了、而已', /罢了|而已/],
 ];
 say('## Level-5+ grammar shapes in HSK 1–4 units');
-for (const u of COURSE) {
-  if (u.level > 4) continue;
+for (const u of COURSE.filter((unit) => unit.level <= 4))
   for (const l of u.lessons)
     l.exercises.forEach((ex, i) => {
       for (const t of tokenLists(ex)) {
@@ -208,7 +207,6 @@ for (const u of COURSE) {
         for (const [point, re] of ABOVE_4) if (re.test(text)) say(`- ${u.id} ${l.id} #${i} (${point}): ${text}`);
       }
     });
-}
 
 say('## Level-2 的-phrases (的 with no noun after it) in HSK 1 units');
 for (const u of COURSE) {
