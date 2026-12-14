@@ -6,7 +6,7 @@ import { BrandLockup } from '../../brand/Brand';
 import { Text } from '../../components/Text';
 import type { Locale } from '../../content/types';
 import { UI } from '../../theme';
-import { AuthMode, AuthOptions, AuthSheet, Link } from '../account/AuthPanel';
+import { AuthOptions, AuthSheet, Link } from '../account/AuthPanel';
 import { QuestionTop } from './parts';
 
 /** PERKS are what an account gives, each with the stroke icon drawn beside it. */
@@ -17,13 +17,14 @@ const PERKS: readonly { key: AccountStringKey; icon: string }[] = [
 ];
 
 /**
- * AccountStep is the front door of the first run, right after the intro: sign up or sign in with
- * Google or email, or carry on as a guest. Guests get the whole app; the account only keeps their
+ * AccountStep is the front door of the first run, right after the intro: Google or email (one
+ * form that signs in or signs up as needed), or carry on as a guest. Guests get the whole app; the account only keeps their
  * progress safe across devices. Opened from the intro's "Sign in" link, it starts with the sign-in sheet up.
  */
 export function AccountStep(props: { locale: Locale; top: ReactNode; signIn: boolean; onBack: () => void; onGuest: () => void }) {
   const { locale } = props;
-  const [sheet, setSheet] = useState<AuthMode | null>(props.signIn ? AuthMode.SignIn : null);
+  // Opened from the intro's Sign in link, the form is already up and carries Google too, since the buttons behind it are hidden.
+  const [sheet, setSheet] = useState<{ google: boolean } | null>(props.signIn ? { google: true } : null);
   return (
     <View style={styles.frame}>
       <QuestionTop locale={locale} onBack={props.onBack} right={props.top} />
@@ -47,17 +48,13 @@ export function AccountStep(props: { locale: Locale; top: ReactNode; signIn: boo
         </View>
       </ScrollView>
       <View style={styles.footer}>
-        <AuthOptions locale={locale} onEmail={() => setSheet(AuthMode.SignUp)} />
-        <View style={styles.signInRow}>
-          <Text style={styles.muted}>{at(locale, 'haveAccountAsk')}</Text>
-          <Link label={at(locale, 'signIn')} onPress={() => setSheet(AuthMode.SignIn)} />
-        </View>
+        <AuthOptions locale={locale} onEmail={() => setSheet({ google: false })} />
         <View style={styles.guest}>
           <Link label={`${at(locale, 'guestCta')}  →`} onPress={props.onGuest} />
           <Text style={styles.fine}>{at(locale, 'guestHint')}</Text>
         </View>
       </View>
-      {sheet && <AuthSheet key={sheet} locale={locale} initial={sheet} onClose={() => setSheet(null)} />}
+      {sheet && <AuthSheet locale={locale} google={sheet.google} onClose={() => setSheet(null)} />}
     </View>
   );
 }
@@ -72,8 +69,6 @@ const styles = StyleSheet.create({
   perkIcon: { width: 36, height: 36, borderRadius: 10, backgroundColor: UI.primarySoft, alignItems: 'center', justifyContent: 'center' },
   perkText: { flex: 1, fontSize: 14.5, lineHeight: 20, color: UI.ink },
   footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 18, gap: 10, borderTopWidth: 1, borderTopColor: UI.line },
-  signInRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6, paddingTop: 2 },
-  muted: { fontSize: 15, color: UI.muted },
   guest: { alignItems: 'center', gap: 4, paddingTop: 6, borderTopWidth: 1, borderTopColor: UI.line, marginTop: 4 },
   fine: { fontSize: 12.5, lineHeight: 17, color: UI.muted, textAlign: 'center' },
 });

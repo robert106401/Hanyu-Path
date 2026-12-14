@@ -3,7 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'reac
 import Svg, { Path } from 'react-native-svg';
 import { accounts, AccountStatus, SyncState, useAccount, type AccountUser, type AuthError } from '../account/account';
 import { at, errorText, type AccountStringKey } from '../account/strings';
-import { AuthMode, AuthSheet, BottomSheet, Link } from './account/AuthPanel';
+import { AuthSheet, BottomSheet, Link } from './account/AuthPanel';
 import { BrandSignature } from '../brand/Brand';
 import { ThemePicker } from '../appearance/ThemePicker';
 import { Panda } from '../components/characters';
@@ -21,7 +21,8 @@ import { MyLines } from './lines/MyLines';
 import { COLORS, ThemeStyle, UI } from '../theme';
 
 /** MeSheet is the sheet open over the Me tab: the sign-up / sign-in form, or a signed-in learner's account settings. */
-type MeSheet = { kind: 'auth'; mode: AuthMode } | { kind: 'settings' };
+const MeSheet = { Auth: 'auth', Settings: 'settings' } as const;
+type MeSheet = (typeof MeSheet)[keyof typeof MeSheet];
 
 /**
  * AccountScreen is the Me tab. The account sits in the profile card on top: guests sign up or in
@@ -54,8 +55,8 @@ export function AccountScreen(props: {
             sync={account.status === AccountStatus.SignedIn ? account.sync : null}
             xp={props.progress.xp}
             locale={locale}
-            onAuth={(mode) => setSheet({ kind: 'auth', mode })}
-            onSettings={() => setSheet({ kind: 'settings' })}
+            onAuth={() => setSheet(MeSheet.Auth)}
+            onSettings={() => setSheet(MeSheet.Settings)}
           />
         )}
         <StatsRow progress={props.progress} />
@@ -72,10 +73,8 @@ export function AccountScreen(props: {
         <BrandSignature />
       </ScrollView>
       {/* The sign-in sheet closes itself by disappearing once someone is signed in; settings need someone signed in. */}
-      {sheet?.kind === 'auth' && !user && (
-        <AuthSheet key={sheet.mode} locale={locale} initial={sheet.mode} onClose={() => setSheet(null)} />
-      )}
-      {sheet?.kind === 'settings' && user && <AccountSheet locale={locale} user={user} onClose={() => setSheet(null)} />}
+      {sheet === MeSheet.Auth && !user && <AuthSheet locale={locale} google onClose={() => setSheet(null)} />}
+      {sheet === MeSheet.Settings && user && <AccountSheet locale={locale} user={user} onClose={() => setSheet(null)} />}
       {mapOpen && (
         <LineMap
           line={props.progress.line}
@@ -98,7 +97,7 @@ const SYNC_LOOK: Record<SyncState, { key: AccountStringKey; bg: string; ink: str
 
 /**
  * ProfileHero tops the Me tab and is where the account lives. A guest sees a blank avatar, a note
- * that progress stays on this device, and Sign up / Sign in right under it. A signed-in learner sees
+ * that progress stays on this device, and one Sign in or sign up button under it. A signed-in learner sees
  * their avatar, name, email and sync state, with the account settings behind the gear.
  */
 function ProfileHero(props: {
@@ -106,7 +105,7 @@ function ProfileHero(props: {
   sync: SyncState | null;
   xp: number;
   locale: Locale;
-  onAuth: (mode: AuthMode) => void;
+  onAuth: () => void;
   onSettings: () => void;
 }) {
   const { locale, user, sync } = props;
@@ -125,8 +124,8 @@ function ProfileHero(props: {
       <View style={[styles.heroBody, !refined && styles.heroBodyUnderBanner]}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={at(locale, user ? 'accountTitle' : 'signUp')}
-          onPress={() => (user ? props.onSettings() : props.onAuth(AuthMode.SignUp))}
+          accessibilityLabel={at(locale, user ? 'accountTitle' : 'authCta')}
+          onPress={() => (user ? props.onSettings() : props.onAuth())}
           style={[styles.avatar, refined && styles.avatarQuiet, !refined && styles.avatarRing]}
         >
           {user ? (
@@ -182,12 +181,7 @@ function ProfileHero(props: {
       </View>
       {!user && (
         <View style={styles.authRow}>
-          <View style={styles.flex}>
-            <Button label={at(locale, 'signUp')} onPress={() => props.onAuth(AuthMode.SignUp)} />
-          </View>
-          <View style={styles.flex}>
-            <Button label={at(locale, 'signIn')} tone={ButtonTone.Quiet} onPress={() => props.onAuth(AuthMode.SignIn)} />
-          </View>
+          <Button label={at(locale, 'authCta')} onPress={props.onAuth} />
         </View>
       )}
       <View style={styles.heroLevel}>
@@ -323,7 +317,7 @@ const styles = StyleSheet.create({
   localDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: COLORS.gold },
   localText: { flex: 1, fontSize: 13, lineHeight: 18, color: UI.muted },
   gear: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start', marginTop: 2 },
-  authRow: { flexDirection: 'row', gap: 10, paddingHorizontal: 16, paddingTop: 14 },
+  authRow: { paddingHorizontal: 16, paddingTop: 14 },
   sync: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, marginTop: 2 },
   syncText: { fontSize: 12, fontWeight: '700' },
   whoBox: { gap: 2, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },

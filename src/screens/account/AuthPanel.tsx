@@ -2,16 +2,12 @@ import { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn, SlideInDown } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
-import { accounts, type AuthError, type AuthResult } from '../../account/account';
-import { at, errorText, type AccountStringKey } from '../../account/strings';
+import { accounts, continueWithEmail, type AuthError, type AuthResult } from '../../account/account';
+import { at, errorText } from '../../account/strings';
 import { Text } from '../../components/Text';
 import { Button, Press3D } from '../../components/ui';
 import type { Locale } from '../../content/types';
 import { COLORS, UI } from '../../theme';
-
-/** AuthMode is which account form is showing: making a new account, signing in, or resetting a password. */
-export const AuthMode = { SignUp: 'signUp', SignIn: 'signIn', Reset: 'reset' } as const;
-export type AuthMode = (typeof AuthMode)[keyof typeof AuthMode];
 
 /** Notice is the one message under a form: a failure to explain, or confirmation that the reset email went out. */
 type Notice = { kind: 'error'; error: AuthError } | { kind: 'sent' };
@@ -53,54 +49,35 @@ export function AuthOptions(props: { locale: Locale; onEmail: () => void }) {
   );
 }
 
-const HEADINGS: Record<AuthMode, { title: AccountStringKey; hint: AccountStringKey; submit: AccountStringKey }> = {
-  signUp: { title: 'saveTitle', hint: 'saveHint', submit: 'createAccount' },
-  signIn: { title: 'welcomeBack', hint: 'welcomeBackHint', submit: 'signIn' },
-  reset: { title: 'resetTitle', hint: 'resetHint', submit: 'sendLink' },
-};
-
 /**
- * AuthSheet slides the account form up over any screen: a Create account / Sign in switch on top,
- * Google, then email and password. The host stops rendering it once the learner is signed in.
+ * AuthSheet slides one account form up over any screen: Google (when asked for), then email and
+ * password with a single Continue that signs in or signs up as needed. Forgot password swaps in the
+ * reset form. The host stops rendering it once the learner is signed in.
  */
-export function AuthSheet(props: { locale: Locale; initial: AuthMode; onClose: () => void }) {
+export function AuthSheet(props: { locale: Locale; google: boolean; onClose: () => void }) {
   const { locale } = props;
-  const [mode, setMode] = useState<AuthMode>(props.initial);
+  const [reset, setReset] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const auth = useAuthRun();
-  const heading = HEADINGS[mode];
-
-  const submit = () => {
-    switch (mode) {
-      case AuthMode.SignUp:
-        return auth.run(() => accounts.signUp(email, password));
-      case AuthMode.SignIn:
-        return auth.run(() => accounts.signIn(email, password));
-      case AuthMode.Reset:
-        return auth.run(() => accounts.sendPasswordReset(email), { kind: 'sent' });
-    }
-  };
-  const switchTo = (next: AuthMode) => {
-    setMode(next);
+  const ready = email.includes('@') && (reset || password.length > 0);
+  const submit = () =>
+    reset ? auth.run(() => accounts.sendPasswordReset(email), { kind: 'sent' }) : auth.run(() => continueWithEmail(email, password));
+  const toggleReset = () => {
+    setReset(!reset);
     auth.clear();
   };
-  const ready = email.includes('@') && (mode === AuthMode.Reset || password.length > 0);
 
   return (
     <BottomSheet locale={locale} onClose={props.onClose}>
-      {mode === AuthMode.Reset ? (
-        <View style={styles.heading}>
-          <Text style={styles.title} accessibilityRole="header">
-            {at(locale, heading.title)}
-          </Text>
-          <Text style={styles.hint}>{at(locale, heading.hint)}</Text>
-        </View>
-      ) : (
-        <Segmented locale={locale} mode={mode} onMode={switchTo} />
-      )}
+      <View style={styles.heading}>
+        <Text style={styles.title} accessibilityRole="header">
+          {at(locale, reset ? 'resetTitle' : 'emailCta')}
+        </Text>
+        <Text style={styles.hint}>{at(locale, reset ? 'resetHint' : 'emailHint')}</Text>
+      </View>
 
-      {mode !== AuthMode.Reset && accounts.googleAvailable && (
+      {!reset && props.google && accounts.googleAvailable && (
         <>
           <GoogleButton locale={locale} disabled={auth.busy} onPress={() => auth.run(() => accounts.signInWithGoogle())} />
           <View style={styles.orRow}>
@@ -121,26 +98,24 @@ export function AuthSheet(props: { locale: Locale; initial: AuthMode; onClose: (
         inputMode="email"
         style={styles.input}
       />
-      {mode !== AuthMode.Reset && (
+      {!reset && (
         <TextInput
           value={password}
           onChangeText={setPassword}
-          placeholder={at(locale, mode === AuthMode.SignUp ? 'password' : 'passwordPlain')}
+          placeholder={at(locale, 'password')}
           placeholderTextColor={UI.muted}
           secureTextEntry
-          autoComplete={mode === AuthMode.SignUp ? 'new-password' : 'current-password'}
+          autoComplete="current-password"
           onSubmitEditing={() => ready && submit()}
           style={styles.input}
         />
       )}
 
       {auth.notice && <NoticeText locale={locale} notice={auth.notice} />}
-      <Button label={at(locale, heading.submit)} onPress={submit} disabled={auth.busy || !ready} />
+      <Button label={at(locale, reset ? 'sendLink' : 'continue')} onPress={submit} disabled={auth.busy || !ready} />
 
       <View style={styles.links}>
-        {mode === AuthMode.SignIn && <Link label={at(locale, 'forgot')} onPress={() => switchTo(AuthMode.Reset)} />}
-        {mode === AuthMode.Reset && <Link label={at(locale, 'backToSignIn')} onPress={() => switchTo(AuthMode.SignIn)} />}
-        {mode === AuthMode.SignUp && <Text style={styles.fine}>{at(locale, 'saveHint')}</Text>}
+        <Link label={at(locale, reset ? 'backToSignIn' : 'forgot')} tone="muted" onPress={toggleReset} />
       </View>
     </BottomSheet>
   );
@@ -159,32 +134,6 @@ export function BottomSheet(props: { locale: Locale; onClose: () => void; childr
           {props.children}
         </ScrollView>
       </Animated.View>
-    </View>
-  );
-}
-
-/** Segmented is the Create account / Sign in switch at the top of the account sheet. */
-function Segmented(props: { locale: Locale; mode: AuthMode; onMode: (mode: AuthMode) => void }) {
-  const tabs: readonly { mode: AuthMode; label: AccountStringKey }[] = [
-    { mode: AuthMode.SignUp, label: 'createAccount' },
-    { mode: AuthMode.SignIn, label: 'signIn' },
-  ];
-  return (
-    <View style={styles.segmented} accessibilityRole="tablist">
-      {tabs.map((t) => {
-        const on = t.mode === props.mode;
-        return (
-          <Pressable
-            key={t.mode}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: on }}
-            onPress={() => props.onMode(t.mode)}
-            style={[styles.segment, on && styles.segmentOn]}
-          >
-            <Text style={[styles.segmentText, on && styles.segmentTextOn]}>{at(props.locale, t.label)}</Text>
-          </Pressable>
-        );
-      })}
     </View>
   );
 }
@@ -272,11 +221,6 @@ const styles = StyleSheet.create({
   heading: { gap: 4 },
   title: { fontSize: 22, fontWeight: '800', color: UI.ink },
   hint: { fontSize: 14, lineHeight: 20, color: UI.muted },
-  segmented: { flexDirection: 'row', padding: 4, borderRadius: 14, backgroundColor: UI.line, marginBottom: 4 },
-  segment: { flex: 1, height: 40, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
-  segmentOn: { backgroundColor: UI.surface },
-  segmentText: { fontSize: 15, fontWeight: '700', color: UI.muted },
-  segmentTextOn: { color: UI.ink },
   orRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   rule: { flex: 1, height: 1, backgroundColor: UI.line },
   or: { fontSize: 12, fontWeight: '700', color: UI.muted, textTransform: 'uppercase' },
@@ -295,5 +239,4 @@ const styles = StyleSheet.create({
   noticeBad: { color: COLORS.badEdge, backgroundColor: UI.badSoft },
   links: { alignItems: 'center', gap: 12, paddingTop: 2 },
   link: { fontSize: 15, fontWeight: '700' },
-  fine: { fontSize: 12.5, lineHeight: 18, color: UI.muted, textAlign: 'center' },
 });
