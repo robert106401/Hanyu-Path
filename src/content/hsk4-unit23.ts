@@ -1,7 +1,36 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U23_TEXT is the short text of the unit's reading & writing lesson. */
+const U23_TEXT: Passage = {
+  title: { en: 'The Chinese contest', id: 'Lomba bahasa Mandarin' },
+  lines: [
+    { sentence: say(['上', '个', '月', '，', '学校', '举办', '了', '一', '个', '中文', '比赛', '。'], 'Last month the school held a Chinese contest.', 'Bulan lalu sekolah mengadakan lomba bahasa Mandarin.') },
+    { sentence: say(['每', '个', '班', '可以', '报名', '参加', '，', '每', '个', '队', '有', '三', '个', '人', '。'], 'Every class could sign up, with three people in each team.', 'Setiap kelas boleh mendaftar, dan setiap tim terdiri dari tiga orang.') },
+    { sentence: say(['同学', '们', '都', '选', '丽娜', '做', '队长', '，', '因为', '她', '的', '中文', '很', '优秀', '。'], 'The classmates all chose Rina as captain because her Chinese was excellent.', 'Teman-teman sekelas memilih Rina jadi kapten karena bahasa Mandarinnya sangat bagus.') },
+    { sentence: say(['丽娜', '有点儿', '紧张', '，', '可是', '她', '还是', '同意', '了', '。'], 'Rina was a bit nervous, but she still said yes.', 'Rina agak gugup, tapi tetap menyanggupi.') },
+    { sentence: say(['比赛', '以前', '，', '她们', '每', '天', '下课', '以后', '一起', '练习', '。'], 'Before the contest, they practised together every day after class.', 'Sebelum lomba, mereka berlatih bersama setiap hari sepulang kelas.') },
+    { sentence: say(['不管', '多', '累', '，', '她们', '都', '没有', '停', '下来', '。'], 'No matter how tired they were, they never stopped.', 'Selelah apa pun, mereka tidak berhenti.') },
+    { sentence: say(['比赛', '那', '天', '，', '来', '参加', '的', '人数', '比', '她们', '想', '的', '多', '很', '多', '。'], 'On contest day, many more people took part than they had expected.', 'Pada hari lomba, pesertanya jauh lebih banyak dari dugaan mereka.') },
+    { sentence: say(['丽娜', '的', '队', '表现', '得', '很', '好', '，', '进入', '了', '最后', '一', '场', '比赛', '。'], 'Rina\'s team did very well and got into the final round.', 'Tim Rina tampil sangat baik dan masuk babak terakhir.') },
+    { sentence: say(['最后', '，', '她们', '获得', '了', '第', '二', '名', '。'], 'In the end they won second place.', 'Akhirnya mereka meraih juara dua.') },
+    { sentence: say(['虽然', '没有', '得到', '第', '一', '名', '，', '但是', '丽娜', '觉得', '这', '次', '活动', '让', '她们', '成为', '了', '更', '好', '的', '朋友', '。'], 'Though they didn\'t win first place, Rina felt the event had made them better friends.', 'Meski tidak juara satu, Rina merasa kegiatan ini membuat mereka makin akrab.') },
+  ],
+};
+
+/** U23_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U23_TALK: Passage = {
+  title: { en: 'Signing up', id: 'Mendaftar' },
+  lines: [
+    { speaker: Character.Wang, sentence: say(['丽娜', '，', '学校', '要', '举办', '中文', '比赛', '，', '你们', '班', '报名', '了', '吗', '？'], 'Rina, the school is holding a Chinese contest. Has your class signed up?', 'Rina, sekolah akan mengadakan lomba bahasa Mandarin. Kelasmu sudah mendaftar?') },
+    { speaker: Character.Rina, sentence: say(['报名', '了', '，', '王', '老师', '。', '同学', '们', '选', '我', '做', '队长', '。'], 'Yes, Teacher Wang. The class chose me as captain.', 'Sudah, Bu Wang. Teman-teman memilihku jadi kapten.') },
+    { speaker: Character.Wang, sentence: say(['太', '好', '了', '！', '你们', '准备', '得', '怎么样', '了', '？'], 'Great! How are your preparations going?', 'Bagus! Bagaimana persiapan kalian?') },
+    { speaker: Character.Rina, sentence: say(['我们', '每', '天', '练习', '一', '个', '小时', '，', '可是', '我', '还是', '有点儿', '担心', '。'], 'We practise an hour every day, but I\'m still a bit worried.', 'Kami berlatih satu jam setiap hari, tapi aku masih agak khawatir.') },
+    { speaker: Character.Wang, sentence: say(['别', '担心', '，', '不管', '结果', '怎么样', '，', '参加', '就', '很', '好', '。'], 'Don\'t worry. Whatever the result, taking part is great.', 'Jangan khawatir. Apa pun hasilnya, ikut saja sudah bagus.') },
+    { speaker: Character.Rina, sentence: say(['谢谢', '老师', '，', '我们', '一定', '努力', '。'], 'Thank you, Teacher. We\'ll do our best.', 'Terima kasih, Bu. Kami pasti berusaha.') },
+  ],
+};
 /**
  * HSK4_UNIT23 teaches a school Chinese contest with 2025 level 1–3 words,
  * level-4 words planned for units 1–22 and this unit's level-4 words.
@@ -346,6 +375,46 @@ export const HSK4_UNIT23: Unit = {
         },
         { kind: K.Write, word: '成功', char: '功' },
         { kind: K.Match, words: ['获得', '取得', '成功', '成为', '优秀'] },
+      ],
+    },
+    {
+      id: 'hsk4-u23-text',
+      title: { en: 'Reading & writing: our team captain', id: 'Membaca & menulis: kapten tim kami' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U23_TEXT },
+        { kind: K.ReadPassage, passage: U23_TEXT, question: { prompt: say(['同学', '们', '为什么', '选', '丽娜', '做', '队长', '？'], 'Why did the classmates choose Rina as captain?', 'Kenapa teman-teman memilih Rina jadi kapten?'), options: [say(['她', '来', '中国', '的', '时间', '最', '长'], 'She had been in China longest', 'Dia paling lama di Tiongkok'),
+          say(['她', '的', '中文', '很', '优秀'], 'Her Chinese was excellent', 'Bahasa Mandarinnya sangat bagus'),
+          say(['她', '是', '老师', '的', '朋友'], 'She was the teacher\'s friend', 'Dia teman guru'),
+          say(['她', '自己', '想', '做', '队长'], 'She wanted to be captain', 'Dia sendiri ingin jadi kapten')], answer: 1 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U23_TEXT, question: { prompt: say(['比赛', '以前', '，', '她们', '怎么', '练习', '？'], 'How did they practise before the contest?', 'Bagaimana mereka berlatih sebelum lomba?'), options: [say(['每', '个', '星期', '练习', '一', '次'], 'Once a week', 'Seminggu sekali'),
+          say(['自己', '在', '家', '练习'], 'Each at home', 'Sendiri-sendiri di rumah'),
+          say(['每', '天', '下课', '以后', '一起', '练习'], 'Together every day after class', 'Bersama setiap hari sepulang kelas'),
+          say(['请', '老师', '上课', '的', '时候', '练习'], 'During class with the teacher', 'Di kelas bersama guru')], answer: 2 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U23_TEXT, question: { prompt: say(['丽娜', '的', '队', '最后', '怎么样', '？'], 'How did Rina\'s team do in the end?', 'Bagaimana hasil tim Rina akhirnya?'), options: [say(['获得', '了', '第', '一', '名'], 'Won first place', 'Juara satu'),
+          say(['没有', '进入', '最后', '一', '场', '比赛'], 'Didn\'t reach the final round', 'Tidak masuk babak terakhir'),
+          say(['没有', '参加', '比赛'], 'Didn\'t take part', 'Tidak ikut lomba'),
+          say(['获得', '了', '第', '二', '名'], 'Won second place', 'Juara dua')], answer: 3 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U23_TALK, question: { prompt: say(['丽娜', '的', '班', '报名', '了', '吗', '？'], 'Has Rina\'s class signed up?', 'Apakah kelas Rina sudah mendaftar?'), options: [say(['报名', '了', '，', '丽娜', '做', '队长'], 'Yes, with Rina as captain', 'Sudah, Rina jadi kapten'),
+          say(['还', '没有', '报名'], 'Not yet', 'Belum'),
+          say(['王', '老师', '不', '让', '报名'], 'Teacher Wang won\'t let them', 'Bu Wang tidak mengizinkan'),
+          say(['同学', '们', '不', '想', '参加'], 'The class doesn\'t want to', 'Teman-teman tidak mau ikut')], answer: 0 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U23_TALK, question: { prompt: say(['王', '老师', '对', '丽娜', '说', '了', '什么', '？'], 'What did Teacher Wang tell Rina?', 'Apa kata Bu Wang kepada Rina?'), options: [say(['一定', '要', '得', '第', '一', '名'], 'You must win first place', 'Harus juara satu'),
+          say(['每', '天', '要', '练习', '三', '个', '小时'], 'Practise three hours a day', 'Berlatih tiga jam sehari'),
+          say(['不管', '结果', '怎么样', '，', '参加', '就', '很', '好'], 'Whatever the result, taking part is great', 'Apa pun hasilnya, ikut saja sudah bagus'),
+          say(['她', '不', '应该', '做', '队长'], 'She shouldn\'t be captain', 'Dia tidak seharusnya jadi kapten')], answer: 2 }, part: { index: 2, of: 2 } },
+        { kind: K.Order, items: [say(['学校', '举办', '了', '一', '个', '中文', '比赛', '。'], 'The school held a Chinese contest.', 'Sekolah mengadakan lomba bahasa Mandarin.'),
+          say(['同学', '们', '选', '丽娜', '做', '队长', '。'], 'The classmates chose Rina as captain.', 'Teman-teman memilih Rina jadi kapten.'),
+          say(['她们', '每', '天', '下课', '以后', '一起', '练习', '。'], 'They practised together every day after class.', 'Mereka berlatih bersama setiap hari sepulang kelas.'),
+          say(['她们', '进入', '了', '最后', '一', '场', '比赛', '。'], 'They got into the final round.', 'Mereka masuk babak terakhir.'),
+          say(['最后', '她们', '获得', '了', '第', '二', '名', '。'], 'In the end they won second place.', 'Akhirnya mereka juara dua.')], hint: { en: 'Put the contest story in order.', id: 'Urutkan cerita lomba ini.' } },
+        { kind: K.Compose, word: '不管', model: say(['不管', '天气', '怎么样', '，', '我', '每', '天', '都', '去', '跑步', '。'], 'Whatever the weather, I go running every day.', 'Bagaimanapun cuacanya, aku lari setiap hari.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Write about a contest or activity you took part in: how did you prepare, how did you do, and what did you learn? Write at least 80 characters.', id: 'Tulis tentang lomba atau kegiatan yang pernah kamu ikuti: bagaimana persiapanmu, bagaimana hasilnya, dan apa yang kamu pelajari? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['报名', '表现', '获得'], checklist: [{ en: 'I said what the activity was and how I signed up.', id: 'Aku menyebutkan kegiatannya dan cara mendaftar.' }, { en: 'I said how I prepared.', id: 'Aku menyebutkan persiapanku.' }, { en: 'I said the result and how I felt.', id: 'Aku menyebutkan hasilnya dan perasaanku.' }], model: [say(['去年', '，', '我们', '学校', '举行', '了', '一', '个', '唱', '歌', '比赛', '，', '我', '报名', '参加', '了', '。'], 'Last year our school held a singing contest, and I signed up.', 'Tahun lalu sekolah kami mengadakan lomba menyanyi, dan aku mendaftar.'),
+          say(['比赛', '以前', '，', '我', '每', '天', '晚上', '都', '练习', '一', '个', '小时', '。'], 'Before the contest I practised an hour every evening.', 'Sebelum lomba, aku berlatih satu jam setiap malam.'),
+          say(['比赛', '那', '天', '，', '我', '非常', '紧张', '，', '可是', '我', '的', '表现', '还', '不错', '。'], 'On the day I was very nervous, but I did quite well.', 'Pada hari lomba aku sangat gugup, tapi penampilanku cukup baik.'),
+          say(['最后', '我', '获得', '了', '第', '三', '名', '。'], 'In the end I won third place.', 'Akhirnya aku juara tiga.'),
+          say(['虽然', '没有', '得到', '第', '一', '名', '，', '但是', '我', '很', '高兴', '。'], 'I didn\'t win first place, but I was very happy.', 'Meski tidak juara satu, aku sangat senang.'),
+          say(['这', '次', '比赛', '让', '我', '知道', '，', '只要', '努力', '，', '就', '会', '有', '进', '步', '。'], 'This contest taught me that if you work hard, you\'ll improve.', 'Lomba ini mengajariku bahwa asal berusaha, pasti ada kemajuan.')] },
       ],
     },
     {
