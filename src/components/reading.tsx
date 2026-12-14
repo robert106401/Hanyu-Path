@@ -30,6 +30,8 @@ export const SPEAKER_NAME: Record<Character, string> = {
   [Character.Ayu]: '阿玉',
   [Character.Advisor]: '周老师',
   [Character.Roommate]: '努尔兰',
+  [Character.Landlord]: '房东',
+  [Character.Neighbour]: '邻居',
 };
 
 /** SPEAKER_COLOR gives each character a steady colour in dialogues. */
@@ -50,6 +52,8 @@ export const SPEAKER_COLOR: Record<Character, string> = {
   [Character.Ayu]: '#B0517A',
   [Character.Advisor]: '#5B4B8A',
   [Character.Roommate]: '#2F7D5B',
+  [Character.Landlord]: '#7A5C3E',
+  [Character.Neighbour]: '#4A7FA0',
 };
 
 /** Voices tell speakers apart with pitch, since the browser offers one Mandarin voice at best. */
@@ -70,6 +74,8 @@ const VOICE: Record<Character | 'narrator', Read> = {
   [Character.Ayu]: { rate: 0.95, pitch: 1.2 },
   [Character.Advisor]: { rate: 0.85, pitch: 1.05 },
   [Character.Roommate]: { rate: 0.9, pitch: 0.85 },
+  [Character.Landlord]: { rate: 0.85, pitch: 0.9 },
+  [Character.Neighbour]: { rate: 0.9, pitch: 1.1 },
   narrator: { rate: 0.88, pitch: 1 },
 };
 

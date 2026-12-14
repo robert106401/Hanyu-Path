@@ -9,6 +9,7 @@ import { LIFE_EAT_SCENES } from './scenes/life-eat';
 import { LIFE_GO_SCENES } from './scenes/life-go';
 import { LIFE_SHOP_SCENES } from './scenes/life-shop';
 import { LIFE_FRIENDS_SCENES } from './scenes/life-friends';
+import { LIFE_STAY_SCENES } from './scenes/life-stay';
 import { WORK_SCENES } from './scenes/work';
 import { WORK_2F_SCENES } from './scenes/work-2f';
 import { WORK_3F_SCENES } from './scenes/work-3f';
@@ -195,6 +196,7 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...LIFE_GO_SCENES,
   ...LIFE_SHOP_SCENES,
   ...LIFE_FRIENDS_SCENES,
+  ...LIFE_STAY_SCENES,
   ...WORK_SCENES,
   ...WORK_2F_SCENES,
   ...WORK_3F_SCENES,
