@@ -52,7 +52,7 @@ const ctaCheck = async (where) => {
 const chip = await p.evaluate(() => [...document.querySelectorAll('[role=button]')].map((e) => e.getAttribute('aria-label')).find((l) => l && /^HSK.*, /.test(l)));
 await click(chip);
 await sleep(400);
-await click(units[0].id.startsWith('life-') ? 'Daily life' : 'Work');
+await click(units[0].id.startsWith('life-') ? 'Daily life' : units[0].id.startsWith('study-') ? 'Study in China' : 'Work');
 await sleep(600);
 
 for (const unit of units) {

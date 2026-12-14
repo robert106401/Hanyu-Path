@@ -1,0 +1,180 @@
+import type { ReactNode } from 'react';
+import { Circle, Ellipse, G, Path, Rect, Text as SvgText } from 'react-native-svg';
+import type { STUDY_WORDS } from '../../content/vocab/study';
+import { COLORS, FONT } from '../../theme';
+import { INK } from '../sceneKit';
+import { Backdrop } from './hsk4-work-kit';
+
+/** PLUM is the study line's colour, used for the campus's signs and accents. */
+const PLUM = '#7B4FA6';
+const SKIN = '#D9A27A';
+const GREEN = '#2F7D5B';
+
+/** Person draws a calm figure from the chest up, with optional glasses, cap or longer hair. */
+function Person(props: { x: number; y: number; shirt: string; hair?: 'short' | 'long' | 'cap'; glasses?: boolean; skin?: string }) {
+  const hair = props.hair ?? 'short';
+  return (
+    <G transform={`translate(${props.x} ${props.y})`}>
+      <Path d="M-28 58 q0 -34 28 -34 q28 0 28 34 Z" fill={props.shirt} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+      {hair === 'long' && <Path d="M-16 4 q-2 26 6 30 h20 q8 -4 6 -30 Z" fill={INK} />}
+      <Circle cx={0} cy={4} r={14} fill={props.skin ?? SKIN} stroke={INK} strokeWidth={2} />
+      {hair === 'cap' ? (
+        <Path d="M-14 0 q0 -14 14 -14 q14 0 14 14 Z" fill="#fff" stroke={INK} strokeWidth={1.6} />
+      ) : (
+        <Path d="M-14 2 q1 -17 14 -17 q13 0 14 17 q-4 -9 -14 -9 q-10 0 -14 9 Z" fill={INK} />
+      )}
+      {props.glasses ? (
+        <G>
+          <Rect x={-10} y={1} width={8} height={6} rx={2} fill="none" stroke={INK} strokeWidth={1.4} />
+          <Rect x={2} y={1} width={8} height={6} rx={2} fill="none" stroke={INK} strokeWidth={1.4} />
+          <Path d="M-2 4 h4" stroke={INK} strokeWidth={1.4} />
+        </G>
+      ) : (
+        <G>
+          <Circle cx={-5} cy={4} r={1.5} fill={INK} />
+          <Circle cx={5} cy={4} r={1.5} fill={INK} />
+        </G>
+      )}
+      <Path d="M-4 11 q4 2.5 8 0" stroke={INK} strokeWidth={1.5} fill="none" strokeLinecap="round" />
+    </G>
+  );
+}
+
+/** Sign writes a short line of hanzi on a plaque. */
+function Sign(props: { x: number; y: number; w: number; text: string; fill?: string; ink?: string; size?: number }) {
+  return (
+    <G>
+      <Rect x={props.x} y={props.y} width={props.w} height={20} rx={4} fill={props.fill ?? '#fff'} stroke={INK} strokeWidth={1.6} />
+      <SvgText x={props.x + props.w / 2} y={props.y + 15} fontSize={props.size ?? 12} fontWeight="900" fill={props.ink ?? INK} textAnchor="middle" fontFamily={FONT.hanzi}>
+        {props.text}
+      </SvgText>
+    </G>
+  );
+}
+
+/** Mosque draws a domed mosque with a minaret and a crescent. */
+function Mosque(props: { x: number; y: number }) {
+  return (
+    <G transform={`translate(${props.x} ${props.y})`}>
+      <Rect x={-36} y={20} width={72} height={46} fill="#F3EBDA" stroke={INK} strokeWidth={2} />
+      <Path d="M-24 20 q0 -30 24 -34 q24 4 24 34 Z" fill={GREEN} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+      <Path d="M0 -14 v-8" stroke={INK} strokeWidth={1.6} />
+      <Circle cx={0} cy={-25} r={3} fill={COLORS.gold} stroke={INK} strokeWidth={1.2} />
+      <Rect x={44} y={-16} width={10} height={82} fill="#F3EBDA" stroke={INK} strokeWidth={2} />
+      <Path d="M42 -16 l7 -12 l7 12 Z" fill={GREEN} stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
+      <Path d="M-10 66 v-20 q0 -10 10 -10 q10 0 10 10 v20" fill="#C9B79C" stroke={INK} strokeWidth={1.6} />
+    </G>
+  );
+}
+
+/** STUDY_SCENES draws every word and name the study line teaches. */
+export const STUDY_SCENES: Record<keyof typeof STUDY_WORDS, () => ReactNode> = {
+  里兹基: () => (
+    <G>
+      <Backdrop color="#EFE9F6" />
+      <Person x={64} y={40} shirt="#4F6D9A" />
+      <Rect x={98} y={64} width={42} height={30} rx={3} fill="#2B2F3A" stroke={INK} strokeWidth={1.8} />
+      <Rect x={102} y={68} width={34} height={20} rx={2} fill="#CFE0F5" />
+      <Path d="M94 94 h50" stroke={INK} strokeWidth={2.4} strokeLinecap="round" />
+      <Sign x={10} y={10} w={34} text="ID" size={11} />
+    </G>
+  ),
+  阿玉: () => (
+    <G>
+      <Backdrop color="#F6EAF0" />
+      <Person x={70} y={40} shirt="#B0517A" hair="long" />
+      <Rect x={104} y={58} width={34} height={44} rx={3} fill="#fff" stroke={INK} strokeWidth={1.8} />
+      <Path d="M110 68 h22 M110 76 h22 M110 84 h16" stroke={COLORS.lineEdge} strokeWidth={2.2} strokeLinecap="round" />
+      <Path d="M132 92 l8 -14" stroke={PLUM} strokeWidth={2.6} strokeLinecap="round" />
+    </G>
+  ),
+  周老师: () => (
+    <G>
+      <Backdrop color="#ECE8F4" />
+      <Rect x={14} y={14} width={132} height={86} rx={8} fill="#fff" stroke={INK} strokeWidth={2} />
+      <Rect x={14} y={14} width={132} height={14} rx={8} fill={PLUM} />
+      <Person x={80} y={44} shirt="#5B4B8A" hair="long" glasses />
+      <Path d="M30 108 h100" stroke={INK} strokeWidth={3} strokeLinecap="round" />
+    </G>
+  ),
+  海川大学: () => (
+    <G>
+      <Backdrop color="#E8F0F6" />
+      <Rect x={22} y={44} width={14} height={62} fill="#E9E1D2" stroke={INK} strokeWidth={2} />
+      <Rect x={124} y={44} width={14} height={62} fill="#E9E1D2" stroke={INK} strokeWidth={2} />
+      <Rect x={16} y={28} width={128} height={22} rx={3} fill={PLUM} stroke={INK} strokeWidth={2} />
+      <SvgText x={80} y={44} fontSize={14} fontWeight="900" fill="#fff" textAnchor="middle" fontFamily={FONT.hanzi}>
+        海川大学
+      </SvgText>
+      <Path d="M36 106 h88" stroke={INK} strokeWidth={2} />
+      <Rect x={60} y={66} width={40} height={40} fill="#F3EBDA" stroke={INK} strokeWidth={1.6} />
+      <Path d="M56 66 l24 -12 l24 12 Z" fill="#B85C4A" stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
+      <Circle cx={10} cy={100} r={8} fill="#BFD9C2" />
+      <Circle cx={150} cy={100} r={8} fill="#BFD9C2" />
+    </G>
+  ),
+  努尔兰: () => (
+    <G>
+      <Backdrop color="#E6F1EB" />
+      <Person x={66} y={40} shirt={GREEN} skin="#E6B996" />
+      <Rect x={102} y={50} width={40} height={52} rx={4} fill="#fff" stroke={INK} strokeWidth={1.8} />
+      <Path d="M108 60 h28" stroke={INK} strokeWidth={1.6} />
+      <Rect x={110} y={66} width={24} height={14} rx={2} fill="#7FB8E6" />
+      <Rect x={110} y={66} width={24} height={4} fill="#F2C94C" />
+      <Path d="M108 88 h28 M108 94 h20" stroke={COLORS.lineEdge} strokeWidth={2} strokeLinecap="round" />
+    </G>
+  ),
+  室友: () => (
+    <G>
+      <Backdrop color="#EFE9F6" />
+      <Rect x={14} y={70} width={52} height={30} rx={4} fill="#C9D7EA" stroke={INK} strokeWidth={2} />
+      <Rect x={94} y={70} width={52} height={30} rx={4} fill="#D7EADB" stroke={INK} strokeWidth={2} />
+      <Rect x={18} y={62} width={18} height={10} rx={3} fill="#fff" stroke={INK} strokeWidth={1.4} />
+      <Rect x={124} y={62} width={18} height={10} rx={3} fill="#fff" stroke={INK} strokeWidth={1.4} />
+      <Rect x={64} y={18} width={32} height={24} rx={2} fill="#DCEBFA" stroke={INK} strokeWidth={1.8} />
+      <Path d="M80 18 v24 M64 30 h32" stroke={INK} strokeWidth={1.2} />
+      <Person x={40} y={22} shirt="#4F6D9A" />
+      <Person x={120} y={22} shirt={GREEN} skin="#E6B996" />
+    </G>
+  ),
+  清真寺: () => (
+    <G>
+      <Backdrop color="#E2F1EA" />
+      <Mosque x={68} y={36} />
+      <Path d="M8 104 h144" stroke={INK} strokeWidth={2} />
+    </G>
+  ),
+  主麻: () => (
+    <G>
+      <Backdrop color="#E2F1EA" />
+      <Rect x={12} y={14} width={40} height={40} rx={6} fill="#fff" stroke={INK} strokeWidth={2} />
+      <Rect x={12} y={14} width={40} height={12} rx={6} fill={GREEN} />
+      <SvgText x={32} y={48} fontSize={18} fontWeight="900" fill={INK} textAnchor="middle" fontFamily={FONT.hanzi}>
+        五
+      </SvgText>
+      {[0, 1, 2].map((r) =>
+        [0, 1, 2, 3].map((c) => (
+          <G key={`${r}${c}`}>
+            <Rect x={66 + c * 22} y={40 + r * 24} width={18} height={16} rx={3} fill={r === 0 ? '#E9D8A6' : '#D8C79A'} stroke={INK} strokeWidth={1.2} />
+            <Circle cx={75 + c * 22} cy={38 + r * 24} r={5} fill="#fff" stroke={INK} strokeWidth={1.2} />
+          </G>
+        )),
+      )}
+      <Ellipse cx={32} cy={92} rx={20} ry={12} fill="#BFD9C2" />
+    </G>
+  ),
+  开斋: () => (
+    <G>
+      <Backdrop color="#F6E7D6" />
+      <Circle cx={124} cy={56} r={18} fill="#F2A65A" />
+      <Path d="M0 64 h160 v56 h-160 Z" fill="#E7C9A5" />
+      <Rect x={18} y={74} width={124} height={8} rx={3} fill="#A9744A" stroke={INK} strokeWidth={1.6} />
+      <Ellipse cx={48} cy={72} rx={18} ry={5} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      {[0, 1, 2].map((i) => (
+        <Ellipse key={i} cx={40 + i * 8} cy={68} rx={4} ry={3} fill="#6B3A22" />
+      ))}
+      <Rect x={84} y={50} width={14} height={22} rx={3} fill="#DCEBFA" stroke={INK} strokeWidth={1.6} />
+      <Path d="M80 44 a10 10 0 1 0 8 14 a8 8 0 1 1 -8 -14 Z" fill={COLORS.gold} stroke={INK} strokeWidth={1.2} transform="translate(-50 -26)" />
+    </G>
+  ),
+};

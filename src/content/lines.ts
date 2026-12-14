@@ -13,13 +13,15 @@ import { WORK_1F_LEAVE } from './tracks/work-1f-leave';
 import { WORK_1F_CHAT } from './tracks/work-1f-chat';
 import { WORK_1F_DINNER } from './tracks/work-1f-dinner';
 import { WORK_1F_CLIENT } from './tracks/work-1f-client';
+import { STUDY_APPLY_GUIDE } from './tracks/study-apply-guide';
+import { STUDY_ARRIVE_HALAL } from './tracks/study-arrive-halal';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
  * LineId names each learning line on the home screen's line map. The HSK line is the trunk
  * that teaches the system; the life and work lines branch off it to put Chinese to use.
  */
-export const LineId = { Hsk: 'hsk', Life: 'life', Work: 'work' } as const;
+export const LineId = { Hsk: 'hsk', Life: 'life', Work: 'work', Study: 'study' } as const;
 export type LineId = (typeof LineId)[keyof typeof LineId];
 
 /** LineStop is one stop on a branch line: a scene or unit, built (unit) or still planned. */
@@ -186,13 +188,100 @@ export const WORK: Line = {
   ],
 };
 
+/**
+ * STUDY is the study-in-China line: Rizky and Ayu apply to a (made-up) university in Hangzhou,
+ * settle in, take degree classes in Chinese and prepare for the CSCA. Each section is a place on
+ * the campus map: the gate, the residence, the teaching building, the library and the exam hall.
+ */
+export const STUDY: Line = {
+  id: LineId.Study,
+  name: { en: 'Study in China', id: 'Kuliah di Tiongkok' },
+  tagline: { en: 'Apply, settle in, study a degree in Chinese', id: 'Mendaftar, beradaptasi, kuliah dalam bahasa Mandarin' },
+  color: '#7B4FA6',
+  edge: '#5C3A80',
+  soft: '#F1EAF8',
+  opensAfter: 4,
+  sections: [
+    {
+      id: 'apply',
+      name: { en: 'Apply', id: 'Mendaftar' },
+      icon: '1',
+      stops: [
+        stop('study-apply-fair', 'Ask at a study fair', 'Bertanya di pameran studi', 4),
+        stop(STUDY_APPLY_GUIDE.id, STUDY_APPLY_GUIDE.title.en, STUDY_APPLY_GUIDE.title.id, 4, STUDY_APPLY_GUIDE),
+        stop('study-apply-papers', 'Get your documents ready', 'Menyiapkan dokumen', 4),
+        stop('study-apply-plan', 'Write a study plan', 'Menulis rencana studi', 4),
+        stop('study-apply-test', 'CSCA test day', 'Hari tes CSCA', 4),
+        stop('study-apply-interview', 'Video interview', 'Wawancara video', 4),
+        stop('study-apply-visa', 'Challenge: the offer and the visa', 'Tantangan: surat diterima dan visa', 4),
+      ],
+    },
+    {
+      id: 'arrive',
+      name: { en: 'First month', id: 'Bulan pertama' },
+      icon: '2',
+      stops: [
+        stop('study-arrive-airport', 'Land in Hangzhou', 'Tiba di Hangzhou', 4),
+        stop('study-arrive-enrol', 'Enrol at the university', 'Daftar ulang di kampus', 4),
+        stop('study-arrive-room', 'Move into the residence', 'Pindah ke asrama', 4),
+        stop('study-arrive-permit', 'Health check and residence permit', 'Cek kesehatan dan izin tinggal', 4),
+        stop('study-arrive-cards', 'Bank card and SIM card', 'Kartu bank dan kartu SIM', 4),
+        stop(STUDY_ARRIVE_HALAL.id, STUDY_ARRIVE_HALAL.title.en, STUDY_ARRIVE_HALAL.title.id, 4, STUDY_ARRIVE_HALAL),
+        stop('study-arrive-courses', 'Choose courses', 'Memilih mata kuliah', 4),
+        stop('study-arrive-week', 'Challenge: the first week', 'Tantangan: minggu pertama', 4),
+      ],
+    },
+    {
+      id: 'class',
+      name: { en: 'In class', id: 'Di kelas' },
+      icon: '3',
+      stops: [
+        stop('study-class-first', 'The first major class', 'Kuliah jurusan pertama', 4),
+        stop('study-class-ask', 'Ask the professor', 'Bertanya kepada dosen', 4),
+        stop('study-class-email', 'Email a professor', 'Mengirim email ke dosen', 4),
+        stop('study-class-group', 'Group work', 'Kerja kelompok', 4),
+        stop('study-class-library', 'Research in the library', 'Mencari bahan di perpustakaan', 4),
+        stop('study-class-exams', 'Midterms and finals', 'UTS dan UAS', 4),
+        stop('study-class-talk', 'Challenge: a group presentation', 'Tantangan: presentasi kelompok', 4),
+      ],
+    },
+    {
+      id: 'academic',
+      name: { en: 'Academic', id: 'Akademik' },
+      icon: '4',
+      stops: [
+        stop('study-academic-lecture', 'Take notes at a lecture', 'Mencatat kuliah umum', 5),
+        stop('study-academic-textbook', 'Read a textbook', 'Membaca buku teks', 5),
+        stop('study-academic-lab', 'Lab class (science)', 'Praktikum (sains)', 5),
+        stop('study-academic-article', 'Find the argument (humanities)', 'Menemukan argumen (humaniora)', 5),
+        stop('study-academic-discuss', 'Speak up in class', 'Berpendapat di kelas', 5),
+        stop('study-academic-paper', 'Write a short paper', 'Menulis makalah pendek', 5),
+        stop('study-academic-advisor', 'Talk with your supervisor', 'Berdiskusi dengan pembimbing', 5),
+        stop('study-academic-final', 'Challenge: final presentation', 'Tantangan: presentasi akhir', 5),
+      ],
+    },
+    {
+      id: 'csca',
+      name: { en: 'CSCA prep', id: 'Persiapan CSCA' },
+      icon: 'C',
+      stops: [
+        stop('study-csca-hanzi', 'Look-alike characters', 'Karakter yang mirip', 5),
+        stop('study-csca-words', 'Choosing the right word', 'Memilih kata yang tepat', 5),
+        stop('study-csca-logic', 'Following a paragraph', 'Memahami alur paragraf', 5),
+        stop('study-csca-reading', 'Subject reading', 'Bacaan bidang studi', 5),
+        stop('study-csca-timed', 'Timed practice', 'Latihan berwaktu', 5),
+      ],
+    },
+  ],
+};
+
 /** LINES lists the branch lines in the order they branch off the HSK trunk. */
-export const LINES: readonly Line[] = [LIFE, WORK];
+export const LINES: readonly Line[] = [LIFE, WORK, STUDY];
 
 /** lineOf returns the branch line with the given id. */
-export const lineOf = (id: typeof LineId.Life | typeof LineId.Work): Line => (id === LineId.Life ? LIFE : WORK);
+export const lineOf = (id: Exclude<LineId, typeof LineId.Hsk>): Line => (id === LineId.Life ? LIFE : id === LineId.Work ? WORK : STUDY);
 
-/** TRACK_UNITS lists every built life and work unit. */
+/** TRACK_UNITS lists every built life, work and study unit. */
 export const TRACK_UNITS: readonly Unit[] = LINES.flatMap((l) => l.sections.flatMap((s) => s.stops.flatMap((st) => st.unit ?? [])));
 
 /** ALL_UNITS is the HSK course followed by every built life and work unit, for looking lessons up by id. */

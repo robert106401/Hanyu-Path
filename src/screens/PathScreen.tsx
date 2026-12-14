@@ -16,8 +16,8 @@ import { COLORS, UI, FONT, ThemeStyle } from '../theme';
 import { useHomeLayout, useThemeStyle, useUiPalette } from '../appearance/store';
 import { HomeLayout } from '../appearance/themes';
 import { getWord } from '../content/words';
-import { LIFE, LineId, WORK } from '../content/lines';
-import { ForkSign, levelDone, LifeTown, LineChip, LineMap, WorkTower, whereOnLine } from './lines/LineHome';
+import { LIFE, LineId, STUDY, WORK } from '../content/lines';
+import { CampusMap, ForkSign, levelDone, LifeTown, LineChip, LineMap, WorkTower, whereOnLine } from './lines/LineHome';
 
 const NodeState = { Done: 'done', Current: 'current', Locked: 'locked' } as const;
 type NodeState = (typeof NodeState)[keyof typeof NodeState];
@@ -218,6 +218,7 @@ export function PathScreen(props: Props) {
 
       {line === LineId.Life && <LifeTown line={LIFE} completed={completed} locale={locale} onStart={props.onStart} />}
       {line === LineId.Work && <WorkTower line={WORK} completed={completed} locale={locale} onStart={props.onStart} />}
+      {line === LineId.Study && <CampusMap line={STUDY} completed={completed} locale={locale} onStart={props.onStart} />}
       {line === LineId.Hsk && (
       <>
       <LevelTabs
@@ -338,6 +339,7 @@ export function PathScreen(props: Props) {
 
         {level === 1 && levelDone(1, completed) && <ForkSign line={LIFE} locale={locale} onPress={() => props.onLine(LineId.Life)} />}
         {level === 3 && levelDone(3, completed) && <ForkSign line={WORK} locale={locale} onPress={() => props.onLine(LineId.Work)} />}
+        {level === 4 && levelDone(4, completed) && <ForkSign line={STUDY} locale={locale} onPress={() => props.onLine(LineId.Study)} />}
         <NextLevel level={level} locale={locale} onSelect={setLevel} />
         <Text style={styles.note}>{t(locale, 'prototype')}</Text>
       </ScrollView>
