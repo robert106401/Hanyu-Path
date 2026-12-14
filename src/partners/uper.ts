@@ -14,7 +14,7 @@ const UPER_WHATSAPP = '6281116612062';
  * for study-in-China advice and live online classes. Enrolment happens on UPER's own pages for
  * now; an API link-up can replace these later without touching the screens.
  */
-export const UperLink = { Advisor: 'advisor', Classes: 'classes', CourseAdvice: 'courseAdvice' } as const;
+export const UperLink = { Advisor: 'advisor', Classes: 'classes', CourseAdvice: 'courseAdvice', Academic: 'academic' } as const;
 export type UperLink = (typeof UperLink)[keyof typeof UperLink];
 
 /** WHATSAPP_GREETING is the message pre-filled when a learner opens a chat with UPER's advisors. */
@@ -27,5 +27,6 @@ const WHATSAPP_GREETING: Gloss = {
 export function uperUrl(link: UperLink, locale: Locale): string {
   if (link === UperLink.Advisor) return `https://wa.me/${UPER_WHATSAPP}?text=${encodeURIComponent(WHATSAPP_GREETING[locale])}`;
   if (link === UperLink.Classes) return `https://uperedu.com/enrollment?lang=${locale}&${UPER_TRACKING}`;
+  if (link === UperLink.Academic) return `https://uperedu.com/csca?lang=${locale}&${UPER_TRACKING}`;
   return `https://uperedu.com/chat?lang=${locale}&${UPER_TRACKING}`;
 }
