@@ -77,6 +77,16 @@ paint(current);
 
 /** setTheme switches the whole app to a look at once and remembers it on this device. */
 export function setTheme(id: ThemeId): void {
+  // Moving between the playful and refined styles also returns the home screen to that
+  // style's own layout (map or outline), so the two looks differ as a whole, not just in colour.
+  if (THEMES[id].style !== THEMES[current].style) {
+    chosenLayout = null;
+    try {
+      localStorage.removeItem(LAYOUT_KEY);
+    } catch {
+      // Storage may be blocked; the reset still applies for this visit.
+    }
+  }
   current = id;
   paint(id);
   try {
