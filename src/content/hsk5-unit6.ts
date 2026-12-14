@@ -62,7 +62,7 @@ const COLUMN: Passage = {
     },
     {
       sentence: say(
-        ['回', '到', '雅加达', '以后', '，', '我', '的', '早饭', '变成', '了', '一', '盘', '炒饭', '。'],
+        ['回', '到', '雅加达', '以后', '，', '我', '的', '早饭', '变成', '了', '一', '盘', '炒', '米饭', '。'],
         'Back in Jakarta, my breakfast became a plate of fried rice.',
         'Setelah kembali ke Jakarta, sarapanku berubah menjadi sepiring nasi goreng.',
       ),
@@ -234,7 +234,7 @@ const HOTPOT: Passage = {
     {
       speaker: Character.Staff,
       sentence: say(
-        ['要不', '要', '主食', '？', '我们', '的', '炒饭', '很', '受', '欢迎', '。'],
+        ['要不', '要', '主食', '？', '我们', '的', '炒', '米饭', '很', '受', '欢迎', '。'],
         'Would you like a staple? Our fried rice is popular.',
         'Mau makanan pokok? Nasi goreng kami sangat disukai.',
       ),
@@ -413,7 +413,7 @@ export const HSK5_UNIT6: Unit = {
             'She can stir-fry many Chinese dishes.',
             'Dia bisa menumis banyak masakan Tiongkok.',
           ),
-          collocations: [say(['炒饭'], 'fried rice', 'nasi goreng')],
+          collocations: [say(['炒', '米饭'], 'fried rice', 'nasi goreng')],
         },
         { kind: K.Listen, word: '豆腐', options: ['大夫', '多少', '豆腐'] },
         {
@@ -1105,7 +1105,7 @@ export const HSK5_UNIT6: Unit = {
             options: [
               say(['烧烤'], 'Barbecue', 'Sate'),
               say(['豆浆', '和', '油条'], 'Soy milk and a fried dough stick', 'Susu kedelai dan cakwe'),
-              say(['炒饭'], 'Fried rice', 'Nasi goreng'),
+              say(['炒', '米饭'], 'Fried rice', 'Nasi goreng'),
               say(['火锅'], 'Hot pot', 'Hot pot'),
             ],
             answer: 1,
@@ -1223,12 +1223,12 @@ export const HSK5_UNIT6: Unit = {
               'Apa yang dikatakan pelayan sangat segar?',
             ),
             options: [
+              say(['油条'], 'The fried dough sticks', 'Cakwe'),
               say(['海鲜'], 'The seafood', 'Makanan laut'),
               say(['雪糕'], 'The ice cream', 'Es krim'),
-              say(['炒饭'], 'The fried rice', 'Nasi goreng'),
-              say(['油条'], 'The fried dough sticks', 'Cakwe'),
+              say(['炒', '米饭'], 'The fried rice', 'Nasi goreng'),
             ],
-            answer: 0,
+            answer: 1,
           },
           part: { index: 1, of: 3 },
         },
@@ -1242,12 +1242,12 @@ export const HSK5_UNIT6: Unit = {
               'Mengapa Rina tidak mau makanan pokok?',
             ),
             options: [
-              say(['炒饭', '太', '贵', '了'], 'The fried rice is too expensive', 'Nasi gorengnya terlalu mahal'),
-              say(['她', '不', '喜欢', '大米'], "She doesn't like rice", 'Dia tidak suka nasi'),
               say(['她', '已经', '吃', '饱', '了'], "She's already full", 'Dia sudah kenyang'),
               say(['她', '想', '吃', '甜品'], 'She wants a dessert', 'Dia ingin hidangan penutup'),
+              say(['炒', '米饭', '太', '贵', '了'], 'The fried rice is too expensive', 'Nasi gorengnya terlalu mahal'),
+              say(['她', '不', '喜欢', '大米'], "She doesn't like rice", 'Dia tidak suka nasi'),
             ],
-            answer: 3,
+            answer: 1,
           },
           part: { index: 2, of: 3 },
         },
@@ -1331,7 +1331,7 @@ export const HSK5_UNIT6: Unit = {
               'Orang Beijing pagi-pagi minum susu kedelai dan makan cakwe.',
             ),
             say(
-              ['雅加达', '人', '早上', '常常', '吃', '炒饭', '。'],
+              ['雅加达', '人', '早上', '常常', '吃', '炒', '米饭', '。'],
               'People in Jakarta often have fried rice in the morning.',
               'Orang Jakarta sering sarapan nasi goreng.',
             ),
@@ -1382,7 +1382,24 @@ export const HSK5_UNIT6: Unit = {
           ],
           model: [
             say(
-              ['我', '想', '给', '大家', '介绍', '我', '故乡', '的', '一', '道', '特色', '菜', '，', '炒饭', '。'],
+              [
+                '我',
+                '想',
+                '给',
+                '大家',
+                '介绍',
+                '我',
+                '故乡',
+                '的',
+                '一',
+                '道',
+                '特色',
+                '菜',
+                '，',
+                '炒',
+                '米饭',
+                '。',
+              ],
               "I'd like to introduce a speciality from my hometown: fried rice.",
               'Aku ingin memperkenalkan masakan khas kampung halamanku, nasi goreng.',
             ),
@@ -1394,7 +1411,8 @@ export const HSK5_UNIT6: Unit = {
             say(
               [
                 '做',
-                '炒饭',
+                '炒',
+                '米饭',
                 '很',
                 '简单',
                 '，',
