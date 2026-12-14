@@ -17,6 +17,7 @@ const LINE_COPY = {
   mapTitle: { en: 'Your learning lines', id: 'Jalur belajarmu' },
   mapHint: { en: 'Switch lines any time; each keeps its own progress.', id: 'Ganti jalur kapan saja; kemajuan tiap jalur tersimpan sendiri.' },
   close: { en: 'Close', id: 'Tutup' },
+  mapLink: { en: 'See all lines on the map →', id: 'Lihat semua jalur di peta →' },
   current: { en: 'You are here', id: 'Kamu di sini' },
   after: { en: 'Best after HSK', id: 'Paling pas setelah HSK' },
   open: { en: 'Open', id: 'Terbuka' },
@@ -48,6 +49,12 @@ const LINE_COPY = {
   lessons: { en: 'lessons', id: 'pelajaran' },
 } satisfies Record<string, Gloss>;
 
+/** SLOGAN is the app's line-map motto, shown in simple Chinese with its meaning underneath. */
+export const SLOGAN = {
+  hanzi: '你的路，你来走。',
+  gloss: { en: 'Your path, your way.', id: 'Jalurmu, pilihanmu.' },
+} as const;
+
 /** HSK_RED is the trunk line's colour on the map: the app's lantern red. */
 const HSK_RED = '#E5534B';
 
@@ -57,6 +64,10 @@ const unitDone = (unit: Unit, completed: readonly string[]) => unit.lessons.ever
 export const levelDone = (level: HskLevel, completed: readonly string[]) =>
   COURSE.filter((u) => u.level === level).every((u) => unitDone(u, completed));
 
+/** currentHskLevel is the level of the first unfinished HSK unit, or the top level once all are done. */
+export const currentHskLevel = (completed: readonly string[]): HskLevel =>
+  COURSE.find((u) => !unitDone(u, completed))?.level ?? COURSE[COURSE.length - 1].level;
+
 /** stopsDone counts a branch line's finished stops. */
 const stopsDone = (line: Line, completed: readonly string[]) =>
   line.sections.flatMap((s) => s.stops).filter((st) => st.unit && unitDone(st.unit, completed)).length;
@@ -64,37 +75,67 @@ const stopsDone = (line: Line, completed: readonly string[]) =>
 const stopCount = (line: Line) => line.sections.reduce((n, s) => n + s.stops.length, 0);
 
 /** colorOf gives a line's map colour. */
-const colorOf = (id: LineId) => (id === LineId.Hsk ? HSK_RED : lineOf(id).color);
+export const colorOf = (id: LineId) => (id === LineId.Hsk ? HSK_RED : lineOf(id).color);
+
+/** startingLine picks the home line after first-run goals: the first goal whose suggested HSK level is done, else HSK. */
+export const startingLine = (goals: readonly LineId[], completed: readonly string[]): LineId =>
+  LINES.find((l) => goals.includes(l.id) && levelDone(l.opensAfter, completed))?.id ?? LineId.Hsk;
 
 /**
- * LineChip sits at the top left of the home screen and names the line being shown, with where the
- * learner is on it; tapping it opens the line map. It is the only line control on the home screen.
+ * LineSwitch sits at the top of the home screen and shows every learning line at once, so learners
+ * see there is more than HSK without having to discover a menu. Lines the learner picked as goals
+ * carry a small star; the link under it opens the line map for the bigger picture.
  */
-export function LineChip(props: { line: LineId; where: string; locale: Locale; onPress: () => void }) {
-  // On the HSK line the level says it all ("HSK 2"); a branch line names itself and the district or floor.
-  const name = props.line === LineId.Hsk ? null : lineOf(props.line).name[props.locale];
-  const color = colorOf(props.line);
+export function LineSwitch(props: {
+  line: LineId;
+  goals: readonly LineId[];
+  locale: Locale;
+  onSelect: (line: LineId) => void;
+  onMap: () => void;
+}) {
+  const segments = [{ id: LineId.Hsk, name: 'HSK' }, ...LINES.map((l) => ({ id: l.id, name: (l.short ?? l.name)[props.locale] }))];
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${name ?? LINE_COPY.hsk[props.locale]}, ${props.where}`}
-      onPress={props.onPress}
-      style={({ pressed }) => [styles.chip, { borderColor: color }, pressed && styles.pressed]}
-    >
-      <View style={[styles.chipDot, { backgroundColor: color, shadowColor: color }]} />
-      <Text numberOfLines={1} style={styles.chipText}>
-        {name ?? props.where}
-        {name && <Text style={styles.chipWhere}> · {props.where}</Text>}
-      </Text>
-      <Svg width={12} height={12} viewBox="0 0 24 24">
-        <Path d="M5 9l7 7 7-7" stroke={UI.muted} strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      </Svg>
-    </Pressable>
+    <View style={styles.switchWrap}>
+      <View style={styles.segments} accessibilityRole="tablist">
+        {segments.map((seg) => {
+          const on = seg.id === props.line;
+          const color = colorOf(seg.id);
+          return (
+            <Pressable
+              key={seg.id}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={seg.name}
+              onPress={() => props.onSelect(seg.id)}
+              style={({ pressed }) => [styles.segment, on && styles.segmentOn, pressed && styles.pressed]}
+            >
+              <View style={[styles.segmentDot, { backgroundColor: color }]} />
+              <Text numberOfLines={1} style={[styles.segmentText, on && { color: UI.ink }]}>
+                {seg.name}
+              </Text>
+              {props.goals.includes(seg.id) && <GoalStar color={color} />}
+            </Pressable>
+          );
+        })}
+      </View>
+      <Pressable accessibilityRole="link" onPress={props.onMap} hitSlop={8} style={styles.mapLink}>
+        <Text style={styles.mapLinkText}>{LINE_COPY.mapLink[props.locale]}</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+/** GoalStar marks a line the learner chose as one of their goals. */
+function GoalStar(props: { color: string }) {
+  return (
+    <Svg width={11} height={11} viewBox="0 0 24 24">
+      <Path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill={props.color} />
+    </Svg>
   );
 }
 
 /**
- * LineMap is the sheet the line chip opens: a metro-style map where HSK is the trunk and the
+ * LineMap is the sheet the line switch's map link opens: a metro-style map where HSK is the trunk and the
  * life and work lines branch off at the level they suit, then one card per line to switch to it.
  */
 export function LineMap(props: {
@@ -125,6 +166,9 @@ export function LineMap(props: {
         <View style={styles.grab} />
         <Text style={styles.sheetTitle} accessibilityRole="header">
           {LINE_COPY.mapTitle[locale]}
+        </Text>
+        <Text style={styles.slogan}>
+          {SLOGAN.hanzi} <Text style={styles.sloganGloss}>{SLOGAN.gloss[locale]}</Text>
         </Text>
         <Text style={styles.sheetHint}>{LINE_COPY.mapHint[locale]}</Text>
         <ScrollView contentContainerStyle={styles.sheetScroll}>
@@ -161,7 +205,7 @@ export function LineMap(props: {
 }
 
 /** MetroMap draws the line network: the HSK trunk top to bottom, branches leaving it to the right. */
-function MetroMap(props: { hskLevel: HskLevel; line: LineId; locale: Locale }) {
+export function MetroMap(props: { hskLevel: HskLevel; line: LineId; locale: Locale }) {
   const x0 = 34;
   const ys = [34, 104, 174, 244];
   const life = LIFE.sections.map((s) => s.name[props.locale]);
@@ -608,32 +652,26 @@ export function CampusMap(props: LineHomeProps) {
   );
 }
 
-/** whereOnLine is the short place name the line chip shows: the HSK level, the district or the floor. */
-export function whereOnLine(line: LineId, hskLevel: HskLevel, completed: readonly string[], locale: Locale): string {
-  if (line === LineId.Hsk) return `HSK ${hskLevel}`;
-  const l = lineOf(line);
-  const section = l.sections.find((s) => s.stops.some((st) => st.unit && !unitDone(st.unit, completed))) ?? l.sections[0];
-  return line === LineId.Work ? section.icon : section.name[locale];
-}
-
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   pressed: { opacity: 0.85 },
-  chip: {
+  switchWrap: { paddingHorizontal: 14, paddingTop: 10, paddingBottom: 4, backgroundColor: UI.bg },
+  segments: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: 14, backgroundColor: UI.line },
+  segment: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    borderWidth: 1.5,
-    borderRadius: 999,
-    paddingVertical: 7,
-    paddingLeft: 10,
-    paddingRight: 12,
-    backgroundColor: UI.surface,
-    flexShrink: 1,
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 8,
+    paddingHorizontal: 4,
+    borderRadius: 10,
   },
-  chipDot: { width: 12, height: 12, borderRadius: 6, borderWidth: 2.5, borderColor: '#fff', shadowOpacity: 1, shadowRadius: 0, shadowOffset: { width: 0, height: 0 } },
-  chipText: { fontSize: 15, fontWeight: '800', color: UI.ink, flexShrink: 1 },
-  chipWhere: { color: UI.muted, fontWeight: '700' },
+  segmentOn: { backgroundColor: UI.surface, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 3, shadowOffset: { width: 0, height: 1 } },
+  segmentDot: { width: 9, height: 9, borderRadius: 5 },
+  segmentText: { fontSize: 13.5, fontWeight: '800', color: UI.muted, flexShrink: 1 },
+  mapLink: { alignSelf: 'flex-end', paddingVertical: 6, paddingHorizontal: 2 },
+  mapLinkText: { fontSize: 12.5, fontWeight: '700', color: COLORS.skyEdge },
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 20 },
   dim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#1D1C2477' },
   sheet: {
@@ -650,6 +688,8 @@ const styles = StyleSheet.create({
   },
   grab: { alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, marginBottom: 12 },
   sheetTitle: { fontSize: 21, fontWeight: '900' },
+  slogan: { fontFamily: FONT.hanzi, fontSize: 16, fontWeight: '700', color: HSK_RED, marginTop: 4 },
+  sloganGloss: { fontFamily: FONT.ui, fontSize: 13, fontWeight: '700', color: UI.muted },
   sheetHint: { fontSize: 13, color: UI.muted, marginTop: 2, marginBottom: 6 },
   sheetScroll: { paddingBottom: 28, gap: 10 },
   lineCard: {

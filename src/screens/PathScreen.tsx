@@ -17,7 +17,7 @@ import { useHomeLayout, useThemeStyle, useUiPalette } from '../appearance/store'
 import { HomeLayout } from '../appearance/themes';
 import { getWord } from '../content/words';
 import { LIFE, LineId, STUDY, WORK } from '../content/lines';
-import { CampusMap, ForkSign, levelDone, LifeTown, LineChip, LineMap, WorkTower, whereOnLine } from './lines/LineHome';
+import { CampusMap, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, WorkTower } from './lines/LineHome';
 
 const NodeState = { Done: 'done', Current: 'current', Locked: 'locked' } as const;
 type NodeState = (typeof NodeState)[keyof typeof NodeState];
@@ -139,7 +139,7 @@ type Props = {
 
 /** PathScreen is the home screen: streak and XP, then each unit's winding lesson path. */
 export function PathScreen(props: Props) {
-  const { locale, completed, xp, streak, line } = props.progress;
+  const { locale, completed, xp, streak, line, goals } = props.progress;
   const [mapOpen, setMapOpen] = useState(false);
   // The theme decides how unit headers and the mascot look; the learner's layout pick decides map or outline.
   const refined = useThemeStyle() === ThemeStyle.Refined;
@@ -184,37 +184,30 @@ export function PathScreen(props: Props) {
   return (
     <View style={styles.screen}>
       <View style={styles.topBar}>
-        <LineChip
-          line={line}
-          where={whereOnLine(line, currentLevel, completed, locale)}
-          locale={locale}
-          onPress={() => setMapOpen(true)}
-        />
-        <View style={styles.topRight}>
-          <View style={styles.stats}>
-            <View style={styles.stat}>
-              <Flame lit={streak.days > 0} size={26} />
-              <Text style={[styles.statText, { color: streak.days > 0 ? COLORS.flame : UI.lockedEdge }]}>{streak.days}</Text>
-            </View>
-            <View style={styles.stat}>
-              <Coin size={24} />
-              <Text style={[styles.statText, { color: UI.goldInk }]}>{xp}</Text>
-            </View>
+        <View style={styles.stats}>
+          <View style={styles.stat}>
+            <Flame lit={streak.days > 0} size={26} />
+            <Text style={[styles.statText, { color: streak.days > 0 ? COLORS.flame : UI.lockedEdge }]}>{streak.days}</Text>
           </View>
-          <View style={styles.switch}>
-            {Object.values(Locale).map((l) => (
-              <Pressable
-                key={l}
-                accessibilityRole="button"
-                onPress={() => props.onLocale(l)}
-                style={[styles.switchItem, l === locale && styles.switchOn]}
-              >
-                <Text style={[styles.switchText, l === locale && { color: '#fff' }]}>{LOCALE_LABELS[l]}</Text>
-              </Pressable>
-            ))}
+          <View style={styles.stat}>
+            <Coin size={24} />
+            <Text style={[styles.statText, { color: UI.goldInk }]}>{xp}</Text>
           </View>
         </View>
+        <View style={styles.switch}>
+          {Object.values(Locale).map((l) => (
+            <Pressable
+              key={l}
+              accessibilityRole="button"
+              onPress={() => props.onLocale(l)}
+              style={[styles.switchItem, l === locale && styles.switchOn]}
+            >
+              <Text style={[styles.switchText, l === locale && { color: '#fff' }]}>{LOCALE_LABELS[l]}</Text>
+            </Pressable>
+          ))}
+        </View>
       </View>
+      <LineSwitch line={line} goals={goals} locale={locale} onSelect={props.onLine} onMap={() => setMapOpen(true)} />
 
       {line === LineId.Life && <LifeTown line={LIFE} completed={completed} locale={locale} onStart={props.onStart} />}
       {line === LineId.Work && <WorkTower line={WORK} completed={completed} locale={locale} onStart={props.onStart} />}
@@ -672,12 +665,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderBottomWidth: 2,
-    borderBottomColor: UI.line,
+    paddingTop: 10,
     backgroundColor: UI.bg,
   },
-  topRight: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   stats: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   stat: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   statText: { fontSize: 18, fontWeight: '900' },

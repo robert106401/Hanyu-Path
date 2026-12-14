@@ -34,6 +34,8 @@ export type LineSection = { id: string; name: Gloss; icon: string; stops: readon
 export type Line = {
   id: LineId;
   name: Gloss;
+  /** short is the name on the home screen's line switch when the full name would not fit. */
+  short?: Gloss;
   tagline: Gloss;
   color: string;
   edge: string;
@@ -196,6 +198,7 @@ export const WORK: Line = {
 export const STUDY: Line = {
   id: LineId.Study,
   name: { en: 'Study in China', id: 'Kuliah di Tiongkok' },
+  short: { en: 'Study', id: 'Kuliah' },
   tagline: { en: 'Apply, settle in, study a degree in Chinese', id: 'Mendaftar, beradaptasi, kuliah dalam bahasa Mandarin' },
   color: '#7B4FA6',
   edge: '#5C3A80',

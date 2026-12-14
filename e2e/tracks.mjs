@@ -21,6 +21,13 @@ p.on('console', (m) => m.type() === 'error' && errors.push(`console ${m.text()}`
 await p.goto('file://' + resolve(page));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 await sleep(1500);
+// A fresh start opens the first-run flow: pick the HSK goal and go straight to Learn.
+await p.evaluate(() => document.querySelector('[role=checkbox][aria-label="Pass HSK exams"]')?.click());
+await sleep(200);
+for (const label of ['Continue', 'Start learning']) {
+  await p.evaluate((label) => [...document.querySelectorAll('[role=button]')].find((e) => e.innerText.trim() === label)?.click(), label);
+  await sleep(400);
+}
 
 const visible = (txt) =>
   p.evaluate((txt) => [...document.querySelectorAll('[role=button],[role=tab]')].some((e) => (e.innerText.trim() === txt || e.getAttribute('aria-label') === txt) && e.getBoundingClientRect().height > 0), txt);
@@ -48,11 +55,8 @@ const ctaCheck = async (where) => {
   if (bad.length) offscreen.push(`${where}:${bad.join(',')}`);
 };
 
-// Open the line map from the line chip and switch to the line of the first unit.
-const chip = await p.evaluate(() => [...document.querySelectorAll('[role=button]')].map((e) => e.getAttribute('aria-label')).find((l) => l && /^HSK.*, /.test(l)));
-await click(chip);
-await sleep(400);
-await click(units[0].id.startsWith('life-') ? 'Daily life' : units[0].id.startsWith('study-') ? 'Study in China' : 'Work');
+// Switch to the line of the first unit with the switch at the top of Learn.
+await click(units[0].id.startsWith('life-') ? 'Daily life' : units[0].id.startsWith('study-') ? 'Study' : 'Work');
 await sleep(600);
 
 for (const unit of units) {
