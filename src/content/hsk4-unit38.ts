@@ -1,7 +1,36 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U38_TEXT is the short text of the unit's reading & writing lesson. */
+const U38_TEXT: Passage = {
+  title: { en: 'A year to remember', id: 'Setahun yang berkesan' },
+  lines: [
+    { sentence: say(['在', '海天', '公司', '的', '工作', '结束', '了', '，', '丽娜', '回忆', '起', '这', '一', '年', '的', '生活', '。'], 'Her job at Haitian is over, and Rina looks back on her year.', 'Pekerjaannya di Haitian sudah selesai, dan Rina mengenang setahun terakhir.') },
+    { sentence: say(['她', '本来', '以为', '打工', '很', '简单', '，', '没有', '想', '到', '有', '这么', '多', '困难', '。'], 'She had thought part-time work would be simple and never expected so many difficulties.', 'Awalnya dia mengira kerja paruh waktu itu mudah, tak menyangka banyak kesulitan.') },
+    { sentence: say(['刚', '开始', '的', '时候', '，', '她', '往往', '听', '不', '懂', '同事', '们', '在', '说', '什么', '。'], 'At first she often couldn\'t understand what her colleagues were saying.', 'Awalnya dia sering tidak mengerti apa yang dibicarakan rekan-rekannya.') },
+    { sentence: say(['那', '时候', '她', '每', '天', '早晨', '七', '点', '左右', '就', '出门', '，', '晚上', '很', '晚', '才', '回', '家', '。'], 'Back then she left home around seven every morning and got home late at night.', 'Waktu itu setiap pagi dia berangkat sekitar jam tujuh dan pulang larut malam.') },
+    { sentence: say(['她', '偶尔', '也', '会', '想', '家', '，', '可是', '她', '从来', '没有', '想', '过', '放弃', '。'], 'Sometimes she missed home, but she never once thought of giving up.', 'Kadang dia rindu rumah, tapi tidak pernah terpikir untuk menyerah.') },
+    { sentence: say(['随着', '时间', '一', '天', '天', '过去', '，', '她', '的', '中文', '越', '来', '越', '好', '，', '工作', '也', '越', '来', '越', '熟悉', '。'], 'As the days went by, her Chinese got better and better and the work more and more familiar.', 'Seiring waktu berlalu, bahasa Mandarinnya makin bagus dan pekerjaannya makin dikuasai.') },
+    { sentence: say(['同事', '们', '老是', '说', '，', '丽娜', '已经', '像', '一', '个', '中国', '人', '了', '。'], 'Her colleagues kept saying Rina was already like a Chinese person.', 'Rekan-rekannya selalu bilang Rina sudah seperti orang Tiongkok.') },
+    { sentence: say(['最后', '一', '天', '，', '大家', '给', '她', '写', '了', '一', '张', '卡', '片', '，', '她', '非常', '感动', '。'], 'On her last day everyone wrote her a card, and she was deeply moved.', 'Pada hari terakhir semua orang menulis kartu untuknya, dan dia sangat terharu.') },
+    { sentence: say(['整个', '一', '年', '，', '她', '感受', '最', '深', '的', '是', '，', '只要', '努力', '，', '就', '一定', '会', '有', '进', '步', '。'], 'What she felt most deeply all year was that if you work hard, you will always make progress.', 'Yang paling dia rasakan sepanjang tahun adalah asal berusaha, pasti ada hasilnya.') },
+    { sentence: say(['等到', '以后', '回', '到', '雅加达', '，', '她', '仍然', '会', '记得', '这里', '的', '朋友', '和', '生活', '。'], 'When she goes back to Jakarta one day, she will still remember her friends and life here.', 'Nanti kalau kembali ke Jakarta, dia akan tetap mengingat teman-teman dan kehidupannya di sini.') },
+  ],
+};
+
+/** U38_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U38_TALK: Passage = {
+  title: { en: 'Memories', id: 'Kenangan' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '你', '还', '记得', '你', '刚', '来', '北京', '的', '时候', '吗', '？'], 'Rina, do you remember when you first came to Beijing?', 'Rina, masih ingat waktu pertama datang ke Beijing?') },
+    { speaker: Character.Rina, sentence: say(['当然', '记得', '。', '那', '时候', '我', '老是', '坐', '错', '地铁', '。'], 'Of course. Back then I kept taking the wrong underground line.', 'Tentu ingat. Waktu itu aku selalu salah naik kereta bawah tanah.') },
+    { speaker: Character.Li, sentence: say(['现在', '你', '已经', '比', '我', '还', '熟悉', '北京', '了', '。'], 'Now you know Beijing even better than me.', 'Sekarang kamu bahkan lebih kenal Beijing daripada aku.') },
+    { speaker: Character.Rina, sentence: say(['哪里', '！', '不过', '这', '两', '年', '我', '的', '感觉', '确实', '不', '一样', '了', '。'], 'Not at all! But these two years I really do feel different.', 'Ah, tidak juga! Tapi dua tahun ini aku memang merasa berbeda.') },
+    { speaker: Character.Li, sentence: say(['有', '什么', '不', '一样', '？'], 'Different how?', 'Berbeda bagaimana?') },
+    { speaker: Character.Rina, sentence: say(['以前', '我', '觉得', '北京', '很', '远', '，', '现在', '北京', '像', '我', '的', '第', '二', '个', '家', '。'], 'Before, Beijing felt far away. Now it\'s like my second home.', 'Dulu Beijing terasa jauh. Sekarang Beijing seperti rumah keduaku.') },
+  ],
+};
 /**
  * HSK4_UNIT38 teaches talking about past experiences and feelings with 2025
  * level-1 to level-3 words, level-4 words planned for earlier units and this
@@ -358,6 +387,44 @@ export const HSK4_UNIT38: Unit = {
         },
         { kind: K.Write, word: '随着', char: '随' },
         { kind: K.Match, words: ['随着', '当', '等到', '自', '前后'] },
+      ],
+    },
+    {
+      id: 'hsk4-u38-text',
+      title: { en: 'Reading & writing: looking back', id: 'Membaca & menulis: mengenang kembali' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U38_TEXT },
+        { kind: K.ReadPassage, passage: U38_TEXT, question: { prompt: say(['刚', '开始', '打工', '的', '时候', '，', '丽娜', '遇到', '了', '什么', '困难', '？'], 'What difficulty did Rina face when she started?', 'Kesulitan apa yang dihadapi Rina waktu mulai bekerja?'), options: [say(['往往', '听', '不', '懂', '同事', '们', '在', '说', '什么'], 'She often couldn\'t understand her colleagues', 'Sering tidak mengerti rekan-rekannya'),
+          say(['找', '不', '到', '公司'], 'She couldn\'t find the company', 'Tidak menemukan kantornya'),
+          say(['同事', '们', '不', '友好'], 'Her colleagues weren\'t friendly', 'Rekan-rekannya tidak ramah'),
+          say(['工资', '太', '少'], 'The pay was too low', 'Gajinya terlalu kecil')], answer: 0 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U38_TEXT, question: { prompt: say(['丽娜', '想', '过', '放弃', '吗', '？'], 'Did Rina ever think of giving up?', 'Apakah Rina pernah berpikir untuk menyerah?'), options: [say(['常常', '想', '放弃'], 'Often', 'Sering'),
+          say(['想', '过', '一', '次'], 'Once', 'Sekali'),
+          say(['从来', '没有', '想', '过'], 'Never', 'Tidak pernah'),
+          say(['已经', '放弃', '了'], 'She already has', 'Sudah menyerah')], answer: 2 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U38_TEXT, question: { prompt: say(['最后', '一', '天', '发生', '了', '什么', '？'], 'What happened on the last day?', 'Apa yang terjadi pada hari terakhir?'), options: [say(['丽娜', '迟到', '了'], 'Rina was late', 'Rina terlambat'),
+          say(['大家', '给', '她', '写', '了', '一', '张', '卡', '片'], 'Everyone wrote her a card', 'Semua orang menulis kartu untuknya'),
+          say(['经理', '请', '她', '吃', '饭'], 'The manager took her to dinner', 'Manajer mentraktirnya makan'),
+          say(['她', '回', '雅加达', '了'], 'She went back to Jakarta', 'Dia pulang ke Jakarta')], answer: 1 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U38_TALK, question: { prompt: say(['丽娜', '刚', '来', '北京', '的', '时候', '常常', '怎么样', '？'], 'What often happened when Rina first came to Beijing?', 'Apa yang sering terjadi waktu Rina baru datang ke Beijing?'), options: [say(['找', '不', '到', '路'], 'She got lost', 'Tersesat'),
+          say(['坐', '错', '地铁'], 'She took the wrong underground line', 'Salah naik kereta bawah tanah'),
+          say(['生病'], 'She got ill', 'Sakit'),
+          say(['想', '家', '哭'], 'She cried from homesickness', 'Menangis karena rindu rumah')], answer: 1 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U38_TALK, question: { prompt: say(['现在', '丽娜', '觉得', '北京', '怎么样', '？'], 'How does Rina feel about Beijing now?', 'Bagaimana perasaan Rina tentang Beijing sekarang?'), options: [say(['很', '远'], 'Far away', 'Jauh'),
+          say(['太', '冷', '了'], 'Too cold', 'Terlalu dingin'),
+          say(['像', '第', '二', '个', '家'], 'Like a second home', 'Seperti rumah kedua'),
+          say(['不', '太', '熟悉'], 'Not very familiar', 'Kurang dikenal')], answer: 2 }, part: { index: 2, of: 2 } },
+        { kind: K.Order, items: [say(['丽娜', '开始', '在', '海天', '公司', '打工', '。'], 'Rina started working part-time at Haitian.', 'Rina mulai bekerja paruh waktu di Haitian.'),
+          say(['刚', '开始', '她', '往往', '听', '不', '懂', '同事', '们', '在', '说', '什么', '。'], 'At first she often couldn\'t understand her colleagues.', 'Awalnya dia sering tidak mengerti rekan-rekannya.'),
+          say(['随着', '时间', '过去', '，', '她', '的', '中文', '越', '来', '越', '好', '。'], 'As time passed, her Chinese got better.', 'Seiring waktu, bahasa Mandarinnya makin bagus.'),
+          say(['最后', '一', '天', '，', '大家', '给', '她', '写', '了', '一', '张', '卡', '片', '。'], 'On the last day everyone wrote her a card.', 'Pada hari terakhir semua menulis kartu untuknya.')], hint: { en: 'Put Rina\'s year in order.', id: 'Urutkan setahun Rina.' } },
+        { kind: K.Compose, word: '从来', model: say(['我', '从来', '没有', '去', '过_guo', '这么', '漂亮', '的', '地方', '。'], 'I\'ve never been anywhere so beautiful.', 'Aku belum pernah ke tempat seindah ini.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Look back on a year or a period of your life: what did you expect at first, what happened, and how did you change? Write at least 80 characters.', id: 'Kenang kembali satu tahun atau masa dalam hidupmu: awalnya kamu mengira apa, apa yang terjadi, dan bagaimana kamu berubah? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['回忆', '本来', '随着'], checklist: [{ en: 'I said what I expected at first (本来……).', id: 'Aku menyebutkan dugaanku di awal (本来……).' }, { en: 'I said what really happened.', id: 'Aku menyebutkan apa yang benar-benar terjadi.' }, { en: 'I said how I changed (随着……).', id: 'Aku menyebutkan bagaimana aku berubah (随着……).' }], model: [say(['回忆', '起', '大学', '第', '一', '年', '，', '我', '有', '很', '多', '感受', '。'], 'Looking back on my first year at university, I have many feelings.', 'Mengenang tahun pertama kuliah, aku punya banyak perasaan.'),
+          say(['我', '本来', '以为', '大学生', '活', '很', '轻松', '，', '没有', '想', '到', '每', '天', '都', '很', '忙', '。'], 'I had thought university life would be easy, but I was busy every day.', 'Awalnya kukira kehidupan kampus santai, ternyata setiap hari sibuk.'),
+          say(['刚', '开始', '的', '时候', '，', '我', '偶尔', '会', '想', '家', '，', '往往', '一', '个', '人', '在', '房间', '里', '不', '说话', '。'], 'At first I sometimes missed home and would often sit alone in my room without talking.', 'Awalnya aku kadang rindu rumah, dan sering diam sendirian.'),
+          say(['随着', '时间', '过去', '，', '我', '认识', '了', '很', '多', '朋友', '，', '也', '习惯', '了', '这里', '的', '生活', '。'], 'As time went by, I made many friends and got used to life here.', 'Seiring waktu, aku punya banyak teman dan terbiasa dengan kehidupan di sini.'),
+          say(['现在', '我', '觉得', '，', '那', '一', '年', '让', '我', '长', '大', '了', '很', '多', '。'], 'Now I feel that year made me grow up a lot.', 'Sekarang aku merasa tahun itu membuatku jauh lebih dewasa.')] },
       ],
     },
     {

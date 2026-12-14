@@ -1,7 +1,35 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U26_TEXT is the short text of the unit's reading & writing lesson. */
+const U26_TEXT: Passage = {
+  title: { en: 'News from a village', id: 'Berita dari sebuah desa' },
+  lines: [
+    { sentence: say(['上', '个', '星期', '，', '一', '位', '记者', '来', '我们', '学校', '，', '给', '我们', '介绍', '了', '他', '写', '的', '一', '篇', '新闻', '。'], 'Last week a reporter came to our school and told us about a news story he had written.', 'Minggu lalu seorang wartawan datang ke sekolah kami dan menceritakan berita yang dia tulis.') },
+    { sentence: say(['新闻', '写', '的', '是', '北京', '郊区', '的', '一', '个', '农村', '。'], 'The story was about a village in the suburbs of Beijing.', 'Berita itu tentang sebuah desa di pinggiran Beijing.') },
+    { sentence: say(['十', '年', '前', '，', '这个', '村', '只有', '一', '条', '小', '路', '，', '去', '市区', '要', '坐', '三', '个', '多', '小时', '的', '车', '。'], 'Ten years ago the village had only one small road, and getting downtown took over three hours by bus.', 'Sepuluh tahun lalu desa itu hanya punya satu jalan kecil, dan ke pusat kota butuh lebih dari tiga jam.') },
+    { sentence: say(['现在', '，', '村', '里', '不但', '有', '了', '大', '路', '，', '甚至', '还', '有', '了', '公共', '汽车', '站', '。'], 'Now the village not only has a big road but even a bus stop.', 'Sekarang desa itu tidak hanya punya jalan besar, bahkan ada halte bus.') },
+    { sentence: say(['拿', '上学', '来说', '，', '以前', '孩子', '们', '要', '走', '很', '远', '的', '路', '，', '现在', '坐', '车', '二', '十', '来', '分钟', '就', '到', '了', '。'], 'Take going to school: children used to walk a long way, but now it\'s about twenty minutes by bus.', 'Ambil contoh sekolah: dulu anak-anak harus berjalan jauh, sekarang naik bus sekitar dua puluh menit sudah sampai.') },
+    { sentence: say(['很', '多', '年轻', '人', '以前', '都', '去', '城', '里', '工作', '，', '现在', '有的', '回来', '了', '。'], 'Many young people used to go to the city for work; now some have come back.', 'Dulu banyak anak muda bekerja di kota, sekarang sebagian sudah kembali.') },
+    { sentence: say(['他们', '在', '网上', '卖', '村', '里', '的', '水果', '，', '收入', '增加', '了', '很', '多', '。'], 'They sell the village\'s fruit online, and their income has grown a lot.', 'Mereka menjual buah desa lewat internet, dan penghasilan mereka naik banyak.') },
+    { sentence: say(['记者', '说', '，', '这样', '的', '变化', '在', '中国', '各地', '已经', '很', '普遍', '了', '。'], 'The reporter said changes like this are now common all over China.', 'Wartawan itu bilang perubahan seperti ini sudah umum di seluruh Tiongkok.') },
+    { sentence: say(['听', '完', '以后', '，', '丽娜', '想', '起', '了', '印度尼西亚', '的', '农村', '，', '她', '觉得', '那里', '也', '在', '发生', '很', '大', '的', '变化', '。'], 'Afterwards Rina thought of villages in Indonesia; she felt big changes were happening there too.', 'Setelah mendengarnya, Rina teringat desa-desa di Indonesia; dia merasa di sana juga sedang terjadi perubahan besar.') },
+  ],
+};
+
+/** U26_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U26_TALK: Passage = {
+  title: { en: 'Downtown or the suburbs?', id: 'Pusat kota atau pinggiran?' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '你', '以后', '想', '住', '在', '市区', '还是', '郊区', '？'], 'Rina, would you rather live downtown or in the suburbs later on?', 'Rina, nanti kamu mau tinggal di pusat kota atau pinggiran?') },
+    { speaker: Character.Rina, sentence: say(['我', '想', '住', '在', '郊区', '，', '那里', '空气', '好', '，', '也', '比较', '安静', '。'], 'The suburbs. The air is good and it\'s quieter.', 'Pinggiran. Udaranya bagus dan lebih tenang.') },
+    { speaker: Character.Li, sentence: say(['可是', '上班', '要', '花', '很', '多', '时间', '。'], 'But getting to work takes a lot of time.', 'Tapi berangkat kerja makan banyak waktu.') },
+    { speaker: Character.Rina, sentence: say(['现在', '郊区', '的', '地铁', '很', '方便', '，', '四', '十', '来', '分钟', '就', '能', '到', '市区', '。'], 'The underground in the suburbs is convenient now; you can get downtown in about forty minutes.', 'Sekarang kereta bawah tanah di pinggiran praktis, sekitar empat puluh menit sudah sampai pusat kota.') },
+    { speaker: Character.Li, sentence: say(['我', '还是', '喜欢', '市区', '，', '吃', '饭', '和', '买', '东西', '都', '很', '方便', '。'], 'I still prefer downtown; eating out and shopping are so convenient.', 'Aku tetap suka pusat kota; makan dan belanja sangat praktis.') },
+    { speaker: Character.Rina, sentence: say(['每', '个', '人', '的', '习惯', '不', '一样', '，', '你', '喜欢', '热闹', '，', '我', '喜欢', '安静', '。'], 'Everyone\'s habits are different. You like it lively, I like it quiet.', 'Kebiasaan orang berbeda. Kamu suka ramai, aku suka tenang.') },
+  ],
+};
 /**
  * HSK4_UNIT26 is the society-and-news unit: a reporter looks at how a village,
  * the suburbs and the city centre have changed, and the class compares daily
@@ -673,6 +701,45 @@ export const HSK4_UNIT26: Unit = {
         },
         { kind: K.Write, word: '各地', char: '各' },
         { kind: K.Match, words: ['各地', '各种', '多样', '甚至'] },
+      ],
+    },
+    {
+      id: 'hsk4-u26-text',
+      title: { en: 'Reading & writing: a village changes', id: 'Membaca & menulis: desa yang berubah' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U26_TEXT },
+        { kind: K.ReadPassage, passage: U26_TEXT, question: { prompt: say(['记者', '的', '新闻', '写', '的', '是', '什么', '？'], 'What was the reporter\'s news story about?', 'Berita wartawan itu tentang apa?'), options: [say(['北京', '市区', '的', '一', '家', '饭馆'], 'A restaurant downtown', 'Sebuah restoran di pusat kota'),
+          say(['北京', '郊区', '的', '一', '个', '农村'], 'A village in the suburbs of Beijing', 'Sebuah desa di pinggiran Beijing'),
+          say(['丽娜', '的', '学校'], 'Rina\'s school', 'Sekolah Rina'),
+          say(['印度尼西亚', '的', '农村'], 'A village in Indonesia', 'Sebuah desa di Indonesia')], answer: 1 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U26_TEXT, question: { prompt: say(['现在', '孩子', '们', '去', '上学', '要', '多', '长', '时间', '？'], 'How long does it take the children to get to school now?', 'Berapa lama anak-anak ke sekolah sekarang?'), options: [say(['三', '个', '多', '小时'], 'Over three hours', 'Lebih dari tiga jam'),
+          say(['一', '个', '小时'], 'An hour', 'Satu jam'),
+          say(['二', '十', '分钟', '左右'], 'About twenty minutes', 'Sekitar dua puluh menit'),
+          say(['五', '分钟'], 'Five minutes', 'Lima menit')], answer: 2 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U26_TEXT, question: { prompt: say(['回', '到', '村', '里', '的', '年轻', '人', '在', '做', '什么', '？'], 'What are the young people who came back doing?', 'Apa yang dilakukan anak muda yang kembali ke desa?'), options: [say(['在', '网上', '卖', '村', '里', '的', '水果'], 'Selling the village\'s fruit online', 'Menjual buah desa lewat internet'),
+          say(['在', '城', '里', '开', '公共', '汽车'], 'Driving buses in the city', 'Menyopir bus di kota'),
+          say(['做', '记者'], 'Working as reporters', 'Menjadi wartawan'),
+          say(['在', '学校', '教', '书'], 'Teaching at the school', 'Mengajar di sekolah')], answer: 0 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U26_TALK, question: { prompt: say(['丽娜', '为什么', '想', '住', '在', '郊区', '？'], 'Why does Rina want to live in the suburbs?', 'Kenapa Rina ingin tinggal di pinggiran?'), options: [say(['郊区', '的', '东西', '便宜'], 'Things are cheap there', 'Barang di sana murah'),
+          say(['她', '的', '公司', '在', '郊区'], 'Her company is there', 'Kantornya di sana'),
+          say(['空气', '好', '，', '也', '比较', '安静'], 'The air is good and it\'s quieter', 'Udaranya bagus dan lebih tenang'),
+          say(['李明', '住', '在', '郊区'], 'Li Ming lives there', 'Li Ming tinggal di sana')], answer: 2 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U26_TALK, question: { prompt: say(['李明', '为什么', '喜欢', '市区', '？'], 'Why does Li Ming like downtown?', 'Kenapa Li Ming suka pusat kota?'), options: [say(['市区', '很', '安静'], 'It\'s quiet', 'Tenang'),
+          say(['吃', '饭', '和', '买', '东西', '都', '很', '方便'], 'Eating out and shopping are convenient', 'Makan dan belanja praktis'),
+          say(['市区', '的', '房子', '很', '便宜'], 'Housing is cheap', 'Rumahnya murah'),
+          say(['他', '不', '会', '坐', '地铁'], 'He can\'t take the underground', 'Dia tidak bisa naik kereta bawah tanah')], answer: 1 }, part: { index: 2, of: 2 } },
+        { kind: K.Order, items: [say(['十', '年', '前', '，', '这个', '村', '只有', '一', '条', '小', '路', '。'], 'Ten years ago the village had only one small road.', 'Sepuluh tahun lalu desa itu hanya punya satu jalan kecil.'),
+          say(['现在', '村', '里', '有', '了', '大', '路', '和', '公共', '汽车', '站', '。'], 'Now it has a big road and a bus stop.', 'Sekarang ada jalan besar dan halte bus.'),
+          say(['孩子', '们', '上学', '方便', '多', '了', '。'], 'Going to school is much easier for the children.', 'Anak-anak jauh lebih mudah ke sekolah.'),
+          say(['一些', '年轻', '人', '从', '城', '里', '回', '到', '了', '村', '里', '。'], 'Some young people came back from the city.', 'Beberapa anak muda kembali dari kota.'),
+          say(['他们', '在', '网上', '卖', '水果', '，', '收入', '增加', '了', '。'], 'They sell fruit online, and their income has grown.', 'Mereka menjual buah lewat internet, dan penghasilan mereka naik.')], hint: { en: 'Put the news story in order.', id: 'Urutkan berita ini.' } },
+        { kind: K.Compose, word: '甚至', model: say(['他', '工作', '太', '忙', '了', '，', '甚至', '周末', '也', '不', '休息', '。'], 'He\'s so busy he doesn\'t even rest at weekends.', 'Dia sangat sibuk, bahkan akhir pekan pun tidak istirahat.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Describe a change you have seen in your home town or city: what was it like before, what is it like now, and what do you think? Write at least 80 characters.', id: 'Ceritakan perubahan yang kamu lihat di kampung halaman atau kotamu: dulu bagaimana, sekarang bagaimana, dan apa pendapatmu? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['变化', '普遍', '甚至'], checklist: [{ en: 'I said what it was like before.', id: 'Aku menyebutkan keadaan dulu.' }, { en: 'I gave an example (拿……来说).', id: 'Aku memberi contoh (拿……来说).' }, { en: 'I said what I think of the change.', id: 'Aku menyebutkan pendapatku tentang perubahan itu.' }], model: [say(['我', '的', '家', '在', '雅加达', '，', '这', '几', '年', '那里', '的', '变化', '很', '大', '。'], 'My home is in Jakarta, and it has changed a lot in recent years.', 'Rumahku di Jakarta, dan beberapa tahun ini banyak berubah.'),
+          say(['拿', '坐', '车', '来说', '，', '以前', '路上', '的', '车', '太', '多', '，', '上班', '要', '花', '两', '个', '小时', '。'], 'Take getting around: there used to be too many cars, and getting to work took two hours.', 'Ambil contoh transportasi: dulu terlalu banyak mobil, berangkat kerja butuh dua jam.'),
+          say(['现在', '有', '了', '地铁', '，', '很', '多', '人', '都', '坐', '地铁', '上班', '，', '甚至', '老人', '也', '喜欢', '坐', '。'], 'Now there\'s an underground, lots of people take it to work, and even old people like it.', 'Sekarang ada kereta bawah tanah, banyak orang naik itu ke kantor, bahkan orang tua juga suka.'),
+          say(['在', '网上', '买', '东西', '也', '越', '来', '越', '普遍', '了', '。'], 'Shopping online has also become more and more common.', 'Belanja lewat internet juga makin umum.'),
+          say(['我', '觉得', '这些', '变化', '让', '生活', '方便', '了', '很', '多', '。'], 'I think these changes have made life much more convenient.', 'Menurutku perubahan ini membuat hidup jauh lebih mudah.')] },
       ],
     },
     {

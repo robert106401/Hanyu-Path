@@ -1,6 +1,38 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U11_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U11_TEXT: Passage = {
+  title: { en: 'Subway or taxi?', id: 'Kereta bawah tanah atau taksi?' },
+  lines: [
+    { sentence: say(['北京', '很', '大', '，', '人', '也', '很', '多', '，', '交通', '是', '一', '个', '大', '问题', '。'], 'Beijing is huge and crowded, and traffic is a big problem.', 'Beijing sangat besar dan padat, lalu lintas adalah masalah besar.') },
+    { sentence: say(['刚', '来', '的', '时候', '，', '我', '出行', '常常', '打车', '，', '觉得', '又', '快', '又', '方便', '。'], 'When I first came, I often took taxis and thought they were fast and convenient.', 'Waktu baru datang, aku sering naik taksi dan merasa cepat dan praktis.') },
+    { sentence: say(['可是', '北京', '堵车', '非常', '厉害', '，', '特别', '是', '早上', '和', '下午', '下班', '的', '时候', '。'], 'But Beijing\'s traffic jams are terrible, especially in the morning and late afternoon.', 'Tapi kemacetan Beijing parah sekali, terutama pagi dan sore saat pulang kerja.') },
+    { sentence: say(['有', '一', '次', '，', '从', '学校', '到', '火车', '站', '的', '距离', '只有', '十', '公里', '左右', '，', '可是', '出租车', '开', '了', '一', '个', '多', '小时', '。'], 'Once, from school to the railway station was only about ten kilometres, but the taxi took over an hour.', 'Pernah, jarak dari kampus ke stasiun kereta hanya sekitar sepuluh kilometer, tapi taksinya butuh lebih dari satu jam.') },
+    { sentence: say(['后来', '我', '发现', '，', '打车', '不如', '坐', '地铁', '。'], 'Later I found that taking a taxi isn\'t as good as taking the subway.', 'Kemudian aku sadar, naik taksi tidak sebaik naik kereta bawah tanah.') },
+    { sentence: say(['地铁', '不', '堵车', '，', '也', '很', '便宜', '，', '大约', '三', '四', '块', '钱', '就', '可以', '到', '很', '多', '地方', '。'], 'The subway never gets stuck in traffic and is cheap; about three or four yuan gets you to lots of places.', 'Kereta bawah tanah tidak macet dan murah; sekitar tiga atau empat yuan bisa ke banyak tempat.') },
+    { sentence: say(['现在', '我', '上学', '骑', '电动车', '，', '周末', '去', '远', '的', '地方', '就', '乘坐', '公共', '汽车', '或者', '地铁', '。'], 'Now I ride an e-bike to school, and at weekends I take the bus or subway to places further away.', 'Sekarang aku naik sepeda listrik ke kampus, dan akhir pekan naik bus atau kereta bawah tanah ke tempat yang jauh.') },
+    { sentence: say(['上', '个', '月', '我们', '去', '附近', '的', '一', '个', '城市', '玩', '，', '坐', '的', '是', '动车', '，', '只_zhi', '要', '半', '个', '小时', '。'], 'Last month we went to a nearby city by bullet train; it took only half an hour.', 'Bulan lalu kami jalan-jalan ke kota terdekat naik kereta cepat, hanya setengah jam.') },
+    { sentence: say(['李明', '说', '，', '以前', '坐', '大巴', '走', '高速', '公路', '，', '要', '两', '个', '多', '小时', '。'], 'Li Ming said that before, going by coach on the motorway took over two hours.', 'Li Ming bilang, dulu naik bus besar lewat jalan tol butuh lebih dari dua jam.') },
+    { sentence: say(['中国', '的', '交通', '变化', '真', '快', '啊', '！'], 'China\'s transport is changing so fast!', 'Transportasi Tiongkok berubah sangat cepat!') },
+  ],
+};
+
+/** HSK4_U11_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U11_TALK: Passage = {
+  title: { en: 'Asking the way', id: 'Menanyakan jalan' },
+  lines: [
+    { speaker: Character.Rina, sentence: say(['李明', '，', '我', '找', '不', '到', '你', '说', '的', '那', '家', '书店', '了', '。'], 'Li Ming, I can\'t find the bookshop you told me about.', 'Li Ming, aku tidak bisa menemukan toko buku yang kamu bilang.') },
+    { speaker: Character.Li, sentence: say(['你', '现在', '在', '哪儿', '？'], 'Where are you now?', 'Kamu sekarang di mana?') },
+    { speaker: Character.Rina, sentence: say(['我', '在', '一', '个', '十字路口', '，', '前方', '有', '一', '个', '桥', '。'], 'I\'m at a crossroads, and there\'s a bridge ahead.', 'Aku di perempatan, di depan ada jembatan.') },
+    { speaker: Character.Li, sentence: say(['你', '路过', '一', '个', '加油站', '了', '吗', '？'], 'Did you pass a petrol station?', 'Kamu sudah melewati pom bensin?') },
+    { speaker: Character.Rina, sentence: say(['路过', '了', '，', '就', '在', '我', '后面', '。'], 'Yes, it\'s just behind me.', 'Sudah, ada di belakangku.') },
+    { speaker: Character.Li, sentence: say(['那', '你', '往', '右', '转', '，', '走', '五', '分钟', '，', '书店', '就', '在', '银行', '对面', '。'], 'Then turn right and walk five minutes. The bookshop is opposite the bank.', 'Kalau begitu belok kanan, jalan lima menit, toko bukunya di seberang bank.') },
+    { speaker: Character.Rina, sentence: say(['那儿', '可以', '停', '电动车', '吗', '？'], 'Can I park my e-bike there?', 'Di sana boleh parkir sepeda listrik?') },
+    { speaker: Character.Li, sentence: say(['可以', '，', '书店', '门口', '有', '车位', '。'], 'Yes, there are parking spaces at the bookshop door.', 'Boleh, di depan toko buku ada tempat parkir.') },
+  ],
+};
 
 /**
  * HSK4_UNIT11: getting around Beijing — subway or taxi, coaches and bullet
@@ -499,6 +531,125 @@ export const HSK4_UNIT11: Unit = {
         },
         { kind: K.Write, word: '转', char: '转' },
         { kind: K.Match, words: ['十字路口', '前方', '对面', '街道', '路过'] },
+      ],
+    },
+    {
+      id: 'hsk4-u11-text',
+      title: { en: 'Reading & writing: getting around Beijing', id: 'Membaca & menulis: berkeliling Beijing' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U11_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U11_TEXT,
+          question: {
+            prompt: say(['丽娜', '为什么', '后来', '不', '常', '打车', '了', '？'], 'Why did Rina later stop taking taxis so often?', 'Mengapa Rina kemudian jarang naik taksi?'),
+            options: [
+              say(['打车', '太', '贵', '了'], 'Taxis were too expensive', 'Taksi terlalu mahal'),
+              say(['北京', '堵车', '很', '厉害'], 'Beijing\'s traffic jams are terrible', 'Kemacetan Beijing parah'),
+              say(['她', '买', '了', '一', '辆', '汽车'], 'She bought a car', 'Dia membeli mobil'),
+              say(['出租车', '很', '少'], 'There were few taxis', 'Taksinya sedikit'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U11_TEXT,
+          question: {
+            prompt: say(['现在', '丽娜', '怎么', '去', '上学', '？'], 'How does Rina get to school now?', 'Bagaimana Rina pergi ke kampus sekarang?'),
+            options: [
+              say(['坐', '地铁'], 'By subway', 'Naik kereta bawah tanah'),
+              say(['走路'], 'On foot', 'Jalan kaki'),
+              say(['坐', '公共', '汽车'], 'By bus', 'Naik bus'),
+              say(['骑', '电动车'], 'By e-bike', 'Naik sepeda listrik'),
+            ],
+            answer: 3,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U11_TEXT,
+          question: {
+            prompt: say(['坐', '动车', '去', '那个', '城市', '要', '多', '长', '时间', '？'], 'How long does the bullet train to that city take?', 'Berapa lama naik kereta cepat ke kota itu?'),
+            options: [
+              say(['半', '个', '小时'], 'Half an hour', 'Setengah jam'),
+              say(['一', '个', '多', '小时'], 'Over an hour', 'Lebih dari satu jam'),
+              say(['两', '个', '多', '小时'], 'Over two hours', 'Lebih dari dua jam'),
+              say(['十', '分钟'], 'Ten minutes', 'Sepuluh menit'),
+            ],
+            answer: 0,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U11_TALK,
+          question: {
+            prompt: say(['丽娜', '现在', '在', '什么', '地方', '？'], 'Where is Rina now?', 'Di mana Rina sekarang?'),
+            options: [
+              say(['在', '书店', '里'], 'In the bookshop', 'Di dalam toko buku'),
+              say(['在', '一', '个', '十字路口'], 'At a crossroads', 'Di perempatan'),
+              say(['在', '加油站'], 'At the petrol station', 'Di pom bensin'),
+              say(['在', '银行'], 'At the bank', 'Di bank'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U11_TALK,
+          question: {
+            prompt: say(['书店', '在', '哪儿', '？'], 'Where is the bookshop?', 'Di mana toko bukunya?'),
+            options: [
+              say(['在', '桥', '上'], 'On the bridge', 'Di atas jembatan'),
+              say(['在', '加油站', '后面'], 'Behind the petrol station', 'Di belakang pom bensin'),
+              say(['在', '银行', '对面'], 'Opposite the bank', 'Di seberang bank'),
+              say(['在', '学校', '旁边'], 'Next to the school', 'Di sebelah kampus'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Order,
+          items: [
+            say(['刚', '来', '北京', '的', '时候', '，', '丽娜', '常常', '打车', '。'], 'When she first came to Beijing, Rina often took taxis.', 'Waktu baru datang ke Beijing, Rina sering naik taksi.'),
+            say(['有', '一', '次', '，', '出租车', '开', '了', '一', '个', '多', '小时', '。'], 'Once a taxi ride took over an hour.', 'Pernah taksinya butuh lebih dari satu jam.'),
+            say(['她', '发现', '打车', '不如', '坐', '地铁', '。'], 'She found taxis aren\'t as good as the subway.', 'Dia sadar naik taksi tidak sebaik kereta bawah tanah.'),
+            say(['现在', '她', '骑', '电动车', '去', '上学', '。'], 'Now she rides an e-bike to school.', 'Sekarang dia naik sepeda listrik ke kampus.'),
+          ],
+          hint: { en: 'Put Rina\'s travel story in order.', id: 'Urutkan cerita perjalanan Rina.' },
+        },
+        {
+          kind: K.Compose,
+          word: '不如',
+          model: say(['坐', '公共', '汽车', '不如', '骑', '自行车', '快', '。'], 'Taking the bus isn\'t as fast as cycling.', 'Naik bus tidak secepat naik sepeda.'),
+          minChars: 8,
+        },
+        {
+          kind: K.Essay,
+          prompt: { en: 'How do you usually get around in your city? Compare two ways of travelling and say which you prefer. Write at least 80 characters.', id: 'Bagaimana kamu biasanya bepergian di kotamu? Bandingkan dua cara dan sebutkan mana yang kamu suka. Tulis minimal 80 karakter.' },
+          minChars: 80,
+          targets: ['交通', '不如', '堵车'],
+          checklist: [
+            { en: 'I said where I live and how the traffic is.', id: 'Aku menyebutkan tempat tinggalku dan keadaan lalu lintasnya.' },
+            { en: 'I compared two ways of getting around.', id: 'Aku membandingkan dua cara bepergian.' },
+            { en: 'I said which I prefer and why.', id: 'Aku menyebutkan mana yang kusuka dan alasannya.' },
+            { en: 'I used A 不如 B at least once.', id: 'Aku memakai A 不如 B minimal sekali.' },
+          ],
+          model: [
+            say(['我', '住', '在', '雅加达', '，', '雅加达', '的', '交通', '不', '太', '好', '。'], 'I live in Jakarta, and Jakarta\'s traffic isn\'t very good.', 'Aku tinggal di Jakarta, lalu lintas Jakarta kurang baik.'),
+            say(['早上', '上班', '的', '时候', '，', '路上', '常常', '堵车', '。'], 'In the morning rush hour the roads are often jammed.', 'Pagi saat jam berangkat kerja, jalanan sering macet.'),
+            say(['以前', '我', '每', '天', '坐', '爸爸', '的', '汽车', '去', '学校', '，', '可是', '常常', '迟到', '。'], 'I used to go to school in my dad\'s car every day, but I was often late.', 'Dulu setiap hari aku naik mobil ayah ke sekolah, tapi sering terlambat.'),
+            say(['后来', '我', '发现', '坐', '汽车', '不如', '坐', '地铁', '，', '地铁', '又', '快', '又', '便宜', '。'], 'Later I found the car isn\'t as good as the subway, which is fast and cheap.', 'Kemudian aku sadar naik mobil tidak sebaik naik kereta, yang cepat dan murah.'),
+            say(['现在', '我', '每', '天', '坐', '地铁', '，', '再', '也', '不', '迟到', '了', '。'], 'Now I take the subway every day and I\'m never late any more.', 'Sekarang aku naik kereta setiap hari dan tidak pernah terlambat lagi.'),
+            say(['我', '希望', '以后', '城市', '里', '的', '公共', '交通', '越', '来', '越', '方便', '。'], 'I hope public transport in the city keeps getting more convenient.', 'Aku berharap transportasi umum di kota makin praktis.'),
+          ],
+        },
       ],
     },
     {

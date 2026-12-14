@@ -1,6 +1,36 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U3_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U3_TEXT: Passage = {
+  title: { en: 'The midterm exam', id: 'Ujian tengah semester' },
+  lines: [
+    { sentence: say(['下', '个', '星期', '就', '要', '期中', '考试', '了', '，', '大家', '都', '很', '紧张', '。'], 'The midterm exams are next week, and everyone is nervous.', 'Minggu depan sudah ujian tengah semester, semua orang tegang.') },
+    { sentence: say(['这', '次', '考试', '只有', '笔试', '，', '一共', '考', '两', '个', '小时', '。'], 'This exam is written only and lasts two hours in total.', 'Ujian kali ini hanya tertulis, totalnya dua jam.') },
+    { sentence: say(['我', '每', '天', '晚上', '都', '在', '背', '课文', '，', '连', '周末', '也', '不', '休息', '。'], 'I learn texts by heart every evening and don\'t even rest at weekends.', 'Setiap malam aku menghafal teks, bahkan akhir pekan pun tidak istirahat.') },
+    { sentence: say(['李明', '说', '，', '考试', '以前', '要', '放松', '，', '睡', '得', '好', '比', '什么', '都', '重要', '。'], 'Li Ming says you should relax before an exam; sleeping well matters more than anything.', 'Li Ming bilang, sebelum ujian harus santai; tidur nyenyak lebih penting dari apa pun.') },
+    { sentence: say(['考试', '那', '天', '，', '试题', '比', '我', '想', '的', '难', '多', '了', '。'], 'On exam day the questions were much harder than I expected.', 'Pada hari ujian, soalnya jauh lebih sulit dari yang kubayangkan.') },
+    { sentence: say(['有', '一', '个', '判断', '题', '，', '我', '不', '知道', '是', '正确', '还是', '错误', '，', '最后', '写', '了', '一', '个', '自己', '觉得', '对', '的', '答案', '。'], 'For one true-or-false question I didn\'t know if it was right or wrong, so in the end I just wrote the answer I thought was right.', 'Ada satu soal benar-salah yang aku tidak tahu jawabannya, akhirnya aku menulis jawaban yang menurutku benar.') },
+    { sentence: say(['考', '完', '以后', '，', '同学', '们', '一起', '对', '答案', '，', '我', '发现', '自己', '答', '错', '了', '好', '几', '个', '题', '。'], 'After the exam we checked answers together, and I found I had got quite a few wrong.', 'Setelah ujian kami mencocokkan jawaban, dan aku sadar beberapa soal jawabanku salah.') },
+    { sentence: say(['一', '个', '星期', '以后', '，', '结果', '出来', '了', '。'], 'A week later the results came out.', 'Seminggu kemudian hasilnya keluar.') },
+    { sentence: say(['我', '的', '分数', '不', '太', '高', '，', '可是', '合格', '了', '，', '我', '很', '高兴', '。'], 'My score wasn\'t very high, but I passed, and I was very happy.', 'Nilaiku tidak terlalu tinggi, tapi aku lulus dan aku senang sekali.') },
+    { sentence: say(['我', '的', '好', '朋友', '没有', '通过', '，', '她', '很', '失望', '，', '我们', '说', '好', '期末', '一起', '准备', '。'], 'My good friend didn\'t pass and was very disappointed, so we agreed to prepare together for the finals.', 'Sahabatku tidak lulus dan dia sangat kecewa, jadi kami sepakat belajar bersama untuk ujian akhir.') },
+  ],
+};
+
+/** HSK4_U3_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U3_TALK: Passage = {
+  title: { en: 'Checking answers', id: 'Mencocokkan jawaban' },
+  lines: [
+    { speaker: Character.Rina, sentence: say(['李明', '，', '这', '次', '的', '试题', '你', '觉得', '怎么样', '？'], 'Li Ming, what did you think of the exam questions this time?', 'Li Ming, menurutmu soal ujian kali ini bagaimana?') },
+    { speaker: Character.Li, sentence: say(['太', '难', '了', '！', '连', '我', '都', '有', '两', '个', '题', '不', '会', '。'], 'Too hard! Even I couldn\'t do two of the questions.', 'Terlalu sulit! Bahkan aku pun ada dua soal yang tidak bisa.') },
+    { speaker: Character.Rina, sentence: say(['第', '十', '题', '的', '答案', '是', '什么', '？', '我', '不', '太', '清楚', '。'], 'What was the answer to question ten? I\'m not too sure.', 'Apa jawaban soal nomor sepuluh? Aku kurang yakin.') },
+    { speaker: Character.Li, sentence: say(['我', '觉得', '是', '错误', '，', '那个', '句子', '不', '标准', '。'], 'I think it was wrong; that sentence wasn\'t standard.', 'Menurutku salah, kalimat itu tidak baku.') },
+    { speaker: Character.Rina, sentence: say(['我', '选', '的', '是', '正确', '，', '看来', '我', '又', '错', '了', '一', '个', '。'], 'I chose right. Looks like I got another one wrong.', 'Aku pilih benar. Sepertinya aku salah satu lagi.') },
+    { speaker: Character.Li, sentence: say(['别', '想', '了', '，', '考', '完', '了', '就', '放松', '一下', '吧', '，', '我们', '去', '吃', '饭', '。'], 'Stop thinking about it. The exam\'s over, so relax a bit. Let\'s go and eat.', 'Sudahlah, ujian sudah selesai, santai saja. Ayo kita makan.') },
+  ],
+};
 
 /**
  * HSK4_UNIT3 is midterm exams in Rina's second Beijing term (nerves, questions, answers, scores), using 2025 level 1–3 words, units 1–2's level-4 words and this unit's level-4 words only. Grammar: 〔四级 319〕连……也/都……，……更……. 背 is taught as bēi (to carry on the back), its level-4 reading. All text is original.
@@ -530,6 +560,110 @@ export const HSK4_UNIT3: Unit = {
         },
         { kind: K.Write, word: '考生', char: '考' },
         { kind: K.Match, words: ['高考', '考生', '报考', '分数', '紧张'] },
+      ],
+    },
+    {
+      id: 'hsk4-u3-text',
+      title: { en: 'Reading & writing: after the midterm', id: 'Membaca & menulis: setelah ujian tengah semester' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U3_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U3_TEXT,
+          question: {
+            prompt: say(['考试', '以前', '，', '丽娜', '每', '天', '晚上', '做', '什么', '？'], 'What did Rina do every evening before the exam?', 'Apa yang dilakukan Rina setiap malam sebelum ujian?'),
+            options: [
+              say(['早', '早', '睡觉'], 'Went to bed early', 'Tidur lebih awal'),
+              say(['背', '课文'], 'Learned texts by heart', 'Menghafal kata'),
+              say(['和', '李明', '聊', '天'], 'Chatted with Li Ming', 'Mengobrol dengan Li Ming'),
+              say(['看', '电视'], 'Watched TV', 'Menonton TV'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U3_TEXT,
+          question: {
+            prompt: say(['那个', '判断', '题', '，', '丽娜', '是', '怎么', '做', '的', '？'], 'How did Rina deal with the true-or-false question?', 'Bagaimana Rina mengerjakan soal benar-salah itu?'),
+            options: [
+              say(['问', '了', '同学'], 'She asked a classmate', 'Dia bertanya pada teman'),
+              say(['没有', '回答'], 'She didn\'t answer', 'Dia tidak menjawab'),
+              say(['查', '了', '词典'], 'She looked it up', 'Dia mencari di kamus'),
+              say(['写', '了', '自己', '觉得', '对', '的', '答案'], 'She wrote what she thought was right', 'Dia menulis jawaban yang menurutnya benar'),
+            ],
+            answer: 3,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U3_TEXT,
+          question: {
+            prompt: say(['下面', '哪个', '是', '对', '的', '？'], 'Which of these is true?', 'Mana yang benar?'),
+            options: [
+              say(['丽娜', '的', '考试', '合格', '了'], 'Rina passed the exam', 'Rina lulus ujian'),
+              say(['丽娜', '的', '分数', '很', '高'], 'Rina\'s score was very high', 'Nilai Rina sangat tinggi'),
+              say(['她', '的', '好', '朋友', '也', '通过', '了'], 'Her good friend passed too', 'Sahabatnya juga lulus'),
+              say(['这', '次', '考试', '有', '口', '试'], 'The exam had a speaking part', 'Ujian ini ada ujian lisan'),
+            ],
+            answer: 0,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U3_TALK,
+          question: {
+            prompt: say(['李明', '觉得', '这', '次', '的', '试题', '怎么样', '？'], 'What did Li Ming think of the questions?', 'Menurut Li Ming soal kali ini bagaimana?'),
+            options: [
+              say(['很', '容易'], 'Very easy', 'Sangat mudah'),
+              say(['跟', '上', '次', '一样'], 'Same as last time', 'Sama seperti terakhir kali'),
+              say(['太', '难', '了'], 'Too hard', 'Terlalu sulit'),
+              say(['很', '有意思'], 'Very interesting', 'Sangat menarik'),
+            ],
+            answer: 2,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U3_TALK,
+          question: {
+            prompt: say(['第', '十', '题', '丽娜', '选', '了', '什么', '？'], 'What did Rina choose for question ten?', 'Apa yang dipilih Rina untuk soal nomor sepuluh?'),
+            options: [
+              say(['正确'], 'Right', 'Benar'),
+              say(['错误'], 'Wrong', 'Salah'),
+              say(['没有', '选'], 'Nothing', 'Tidak memilih'),
+              say(['不', '知道'], 'Don\'t know', 'Tidak tahu'),
+            ],
+            answer: 0,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Insert,
+          lines: [
+            say(['期中', '考试', '快', '到', '了', '，', '丽娜', '每', '天', '都', '很', '紧张', '。'], 'The midterms were coming and Rina was nervous every day.', 'Ujian tengah semester sudah dekat, Rina tegang setiap hari.'),
+            say(['她', '每', '天', '晚上', '都', '背', '课文', '，', '连', '周末', '也', '不', '休息', '。'], 'She learned texts every evening and didn\'t even rest at weekends.', 'Setiap malam dia menghafal teks, bahkan akhir pekan pun tidak istirahat.'),
+            say(['考试', '那', '天', '，', '试题', '比', '她', '想', '的', '难', '多', '了', '。'], 'On exam day the questions were much harder than she expected.', 'Pada hari ujian, soalnya jauh lebih sulit dari yang dia bayangkan.'),
+            say(['考', '完', '以后', '，', '她', '和', '同学', '们', '一起', '对', '答案', '。'], 'After the exam she checked the answers with classmates.', 'Setelah ujian dia mencocokkan jawaban dengan teman-teman.'),
+            say(['一', '个', '星期', '以后', '，', '结果', '出来', '了', '。'], 'A week later the results came out.', 'Seminggu kemudian hasilnya keluar.'),
+            say(['她', '的', '分数', '不', '太', '高', '，', '可是', '合格', '了', '。'], 'Her score wasn\'t high, but she passed.', 'Nilainya tidak terlalu tinggi, tapi dia lulus.'),
+          ],
+          removed: [2,5],
+          extra: [
+            say(['中国', '的', '高考', '每', '年', '六', '月', '考试', '。'], 'China\'s university entrance exam takes place every June.', 'Ujian masuk perguruan tinggi Tiongkok diadakan setiap Juni.'),
+          ],
+        },
+        {
+          kind: K.Compose,
+          word: '连',
+          model: say(['这个', '题', '太', '难', '了', '，', '连', '老师', '也', '不', '会', '。'], 'This question is so hard that even the teacher can\'t do it.', 'Soal ini sangat sulit, bahkan guru pun tidak bisa.'),
+          minChars: 8,
+        },
       ],
     },
     {
