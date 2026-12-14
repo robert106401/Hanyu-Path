@@ -88,8 +88,10 @@ for (const unit of COURSE) {
   const taught = unit.lessons.flatMap((l) => l.teaches);
   for (const id of taught) {
     const { level, proper } = getWord(id);
+    // A line scene word (二维码, 语音 …) keeps its line's level tag, but the plan may hand it to an HSK 5–6 unit as a new word.
+    const scene = 'scene' in getWord(id);
     if (level > unit.level) fail(`${unit.id}: teaches ${id} (HSK ${level}) in an HSK ${unit.level} unit`);
-    if (!proper && level < unit.level)
+    if (!proper && !scene && level < unit.level)
       fail(`${unit.id}: teaches ${id} (HSK ${level}) again; lower-level words are not new words here`);
     if (unit.level <= 4 && !pictured.has(id)) fail(`${unit.id}: ${id} has no picture in src/components/scenes/`);
   }
