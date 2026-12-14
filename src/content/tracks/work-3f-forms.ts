@@ -253,10 +253,10 @@ export const WORK_3F_FORMS: Unit = {
           messages: [
             {
               from: Character.Manager,
-              sentence: say(['出差', '的', '报销', '表格', '发', '给', '我', '，', '我', '今天', '审批', '。'], "Send me your trip expense forms; I'll approve them today.", 'Kirim formulir klaim dinas ke saya, hari ini saya setujui.'),
+              sentence: say(['报销', '表格', '发', '给', '我', '，', '我', '今天', '审批', '。'], "Send me your expense forms; I'll approve them today.", 'Kirim formulir klaim ke saya, hari ini saya setujui.'),
             },
           ],
-          reply: say(['好', '的', '，', '已经', '发', '到', '您', '的', '邮箱', '了', '。'], "Sure, I've sent it to your inbox.", 'Baik, sudah saya kirim ke email Bapak.'),
+          reply: say(['好', '的', '，', '已经', '发', '了', '。'], "Sure, I've already sent it.", 'Baik, sudah saya kirim.'),
           distractors: ['票', '还'],
         },
         {

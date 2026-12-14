@@ -257,14 +257,14 @@ export const WORK_3F_PROMOTION: Unit = {
           messages: [
             {
               from: Character.Manager,
-              sentence: say(['告诉', '大家', '一', '个', '好', '消息', '，', '黛薇', '升职', '了', '！'], 'Good news, everyone: Dewi has been promoted!', 'Kabar baik untuk semua: Dewi naik jabatan!'),
+              sentence: say(['好', '消息', '，', '黛薇', '升职', '了', '！'], 'Good news: Dewi has been promoted!', 'Kabar baik: Dewi naik jabatan!'),
             },
             {
               from: Character.Teammate,
-              sentence: say(['祝贺', '黛薇', '！', '以后', '请', '多', '帮助', '！'], 'Congratulations, Dewi! Please keep helping us!', 'Selamat, Dewi! Mohon bimbingannya!'),
+              sentence: say(['祝贺', '黛薇', '！'], 'Congratulations, Dewi!', 'Selamat, Dewi!'),
             },
           ],
-          reply: say(['谢谢', '大家', '！', '以后', '我们', '一起', '努力', '！'], "Thank you, everyone! Let's work hard together!", 'Terima kasih semuanya! Mari berusaha bersama!'),
+          reply: say(['谢谢', '大家', '，', '一起', '努力', '！'], "Thank you, everyone. Let's work hard together!", 'Terima kasih semuanya, mari berusaha bersama!'),
           distractors: ['加薪', '我'],
         },
         {

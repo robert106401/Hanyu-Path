@@ -96,7 +96,7 @@ export const WORK_3F_CULTURE: Unit = {
         { kind: K.Match, words: ['委婉', '误会', '批评', '直接', '理解'] },
         {
           kind: K.Build,
-          sentence: say(['张经理', '说话', '比较', '直接', '，', '布迪', '说话', '比较', '委婉', '。'], 'Manager Zhang speaks quite directly; Budi speaks more tactfully.', 'Manajer Zhang bicaranya cukup langsung; Budi lebih halus.'),
+          sentence: say(['布迪', '说话', '比较', '委婉', '。'], 'Budi speaks quite tactfully.', 'Budi bicaranya cukup halus.'),
           distractors: ['误会', '批评'],
         },
       ],
@@ -278,14 +278,10 @@ export const WORK_3F_CULTURE: Unit = {
           messages: [
             {
               from: Character.Manager,
-              sentence: say(['布迪', '，', '报表', '的', '事', '你', '下午', '来', '我', '办公室', '谈', '一下', '。'], 'Budi, come to my office this afternoon to talk about the figures.', 'Budi, sore ini ke ruangan saya untuk membahas laporan angkanya.'),
-            },
-            {
-              from: Character.Teammate,
-              sentence: say(['好', '的', '，', '我', '三', '点', '过去', '。', '报表', '下', '星期', '二', '能', '做', '完', '。'], "OK, I'll come over at three. The figures can be done next Tuesday.", 'Baik, jam tiga saya ke sana. Laporannya bisa selesai Selasa depan.'),
+              sentence: say(['布迪', '，', '下午', '来', '我', '办公室', '谈', '一下', '。'], 'Budi, come to my office this afternoon for a chat.', 'Budi, sore ini ke ruangan saya untuk bicara.'),
             },
           ],
-          reply: say(['布迪', '，', '有', '需要', '帮忙', '的', '就', '告诉', '我', '。'], 'Budi, if you need any help, just tell me.', 'Budi, kalau perlu bantuan, bilang saja ke saya.'),
+          reply: say(['布迪', '，', '有', '问题', '告诉', '我', '。'], 'Budi, if anything comes up, tell me.', 'Budi, kalau ada masalah, bilang ke saya.'),
           distractors: ['批评', '委婉'],
         },
         {
