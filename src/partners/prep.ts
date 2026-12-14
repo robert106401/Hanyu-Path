@@ -1,12 +1,12 @@
-import type { Gloss, Locale } from "../content/types";
+import type { Gloss, Locale } from '../content/types';
 
 /**
  * PrepFormat says where a pathway programme happens. Most run for three to six months at a school
  * in China; some start in Indonesia. Learners filter by it first, since it decides cost and visas.
  */
 export const PrepFormat = {
-  InChina: "inChina",
-  InIndonesia: "inIndonesia",
+  InChina: 'inChina',
+  InIndonesia: 'inIndonesia',
 } as const;
 export type PrepFormat = (typeof PrepFormat)[keyof typeof PrepFormat];
 
@@ -15,16 +15,16 @@ export type PrepFormat = (typeof PrepFormat)[keyof typeof PrepFormat];
  * education company's pathway programme (留学直通车) that bundles Chinese study with applying.
  */
 export const PrepKind = {
-  University: "university",
-  Pathway: "pathway",
+  University: 'university',
+  Pathway: 'pathway',
 } as const;
 export type PrepKind = (typeof PrepKind)[keyof typeof PrepKind];
 
 /** PrepFocus is the kind of degree a programme prepares for, matching CSCA's two Chinese papers. */
 export const PrepFocus = {
-  Any: "any",
-  Humanities: "humanities",
-  Stem: "stem",
+  Any: 'any',
+  Humanities: 'humanities',
+  Stem: 'stem',
 } as const;
 export type PrepFocus = (typeof PrepFocus)[keyof typeof PrepFocus];
 

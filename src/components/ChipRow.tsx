@@ -1,6 +1,6 @@
-import { Pressable, StyleSheet, View } from "react-native";
-import { UI } from "../theme";
-import { Text } from "./Text";
+import { Pressable, StyleSheet, View } from 'react-native';
+import { UI } from '../theme';
+import { Text } from './Text';
 
 /** ChipRow is one filter: a label and a row of choices, exactly one selected. */
 export function ChipRow<T extends string | number>(props: {
@@ -24,9 +24,7 @@ export function ChipRow<T extends string | number>(props: {
               onPress={() => props.onSelect(v)}
               style={[styles.chip, on && styles.chipOn]}
             >
-              <Text style={[styles.chipText, on && styles.chipTextOn]}>
-                {props.name(v)}
-              </Text>
+              <Text style={[styles.chipText, on && styles.chipTextOn]}>{props.name(v)}</Text>
             </Pressable>
           );
         })}
@@ -37,8 +35,8 @@ export function ChipRow<T extends string | number>(props: {
 
 const styles = StyleSheet.create({
   filter: { gap: 6, marginTop: 4 },
-  filterLabel: { fontSize: 12, fontWeight: "700", color: UI.muted },
-  chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  filterLabel: { fontSize: 12, fontWeight: '700', color: UI.muted },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {
     borderRadius: 999,
     borderWidth: 1.5,
@@ -49,5 +47,5 @@ const styles = StyleSheet.create({
   },
   chipOn: { borderColor: UI.primary, backgroundColor: UI.primarySoft },
   chipTextOn: { color: UI.primaryEdge },
-  chipText: { fontSize: 13, fontWeight: "700", color: UI.muted },
+  chipText: { fontSize: 13, fontWeight: '700', color: UI.muted },
 });

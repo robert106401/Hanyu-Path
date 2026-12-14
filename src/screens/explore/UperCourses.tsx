@@ -1,53 +1,54 @@
-import { useState } from "react";
-import { Linking, Pressable, StyleSheet, View } from "react-native";
-import { ChipRow } from "../../components/ChipRow";
-import { Text } from "../../components/Text";
-import type { Gloss, Locale } from "../../content/types";
-import { UperLink, uperUrl } from "../../partners/uper";
-import {
-  ClassSize,
-  UPER_CLASSES_CHECKED,
-  upcomingClasses,
-  uperClassUrl,
-  type UperClass,
-} from "../../partners/uperClasses";
-import { UI } from "../../theme";
+import { useState } from 'react';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
+import { ChipRow } from '../../components/ChipRow';
+import { Text } from '../../components/Text';
+import type { Gloss, Locale } from '../../content/types';
+import { UperLink, uperUrl } from '../../partners/uper';
+import { ClassSize, UPER_CLASSES_CHECKED, upcomingClasses, uperClassUrl, type UperClass } from '../../partners/uperClasses';
+import { UI } from '../../theme';
 
 const COPY = {
-  partner: { en: "Official partner", id: "Mitra resmi" },
+  partner: { en: 'Official partner', id: 'Mitra resmi' },
   intro: {
-    en: "Live online HSK 1–4 classes in WIB evenings and weekends. Tap a class to see it and enrol on UPER’s site.",
-    id: "Kelas HSK 1–4 online live pada malam hari dan akhir pekan (WIB). Ketuk kelas untuk melihat dan mendaftar di situs UPER.",
+    en: 'Live online HSK 1–4 classes in WIB evenings and weekends. Tap a class to see it and enrol on UPER’s site.',
+    id: 'Kelas HSK 1–4 online live pada malam hari dan akhir pekan (WIB). Ketuk kelas untuk melihat dan mendaftar di situs UPER.',
   },
-  level: { en: "Level", id: "Level" },
-  all: { en: "All", id: "Semua" },
-  standard: { en: "Class of 10–15", id: "Kelas 10–15 orang" },
-  small: { en: "Small group of 4–6", id: "Kelompok kecil 4–6 orang" },
-  oneToOne: { en: "One-to-one", id: "Privat" },
-  teacher: { en: "Teacher from China", id: "Guru dari Tiongkok" },
-  starts: { en: "Starts {d}", id: "Mulai {d}" },
+  level: { en: 'Level', id: 'Level' },
+  format: { en: 'Class type', id: 'Jenis kelas' },
+  standardShort: { en: 'Standard (10–15)', id: 'Standar (10–15)' },
+  smallShort: { en: 'Small group (4–6)', id: 'Kelompok kecil (4–6)' },
+  none: {
+    en: 'No upcoming classes match. Try another level or class type.',
+    id: 'Tidak ada kelas yang cocok. Coba level atau jenis kelas lain.',
+  },
+  all: { en: 'All', id: 'Semua' },
+  standard: { en: 'Class of 10–15', id: 'Kelas 10–15 orang' },
+  small: { en: 'Small group of 4–6', id: 'Kelompok kecil 4–6 orang' },
+  oneToOne: { en: 'One-to-one', id: 'Privat' },
+  teacher: { en: 'Teacher from China', id: 'Guru dari Tiongkok' },
+  starts: { en: 'Starts {d}', id: 'Mulai {d}' },
   flexible: {
-    en: "Schedule set with an advisor",
-    id: "Jadwal diatur bersama konsultan",
+    en: 'Schedule set with an advisor',
+    id: 'Jadwal diatur bersama konsultan',
   },
-  lessons: { en: "{n} lessons × 45 min", id: "{n} pertemuan × 45 menit" },
-  view: { en: "View class", id: "Lihat kelas" },
+  lessons: { en: '{n} lessons × 45 min', id: '{n} pertemuan × 45 menit' },
+  view: { en: 'View class', id: 'Lihat kelas' },
   all_classes: {
-    en: "All classes on UPER’s site",
-    id: "Semua kelas di situs UPER",
+    en: 'All classes on UPER’s site',
+    id: 'Semua kelas di situs UPER',
   },
   advice: {
-    en: "Not sure which class? Get course advice",
-    id: "Bingung pilih kelas? Minta saran",
+    en: 'Not sure which class? Get course advice',
+    id: 'Bingung pilih kelas? Minta saran',
   },
   checked: {
-    en: "Classes and prices as listed by UPER on {d}. UPER’s page has the current details.",
-    id: "Kelas dan harga sesuai daftar UPER pada {d}. Halaman UPER memuat info terbaru.",
+    en: 'Classes and prices as listed by UPER on {d}. UPER’s page has the current details.',
+    id: 'Kelas dan harga sesuai daftar UPER pada {d}. Halaman UPER memuat info terbaru.',
   },
 } as const satisfies Record<string, Gloss>;
 
 const fill = (text: string, values: Record<string, string | number>) =>
-  text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ""));
+  text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ''));
 
 const SIZE_LABEL: Record<ClassSize, Gloss> = {
   standard: COPY.standard,
@@ -55,32 +56,39 @@ const SIZE_LABEL: Record<ClassSize, Gloss> = {
   oneToOne: COPY.oneToOne,
 };
 const DAY: Record<Locale, readonly string[]> = {
-  en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-  id: ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"],
+  en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+  id: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
 };
 
 /** ALL is the level filter value that keeps every class. */
-const ALL = "all";
-type LevelFilter = UperClass["level"] | typeof ALL;
+const ALL = 'all';
+type LevelFilter = UperClass['level'] | typeof ALL;
 const LEVELS: readonly LevelFilter[] = [ALL, 1, 2, 3, 4];
+type SizeFilter = ClassSize | typeof ALL;
+const SIZES: readonly SizeFilter[] = [ALL, ClassSize.Standard, ClassSize.Small, ClassSize.OneToOne];
+const SIZE_SHORT: Record<ClassSize, Gloss> = {
+  standard: COPY.standardShort,
+  small: COPY.smallShort,
+  oneToOne: COPY.oneToOne,
+};
+
+/** Filters is what the class list is narrowed to: an HSK level and a class type. */
+type Filters = { level: LevelFilter; size: SizeFilter };
 
 const dayLabel = (iso: string, locale: Locale) =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString(
-    locale === "id" ? "id-ID" : "en-GB",
-    { day: "numeric", month: "short", year: "numeric" },
-  );
-const rupiah = (n: number) => `Rp ${n.toLocaleString("id-ID")}`;
+  new Date(`${iso}T00:00:00`).toLocaleDateString(locale === 'id' ? 'id-ID' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const rupiah = (n: number) => `Rp ${n.toLocaleString('id-ID')}`;
 const today = () => new Date().toISOString().slice(0, 10);
 
 /**
  * UperCourses is Explore's Courses section: UPER Education's live online HSK classes, one card a
- * class, filtered by level. Each card opens that class's own enrolment page on UPER's site.
+ * class, filtered by level and class type. Each card opens that class's own enrolment page on UPER's site.
  */
 export function UperCourses(props: { locale: Locale }) {
   const { locale } = props;
-  const [level, setLevel] = useState<LevelFilter>(ALL);
+  const [filters, setFilters] = useState<Filters>({ level: ALL, size: ALL });
   const shown = upcomingClasses(today()).filter(
-    (c) => level === ALL || c.level === level,
+    (c) => (filters.level === ALL || c.level === filters.level) && (filters.size === ALL || c.size === filters.size),
   );
   return (
     <View style={styles.wrap}>
@@ -94,25 +102,27 @@ export function UperCourses(props: { locale: Locale }) {
       <ChipRow
         label={COPY.level[locale]}
         values={LEVELS}
-        selected={level}
+        selected={filters.level}
         name={(v) => (v === ALL ? COPY.all[locale] : `HSK ${v}`)}
-        onSelect={setLevel}
+        onSelect={(level) => setFilters({ ...filters, level })}
+      />
+      <ChipRow
+        label={COPY.format[locale]}
+        values={SIZES}
+        selected={filters.size}
+        name={(v) => (v === ALL ? COPY.all : SIZE_SHORT[v])[locale]}
+        onSelect={(size) => setFilters({ ...filters, size })}
       />
       {shown.map((c) => (
         <ClassCard key={c.path} item={c} locale={locale} />
       ))}
-      <Pressable
-        accessibilityRole="link"
-        onPress={() => void Linking.openURL(uperUrl(UperLink.Classes, locale))}
-        style={styles.linkRow}
-      >
+      {shown.length === 0 && <Text style={styles.none}>{COPY.none[locale]}</Text>}
+      <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(uperUrl(UperLink.Classes, locale))} style={styles.linkRow}>
         <Text style={styles.link}>{COPY.all_classes[locale]} →</Text>
       </Pressable>
       <Pressable
         accessibilityRole="link"
-        onPress={() =>
-          void Linking.openURL(uperUrl(UperLink.CourseAdvice, locale))
-        }
+        onPress={() => void Linking.openURL(uperUrl(UperLink.CourseAdvice, locale))}
         style={styles.linkRow}
       >
         <Text style={styles.link}>{COPY.advice[locale]} →</Text>
@@ -129,9 +139,7 @@ export function UperCourses(props: { locale: Locale }) {
 /** ClassCard is one class: level and size, when it runs, how long, the price, and a way to its page. */
 function ClassCard(props: { item: UperClass; locale: Locale }) {
   const { item: c, locale } = props;
-  const when = c.sessions
-    ?.map((s) => `${s.days.map((d) => DAY[locale][d]).join(", ")} ${s.time}`)
-    .join(" · ");
+  const when = c.sessions?.map((s) => `${s.days.map((d) => DAY[locale][d]).join(', ')} ${s.time}`).join(' · ');
   return (
     <Pressable
       accessibilityRole="link"
@@ -143,15 +151,11 @@ function ClassCard(props: { item: UperClass; locale: Locale }) {
         <Text style={styles.level}>HSK {c.level}</Text>
         <Text style={styles.size}>{SIZE_LABEL[c.size][locale]}</Text>
       </View>
-      <Text style={styles.when}>
-        {c.starts
-          ? fill(COPY.starts[locale], { d: dayLabel(c.starts, locale) })
-          : COPY.flexible[locale]}
-      </Text>
+      <Text style={styles.when}>{c.starts ? fill(COPY.starts[locale], { d: dayLabel(c.starts, locale) }) : COPY.flexible[locale]}</Text>
       {when && <Text style={styles.meta}>{when} WIB</Text>}
       <Text style={styles.meta}>
         {fill(COPY.lessons[locale], { n: c.lessons })}
-        {c.teacherFromChina ? ` · ${COPY.teacher[locale]}` : ""}
+        {c.teacherFromChina ? ` · ${COPY.teacher[locale]}` : ''}
       </Text>
       <View style={styles.cardFoot}>
         <Text style={styles.price}>{rupiah(c.price)}</Text>
@@ -164,19 +168,19 @@ function ClassCard(props: { item: UperClass; locale: Locale }) {
 const styles = StyleSheet.create({
   wrap: { gap: 10 },
   providerRow: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 8,
-    flexWrap: "wrap",
+    flexWrap: 'wrap',
   },
-  provider: { fontSize: 16, fontWeight: "800", color: UI.ink },
+  provider: { fontSize: 16, fontWeight: '800', color: UI.ink },
   badge: {
     borderRadius: 999,
     paddingHorizontal: 8,
     paddingVertical: 2,
     backgroundColor: UI.primarySoft,
   },
-  badgeText: { fontSize: 11, fontWeight: "700", color: UI.primaryEdge },
+  badgeText: { fontSize: 11, fontWeight: '700', color: UI.primaryEdge },
   body: { fontSize: 14, lineHeight: 20, color: UI.muted },
   card: {
     borderRadius: 14,
@@ -187,20 +191,27 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   pressed: { opacity: 0.85 },
-  cardTop: { flexDirection: "row", alignItems: "baseline", gap: 8 },
-  level: { fontSize: 17, fontWeight: "800", color: UI.ink },
-  size: { fontSize: 13, fontWeight: "700", color: UI.muted },
-  when: { fontSize: 14, fontWeight: "700", color: UI.ink, marginTop: 2 },
+  cardTop: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
+  level: { fontSize: 17, fontWeight: '800', color: UI.ink },
+  size: { fontSize: 13, fontWeight: '700', color: UI.muted },
+  when: { fontSize: 14, fontWeight: '700', color: UI.ink, marginTop: 2 },
   meta: { fontSize: 13, color: UI.muted },
   cardFoot: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginTop: 6,
   },
-  price: { fontSize: 15, fontWeight: "800", color: UI.ink },
-  view: { fontSize: 14, fontWeight: "800", color: UI.primaryEdge },
+  price: { fontSize: 15, fontWeight: '800', color: UI.ink },
+  view: { fontSize: 14, fontWeight: '800', color: UI.primaryEdge },
   linkRow: { paddingVertical: 4 },
-  link: { fontSize: 14, fontWeight: "700", color: UI.primaryEdge },
+  link: { fontSize: 14, fontWeight: '700', color: UI.primaryEdge },
+  none: {
+    fontSize: 14,
+    lineHeight: 20,
+    color: UI.muted,
+    textAlign: 'center',
+    paddingVertical: 16,
+  },
   note: { fontSize: 12, lineHeight: 17, color: UI.muted },
 });
