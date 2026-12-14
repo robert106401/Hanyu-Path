@@ -117,7 +117,7 @@ export const TOPICS: readonly Topic[] = [
   {
     id: TopicId.Culture,
     name: { en: 'Culture & fun', id: 'Budaya & hiburan' },
-    hskUnits: ['hsk1-u13', 'hsk2-u12', 'hsk3-u13', 'hsk3-u18', 'hsk3-u21', 'hsk4-u4', 'hsk4-u16', 'hsk4-u17', 'hsk4-u25', 'hsk4-u26', 'hsk5-u33', 'hsk5-u34', 'hsk5-u35'],
+    hskUnits: ['hsk1-u13', 'hsk2-u12', 'hsk3-u13', 'hsk3-u18', 'hsk3-u21', 'hsk4-u4', 'hsk4-u16', 'hsk4-u17', 'hsk4-u25', 'hsk4-u26', 'hsk5-u33', 'hsk5-u34', 'hsk5-u35', 'hsk5-u36'],
   },
 ];
 
