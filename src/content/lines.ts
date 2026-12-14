@@ -13,6 +13,8 @@ import { WORK_1F_LEAVE } from './tracks/work-1f-leave';
 import { WORK_1F_CHAT } from './tracks/work-1f-chat';
 import { WORK_1F_DINNER } from './tracks/work-1f-dinner';
 import { WORK_1F_CLIENT } from './tracks/work-1f-client';
+import { STUDY_APPLY_FAIR } from './tracks/study-apply-fair';
+import { STUDY_APPLY_PAPERS } from './tracks/study-apply-papers';
 import { STUDY_APPLY_GUIDE } from './tracks/study-apply-guide';
 import { STUDY_ARRIVE_HALAL } from './tracks/study-arrive-halal';
 import type { Gloss, HskLevel, Unit } from './types';
@@ -210,9 +212,9 @@ export const STUDY: Line = {
       name: { en: 'Apply', id: 'Mendaftar' },
       icon: '1',
       stops: [
-        stop('study-apply-fair', 'Ask at a study fair', 'Bertanya di pameran studi', 4),
+        stop(STUDY_APPLY_FAIR.id, STUDY_APPLY_FAIR.title.en, STUDY_APPLY_FAIR.title.id, 4, STUDY_APPLY_FAIR),
         stop(STUDY_APPLY_GUIDE.id, STUDY_APPLY_GUIDE.title.en, STUDY_APPLY_GUIDE.title.id, 4, STUDY_APPLY_GUIDE),
-        stop('study-apply-papers', 'Get your documents ready', 'Menyiapkan dokumen', 4),
+        stop(STUDY_APPLY_PAPERS.id, STUDY_APPLY_PAPERS.title.en, STUDY_APPLY_PAPERS.title.id, 4, STUDY_APPLY_PAPERS),
         stop('study-apply-plan', 'Write a study plan', 'Menulis rencana studi', 4),
         stop('study-apply-test', 'CSCA test day', 'Hari tes CSCA', 4),
         stop('study-apply-interview', 'Video interview', 'Wawancara video', 4),

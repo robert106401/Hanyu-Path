@@ -113,6 +113,19 @@ export const STUDY_SCENES: Record<keyof typeof STUDY_WORDS, () => ReactNode> = {
       <Circle cx={150} cy={100} r={8} fill="#BFD9C2" />
     </G>
   ),
+  杭州: () => (
+    <G>
+      <Backdrop color="#E7F0EE" />
+      <Path d="M0 62 q30 -26 56 -8 q22 -20 50 -4 q26 -16 54 6 V80 H0 Z" fill="#BFD3C6" />
+      <Rect x={0} y={80} width={160} height={40} fill="#9CC3D6" />
+      <Path d="M18 94 h30 M70 102 h40 M120 92 h24" stroke="#fff" strokeWidth={2} strokeLinecap="round" opacity={0.8} />
+      <Rect x={104} y={46} width={14} height={34} fill="#E9E1D2" stroke={INK} strokeWidth={1.6} />
+      <Path d="M100 50 h22 M100 60 h22 M100 70 h22" stroke={INK} strokeWidth={1.6} />
+      <Path d="M104 46 l7 -12 l7 12 Z" fill="#B85C4A" stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
+      <Path d="M22 80 q20 -16 40 0" fill="none" stroke={INK} strokeWidth={2} />
+      <Path d="M30 106 q8 6 22 0 l-2 -4 h-18 Z" fill="#7A5A3A" stroke={INK} strokeWidth={1.4} strokeLinejoin="round" />
+    </G>
+  ),
   努尔兰: () => (
     <G>
       <Backdrop color="#E6F1EB" />

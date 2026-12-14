@@ -50,24 +50,9 @@ export const STUDY_APPLY_GUIDE: Unit = {
   lessons: [
     {
       id: 'study-apply-guide-l1',
-      title: { en: 'Rizky, Ayu and Haichuan', id: 'Rizky, Ayu, dan Haichuan' },
-      teaches: ['里兹基', '阿玉', '海川大学', '周老师'],
+      title: { en: 'Meet Ms Zhou', id: 'Kenalan dengan Bu Zhou' },
+      teaches: ['周老师'],
       exercises: [
-        {
-          kind: K.NewWord,
-          word: '里兹基',
-          example: say(['里兹基', '是', '印度尼西亚', '人', '，', '他', '想', '去', '中国', '留学', '。'], 'Rizky is Indonesian. He wants to study in China.', 'Rizky orang Indonesia. Dia ingin kuliah di Tiongkok.'),
-        },
-        {
-          kind: K.NewWord,
-          word: '阿玉',
-          example: say(['阿玉', '是', '里兹基', '的', '同学', '，', '她', '想', '学', '国际', '经济', '。'], "Ayu is Rizky's classmate. She wants to study international economics.", 'Ayu teman sekelas Rizky. Dia ingin belajar ekonomi internasional.'),
-        },
-        {
-          kind: K.NewWord,
-          word: '海川大学',
-          example: say(['海川大学', '在', '中国', '，', '有', '很', '多', '留学生', '。'], 'Haichuan University is in China and has many international students.', 'Universitas Haichuan ada di Tiongkok dan punya banyak mahasiswa internasional.'),
-        },
         {
           kind: K.NewWord,
           word: '周老师',
