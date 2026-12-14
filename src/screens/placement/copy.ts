@@ -41,8 +41,8 @@ const PLACEMENT_COPY = {
   startHere: { en: 'Start here', id: 'Mulai di sini' },
   jumpAnyTime: { en: 'Jump test any time', id: 'Tes lompat kapan saja' },
   wordsNote: {
-    en: '{all} words come from the skipped units. {known} you got right in the test count as learned; the other {rest} are marked To confirm and come up, 10 a day, in Daily review.',
-    id: '{all} kata berasal dari unit yang dilewati. {known} yang kamu jawab benar dihitung sudah dipelajari; {rest} lainnya ditandai Perlu dicek dan muncul 10 per hari di Ulasan harian.',
+    en: 'Words from the parts you skipped will come up in your daily review, a few at a time, so you can check that you know them.',
+    id: 'Kata-kata dari bagian yang kamu lewati akan muncul sedikit demi sedikit di ulasan harian, supaya kamu bisa mengecek apakah sudah tahu.',
   },
   startLevel: { en: 'Start HSK {n}', id: 'Mulai HSK {n}' },
   startFromScratch: { en: 'Start from HSK 1 instead', id: 'Mulai dari HSK 1 saja' },

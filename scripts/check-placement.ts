@@ -44,14 +44,14 @@ const qs = jumpQuestions(toHsk3, rng);
 assert.equal(qs.length, 28);
 assert.ok(new Set(qs.map((q) => q.key.split('-u')[0])).size >= 2);
 
-// Placement: claims HSK 3, passes two stages, fails the third → starts at HSK 3 stage 3.
+// Placement: claims HSK 3, passes two stages, fails the third → starts at HSK 3 from its first unit.
 let walk = placementStart(3);
 let step = walkPlacement(walk, 5);
 assert.equal(step.next, hsk3 + 1);
 step = walkPlacement(step.walk, 4);
 step = walkPlacement(step.walk, 2);
 assert.equal(step.next, null);
-assert.equal(placementResult(step.walk), hsk3 + 2);
+assert.equal(placementResult(step.walk), hsk3);
 
 // Placement: claims HSK 3, fails at once → steps down to HSK 2, passes both, settles at HSK 3 stage 1.
 walk = placementStart(3);
