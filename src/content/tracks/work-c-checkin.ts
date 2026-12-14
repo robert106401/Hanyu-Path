@@ -21,10 +21,10 @@ const CARD: Material = {
   kind: MaterialKind.Notice,
   title: say(['房间', '说明'], 'Your room at a glance', 'Info kamar'),
   rows: [
-    { words: say(['早餐', '在', '一', '楼', '餐厅'], 'Breakfast in the ground-floor restaurant', 'Sarapan di restoran lantai satu'), side: '6:30–10:30' },
-    { words: say(['上网', '的', '密码'], 'Wifi password', 'Kata sandi wifi'), side: 'bali2026' },
-    { words: say(['入住', '的', '时候', '先', '交', '的', '钱'], 'Money paid on check-in (returned when you leave)', 'Uang yang dibayar saat check-in (dikembalikan saat pulang)'), side: 'Rp 1.000.000' },
-    { words: say(['十', '二', '点', '以前', '离开', '房间'], 'Leave the room by twelve', 'Tinggalkan kamar sebelum jam dua belas'), side: '12:00' },
+    { words: say(['早餐', '在', '一', '楼'], 'Breakfast, ground floor', 'Sarapan, lantai satu'), side: '6:30–10:30' },
+    { words: say(['上网', '密码'], 'Wifi password', 'Kata sandi wifi'), side: 'bali2026' },
+    { words: say(['入住', '先', '交', '的', '钱'], 'Paid up front at check-in (returned when you leave)', 'Dibayar di depan saat check-in (dikembalikan saat pulang)'), side: 'Rp 1.000.000' },
+    { words: say(['离开', '房间'], 'Leave the room by', 'Tinggalkan kamar sebelum'), side: '12:00' },
   ],
 };
 
@@ -34,9 +34,9 @@ const BOOKED = say(
   'Halo, saya sudah pesan kamar lewat internet.',
 );
 const WHOSE_NAME = say(
-  ['您', '好', '，', '欢迎', '！', '请问', '是', '用', '谁', '的', '名字', '订', '的', '？'],
-  'Hello and welcome! May I ask whose name the booking is under?',
-  'Halo, selamat datang! Boleh tahu pesanannya atas nama siapa?',
+  ['欢迎', '！', '请问', '用', '谁', '的', '名字', '订', '的', '？'],
+  'Welcome! May I ask whose name the booking is under?',
+  'Selamat datang! Boleh tahu pesanannya atas nama siapa?',
 );
 const MY_NAME = say(
   ['用', '我', '的', '名字', '，', '我', '姓', '王', '。'],
@@ -44,9 +44,9 @@ const MY_NAME = say(
   'Atas nama saya. Marga saya Wang.',
 );
 const FOUND = say(
-  ['找', '到', '了', '，', '王', '先生', '，', '一', '间', '海景房', '，', '住', '三', '个', '晚上', '。', '请', '给', '我', '看', '一下', '您', '的', '护照', '。'],
-  'Found it, Mr Wang: one sea-view room for three nights. May I see your passport, please?',
-  'Sudah ketemu, Pak Wang: satu kamar pemandangan laut, tiga malam. Boleh saya lihat paspor Bapak?',
+  ['找', '到', '了', '！', '请', '给', '我', '看', '一下', '护照', '。'],
+  'Found it! May I see your passport, please?',
+  'Sudah ketemu! Boleh saya lihat paspornya?',
 );
 const BREAKFAST_Q = say(
   ['早餐', '几', '点', '？', '在', '哪儿', '吃', '？'],
@@ -54,19 +54,19 @@ const BREAKFAST_Q = say(
   'Sarapan jam berapa? Makannya di mana?',
 );
 const BREAKFAST_A = say(
-  ['早上', '六', '点', '半', '到', '十', '点', '半', '，', '在', '一', '楼', '的', '餐厅', '。'],
-  'From six thirty to ten thirty in the morning, in the ground-floor restaurant.',
-  'Dari jam setengah tujuh sampai setengah sebelas pagi, di restoran lantai satu.',
+  ['六', '点', '半', '到', '十', '点', '半', '，', '在', '一', '楼', '餐厅', '。'],
+  'Six thirty to ten thirty, in the ground-floor restaurant.',
+  'Jam setengah tujuh sampai setengah sebelas, di restoran lantai satu.',
 );
 const PAY_AGAIN = say(
-  ['还', '要', '交', '钱', '吗', '？', '我', '在', '网上', '已经', '付', '了', '。'],
+  ['还', '要', '交', '钱', '？', '我', '在', '网上', '付', '了', '。'],
   'I have to pay more? I already paid online.',
   'Masih harus bayar? Saya sudah bayar lewat internet.',
 );
 const GIVE_BACK = say(
-  ['房间', '的', '钱', '您', '已经', '付', '了', '。', '这', '一', '百', '万', '印尼盾', '是', '先', '交', '的', '，', '您', '离开', '的', '时候', '我们', '还_huan', '给', '您', '。'],
-  "You've already paid for the room. This one million rupiah is paid up front, and we give it back when you leave.",
-  'Kamarnya sudah Bapak bayar. Satu juta rupiah ini dibayar di depan, dan kami kembalikan saat Bapak pulang.',
+  ['这', '个', '钱', '离开', '的', '时候', '还_huan', '给', '您', '。'],
+  'This money is given back to you when you leave.',
+  'Uang ini dikembalikan saat Bapak pulang.',
 );
 const PASSPORT = say(
   ['请', '给', '我', '看', '一下', '您', '的', '护照', '。'],
@@ -133,13 +133,13 @@ export const WORK_C_CHECKIN: Unit = {
         {
           kind: K.Spot,
           material: CARD,
-          question: say(['客人', '问', '早餐', '在', '哪儿', '，', '看', '哪', '一', '行', '？'], 'A guest asks where breakfast is. Which line tells you?', 'Tamu bertanya sarapan di mana. Lihat baris mana?'),
+          question: say(['早餐', '在', '哪儿', '？', '看', '哪', '一', '行', '？'], 'Where is breakfast? Which line tells you?', 'Sarapan di mana? Lihat baris mana?'),
           answer: 0,
         },
         {
           kind: K.Spot,
           material: CARD,
-          question: say(['客人', '的', '手机', '不', '能', '上网', '，', '他', '要', '什么', '？'], "A guest's phone can't get online. What does he need?", 'Ponsel tamu tidak bisa online. Apa yang dia perlukan?'),
+          question: say(['客人', '不', '能', '上网', '，', '他', '要', '什么', '？'], "A guest can't get online. What does he need?", 'Tamu tidak bisa online. Apa yang dia perlukan?'),
           answer: 1,
         },
         {
@@ -162,7 +162,7 @@ export const WORK_C_CHECKIN: Unit = {
         {
           kind: K.Spot,
           material: CARD,
-          question: say(['客人', '最', '晚', '几', '点', '要', '离开', '房间', '？'], 'By what time must guests leave the room?', 'Paling lambat jam berapa tamu harus meninggalkan kamar?'),
+          question: say(['几', '点', '以前', '要', '离开', '房间', '？'], 'By what time must guests leave the room?', 'Sebelum jam berapa tamu harus meninggalkan kamar?'),
           answer: 3,
         },
         {
@@ -245,7 +245,7 @@ export const WORK_C_CHECKIN: Unit = {
           options: [
             { reply: GIVE_BACK },
             {
-              reply: say(['对', '，', '我们', '的', '酒店', '要', '付', '两', '次', '。'], 'Yes, at our hotel you pay twice.', 'Ya, di hotel kami bayarnya dua kali.'),
+              reply: say(['对', '，', '我们', '这儿', '要', '付', '两', '次', '。'], 'Yes, here you pay twice.', 'Ya, di sini bayarnya dua kali.'),
               reaction: say(['付', '两', '次', '？', '我', '要', '找', '你们', '经理', '。'], 'Pay twice? I want to speak to your manager.', 'Bayar dua kali? Saya mau bicara dengan manajer kalian.'),
             },
             {
@@ -307,7 +307,7 @@ export const WORK_C_CHECKIN: Unit = {
         {
           kind: K.Spot,
           material: CARD,
-          question: say(['入住', '的', '时候', '先', '交', '多少', '钱', '？', '看', '哪', '一', '行', '？'], 'How much is paid up front at check-in? Which line tells you?', 'Berapa uang yang dibayar di depan saat check-in? Lihat baris mana?'),
+          question: say(['入住', '先', '交', '多少', '钱', '？'], 'How much is paid up front at check-in?', 'Berapa yang dibayar di depan saat check-in?'),
           answer: 2,
         },
         {

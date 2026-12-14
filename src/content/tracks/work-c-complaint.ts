@@ -21,32 +21,32 @@ const BILL: Material = {
   kind: MaterialKind.Notice,
   title: say(['王', '先生', '结账'], "Mr Wang's bill", 'Tagihan Pak Wang'),
   rows: [
-    { words: say(['海景房', '，', '三', '个', '晚上'], 'Sea-view room, three nights', 'Kamar pemandangan laut, tiga malam'), side: 'Rp 6.000.000' },
-    { words: say(['冰箱', '里', '的', '饮料'], 'Drinks from the room fridge', 'Minuman dari kulkas kamar'), side: 'Rp 250.000' },
-    { words: say(['酒店', '餐厅', '的', '晚饭'], 'Dinner at the hotel restaurant', 'Makan malam di restoran hotel'), side: 'Rp 400.000' },
+    { words: say(['海景房', '三', '晚'], 'Sea-view room, three nights', 'Kamar pemandangan laut, tiga malam'), side: 'Rp 6.000.000' },
+    { words: say(['冰箱', '饮料'], 'Drinks from the room fridge', 'Minuman dari kulkas kamar'), side: 'Rp 250.000' },
+    { words: say(['餐厅', '晚饭'], 'Dinner at the hotel restaurant', 'Makan malam di restoran hotel'), side: 'Rp 400.000' },
     { words: say(['一共'], 'Total', 'Total'), side: 'Rp 6.650.000' },
   ],
 };
 
 const LATE = say(
-  ['都', '十', '一', '点', '了', '，', '房间', '的', '空调', '还是', '坏', '的', '，', '外面', '的', '音乐', '声音', '也', '太', '大', '了', '！'],
-  "It's eleven o'clock, the air conditioning in the room is still broken, and the music outside is far too loud!",
-  'Sudah jam sebelas, AC di kamar masih rusak, musik di luar juga terlalu keras!',
+  ['空调', '坏', '了', '，', '外面', '音乐', '声音', '也', '太', '大', '了', '！'],
+  'The air conditioning is broken, and the music outside is far too loud!',
+  'AC-nya rusak, musik di luar juga terlalu keras!',
 );
 const SORRY = say(
-  ['真', '抱歉', '，', '这么', '晚', '还', '让', '您', '下来', '。', '我', '马上', '让', '师傅', '去', '看', '空调', '。'],
-  "I'm so sorry you had to come down this late. I'll send a technician to look at the air conditioning right away.",
-  'Mohon maaf sekali Bapak harus turun semalam ini. Saya segera minta teknisi memeriksa AC-nya.',
+  ['真', '抱歉', '！', '我', '马上', '叫', '师傅', '去', '看', '。'],
+  "I'm so sorry! I'll send a technician to look right away.",
+  'Mohon maaf sekali! Saya segera minta teknisi memeriksanya.',
 );
 const CANT_FIX = say(
-  ['师傅', '说', '今天', '晚上', '修', '不', '好', '。', '那', '我们', '怎么', '睡', '？'],
-  "The technician says it can't be fixed tonight. So how are we supposed to sleep?",
-  'Teknisinya bilang malam ini tidak bisa diperbaiki. Lalu kami tidur bagaimana?',
+  ['师傅', '说', '修', '不', '好', '，', '我们', '怎么', '睡', '？'],
+  "The technician says it can't be fixed. How are we supposed to sleep?",
+  'Teknisinya bilang tidak bisa diperbaiki. Kami tidur bagaimana?',
 );
 const NEW_ROOM = say(
-  ['我', '给', '您', '换', '一', '间', '海景房', '，', '离', '泳池', '远', '，', '很', '安静', '，', '不', '用', '多', '付', '钱', '。'],
-  "I'll move you to a sea-view room far from the pool. It's very quiet, and there's nothing extra to pay.",
-  'Saya pindahkan Bapak ke kamar pemandangan laut yang jauh dari kolam, sangat tenang, dan tidak perlu bayar tambahan.',
+  ['免费', '给', '您', '换', '一', '间', '安静', '的', '海景房', '。'],
+  "I'll move you to a quiet sea-view room, free of charge.",
+  'Saya pindahkan Bapak ke kamar pemandangan laut yang tenang, gratis.',
 );
 const OUR_THINGS = say(
   ['好', '吧', '。', '可是', '我们', '的', '东西', '很', '多', '。'],
@@ -54,9 +54,9 @@ const OUR_THINGS = say(
   'Baiklah. Tapi barang kami banyak.',
 );
 const HELP_MOVE = say(
-  ['您', '别', '担心', '，', '我', '马上', '叫', '人', '帮', '您', '搬', '行李', '，', '这', '是', '新', '的', '房卡', '。'],
-  "Don't worry, I'll get someone to help you move your luggage right away. Here is the new key card.",
-  'Jangan khawatir, saya segera panggil orang untuk membantu memindahkan koper. Ini kartu kamar barunya.',
+  ['别', '担心', '，', '我', '叫', '人', '帮', '您', '搬', '。'],
+  "Don't worry, I'll get someone to help you move it.",
+  'Jangan khawatir, saya panggil orang untuk membantu memindahkannya.',
 );
 const DRINKS = say(
   ['我们', '没有', '喝', '冰箱', '里', '的', '饮料', '，', '为什么', '要', '付', '钱', '？'],
@@ -64,9 +64,9 @@ const DRINKS = say(
   'Kami tidak minum apa pun dari kulkas, kenapa harus bayar?',
 );
 const CHECK = say(
-  ['对不起', '，', '我', '马上', '问', '一下', '客房部', '，', '请', '您', '等', '两', '分钟', '。'],
-  "I'm sorry. I'll check with housekeeping right away; please give me two minutes.",
-  'Maaf, saya segera tanyakan ke bagian tata graha, mohon tunggu dua menit.',
+  ['对不起', '，', '我', '马上', '问', '一下', '客房部', '。'],
+  "I'm sorry. I'll check with housekeeping right away.",
+  'Maaf, saya segera tanyakan ke bagian tata graha.',
 );
 const OUR_MISTAKE = say(
   ['是', '我们', '算', '错', '了', '，', '真', '对不起', '。'],
@@ -147,7 +147,7 @@ export const WORK_C_COMPLAINT: Unit = {
         {
           kind: K.Spot,
           material: BILL,
-          question: say(['王', '先生', '说', '他们', '没有', '喝', '饮料', '，', '哪', '一', '行', '可能', '错', '了', '？'], 'Mr Wang says they drank nothing. Which line may be wrong?', 'Pak Wang bilang mereka tidak minum apa-apa. Baris mana yang mungkin salah?'),
+          question: say(['客人', '没有', '喝', '，', '哪', '一', '行', '错', '了', '？'], 'The guest drank nothing. Which line is wrong?', 'Tamu tidak minum apa-apa. Baris mana yang salah?'),
           answer: 1,
         },
         {
@@ -176,12 +176,12 @@ export const WORK_C_COMPLAINT: Unit = {
           options: [
             { reply: SORRY },
             {
-              reply: say(['那', '是', '客房部', '的', '问题', '，', '不', '是', '我', '的', '。'], "That's housekeeping's problem, not mine.", 'Itu masalah tata graha, bukan masalah saya.'),
+              reply: say(['那', '是', '客房部', '的', '问题', '。'], "That's housekeeping's problem.", 'Itu masalah tata graha.'),
               reaction: say(['我', '不', '管', '是', '哪', '个', '部', '的', '，', '我', '只', '想', '睡觉', '！'], "I don't care which department it is. I just want to sleep!", 'Saya tidak peduli bagian mana, saya cuma mau tidur!'),
             },
             {
-              reply: say(['音乐', '十', '二', '点', '就', '停', '了', '，', '您', '再', '等', '一', '个', '小时', '吧', '。'], 'The music stops at twelve. Wait another hour.', 'Musiknya berhenti jam dua belas, tunggu satu jam lagi saja.'),
-              reaction: say(['还', '要', '等', '一', '个', '小时', '？', '我', '孩子', '已经', '哭', '了', '。'], 'Wait another hour? My child is already crying.', 'Tunggu satu jam lagi? Anak saya sudah menangis.'),
+              reply: say(['音乐', '十', '二', '点', '就', '停', '了', '。'], 'The music stops at twelve.', 'Musiknya berhenti jam dua belas.'),
+              reaction: say(['现在', '才', '十', '一', '点', '！', '我', '孩子', '已经', '哭', '了', '。'], "It's only eleven now! My child is already crying.", 'Sekarang baru jam sebelas! Anak saya sudah menangis.'),
             },
           ],
           answer: 0,
@@ -194,11 +194,11 @@ export const WORK_C_COMPLAINT: Unit = {
           options: [
             { reply: NEW_ROOM },
             {
-              reply: say(['您', '开', '窗户', '睡', '吧', '，', '外面', '不', '热', '。'], "Sleep with the window open; it's not hot outside.", 'Tidur dengan jendela terbuka saja, di luar tidak panas.'),
+              reply: say(['您', '开', '窗户', '睡', '吧', '。'], 'Sleep with the window open.', 'Tidur dengan jendela terbuka saja.'),
               reaction: say(['开', '窗户', '？', '外面', '的', '音乐', '更', '响', '！'], 'Open the window? The music outside is even louder!', 'Buka jendela? Musik di luar malah lebih keras!'),
             },
             {
-              reply: say(['换', '房间', '要', '多', '付', '五', '十', '万', '印尼盾', '。'], 'Changing rooms costs another 500,000 rupiah.', 'Pindah kamar harus bayar tambahan 500.000 rupiah.'),
+              reply: say(['换', '房间', '要', '多', '付', '钱', '。'], 'Changing rooms costs extra.', 'Pindah kamar harus bayar tambahan.'),
               reaction: say(['空调', '坏', '了', '是', '你们', '的', '问题', '，', '为什么', '要', '我', '付', '钱', '？'], 'The broken AC is your problem. Why should I pay?', 'AC rusak itu masalah kalian, kenapa saya yang bayar?'),
             },
           ],
@@ -216,7 +216,7 @@ export const WORK_C_COMPLAINT: Unit = {
               reaction: say(['这么', '晚', '了', '，', '还', '要', '我', '自己', '搬', '？'], 'This late, and I have to move it all myself?', 'Semalam ini saya harus pindahkan sendiri?'),
             },
             {
-              reply: say(['那', '就', '明天', '再', '换', '吧', '。'], "Then let's change tomorrow.", 'Kalau begitu besok saja pindahnya.'),
+              reply: say(['那', '明天', '再', '换', '吧', '。'], "Then let's change tomorrow.", 'Kalau begitu besok saja pindahnya.'),
               reaction: say(['明天', '？', '那', '今天', '晚上', '怎么办', '？'], 'Tomorrow? Then what about tonight?', 'Besok? Lalu malam ini bagaimana?'),
             },
           ],
@@ -277,9 +277,9 @@ export const WORK_C_COMPLAINT: Unit = {
           history: [they(DRINKS), me(CHECK)],
           prompt: say(['怎么样', '？', '查', '清楚', '了', '吗', '？'], 'Well? Have you checked?', 'Bagaimana? Sudah jelas?'),
           options: [
-            { reply: say(['查', '清楚', '了', '，', '是', '我们', '算', '错', '了', '，', '饮料', '的', '钱', '不', '用', '付', '，', '真', '对不起', '。'], "Yes. We made a mistake on the bill; you don't need to pay for the drinks. I'm really sorry.", 'Sudah, kami salah hitung, minumannya tidak perlu dibayar. Mohon maaf sekali.') },
+            { reply: say(['是', '我们', '算', '错', '了', '，', '饮料', '不', '用', '付', '。'], "We got it wrong; you don't need to pay for the drinks.", 'Kami salah hitung, minumannya tidak perlu dibayar.') },
             {
-              reply: say(['饮料', '都', '在', '，', '可能', '您', '又', '放', '回去', '了', '。'], 'The drinks are all there. Maybe you put them back.', 'Minumannya lengkap, mungkin Bapak menaruhnya kembali.'),
+              reply: say(['可能', '您', '又', '放', '回去', '了', '。'], 'Maybe you put them back.', 'Mungkin Bapak menaruhnya kembali.'),
               reaction: say(['你', '这', '是', '什么', '意思', '？', '我', '要', '找', '你们', '经理', '。'], 'What do you mean by that? I want to speak to your manager.', 'Apa maksudmu? Saya mau bicara dengan manajer kalian.'),
             },
             {
