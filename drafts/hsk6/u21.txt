@@ -1,0 +1,254 @@
+unit 6 21
+title The river comes back | Sungai yang kembali hidup
+scene Rina writes about how the river by her grandmother's village was polluted and brought back | Rina menulis tentang sungai di desa neneknya yang tercemar lalu dipulihkan
+emblem 生态
+doc HSK6_UNIT21 is unit 21 of HSK 6: Rina tells, in a narrative piece for her column, how the
+doc river by her grandmother's village turned black with factory waste and how rules, monitoring
+doc and neighbours brought it back. Uses 2025 levels 1–5 plus level-6 words of units up to 21.
+doc Grammar: 〔六级 443〕 看/瞧+把+宾语（施事）+X得. All text is original.
+
+const RIVER | is Rina's story of the river in her grandmother's village, the unit's main reading text.
+ptitle The river by Grandma's house | Sungai di dekat rumah Nenek
+= 奶奶家的村子旁边有一条小河，我小时候常常在河边玩。 | There is a little river beside Grandma's village, and as a child I often played by it. | Di samping desa Nenek ada sungai kecil, dan waktu kecil aku sering bermain di tepinya.
+= 那时候河水很透明，可以看到水里的鱼。 | Back then the water was so clear you could see the fish in it. | Dulu airnya sangat bening sampai ikan di dalamnya terlihat.
+= 后来，河边开了几家工厂，把污水直接排放到河里。 | Later a few factories opened by the river and discharged their waste water straight into it. | Kemudian beberapa pabrik dibuka di tepi sungai dan membuang air limbahnya langsung ke sungai.
+= 河水被染成了黑色，鱼也不见了，夏天的气味非常难闻。 | The river was dyed black, the fish disappeared, and in summer the smell was awful. | Air sungai menjadi hitam, ikan menghilang, dan di musim panas baunya sangat tidak enak.
+= 奶奶说，河边的土壤也受到了污染，种的菜都长不好。 | Grandma said the soil by the river was polluted too, and the vegetables she grew wouldn't grow well. | Nenek bilang tanah di tepi sungai juga tercemar, sayur yang ditanam tidak bisa tumbuh dengan baik.
+= 大家这才明白，生态是很脆弱的，破坏起来很容易，变好却要很长时间。 | Only then did people understand that ecology is fragile: easy to damage, but slow to recover. | Baru saat itu orang mengerti bahwa ekologi itu rapuh: mudah dirusak, tetapi butuh waktu lama untuk pulih.
+= 十年前，当地开始治理这条河，推行新的环保法规。 | Ten years ago the local government began cleaning up the river and introduced new environmental rules. | Sepuluh tahun lalu pemerintah setempat mulai menanggulangi sungai ini dan menerapkan peraturan lingkungan baru.
+= 工厂一律不能再往河里排放污水，违规的工厂要受到处罚。 | No factory was allowed to discharge waste water into the river any more, and those breaking the rules were penalised. | Semua pabrik tanpa kecuali dilarang membuang air limbah ke sungai lagi, dan yang melanggar dikenai sanksi.
+= 有关部门每个月都监测河水，村里的年轻人也常常来打扫河边。 | The authorities monitor the water every month, and the village's young people often come to clean the riverbank. | Instansi terkait memantau air sungai setiap bulan, dan anak-anak muda desa sering datang membersihkan tepi sungai.
+= 去年我回去的时候，河水又变得透明了，岸边种满了树。 | When I went back last year, the water had become clear again, and the banks were lined with trees. | Saat aku pulang tahun lalu, air sungai sudah bening lagi dan tepinya penuh pohon.
+= 很多孩子在河里游泳，看把他们高兴得，连饭都忘了吃。 | Lots of children were swimming in the river; look how happy they were, they even forgot to eat. | Banyak anak berenang di sungai; lihat betapa senangnya mereka, sampai lupa makan.
+= 这条河告诉我，保护环境的代价很大，但是不保护的代价更大。 | This river taught me that protecting the environment costs a lot, but not protecting it costs more. | Sungai ini mengajariku bahwa melindungi lingkungan memang mahal, tetapi tidak melindunginya jauh lebih mahal.
+
+const FACTORY | is Li Ming telling Rina about a factory in his hometown, the unit's listening dialogue.
+ptitle The factory by the river | Pabrik di tepi sungai
+= Li: 你看新闻了吗？我老家的一家工厂因为排放污水受到了处罚。 | Did you see the news? A factory in my hometown was penalised for discharging waste water. | Kamu sudah lihat berita? Sebuah pabrik di kampung halamanku dikenai sanksi karena membuang air limbah.
+= Rina: 看到了，听说处罚的力度很大。 | I saw it. I heard the penalty was very heavy. | Sudah, katanya sanksinya sangat berat.
+= Li: 对，工厂已经被警告过_guo两次，这次是第三次违规。 | Yes, the factory had already been warned twice. This was the third time it broke the rules. | Ya, pabrik itu sudah diperingatkan dua kali. Ini ketiga kalinya melanggar.
+= Rina: 那现在河水怎么样了？ | So what's the river like now? | Lalu bagaimana air sungainya sekarang?
+= Li: 还不太好，可是监测的人说，只要不再排放，两三年就能变干净。 | Not great yet, but the people monitoring it say that if the discharges stop, it can be clean in two or three years. | Belum terlalu bagus, tetapi petugas pemantau bilang asal tidak membuang limbah lagi, dua tiga tahun bisa bersih.
+= Rina: 我奶奶家那条河也是这样，现在已经可以游泳了。 | The river by my grandma's house was the same, and now you can swim in it. | Sungai di dekat rumah nenekku juga begitu, sekarang sudah bisa untuk berenang.
+= Li: 真的吗？看把你高兴得！ | Really? Look how happy you are! | Sungguh? Lihat betapa senangnya kamu!
+= Rina: 当然高兴了，我觉得对付污染，一定要坚决。 | Of course I'm happy. I think we have to be firm in dealing with pollution. | Tentu senang. Menurutku menghadapi pencemaran harus tegas.
+= Li: 我同意，法规要严格，大家也要有环保的习惯。 | I agree. The rules must be strict, and everyone needs green habits too. | Aku setuju. Peraturannya harus ketat, dan semua orang juga harus punya kebiasaan ramah lingkungan.
+
+const VOLUNTEERS | is the short story learners retell aloud.
+ptitle Saturday at the river | Sabtu di sungai
+= 每个星期六，村里的年轻人都会到河边去。 | Every Saturday the village's young people go down to the river. | Setiap hari Sabtu anak-anak muda desa pergi ke tepi sungai.
+= 他们把河边的垃圾和塑料瓶子都拿走。 | They clear away the rubbish and plastic bottles by the river. | Mereka membawa pergi sampah dan botol plastik di tepi sungai.
+= 他们还在岸边种树，给河边绿化。 | They also plant trees on the banks to make the riverside green. | Mereka juga menanam pohon di tepi sungai untuk penghijauan.
+= 有人往河里扔垃圾，他们就会警告他。 | If someone throws rubbish into the river, they warn him. | Kalau ada yang membuang sampah ke sungai, mereka memperingatkannya.
+= 几年过去了，河水变得透明了，鱼也回来了。 | Some years later the water became clear, and the fish came back. | Beberapa tahun kemudian air sungai menjadi bening, dan ikan pun kembali.
+
+lesson A river in trouble | Sungai yang bermasalah
+teach 污水 排放 染 灰尘 透明 恶劣 加剧 加重 脆弱 土壤 饮用水
+new 污水 | 工厂的污水不能直接放到河里。 | Factory waste water must not go straight into the river. | Air limbah pabrik tidak boleh langsung dibuang ke sungai.
+new 排放 | 这家工厂每天排放很多污水。 | This factory discharges a lot of waste water every day. | Pabrik ini setiap hari membuang banyak air limbah.
++ 排放污水 | discharge waste water | membuang air limbah
+listen 排放 | 排放 拍照 牌子
+new 染 | 河水被工厂的污水染成了黑色。 | The river was dyed black by the factory's waste water. | Air sungai menjadi hitam karena air limbah pabrik.
+new 灰尘 | 很久没有打扫，桌子上都是灰尘。 | It hasn't been cleaned for ages, and the table is covered in dust. | Sudah lama tidak dibersihkan, meja penuh debu.
+mean 灰尘 | 灰尘 污水 土壤
+new 透明 | 这里的河水很透明，可以看到鱼。 | The river here is so clear you can see the fish. | Air sungai di sini sangat bening sampai ikan terlihat.
+new 恶劣 | 这里的天气非常恶劣，常常刮大风。 | The weather here is very harsh, often with strong winds. | Cuaca di sini sangat buruk, sering angin kencang.
+listen 恶劣 | 恶劣 而且 儿子
+new 加剧 | 污染加剧了这里的环境问题。 | Pollution has made the environmental problems here worse. | Pencemaran memperparah masalah lingkungan di sini.
+new 加重 | 空气不好会加重他的病。 | Bad air will make his illness worse. | Udara yang buruk akan memperberat penyakitnya.
+contrast 加剧 加重 | 加剧 means a situation, conflict or problem gets more intense or serious, as in 污染加剧. 加重 means something gets heavier or worse, such as an illness, a burden or a task, as in 加重病情 or 加重负担. | 加剧 berarti keadaan, konflik, atau masalah menjadi lebih hebat atau serius, seperti 污染加剧. 加重 berarti sesuatu menjadi lebih berat atau lebih buruk, seperti penyakit, beban, atau tugas.
+> 不好好休息会加重你的病。 | Not resting properly will make your illness worse. | Tidak beristirahat dengan baik akan memperberat penyakitmu.
+new 脆弱 | 这里的环境很脆弱，要好好保护。 | The environment here is fragile and needs careful protection. | Lingkungan di sini rapuh dan harus dilindungi dengan baik.
+new 土壤 | 河边的土壤也受到了污染。 | The soil by the river was polluted too. | Tanah di tepi sungai juga tercemar.
+listen 土壤 | 土壤 突然 头发
+new 饮用水 | 这条河是附近村子的饮用水。 | This river is the drinking water for the villages nearby. | Sungai ini adalah sumber air minum desa-desa sekitar.
+mean 饮用水 | 饮用水 污水 透明
+colloc 排放 污水 | 天气 恶劣 | 加重 病 | 土壤 污染
+build 河水被污水染成了黑色。 | The river was dyed black by waste water. | Air sungai menjadi hitam karena air limbah. | 灰尘 透明
+build 这里的环境非常脆弱。 | The environment here is very fragile. | Lingkungan di sini sangat rapuh. | 恶劣 饮用水
+respond Friend | 这条河的水能喝吗？ | Can you drink the water from this river? | Apakah air sungai ini bisa diminum?
+- 能，我每天都游泳。 | Yes, I swim every day. | Bisa, aku berenang setiap hari.
+* 不能，工厂往河里排放过_guo污水。 | No, factories have discharged waste water into it. | Tidak bisa, pabrik pernah membuang air limbah ke sungai.
+- 不能，今天太热了。 | No, it's too hot today. | Tidak bisa, hari ini terlalu panas.
+match 污水 透明 脆弱 土壤
+
+lesson A fragile balance | Keseimbangan yang rapuh
+teach 生态 天然 氧气 二氧化碳 低碳 融化 丧失 代价 循环 再生 绿化
+new 生态 | 污染破坏了这条河的生态。 | Pollution damaged the river's ecology. | Pencemaran merusak ekologi sungai ini.
++ 生态环境 | ecological environment | lingkungan ekologis
+new 天然 | 这里有一片天然的森林。 | There is a natural forest here. | Di sini ada hutan alami.
+new 氧气 | 森林能给我们新鲜的氧气。 | Forests give us fresh oxygen. | Hutan memberi kita oksigen segar.
+listen 氧气 | 氧气 样子 一起
+new 二氧化碳 | 树可以吸收二氧化碳。 | Trees can absorb carbon dioxide. | Pohon bisa menyerap karbon dioksida.
+new 低碳 | 骑自行车上班是一种低碳的生活方式。 | Cycling to work is a low-carbon way of living. | Bersepeda ke kantor adalah gaya hidup rendah karbon.
++ 低碳生活 | low-carbon living | hidup rendah karbon
+new 融化 | 天气变热，北极的冰在融化。 | As the weather warms, the Arctic ice is melting. | Cuaca makin panas, es di Kutub Utara mencair.
+mean 融化 | 融化 再生 循环
+new 丧失 | 很多动物丧失了自己的家园。 | Many animals have lost their homes. | Banyak hewan kehilangan tempat tinggal mereka.
+new 代价 | 为了发展而破坏环境，代价太大了。 | Damaging the environment for development comes at too high a price. | Merusak lingkungan demi pembangunan harganya terlalu mahal.
++ 代价很大 | the price is high | harganya mahal
+listen 代价 | 代价 大家 大概
+new 循环 | 水在自然中不停地循环。 | Water circulates endlessly in nature. | Air terus beredar di alam.
+new 再生 | 这种纸是用再生纸做的。 | This paper is made from recycled paper. | Kertas ini dibuat dari kertas daur ulang.
+new 绿化 | 城市的绿化越来越好了。 | The city's greening is getting better and better. | Penghijauan kota makin baik.
+contrast 天然 自然 | 天然 describes something made by nature, not by people, and goes before a noun, as in 天然森林 or 天然气. 自然 is nature itself, or means natural and relaxed, as in 大自然 or 很自然. | 天然 menyatakan sesuatu yang dibuat alam, bukan manusia, dan diletakkan sebelum kata benda, seperti 天然森林 atau 天然气. 自然 adalah alam itu sendiri, atau berarti wajar dan santai, seperti 大自然 atau 很自然.
+> 我们要保护天然的森林。 | We must protect natural forests. | Kita harus melindungi hutan alami.
+build 树可以吸收二氧化碳。 | Trees can absorb carbon dioxide. | Pohon bisa menyerap karbon dioksida. | 氧气 绿化
+build 破坏环境的代价太大了。 | The price of damaging the environment is too high. | Harga merusak lingkungan terlalu mahal. | 丧失 循环
+respond Li | 你平时怎么过_guo低碳生活？ | How do you live a low-carbon life day to day? | Bagaimana kamu menjalani hidup rendah karbon sehari-hari?
+* 我骑自行车上班，也少用塑料袋子。 | I cycle to work and use fewer plastic bags. | Aku bersepeda ke kantor dan mengurangi kantong plastik.
+- 我很喜欢看电影。 | I really like watching films. | Aku sangat suka menonton film.
+- 我每天早上七点起床。 | I get up at seven every morning. | Aku bangun jam tujuh setiap pagi.
+match 生态 氧气 融化 代价
+
+lesson Rules for the river | Aturan untuk sungai
+teach 法规 规范 正规 违规 处罚 严禁 一律 许可 警告 打击 坚决
+new 法规 | 国家有很多保护环境的法规。 | The country has many laws and regulations to protect the environment. | Negara punya banyak peraturan untuk melindungi lingkungan.
+new 规范 | 工厂排放污水要符合规范。 | Factories must meet the standards when discharging waste water. | Pabrik harus memenuhi standar saat membuang air limbah.
+new 正规 | 这是一家正规的公司。 | This is a proper, licensed company. | Ini perusahaan yang resmi.
+mean 正规 | 正规 规范 违规
+new 违规 | 违规的工厂要受到处罚。 | Factories that break the rules will be penalised. | Pabrik yang melanggar aturan akan dikenai sanksi.
+new 处罚 | 他因为往河里扔垃圾受到了处罚。 | He was punished for throwing rubbish into the river. | Dia dihukum karena membuang sampah ke sungai.
+listen 处罚 | 处罚 出发 出租
+new 严禁 | 这里严禁游泳。 | Swimming is strictly forbidden here. | Dilarang keras berenang di sini.
+new 一律 | 所有的工厂一律不能排放污水。 | All factories without exception may not discharge waste water. | Semua pabrik tanpa kecuali tidak boleh membuang air limbah.
+new 许可 | 没有许可，不能在这里开工厂。 | You can't open a factory here without a permit. | Tanpa izin, tidak boleh membuka pabrik di sini.
+new 警告 | 经理警告他，下次不能再迟到了。 | The manager warned him not to be late again. | Manajer memperingatkannya agar tidak terlambat lagi.
+listen 警告 | 警告 经过 广告
+new 打击 | 我们要打击违规排放的工厂。 | We must crack down on factories that discharge illegally. | Kita harus memberantas pabrik yang membuang limbah secara ilegal.
+new 坚决 | 他坚决不同意在河边开工厂。 | He was firmly against opening a factory by the river. | Dia dengan tegas tidak setuju membuka pabrik di tepi sungai.
+contrast 严禁 禁止 | 严禁 means "strictly forbidden" and sounds stronger and more formal; it is mostly seen on signs and in rules. 禁止 means "forbidden, not allowed" and is the more ordinary word. | 严禁 berarti "dilarang keras", terdengar lebih kuat dan formal, dan banyak terlihat di papan atau peraturan. 禁止 berarti "dilarang, tidak boleh" dan lebih umum dipakai.
+> 这里严禁往河里扔垃圾。 | Throwing rubbish into the river is strictly forbidden here. | Di sini dilarang keras membuang sampah ke sungai.
+build 违规的工厂要受到处罚。 | Factories that break the rules will be penalised. | Pabrik yang melanggar aturan akan dikenai sanksi. | 正规 许可
+build 我们坚决打击违规排放。 | We firmly crack down on illegal discharges. | Kita dengan tegas memberantas pembuangan limbah ilegal. | 一律 法规
+respond Colleague | 这里可以游泳吗？ | Can you swim here? | Boleh berenang di sini?
+- 可以，我会说中文。 | Yes, I can speak Chinese. | Boleh, aku bisa berbahasa Mandarin.
+- 可以，今天星期天。 | Yes, it's Sunday today. | Boleh, hari ini hari Minggu.
+* 不可以，那里写着严禁游泳。 | No, it says swimming is strictly forbidden. | Tidak boleh, di sana tertulis dilarang keras berenang.
+match 法规 违规 许可 警告
+
+lesson Bringing the river back | Memulihkan sungai
+teach 治理 监测 维护 消除 推行 力度 覆盖 限度 有序 喷 至关重要
+new 治理 | 这条河治理了十年，终于变干净了。 | The river was cleaned up over ten years and finally became clean. | Sungai ini ditanggulangi selama sepuluh tahun dan akhirnya bersih.
++ 治理污染 | tackle pollution | menanggulangi pencemaran
+new 监测 | 有关部门每个月都监测河水。 | The authorities monitor the river water every month. | Instansi terkait memantau air sungai setiap bulan.
+listen 监测 | 监测 检查 坚持
+new 维护 | 大家都有责任维护环境。 | Everyone has a duty to look after the environment. | Semua orang bertanggung jawab menjaga lingkungan.
+new 消除 | 消除污染需要很长时间。 | Getting rid of pollution takes a long time. | Menghilangkan pencemaran butuh waktu lama.
+mean 消除 | 消除 维护 推行
+new 推行 | 城市开始推行新的环保法规。 | The city has begun introducing new environmental rules. | Kota mulai menerapkan peraturan lingkungan baru.
+new 力度 | 今年治理污染的力度更大了。 | This year the effort to tackle pollution is stronger. | Tahun ini upaya penanggulangan pencemaran makin kuat.
+new 覆盖 | 山上的树覆盖了大部分土地。 | Trees cover most of the land on the hill. | Pohon menutupi sebagian besar tanah di bukit.
+listen 覆盖 | 覆盖 父亲 附近
+new 限度 | 排放污水不能超过一定的限度。 | Discharges must not go over a set limit. | Pembuangan limbah harus dikendalikan dalam batas tertentu.
+new 有序 | 大家有序地进入会场。 | Everyone entered the hall in an orderly way. | Semua orang memasuki ruangan dengan tertib.
+new 喷 | 工人们在路上喷水，减少灰尘。 | Workers spray water on the road to reduce dust. | Para pekerja menyemprotkan air di jalan untuk mengurangi debu.
+new 至关重要 | 干净的水对每个人都至关重要。 | Clean water is vitally important to everyone. | Air bersih sangat penting bagi setiap orang.
+colloc 治理 污染 | 推行 法规 | 喷 水 | 维护 环境
+build 有关部门每个月都监测河水。 | The authorities monitor the river water every month. | Instansi terkait memantau air sungai setiap bulan. | 覆盖 限度
+build 干净的水对每个人都至关重要。 | Clean water is vitally important to everyone. | Air bersih sangat penting bagi setiap orang. | 有序 喷
+respond Wang | 治理这条河，最重要的是什么？ | What matters most in cleaning up this river? | Apa yang paling penting dalam menanggulangi sungai ini?
+* 先要消除污染，不让工厂再排放污水。 | First get rid of the pollution and stop factories discharging waste water. | Pertama hilangkan pencemaran dan jangan biarkan pabrik membuang air limbah lagi.
+- 先要买一辆新车。 | First buy a new car. | Pertama beli mobil baru.
+- 先去吃饭吧。 | Let's go and eat first. | Ayo makan dulu.
+match 治理 监测 消除 喷
+
+lesson Reading: the river by Grandma's house | Membaca: sungai di dekat rumah Nenek
+study RIVER
+grammar 〔六级 443〕 看/瞧把……X得: look how… | 〔六级 443〕 看/瞧把……X得: lihat betapa… | 看 / 瞧 + 把 + 人 + 形容词 / 动词 + 得（+ 结果）
+rule This pattern is said when you see how strongly someone is feeling or reacting. 看 or 瞧 starts the sentence, the person comes after 把, then a feeling such as 高兴, 急, 累, and 得. You can stop after 得, or add the result: 看把孩子们高兴得 "look how happy the children are". It is spoken and often a little teasing. | Pola ini diucapkan saat kamu melihat betapa kuatnya perasaan atau reaksi seseorang. Kalimat dimulai dengan 看 atau 瞧, orangnya setelah 把, lalu perasaan seperti 高兴, 急, 累, dan 得. Kalimat boleh berhenti setelah 得 atau ditambah hasilnya: 看把孩子们高兴得 "lihat betapa senangnya anak-anak". Ini bahasa lisan dan sering bernada sedikit menggoda.
+> 很多孩子在河里游泳，看把他们高兴得，连饭都忘了吃。 | Lots of children were swimming in the river; look how happy they were, they even forgot to eat. | Banyak anak berenang di sungai; lihat betapa senangnya mereka, sampai lupa makan.
+> 真的吗？看把你高兴得！ | Really? Look how happy you are! | Sungguh? Lihat betapa senangnya kamu!
+> 看把他累得，一回家就睡着了。 | Look how tired he is; he fell asleep as soon as he got home. | Lihat betapa lelahnya dia, begitu sampai rumah langsung tertidur.
+read RIVER 1/4 | 丽娜小时候，河水怎么样？ | What was the river like when Rina was a child? | Bagaimana air sungai waktu Rina kecil?
+* 很透明，可以看到鱼 | Very clear; you could see the fish | Sangat bening, ikannya terlihat
+- 是黑色的 | It was black | Berwarna hitam
+- 气味很难闻 | It smelt awful | Baunya tidak enak
+- 不能游泳 | You couldn't swim in it | Tidak bisa untuk berenang
+read RIVER 2/4 | 河水为什么变成了黑色？ | Why did the river turn black? | Mengapa air sungai menjadi hitam?
+- 下了很多雨 | It rained a lot | Banyak hujan
+* 工厂把污水排放到河里 | Factories discharged waste water into it | Pabrik membuang air limbah ke sungai
+- 孩子们往河里扔垃圾 | Children threw rubbish into it | Anak-anak membuang sampah ke sungai
+- 河边的树太多了 | There were too many trees by it | Terlalu banyak pohon di tepinya
+read RIVER 3/4 | 十年前当地做了什么？ | What did the local government do ten years ago? | Apa yang dilakukan pemerintah setempat sepuluh tahun lalu?
+- 关了奶奶家的村子 | Closed Grandma's village | Menutup desa Nenek
+- 开了更多的工厂 | Opened more factories | Membuka lebih banyak pabrik
+- 不让孩子在河边玩 | Stopped children playing by the river | Melarang anak bermain di tepi sungai
+* 开始治理这条河，推行新的法规 | Began cleaning up the river and introduced new rules | Mulai menanggulangi sungai dan menerapkan peraturan baru
+read RIVER 4/4 | 根据文章，下面哪个是对的？ | According to the text, which is true? | Menurut teks itu, mana yang benar?
+- 生态破坏了很快就能变好 | Damaged ecology recovers quickly | Ekologi yang rusak cepat pulih
+- 现在工厂还可以排放污水 | Factories can still discharge waste water | Pabrik masih boleh membuang air limbah
+* 现在孩子们又可以在河里游泳了 | Children can swim in the river again now | Sekarang anak-anak bisa berenang di sungai lagi
+- 保护环境不需要代价 | Protecting the environment costs nothing | Melindungi lingkungan tidak ada harganya
+cloze
+> 工厂一律不能再往河里排放污水。 | No factory may discharge waste water into the river any more. | Semua pabrik tanpa kecuali dilarang membuang air limbah ke sungai lagi.
+> 有关部门每个月都监测河水。 | The authorities monitor the river water every month. | Instansi terkait memantau air sungai setiap bulan.
+gap 0 一律 | 一律 坚决 规范 有序
+gap 0 排放 | 排放 覆盖 喷 融化
+gap 1 监测 | 监测 推行 处罚 丧失
+gap 1 部门 | 部门 土壤 氧气 灰尘
+
+lesson Listening: the factory by the river | Mendengar: pabrik di tepi sungai
+hear FACTORY 1/3 | 李明老家的工厂为什么受到了处罚？ | Why was the factory in Li Ming's hometown penalised? | Mengapa pabrik di kampung halaman Li Ming dikenai sanksi?
+- 没有许可就开了工厂 | It opened without a permit | Dibuka tanpa izin
+* 排放污水 | It discharged waste water | Membuang air limbah
+- 工人太多 | It had too many workers | Pekerjanya terlalu banyak
+- 工厂太旧 | The factory was too old | Pabriknya terlalu tua
+hear FACTORY 2/3 | 这是这家工厂第几次违规？ | How many times has the factory broken the rules? | Ini pelanggaran ke berapa bagi pabrik itu?
+- 第一次 | The first time | Pertama kali
+- 第二次 | The second time | Kedua kali
+* 第三次 | The third time | Ketiga kali
+- 第四次 | The fourth time | Keempat kali
+hear FACTORY 3/3 | 监测的人说，河水多长时间能变干净？ | How long do the monitors say it will take for the river to be clean? | Menurut petugas pemantau, berapa lama sampai air sungai bersih?
+- 两三个月 | Two or three months | Dua tiga bulan
+- 十年 | Ten years | Sepuluh tahun
+- 马上 | At once | Segera
+* 两三年 | Two or three years | Dua tiga tahun
+order Put the story of the river in order. | Urutkan cerita sungai itu.
+> 小时候，奶奶家旁边的河水很透明。 | When Rina was little, the river by Grandma's house was clear. | Waktu kecil, sungai di samping rumah Nenek sangat bening.
+> 后来，河边的工厂把污水排放到河里。 | Later the factories by the river discharged waste water into it. | Kemudian pabrik di tepi sungai membuang air limbah ke sungai.
+> 河水被染成了黑色，鱼也不见了。 | The water was dyed black, and the fish disappeared. | Air sungai menjadi hitam, ikan pun menghilang.
+> 当地开始治理这条河，违规的工厂受到了处罚。 | The local government began cleaning up the river, and factories breaking the rules were penalised. | Pemerintah setempat mulai menanggulangi sungai, dan pabrik yang melanggar dikenai sanksi.
+> 现在，孩子们又在河里游泳了。 | Now children swim in the river again. | Sekarang anak-anak berenang lagi di sungai.
+speak 我觉得对付污染，一定要坚决。 | I think we have to be firm in dealing with pollution. | Menurutku menghadapi pencemaran harus tegas.
+
+lesson Writing: a place that changed | Menulis: tempat yang berubah
+insert 1 4
+> 我家附近有一个小公园，以前很漂亮。 | There is a small park near my home that used to be beautiful. | Di dekat rumahku ada taman kecil yang dulu indah.
+> 后来，有人在公园里扔垃圾，草地上到处都是塑料瓶子。 | Later people threw rubbish there, and plastic bottles were everywhere on the grass. | Kemudian orang membuang sampah di sana, botol plastik berserakan di rumput.
+> 公园里的水也变脏了，气味很难闻。 | The water in the park got dirty too, and it smelt awful. | Air di taman juga menjadi kotor dan baunya tidak enak.
+> 去年，有关部门开始治理这个公园。 | Last year the authorities began cleaning up the park. | Tahun lalu instansi terkait mulai membenahi taman itu.
+> 公园门口写着严禁扔垃圾，违规的人要受到处罚。 | A sign at the gate says throwing rubbish is strictly forbidden, and offenders will be penalised. | Di gerbang taman tertulis dilarang keras membuang sampah, yang melanggar akan dikenai sanksi.
+> 现在，公园又变得干净漂亮了。 | Now the park is clean and beautiful again. | Sekarang taman itu kembali bersih dan indah.
+x 我最近在学习做中国菜。 | Recently I've been learning to cook Chinese food. | Akhir-akhir ini aku belajar memasak masakan Tiongkok.
+retell VOLUNTEERS | 垃圾 绿化 警告 透明 种
+compose 至关重要 8 | 干净的空气对我们至关重要。 | Clean air is vitally important to us. | Udara bersih sangat penting bagi kita.
+essay 150 | Write about a place you know whose environment has changed, for better or worse: what it was like before, what happened, and what it is like now. Write at least 150 characters. | Tulis tentang tempat yang kamu kenal yang lingkungannya berubah, menjadi lebih baik atau lebih buruk: seperti apa dulu, apa yang terjadi, dan seperti apa sekarang. Tulis minimal 150 karakter. | 污染 治理 生态
+check I described what the place was like before. | Aku menjelaskan seperti apa tempat itu dulu.
+check I explained what changed and why. | Aku menjelaskan apa yang berubah dan mengapa.
+check I said what it is like now and what I learned. | Aku menyebutkan seperti apa sekarang dan apa yang kupelajari.
+check I used 看把……X得 or a rule word such as 严禁 or 一律. | Aku memakai 看把……X得 atau kata aturan seperti 严禁 atau 一律.
+> 我老家旁边有一片小森林，小时候我常常和朋友们去那里玩。 | There is a small forest beside my hometown, and as a child I often played there with friends. | Di samping kampung halamanku ada hutan kecil, dan waktu kecil aku sering bermain di sana bersama teman-teman.
+> 那时候，森林里的空气特别新鲜，还有很多鸟。 | Back then the air in the forest was especially fresh, and there were lots of birds. | Dulu udara di hutan itu sangat segar, dan ada banyak burung.
+> 后来，有人在森林旁边开了工厂，空气里都是灰尘，鸟也越来越少了。 | Later someone opened a factory beside it; the air was full of dust, and there were fewer and fewer birds. | Kemudian ada yang membuka pabrik di samping hutan; udara penuh debu dan burung makin sedikit.
+> 这让我明白，生态是很脆弱的，污染起来很快，治理起来却很慢。 | It taught me that ecology is fragile: quick to pollute but slow to clean up. | Ini membuatku mengerti bahwa ekologi itu rapuh: cepat tercemar, tetapi lambat dipulihkan.
+> 前几年，工厂受到了处罚，大家也开始在森林旁边种树。 | A few years ago the factory was penalised, and people started planting trees beside the forest. | Beberapa tahun lalu pabrik itu dikenai sanksi, dan orang-orang mulai menanam pohon di samping hutan.
+> 上个月我回去的时候，空气又变得新鲜了，鸟也回来了。 | When I went back last month, the air was fresh again, and the birds had come back. | Saat aku pulang bulan lalu, udaranya sudah segar lagi dan burung-burung sudah kembali.
+> 我想，保护环境不能只等别人来做，每个人都要从自己做起。 | I think protecting the environment can't just wait for others to do it; everyone has to start with themselves. | Menurutku melindungi lingkungan tidak bisa hanya menunggu orang lain; setiap orang harus mulai dari diri sendiri.
+> 我弟弟在森林里跑来跑去，看把他高兴得！ | My little brother ran around in the forest. Look how happy he was! | Adikku berlari ke sana kemari di hutan. Lihat betapa senangnya dia!
+
+lesson Review: the river comes back | Ulasan: sungai yang kembali hidup
+mean 处罚 | 处罚 警告 打击
+listen 生态 | 生态 声音 身体
+colloc 排放 污水 | 治理 污染 | 天然 森林 | 低碳 生活
+contrast 加剧 加重 | 加剧 means a situation, conflict or problem gets more intense or serious, as in 污染加剧. 加重 means something gets heavier or worse, such as an illness, a burden or a task, as in 加重病情 or 加重负担. | 加剧 berarti keadaan, konflik, atau masalah menjadi lebih hebat atau serius, seperti 污染加剧. 加重 berarti sesuatu menjadi lebih berat atau lebih buruk, seperti penyakit, beban, atau tugas.
+> 这几年，城市的交通问题加剧了。 | In recent years the city's traffic problems have got worse. | Beberapa tahun ini masalah lalu lintas kota makin parah.
+compose 维护 8 | 每个人都要维护我们的环境。 | Everyone must look after our environment. | Setiap orang harus menjaga lingkungan kita.
+build 森林能给我们新鲜的氧气。 | Forests give us fresh oxygen. | Hutan memberi kita oksigen segar. | 二氧化碳 透明
+respond Rina | 你看这条河，现在怎么样？ | Look at this river. What's it like now? | Lihat sungai ini, bagaimana sekarang?
+- 我今天没有带伞。 | I didn't bring an umbrella today. | Hari ini aku tidak bawa payung.
+* 河水又透明了，治理得真不错。 | The water is clear again. They've cleaned it up really well. | Airnya bening lagi, penanggulangannya benar-benar bagus.
+- 我想去北京旅游。 | I want to travel to Beijing. | Aku ingin berwisata ke Beijing.
+match 饮用水 再生 严禁 有序
+listen 污水 | 污水 午饭 无论
+match 天然 绿化 正规 坚决

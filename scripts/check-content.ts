@@ -89,7 +89,9 @@ for (const unit of COURSE) {
   for (const id of taught) {
     const { level, proper } = getWord(id);
     if (level > unit.level) fail(`${unit.id}: teaches ${id} (HSK ${level}) in an HSK ${unit.level} unit`);
-    if (!proper && level < unit.level)
+    // A life or work scene word (助理, 二维码…) that the syllabus places at this unit's level is new here too.
+    const sceneAtLevel = 'scene' in getWord(id) && syllabusLevel(getWord(id).hanzi)?.level === unit.level;
+    if (!proper && level < unit.level && !sceneAtLevel)
       fail(`${unit.id}: teaches ${id} (HSK ${level}) again; lower-level words are not new words here`);
     if (unit.level <= 4 && !pictured.has(id)) fail(`${unit.id}: ${id} has no picture in src/components/scenes/`);
   }
