@@ -91,7 +91,8 @@ for (let i = 0; i < 60; i++) {
   const done = await p.evaluate(() => document.body.innerText.includes('Your result'));
   if (done) break;
   // WRONG=1 answers nothing; WRONG_FIRST=5 says "I don't know" to the first five, so placement steps down a level.
-  if (process.env.WRONG || i < Number(process.env.WRONG_FIRST ?? 0)) await click("I don't know");
+  // WRONG_AFTER=10 passes two stages then fails the third, so placement settles inside a level.
+  if (process.env.WRONG || i < Number(process.env.WRONG_FIRST ?? 0) || i >= Number(process.env.WRONG_AFTER ?? 1e9)) await click("I don't know");
   else { const kind = await answerRight(); await sleep(200); if (kind !== 'none') await click('Check').catch(() => {}); else await click("I don't know"); }
   await sleep(300);
   if (i === 1) await shot('test-feedback');

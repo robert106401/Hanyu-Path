@@ -57,9 +57,7 @@ export function TestResult(props: Props) {
   const known = knownWords(run.answers);
 
   if (verdict.kind === 'skip') {
-    const words = newWordsIn(verdict.units, props.progress.deck);
-    const knownHere = words.filter((w) => known.includes(w)).length;
-    const note = pt(locale, 'wordsNote', { all: words.length, known: knownHere, rest: words.length - knownHere });
+    const note = newWordsIn(verdict.units, props.progress.deck).length > 0 ? pt(locale, 'wordsNote') : null;
     const accept = () => props.onAccept({ units: verdict.units.map((u) => u.id), known });
     if (run.mode.kind === 'placement') return <PlacementSkip target={verdict.target} note={note} locale={locale} onAccept={accept} onDecline={() => props.onAccept({ units: [], known: [] })} />;
     const right = run.answers.filter((a) => a.correct).length;
@@ -83,7 +81,7 @@ export function TestResult(props: Props) {
               : pt(locale, 'passedHint', { skipped: unitRange(locale, verdict.units), target })
           }
         />
-        <Note>{note}</Note>
+        {note && <Note>{note}</Note>}
       </PageFrame>
     );
   }
@@ -126,7 +124,7 @@ export function TestResult(props: Props) {
  * PlacementSkip is the placement result when the learner starts past the beginning: a ladder
  * of levels (passed by test, start here, ahead) and what happens to the skipped words.
  */
-function PlacementSkip(props: { target: number; note: string; locale: Locale; onAccept: () => void; onDecline: () => void }) {
+function PlacementSkip(props: { target: number; note: string | null; locale: Locale; onAccept: () => void; onDecline: () => void }) {
   const { locale, target } = props;
   const start = STAGES[target];
   const levels = [...new Set(STAGES.map((s) => s.level))];
@@ -166,13 +164,13 @@ function PlacementSkip(props: { target: number; note: string; locale: Locale; on
               key={lv}
               tone={RowTone.Start}
               marker={String(lv)}
-              title={`HSK ${lv} · ${pt(locale, 'stage', { n: start?.number ?? 1 })}`}
+              title={`HSK ${lv} · ${unitsOf(lv)} ${pt(locale, 'units')}`}
               detail={pt(locale, 'startHere')}
             />
           );
         return <LevelRow key={lv} tone={RowTone.Ahead} marker={String(lv)} title={`HSK ${lv}`} detail={pt(locale, 'jumpAnyTime')} />;
       })}
-      <Note>{props.note}</Note>
+      {props.note && <Note>{props.note}</Note>}
     </PageFrame>
   );
 }

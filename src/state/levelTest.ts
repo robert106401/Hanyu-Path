@@ -108,12 +108,19 @@ export function walkPlacement(walk: PlacementWalk, rightInBatch: number): { walk
   return { walk: { stage: down, tried }, next: down };
 }
 
-/** placementResult is the stage the learner should start at: just past the highest stage they passed, or the very start. */
+/**
+ * placementResult is the stage the learner should start at: the first stage of the level just past
+ * the highest stage they passed, or the very start. Placement is a rough check, so it starts a
+ * learner at a whole level; a jump test can still skip stages within it.
+ */
 export function placementResult(walk: PlacementWalk): number {
   const passed = Object.entries(walk.tried)
     .filter(([, ok]) => ok)
     .map(([s]) => Number(s));
-  return passed.length === 0 ? 0 : Math.max(...passed) + 1;
+  if (passed.length === 0) return 0;
+  const next = Math.max(...passed) + 1;
+  const level = STAGES[next]?.level;
+  return level === undefined ? next : firstStageOfLevel(level);
 }
 
 /** passMark is how many right answers out of a total reach the pass share. */
