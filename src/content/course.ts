@@ -88,12 +88,13 @@ import { HSK4_UNIT38 } from './hsk4-unit38';
 import { HSK4_UNIT39 } from './hsk4-unit39';
 import { HSK4_UNIT40 } from './hsk4-unit40';
 import { HSK5_UNIT1 } from './hsk5-unit1';
-import { HSK5_UNIT28 } from './hsk5-unit28';
-import { HSK5_UNIT27 } from './hsk5-unit27';
-import { HSK5_UNIT26 } from './hsk5-unit26';
-import { HSK5_UNIT25 } from './hsk5-unit25';
-import { HSK5_UNIT23 } from './hsk5-unit23';
 import { HSK5_UNIT22 } from './hsk5-unit22';
+import { HSK5_UNIT23 } from './hsk5-unit23';
+import { HSK5_UNIT24 } from './hsk5-unit24';
+import { HSK5_UNIT25 } from './hsk5-unit25';
+import { HSK5_UNIT26 } from './hsk5-unit26';
+import { HSK5_UNIT27 } from './hsk5-unit27';
+import { HSK5_UNIT28 } from './hsk5-unit28';
 import type { Unit } from './types';
 
 /**
@@ -199,6 +200,7 @@ export const COURSE: readonly Unit[] = [
   HSK5_UNIT1,
   HSK5_UNIT22,
   HSK5_UNIT23,
+  HSK5_UNIT24,
   HSK5_UNIT25,
   HSK5_UNIT26,
   HSK5_UNIT27,

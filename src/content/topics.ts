@@ -114,7 +114,7 @@ export const TOPICS: readonly Topic[] = [
   {
     id: TopicId.Time,
     name: { en: 'Time & weather', id: 'Waktu & cuaca' },
-    hskUnits: ['hsk1-u3', 'hsk1-u8', 'hsk1-u9', 'hsk2-u11', 'hsk3-u10', 'hsk4-u14', 'hsk4-u15', 'hsk5-u22', 'hsk5-u23'],
+    hskUnits: ['hsk1-u3', 'hsk1-u8', 'hsk1-u9', 'hsk2-u11', 'hsk3-u10', 'hsk4-u14', 'hsk4-u15', 'hsk5-u22', 'hsk5-u23', 'hsk5-u24'],
   },
   {
     id: TopicId.Culture,
