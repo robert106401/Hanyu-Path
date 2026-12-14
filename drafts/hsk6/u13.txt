@@ -1,0 +1,248 @@
+unit 6 13
+title Coffee across the sea | Kopi menyeberangi lautan
+scene Rina reports on how Indonesian coffee reaches Chinese buyers online | Rina meliput bagaimana kopi Indonesia sampai ke pembeli Tiongkok lewat internet
+emblem 贸易
+doc HSK6_UNIT13 is unit 13 of HSK 6: for her column Rina writes a news report on an
+doc Indonesian coffee firm that sells to Chinese buyers online, from the farm to the port to
+doc the trade fair. Uses 2025 levels 1–5 plus this unit's level-6 words only.
+doc Grammar: 〔六级 422〕 于 and 〔六级 414〕 the verbal measure word 番. All text is original.
+
+const NEWS | is Rina's news report on the coffee trade, the unit's main reading text.
+ptitle Indonesian coffee sells well in China | Kopi Indonesia laris di Tiongkok
+= 近几年，中国和印度尼西亚的贸易往来越来越多，咖啡就是一个很好的例子。 | In recent years trade between China and Indonesia has grown, and coffee is a good example. | Beberapa tahun terakhir perdagangan Tiongkok dan Indonesia makin ramai, dan kopi adalah contoh yang bagus.
+= 一家印度尼西亚本土咖啡厂家于去年开始在网上把咖啡卖给中国的年轻人。 | Last year a local Indonesian coffee maker began selling coffee online to young people in China. | Tahun lalu sebuah produsen kopi lokal Indonesia mulai menjual kopi lewat internet kepada anak muda Tiongkok.
+= 这家厂家的经理说，他们的咖啡都是当地的农产品，原材料新鲜，质量很高。 | The manager says their coffee is all local farm produce, with fresh raw materials and high quality. | Manajernya mengatakan kopi mereka semuanya hasil pertanian setempat, bahan bakunya segar dan kualitasnya tinggi.
+= 刚开始，他们没有自己的渠道，只好委托一家中国公司做代理。 | At first they had no channels of their own, so they had to entrust a Chinese company to act as their agent. | Awalnya mereka belum punya saluran sendiri, jadi terpaksa memercayakan sebuah perusahaan Tiongkok sebagai agen.
+= 经过一番谈判，两家公司在定价和赔偿方面都同意了，很快就签了合同。 | After a round of negotiations the two companies agreed on pricing and compensation and soon signed a contract. | Setelah perundingan panjang, kedua perusahaan sepakat soal harga dan ganti rugi, lalu segera menandatangani kontrak.
+= 中国的采购订单来了以后，工人把咖啡运送到港口。 | When orders came in from Chinese buyers, workers carried the coffee to the port. | Setelah pesanan dari pembeli Tiongkok datang, para pekerja mengangkut kopi ke pelabuhan.
+= 每个月都有好几艘船只从码头出发，把咖啡运送到中国。 | Every month several ships leave the dock and carry the coffee to China. | Setiap bulan beberapa kapal berangkat dari dermaga membawa kopi ke Tiongkok.
+= 为了让顾客早一点儿收到咖啡，代理公司在中国的仓库里一直准备着现货。 | So customers get their coffee sooner, the agent keeps stock ready in its warehouse in China. | Agar pelanggan lebih cepat menerima kopi, perusahaan agen selalu menyiapkan stok di gudangnya di Tiongkok.
+= 今年秋天，这家厂家第一次去中国参展。 | This autumn the firm exhibited at a fair in China for the first time. | Musim gugur ini perusahaan itu pertama kali ikut pameran di Tiongkok.
+= 在博览会上，很多中国厂商来尝他们的咖啡，当场就成交了二十多个订单。 | At the expo many Chinese firms came to taste their coffee, and more than twenty orders were closed on the spot. | Di ekspo itu banyak perusahaan Tiongkok mencicipi kopi mereka, dan lebih dari dua puluh pesanan langsung disepakati.
+= 经理说，做贸易最重要的是诚信，商标可以学，好名字和好质量却很难学。 | The manager says integrity matters most in trade: a trademark can be copied, but a good name and good quality are hard to copy. | Manajernya berkata yang paling penting dalam berdagang adalah kejujuran; merek bisa ditiru, tetapi nama baik dan kualitas sulit ditiru.
+= 他希望以后能用更好的价格把更多的印度尼西亚咖啡推销到中国。 | He hopes to sell more Indonesian coffee in China at better prices in future. | Dia berharap ke depan bisa memasarkan lebih banyak kopi Indonesia ke Tiongkok dengan harga yang lebih baik.
+
+const CALL | is a phone call between the manager and Li Ming about a late order, the unit's listening dialogue.
+ptitle Where is our coffee? | Di mana kopi kami?
+= Li: 您好，我们上个月的订单，咖啡到现在还没有收到。 | Hello, we still haven't received the coffee from last month's order. | Halo, kopi dari pesanan kami bulan lalu sampai sekarang belum kami terima.
+= Manager: 真对不起，船只在港口等了一个星期，所以晚了。 | I'm very sorry. The ship waited at the port for a week, so it's late. | Mohon maaf sekali. Kapalnya menunggu di pelabuhan selama seminggu, jadi terlambat.
+= Li: 我们的顾客都在等，我们很为难。 | Our customers are all waiting, and we're in a difficult spot. | Pelanggan kami semua menunggu, kami jadi serba salah.
+= Manager: 我明白。货已经到码头了，明天就用货车运送到你们的仓库。 | I understand. The goods are already at the dock, and tomorrow trucks will take them to your warehouse. | Saya mengerti. Barangnya sudah di dermaga, besok diangkut dengan truk ke gudang Anda.
+= Li: 好的。合同上写着，晚到要赔偿。 | All right. The contract says late delivery must be compensated. | Baik. Di kontrak tertulis bahwa keterlambatan harus diganti rugi.
+= Manager: 对，我们会履行合同，下个订单给您便宜百分之五。 | Yes, we'll honour the contract and give you five per cent off the next order. | Ya, kami akan memenuhi kontrak dan memberi potongan lima persen untuk pesanan berikutnya.
+= Li: 谢谢。还有，以后请把发货的时间提前告诉我们。 | Thank you. Also, please tell us the shipping date in advance from now on. | Terima kasih. Juga, mohon beri tahu kami waktu pengiriman lebih awal mulai sekarang.
+= Manager: 没有问题，我们会用电子邮件和传真一起通知您。 | No problem. We'll let you know by e-mail and fax. | Tidak masalah. Kami akan memberi tahu Anda lewat surel dan faks.
+= Li: 好，我们一直很信赖你们，希望以后不要再晚了。 | Good. We've always trusted you, and we hope it won't be late again. | Baik. Kami selalu memercayai Anda, dan semoga ke depan tidak terlambat lagi.
+
+const DEAL | is the short story learners retell aloud.
+ptitle The first deal | Kesepakatan pertama
+= 一家印度尼西亚咖啡厂家想把咖啡卖到中国。 | An Indonesian coffee maker wanted to sell coffee in China. | Sebuah produsen kopi Indonesia ingin menjual kopi ke Tiongkok.
+= 他们委托一家中国公司做代理。 | They entrusted a Chinese company to be their agent. | Mereka memercayakan sebuah perusahaan Tiongkok sebagai agen.
+= 经过一番谈判，两家公司签了合同。 | After a round of negotiations the two companies signed a contract. | Setelah perundingan panjang, kedua perusahaan menandatangani kontrak.
+= 第一个订单很快就成交了。 | The first order was soon closed. | Pesanan pertama segera disepakati.
+= 一个月以后，咖啡从港口运送到了中国。 | A month later the coffee left the port and reached China. | Sebulan kemudian kopi itu dikirim dari pelabuhan dan sampai di Tiongkok.
+
+lesson Coffee trade: buying and selling | Perdagangan kopi: jual beli
+teach 贸易 往来 经商 本土 农产品 制品 原材料 厂家 厂商 商标
+new 贸易 | 两个国家的贸易越来越多。 | Trade between the two countries keeps growing. | Perdagangan antara kedua negara makin banyak.
++ 国际贸易 | international trade | perdagangan internasional
+new 往来 | 这两家公司一直有生意往来。 | These two companies have always had business dealings. | Kedua perusahaan ini selalu punya hubungan bisnis.
+new 经商 | 他的爸爸在雅加达经商。 | His father is in business in Jakarta. | Ayahnya berdagang di Jakarta.
+mean 经商 | 经商 往来 贸易
+new 本土 | 这是一家本土公司。 | This is a local company. | Ini perusahaan lokal.
+new 农产品 | 咖啡是印度尼西亚重要的农产品。 | Coffee is an important farm product of Indonesia. | Kopi adalah hasil pertanian penting Indonesia.
+listen 农产品 | 农产品 本土 商标
+new 制品 | 这家商店卖各种牛奶制品。 | This shop sells all kinds of dairy products. | Toko ini menjual berbagai produk olahan susu.
+new 原材料 | 原材料的价格提高了。 | The price of raw materials has gone up. | Harga bahan baku naik.
+new 厂家 | 这些咖啡都是从厂家直接买的。 | All this coffee was bought straight from the manufacturer. | Kopi ini semuanya dibeli langsung dari produsen.
+new 厂商 | 很多国外厂商来北京找机会。 | Many foreign firms come to Beijing looking for chances. | Banyak perusahaan asing datang ke Beijing mencari peluang.
+listen 厂商 | 厂商 商场 长城
+new 商标 | 这个商标在中国很有名。 | This trademark is very famous in China. | Merek dagang ini sangat terkenal di Tiongkok.
+mean 商标 | 商标 制品 原材料
+colloc 国际 贸易 | 本土 厂家 | 生意 往来 | 重要 农产品
+build 两个国家的贸易往来越来越多。 | Trade between the two countries keeps growing. | Hubungan dagang kedua negara makin ramai. | 商标 经商
+build 他们直接从厂家买原材料。 | They buy raw materials straight from the manufacturer. | Mereka membeli bahan baku langsung dari produsen. | 本土 制品
+respond Friend | 你爸爸是做什么的？ | What does your father do? | Ayahmu bekerja apa?
+* 他在雅加达经商，主要卖农产品。 | He's in business in Jakarta, mainly selling farm produce. | Dia berdagang di Jakarta, terutama menjual hasil pertanian.
+- 他今天坐飞机去了。 | He flew there today. | Hari ini dia naik pesawat ke sana.
+- 他很喜欢喝咖啡。 | He really likes drinking coffee. | Dia sangat suka minum kopi.
+match 贸易 本土 原材料 商标
+
+lesson Coffee trade: orders and deals | Perdagangan kopi: pesanan dan kesepakatan
+teach 采购 订单 定价 谈判 成交 代理 委托 推销 渠道 诚信
+new 采购 | 他在公司负责采购。 | He is in charge of purchasing at the company. | Dia bertanggung jawab atas pengadaan di perusahaan.
+new 订单 | 这个月的订单比上个月多。 | There are more orders this month than last month. | Pesanan bulan ini lebih banyak daripada bulan lalu.
++ 下订单 | place an order | memesan
+listen 订单 | 订单 定价 简单
+new 定价 | 新咖啡的定价是多少？ | What's the set price of the new coffee? | Berapa harga patokan kopi baru itu?
+new 谈判 | 两家公司谈判了三天。 | The two companies negotiated for three days. | Kedua perusahaan berunding selama tiga hari.
+mean 谈判 | 谈判 采购 推销
+new 成交 | 价格合适，很快就成交了。 | The price was right, so the deal was soon closed. | Harganya cocok, jadi kesepakatan segera tercapai.
+new 代理 | 这家公司是他们在中国的代理。 | This company is their agent in China. | Perusahaan ini adalah agen mereka di Tiongkok.
+new 委托 | 他委托朋友帮他买机票。 | He asked a friend to buy a plane ticket for him. | Dia menitipkan pembelian tiket pesawat kepada temannya.
+listen 委托 | 委托 礼物 外面
+new 推销 | 她在网上推销自己做的咖啡。 | She promotes and sells her own coffee online. | Dia memasarkan kopi buatannya lewat internet.
+new 渠道 | 我们需要更多卖东西的渠道。 | We need more channels for selling our goods. | Kami butuh lebih banyak saluran penjualan.
+new 诚信 | 做生意要讲诚信。 | In business you must be honest. | Berbisnis harus menjunjung kejujuran.
++ 讲诚信 | value honesty | menjunjung kejujuran
+contrast 代理 委托 | 代理 is someone who acts for you, an agent, or the act of acting as one: 做代理. 委托 is the act of handing a job to someone else: 委托朋友买票. A company 委托 another company to be its 代理. | 代理 adalah pihak yang bertindak atas namamu, agen, atau kegiatannya: 做代理. 委托 adalah tindakan menyerahkan suatu tugas kepada orang lain: 委托朋友买票. Sebuah perusahaan 委托 perusahaan lain menjadi 代理-nya.
+> 我们想找一家公司做代理。 | We want to find a company to act as our agent. | Kami ingin mencari perusahaan yang menjadi agen kami.
+build 经过谈判，两家公司成交了。 | After negotiating, the two companies closed the deal. | Setelah berunding, kedua perusahaan mencapai kesepakatan. | 渠道 采购
+build 做生意一定要讲诚信。 | In business you must value honesty. | Berbisnis harus menjunjung kejujuran. | 订单 定价
+respond Colleague | 这个订单成交了吗？ | Has this order been closed? | Pesanan ini sudah disepakati?
+- 成交了，我很喜欢唱歌。 | Yes, I really like singing. | Sudah, aku sangat suka menyanyi.
+* 还没有，定价还要再谈判一下。 | Not yet, we still need to negotiate the price. | Belum, harganya masih harus dirundingkan lagi.
+- 没有，我明天去医院。 | No, I'm going to the hospital tomorrow. | Belum, besok aku ke rumah sakit.
+match 采购 推销 渠道 诚信
+
+lesson Coffee trade: shipping | Perdagangan kopi: pengiriman
+teach 运送 港口 码头 船只 艘 货车 仓库 现货 传真 汇
+new 运送 | 这些咖啡要运送到北京。 | This coffee has to be transported to Beijing. | Kopi ini harus diangkut ke Beijing.
+new 港口 | 雅加达有一个很大的港口。 | Jakarta has a very big port. | Jakarta punya pelabuhan yang sangat besar.
+new 码头 | 船只已经到码头了。 | The ship has already reached the dock. | Kapalnya sudah sampai di dermaga.
+mean 码头 | 码头 仓库 货车
+new 船只 | 港口里有很多船只。 | There are many ships in the port. | Ada banyak kapal di pelabuhan.
+new 艘 | 今天有三艘船从这里出发。 | Three ships leave from here today. | Hari ini tiga kapal berangkat dari sini.
+listen 艘 | 艘 送 收
+new 货车 | 货车把咖啡运送到仓库。 | Trucks take the coffee to the warehouse. | Truk mengangkut kopi ke gudang.
+new 仓库 | 仓库里还有很多咖啡。 | There is still a lot of coffee in the warehouse. | Di gudang masih ada banyak kopi.
+new 现货 | 这种咖啡有现货，今天就能送到。 | This coffee is in stock and can be delivered today. | Kopi ini ada stoknya, hari ini bisa diantar.
+listen 现货 | 现货 现在 先生
+new 传真 | 请把合同用传真发给我。 | Please send me the contract by fax. | Tolong kirim kontraknya lewat faks.
+new 汇 | 我已经把钱汇到你们的银行了。 | I've already sent the money to your bank. | Aku sudah mentransfer uangnya ke bankmu.
++ 汇钱 | send money | mengirim uang
+colloc 运送 咖啡 | 发 传真 | 汇 钱 | 一 艘
+build 三艘船只从码头出发了。 | Three ships set off from the dock. | Tiga kapal berangkat dari dermaga. | 仓库 现货
+build 货车把咖啡运送到港口。 | Trucks carry the coffee to the port. | Truk mengangkut kopi ke pelabuhan. | 传真 汇
+respond Manager | 这种咖啡有现货吗？ | Is this coffee in stock? | Kopi ini ada stoknya?
+* 有，仓库里还有很多。 | Yes, there's still a lot in the warehouse. | Ada, di gudang masih banyak.
+- 有，我昨天看了电影。 | Yes, I watched a film yesterday. | Ada, kemarin aku menonton film.
+- 没有，他是我的老师。 | No, he's my teacher. | Tidak, dia guruku.
+match 港口 货车 仓库 传真
+
+lesson Coffee trade: at the expo | Perdagangan kopi: di ekspo
+teach 博览会 参展 免税 退税 赔偿 转让 番 于
+new 博览会 | 这次博览会有很多国家的厂商参加。 | Firms from many countries are taking part in this expo. | Perusahaan dari banyak negara ikut ekspo ini.
+new 参展 | 今年我们公司第一次去上海参展。 | This year our company is exhibiting at a fair in Shanghai for the first time. | Tahun ini perusahaan kami pertama kali ikut pameran di Shanghai.
+listen 参展 | 参展 餐厅 参加
+new 免税 | 机场里有很多免税商店。 | There are many duty-free shops in the airport. | Di bandara ada banyak toko bebas pajak.
+new 退税 | 外国游客买东西可以退税。 | Foreign tourists can get a tax refund on what they buy. | Turis asing bisa mendapat pengembalian pajak atas belanjaan mereka.
+mean 退税 | 退税 免税 赔偿
+new 赔偿 | 货坏了，对方要我们赔偿。 | The goods were damaged, and the other side wants us to compensate them. | Barangnya rusak, dan pihak lain meminta kami mengganti rugi.
+new 转让 | 他把自己的咖啡店转让给了朋友。 | He handed his coffee shop over to a friend. | Dia mengalihkan kedai kopinya kepada temannya.
+new 番 | 经过一番努力，他们终于成功了。 | After a lot of effort they finally succeeded. | Setelah berusaha keras, akhirnya mereka berhasil.
+listen 番 | 番 饭 放
+new 于 | 这次博览会于十月在北京举行。 | This expo is held in Beijing in October. | Ekspo ini diadakan di Beijing pada bulan Oktober.
+contrast 免税 退税 | 免税 means no tax is charged at all, as in 免税商店. 退税 means you pay the tax first and get it back later, as when tourists 退税 at the airport. | 免税 berarti tidak dikenai pajak sama sekali, seperti 免税商店. 退税 berarti kamu membayar pajak dulu lalu mendapat kembali nanti, seperti turis yang 退税 di bandara.
+> 这家商店的东西都是免税的。 | Everything in this shop is duty-free. | Semua barang di toko ini bebas pajak.
+build 这次博览会于下个月举行。 | This expo will be held next month. | Ekspo ini akan diadakan bulan depan. | 转让 退税
+build 经过一番谈判，他们同意赔偿。 | After a round of negotiations they agreed to pay compensation. | Setelah perundingan panjang, mereka setuju mengganti rugi. | 免税 参展
+respond Wang | 你们公司今年去参展吗？ | Is your company exhibiting at a fair this year? | Apakah perusahaanmu ikut pameran tahun ini?
+- 去，我早上喝了一杯牛奶。 | Yes, I had a glass of milk this morning. | Ya, tadi pagi aku minum segelas susu.
+- 不去，我住在学校里。 | No, I live at school. | Tidak, aku tinggal di sekolah.
+* 去，博览会于十月在北京举行。 | Yes, the expo is held in Beijing in October. | Ya, ekspo itu diadakan di Beijing bulan Oktober.
+match 博览会 免税 赔偿 转让
+
+lesson Reading: coffee for China | Membaca: kopi untuk Tiongkok
+study NEWS
+grammar 〔六级 422〕 于: at, in, on (formal) | 〔六级 422〕 于: di, pada (formal) | 主语 + 于 + 时间 / 地点 + 动词；动词 + 于 + 时间 / 地点
+rule 于 is the formal, written way to say when or where something happens, like 在 in speech. It comes before the verb (于去年开始, 于十月举行) or right after some verbs (生于, 来自于). You see it most in news, notices and formal writing. | 于 adalah cara formal dan tertulis untuk menyatakan kapan atau di mana sesuatu terjadi, seperti 在 dalam percakapan. Letaknya sebelum kata kerja (于去年开始, 于十月举行) atau tepat sesudah beberapa kata kerja (生于, 来自于). Sering muncul di berita, pengumuman, dan tulisan resmi.
+> 这家厂家于去年开始在网上卖咖啡。 | The firm began selling coffee online last year. | Perusahaan itu mulai menjual kopi lewat internet tahun lalu.
+> 这次博览会于十月在北京举行。 | The expo is held in Beijing in October. | Ekspo ini diadakan di Beijing pada bulan Oktober.
+> 王经理已于上个月回到雅加达。 | Manager Wang returned to Jakarta last month. | Manajer Wang sudah kembali ke Jakarta bulan lalu.
+grammar 〔六级 414〕 番: a round of (effort, talk) | 〔六级 414〕 番: serangkaian (usaha, pembicaraan) | 经过 + 一番 + 努力 / 谈判 / 讨论 ……
+rule 番 counts an action that takes time and effort, usually with 一: 一番努力, 一番谈判, 一番讨论. It makes the action sound long and serious, and often comes after 经过 to say what it took before a result. | 番 menghitung suatu tindakan yang butuh waktu dan usaha, biasanya dengan 一: 一番努力, 一番谈判, 一番讨论. Kata ini membuat tindakan terdengar panjang dan serius, dan sering muncul setelah 经过 untuk menyatakan apa yang dibutuhkan sebelum hasilnya.
+> 经过一番谈判，两家公司签了合同。 | After a round of negotiations the two companies signed a contract. | Setelah perundingan panjang, kedua perusahaan menandatangani kontrak.
+> 经过一番努力，他们终于找到了自己的渠道。 | After a lot of effort they finally found their own channels. | Setelah berusaha keras, akhirnya mereka menemukan saluran sendiri.
+> 大家进行了一番讨论，最后同意了这个定价。 | Everyone had a long discussion and finally agreed on the price. | Semua orang berdiskusi panjang dan akhirnya menyetujui harga itu.
+read NEWS 1/4 | 这家厂家什么时候开始在网上卖咖啡？ | When did the firm start selling coffee online? | Kapan perusahaan itu mulai menjual kopi lewat internet?
+- 今年 | This year | Tahun ini
+* 去年 | Last year | Tahun lalu
+- 十年前 | Ten years ago | Sepuluh tahun lalu
+- 上个月 | Last month | Bulan lalu
+read NEWS 2/4 | 刚开始，他们为什么委托一家中国公司做代理？ | Why did they entrust a Chinese company as agent at first? | Mengapa awalnya mereka memercayakan perusahaan Tiongkok sebagai agen?
+- 咖啡的质量不好 | The coffee was poor quality | Kualitas kopinya buruk
+- 他们不会说中文 | They couldn't speak Chinese | Mereka tidak bisa berbahasa Mandarin
+- 中国公司的定价高 | The Chinese company's prices were high | Harga perusahaan Tiongkok tinggi
+* 他们没有自己的渠道 | They had no channels of their own | Mereka belum punya saluran sendiri
+read NEWS 3/4 | 在博览会上发生了什么？ | What happened at the expo? | Apa yang terjadi di ekspo?
+* 二十多个订单当场成交了 | Over twenty orders were closed on the spot | Lebih dari dua puluh pesanan langsung disepakati
+- 他们找到了新的代理 | They found a new agent | Mereka menemukan agen baru
+- 他们把商标转让了 | They transferred their trademark | Mereka mengalihkan merek dagangnya
+- 中国厂商不喜欢他们的咖啡 | Chinese firms didn't like their coffee | Perusahaan Tiongkok tidak suka kopi mereka
+read NEWS 4/4 | 经理觉得做贸易最重要的是什么？ | What does the manager think matters most in trade? | Menurut manajer, apa yang paling penting dalam berdagang?
+- 价格便宜 | Low prices | Harga murah
+- 船只多 | Many ships | Banyak kapal
+* 诚信 | Integrity | Kejujuran
+- 商标好看 | A good-looking trademark | Merek yang bagus dilihat
+cloze
+> 刚开始，他们没有自己的渠道，只好委托一家中国公司做代理。 | At first they had no channels of their own, so they had to entrust a Chinese company to be their agent. | Awalnya mereka belum punya saluran sendiri, jadi terpaksa memercayakan perusahaan Tiongkok sebagai agen.
+> 每个月都有好几艘船只从码头出发。 | Every month several ships leave the dock. | Setiap bulan beberapa kapal berangkat dari dermaga.
+gap 0 渠道 | 渠道 订单 诚信 仓库
+gap 0 委托 | 委托 推销 采购 赔偿
+gap 1 艘 | 艘 番 于 个
+gap 1 码头 | 码头 货车 传真 商标
+
+lesson Listening: a late order | Mendengar: pesanan yang terlambat
+hear CALL 1/3 | 咖啡为什么晚到了？ | Why is the coffee late? | Mengapa kopinya terlambat?
+- 货车坏了 | The truck broke down | Truknya rusak
+* 船只在港口等了一个星期 | The ship waited at the port for a week | Kapalnya menunggu di pelabuhan seminggu
+- 仓库里没有现货 | There was no stock in the warehouse | Di gudang tidak ada stok
+- 订单写错了 | The order was written wrong | Pesanannya salah tulis
+hear CALL 2/3 | 经理说下个订单怎么样？ | What does the manager say about the next order? | Apa kata manajer tentang pesanan berikutnya?
+- 不用付钱 | It will be free | Tidak perlu membayar
+- 晚一个月到 | It will arrive a month late | Akan terlambat sebulan
+* 便宜百分之五 | Five per cent cheaper | Lebih murah lima persen
+- 用飞机运送 | It will be sent by plane | Akan dikirim dengan pesawat
+hear CALL 3/3 | 以后经理会怎么通知发货的时间？ | How will the manager announce shipping dates from now on? | Bagaimana manajer akan memberi tahu waktu pengiriman mulai sekarang?
+- 打电话 | By phone | Lewat telepon
+- 写信 | By letter | Lewat surat
+- 当面说 | Face to face | Secara langsung
+* 用电子邮件和传真 | By e-mail and fax | Lewat surel dan faks
+order Put the order's journey in order. | Urutkan perjalanan pesanan itu.
+> 中国公司下了一个订单。 | A Chinese company placed an order. | Sebuah perusahaan Tiongkok memesan.
+> 工人把咖啡运送到港口。 | Workers took the coffee to the port. | Para pekerja mengangkut kopi ke pelabuhan.
+> 船只在港口等了一个星期。 | The ship waited at the port for a week. | Kapalnya menunggu di pelabuhan seminggu.
+> 咖啡到了码头。 | The coffee reached the dock. | Kopinya sampai di dermaga.
+> 货车把咖啡运送到仓库。 | Trucks took the coffee to the warehouse. | Truk mengangkut kopi ke gudang.
+speak 我们一直很信赖你们，希望以后不要再晚了。 | We've always trusted you, and we hope it won't be late again. | Kami selalu memercayai Anda, dan semoga ke depan tidak terlambat lagi.
+
+lesson Writing: a product from home | Menulis: produk dari kampung halaman
+insert 1 4
+> 我的家乡在印度尼西亚，那里的咖啡很有名。 | My hometown is in Indonesia, and its coffee is famous. | Kampung halamanku di Indonesia, dan kopinya terkenal.
+> 很多人家都种咖啡，这是当地最重要的农产品。 | Many farming families grow coffee; it is the area's most important farm product. | Banyak keluarga petani menanam kopi; ini hasil pertanian terpenting di sana.
+> 以前，他们的咖啡只卖给本土的厂家，价格很低。 | In the past they only sold their coffee to local firms, at low prices. | Dulu mereka hanya menjual kopi kepada produsen lokal dengan harga rendah.
+> 后来，一家公司开始在网上推销我们的咖啡。 | Later a company began selling our coffee online. | Kemudian sebuah perusahaan mulai memasarkan kopi kami lewat internet.
+> 经过一番努力，他们找到了中国的代理。 | After a lot of effort they found an agent in China. | Setelah berusaha keras, mereka menemukan agen di Tiongkok.
+> 现在，家乡的咖啡每个月都坐船运送到中国。 | Now coffee from my hometown goes to China by ship every month. | Sekarang kopi dari kampung halamanku dikirim ke Tiongkok dengan kapal setiap bulan.
+x 中国的冬天比印度尼西亚冷多了。 | Winter in China is much colder than in Indonesia. | Musim dingin di Tiongkok jauh lebih dingin daripada di Indonesia.
+retell DEAL | 委托 代理 谈判 成交 港口
+compose 诚信 8 | 我觉得做生意最重要的是讲诚信。 | I think honesty matters most in business. | Menurutku yang paling penting dalam berbisnis adalah kejujuran.
+essay 150 | Write a short report about a product from your hometown or country that is sold abroad: what it is, how it gets to buyers, and what makes it sell well. Write at least 150 characters. | Tulis laporan singkat tentang produk dari kampung halaman atau negaramu yang dijual ke luar negeri: produk apa, bagaimana sampai ke pembeli, dan apa yang membuatnya laris. Tulis minimal 150 karakter. | 农产品 渠道 诚信
+check I said what the product is and where it comes from. | Aku menyebutkan produknya dan asalnya.
+check I explained how it reaches buyers (channels, shipping). | Aku menjelaskan bagaimana produk itu sampai ke pembeli (saluran, pengiriman).
+check I said why it sells well. | Aku menyebutkan mengapa produk itu laris.
+check I used 于 or 一番. | Aku memakai 于 atau 一番.
+> 我的家乡在印度尼西亚的一个小地方，那里的咖啡非常有名。 | My hometown is on a small island in Indonesia, and its coffee is very famous. | Kampung halamanku ada di sebuah pulau kecil di Indonesia, dan kopinya sangat terkenal.
+> 咖啡是当地最重要的农产品，很多人家都种咖啡。 | Coffee is the area's most important farm product, and many families live on growing it. | Kopi adalah hasil pertanian terpenting di sana, dan banyak keluarga hidup dari menanam kopi.
+> 以前，种咖啡的人只能把咖啡卖给本土的厂家，价格很低。 | In the past farmers could only sell coffee to local firms, at low prices. | Dulu petani hanya bisa menjual kopi kepada produsen lokal dengan harga rendah.
+> 几年前，一家年轻的公司开始在网上推销我们的咖啡，有了新的渠道，还找到了中国的代理。 | A few years ago a young company began selling our coffee online, opened new channels and found an agent in China. | Beberapa tahun lalu sebuah perusahaan muda mulai memasarkan kopi kami lewat internet, membuka saluran baru, dan menemukan agen di Tiongkok.
+> 现在，咖啡从港口坐船运送到中国，再用货车送到顾客手里。 | Now the coffee goes by ship from the port to China and then by truck to the customers. | Sekarang kopi dikirim dengan kapal dari pelabuhan ke Tiongkok, lalu diantar dengan truk ke tangan pelanggan.
+> 经过一番努力，我们的咖啡在中国越来越受欢迎。 | After a lot of effort our coffee is more and more popular in China. | Setelah berusaha keras, kopi kami makin digemari di Tiongkok.
+> 我觉得，它卖得好不只是因为味道好，更是因为大家都讲诚信。 | I think it sells well not just because it tastes good but because everyone values honesty. | Menurutku kopi itu laris bukan hanya karena rasanya enak, tetapi karena semua pihak menjunjung kejujuran.
+
+lesson Review: coffee across the sea | Ulasan: kopi menyeberangi lautan
+mean 厂家 | 厂家 码头 渠道
+listen 谈判 | 谈判 贸易 推销
+colloc 讲 诚信 | 下 订单 | 发 传真 | 国际 贸易
+contrast 代理 委托 | 代理 is someone who acts for you, an agent, or the act of acting as one: 做代理. 委托 is the act of handing a job to someone else: 委托朋友买票. A company 委托 another company to be its 代理. | 代理 adalah pihak yang bertindak atas namamu, agen, atau kegiatannya: 做代理. 委托 adalah tindakan menyerahkan suatu tugas kepada orang lain: 委托朋友买票. Sebuah perusahaan 委托 perusahaan lain menjadi 代理-nya.
+> 我委托李明帮我买一张票。 | I asked Li Ming to buy a ticket for me. | Aku menitipkan pembelian tiket kepada Li Ming.
+compose 采购 8 | 她在一家大公司负责采购原材料。 | She is in charge of buying raw materials at a big company. | Dia bertanggung jawab membeli bahan baku di sebuah perusahaan besar.
+build 这些咖啡已经运送到仓库了。 | This coffee has already been taken to the warehouse. | Kopi ini sudah diangkut ke gudang. | 港口 定价
+respond Rina | 你们的咖啡怎么到中国？ | How does your coffee get to China? | Bagaimana kopi kalian sampai ke Tiongkok?
+- 我们的咖啡很好喝。 | Our coffee tastes great. | Kopi kami enak sekali.
+- 我昨天去了博览会。 | I went to the expo yesterday. | Kemarin aku ke ekspo.
+* 先坐船到港口，再用货车运送到仓库。 | First by ship to the port, then by truck to the warehouse. | Pertama dengan kapal ke pelabuhan, lalu diangkut truk ke gudang.
+match 往来 成交 现货 退税
+listen 港口 | 港口 厂商 商标
+match 经商 代理 船只 番

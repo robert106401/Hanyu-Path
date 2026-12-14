@@ -1,7 +1,36 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U35_TEXT is the short text of the unit's reading & writing lesson. */
+const U35_TEXT: Passage = {
+  title: { en: 'The task is done', id: 'Tugas selesai' },
+  lines: [
+    { sentence: say(['经过', '一', '个', '多', '月', '的', '努力', '，', '丽娜', '的', '组', '终于', '完成', '了', '那', '项', '任务', '。'], 'After more than a month of hard work, Rina\'s team finally finished that task.', 'Setelah lebih dari sebulan berusaha, tim Rina akhirnya menyelesaikan tugas itu.') },
+    { sentence: say(['印度尼西亚', '的', '顾客', '收到', '东西', '以后', '，', '十分', '满意', '。'], 'When the Indonesian customer received the goods, he was very satisfied.', 'Setelah menerima barangnya, pelanggan Indonesia itu sangat puas.') },
+    { sentence: say(['他', '说', '，', '公司', '写', '的', '说明', '很', '清楚', '，', '帮', '他', '减轻', '了', '很', '多', '麻烦', '。'], 'He said the company\'s explanation was very clear and saved him a lot of trouble.', 'Dia bilang penjelasan perusahaan sangat jelas dan sangat mengurangi kerepotannya.') },
+    { sentence: say(['因此', '，', '他', '决定', '明年', '再', '买', '两', '倍', '的', '东西', '。'], 'So he decided to buy twice as much next year.', 'Karena itu, dia memutuskan membeli dua kali lipat tahun depan.') },
+    { sentence: say(['这样', '，', '公司', '今年', '的', '目标', '也', '达到', '了', '。'], 'That way the company also reached its target for the year.', 'Dengan begitu target perusahaan tahun ini juga tercapai.') },
+    { sentence: say(['经理', '在', '会_meeting', '上', '表扬', '了', '丽娜', '，', '大家', '都', '为', '她', '感到', '骄傲', '。'], 'The manager praised Rina at the meeting, and everyone was proud of her.', 'Manajer memuji Rina dalam rapat, dan semua orang bangga padanya.') },
+    { sentence: say(['丽娜', '觉得', '，', '以前', '的', '辛苦', '都', '是', '值得', '的', '。'], 'Rina felt all the hard work before had been worth it.', 'Rina merasa semua kerja keras sebelumnya sepadan.') },
+    { sentence: say(['她', '从小', '就', '有', '一', '个', '梦想', '，', '就是', '将来', '进', '中国', '公司', '工作', '。'], 'Since she was little she had a dream: to work for a Chinese company one day.', 'Sejak kecil dia punya impian, yaitu kelak bekerja di perusahaan Tiongkok.') },
+    { sentence: say(['为了', '这个', '理想', '，', '她', '来', '北京', '学习', '中文', '，', '还', '在', '海天', '公司', '打工', '。'], 'For this dream she came to Beijing to study Chinese and worked part-time at Haitian.', 'Demi impian itu dia datang ke Beijing belajar bahasa Mandarin dan bekerja paruh waktu di Haitian.') },
+    { sentence: say(['现在', '她', '觉得', '，', '自己', '离', '梦想', '越', '来', '越', '近', '了', '。'], 'Now she feels she is getting closer and closer to her dream.', 'Sekarang dia merasa makin dekat dengan impiannya.') },
+  ],
+};
+
+/** U35_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U35_TALK: Passage = {
+  title: { en: 'Worth it', id: 'Sepadan' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '听说', '你们', '的', '任务', '成功', '了', '，', '太', '棒', '了', '！'], 'Rina, I heard your task was a success. Brilliant!', 'Rina, katanya tugas kalian berhasil. Hebat!') },
+    { speaker: Character.Rina, sentence: say(['谢谢', '！', '经理', '今天', '还', '在', '会_meeting', '上', '表扬', '了', '我', '。'], 'Thanks! The manager even praised me at the meeting today.', 'Terima kasih! Hari ini manajer bahkan memujiku di rapat.') },
+    { speaker: Character.Li, sentence: say(['这', '一', '个', '月', '你', '那么', '累', '，', '现在', '觉得', '值得', '吗', '？'], 'You were so tired this month. Do you feel it was worth it now?', 'Bulan ini kamu sangat lelah. Sekarang merasa sepadan?') },
+    { speaker: Character.Rina, sentence: say(['当然', '值得', '。', '我', '学', '到', '的', '东西', '，', '比', '钱', '更', '重要', '。'], 'Of course. What I learned matters more than money.', 'Tentu sepadan. Yang kupelajari lebih penting daripada uang.') },
+    { speaker: Character.Li, sentence: say(['今后', '你', '有', '什么', '打算', '？'], 'What are your plans from now on?', 'Apa rencanamu ke depan?') },
+    { speaker: Character.Rina, sentence: say(['我', '要', '加强', '自己', '的', '中文', '，', '最终', '进', '一', '家', '中国', '公司', '工作', '。'], 'I want to strengthen my Chinese and eventually work for a Chinese company.', 'Aku ingin meningkatkan bahasa Mandarinku dan akhirnya bekerja di perusahaan Tiongkok.') },
+  ],
+};
 /**
  * HSK4_UNIT35 is HSK 4 unit 35: Rina's task at the company succeeds and she gets
  * closer to her dream of working for a Chinese company. It uses 2025 level 1–3
@@ -430,6 +459,45 @@ export const HSK4_UNIT35: Unit = {
         },
         { kind: K.Write, word: '值得', char: '值' },
         { kind: K.Match, words: ['值得', '值', '人生', '骄傲', '梦想'] },
+      ],
+    },
+    {
+      id: 'hsk4-u35-text',
+      title: { en: 'Reading & writing: closer to my dream', id: 'Membaca & menulis: makin dekat dengan impian' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U35_TEXT },
+        { kind: K.ReadPassage, passage: U35_TEXT, question: { prompt: say(['顾客', '为什么', '十分', '满意', '？'], 'Why was the customer very satisfied?', 'Kenapa pelanggan sangat puas?'), options: [say(['公司', '写', '的', '说明', '很', '清楚'], 'The company\'s explanation was very clear', 'Penjelasan perusahaan sangat jelas'),
+          say(['东西', '很', '便宜'], 'The goods were cheap', 'Barangnya murah'),
+          say(['丽娜', '去', '看', '他', '了'], 'Rina visited him', 'Rina mengunjunginya'),
+          say(['东西', '早', '到', '了', '一', '个', '月'], 'The goods arrived a month early', 'Barangnya datang sebulan lebih awal')], answer: 0 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U35_TEXT, question: { prompt: say(['明年', '顾客', '打算', '怎么', '做', '？'], 'What does the customer plan to do next year?', 'Apa rencana pelanggan tahun depan?'), options: [say(['不', '再', '买', '了'], 'Stop buying', 'Tidak membeli lagi'),
+          say(['换', '一', '家', '公司'], 'Change companies', 'Ganti perusahaan'),
+          say(['再', '买', '两', '倍', '的', '东西'], 'Buy twice as much', 'Membeli dua kali lipat'),
+          say(['来', '北京', '参观'], 'Visit Beijing', 'Berkunjung ke Beijing')], answer: 2 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U35_TEXT, question: { prompt: say(['丽娜', '从小', '有', '什么', '梦想', '？'], 'What dream has Rina had since she was little?', 'Apa impian Rina sejak kecil?'), options: [say(['做', '老师'], 'To be a teacher', 'Menjadi guru'),
+          say(['去', '南方', '旅游'], 'To travel south', 'Berwisata ke selatan'),
+          say(['开', '一', '家', '饭馆'], 'To open a restaurant', 'Membuka restoran'),
+          say(['进', '中国', '公司', '工作'], 'To work for a Chinese company', 'Bekerja di perusahaan Tiongkok')], answer: 3 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U35_TALK, question: { prompt: say(['丽娜', '觉得', '什么', '比', '钱', '更', '重要', '？'], 'What does Rina think matters more than money?', 'Menurut Rina apa yang lebih penting dari uang?'), options: [say(['休息'], 'Rest', 'Istirahat'),
+          say(['学', '到', '的', '东西'], 'What she learned', 'Yang dia pelajari'),
+          say(['朋友'], 'Friends', 'Teman'),
+          say(['经理', '的', '表扬'], 'The manager\'s praise', 'Pujian manajer')], answer: 1 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U35_TALK, question: { prompt: say(['丽娜', '今后', '有', '什么', '打算', '？'], 'What are Rina\'s plans?', 'Apa rencana Rina ke depan?'), options: [say(['回', '雅加达', '休息'], 'Go back to Jakarta and rest', 'Pulang ke Jakarta dan istirahat'),
+          say(['换', '一', '个', '专业'], 'Change her major', 'Ganti jurusan'),
+          say(['加强', '中文', '，', '最终', '进', '中国', '公司', '工作'], 'Strengthen her Chinese and work for a Chinese company', 'Meningkatkan bahasa Mandarin dan bekerja di perusahaan Tiongkok'),
+          say(['不', '再', '打工', '了'], 'Stop working part-time', 'Berhenti kerja paruh waktu')], answer: 2 }, part: { index: 2, of: 2 } },
+        { kind: K.Order, items: [say(['丽娜', '的', '组', '完成', '了', '那', '项', '任务', '。'], 'Rina\'s team finished the task.', 'Tim Rina menyelesaikan tugas itu.'),
+          say(['顾客', '收到', '东西', '以后', '十分', '满意', '。'], 'The customer was very satisfied with the goods.', 'Pelanggan sangat puas dengan barangnya.'),
+          say(['公司', '今年', '的', '目标', '达到', '了', '。'], 'The company reached its target for the year.', 'Target perusahaan tahun ini tercapai.'),
+          say(['经理', '在', '会_meeting', '上', '表扬', '了', '丽娜', '。'], 'The manager praised Rina at the meeting.', 'Manajer memuji Rina di rapat.'),
+          say(['丽娜', '觉得', '离', '梦想', '越', '来', '越', '近', '了', '。'], 'Rina felt closer and closer to her dream.', 'Rina merasa makin dekat dengan impiannya.')], hint: { en: 'Put the story in order.', id: 'Urutkan ceritanya.' } },
+        { kind: K.Compose, word: '值得', model: say(['这', '本', '书', '很', '有意思', '，', '值得', '看', '一', '看', '。'], 'This book is interesting and worth reading.', 'Buku ini menarik dan layak dibaca.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Write about your dream: what is it, what goals have you set, and what are you doing for it now? Write at least 80 characters.', id: 'Tulis tentang impianmu: apa impianmu, target apa yang kamu tetapkan, dan apa yang kamu lakukan sekarang untuk itu? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['梦想', '目标', '为了'], checklist: [{ en: 'I said what my dream is.', id: 'Aku menyebutkan impianku.' }, { en: 'I named one goal (目标是……).', id: 'Aku menyebutkan satu target (目标是……).' }, { en: 'I said what I\'m doing for it (为了……).', id: 'Aku menyebutkan apa yang kulakukan untuk itu (为了……).' }], model: [say(['我', '的', '梦想', '是', '将来', '做', '一', '名', '翻译', '，', '帮', '中国', '人', '和', '印度尼西亚', '人', '交流', '。'], 'My dream is to become a translator one day and help Chinese and Indonesian people communicate.', 'Impianku kelak menjadi penerjemah dan membantu orang Tiongkok dan Indonesia berkomunikasi.'),
+          say(['为了', '这个', '梦想', '，', '我', '每', '天', '都', '学习', '两', '个', '小时', '中文', '。'], 'For this dream I study Chinese two hours every day.', 'Demi impian itu aku belajar bahasa Mandarin dua jam setiap hari.'),
+          say(['我', '今年', '的', '目标', '是', '通过', '中文', '考试', '。'], 'My goal this year is to pass my Chinese exam.', 'Targetku tahun ini lulus ujian bahasa Mandarin.'),
+          say(['我', '还', '常常', '看', '中国', '电影', '，', '跟', '中国', '朋友', '聊', '天', '。'], 'I also often watch Chinese films and chat with Chinese friends.', 'Aku juga sering menonton film Tiongkok dan mengobrol dengan teman Tiongkok.'),
+          say(['虽然', '很', '辛苦', '，', '但是', '我', '觉得', '很', '值得', '。'], 'It\'s hard work, but I think it\'s worth it.', 'Meski melelahkan, menurutku sepadan.')] },
       ],
     },
     {

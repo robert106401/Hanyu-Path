@@ -1,6 +1,37 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U14_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U14_TEXT: Passage = {
+  title: { en: 'Rina\'s travel diary', id: 'Catatan perjalanan Rina' },
+  lines: [
+    { sentence: say(['到', '云南', '的', '第', '一', '天', '，', '我', '就', '被', '这里', '的', '风景', '吸引', '了', '。'], 'On our first day in Yunnan I was won over by the scenery.', 'Pada hari pertama di Yunnan aku langsung terpikat pemandangannya.') },
+    { sentence: say(['天', '特别', '蓝', '，', '白色', '的', '云', '好像', '离', '我们', '很', '近', '。'], 'The sky was really blue, and the white clouds seemed very close to us.', 'Langitnya sangat biru, awan putihnya seolah sangat dekat dengan kami.') },
+    { sentence: say(['第', '二', '天', '，', '导游', '带', '我们', '去', '了', '一', '片', '大', '森林', '。'], 'On the second day the guide took us to a big forest.', 'Hari kedua pemandu membawa kami ke hutan yang luas.') },
+    { sentence: say(['森林', '里', '有', '很', '多', '我', '没有', '见', '过_guo', '的', '植物', '，', '有的', '叶子', '比', '我', '的', '头', '还', '大', '。'], 'There were many plants I\'d never seen in the forest; some leaves were bigger than my head.', 'Di hutan ada banyak tumbuhan yang belum pernah kulihat, ada daun yang lebih besar dari kepalaku.') },
+    { sentence: say(['导游', '说', '，', '以前', '这里', '还', '有', '老虎', '和', '熊', '，', '现在', '很', '少', '了', '。'], 'The guide said there used to be tigers and bears here, but now there are very few.', 'Pemandu bilang dulu di sini ada harimau dan beruang, sekarang sudah jarang.') },
+    { sentence: say(['下午', '我们', '在', '江', '边', '散步', '，', '阳光', '照', '在', '水', '上', '，', '美', '极', '了', '。'], 'In the afternoon we strolled by the river; the sunlight on the water was beautiful.', 'Sore harinya kami berjalan di tepi sungai; sinar matahari di atas air sangat indah.') },
+    { sentence: say(['晚上', '，', '我们', '躺', '在', '草地', '上', '看', '星星', '。'], 'In the evening we lay on the grass looking at the stars.', 'Malam harinya kami berbaring di rumput melihat bintang.') },
+    { sentence: say(['在', '城市', '里', '很', '难看', '到', '这么', '多', '星星', '，', '大自然', '是', '多么', '美丽', '啊', '！'], 'It\'s hard to see so many stars in the city. How beautiful nature is!', 'Di kota sulit melihat bintang sebanyak ini. Betapa indahnya alam!') },
+    { sentence: say(['这', '一', '个', '星期', '，', '我', '拍', '了', '三', '百', '多', '张', '照片', '。'], 'This week I took over three hundred photos.', 'Minggu ini aku mengambil lebih dari tiga ratus foto.') },
+    { sentence: say(['看', '着', '这些', '照片', '，', '我', '觉得', '云南', '的', '美景', '使', '我', '一定', '忘', '不', '了_liao', '。'], 'Looking at these photos, I feel Yunnan\'s beauty is something I\'ll never forget.', 'Melihat foto-foto ini, aku merasa keindahan Yunnan tidak akan pernah kulupakan.') },
+  ],
+};
+
+/** HSK4_U14_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U14_TALK: Passage = {
+  title: { en: 'Planting a tree', id: 'Menanam pohon' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '你', '看', '，', '那边', '有', '人', '在', '种_zhong4', '树', '。'], 'Rina, look, people are planting trees over there.', 'Rina, lihat, di sana ada orang menanam pohon.') },
+    { speaker: Character.Rina, sentence: say(['我们', '也', '可以', '去', '种_zhong4', '一', '棵', '吗', '？'], 'Can we go and plant one too?', 'Kita juga boleh menanam satu?') },
+    { speaker: Character.Li, sentence: say(['可以', '，', '导游', '说', '游客', '都', '可以', '参加', '。'], 'Yes. The guide said all visitors can take part.', 'Boleh, pemandu bilang semua wisatawan boleh ikut.') },
+    { speaker: Character.Rina, sentence: say(['太', '好', '了', '！', '种_zhong4', '树', '对', '大自然', '很', '好', '。'], 'Great! Planting trees is good for nature.', 'Bagus! Menanam pohon baik untuk alam.') },
+    { speaker: Character.Li, sentence: say(['是', '啊', '，', '以后', '这里', '会', '变成', '一', '片', '树林', '。'], 'Yes, and one day this will become a wood.', 'Iya, nanti di sini akan menjadi hutan kecil.') },
+    { speaker: Character.Rina, sentence: say(['我们', '拍', '一', '张', '照片', '吧', '，', '明年', '再', '来', '看', '看', '它', '。'], 'Let\'s take a photo and come back to see it next year.', 'Ayo kita foto, tahun depan kita lihat lagi.') },
+    { speaker: Character.Li, sentence: say(['好', '主意', '！'], 'Good idea!', 'Ide bagus!') },
+  ],
+};
 
 /**
  * HSK4_UNIT14 takes the friends to Yunnan on their summer trip: forests,
@@ -576,6 +607,125 @@ export const HSK4_UNIT14: Unit = {
         },
         { kind: K.Write, word: '拍', char: '拍' },
         { kind: K.Match, words: ['拍', '吸引', '落', '使', '自然'] },
+      ],
+    },
+    {
+      id: 'hsk4-u14-text',
+      title: { en: 'Reading & writing: a week in Yunnan', id: 'Membaca & menulis: seminggu di Yunnan' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U14_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U14_TEXT,
+          question: {
+            prompt: say(['云南', '的', '云', '怎么样', '？'], 'What were the clouds like in Yunnan?', 'Awan di Yunnan bagaimana?'),
+            options: [
+              say(['好像', '离', '人', '很', '近'], 'They seemed very close', 'Seolah sangat dekat'),
+              say(['非常', '少'], 'Very few', 'Sangat sedikit'),
+              say(['很', '高', '很', '远'], 'High and far', 'Tinggi dan jauh'),
+              say(['没有', '云'], 'There were none', 'Tidak ada awan'),
+            ],
+            answer: 0,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U14_TEXT,
+          question: {
+            prompt: say(['导游', '说', '森林', '里', '的', '老虎', '和', '熊', '怎么样', '？'], 'What did the guide say about tigers and bears in the forest?', 'Apa kata pemandu tentang harimau dan beruang di hutan?'),
+            options: [
+              say(['现在', '很', '多'], 'There are many now', 'Sekarang banyak'),
+              say(['晚上', '会', '出来'], 'They come out at night', 'Keluar di malam hari'),
+              say(['现在', '很', '少', '了'], 'There are very few now', 'Sekarang sudah jarang'),
+              say(['在', '江', '边'], 'They\'re by the river', 'Di tepi sungai'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U14_TEXT,
+          question: {
+            prompt: say(['晚上', '他们', '做', '了', '什么', '？'], 'What did they do in the evening?', 'Apa yang mereka lakukan malam hari?'),
+            options: [
+              say(['拍照', '片'], 'Took photos', 'Mengambil foto'),
+              say(['在', '江', '边', '散步'], 'Walked by the river', 'Berjalan di tepi sungai'),
+              say(['去', '森林'], 'Went to the forest', 'Pergi ke hutan'),
+              say(['看', '星星'], 'Looked at the stars', 'Melihat bintang'),
+            ],
+            answer: 3,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U14_TALK,
+          question: {
+            prompt: say(['他们', '看', '到', '有', '人', '在', '做', '什么', '？'], 'What did they see people doing?', 'Apa yang mereka lihat orang lakukan?'),
+            options: [
+              say(['拍照', '片'], 'Taking photos', 'Mengambil foto'),
+              say(['种_zhong4', '树'], 'Planting trees', 'Menanam pohon'),
+              say(['散步'], 'Taking a walk', 'Berjalan-jalan'),
+              say(['看', '星星'], 'Looking at stars', 'Melihat bintang'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U14_TALK,
+          question: {
+            prompt: say(['他们', '明年', '想', '做', '什么', '？'], 'What do they want to do next year?', 'Apa yang ingin mereka lakukan tahun depan?'),
+            options: [
+              say(['再', '来', '看', '看', '那', '棵', '树'], 'Come back to see the tree', 'Datang lagi melihat pohon itu'),
+              say(['去', '别的', '地方', '旅行'], 'Travel somewhere else', 'Jalan-jalan ke tempat lain'),
+              say(['做', '导游'], 'Be guides', 'Menjadi pemandu'),
+              say(['在', '云南', '工作'], 'Work in Yunnan', 'Bekerja di Yunnan'),
+            ],
+            answer: 0,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Order,
+          items: [
+            say(['第', '一', '天', '，', '丽娜', '被', '云南', '的', '风景', '吸引', '了', '。'], 'On day one Rina was won over by Yunnan\'s scenery.', 'Hari pertama Rina terpikat pemandangan Yunnan.'),
+            say(['第', '二', '天', '，', '导游', '带', '他们', '去', '了', '森林', '。'], 'On day two the guide took them to the forest.', 'Hari kedua pemandu membawa mereka ke hutan.'),
+            say(['下午', '，', '他们', '在', '江', '边', '散步', '。'], 'In the afternoon they walked by the river.', 'Sore harinya mereka berjalan di tepi sungai.'),
+            say(['晚上', '，', '他们', '躺', '在', '草地', '上', '看', '星星', '。'], 'In the evening they lay on the grass and looked at the stars.', 'Malam harinya mereka berbaring di rumput melihat bintang.'),
+          ],
+          hint: { en: 'Put Rina\'s week in Yunnan in order.', id: 'Urutkan minggu Rina di Yunnan.' },
+        },
+        {
+          kind: K.Compose,
+          word: '吸引',
+          model: say(['这里', '美丽', '的', '风景', '吸引', '了', '很', '多', '游客', '。'], 'The beautiful scenery here attracts lots of visitors.', 'Pemandangan indah di sini menarik banyak wisatawan.'),
+          minChars: 8,
+        },
+        {
+          kind: K.Essay,
+          prompt: { en: 'Describe the most beautiful place you have been to: what you saw, what you did, and how it made you feel. Write at least 80 characters.', id: 'Ceritakan tempat terindah yang pernah kamu kunjungi: apa yang kamu lihat, lakukan, dan rasakan. Tulis minimal 80 karakter.' },
+          minChars: 80,
+          targets: ['风景', '吸引', '使'],
+          checklist: [
+            { en: 'I said where the place is and when I went.', id: 'Aku menyebutkan di mana tempatnya dan kapan aku pergi.' },
+            { en: 'I described at least two things I saw.', id: 'Aku menggambarkan minimal dua hal yang kulihat.' },
+            { en: 'I said how the place made me feel.', id: 'Aku menyebutkan perasaanku tentang tempat itu.' },
+            { en: 'I used 使 / 让 + person + verb or 多么……啊.', id: 'Aku memakai 使 / 让 + orang + kata kerja atau 多么……啊.' },
+          ],
+          model: [
+            say(['我', '去', '过', '最', '美', '的', '地方', '是', '印度尼西亚', '的', '一', '个', '海', '边', '。'], 'The most beautiful place I\'ve been to is a beach in Indonesia.', 'Tempat terindah yang pernah kukunjungi adalah sebuah pantai di Indonesia.'),
+            say(['那里', '的', '风景', '非常', '吸引', '人', '，', '海', '水', '又', '蓝', '又', '干净', '。'], 'The scenery there is very attractive, and the sea is blue and clean.', 'Pemandangan di sana sangat menarik, air lautnya biru dan bersih.'),
+            say(['早上', '，', '我们', '在', '海', '边', '散步', '，', '看', '太阳', '从', '海', '上', '出来', '。'], 'In the morning we walked by the sea and watched the sun rise over the water.', 'Pagi hari kami berjalan di tepi laut dan melihat matahari terbit.'),
+            say(['晚上', '，', '天', '上', '有', '很', '多', '星星', '，', '四', '周', '非常', '安静', '。'], 'At night there were lots of stars in the sky, and it was very quiet all around.', 'Malam hari ada banyak bintang di langit, sekelilingnya sangat sepi.'),
+            say(['那', '几', '天', '的', '生活', '使', '我', '忘', '了', '城市', '里', '的', '忙', '和', '累', '。'], 'Those few days made me forget the stress and tiredness of the city.', 'Beberapa hari itu membuatku lupa sibuk dan lelahnya kota.'),
+            say(['大自然', '是', '多么', '美丽', '啊', '！', '我', '还', '想', '再', '去', '一', '次', '。'], 'How beautiful nature is! I want to go again.', 'Betapa indahnya alam! Aku ingin pergi lagi.'),
+          ],
+        },
       ],
     },
     {

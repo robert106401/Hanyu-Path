@@ -1,10 +1,39 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({
   tokens,
   gloss: { en, id },
 });
 
+/** U33_TEXT is the short text of the unit's reading & writing lesson. */
+const U33_TEXT: Passage = {
+  title: { en: 'The hardest month', id: 'Bulan paling berat' },
+  lines: [
+    { sentence: say(['十', '一', '月', '是', '丽娜', '最', '忙', '的', '一', '个', '月', '。'], 'November was Rina\'s busiest month.', 'November adalah bulan tersibuk Rina.') },
+    { sentence: say(['公司', '的', '任务', '越', '来', '越', '多', '，', '学校', '里', '也', '有', '很', '多', '考试', '。'], 'There were more and more tasks at work, and lots of exams at school.', 'Tugas di kantor makin banyak, dan di kampus juga banyak ujian.') },
+    { sentence: say(['她', '每', '天', '睡', '不', '到', '六', '个', '小时', '，', '压力', '非常', '大', '。'], 'She slept less than six hours a night and was under huge pressure.', 'Setiap malam dia tidur kurang dari enam jam dan sangat tertekan.') },
+    { sentence: say(['有', '一', '次', '，', '她', '翻译', '的', '一', '份', '文件', '出', '了', '问题', '，', '顾客', '很', '不', '满意', '。'], 'Once a document she translated had a problem, and the customer was very unhappy.', 'Suatu kali dokumen yang dia terjemahkan bermasalah, dan pelanggannya sangat tidak puas.') },
+    { sentence: say(['那', '天', '晚上', '，', '她', '觉得', '自己', '失败', '了', '，', '甚至', '想', '放弃', '这', '份', '工作', '。'], 'That night she felt she had failed and even thought of giving up the job.', 'Malam itu dia merasa gagal, bahkan ingin berhenti dari pekerjaan itu.') },
+    { sentence: say(['经理', '找', '她', '谈', '了', '谈', '，', '问', '她', '到底', '遇到', '了', '什么', '困难', '。'], 'The manager had a talk with her and asked what difficulties she was really facing.', 'Manajer mengajaknya bicara dan bertanya kesulitan apa sebenarnya yang dia hadapi.') },
+    { sentence: say(['经理', '说', '，', '问题', '不', '是', '你', '做', '得', '不', '好', '，', '而', '是', '你', '太', '累', '了', '。'], 'The manager said the problem wasn\'t that she did badly, but that she was too tired.', 'Manajer bilang masalahnya bukan kerjanya buruk, tapi dia terlalu lelah.') },
+    { sentence: say(['他', '让', '丽娜', '考试', '的', '时候', '少', '来', '几', '天', '，', '千万', '别', '累', '坏', '了', '。'], 'He told Rina to come in fewer days during exams and on no account wear herself out.', 'Dia menyuruh Rina lebih jarang masuk selama ujian dan jangan sampai kelelahan.') },
+    { sentence: say(['丽娜', '听', '了', '很', '高兴', '，', '她', '决定', '积极', '面对', '困难', '，', '不断', '努力', '。'], 'Rina was glad to hear it, and she decided to face her difficulties positively and keep working hard.', 'Rina senang mendengarnya dan memutuskan menghadapi kesulitan dengan positif dan terus berusaha.') },
+    { sentence: say(['她', '明白', '了', '，', '即使', '遇到', '失败', '，', '也', '不', '能', '失去', '信心', '。'], 'She understood that even when you fail, you must not lose confidence.', 'Dia mengerti bahwa meski gagal, tidak boleh kehilangan kepercayaan diri.') },
+  ],
+};
+
+/** U33_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U33_TALK: Passage = {
+  title: { en: 'Don\'t give up', id: 'Jangan menyerah' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '你', '看', '起来', '很', '累', '，', '究竟', '怎么', '了', '？'], 'Rina, you look exhausted. What on earth is wrong?', 'Rina, kamu kelihatan sangat lelah. Sebenarnya ada apa?') },
+    { speaker: Character.Rina, sentence: say(['我', '实在', '受不了', '了', '，', '工作', '和', '学习', '都', '太', '多', '了', '。'], 'I really can\'t take it any more. Too much work and too much study.', 'Aku benar-benar tidak tahan lagi. Pekerjaan dan belajar terlalu banyak.') },
+    { speaker: Character.Li, sentence: say(['你', '不', '是', '很', '喜欢', '这', '份', '工作', '吗', '？'], 'Don\'t you like this job a lot?', 'Bukannya kamu sangat suka pekerjaan ini?') },
+    { speaker: Character.Rina, sentence: say(['喜欢', '是', '喜欢', '，', '可是', '我', '怕', '自己', '做', '不', '好', '。'], 'I do like it, but I\'m afraid I can\'t do it well.', 'Suka sih suka, tapi aku takut tidak bisa melakukannya dengan baik.') },
+    { speaker: Character.Li, sentence: say(['无论', '多', '难', '，', '你', '都', '不要', '放弃', '。', '你', '已经', '进', '步', '了', '很', '多', '。'], 'However hard it is, don\'t give up. You\'ve already improved a lot.', 'Seberat apa pun, jangan menyerah. Kamu sudah banyak berkembang.') },
+    { speaker: Character.Rina, sentence: say(['谢谢', '你', '，', '听', '你', '这么', '说', '，', '我', '觉得', '好多', '了', '。'], 'Thank you. Hearing you say that, I feel much better.', 'Terima kasih. Mendengarmu bilang begitu, aku merasa jauh lebih baik.') },
+  ],
+};
 /**
  * HSK4_UNIT33 is HSK 4 unit 33: Rina's job at the company gets hard, she almost
  * gives up, and learns to keep going. It uses 2025 level 1–3 words, level-4 words
@@ -531,6 +560,45 @@ export const HSK4_UNIT33: Unit = {
         },
         { kind: K.Write, word: '无论', char: '论' },
         { kind: K.Match, words: ['到底', '究竟', '无论', '不论', '千万'] },
+      ],
+    },
+    {
+      id: 'hsk4-u33-text',
+      title: { en: 'Reading & writing: keep going', id: 'Membaca & menulis: terus berjuang' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U33_TEXT },
+        { kind: K.ReadPassage, passage: U33_TEXT, question: { prompt: say(['十', '一', '月', '丽娜', '为什么', '压力', '很', '大', '？'], 'Why was Rina under so much pressure in November?', 'Kenapa Rina sangat tertekan di bulan November?'), options: [say(['工作', '任务', '多', '，', '学校', '考试', '也', '多'], 'Lots of work tasks and lots of exams', 'Banyak tugas kantor dan banyak ujian'),
+          say(['她', '生病', '了'], 'She was ill', 'Dia sakit'),
+          say(['她', '要', '搬家'], 'She was moving', 'Dia pindah rumah'),
+          say(['她', '的', '手机', '丢', '了'], 'She lost her phone', 'Ponselnya hilang')], answer: 0 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U33_TEXT, question: { prompt: say(['经理', '觉得', '问题', '是', '什么', '？'], 'What did the manager think the problem was?', 'Menurut manajer apa masalahnya?'), options: [say(['丽娜', '的', '中文', '不', '好'], 'Rina\'s Chinese isn\'t good', 'Bahasa Mandarin Rina kurang'),
+          say(['顾客', '太', '麻烦'], 'The customer was too difficult', 'Pelanggannya terlalu merepotkan'),
+          say(['丽娜', '太', '累', '了'], 'Rina was too tired', 'Rina terlalu lelah'),
+          say(['丽娜', '不', '认真'], 'Rina wasn\'t careful', 'Rina tidak sungguh-sungguh')], answer: 2 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U33_TEXT, question: { prompt: say(['最后', '丽娜', '决定', '怎么', '做', '？'], 'What did Rina decide in the end?', 'Apa keputusan Rina akhirnya?'), options: [say(['放弃', '这', '份', '工作'], 'Give up the job', 'Berhenti dari pekerjaan'),
+          say(['不', '参加', '考试'], 'Skip her exams', 'Tidak ikut ujian'),
+          say(['回', '雅加达'], 'Go back to Jakarta', 'Pulang ke Jakarta'),
+          say(['积极', '面对', '困难', '，', '不断', '努力'], 'Face difficulties positively and keep trying', 'Menghadapi kesulitan dengan positif dan terus berusaha')], answer: 3 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U33_TALK, question: { prompt: say(['丽娜', '为什么', '受不了', '了', '？'], 'Why can\'t Rina take it any more?', 'Kenapa Rina tidak tahan lagi?'), options: [say(['李明', '不', '帮', '她'], 'Li Ming won\'t help her', 'Li Ming tidak membantunya'),
+          say(['工作', '和', '学习', '都', '太', '多', '了'], 'Too much work and study', 'Pekerjaan dan belajar terlalu banyak'),
+          say(['她', '不', '喜欢', '这', '份', '工作'], 'She doesn\'t like the job', 'Dia tidak suka pekerjaannya'),
+          say(['天气', '太', '冷', '了'], 'It\'s too cold', 'Cuaca terlalu dingin')], answer: 1 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U33_TALK, question: { prompt: say(['李明', '对', '丽娜', '说', '了', '什么', '？'], 'What did Li Ming tell Rina?', 'Apa kata Li Ming kepada Rina?'), options: [say(['换', '一', '份', '工作', '吧'], 'Find another job', 'Ganti pekerjaan saja'),
+          say(['别', '去', '上课', '了'], 'Stop going to class', 'Jangan masuk kelas lagi'),
+          say(['回', '家', '休息', '一', '年'], 'Go home and rest a year', 'Pulang dan istirahat setahun'),
+          say(['无论', '多', '难', '都', '不要', '放弃'], 'However hard it is, don\'t give up', 'Seberat apa pun jangan menyerah')], answer: 3 }, part: { index: 2, of: 2 } },
+        { kind: K.Order, items: [say(['十', '一', '月', '丽娜', '的', '工作', '和', '考试', '都', '很', '多', '。'], 'In November Rina had lots of work and exams.', 'Di bulan November Rina punya banyak pekerjaan dan ujian.'),
+          say(['她', '翻译', '的', '文件', '出', '了', '问题', '。'], 'A document she translated had a problem.', 'Dokumen terjemahannya bermasalah.'),
+          say(['她', '觉得', '自己', '失败', '了', '，', '想', '放弃', '。'], 'She felt she had failed and wanted to give up.', 'Dia merasa gagal dan ingin menyerah.'),
+          say(['经理', '找', '她', '谈', '了', '谈', '。'], 'The manager had a talk with her.', 'Manajer mengajaknya bicara.'),
+          say(['她', '决定', '积极', '面对', '困难', '。'], 'She decided to face her difficulties positively.', 'Dia memutuskan menghadapi kesulitan dengan positif.')], hint: { en: 'Put Rina\'s hard month in order.', id: 'Urutkan bulan berat Rina.' } },
+        { kind: K.Compose, word: '即使', model: say(['即使', '明天', '下雨', '，', '我们', '也', '要', '去', '。'], 'Even if it rains tomorrow, we\'re still going.', 'Meski besok hujan, kita tetap pergi.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Write about a difficult time: what was hard, did you want to give up, and how did you get through it? Write at least 80 characters.', id: 'Tulis tentang masa sulit: apa yang berat, apakah kamu ingin menyerah, dan bagaimana kamu melewatinya? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['压力', '放弃', '即使'], checklist: [{ en: 'I said what was difficult and why.', id: 'Aku menyebutkan apa yang sulit dan kenapa.' }, { en: 'I said how I felt.', id: 'Aku menyebutkan perasaanku.' }, { en: 'I said what helped me keep going (即使……，也……).', id: 'Aku menyebutkan apa yang membantuku bertahan (即使……，也……).' }], model: [say(['刚', '来', '中国', '的', '时候', '，', '我', '的', '压力', '非常', '大', '。'], 'When I first came to China, I was under huge pressure.', 'Waktu baru datang ke Tiongkok, aku sangat tertekan.'),
+          say(['老师', '上课', '说', '得', '很', '快', '，', '我', '常常', '听', '不', '懂', '，', '考试', '也', '考', '得', '不', '好', '。'], 'The teachers spoke fast and I often didn\'t understand, and I did badly in exams.', 'Guru bicara cepat dan aku sering tidak mengerti, ujianku juga jelek.'),
+          say(['有', '一', '段', '时间', '，', '我', '甚至', '想', '放弃', '，', '回', '家', '去', '。'], 'For a while I even wanted to give up and go home.', 'Untuk beberapa waktu aku bahkan ingin menyerah dan pulang.'),
+          say(['妈妈', '在', '电话', '里', '对', '我', '说', '，', '即使', '很', '难', '，', '也', '要', '坚持', '下去', '。'], 'Mum told me on the phone that even if it\'s hard, I must keep going.', 'Ibu bilang di telepon, meski sulit, harus terus bertahan.'),
+          say(['后来', '我', '每', '天', '多', '听', '多', '说', '，', '慢', '慢', '就', '跟', '得', '上', '了', '。'], 'After that I listened and spoke more every day and gradually kept up.', 'Setelah itu aku setiap hari lebih banyak mendengar dan berbicara, perlahan aku bisa mengikuti.')] },
       ],
     },
     {

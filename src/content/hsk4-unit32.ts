@@ -1,7 +1,35 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U32_TEXT is the short text of the unit's reading & writing lesson. */
+const U32_TEXT: Passage = {
+  title: { en: 'People at Haitian', id: 'Orang-orang di Haitian' },
+  lines: [
+    { sentence: say(['在', '海天', '公司', '打工', '以后', '，', '丽娜', '认识', '了', '各种', '同事', '。'], 'After starting at Haitian, Rina got to know all kinds of colleagues.', 'Setelah bekerja di Haitian, Rina mengenal berbagai macam rekan.') },
+    { sentence: say(['小', '张', '是', '一', '个', '很', '幽默', '的', '小伙子', '，', '大家', '跟', '他', '在', '一起', '总是', '很', '开心', '。'], 'Xiao Zhang is a funny young man; everyone is always happy around him.', 'Xiao Zhang pemuda yang lucu; semua orang selalu senang bersamanya.') },
+    { sentence: say(['小', '王', '是', '一', '个', '活泼', '的', '姑娘', '，', '每', '天', '早上', '都', '跟', '大家', '打招呼', '。'], 'Xiao Wang is a lively young woman who greets everyone every morning.', 'Xiao Wang gadis yang ceria, setiap pagi menyapa semua orang.') },
+    { sentence: say(['还', '有', '一', '位', '同事', '比较', '害羞', '，', '不', '太', '说话', '，', '可是', '做', '事', '非常', '认真', '。'], 'Another colleague is rather shy and doesn\'t talk much, but works very carefully.', 'Ada juga rekan yang agak pemalu dan jarang bicara, tapi bekerja sangat teliti.') },
+    { sentence: say(['丽娜', '第', '一', '天', '上班', '的', '时候', '，', '大家', '对', '她', '的', '印象', '就', '很', '好', '。'], 'From her first day, everyone had a very good impression of Rina.', 'Sejak hari pertama, semua orang punya kesan yang sangat baik tentang Rina.') },
+    { sentence: say(['她', '对', '任何', '人', '都', '很', '友好', '，', '有', '问题', '也', '会', '好好', '问', '。'], 'She is friendly to everyone and asks properly when she has a question.', 'Dia ramah kepada siapa pun dan bertanya dengan baik kalau ada masalah.') },
+    { sentence: say(['有', '一', '次', '，', '小', '张', '把', '她', '的', '文件', '放', '错', '了', '地方', '，', '她', '有点儿', '不满', '。'], 'Once Xiao Zhang put her file in the wrong place, and she was a bit annoyed.', 'Suatu kali Xiao Zhang menaruh berkasnya di tempat yang salah, dan dia agak kesal.') },
+    { sentence: say(['可是', '她', '想', '，', '工作', '是', '工作', '，', '朋友', '是', '朋友', '，', '就', '没有', '生气', '。'], 'But she thought: work is work and friends are friends, so she didn\'t get angry.', 'Tapi dia berpikir, kerja ya kerja, teman ya teman, jadi dia tidak marah.') },
+    { sentence: say(['后来', '小', '张', '跟', '她', '说', '了', '对不起', '，', '两', '个', '人', '成为', '了', '好', '朋友', '。'], 'Later Xiao Zhang said sorry to her, and the two became good friends.', 'Kemudian Xiao Zhang meminta maaf, dan mereka menjadi teman baik.') },
+  ],
+};
+
+/** U32_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U32_TALK: Passage = {
+  title: { en: 'A little annoyance', id: 'Hal kecil yang menjengkelkan' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '你', '今天', '怎么', '不', '太', '高兴', '？', '有', '什么', '烦恼', '吗', '？'], 'Rina, why do you look unhappy today? Is something bothering you?', 'Rina, kenapa hari ini kelihatan kurang senang? Ada yang mengganggu?') },
+    { speaker: Character.Rina, sentence: say(['同事', '把', '我', '的', '文件', '放', '错', '了', '，', '我', '找', '了', '一', '个', '上午', '。'], 'A colleague put my file in the wrong place, and I spent the whole morning looking for it.', 'Rekan kerja salah menaruh berkasku, aku mencarinya sepagian.') },
+    { speaker: Character.Li, sentence: say(['真', '让', '人', '烦', '！', '你', '跟', '他', '说', '了', '吗', '？'], 'How annoying! Did you tell him?', 'Menyebalkan! Sudah bilang ke dia?') },
+    { speaker: Character.Rina, sentence: say(['说', '了', '，', '他', '不', '是', '故意', '的', '，', '还', '跟', '我', '说', '了', '对不起', '。'], 'Yes. He didn\'t mean it, and he said sorry to me.', 'Sudah. Dia tidak sengaja, dan sudah minta maaf.') },
+    { speaker: Character.Li, sentence: say(['那', '就', '好', '。', '工作', '是', '工作', '，', '朋友', '是', '朋友', '。'], 'That\'s good then. Work is work, and friends are friends.', 'Baguslah. Kerja ya kerja, teman ya teman.') },
+    { speaker: Character.Rina, sentence: say(['对', '，', '我', '现在', '已经', '不', '生气', '了', '。'], 'Right. I\'m not angry any more.', 'Betul. Sekarang aku sudah tidak marah.') },
+  ],
+};
 /**
  * HSK4_UNIT32 is about Rina's colleagues: everyone has a different
  * personality, she greets people, makes a good impression and learns that
@@ -563,6 +591,45 @@ export const HSK4_UNIT32: Unit = {
         },
         { kind: K.Write, word: '烦', char: '烦' },
         { kind: K.Match, words: ['不满', '讨厌', '烦', '烦恼'] },
+      ],
+    },
+    {
+      id: 'hsk4-u32-text',
+      title: { en: 'Reading & writing: my colleagues', id: 'Membaca & menulis: rekan-rekanku' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U32_TEXT },
+        { kind: K.ReadPassage, passage: U32_TEXT, question: { prompt: say(['小', '张', '这个', '人', '怎么样', '？'], 'What is Xiao Zhang like?', 'Xiao Zhang orangnya bagaimana?'), options: [say(['很', '幽默'], 'Very funny', 'Sangat lucu'),
+          say(['很', '害羞'], 'Very shy', 'Sangat pemalu'),
+          say(['不', '太', '说话'], 'Doesn\'t talk much', 'Jarang bicara'),
+          say(['让', '人', '讨厌'], 'Annoying', 'Menyebalkan')], answer: 0 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U32_TEXT, question: { prompt: say(['同事', '们', '对', '丽娜', '的', '印象', '怎么样', '？'], 'What impression do her colleagues have of Rina?', 'Bagaimana kesan rekan-rekan tentang Rina?'), options: [say(['很', '害羞'], 'Very shy', 'Sangat pemalu'),
+          say(['印象', '很', '好'], 'A very good impression', 'Kesannya sangat baik'),
+          say(['不', '太', '友好'], 'Not very friendly', 'Kurang ramah'),
+          say(['常常', '迟到'], 'Often late', 'Sering terlambat')], answer: 1 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U32_TEXT, question: { prompt: say(['小', '张', '把', '文件', '放', '错', '了', '以后', '，', '丽娜', '怎么', '做', '？'], 'What did Rina do after Xiao Zhang misplaced her file?', 'Apa yang Rina lakukan setelah Xiao Zhang salah menaruh berkasnya?'), options: [say(['对', '他', '大', '声', '喊'], 'Shouted at him', 'Membentaknya'),
+          say(['告诉', '了', '经理'], 'Told the manager', 'Melapor ke manajer'),
+          say(['不', '跟', '他', '说话', '了'], 'Stopped talking to him', 'Tidak mau bicara dengannya'),
+          say(['没有', '生气'], 'Didn\'t get angry', 'Tidak marah')], answer: 3 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U32_TALK, question: { prompt: say(['丽娜', '为什么', '不', '太', '高兴', '？'], 'Why was Rina unhappy?', 'Kenapa Rina kurang senang?'), options: [say(['同事', '把', '她', '的', '文件', '放', '错', '了'], 'A colleague misplaced her file', 'Rekan salah menaruh berkasnya'),
+          say(['经理', '让', '她', '加班'], 'The manager made her work late', 'Manajer menyuruhnya lembur'),
+          say(['她', '生病', '了'], 'She was ill', 'Dia sakit'),
+          say(['李明', '迟到', '了'], 'Li Ming was late', 'Li Ming terlambat')], answer: 0 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U32_TALK, question: { prompt: say(['丽娜', '现在', '怎么样', '？'], 'How is Rina now?', 'Bagaimana Rina sekarang?'), options: [say(['还', '很', '生气'], 'Still angry', 'Masih marah'),
+          say(['不', '想', '上班', '了'], 'Doesn\'t want to go to work', 'Tidak mau masuk kerja'),
+          say(['已经', '不', '生气', '了'], 'No longer angry', 'Sudah tidak marah'),
+          say(['要', '换', '工作'], 'Wants to change jobs', 'Ingin ganti pekerjaan')], answer: 2 }, part: { index: 2, of: 2 } },
+        { kind: K.Insert, lines: [say(['丽娜', '认识', '了', '各种', '同事', '。'], 'Rina got to know all kinds of colleagues.', 'Rina mengenal berbagai macam rekan.'),
+          say(['小', '张', '很', '幽默', '，', '小', '王', '很', '活泼', '。'], 'Xiao Zhang is funny and Xiao Wang is lively.', 'Xiao Zhang lucu dan Xiao Wang ceria.'),
+          say(['她', '对', '任何', '人', '都', '很', '友好', '。'], 'She is friendly to everyone.', 'Dia ramah kepada siapa pun.'),
+          say(['有', '一', '次', '，', '小', '张', '把', '她', '的', '文件', '放', '错', '了', '地方', '。'], 'Once Xiao Zhang put her file in the wrong place.', 'Suatu kali Xiao Zhang salah menaruh berkasnya.'),
+          say(['她', '想', '，', '工作', '是', '工作', '，', '朋友', '是', '朋友', '，', '就', '没有', '生气', '。'], 'She thought: work is work, friends are friends, and didn\'t get angry.', 'Dia berpikir, kerja ya kerja, teman ya teman, dan tidak marah.')], removed: [1, 3], extra: [say(['公司', '周围', '有', '很', '多', '饭馆', '。'], 'There are many restaurants around the company.', 'Di sekitar kantor ada banyak restoran.')] },
+        { kind: K.Compose, word: '印象', model: say(['我', '对', '北京', '的', '印象', '非常', '好', '。'], 'My impression of Beijing is very good.', 'Kesanku tentang Beijing sangat baik.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Describe two people you know (classmates, colleagues or friends): what are they like, and what impression did they first make on you? Write at least 80 characters.', id: 'Gambarkan dua orang yang kamu kenal (teman sekelas, rekan, atau teman): seperti apa mereka, dan kesan pertama apa yang mereka tinggalkan? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['印象', '友好', '幽默'], checklist: [{ en: 'I described two people\'s personalities.', id: 'Aku menggambarkan sifat dua orang.' }, { en: 'I said my first impression of them.', id: 'Aku menyebutkan kesan pertamaku.' }, { en: 'I gave an example of what they do.', id: 'Aku memberi contoh apa yang mereka lakukan.' }], model: [say(['我们', '班', '有', '两', '个', '同学', '，', '我', '对', '他们', '的', '印象', '特别', '好', '。'], 'There are two classmates in my class I have a particularly good impression of.', 'Ada dua teman sekelas yang sangat berkesan bagiku.'),
+          say(['一', '个', '是', '从', '美', '国', '来', '的', '小伙子', '，', '他', '非常', '幽默', '，', '上课', '的', '时候', '常常', '让', '大家', '笑', '。'], 'One is a young man from America; he\'s very funny and often makes everyone laugh in class.', 'Satu pemuda dari Amerika; dia sangat lucu dan sering membuat semua tertawa di kelas.'),
+          say(['另', '一', '个', '是', '一', '个', '日', '本', '姑娘', '，', '她', '有点儿', '害羞', '，', '可是', '对', '人', '很', '友好', '。'], 'The other is a Japanese young woman; she\'s a bit shy but very friendly.', 'Satu lagi gadis Jepang; dia agak pemalu tapi sangat ramah.'),
+          say(['第', '一', '次', '见面', '的', '时候', '，', '她', '就', '帮', '我', '找', '到', '了', '教室', '。'], 'The first time we met, she helped me find the classroom.', 'Waktu pertama bertemu, dia langsung membantuku menemukan ruang kelas.'),
+          say(['现在', '我们', '三', '个', '人', '是', '很', '好', '的', '朋友', '。'], 'Now the three of us are good friends.', 'Sekarang kami bertiga berteman baik.')] },
       ],
     },
     {

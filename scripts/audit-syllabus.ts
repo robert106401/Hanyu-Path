@@ -15,7 +15,9 @@ const { levels } = JSON.parse(readFileSync('data/hsk-levels-2025.json', 'utf8'))
 // that the HSK 3/4 unit plans make units teach; they count towards coverage of their level.
 const plannedSenses = new Map<string, number>();
 for (const lv of [3, 4]) {
-  const plan = JSON.parse(readFileSync(`data/hsk${lv}-units-2025.json`, 'utf8')) as { senses?: Record<string, string[]> };
+  const plan = JSON.parse(readFileSync(`data/hsk${lv}-units-2025.json`, 'utf8')) as {
+    senses?: Record<string, string[]>;
+  };
   for (const id of Object.values(plan.senses ?? {}).flat()) plannedSenses.set(id, lv);
 }
 
@@ -57,7 +59,8 @@ const say = (s: string) => out.push(s);
 // 1. who teaches what
 const taughtBy = new Map<string, string[]>();
 for (const u of COURSE)
-  for (const l of u.lessons) for (const w of l.teaches) taughtBy.set(w, [...(taughtBy.get(w) ?? []), `${u.id}/${l.id}`]);
+  for (const l of u.lessons)
+    for (const w of l.teaches) taughtBy.set(w, [...(taughtBy.get(w) ?? []), `${u.id}/${l.id}`]);
 say('## Taught in more than one place');
 for (const [w, at] of taughtBy) if (at.length > 1) say(`- ${w}: ${at.join(', ')}`);
 
@@ -144,7 +147,9 @@ say('(level 1: 28–48 are phrase and sentence types often taught without their 
 for (const lv of courseLevels) {
   const points = [...grammarLevel].filter(([, l]) => l === lv).map(([n]) => n);
   const missing = points.filter((n) => !carded.has(n));
-  say(`- HSK ${lv} (${points[0]}–${points.at(-1)}): ${missing.length} of ${points.length} uncarded: ${missing.join(' ')}`);
+  say(
+    `- HSK ${lv} (${points[0]}–${points.at(-1)}): ${missing.length} of ${points.length} uncarded: ${missing.join(' ')}`,
+  );
 }
 say('## Grammar points carded above unit level');
 for (const u of COURSE)
@@ -163,7 +168,10 @@ for (const u of COURSE) {
       for (const t of tokenLists(ex)) {
         const bare把 = t.some(
           (tok, k) =>
-            tok === '把' && t[k + 3] === '了' && /^[。！？，]$/.test(String(t[k + 4] ?? '。')) && String(t[k + 2]).length === 1,
+            tok === '把' &&
+            t[k + 3] === '了' &&
+            /^[。！？，]$/.test(String(t[k + 4] ?? '。')) &&
+            String(t[k + 2]).length === 1,
         );
         if (t.includes('了_liao') || bare把) say(`- ${u.id} ${l.id} #${i}: ${t.join('')}`);
       }
@@ -190,19 +198,13 @@ const ABOVE_4: [string, RegExp][] = [
   ['573/575 别说……都、更不用说', /别说[^话]|更不用说/],
   ['547 罢了、而已', /罢了|而已/],
 ];
-// A shape counts only above the unit's own level (五级 340–409, 六级 410–459, 七–九级 460+).
-const pointLevel = (point: string) => {
-  const n = Number(/^\d+/.exec(point)?.[0]);
-  return n >= 460 ? 7 : n >= 410 ? 6 : 5;
-};
-say('## Level-5+ grammar shapes above unit level');
-for (const u of COURSE)
+say('## Level-5+ grammar shapes in HSK 1–4 units');
+for (const u of COURSE.filter((unit) => unit.level <= 4))
   for (const l of u.lessons)
     l.exercises.forEach((ex, i) => {
       for (const t of tokenLists(ex)) {
         const text = t.join('').replace(/_[a-z0-9]+/g, '');
-        for (const [point, re] of ABOVE_4)
-          if (pointLevel(point) > u.level && re.test(text)) say(`- ${u.id} ${l.id} #${i} (${point}): ${text}`);
+        for (const [point, re] of ABOVE_4) if (re.test(text)) say(`- ${u.id} ${l.id} #${i} (${point}): ${text}`);
       }
     });
 

@@ -1,0 +1,245 @@
+unit 6 17
+title From south to north | Dari selatan ke utara
+scene Rina writes a popular-science piece on how China's regions differ | Rina menulis artikel sains populer tentang perbedaan wilayah-wilayah Tiongkok
+emblem 地形
+doc HSK6_UNIT17 is unit 17 of HSK 6: for her column Rina explains how China's terrain, climate
+doc and population change from east to west and south to north, and plans a trip to the western
+doc plateau with Li Ming. Uses 2025 levels 1–5 plus this unit's level-6 words only.
+doc Grammar: 〔六级 410〕 prefixes 超—, 多—, 反—, 无—, 亚—, 准—; the examples use only prefix
+doc words whose parts are syllabus words (无人岛, 多山, 准大学生). All text is original.
+
+const REGIONS | is Rina's popular-science piece on China's regions, the unit's main reading text.
+ptitle China from east to west | Tiongkok dari timur ke barat
+= 中国很大，从南到北，从东到西，地形和气候都相差很大。 | China is huge: from south to north and east to west, terrain and climate differ greatly. | Tiongkok sangat luas; dari selatan ke utara dan dari timur ke barat, bentuk muka bumi dan iklimnya sangat berbeda.
+= 人们常常按方位把中国划分为东部，中部和西部三个地域。 | People often divide China by direction into three regions, the east, the centre and the west. | Orang sering membagi Tiongkok menurut arah menjadi tiga wilayah, timur, tengah, dan barat.
+= 西部大多是高原和山，海拔很高，很多地方常年都很冷。 | The west is mostly plateau and mountains, very high above sea level, and many places are cold all year round. | Wilayah barat sebagian besar dataran tinggi dan pegunungan, sangat tinggi di atas permukaan laut, dan banyak tempat dingin sepanjang tahun.
+= 那里有广阔的草原，住的人不多，村庄也很分散。 | There are vast grasslands there, few people live there and villages are scattered. | Di sana ada padang rumput yang luas, penduduknya sedikit, dan desa-desanya tersebar.
+= 东部的地形比较低，沿海一带城镇密集，住的人也特别多。 | The east lies lower, towns are packed together along the coast, and the population is especially large. | Wilayah timur lebih rendah, kota-kota di sepanjang pesisir sangat padat, dan penduduknya sangat banyak.
+= 上海这样的大都市就在海岸边。 | Big cities like Shanghai stand right on the coast. | Kota besar seperti Shanghai terletak tepat di pesisir.
+= 中国的海域里有很多岛，大的岛上有城市，很多小岛却是无人岛。 | China's seas hold many islands; the big ones have cities, while many small ones are uninhabited. | Di perairan Tiongkok ada banyak pulau; pulau besar punya kota, tetapi banyak pulau kecil tak berpenghuni.
+= 长江从西部的高原出发，向东延伸六千多公里，一直流到海边。 | The Yangtze starts on the western plateau and stretches east for over six thousand kilometres all the way to the sea. | Sungai Yangtze berawal di dataran tinggi barat dan membentang ke timur lebih dari enam ribu kilometer hingga ke laut.
+= 南方和北方也很不一样，南方雨水多，北方比较干。 | The south and north are very different too: the south has a lot of rain and the north is drier. | Selatan dan utara juga sangat berbeda; selatan banyak hujan, utara lebih kering.
+= 南方很多山坡上种着茶树，北方的冬天常常下大雪。 | Many hillsides in the south are planted with tea, while northern winters often bring heavy snow. | Banyak lereng bukit di selatan ditanami teh, sedangkan musim dingin di utara sering turun salju lebat.
+= 研究地质的人说，很久以前，西部的一些高原曾经是海。 | People who study geology say that long ago some of the western plateaus were once sea. | Orang yang meneliti geologi berkata bahwa dahulu kala beberapa dataran tinggi di barat pernah menjadi laut.
+= 了解这些不同，我们就能更好地理解各地人们的生活。 | Once we understand these differences, we can better understand how people live in each place. | Dengan memahami perbedaan ini, kita bisa lebih memahami kehidupan orang di tiap daerah.
+
+const PLATEAU | is Rina and Li Ming planning a trip to the western plateau, the unit's listening dialogue.
+ptitle A trip to the plateau | Perjalanan ke dataran tinggi
+= Li: 这个暑假，你真的要去西部的高原吗？ | Are you really going to the western plateau this summer? | Liburan musim panas ini kamu benar-benar mau ke dataran tinggi barat?
+= Rina: 对，我想写一篇关于高原生活的文章。 | Yes, I want to write a piece about life on the plateau. | Ya, aku ingin menulis artikel tentang kehidupan di dataran tinggi.
+= Li: 那里海拔四千多米，你要小心身体。 | It's over four thousand metres up there. Take care of your health. | Di sana ketinggiannya lebih dari empat ribu meter. Jaga kesehatanmu.
+= Rina: 我知道，所以我打算先在海拔低一点儿的城镇住几天。 | I know, so I plan to stay a few days in a lower town first. | Aku tahu, jadi aku berencana tinggal beberapa hari dulu di kota yang lebih rendah.
+= Li: 这个办法好。夏天那里也很冷，要多带衣服。 | Good idea. It's cold there even in summer, so pack plenty of clothes. | Ide bagus. Di sana dingin bahkan di musim panas, jadi bawa banyak pakaian.
+= Rina: 我还想去草原上看看，听说那里非常广阔。 | I also want to see the grasslands. I hear they're vast. | Aku juga ingin melihat padang rumput. Katanya sangat luas.
+= Li: 是啊，草原上的村庄很分散，有时候开车一个小时都看不到人。 | Yes, villages there are so scattered that sometimes you drive an hour without seeing anyone. | Ya, desa di padang rumput sangat tersebar, kadang menyetir satu jam pun tidak bertemu orang.
+= Rina: 太好了，这正是我想写的。 | Great, that's exactly what I want to write about. | Bagus, itu persis yang ingin kutulis.
+= Li: 回来以后，记得给我看你的文章。 | When you're back, remember to show me your piece. | Setelah pulang, jangan lupa tunjukkan artikelmu padaku.
+
+const EASTWEST | is the short story learners retell aloud.
+ptitle East and west | Timur dan barat
+= 中国的西部大多是高原，海拔很高。 | China's west is mostly high plateau. | Wilayah barat Tiongkok sebagian besar dataran tinggi.
+= 那里有广阔的草原，村庄很分散。 | It has vast grasslands, and the villages are scattered. | Di sana ada padang rumput luas, dan desanya tersebar.
+= 东部的地形比较低，沿海一带城镇密集。 | The east lies lower, and towns are packed along the coast. | Wilayah timur lebih rendah, dan kota-kota padat di sepanjang pesisir.
+= 南方雨水多，北方比较干。 | The south gets a lot of rain and the north is drier. | Selatan banyak hujan, utara lebih kering.
+= 各地的地形不同，人们的生活也不同。 | Each place has different terrain, and people live differently too. | Bentuk muka bumi tiap daerah berbeda, kehidupan orangnya pun berbeda.
+
+lesson Regions of China: the lie of the land | Wilayah Tiongkok: bentuk daratan
+teach 地形 高原 草原 海拔 坡 广阔 地质 常年 岛
+new 地形 | 这个地方的地形很复杂，有山也有河。 | The terrain here is complex, with both mountains and rivers. | Bentuk muka bumi di sini rumit, ada gunung dan ada sungai.
+new 高原 | 高原上的空气比较少，走快了会很累。 | The air is thin on the plateau, and walking fast tires you out. | Udara di dataran tinggi tipis, berjalan cepat membuatmu sangat lelah.
+new 草原 | 夏天的草原非常美。 | The grasslands are beautiful in summer. | Padang rumput sangat indah di musim panas.
+mean 草原 | 草原 高原 地形
+new 海拔 | 这座山的海拔是三千多米。 | This mountain is over three thousand metres above sea level. | Gunung ini tingginya lebih dari tiga ribu meter di atas permukaan laut.
++ 海拔很高 | very high above sea level | sangat tinggi di atas permukaan laut
+listen 海拔 | 海拔 孩子 害怕
+new 坡 | 这条路的坡很大，骑车上去很难。 | The road is steep; it's hard to cycle up. | Jalan ini sangat menanjak, sulit mendaki dengan sepeda.
++ 山坡 | hillside | lereng bukit
+new 广阔 | 从山上往下看，草原非常广阔。 | Looking down from the mountain, the grassland is vast. | Dilihat dari atas gunung, daratan terbentang sangat luas.
+new 地质 | 他的工作是研究这里的地质。 | His job is studying the geology here. | Pekerjaannya meneliti geologi di sini.
+listen 地质 | 地质 地址 知识
+new 常年 | 山上常年有雪。 | There is snow on the mountain all year round. | Di gunung itu ada salju sepanjang tahun.
+new 岛 | 这个岛很小，走一个小时就能走完。 | The island is small; you can walk round it in an hour. | Pulau ini kecil, bisa dikelilingi dengan berjalan satu jam.
+mean 常年 | 常年 广阔 地质
+colloc 海拔 高 | 广阔 草原 | 山 坡 | 研究 地质
+build 高原上常年很冷。 | It's cold on the plateau all year round. | Di dataran tinggi dingin sepanjang tahun. | 草原 岛
+build 这里的地形比较复杂。 | The terrain here is fairly complex. | Bentuk muka bumi di sini cukup rumit. | 海拔 坡
+respond Li | 那个地方海拔高吗？ | Is that place high above sea level? | Apakah tempat itu tinggi di atas permukaan laut?
+* 很高，有四千多米。 | Very high, over four thousand metres. | Sangat tinggi, lebih dari empat ribu meter.
+- 很好吃，我还想去。 | Delicious, I want to go again. | Enak sekali, aku ingin ke sana lagi.
+- 他昨天来过_guo。 | He came yesterday. | Dia datang kemarin.
+match 地形 高原 岛 坡
+
+lesson Regions of China: dividing the map | Wilayah Tiongkok: membagi peta
+teach 方位 划分 地域 大致 一带 相差 延伸 两极 北极
+new 方位 | 在山里一定要知道方位。 | In the mountains you must know which way you are facing. | Di pegunungan kamu harus tahu arah.
+new 划分 | 老师把学生划分为三个小组。 | The teacher divided the students into three groups. | Guru membagi siswa menjadi tiga kelompok.
++ 划分为 | divide into | membagi menjadi
+new 地域 | 中国地域很大，各地吃的东西都不一样。 | China covers a vast area, and food differs from place to place. | Wilayah Tiongkok sangat luas, dan makanan tiap daerah berbeda.
+listen 地域 | 地域 地图 地铁
+new 大致 | 两个城市的天气大致一样。 | The weather in the two cities is roughly the same. | Cuaca di dua kota itu kurang lebih sama.
+new 一带 | 这一带有很多饭馆。 | There are lots of restaurants around here. | Di sekitar sini banyak restoran.
+mean 一带 | 一带 方位 大致
+new 相差 | 南方和北方的温度相差十几摄氏度。 | Temperatures in the south and north differ by over ten degrees. | Suhu di selatan dan utara berselisih lebih dari sepuluh derajat.
+new 延伸 | 这条路一直延伸到海边。 | The road stretches all the way to the sea. | Jalan ini membentang sampai ke tepi laut.
+listen 延伸 | 延伸 严重 研究
+new 两极 | 地球的两极常年都很冷。 | The Earth's two poles are cold all year round. | Kedua kutub Bumi dingin sepanjang tahun.
+new 北极 | 北极的冬天几乎看不到太阳。 | In winter at the North Pole you hardly see the sun. | Di Kutub Utara pada musim dingin hampir tidak terlihat matahari.
+contrast 大致 大概 | 大致 means "roughly, in general outline", and is more formal: 大致一样, 大致可以分为. 大概 is more everyday and often means "probably": 他大概不来了. | 大致 berarti "kurang lebih, secara garis besar" dan lebih formal: 大致一样, 大致可以分为. 大概 lebih sehari-hari dan sering berarti "mungkin": 他大概不来了.
+> 这篇文章的意思我大致明白了。 | I roughly understand what this article says. | Aku kurang lebih mengerti maksud artikel ini.
+build 这条河一直延伸到海边。 | The river stretches all the way to the sea. | Sungai ini membentang sampai ke laut. | 两极 方位
+build 两个地方的气候相差很大。 | The two places' climates differ greatly. | Iklim dua tempat itu sangat berbeda. | 一带 北极
+respond Wang | 这一带你熟悉吗？ | Do you know this area well? | Apakah kamu mengenal daerah sekitar sini?
+- 熟悉，我昨天喝了咖啡。 | Yes, I drank coffee yesterday. | Kenal, kemarin aku minum kopi.
+- 不熟悉，我不喜欢唱歌。 | No, I don't like singing. | Tidak, aku tidak suka menyanyi.
+* 很熟悉，我在这儿住了五年。 | Very well, I've lived here for five years. | Sangat kenal, aku tinggal di sini lima tahun.
+match 方位 划分 相差 北极
+
+lesson Regions of China: towns and people | Wilayah Tiongkok: kota dan penduduk
+teach 城镇 村庄 都市 镇 州 密 密度 密集 分散
+new 城镇 | 这几年，很多农村变成了城镇。 | In recent years many villages have become towns. | Beberapa tahun ini banyak desa berubah menjadi kota kecil.
+new 村庄 | 山下有一个小村庄。 | There's a small village at the foot of the mountain. | Di kaki gunung ada sebuah desa kecil.
+new 都市 | 上海是一个国际大都市。 | Shanghai is an international metropolis. | Shanghai adalah kota besar internasional.
+mean 都市 | 都市 村庄 城镇
+new 镇 | 他出生在一个小镇上。 | He was born in a small town. | Dia lahir di sebuah kota kecil.
+listen 镇 | 镇 真 站
+new 州 | 美国一共有五十个州。 | The United States has fifty states. | Amerika Serikat punya lima puluh negara bagian.
+new 密 | 这里的树很密，阳光都照不进来。 | The trees here are so dense that sunlight can't get in. | Pohon di sini sangat rapat sampai sinar matahari tidak bisa masuk.
+new 密度 | 大城市里住的人很多，密度很高。 | Lots of people live in big cities, so density is high. | Banyak orang tinggal di kota besar, jadi kepadatannya tinggi.
++ 密度很高 | high density | kepadatan tinggi
+new 密集 | 东部的城市很密集。 | Cities are densely packed in the east. | Kota-kota di timur sangat padat.
+listen 密集 | 密集 习惯 一起
+new 分散 | 这个地方的村庄很分散。 | The villages here are widely scattered. | Desa-desa di sini sangat tersebar.
+contrast 密集 分散 | 密集 means many things packed close together: 城市密集. 分散 is the opposite: spread out far apart: 村庄分散. | 密集 berarti banyak hal berdekatan dan padat: 城市密集. 分散 sebaliknya: tersebar berjauhan: 村庄分散.
+> 草原上的村庄都很分散。 | Villages on the grasslands are all spread out. | Desa-desa di padang rumput semuanya tersebar.
+build 这个都市的密度很高。 | This metropolis has a very high density. | Kepadatan kota besar ini sangat tinggi. | 分散 州
+build 他小时候住在一个小村庄里。 | As a child he lived in a small village. | Waktu kecil dia tinggal di sebuah desa kecil. | 都市 密
+respond Friend | 你老家在大城市吗？ | Is your hometown a big city? | Apakah kampung halamanmu kota besar?
+* 不是，是南方的一个小镇。 | No, it's a small town in the south. | Bukan, sebuah kota kecil di selatan.
+- 是，我今天很忙。 | Yes, I'm busy today. | Ya, hari ini aku sibuk.
+- 不是，我喜欢吃面条。 | No, I like noodles. | Bukan, aku suka mi.
+match 城镇 村庄 密度 分散
+
+lesson Regions of China: coasts and continents | Wilayah Tiongkok: pesisir dan benua
+teach 岸 海岸 沿海 海域 南极洲 北美洲 南美洲 大洋洲
+new 岸 | 船慢慢地离开了岸。 | The boat slowly left the shore. | Kapal perlahan meninggalkan tepi.
++ 河岸 | riverbank | tepi sungai
+new 海岸 | 我们在海岸边开了两个小时的车。 | We drove along the coast for two hours. | Kami menyetir menyusuri pesisir selama dua jam.
+new 沿海 | 沿海城市的经济发展得很快。 | Coastal cities' economies have grown fast. | Ekonomi kota-kota pesisir berkembang pesat.
++ 沿海城市 | coastal city | kota pesisir
+listen 沿海 | 沿海 演出 眼睛
+new 海域 | 这片海域里有很多鱼。 | There are lots of fish in these waters. | Di perairan ini ada banyak ikan.
+mean 海域 | 海域 海岸 岸
+new 南极洲 | 南极洲常年很冷，几乎没有人住。 | Antarctica is cold all year, and almost nobody lives there. | Antartika dingin sepanjang tahun dan hampir tidak ada yang tinggal di sana.
+new 北美洲 | 他要去北美洲读书。 | He is going to study in North America. | Dia akan kuliah di Amerika Utara.
+new 南美洲 | 南美洲有很多高山和森林。 | South America has many high mountains and forests. | Amerika Selatan punya banyak gunung tinggi dan hutan.
+listen 南美洲 | 南美洲 北美洲 南极洲
+new 大洋洲 | 从雅加达坐飞机去大洋洲不太远。 | Flying from Jakarta to Oceania isn't very far. | Terbang dari Jakarta ke Oseania tidak terlalu jauh.
+contrast 海岸 沿海 | 海岸 is the coast itself, the land right at the sea's edge: 在海岸边走. 沿海 describes the whole area along the coast and often goes before a noun: 沿海城市, 沿海一带. | 海岸 adalah pesisir itu sendiri, daratan tepat di tepi laut: 在海岸边走. 沿海 menggambarkan seluruh daerah di sepanjang pantai dan sering di depan kata benda: 沿海城市, 沿海一带.
+> 很多人从农村来到沿海的城市工作。 | Many people come from the countryside to work in coastal cities. | Banyak orang datang dari desa untuk bekerja di kota pesisir.
+build 沿海的城市很密集。 | Coastal cities are densely packed. | Kota-kota pesisir sangat padat. | 岸 南极洲
+build 他们在海岸边走了很久。 | They walked by the coast for a long time. | Mereka berjalan menyusuri pesisir lama sekali. | 海域 沿海
+respond Rina | 你去过_guo南美洲吗？ | Have you been to South America? | Pernahkah kamu ke Amerika Selatan?
+- 去过_guo，我在那儿买了一本书，很便宜。 | Yes, I bought a cheap book there. | Pernah, aku membeli sebuah buku murah di sana.
+* 没有去过_guo，太远了。 | No, it's too far. | Belum pernah, terlalu jauh.
+- 没有，我在学习中文。 | No, I'm studying Chinese. | Belum, aku sedang belajar bahasa Mandarin.
+match 南极洲 北美洲 大洋洲 海域
+
+lesson Reading: China from east to west | Membaca: Tiongkok dari timur ke barat
+study REGIONS
+grammar 〔六级 410〕 Prefixes 超—, 多—, 反—, 无—, 亚—, 准— | 〔六级 410〕 Awalan 超—, 多—, 反—, 无—, 亚—, 准— | 超 / 多 / 反 / 无 / 亚 / 准 + 名词或形容词 → 新词
+rule Chinese builds many new words by putting a prefix in front: 超 "beyond, extremely" (超大), 多 "many, multi-" (多山 mountainous), 反 "anti-, counter-" (反作用 opposite effect), 无 "without, -less" (无人 unmanned, uninhabited), 亚 "sub-, second" (亚热带 subtropics), 准 "about to be, quasi-" (准大学生 a student about to start university). When you meet an unfamiliar word that starts with one of these, split off the prefix and guess the meaning from the rest. | Bahasa Mandarin membentuk banyak kata baru dengan awalan: 超 "melampaui, sangat" (超大), 多 "banyak, multi-" (多山 bergunung-gunung), 反 "anti-, berlawanan" (反作用 efek sebaliknya), 无 "tanpa, tak ber-" (无人 tak berpenghuni), 亚 "sub-, kedua" (亚热带 subtropis), 准 "calon, hampir" (准大学生 calon mahasiswa). Saat bertemu kata asing yang diawali salah satunya, pisahkan awalannya dan tebak artinya dari sisanya.
+> 很多小岛却是无人岛。 | Many small islands, however, are uninhabited. | Tetapi banyak pulau kecil tak berpenghuni.
+> 中国是一个多山的国家。 | China is a mountainous country. | Tiongkok adalah negara yang bergunung-gunung.
+> 这些准大学生下个月就要去上大学了。 | These soon-to-be university students start university next month. | Para calon mahasiswa ini bulan depan akan mulai kuliah.
+read REGIONS 1/4 | 人们常常按方位把中国划分为哪几个地域？ | Into which regions do people often divide China by direction? | Menjadi wilayah apa saja orang sering membagi Tiongkok menurut arah?
+* 东部，中部和西部 | East, centre and west | Timur, tengah, dan barat
+- 南方和北方 | South and north | Selatan dan utara
+- 高原和草原 | Plateau and grassland | Dataran tinggi dan padang rumput
+- 城市和农村 | Cities and countryside | Kota dan desa
+read REGIONS 2/4 | 西部有什么特点？ | What is the west like? | Bagaimana ciri wilayah barat?
+- 城镇很密集 | Towns are densely packed | Kota-kotanya sangat padat
+- 雨水很多 | It rains a lot | Banyak hujan
+* 海拔高，住的人不多 | High altitude, few people | Ketinggian tinggi, penduduknya sedikit
+- 有很多大都市 | It has many big cities | Banyak kota besar
+read REGIONS 3/4 | 长江从哪儿出发？ | Where does the Yangtze start? | Dari mana Sungai Yangtze berawal?
+- 东部的海边 | The eastern coast | Pesisir timur
+- 北方的草原 | The northern grasslands | Padang rumput di utara
+- 上海 | Shanghai | Shanghai
+* 西部的高原 | The western plateau | Dataran tinggi barat
+read REGIONS 4/4 | 根据文章，下面哪个是对的？ | According to the text, which is true? | Menurut teks itu, mana yang benar?
+- 北方比南方雨水多 | The north has more rain than the south | Utara lebih banyak hujan daripada selatan
+* 很多小岛上没有人住 | Nobody lives on many small islands | Banyak pulau kecil tidak berpenghuni
+- 西部的村庄很密集 | Villages in the west are packed together | Desa-desa di barat sangat padat
+- 上海在高原上 | Shanghai is on the plateau | Shanghai ada di dataran tinggi
+cloze
+> 西部的高原海拔很高，村庄也很分散。 | The western plateau is high, and its villages are scattered. | Dataran tinggi barat sangat tinggi, dan desa-desanya tersebar.
+> 东部沿海一带城镇密集，住的人也特别多。 | Along the east coast towns are densely packed, and the population is especially large. | Di sepanjang pesisir timur kota-kota sangat padat, dan penduduknya sangat banyak.
+gap 0 海拔 | 海拔 地质 方位 地域
+gap 0 分散 | 分散 密集 广阔 常年
+gap 1 沿海 | 沿海 海域 两极 草原
+gap 1 密集 | 密集 分散 大致 相差
+
+lesson Listening: a trip to the plateau | Mendengar: perjalanan ke dataran tinggi
+hear PLATEAU 1/3 | 丽娜为什么要去高原？ | Why is Rina going to the plateau? | Mengapa Rina pergi ke dataran tinggi?
+- 去看朋友 | To visit a friend | Untuk mengunjungi teman
+* 想写一篇关于高原生活的文章 | To write a piece about life on the plateau | Ingin menulis artikel tentang kehidupan di dataran tinggi
+- 去那里工作 | To work there | Untuk bekerja di sana
+- 去参加考试 | To sit an exam | Untuk ikut ujian
+hear PLATEAU 2/3 | 丽娜打算先做什么？ | What does Rina plan to do first? | Apa yang direncanakan Rina lebih dulu?
+- 直接去草原 | Go straight to the grasslands | Langsung ke padang rumput
+- 去海边玩 | Go to the seaside | Bermain ke pantai
+* 在海拔低一点儿的城镇住几天 | Stay a few days in a lower town | Tinggal beberapa hari di kota yang lebih rendah
+- 买很多衣服 | Buy lots of clothes | Membeli banyak pakaian
+hear PLATEAU 3/3 | 草原上的村庄怎么样？ | What are the villages on the grasslands like? | Bagaimana desa-desa di padang rumput?
+- 很密集 | Packed together | Sangat padat
+- 很大 | Very big | Sangat besar
+- 都在海边 | All by the sea | Semuanya di tepi laut
+* 很分散 | Scattered | Sangat tersebar
+order Put Rina's plan in order. | Urutkan rencana Rina.
+> 丽娜想写一篇关于高原生活的文章。 | Rina wants to write a piece about plateau life. | Rina ingin menulis artikel tentang kehidupan di dataran tinggi.
+> 她决定暑假去西部的高原。 | She decides to go to the western plateau in summer. | Dia memutuskan pergi ke dataran tinggi barat saat liburan musim panas.
+> 她先在海拔低一点儿的城镇住几天。 | First she stays a few days in a lower town. | Mula-mula dia tinggal beberapa hari di kota yang lebih rendah.
+> 然后她去草原上看看。 | Then she goes to see the grasslands. | Lalu dia pergi melihat padang rumput.
+> 回来以后，她把文章给李明看。 | Back home, she shows Li Ming her piece. | Setelah pulang, dia menunjukkan artikelnya kepada Li Ming.
+speak 那里海拔四千多米，你要小心身体。 | It's over four thousand metres up there. Take care of your health. | Di sana ketinggiannya lebih dari empat ribu meter. Jaga kesehatanmu.
+
+lesson Writing: my hometown's geography | Menulis: geografi kampung halamanku
+insert 2 3
+> 我的国家有一万多个岛。 | My country has over ten thousand islands. | Negaraku punya lebih dari sepuluh ribu pulau.
+> 有的岛很大，有的岛很小。 | Some islands are big, some are small. | Ada pulau yang besar, ada yang kecil.
+> 大岛上有高山，也有密集的城市。 | The big islands have high mountains and densely packed cities. | Pulau besar punya gunung tinggi dan kota-kota yang padat.
+> 很多小岛上只有几个村庄，有的甚至是无人岛。 | Many small islands have just a few villages, and some are even uninhabited. | Banyak pulau kecil hanya punya beberapa desa, bahkan ada yang tak berpenghuni.
+> 因为国家的海域很大，岛和岛之间常常要坐船。 | Because the country's waters are vast, you often need a boat between islands. | Karena perairan negara ini sangat luas, antarpulau sering harus naik kapal.
+> 这样的地形让各地的生活都很不一样。 | Terrain like this makes life very different from place to place. | Bentuk muka bumi seperti ini membuat kehidupan tiap daerah sangat berbeda.
+x 我最喜欢的运动是打篮球。 | My favourite sport is basketball. | Olahraga favoritku basket.
+retell EASTWEST | 高原 草原 分散 沿海 密集
+compose 相差 8 | 我家和学校的温度相差不大。 | The temperatures at home and at school don't differ much. | Suhu di rumah dan di sekolah tidak jauh berbeda.
+essay 150 | Describe the geography of your home country or region: its terrain, where people live, and how the geography shapes daily life. Write at least 150 characters. | Gambarkan geografi negara atau daerah asalmu: bentuk muka buminya, di mana orang tinggal, dan bagaimana geografi memengaruhi kehidupan sehari-hari. Tulis minimal 150 karakter. | 地形 沿海 分散
+check I described the terrain. | Aku menggambarkan bentuk muka bumi.
+check I said where people live and how many. | Aku menyebutkan di mana orang tinggal dan berapa banyak.
+check I explained how the geography shapes life. | Aku menjelaskan bagaimana geografi memengaruhi kehidupan.
+check I used a word with a prefix such as 无— or 多—. | Aku memakai kata berawalan seperti 无— atau 多—.
+> 我的老家在一个大岛上。 | My hometown is on a big island in Indonesia. | Kampung halamanku ada di sebuah pulau besar di Indonesia.
+> 这个岛的地形很有特点，中间是高山，四周是比较低的地方，离海很近。 | The island's terrain is distinctive: high mountains in the middle and lower land near the sea all around. | Bentuk muka bumi pulau ini khas: gunung tinggi di tengah dan daerah rendah dekat laut di sekelilingnya.
+> 山上常年下雨，空气很新鲜，可是交通不太方便，村庄也很分散。 | It rains all year in the mountains and the air is fresh, but transport is poor and villages are scattered. | Di pegunungan hujan sepanjang tahun dan udaranya segar, tetapi transportasi kurang lancar dan desanya tersebar.
+> 沿海一带城镇密集，大部分人都住在那里。 | Towns are packed along the coast, and most people live there. | Kota-kota padat di sepanjang pesisir, dan sebagian besar orang tinggal di sana.
+> 因为是一个多山的岛，很多人从小就会爬山。 | Because the island is mountainous, many people learn to climb from childhood. | Karena pulaunya bergunung-gunung, banyak orang sudah bisa mendaki sejak kecil.
+> 住在海边的人很多是打鱼的，住在山上的人多 种 茶和咖啡。 | Many people by the sea fish, and people in the mountains mostly grow tea and coffee. | Banyak orang di tepi laut menjadi nelayan, dan orang di pegunungan kebanyakan menanam teh dan kopi.
+> 每年都有很多人从别的国家来我们岛上旅游，看高山，也看大海。 | Every year many people come from other countries to visit our island, to see the mountains and the sea. | Setiap tahun banyak orang dari negara lain datang berwisata ke pulau kami, melihat gunung dan laut.
+> 我觉得，地形不但改变了人们的工作，也改变了人们的生活习惯。 | I think terrain shapes not only people's work but their way of life too. | Menurutku bentuk muka bumi tidak hanya mengubah pekerjaan orang, tetapi juga kebiasaan hidup mereka.
+
+lesson Review: from south to north | Ulasan: dari selatan ke utara
+mean 高原 | 高原 草原 海岸
+listen 广阔 | 广阔 广告 方位
+colloc 密度 高 | 沿海 城市 | 山 坡 | 划分 为
+contrast 密集 分散 | 密集 means many things packed close together: 城市密集. 分散 is the opposite: spread out far apart: 村庄分散. | 密集 berarti banyak hal berdekatan dan padat: 城市密集. 分散 sebaliknya: tersebar berjauhan: 村庄分散.
+> 沿海一带的城镇很密集。 | Towns along the coast are densely packed. | Kota-kota di sepanjang pesisir sangat padat.
+compose 延伸 8 | 这条河一直延伸到很远的地方。 | This river stretches far into the distance. | Sungai ini membentang sampai ke tempat yang sangat jauh.
+build 南方和北方的气候相差很大。 | The climates of south and north differ greatly. | Iklim selatan dan utara sangat berbeda. | 地域 镇
+respond Rina | 你觉得哪个地方住的人最少？ | Where do you think the fewest people live? | Menurutmu di mana paling sedikit orang tinggal?
+- 我觉得今天很热。 | I think it's hot today. | Menurutku hari ini panas.
+* 我觉得是南极洲，那里几乎没有人住。 | I think Antarctica; almost no one lives there. | Menurutku Antartika, hampir tidak ada yang tinggal di sana.
+- 我觉得他会来。 | I think he'll come. | Menurutku dia akan datang.
+match 都市 村庄 两极 一带
+listen 常年 | 常年 长城 尝
+match 海拔 地质 海岸 州
