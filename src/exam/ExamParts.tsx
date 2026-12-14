@@ -332,16 +332,6 @@ function Prompt(props: PartProps & { q: Question }) {
       if (!showsText) return null;
       return (
         <View style={styles.readBlock}>
-          <View style={styles.lineBoard}>
-            {story.paragraphs.map((line, i) => (
-              <View key={i} style={styles.lineOption}>
-                <Text style={styles.letter}>{LETTERS[i]}</Text>
-                <View style={styles.flex}>
-                  <RubyLine line={line} size={17} ruby={ruby} />
-                </View>
-              </View>
-            ))}
-          </View>
           <View style={styles.orderStrip}>
             {story.order.map((_, i) => {
               const no = first + i;
@@ -353,6 +343,16 @@ function Prompt(props: PartProps & { q: Question }) {
                 </View>
               );
             })}
+          </View>
+          <View style={styles.lineBoard}>
+            {story.paragraphs.map((line, i) => (
+              <View key={i} style={[styles.lineOption, styles.paragraph]}>
+                <Text style={styles.letter}>{LETTERS[i]}</Text>
+                <View style={styles.flex}>
+                  <RubyLine line={line} size={17} ruby={ruby} />
+                </View>
+              </View>
+            ))}
           </View>
         </View>
       );
@@ -759,6 +759,7 @@ const styles = StyleSheet.create({
   clozeText: { fontSize: 18, lineHeight: 30, fontFamily: FONT.hanzi, color: UI.ink },
   gapNow: { color: COLORS.skyEdge, fontWeight: '800' },
   flex: { flex: 1 },
+  paragraph: { alignItems: 'flex-start' },
   orderStrip: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, justifyContent: 'center' },
   orderSlot: { alignItems: 'center', minWidth: 48, paddingVertical: 4, paddingHorizontal: 8, borderRadius: 10, borderWidth: 2, borderColor: UI.line, backgroundColor: UI.surface },
   orderSlotNow: { borderColor: COLORS.skyEdge },
