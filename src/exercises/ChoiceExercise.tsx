@@ -3,16 +3,17 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import { ExerciseLayout } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
-import { Button, Press3D } from '../components/ui';
+import { Button, Press3D, RubyLine } from '../components/ui';
 import { shuffled } from '../content/sentence';
+import type { Sentence } from '../content/types';
 import { COLORS, UI, FONT } from '../theme';
 
 /** Choice is one tappable answer: a main line plus an optional small line (pinyin or translation). */
 /**
- * Choice is one answer card. sub is pinyin, set above the main text as in the prompts; meaning is a
+ * Choice is one answer card. Given the sentence, its pinyin sits word by word above the hanzi; otherwise sub is pinyin, set above the main text as in the prompts; meaning is a
  * translation shown only once the answer is graded, so it teaches without giving the answer away.
  */
-export type Choice = { key: string; main: string; sub?: string; meaning?: string; picture?: ReactNode };
+export type Choice = { key: string; main: string; sub?: string; sentence?: Sentence; meaning?: string; picture?: ReactNode };
 
 /**
  * ChoiceLayout picks between a list of wide cards, a tighter list for questions under
@@ -89,17 +90,23 @@ export function ChoiceExercise(props: Props) {
                 )}
                 {hanzi && c.picture}
                 <View style={styles.flexShrink}>
-                  {c.sub && <Text style={[styles.sub, hanzi && styles.center]}>{c.sub}</Text>}
-                  <Text
-                    style={[
-                      hanzi ? styles.hanzi : styles.main,
-                      compact && styles.compactMain,
-                      { color: tone.ink },
-                      isChinese(c.main) && styles.cjk,
-                    ]}
-                  >
-                    {c.main}
-                  </Text>
+                  {!hanzi && c.sub && c.sentence ? (
+                    <RubyLine sentence={c.sentence} size={compact ? 16 : 18} color={tone.ink} />
+                  ) : (
+                    <>
+                      {c.sub && <Text style={[styles.sub, hanzi && styles.center]}>{c.sub}</Text>}
+                      <Text
+                        style={[
+                          hanzi ? styles.hanzi : styles.main,
+                          compact && styles.compactMain,
+                          { color: tone.ink },
+                          isChinese(c.main) && styles.cjk,
+                        ]}
+                      >
+                        {c.main}
+                      </Text>
+                    </>
+                  )}
                   {!hanzi && props.graded && c.meaning && <Text style={styles.sub}>{c.meaning}</Text>}
                 </View>
               </View>

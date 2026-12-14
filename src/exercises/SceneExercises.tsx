@@ -5,7 +5,7 @@ import { Avatar } from '../components/characters';
 import { PinyinMode, useReading } from '../components/reading';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
-import { Button, HanziLine, Press3D, SceneHanzi, SentenceView, SpeakButton, useCardShape } from '../components/ui';
+import { Button, HanziLine, Press3D, RubyLine, SceneHanzi, SentenceView, SpeakButton, useCardShape } from '../components/ui';
 import type { WordId } from '../content/words';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import {
@@ -78,7 +78,7 @@ export function ChatExercise(
         </View>
       }
       layout={ChoiceLayout.List}
-      choices={props.options.map((o) => ({ key: keyOf(o), main: keyOf(o), sub: pinyinOf(o.reply), meaning: o.reply.gloss[props.locale] }))}
+      choices={props.options.map((o) => ({ key: keyOf(o), main: keyOf(o), sub: pinyinOf(o.reply), sentence: o.reply, meaning: o.reply.gloss[props.locale] }))}
       answerKey={keyOf(props.options[props.answer])}
     />
   );
@@ -167,6 +167,7 @@ export function SpotExercise(props: Graded & { locale: Locale; material: Materia
   const skin = SKINS[props.material.kind];
   // Badges share the widest badge's width, so every row's words start at the same edge.
   const [badgeWidth, setBadgeWidth] = useState(0);
+  const { pinyin } = useReading();
   const badged = skin.badge && props.material.rows.some((r) => r.side);
   const question = sentenceText(props.question);
   const toneOf = (i: number) => {
@@ -222,10 +223,19 @@ export function SpotExercise(props: Graded & { locale: Locale; material: Materia
                     </View>
                   )}
                   <View style={styles.flexGrow}>
-                    <Text style={[styles.rowPinyin, light && styles.signPinyin]}>{sentencePinyin(row.words)}</Text>
-                    <Text style={[styles.rowHanzi, light && styles.signHanzi]}>
-                      <SceneHanzi sentence={row.words} />
-                    </Text>
+                    {pinyin === PinyinMode.Tap ? (
+                      <Text style={[styles.rowHanzi, light && styles.signHanzi]}>
+                        <SceneHanzi sentence={row.words} />
+                      </Text>
+                    ) : (
+                      <RubyLine
+                        sentence={row.words}
+                        size={20}
+                        weight="800"
+                        color={light ? '#fff' : undefined}
+                        pinyinColor={light ? '#B9C3D6' : undefined}
+                      />
+                    )}
                   </View>
                   {row.tag && <Tag tag={row.tag} />}
                   {!skin.badge && row.side && <Text style={styles.price}>{row.side}</Text>}
