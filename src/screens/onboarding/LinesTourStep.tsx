@@ -11,14 +11,14 @@ import { StepFrame } from './parts';
 /** TOUR_COPY is the wording of the first-run line map. */
 const TOUR_COPY = {
   hint: {
-    en: 'HSK is the trunk that builds the system. Daily life and Work branch off it to put Chinese to use. Each line keeps its own progress.',
-    id: 'HSK adalah batang utama yang membangun sistemnya. Hidup sehari-hari dan Kerja bercabang darinya untuk memakai Mandarin. Kemajuan tiap jalur tersimpan sendiri.',
+    en: 'HSK is the trunk that builds the system. Daily life, Work and Study in China branch off it to put Chinese to use. Each line keeps its own progress.',
+    id: 'HSK adalah batang utama yang membangun sistemnya. Hidup sehari-hari, Kerja, dan Kuliah di Tiongkok bercabang darinya untuk memakai Mandarin. Kemajuan tiap jalur tersimpan sendiri.',
   },
   open: { en: 'Open now', id: 'Sudah terbuka' },
   after: { en: 'Best after HSK', id: 'Paling pas setelah HSK' },
   tryNow: { en: 'you can still try it now', id: 'tetap bisa dicoba sekarang' },
   switchTitle: { en: 'Switch at the top of Learn', id: 'Ganti jalur di atas halaman Belajar' },
-  switchDetail: { en: 'Tap HSK, Daily life or Work any time', id: 'Ketuk HSK, Hidup sehari-hari, atau Kerja kapan saja' },
+  switchDetail: { en: 'Tap HSK or any line any time', id: 'Ketuk HSK atau jalur mana pun kapan saja' },
   cta: { en: 'Start learning', id: 'Mulai belajar' },
 } satisfies Record<string, Gloss>;
 

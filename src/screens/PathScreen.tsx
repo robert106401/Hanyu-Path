@@ -16,12 +16,12 @@ import { COLORS, UI, FONT, ThemeStyle } from '../theme';
 import { useHomeLayout, useThemeStyle, useUiPalette } from '../appearance/store';
 import { HomeLayout } from '../appearance/themes';
 import { getWord } from '../content/words';
-import { LIFE, LineId, WORK } from '../content/lines';
+import { LIFE, LineId, STUDY, WORK } from '../content/lines';
 import { STAGES } from '../content/stages';
 import { currentLesson, currentStageIndex, LessonState, lessonState, levelPassed, passedLessons, unitFinished, unitsToSkip } from '../state/course';
 import { JumpSheet } from './placement/JumpSheet';
 import { pt } from './placement/copy';
-import { ForkSign, levelDone, LifeTown, LineMap, LineSwitch, WorkTower } from './lines/LineHome';
+import { CampusMap, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, WorkTower } from './lines/LineHome';
 
 /** NodeState is a lesson stop's look; it is the lesson's place in the course (done, tested out, next, locked). */
 const NodeState = LessonState;
@@ -218,6 +218,7 @@ export function PathScreen(props: Props) {
 
       {line === LineId.Life && <LifeTown line={LIFE} completed={passed} locale={locale} onStart={props.onStart} />}
       {line === LineId.Work && <WorkTower line={WORK} completed={passed} locale={locale} onStart={props.onStart} />}
+      {line === LineId.Study && <CampusMap line={STUDY} completed={passed} locale={locale} onStart={props.onStart} />}
       {line === LineId.Hsk && (
       <>
       <LevelTabs
@@ -347,6 +348,7 @@ export function PathScreen(props: Props) {
 
         {level === 1 && levelDone(1, passed) && <ForkSign line={LIFE} locale={locale} onPress={() => props.onLine(LineId.Life)} />}
         {level === 3 && levelDone(3, passed) && <ForkSign line={WORK} locale={locale} onPress={() => props.onLine(LineId.Work)} />}
+        {level === 4 && levelDone(4, passed) && <ForkSign line={STUDY} locale={locale} onPress={() => props.onLine(LineId.Study)} />}
         <NextLevel level={level} locale={locale} onSelect={setLevel} />
         <Text style={styles.note}>{t(locale, 'prototype')}</Text>
       </ScrollView>
