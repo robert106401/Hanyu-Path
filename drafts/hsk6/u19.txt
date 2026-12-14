@@ -1,0 +1,261 @@
+unit 6 19
+title When disaster strikes | Saat bencana datang
+scene Rina writes a popular-science column on typhoons, floods and how to stay safe | Rina menulis kolom sains populer tentang topan, banjir, dan cara tetap selamat
+emblem 灾害
+doc HSK6_UNIT19 is unit 19 of HSK 6: after a summer of storms, Rina writes a popular-science
+doc piece for her column on typhoons, floods, fires and droughts and what ordinary people can
+doc do before and after a disaster. Uses 2025 levels 1–5 plus level-6 words of units up to 19.
+doc Grammar: 〔六级 451〕 主语+把+宾语（施事）+动词+其他成分. All text is original.
+
+const FLOODS | is Rina's popular-science column on disasters, the unit's main reading text.
+ptitle Living with typhoons and floods | Hidup bersama topan dan banjir
+= 今年夏天，台风和洪水接连发生，很多读者问我，遇到灾害应该怎么办。 | This summer typhoons and floods came one after another, and many readers asked me what to do in a disaster. | Musim panas ini topan dan banjir datang berturut-turut, dan banyak pembaca bertanya apa yang harus dilakukan saat bencana.
+= 有的灾害是自然的，比如台风和干旱，有的是人为的，比如很多火灾。 | Some disasters are natural, like typhoons and droughts; some are man-made, like many fires. | Sebagian bencana bersifat alami, seperti topan dan kekeringan; sebagian akibat ulah manusia, seperti banyak kebakaran.
+= 这几年，极端天气越来越频繁，以前罕见的大雨，现在几乎每年都有。 | In recent years extreme weather has become more and more frequent; heavy rain that used to be rare now comes almost every year. | Beberapa tahun ini cuaca ekstrem makin sering; hujan lebat yang dulu langka kini hampir setiap tahun terjadi.
+= 洪水往往是突发的，眼看水越来越高，很多人才想起来要转移。 | Floods often come suddenly; only when they see the water rising do many people think of moving out. | Banjir sering datang tiba-tiba; baru ketika melihat air makin tinggi banyak orang teringat untuk mengungsi.
+= 其实，台风来以前，人们一般都能提前知道。 | In fact, people can usually know in advance before a typhoon comes. | Sebenarnya, sebelum topan datang orang biasanya bisa tahu lebih dulu.
+= 所以最重要的是早做准备，不要等到房子被淹了才走。 | So the most important thing is to prepare early, not to wait until your house is flooded before leaving. | Jadi yang terpenting adalah bersiap lebih awal, jangan menunggu rumah tergenang baru pergi.
+= 家里最好准备一些喝的水，药和手机。 | It is best to keep some drinking water, medicine and a phone power supply at home. | Sebaiknya siapkan air minum, obat, dan sumber listrik ponsel di rumah.
+= 如果水已经淹没了道路，就不要冒险开车或者走过去。 | If the water has already covered the road, don't risk driving or walking through it. | Jika air sudah menggenangi jalan, jangan nekat menyetir atau berjalan melewatinya.
+= 遇到危险的时候，要马上打电话求救，告诉救援人员你在哪儿。 | When you are in danger, call for help at once and tell the rescuers where you are. | Saat dalam bahaya, segera telepon minta tolong dan beri tahu petugas penyelamat di mana kamu berada.
+= 每次灾难过后，最让人感动的是大家互相帮助。 | After every disaster, what moves people most is everyone helping each other. | Setiap kali bencana berlalu, yang paling mengharukan adalah semua orang saling membantu.
+= 有人默默地给灾区捐款，有人帮受灾的家庭重建家园。 | Some quietly donate to the disaster area; others help affected families rebuild their homes. | Ada yang diam-diam menyumbang ke daerah bencana, ada yang membantu keluarga korban membangun kembali tempat tinggal mereka.
+= 我们没有办法阻挡台风，但是可以用知识减少伤亡。 | We cannot stop typhoons, but we can use knowledge to reduce casualties. | Kita tidak bisa menghalangi topan, tetapi bisa memakai pengetahuan untuk mengurangi korban.
+
+const STORM | is Rina phoning a friend in Jakarta during a flood, the unit's listening dialogue.
+ptitle A call during the flood | Telepon saat banjir
+= Rina: 我看到新闻，雅加达又下大雨了，你家里没事吧？ | I saw the news. It's pouring in Jakarta again. Is everything all right at your place? | Aku lihat berita, Jakarta hujan lebat lagi. Di rumahmu tidak apa-apa?
+= Friend: 昨天晚上水进了一楼，把我爸爸急得一晚上没有睡觉。 | Last night water came into the ground floor. My dad was so worried he didn't sleep all night. | Tadi malam air masuk ke lantai satu. Ayahku sampai cemas tidak tidur semalaman.
+= Rina: 那你们现在在哪儿？转移了吗？ | So where are you now? Did you move out? | Jadi sekarang kalian di mana? Sudah mengungsi?
+= Friend: 我们在楼上，东西都搬上来了，喝的水和药也准备好了。 | We're upstairs. We've moved everything up, and we have drinking water and medicine ready. | Kami di lantai atas. Barang sudah dipindah ke atas, air minum dan obat juga sudah siap.
+= Rina: 停电了吗？手机还有电吗？ | Is the power out? Does your phone still have charge? | Listrik padam? Ponselnya masih ada baterai?
+= Friend: 停了一阵，现在又有了。邻居家的老人身体不好，救援人员早上把她送到医院去了。 | It went off for a while and it's back now. The old lady next door isn't well; rescuers took her to hospital this morning. | Sempat padam sebentar, sekarang sudah menyala lagi. Nenek tetangga kurang sehat; petugas penyelamat tadi pagi membawanya ke rumah sakit.
+= Rina: 听你这么说，我心里不安了一晚上，现在总算放心一点儿了。 | Hearing that, I've been uneasy all night, and now I finally feel a bit better. | Mendengar itu aku gelisah semalaman, sekarang akhirnya sedikit lega.
+= Friend: 别担心，水已经开始下去了，大家都在互相帮助。 | Don't worry, the water has started to go down, and everyone is helping each other. | Jangan khawatir, air sudah mulai surut, dan semua orang saling membantu.
+= Rina: 那你们一定要注意安全，有事马上给我打电话。 | Then please be careful, and call me at once if anything happens. | Kalau begitu hati-hati, ya. Kalau ada apa-apa segera telepon aku.
+
+const FIRE | is the short story learners retell aloud.
+ptitle The fire in the old building | Kebakaran di gedung tua
+= 一天晚上，一座老楼突然发生了火灾。 | One night a fire suddenly broke out in an old building. | Suatu malam, tiba-tiba terjadi kebakaran di sebuah gedung tua.
+= 楼里的人打电话求救，消防人员很快就到了。 | People in the building called for help, and the firefighters arrived quickly. | Orang-orang di gedung itu menelepon minta tolong, dan petugas pemadam kebakaran segera tiba.
+= 他们冒着危险进了大楼，把老人和孩子一个一个转移出来。 | They braved the danger, went into the building and brought the old people and children out one by one. | Mereka menerjang bahaya, masuk ke gedung, dan mengevakuasi orang tua dan anak-anak satu per satu.
+= 两个小时以后，大火终于被扑灭了。 | Two hours later the fire was finally put out. | Dua jam kemudian api akhirnya berhasil dipadamkan.
+= 这次火灾没有人死亡，大家都说多亏了他们。 | No one died in the fire, and everyone said it was thanks to them. | Tidak ada korban jiwa dalam kebakaran itu, dan semua orang bilang itu berkat mereka.
+
+lesson Kinds of disasters | Jenis-jenis bencana
+teach 灾 灾害 灾难 台风 洪水 干旱 旱灾 火灾 爆发 突发 罕见 频繁 人为
+new 灾 | 那一年这里发生了大灾，很多人离开了家。 | That year a great disaster hit this place, and many people left their homes. | Tahun itu tempat ini dilanda bencana besar, dan banyak orang meninggalkan rumah.
+new 灾害 | 台风是这一带最常见的自然灾害。 | Typhoons are the most common natural disaster in this area. | Topan adalah bencana alam paling umum di daerah ini.
++ 自然灾害 | natural disaster | bencana alam
+new 灾难 | 那场大火对这个小镇来说是一场灾难。 | That big fire was a catastrophe for the little town. | Kebakaran besar itu adalah malapetaka bagi kota kecil itu.
+mean 灾难 | 灾难 灾害 火灾
+new 台风 | 下个星期会有台风，大家要早做准备。 | A typhoon is coming next week, so everyone should prepare early. | Minggu depan akan ada topan, semua orang harus bersiap lebih awal.
+listen 台风 | 台风 太阳 态度
+new 洪水 | 洪水来得很快，路上都是水。 | The flood came fast, and the roads were all water. | Banjir datang dengan cepat, jalanan penuh air.
+new 干旱 | 这个地区常年干旱，很少下雨。 | This region is dry all year round and rarely gets rain. | Daerah ini kering sepanjang tahun dan jarang hujan.
+new 旱灾 | 去年的旱灾让很多人没有水喝。 | Last year's drought left many people without drinking water. | Bencana kekeringan tahun lalu membuat banyak orang tidak punya air minum.
+listen 旱灾 | 旱灾 火灾 汉字
+new 火灾 | 天气干燥的时候，很容易发生火灾。 | Fires break out easily when the weather is dry. | Saat cuaca kering, kebakaran mudah terjadi.
+new 爆发 | 那年夏天，这里爆发了一场大洪水。 | That summer a great flood broke out here. | Musim panas itu terjadi banjir besar di sini.
+new 突发 | 遇到突发的情况，不要太紧张。 | Don't panic when something happens suddenly. | Saat terjadi keadaan mendadak, jangan terlalu panik.
++ 突发情况 | sudden emergency | keadaan mendadak
+new 罕见 | 这样大的台风在这里非常罕见。 | A typhoon this big is very rare here. | Topan sebesar ini sangat langka di sini.
+mean 罕见 | 罕见 频繁 突发
+new 频繁 | 最近几年，极端天气越来越频繁。 | In recent years extreme weather has become more and more frequent. | Beberapa tahun terakhir cuaca ekstrem makin sering terjadi.
+new 人为 | 很多火灾是人为的，不是自然的。 | Many fires are man-made, not natural. | Banyak kebakaran akibat ulah manusia, bukan alami.
+colloc 自然 灾害 | 突发 情况 | 发生 火灾 | 爆发 洪水
+build 这样的台风非常罕见。 | A typhoon like this is very rare. | Topan seperti ini sangat langka. | 频繁 人为
+build 天气干燥的时候容易发生火灾。 | Fires break out easily when the weather is dry. | Saat cuaca kering mudah terjadi kebakaran. | 洪水 灾难
+respond Li | 你们那里常有台风吗？ | Do you often get typhoons where you are? | Di tempatmu sering ada topan?
+- 有，我很喜欢吃水果。 | Yes, I really like eating fruit. | Ada, aku sangat suka makan buah.
+* 不常有，可是一到雨季就容易有洪水。 | Not often, but floods come easily as soon as the rainy season starts. | Tidak sering, tetapi begitu musim hujan tiba mudah banjir.
+- 没有，我昨天坐飞机来的。 | No, I came by plane yesterday. | Tidak, aku datang naik pesawat kemarin.
+match 台风 干旱 罕见 人为
+
+lesson When the water rises | Saat air naik
+teach 淹 淹没 爆 爆炸 遭到 遭受 遭遇 受灾 灾区 伤亡 伤员 死亡 害
+new 淹 | 大雨下了三天，很多房子都被淹了。 | It rained hard for three days, and many houses were flooded. | Hujan lebat tiga hari, banyak rumah tergenang.
+new 淹没 | 洪水淹没了村庄和道路。 | The flood submerged the villages and roads. | Banjir menenggelamkan desa dan jalan.
+listen 淹没 | 淹没 眼睛 演员
+new 爆 | 气温太高，汽车外面的气球都爆了。 | It was so hot that the balloons outside the car burst. | Suhu terlalu tinggi sampai balon di luar mobil pecah.
+new 爆炸 | 工厂里发生了爆炸，后来又着了火。 | An explosion happened in the factory, and then it caught fire. | Terjadi ledakan di pabrik, lalu terbakar.
+new 遭到 | 这个小镇遭到了台风的破坏。 | This town was damaged by the typhoon. | Kota kecil ini dirusak topan.
+new 遭受 | 那一年，这个地区遭受了很大的旱灾。 | That year the region suffered a severe drought. | Tahun itu daerah ini menderita kekeringan yang parah.
+new 遭遇 | 他们在路上遭遇了大雨。 | They ran into heavy rain on the way. | Mereka kehujanan lebat di jalan.
+contrast 遭受 遭遇 | 遭受 means to suffer something bad over a period, often with a loss or harm as the object, as in 遭受旱灾. 遭遇 means to run into something bad that happens to you, often suddenly, as in 遭遇大雨. | 遭受 berarti menderita sesuatu yang buruk dalam waktu tertentu, sering dengan kerugian atau bahaya sebagai objek, seperti 遭受旱灾. 遭遇 berarti menghadapi atau bertemu dengan sesuatu yang buruk, sering secara tiba-tiba, seperti 遭遇大雨.
+> 回家的路上，我们遭遇了一场大雨。 | On the way home we ran into a heavy downpour. | Di jalan pulang kami kehujanan lebat.
+new 受灾 | 这次台风让十多个城镇受灾。 | This typhoon hit more than ten towns. | Topan kali ini melanda lebih dari sepuluh kota kecil.
+new 灾区 | 很多人给灾区送去了喝的水和药。 | Many people sent drinking water and medicine to the disaster area. | Banyak orang mengirim air minum dan obat ke daerah bencana.
+listen 灾区 | 灾区 再次 才
+new 伤亡 | 因为准备得早，这次台风没有出现伤亡。 | Because people prepared early, this typhoon caused no casualties. | Karena bersiap lebih awal, topan kali ini tidak menimbulkan korban.
+new 伤员 | 伤员很快被送到了医院。 | The wounded were quickly taken to hospital. | Korban luka segera dibawa ke rumah sakit.
+mean 伤员 | 伤员 伤亡 灾区
+new 死亡 | 这次火灾没有人死亡。 | No one died in this fire. | Tidak ada yang meninggal dalam kebakaran ini.
+new 害 | 喝太多酒不但害自己，也害别人。 | Drinking too much harms not only yourself but others too. | Minum terlalu banyak alkohol tidak hanya merugikan diri sendiri, tetapi juga orang lain.
+colloc 遭受 旱灾 | 遭遇 危险 | 发生 爆炸 | 帮助 灾区
+build 洪水淹没了很多村庄。 | The flood submerged many villages. | Banjir menenggelamkan banyak desa. | 伤员 爆炸
+build 很多城镇遭到了台风的破坏。 | Many towns were damaged by the typhoon. | Banyak kota kecil dirusak topan. | 灾区 死亡
+respond Friend | 这次台风有伤亡吗？ | Were there any casualties in this typhoon? | Apakah ada korban dalam topan kali ini?
+* 没有，大家都提前去了安全的地方。 | No, everyone had moved to safe places in advance. | Tidak ada, semua orang sudah lebih dulu pindah ke tempat aman.
+- 有，我买了两本书。 | Yes, I bought two books. | Ada, aku membeli dua buku.
+- 没有，今天是星期三。 | No, today is Wednesday. | Tidak, hari ini hari Rabu.
+match 淹 爆炸 灾区 死亡
+
+lesson Rescue | Penyelamatan
+teach 救命 求救 救援 救灾 消防 扑灭 灭 转移 躲避 避 冒 险 撑
+new 救命 | 他听到有人在河边喊救命。 | He heard someone by the river shouting for help. | Dia mendengar seseorang di tepi sungai berteriak minta tolong.
+new 求救 | 遇到危险，要马上打电话求救。 | When you're in danger, call for help at once. | Saat dalam bahaya, segera telepon minta tolong.
+new 救援 | 救援人员很快就到了灾区。 | Rescuers soon reached the disaster area. | Petugas penyelamat segera tiba di daerah bencana.
++ 救援人员 | rescuers | petugas penyelamat
+listen 救援 | 救援 意见 医院
+new 救灾 | 这家公司给救灾工作捐款了。 | This company donated money to the relief work. | Perusahaan ini menyumbang uang untuk penanggulangan bencana.
+mean 救灾 | 救灾 救命 求救
+new 消防 | 消防人员冒着大火把三个孩子带了出来。 | Firefighters braved the fire and saved three children. | Petugas pemadam kebakaran menerjang api dan menyelamatkan tiga anak.
+new 扑灭 | 大火过了两个小时才被扑灭。 | The fire burned for two hours before it was put out. | Api menyala dua jam sebelum berhasil dipadamkan.
+new 灭 | 风太大，灯一下子就灭了。 | The wind was so strong that the light went out at once. | Anginnya terlalu kencang, lampu langsung padam.
+new 转移 | 台风来以前，村里的老人都被转移到了学校。 | Before the typhoon came, the village's old people were moved to the school. | Sebelum topan datang, orang-orang tua di desa diungsikan ke sekolah.
+new 躲避 | 很多动物会到高的地方躲避洪水。 | Many animals go to high places to escape floods. | Banyak hewan pergi ke tempat tinggi untuk menghindari banjir.
+new 避 | 下大雨了，我们先进去避一避吧。 | It's pouring. Let's go in and shelter for a bit. | Hujan lebat, ayo masuk dulu berteduh sebentar.
++ 避雨 | shelter from the rain | berteduh dari hujan
+listen 避 | 避 笔 鼻子
+new 冒 | 她冒着大雨去医院看病人。 | She braved the heavy rain to visit the patient in hospital. | Dia menerjang hujan lebat untuk menjenguk pasien di rumah sakit.
++ 冒着危险 | braving danger | menerjang bahaya
+new 险 | 好险，车再快一点儿就要出事了。 | That was close. A little faster and the car there would have been an accident. | Nyaris saja, kalau mobil sedikit lebih cepat pasti terjadi kecelakaan.
+new 撑 | 他一个人撑着伞，在雨里等了很久。 | He stood alone under his umbrella and waited in the rain for a long time. | Dia sendirian memegang payung dan menunggu lama di tengah hujan.
++ 撑伞 | hold up an umbrella | memegang payung
+contrast 救命 求救 | 救命 means to save a life; 救命！ is what you shout when you need help right now. 求救 means to ask others for help, by shouting, calling or sending a message, as in 打电话求救. | 救命 berarti menyelamatkan nyawa; 救命！ adalah teriakan saat kamu butuh pertolongan saat itu juga. 求救 berarti meminta pertolongan orang lain, dengan berteriak, menelepon, atau mengirim pesan, seperti 打电话求救.
+> 他们在楼上打电话求救。 | They phoned for help from upstairs. | Mereka menelepon minta tolong dari lantai atas.
+build 救援人员把老人转移到了安全的地方。 | The rescuers moved the old people to a safe place. | Petugas penyelamat memindahkan orang-orang tua ke tempat aman. | 躲避 灭
+build 大火终于被扑灭了。 | The fire was finally put out. | Api akhirnya berhasil dipadamkan. | 冒 求救
+respond Rina | 外面下大雨了，我们怎么办？ | It's pouring outside. What shall we do? | Di luar hujan lebat. Kita bagaimana?
+- 我们去游泳吧。 | Let's go swimming. | Ayo kita berenang.
+- 我昨天没有下雨。 | I didn't rain yesterday. | Kemarin aku tidak hujan.
+* 先在这里避一避，等雨小了再走。 | Let's shelter here first and leave when the rain eases. | Berteduh di sini dulu, nanti kalau hujan reda baru jalan.
+match 救援 消防 转移 撑
+
+lesson After the disaster | Setelah bencana
+teach 重建 家园 补偿 弥补 事后 过后 阻挡 眼看 预料 不安 接连
+new 重建 | 洪水过后，人们开始重建家园。 | After the flood, people began rebuilding their homes. | Setelah banjir, orang-orang mulai membangun kembali tempat tinggal mereka.
+new 家园 | 台风过后，很多人失去了自己的家园。 | After the typhoon, many people lost their homes. | Setelah topan, banyak orang kehilangan tempat tinggal.
++ 重建家园 | rebuild one's home | membangun kembali tempat tinggal
+listen 家园 | 家园 加油 价格
+new 补偿 | 公司给受灾的职员每人一笔补偿。 | The company gave each affected employee a sum in compensation. | Perusahaan memberi setiap pegawai yang terkena bencana sejumlah kompensasi.
+new 弥补 | 钱可以弥补一部分，但是不能弥补一切。 | Money can make up for part of it, but not for everything. | Uang bisa menutupi sebagian, tetapi tidak bisa menebus semuanya.
+mean 弥补 | 弥补 补偿 重建
+new 事后 | 事后大家才知道，那天的大火是人为的。 | Only afterwards did everyone learn that the fire that day was man-made. | Setelah kejadian semua orang baru tahu bahwa kebakaran hari itu akibat ulah manusia.
+new 过后 | 大雨过后，天上出现了彩虹。 | After the heavy rain, a rainbow appeared in the sky. | Setelah hujan lebat, pelangi muncul di langit.
+contrast 事后 过后 | 事后 means after a particular event has happened, often when people look back on it, as in 事后才知道. 过后 is placed after a time or event to mean "after it is over", as in 大雨过后. | 事后 berarti setelah suatu kejadian, sering saat orang mengingat kembali, seperti 事后才知道. 过后 diletakkan setelah waktu atau peristiwa dengan arti "setelah itu berlalu", seperti 大雨过后.
+> 台风过后，天气晴朗了。 | After the typhoon, the weather cleared up. | Setelah topan, cuaca menjadi cerah.
+new 阻挡 | 谁也阻挡不了台风，可是我们可以早做准备。 | No one can stop a typhoon, but we can prepare early. | Tidak ada yang bisa menghalangi topan, tetapi kita bisa bersiap lebih awal.
+new 眼看 | 眼看水就要进门了，他们赶快把东西搬到楼上。 | The water was about to come through the door, so they hurried to move things upstairs. | Air sudah hampir masuk pintu, mereka buru-buru memindahkan barang ke lantai atas.
+new 预料 | 这场大雨来得比预料的早。 | The heavy rain came earlier than expected. | Hujan lebat itu datang lebih cepat dari perkiraan.
+listen 预料 | 预料 饮料 有名
+new 不安 | 听说家乡受灾了，她心里很不安。 | When she heard her hometown had been hit, she felt very uneasy. | Mendengar kampung halamannya terkena bencana, dia sangat gelisah.
+new 接连 | 那个月，台风接连来了三次。 | That month typhoons came three times in a row. | Bulan itu topan datang tiga kali berturut-turut.
+colloc 重建 家园 | 心里 不安 | 比 预料 | 台风 过后
+build 洪水过后，人们开始重建家园。 | After the flood, people began rebuilding their homes. | Setelah banjir, orang-orang mulai membangun kembali tempat tinggal mereka. | 补偿 眼看
+build 这场大雨来得比预料的早。 | The heavy rain came earlier than expected. | Hujan lebat itu datang lebih cepat dari perkiraan. | 接连 事后
+respond Wang | 受灾的家庭能得到补偿吗？ | Can the affected families get compensation? | Apakah keluarga yang terkena bencana bisa mendapat kompensasi?
+* 可以，可是钱不能弥补一切。 | Yes, but money can't make up for everything. | Bisa, tetapi uang tidak bisa menebus semuanya.
+- 可以，我家离这里很近。 | Yes, my home is very close to here. | Bisa, rumahku dekat dari sini.
+- 不能，今天是我的生日。 | No, today is my birthday. | Tidak bisa, hari ini ulang tahunku.
+match 重建 弥补 阻挡 接连
+
+lesson Reading: typhoons and floods | Membaca: topan dan banjir
+study FLOODS
+grammar 〔六级 451〕 把 + the person who reacts + verb + result | 〔六级 451〕 把 + orang yang bereaksi + kata kerja + hasil | 主语（事情 / 人）+ 把 + 宾语（人）+ 动词 + 得 + 结果 / 补语
+rule In this 把 sentence the object after 把 is the person who feels or reacts, and the subject is the event or person that caused it. The verb is often a feeling such as 急, 感动, 气, followed by 得 and a result, or by a short result word: 这个消息把他急得一晚上没有睡觉 "the news made him so anxious he didn't sleep all night". | Dalam kalimat 把 ini, objek setelah 把 adalah orang yang merasakan atau bereaksi, dan subjeknya adalah peristiwa atau orang yang menyebabkannya. Kata kerjanya sering perasaan seperti 急, 感动, 气, lalu diikuti 得 dan hasilnya, atau kata hasil yang pendek: 这个消息把他急得一晚上没有睡觉 "kabar itu membuatnya cemas sampai tidak tidur semalaman".
+> 昨天晚上水进了一楼，把爸爸急得一晚上没有睡觉。 | Last night water came into the ground floor, and Dad was so worried he didn't sleep all night. | Tadi malam air masuk ke lantai satu, membuat Ayah cemas sampai tidak tidur semalaman.
+> 消防人员的故事把大家感动哭了。 | The firefighters' story moved everyone to tears. | Kisah para petugas pemadam kebakaran membuat semua orang terharu sampai menangis.
+> 这场大雨把司机们急得不知道怎么办。 | The downpour made the drivers so anxious they didn't know what to do. | Hujan lebat itu membuat para sopir cemas sampai tidak tahu harus berbuat apa.
+read FLOODS 1/4 | 读者问了丽娜什么问题？ | What did readers ask Rina? | Apa yang ditanyakan pembaca kepada Rina?
+- 台风是怎么来的 | Where typhoons come from | Dari mana topan datang
+* 遇到灾害应该怎么办 | What to do in a disaster | Apa yang harus dilakukan saat bencana
+- 哪儿的天气最好 | Where the weather is best | Di mana cuaca paling bagus
+- 怎么给灾区捐款 | How to donate to disaster areas | Cara menyumbang ke daerah bencana
+read FLOODS 2/4 | 文章说，现在的极端天气怎么样？ | What does the text say about extreme weather now? | Apa kata teks tentang cuaca ekstrem sekarang?
+- 越来越少了 | It is getting rarer | Makin jarang
+- 跟以前一样 | It is the same as before | Sama seperti dulu
+* 越来越频繁了 | It is getting more frequent | Makin sering
+- 只有在北京有 | It only happens in Beijing | Hanya ada di Beijing
+read FLOODS 3/4 | 水淹没了道路的时候，应该怎么做？ | What should you do when water covers the road? | Apa yang harus dilakukan saat air menggenangi jalan?
+- 快一点儿开车过去 | Drive through quickly | Menyetir lewat dengan cepat
+- 走过去看看 | Walk over and have a look | Berjalan ke sana melihat
+- 等水下去再回家 | Wait for the water to go down, then go home | Menunggu air surut lalu pulang
+* 不要冒险开车或者走过去 | Don't risk driving or walking through | Jangan nekat menyetir atau berjalan melewatinya
+read FLOODS 4/4 | 根据文章，下面哪个是对的？ | According to the text, which is true? | Menurut teks itu, mana yang benar?
+- 所有的火灾都是自然的 | All fires are natural | Semua kebakaran bersifat alami
+- 台风来以前没有办法知道 | There is no way to know before a typhoon comes | Tidak ada cara untuk tahu sebelum topan datang
+* 我们可以用知识减少伤亡 | We can use knowledge to reduce casualties | Kita bisa memakai pengetahuan untuk mengurangi korban
+- 灾难过后大家都不帮助别人 | After disasters nobody helps others | Setelah bencana tidak ada yang membantu orang lain
+cloze
+> 洪水往往是突发的，所以要早做准备。 | Floods often come suddenly, so prepare early. | Banjir sering datang tiba-tiba, jadi bersiaplah lebih awal.
+> 遇到危险的时候，要马上打电话求救。 | When you are in danger, call for help at once. | Saat dalam bahaya, segera telepon minta tolong.
+gap 0 洪水 | 洪水 干旱 灾区 家园
+gap 0 突发 | 突发 罕见 人为 不安
+gap 1 危险 | 危险 补偿 伤员 消防
+gap 1 求救 | 求救 救灾 重建 扑灭
+
+lesson Listening: a call during the flood | Mendengar: telepon saat banjir
+hear STORM 1/3 | 昨天晚上朋友家怎么了？ | What happened at the friend's home last night? | Apa yang terjadi di rumah teman itu tadi malam?
+* 水进了一楼 | Water came into the ground floor | Air masuk ke lantai satu
+- 发生了火灾 | A fire broke out | Terjadi kebakaran
+- 来了很多客人 | Many guests came | Banyak tamu datang
+- 爸爸生病了 | Dad fell ill | Ayah sakit
+hear STORM 2/3 | 邻居家的老人现在在哪儿？ | Where is the old lady next door now? | Di mana nenek tetangga sekarang?
+- 在朋友家楼上 | Upstairs at the friend's home | Di lantai atas rumah teman itu
+- 在学校 | At the school | Di sekolah
+* 在医院 | In hospital | Di rumah sakit
+- 在北京 | In Beijing | Di Beijing
+hear STORM 3/3 | 现在水怎么样了？ | What is the water like now? | Bagaimana airnya sekarang?
+- 越来越高了 | It is getting higher | Makin tinggi
+* 已经开始下去了 | It has started to go down | Sudah mulai surut
+- 淹没了二楼 | It has covered the first floor | Sudah menggenangi lantai dua
+- 停在门口 | It stopped at the door | Berhenti di depan pintu
+order Put the night of the flood in order. | Urutkan kejadian malam banjir.
+> 雅加达又下了一场大雨。 | It poured in Jakarta again. | Jakarta kembali diguyur hujan lebat.
+> 晚上，水进了朋友家的一楼。 | At night water came into the ground floor of the friend's home. | Malam harinya air masuk ke lantai satu rumah teman itu.
+> 朋友一家把东西都搬到了楼上。 | The friend's family moved everything upstairs. | Keluarga teman itu memindahkan semua barang ke lantai atas.
+> 丽娜在北京看到新闻，给朋友打电话。 | Rina saw the news in Beijing and phoned her friend. | Rina melihat berita di Beijing dan menelepon temannya.
+> 听说水开始下去了，丽娜总算放心了一点儿。 | Hearing the water had started to go down, Rina finally felt a bit relieved. | Mendengar air mulai surut, Rina akhirnya sedikit lega.
+speak 别担心，水已经开始下去了，大家都在互相帮助。 | Don't worry, the water has started to go down, and everyone is helping each other. | Jangan khawatir, air sudah mulai surut, dan semua orang saling membantu.
+
+lesson Writing: being prepared for disasters | Menulis: siap menghadapi bencana
+insert 1 3
+> 去年夏天，我的家乡遭遇了一场罕见的台风。 | Last summer my hometown was hit by a rare typhoon. | Musim panas lalu kampung halamanku dirusak topan yang langka.
+> 台风来以前，村里的老人和孩子都被转移到了学校。 | Before it came, the village's old people and children were moved to the school. | Sebelum topan datang, orang tua dan anak-anak desa diungsikan ke sekolah.
+> 那天晚上风非常大，很多树都被吹倒了。 | That night the wind was very strong and many trees were blown down. | Malam itu anginnya sangat kencang dan banyak pohon tumbang.
+> 因为大家准备得早，这次台风没有出现伤亡。 | Because everyone prepared early, the typhoon caused no casualties. | Karena semua orang bersiap lebih awal, topan itu tidak menimbulkan korban.
+> 台风过后，邻居们一起帮受灾的家庭重建家园。 | After the typhoon, the neighbours helped the affected families rebuild their homes. | Setelah topan, para tetangga bersama-sama membantu keluarga korban membangun kembali tempat tinggal mereka.
+x 我最喜欢的运动是打篮球。 | My favourite sport is basketball. | Olahraga favoritku adalah basket.
+retell FIRE | 火灾 求救 消防 扑灭 死亡
+compose 预料 8 | 这次台风比我们预料的大得多。 | This typhoon was much bigger than we expected. | Topan kali ini jauh lebih besar dari perkiraan kami.
+essay 150 | Write about a natural disaster you have experienced or heard about: what happened, how people reacted, and what we can do to be better prepared. Write at least 150 characters. | Tulis tentang bencana alam yang pernah kamu alami atau dengar: apa yang terjadi, bagaimana reaksi orang-orang, dan apa yang bisa kita lakukan agar lebih siap. Tulis minimal 150 karakter. | 灾害 转移 重建
+check I said what disaster it was and when it happened. | Aku menyebutkan bencana apa dan kapan terjadi.
+check I described how people reacted and helped each other. | Aku menjelaskan bagaimana orang bereaksi dan saling membantu.
+check I gave at least two ways to be better prepared. | Aku memberi minimal dua cara agar lebih siap.
+check I used a 把 sentence like 把他急得…. | Aku memakai kalimat 把 seperti 把他急得….
+> 我的家乡在海边，几乎每年都会遇到台风这样的自然灾害。 | My hometown is by the sea, and almost every year it meets natural disasters like typhoons. | Kampung halamanku di tepi laut, dan hampir setiap tahun menghadapi bencana alam seperti topan.
+> 前年的台风特别大，眼看水就要进门了，把奶奶急得一直哭。 | The typhoon two years ago was especially big; the water was about to come in, and Grandma was so anxious she kept crying. | Topan dua tahun lalu sangat besar; air hampir masuk pintu, sampai Nenek cemas dan terus menangis.
+> 后来救援人员来了，把我们转移到了附近的学校。 | Then rescuers came and moved us to a nearby school. | Kemudian petugas penyelamat datang dan memindahkan kami ke sekolah terdekat.
+> 台风过后，大家一起打扫街道，帮助受灾的邻居重建家园。 | After the typhoon, everyone cleaned the streets together and helped affected neighbours rebuild their homes. | Setelah topan, semua orang membersihkan jalan bersama dan membantu tetangga yang terkena bencana membangun kembali rumah mereka.
+> 我觉得，我们阻挡不了台风，但是可以早做准备。 | I think we can't stop typhoons, but we can prepare early. | Menurutku kita tidak bisa menghalangi topan, tetapi bisa bersiap lebih awal.
+> 第一，家里要准备喝的水，药和手机。 | First, keep drinking water, medicine and a phone power supply at home. | Pertama, siapkan air minum, obat, dan sumber listrik ponsel di rumah.
+> 第二，要知道附近哪里最安全，听到消息就马上转移。 | Second, know where the safest place nearby is and move as soon as you hear the news. | Kedua, ketahui tempat paling aman di sekitar dan segera mengungsi begitu mendengar kabar.
+> 第三，遇到危险的时候不要冒险，要马上打电话求救。 | Third, don't take risks when in danger; call for help at once. | Ketiga, jangan nekat saat dalam bahaya; segera telepon minta tolong.
+
+lesson Review: when disaster strikes | Ulasan: saat bencana datang
+mean 灾区 | 灾区 灾难 家园
+listen 洪水 | 洪水 红色 黄色
+colloc 重建 家园 | 遭受 旱灾 | 发生 火灾 | 救援 人员
+contrast 事后 过后 | 事后 means after a particular event has happened, often when people look back on it, as in 事后才知道. 过后 is placed after a time or event to mean "after it is over", as in 大雨过后. | 事后 berarti setelah suatu kejadian, sering saat orang mengingat kembali, seperti 事后才知道. 过后 diletakkan setelah waktu atau peristiwa dengan arti "setelah itu berlalu", seperti 大雨过后.
+> 事后他才知道自己有多险。 | Only afterwards did he realise how close a call it had been. | Setelah kejadian dia baru sadar betapa berbahayanya itu.
+compose 频繁 8 | 最近几年，台风越来越频繁了。 | In recent years typhoons have become more and more frequent. | Beberapa tahun terakhir topan makin sering terjadi.
+build 消防人员冒着危险扑灭了大火。 | The firefighters braved the danger and put out the fire. | Petugas pemadam kebakaran menerjang bahaya dan memadamkan api. | 阻挡 补偿
+respond Rina | 台风来了，我们应该什么时候转移？ | The typhoon is coming. When should we move out? | Topan datang. Kapan kita harus mengungsi?
+- 等水淹没了二楼再走。 | Leave when the water covers the first floor. | Pergi setelah air menggenangi lantai dua.
+* 越早越好，不要等到房子被淹了。 | The earlier the better; don't wait until the house is flooded. | Makin cepat makin baik; jangan tunggu rumah tergenang.
+- 我们去商店买衣服吧。 | Let's go and buy clothes at the shop. | Ayo kita beli baju di toko.
+match 台风 伤员 求救 过后
+listen 灾害 | 灾害 再见 才
+match 火灾 爆发 躲避 眼看

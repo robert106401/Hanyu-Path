@@ -1,7 +1,35 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U39_TEXT is the short text of the unit's reading & writing lesson. */
+const U39_TEXT: Passage = {
+  title: { en: 'Good wishes', id: 'Doa dan harapan' },
+  lines: [
+    { sentence: say(['打工', '结束', '以后', '，', '经理', '告诉', '丽娜', '一', '个', '好', '消息', '。'], 'After her job ended, the manager told Rina some good news.', 'Setelah masa kerjanya selesai, manajer memberi Rina kabar baik.') },
+    { sentence: say(['公司', '在', '雅加达', '有', '一', '家', '分', '公司', '，', '问', '她', '想', '不', '想', '去', '那里', '工作', '。'], 'The company has a branch in Jakarta and asked whether she would like to work there.', 'Perusahaan punya kantor cabang di Jakarta dan bertanya apakah dia mau bekerja di sana.') },
+    { sentence: say(['丽娜', '又', '高兴', '又', '担心', '，', '她', '说', '想', '再', '考虑', '考虑', '。'], 'Rina was happy but worried, and said she wanted to think it over.', 'Rina senang sekaligus khawatir, dan bilang ingin memikirkannya dulu.') },
+    { sentence: say(['同事', '们', '听说', '以后', '，', '都', '来', '祝贺', '她', '。'], 'When her colleagues heard, they all came to congratulate her.', 'Setelah mendengarnya, rekan-rekannya datang memberi selamat.') },
+    { sentence: say(['大家', '给', '她', '写', '了', '很', '多', '卡', '片', '，', '祝', '她', '今后', '一切', '顺利', '。'], 'Everyone wrote her lots of cards, wishing her all the best from now on.', 'Semua orang menulis banyak kartu untuknya, mendoakan semuanya lancar ke depannya.') },
+    { sentence: say(['小', '张', '说', '，', '就是', '你', '回', '了', '雅加达', '，', '我们', '也', '是', '好', '朋友', '。'], 'Xiao Zhang said: even if you go back to Jakarta, we\'ll still be good friends.', 'Xiao Zhang bilang, meskipun kamu pulang ke Jakarta, kita tetap teman baik.') },
+    { sentence: say(['丽娜', '感谢', '大家', '这', '一', '年', '的', '帮助', '，', '她', '说', '这', '是', '她', '最', '难忘', '的', '一', '年', '。'], 'Rina thanked everyone for their help this year and said it had been her most unforgettable year.', 'Rina berterima kasih atas bantuan semua orang tahun ini dan bilang itu tahun yang paling tak terlupakan.') },
+    { sentence: say(['晚上', '，', '李明', '给', '她', '打电话', '，', '说', '她', '走', '的', '时候', '，', '他', '说', '什么', '也', '得_dei', '去', '送', '她', '。'], 'That evening Li Ming phoned and said that when she leaves, he will see her off no matter what.', 'Malamnya Li Ming menelepon dan bilang kalau dia pergi, apa pun yang terjadi dia harus mengantarnya.') },
+    { sentence: say(['丽娜', '很', '感动', '，', '她', '觉得', '在', '北京', '留下', '了', '很', '多', '美好', '的', '回忆', '。'], 'Rina was moved; she felt she had made many happy memories in Beijing.', 'Rina terharu; dia merasa meninggalkan banyak kenangan indah di Beijing.') },
+  ],
+};
+
+/** U39_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U39_TALK: Passage = {
+  title: { en: 'Li Ming\'s phone call', id: 'Telepon dari Li Ming' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '听说', '公司', '让', '你', '去', '雅加达', '工作', '，', '祝贺', '你', '！'], 'Rina, I heard the company wants you to work in Jakarta. Congratulations!', 'Rina, katanya perusahaan memintamu bekerja di Jakarta. Selamat!') },
+    { speaker: Character.Rina, sentence: say(['谢谢', '！', '不过', '我', '还', '没有', '决定', '。'], 'Thanks! But I haven\'t decided yet.', 'Terima kasih! Tapi aku belum memutuskan.') },
+    { speaker: Character.Li, sentence: say(['不', '着急', '，', '慢', '慢', '考虑', '。', '你', '什么', '时候', '走', '？'], 'No rush, take your time. When are you leaving?', 'Tidak usah buru-buru, pikirkan pelan-pelan. Kapan kamu berangkat?') },
+    { speaker: Character.Rina, sentence: say(['大概', '下', '个', '月', '。', '你', '不用', '送', '我', '，', '机场', '太', '远', '了', '。'], 'Probably next month. You don\'t have to see me off; the airport is too far.', 'Mungkin bulan depan. Tidak usah mengantar, bandaranya terlalu jauh.') },
+    { speaker: Character.Li, sentence: say(['那', '不行', '，', '你', '走', '的', '时候', '，', '我', '说', '什么', '也', '得_dei', '去', '送', '你', '。'], 'No way. When you leave, I\'m seeing you off whatever you say.', 'Tidak bisa. Kalau kamu pergi, apa pun katamu aku harus mengantarmu.') },
+    { speaker: Character.Rina, sentence: say(['好', '吧', '，', '那', '就', '麻烦', '你', '了', '。', '晚安', '！'], 'All right, thanks so much. Good night!', 'Baiklah, terima kasih banyak. Selamat malam!') },
+  ],
+};
 /**
  * HSK4_UNIT39 teaches farewells and good wishes with 2025 level-1 to level-3
  * words, level-4 words planned for earlier units and this unit's level-4
@@ -280,6 +308,45 @@ export const HSK4_UNIT39: Unit = {
         },
         { kind: K.Write, word: '难忘', char: '忘' },
         { kind: K.Match, words: ['美好', '难忘', '晚安', '友谊', '一切'] },
+      ],
+    },
+    {
+      id: 'hsk4-u39-text',
+      title: { en: 'Reading & writing: saying goodbye', id: 'Membaca & menulis: berpamitan' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U39_TEXT },
+        { kind: K.ReadPassage, passage: U39_TEXT, question: { prompt: say(['经理', '告诉', '丽娜', '什么', '好', '消息', '？'], 'What good news did the manager give Rina?', 'Kabar baik apa yang disampaikan manajer?'), options: [say(['她', '的', '工资', '增加', '了'], 'Her pay has gone up', 'Gajinya naik'),
+          say(['可以', '去', '雅加达', '分', '公司', '工作'], 'She can work at the Jakarta branch', 'Dia bisa bekerja di cabang Jakarta'),
+          say(['她', '可以', '多', '休息', '几', '天'], 'She can rest a few more days', 'Dia bisa istirahat beberapa hari lagi'),
+          say(['公司', '要', '请', '她', '吃', '饭'], 'The company will treat her to dinner', 'Perusahaan akan mentraktirnya makan')], answer: 1 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U39_TEXT, question: { prompt: say(['丽娜', '听', '到', '消息', '以后', '怎么样', '？'], 'How did Rina react to the news?', 'Bagaimana reaksi Rina mendengar kabar itu?'), options: [say(['马上', '同意', '了'], 'Agreed at once', 'Langsung setuju'),
+          say(['拒绝', '了'], 'Said no', 'Menolak'),
+          say(['又', '高兴', '又', '担心'], 'Happy but worried', 'Senang sekaligus khawatir'),
+          say(['很', '生气'], 'Was angry', 'Marah')], answer: 2 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U39_TEXT, question: { prompt: say(['小', '张', '对', '丽娜', '说', '了', '什么', '？'], 'What did Xiao Zhang tell Rina?', 'Apa kata Xiao Zhang kepada Rina?'), options: [say(['就是', '她', '回', '了', '雅加达', '，', '大家', '也', '是', '好', '朋友'], 'Even if she goes back, they\'ll still be friends', 'Meski dia pulang, mereka tetap berteman'),
+          say(['希望', '她', '留', '在', '北京'], 'He hopes she\'ll stay in Beijing', 'Berharap dia tinggal di Beijing'),
+          say(['他', '也', '要', '去', '雅加达'], 'He\'s going to Jakarta too', 'Dia juga akan ke Jakarta'),
+          say(['明天', '一起', '吃', '饭'], 'Let\'s have dinner tomorrow', 'Besok makan bersama')], answer: 0 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U39_TALK, question: { prompt: say(['丽娜', '决定', '去', '雅加达', '工作', '了', '吗', '？'], 'Has Rina decided to work in Jakarta?', 'Apakah Rina sudah memutuskan bekerja di Jakarta?'), options: [say(['已经', '决定', '去', '了'], 'Yes, she\'s going', 'Sudah, dia akan pergi'),
+          say(['决定', '不', '去', '了'], 'She\'s decided not to', 'Memutuskan tidak pergi'),
+          say(['还', '没有', '决定'], 'Not yet', 'Belum memutuskan'),
+          say(['经理', '不', '让', '她', '去'], 'The manager won\'t let her', 'Manajer tidak mengizinkan')], answer: 2 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U39_TALK, question: { prompt: say(['李明', '要', '做', '什么', '？'], 'What is Li Ming going to do?', 'Apa yang akan dilakukan Li Ming?'), options: [say(['跟', '丽娜', '一起', '去', '雅加达'], 'Go to Jakarta with Rina', 'Ikut Rina ke Jakarta'),
+          say(['去', '机场', '送', '丽娜'], 'See Rina off at the airport', 'Mengantar Rina ke bandara'),
+          say(['给', '丽娜', '买', '机票'], 'Buy Rina\'s ticket', 'Membelikan tiket untuk Rina'),
+          say(['去', '公司', '工作'], 'Work at the company', 'Bekerja di perusahaan')], answer: 1 }, part: { index: 2, of: 2 } },
+        { kind: K.Insert, lines: [say(['经理', '告诉', '丽娜', '，', '她', '可以', '去', '雅加达', '分', '公司', '工作', '。'], 'The manager told Rina she could work at the Jakarta branch.', 'Manajer memberi tahu Rina dia bisa bekerja di cabang Jakarta.'),
+          say(['丽娜', '又', '高兴', '又', '担心', '，', '想', '再', '考虑', '考虑', '。'], 'Rina was happy but worried and wanted to think it over.', 'Rina senang sekaligus khawatir dan ingin memikirkannya dulu.'),
+          say(['同事', '们', '都', '来', '祝贺', '她', '，', '祝', '她', '一切', '顺利', '。'], 'Her colleagues came to congratulate her and wished her all the best.', 'Rekan-rekannya datang memberi selamat dan mendoakan semuanya lancar.'),
+          say(['李明', '说', '，', '她', '走', '的', '时候', '，', '他', '说', '什么', '也', '得_dei', '去', '送', '她', '。'], 'Li Ming said he would see her off no matter what.', 'Li Ming bilang apa pun yang terjadi dia akan mengantarnya.'),
+          say(['丽娜', '觉得', '这', '是', '她', '最', '难忘', '的', '一', '年', '。'], 'Rina felt it was her most unforgettable year.', 'Rina merasa itu tahun yang paling tak terlupakan.')], removed: [1, 3], extra: [say(['雅加达', '的', '冬天', '不', '冷', '。'], 'Jakarta has no cold winter.', 'Jakarta tidak punya musim dingin.')] },
+        { kind: K.Compose, word: '祝', model: say(['祝', '你', '生日', '快乐', '，', '每', '天', '都', '开', '开心', '心', '的', '！'], 'Happy birthday! May every day be happy!', 'Selamat ulang tahun! Semoga setiap hari bahagia!'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Write a goodbye card to a friend or teacher: thank them for something, recall a memory, and give a good wish. Write at least 80 characters.', id: 'Tulis kartu perpisahan untuk teman atau guru: berterima kasih atas sesuatu, ceritakan satu kenangan, dan sampaikan doa. Tulis minimal 80 karakter.' }, minChars: 80, targets: ['感谢', '难忘', '祝'], checklist: [{ en: 'I thanked them for something specific.', id: 'Aku berterima kasih atas sesuatu yang spesifik.' }, { en: 'I recalled one memory.', id: 'Aku menceritakan satu kenangan.' }, { en: 'I gave a good wish (祝你……).', id: 'Aku menyampaikan doa (祝你……).' }], model: [say(['王', '老师', '，', '您', '好', '！', '我', '马上', '就', '要', '离开', '北京', '了', '。'], 'Hello Teacher Wang! I\'m about to leave Beijing.', 'Halo Bu Wang! sebentar lagi aku akan meninggalkan Beijing.'),
+          say(['感谢', '您', '这', '两', '年', '对', '我', '的', '帮助', '。'], 'Thank you for your help these two years.', 'Terima kasih atas bantuan Ibu selama dua tahun ini.'),
+          say(['我', '最', '难忘', '的', '是', '中文', '比赛', '的', '时候', '，', '您', '每', '天', '下课', '以后', '都', '陪', '我们', '练习', '。'], 'What I\'ll never forget is how you practised with us every day after class before the Chinese contest.', 'Yang paling tak terlupakan adalah saat lomba bahasa Mandarin, Ibu setiap hari menemani kami berlatih sepulang kelas.'),
+          say(['就是', '我', '回', '了', '雅加达', '，', '也', '会', '经常', '给', '您', '写', '信', '。'], 'Even when I\'m back in Jakarta, I\'ll write to you often.', 'Meski aku sudah di Jakarta, aku akan sering menulis surat untuk Ibu.'),
+          say(['我', '会', '想', '您', '的', '，', '祝', '您', '身体', '健康', '，', '工作', '愉快', '！'], 'I will miss you. Wishing you good health and happiness in your work!', 'Aku akan merindukan Ibu. Semoga Ibu sehat selalu dan bahagia dalam bekerja!')] },
       ],
     },
     {

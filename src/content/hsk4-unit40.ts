@@ -1,7 +1,35 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U40_TEXT is the short text of the unit's reading & writing lesson. */
+const U40_TEXT: Passage = {
+  title: { en: 'Looking back on the year', id: 'Menengok tahun ini' },
+  lines: [
+    { sentence: say(['这', '一', '年', '，', '是', '丽娜', '在', '北京', '过', '得', '最', '丰富', '的', '一', '年', '。'], 'This was Rina\'s fullest year in Beijing.', 'Tahun ini adalah tahun paling berwarna bagi Rina di Beijing.') },
+    { sentence: say(['第', '二', '学期', '，', '她', '和', '同学', '在', '学校', '外面', '租', '了', '房子', '，', '开始', '自己', '照顾', '自己', '。'], 'In the second term she rented a flat off campus with a classmate and started looking after herself.', 'Pada semester kedua dia menyewa rumah di luar kampus bersama teman dan mulai mengurus diri sendiri.') },
+    { sentence: say(['暑假', '的', '时候', '，', '她', '去', '了', '很', '多', '地方', '旅游', '，', '看', '到', '了', '中国', '不同', '地方', '的', '样子', '。'], 'In the summer holiday she travelled to many places and saw what different parts of China are like.', 'Saat liburan musim panas dia berwisata ke banyak tempat dan melihat wajah berbagai daerah di Tiongkok.') },
+    { sentence: say(['新', '学期', '，', '她', '当', '了', '队长', '，', '带', '着', '同学', '们', '在', '中文', '比赛', '中', '获得', '了', '第', '二', '名', '。'], 'In the new term she became team captain and led her classmates to second place in the Chinese contest.', 'Di semester baru dia menjadi kapten dan membawa timnya meraih juara dua lomba bahasa Mandarin.') },
+    { sentence: say(['后来', '，', '她', '在', '海天', '公司', '打工', '，', '学', '会', '了', '怎么', '跟', '同事', '和', '顾客', '打', '交', '道', '。'], 'Later she worked part-time at Haitian and learned how to deal with colleagues and customers.', 'Kemudian dia bekerja paruh waktu di Haitian dan belajar cara berhubungan dengan rekan dan pelanggan.') },
+    { sentence: say(['尽管', '遇到', '过_guo', '很', '多', '困难', '，', '但是', '她', '从来', '没有', '放弃', '。'], 'Although she ran into many difficulties, she never gave up.', 'Meski menghadapi banyak kesulitan, dia tidak pernah menyerah.') },
+    { sentence: say(['随着', '时间', '过去', '，', '她', '不仅', '中文', '进', '步', '了', '，', '而且', '变', '得', '更加', '自信', '了', '。'], 'As time went by, not only did her Chinese improve, she also became more confident.', 'Seiring waktu, bukan hanya bahasa Mandarinnya yang maju, dia juga makin percaya diri.') },
+    { sentence: say(['现在', '，', '公司', '给', '了', '她', '一', '个', '去', '雅加达', '工作', '的', '机会', '。'], 'Now the company has offered her a chance to work in Jakarta.', 'Sekarang perusahaan memberinya kesempatan bekerja di Jakarta.') },
+    { sentence: say(['无论', '她', '最后', '怎么', '决定', '，', '这', '一', '年', '都', '是', '她', '人生', '中', '难忘', '的', '一', '段', '时间', '。'], 'Whatever she finally decides, this year will be an unforgettable time in her life.', 'Apa pun keputusannya nanti, tahun ini adalah masa yang tak terlupakan dalam hidupnya.') },
+  ],
+};
+
+/** U40_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U40_TALK: Passage = {
+  title: { en: 'One last walk', id: 'Jalan-jalan terakhir' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '你', '还', '记得', '我们', '第', '一', '次', '见面', '的', '时候', '吗', '？'], 'Rina, do you remember when we first met?', 'Rina, masih ingat waktu kita pertama bertemu?') },
+    { speaker: Character.Rina, sentence: say(['记得', '，', '那', '时候', '我', '的', '中文', '很', '差', '，', '你', '说', '的', '中文', '我', '往往', '听', '不', '懂', '。'], 'Yes. My Chinese was poor then, and I often couldn\'t understand you.', 'Ingat. Waktu itu bahasa Mandarinku jelek, aku sering tidak mengerti kamu.') },
+    { speaker: Character.Li, sentence: say(['现在', '你', '说', '得', '比', '我', '还', '快', '了', '。'], 'Now you speak even faster than me.', 'Sekarang kamu bicara lebih cepat dariku.') },
+    { speaker: Character.Rina, sentence: say(['哪里', '！', '这', '都', '是', '因为', '你们', '一直', '帮', '我', '。'], 'Not at all! It\'s all because you\'ve always helped me.', 'Ah, tidak! Itu semua karena kalian selalu membantuku.') },
+    { speaker: Character.Li, sentence: say(['去', '雅加达', '的', '事', '，', '你', '考虑', '得', '怎么样', '了', '？'], 'How\'s your thinking going about Jakarta?', 'Bagaimana pertimbanganmu soal Jakarta?') },
+    { speaker: Character.Rina, sentence: say(['我', '还', '在', '想', '。', '不管', '去', '不', '去', '，', '我们', '都', '是', '好', '朋友', '。'], 'I\'m still thinking. Whether I go or not, we\'ll always be good friends.', 'Aku masih berpikir. Pergi atau tidak, kita tetap teman baik.') },
+  ],
+};
 /**
  * HSK4_UNIT40 is the HSK 4 review unit: it teaches no new words and revisits
  * level-4 words and grammar from units 1–39, one lesson per stretch of the
@@ -306,6 +334,45 @@ export const HSK4_UNIT40: Unit = {
         },
         { kind: K.Write, word: '职业', char: '职' },
         { kind: K.Match, words: ['面试', '任务', '加班', '签证', '职业'] },
+      ],
+    },
+    {
+      id: 'hsk4-u40-text',
+      title: { en: 'Reading & writing: my second year in Beijing', id: 'Membaca & menulis: tahun keduaku di Beijing' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U40_TEXT },
+        { kind: K.ReadPassage, passage: U40_TEXT, question: { prompt: say(['第', '二', '学期', '丽娜', '住', '在', '哪儿', '？'], 'Where did Rina live in the second term?', 'Di mana Rina tinggal pada semester kedua?'), options: [say(['李明', '家'], 'At Li Ming\'s', 'Di rumah Li Ming'),
+          say(['在', '学校', '外面', '租', '的', '房子'], 'In a flat she rented off campus', 'Di rumah sewa di luar kampus'),
+          say(['王', '老师', '家'], 'At Teacher Wang\'s', 'Di rumah Bu Wang'),
+          say(['公司'], 'At the company', 'Di kantor')], answer: 1 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U40_TEXT, question: { prompt: say(['丽娜', '在', '中文', '比赛', '中', '怎么样', '？'], 'How did Rina do in the Chinese contest?', 'Bagaimana hasil Rina di lomba bahasa Mandarin?'), options: [say(['获得', '了', '第', '一', '名'], 'Won first place', 'Juara satu'),
+          say(['没有', '参加'], 'Didn\'t take part', 'Tidak ikut'),
+          say(['当', '了', '队长', '，', '获得', '了', '第', '二', '名'], 'Was captain and won second place', 'Menjadi kapten dan juara dua'),
+          say(['只_zhi', '进入', '了', '第', '一', '场', '比赛'], 'Only got into the first round', 'Hanya masuk babak pertama')], answer: 2 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U40_TEXT, question: { prompt: say(['这', '一', '年', '丽娜', '有', '什么', '变化', '？'], 'How did Rina change this year?', 'Apa perubahan Rina tahun ini?'), options: [say(['不', '喜欢', '北京', '了'], 'She stopped liking Beijing', 'Tidak suka Beijing lagi'),
+          say(['放弃', '了', '中文'], 'She gave up Chinese', 'Berhenti belajar Mandarin'),
+          say(['变', '得', '更', '害羞', '了'], 'She became shyer', 'Makin pemalu'),
+          say(['中文', '进', '步', '了', '，', '更加', '自信', '了'], 'Her Chinese improved and she grew more confident', 'Bahasa Mandarinnya maju dan makin percaya diri')], answer: 3 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U40_TALK, question: { prompt: say(['丽娜', '刚', '认识', '李明', '的', '时候', '，', '中文', '怎么样', '？'], 'What was Rina\'s Chinese like when she first met Li Ming?', 'Bagaimana bahasa Mandarin Rina waktu baru kenal Li Ming?'), options: [say(['很', '差', '，', '往往', '听', '不', '懂'], 'Poor, she often couldn\'t understand', 'Jelek, sering tidak mengerti'),
+          say(['已经', '很', '好', '了'], 'Already good', 'Sudah bagus'),
+          say(['比', '李明', '说', '得', '快'], 'Faster than Li Ming', 'Lebih cepat dari Li Ming'),
+          say(['一', '句', '都', '不', '会', '说'], 'She couldn\'t say a word', 'Satu kalimat pun tidak bisa')], answer: 0 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U40_TALK, question: { prompt: say(['丽娜', '决定', '去', '雅加达', '了', '吗', '？'], 'Has Rina decided to go to Jakarta?', 'Apakah Rina sudah memutuskan ke Jakarta?'), options: [say(['决定', '去', '了'], 'Yes', 'Sudah'),
+          say(['决定', '不', '去', '了'], 'She won\'t go', 'Tidak jadi'),
+          say(['李明', '不', '让', '她', '去'], 'Li Ming won\'t let her', 'Li Ming melarang'),
+          say(['还', '在', '想'], 'She\'s still thinking', 'Masih berpikir')], answer: 3 }, part: { index: 2, of: 2 } },
+        { kind: K.Order, items: [say(['丽娜', '和', '同学', '在', '学校', '外面', '租', '了', '房子', '。'], 'Rina rented a flat off campus with a classmate.', 'Rina menyewa rumah di luar kampus bersama teman.'),
+          say(['暑假', '的', '时候', '，', '她', '去', '了', '很', '多', '地方', '旅游', '。'], 'In the summer holiday she travelled to many places.', 'Saat liburan musim panas dia berwisata ke banyak tempat.'),
+          say(['她', '在', '中文', '比赛', '中', '获得', '了', '第', '二', '名', '。'], 'She won second place in the Chinese contest.', 'Dia meraih juara dua lomba bahasa Mandarin.'),
+          say(['她', '在', '海天', '公司', '打工', '。'], 'She worked part-time at Haitian.', 'Dia bekerja paruh waktu di Haitian.'),
+          say(['公司', '给', '了', '她', '去', '雅加达', '工作', '的', '机会', '。'], 'The company offered her a job in Jakarta.', 'Perusahaan menawarinya bekerja di Jakarta.')], hint: { en: 'Put Rina\'s year in order.', id: 'Urutkan tahun Rina.' } },
+        { kind: K.Compose, word: '无论', model: say(['无论', '工作', '多', '忙', '，', '他', '每', '天', '都', '给', '妈妈', '打电话', '。'], 'However busy work is, he calls his mum every day.', 'Sesibuk apa pun, dia menelepon ibunya setiap hari.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Look back on your Chinese learning so far: what have you done, what was hard, and what is your plan? Write at least 80 characters.', id: 'Tengok kembali belajar bahasa Mandarinmu sejauh ini: apa yang sudah kamu lakukan, apa yang sulit, dan apa rencanamu? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['不仅', '尽管', '无论'], checklist: [{ en: 'I said what I have learned or done.', id: 'Aku menyebutkan apa yang sudah kupelajari atau kulakukan.' }, { en: 'I said what was hard (尽管……，但是……).', id: 'Aku menyebutkan apa yang sulit (尽管……，但是……).' }, { en: 'I said my plan (无论……，都……).', id: 'Aku menyebutkan rencanaku (无论……，都……).' }], model: [say(['我', '学习', '中文', '已经', '两', '年', '了', '。'], 'I\'ve been learning Chinese for two years.', 'Aku sudah belajar bahasa Mandarin dua tahun.'),
+          say(['现在', '我', '不仅', '能', '跟', '中国', '人', '聊', '天', '，', '而且', '能', '看', '懂', '简单', '的', '文章', '。'], 'Now I can not only chat with Chinese people but also read simple articles.', 'Sekarang aku tidak hanya bisa mengobrol dengan orang Tiongkok, tetapi juga bisa membaca artikel sederhana.'),
+          say(['尽管', '汉字', '很', '难', '记', '，', '但是', '我', '每', '天', '都', '坚持', '写', '半', '个', '小时', '。'], 'Although characters are hard to remember, I keep writing for half an hour every day.', 'Meski hanzi sulit diingat, aku tetap menulis setengah jam setiap hari.'),
+          say(['我', '的', '目标', '是', '明年', '去', '北京', '的', '大学', '留学', '。'], 'My goal is to study at a university in Beijing next year.', 'Targetku kuliah di universitas di Beijing tahun depan.'),
+          say(['无论', '遇到', '什么', '困难', '，', '我', '都', '会', '继续', '努力', '。'], 'Whatever difficulties I meet, I\'ll keep working hard.', 'Apa pun kesulitannya, aku akan terus berusaha.')] },
       ],
     },
     {

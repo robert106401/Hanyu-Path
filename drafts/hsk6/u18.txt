@@ -1,0 +1,256 @@
+unit 6 18
+title The rhythms of nature | Irama alam
+scene Rina writes about the tides, the seasons and birds that fly south | Rina menulis tentang pasang surut, musim, dan burung yang terbang ke selatan
+emblem 周期
+doc HSK6_UNIT18 is unit 18 of HSK 6: Rina's column explains the regular patterns of nature, from
+doc the daily rise and fall of the sea to the seasons and birds that fly south each autumn, and she
+doc and Li Ming are caught in a summer storm. Uses 2025 levels 1–5 plus this unit's level-6 words
+doc only. Grammar: 〔六级 450〕 主语（非生物体）+把+宾语+动词+其他成分. All text is original.
+
+const CYCLES | is Rina's popular-science piece on nature's patterns, the unit's main reading text.
+ptitle Nature keeps time | Alam punya jadwalnya sendiri
+= 大自然里有很多按周期发生的变化。 | Nature is full of changes that happen in regular cycles. | Alam penuh dengan perubahan yang terjadi menurut siklus.
+= 比如海边的水面，每天都会变高两次，变低两次。 | Take the sea by the shore: every day its surface rises twice and falls twice. | Misalnya permukaan laut di tepi pantai, setiap hari naik dua kali dan turun dua kali.
+= 这是因为月亮把海水一点儿一点儿地吸向了自己。 | That is because the moon pulls the seawater towards itself little by little. | Ini karena bulan menarik air laut sedikit demi sedikit ke arahnya.
+= 季节的变化也是这样，每年都按时到来。 | The seasons are the same: they arrive on time every year. | Pergantian musim juga begitu, setiap tahun datang tepat waktu.
+= 北方的冬天极为严寒，夏天又很炎热，南方的气候比较温和，常年潮湿。 | Northern winters are bitterly cold and the summers scorching, while the south is mild and damp all year. | Musim dingin di utara sangat dingin dan musim panasnya sangat panas, sedangkan selatan beriklim sejuk dan lembap sepanjang tahun.
+= 每年秋天，很多鸟会离开北方，飞到几千公里以外的南方。 | Every autumn many birds leave the north and fly to the south, thousands of kilometres away. | Setiap musim gugur banyak burung meninggalkan utara dan terbang ke selatan yang jauhnya ribuan kilometer.
+= 它们不会走错路，第二年春天还能飞回原来的地方，这是一种本能。 | They don't lose their way and return to the same place the next spring. It is an instinct. | Mereka tidak tersesat dan musim semi berikutnya bisa terbang kembali ke tempat semula. Itu naluri.
+= 春天到了，温度适宜，很多野生动物开始繁殖。 | When spring comes and the temperature is right, many wild animals start to breed. | Saat musim semi tiba dan suhunya cocok, banyak hewan liar mulai berkembang biak.
+= 蜜蜂和蚂蚁也忙了起来，大地上到处都是生命力。 | Bees and ants get busy too, and the land is full of life. | Lebah dan semut pun mulai sibuk, dan bumi penuh daya hidup.
+= 夏天常常有阵雨，一阵大雨以后，天上有时会出现彩虹。 | Summer often brings showers, and after a burst of heavy rain a rainbow sometimes appears. | Musim panas sering ada hujan sebentar, dan setelah hujan lebat kadang muncul pelangi.
+= 有时候，一场大雨就把小路变成了一条小河。 | Sometimes one downpour turns a path into a stream. | Kadang satu kali hujan lebat mengubah jalan setapak menjadi sungai kecil.
+= 可是这几年，极端天气越来越多，有的地方异常炎热，有的地方异常干燥。 | But in recent years extreme weather has become more common: some places are unusually hot, others unusually dry. | Tetapi beberapa tahun ini cuaca ekstrem makin sering: ada tempat yang luar biasa panas, ada yang luar biasa kering.
+= 了解自然的这些变化，能帮助我们更好地保护自己。 | Understanding these changes in nature helps us protect ourselves better. | Memahami perubahan alam ini membantu kita melindungi diri dengan lebih baik.
+
+const STORM | is Rina and Li Ming caught in a summer storm, the unit's listening dialogue.
+ptitle Caught in the rain | Kehujanan
+= Li: 今天天气这么晴朗，我们去公园走走吧。 | It's so clear and sunny today. Let's go for a walk in the park. | Cuaca hari ini cerah sekali. Ayo jalan-jalan ke taman.
+= Rina: 好啊，不过听说下午可能有阵雨。 | Sure, but I heard there might be showers this afternoon. | Boleh, tapi katanya sore nanti mungkin ada hujan sebentar.
+= Li: 没有关系，我带了伞。 | No problem, I've brought an umbrella. | Tidak apa-apa, aku bawa payung.
+= Rina: 你听，打雷了！ | Listen, it's thundering! | Dengar, ada guntur!
+= Li: 刚才还是大太阳，一下子就要下雨了。 | A moment ago it was bright sunshine, and suddenly it's about to rain. | Barusan masih terik, tiba-tiba sudah mau hujan.
+= Rina: 快到那边的房子里去，别被雨淋了。 | Quick, into that building over there, or we'll get soaked. | Cepat masuk ke bangunan di sana, jangan sampai kehujanan.
+= Li: 好大的雨！还好我们跑得快。 | What a downpour! Good thing we ran fast. | Hujannya deras sekali! Untung kita lari cepat.
+= Rina: 你看，雨停了，天上出现了一道彩虹！ | Look, the rain has stopped and there's a rainbow! | Lihat, hujan berhenti dan muncul pelangi!
+= Li: 夏天的雨就是这样，来得快，去得也快。 | Summer rain is like that: it comes fast and goes fast. | Hujan musim panas memang begitu: datang cepat, pergi pun cepat.
+
+const BIRDS | is the short story learners retell aloud.
+ptitle Birds that fly south | Burung yang terbang ke selatan
+= 每年秋天，北方开始变冷。 | Every autumn the north starts to get cold. | Setiap musim gugur utara mulai dingin.
+= 很多鸟离开北方，飞到几千公里以外的南方。 | Many birds leave the north and fly thousands of kilometres south. | Banyak burung meninggalkan utara dan terbang ribuan kilometer ke selatan.
+= 它们不会走错路，这是一种本能。 | They never lose their way. It's an instinct. | Mereka tidak tersesat. Itu naluri.
+= 第二年春天，温度适宜了，它们又飞回北方。 | The next spring, when the temperature is right, they fly north again. | Musim semi berikutnya, saat suhu cocok, mereka terbang kembali ke utara.
+= 它们在那里繁殖，生下小鸟。 | They breed there and raise their young. | Mereka berkembang biak di sana dan menetaskan anak burung.
+
+lesson Nature's rhythms: sun, rain and storms | Irama alam: matahari, hujan, dan badai
+teach 晴朗 阵雨 一阵 打雷 雷 闪电 闪 淋 彩虹 潮湿 干燥
+new 晴朗 | 今天天气晴朗，很适合出去走走。 | It's clear and sunny today, perfect for going out. | Hari ini cerah, sangat cocok untuk jalan-jalan.
+new 阵雨 | 下午可能会有阵雨，记得带伞。 | There may be showers this afternoon. Remember your umbrella. | Sore nanti mungkin ada hujan sebentar, jangan lupa bawa payung.
+new 一阵 | 外面刮了一阵大风。 | A gust of strong wind blew outside. | Di luar bertiup angin kencang sebentar.
++ 一阵大雨 | a burst of heavy rain | hujan lebat sebentar
+listen 一阵 | 一阵 一直 一起
+new 打雷 | 打雷的时候，不要站在大树下面。 | Don't stand under big trees when it's thundering. | Saat ada petir, jangan berdiri di bawah pohon besar.
+new 雷 | 雷声越来越大了。 | The thunder is getting louder and louder. | Suara guntur makin keras.
+new 闪电 | 天上出现了一道闪电。 | A flash of lightning appeared in the sky. | Kilat muncul di langit.
+mean 闪电 | 闪电 彩虹 阵雨
+new 闪 | 很远的地方有一个灯闪了一下。 | A light far away flashed once. | Sebuah lampu di kejauhan berkilat sekali.
+new 淋 | 他忘了带伞，被雨淋了。 | He forgot his umbrella and got soaked. | Dia lupa bawa payung dan kehujanan.
++ 被雨淋 | get caught in the rain | kehujanan
+listen 淋 | 淋 零 里
+new 彩虹 | 雨停了，天上出现了彩虹。 | The rain stopped and a rainbow appeared. | Hujan berhenti dan muncul pelangi.
+new 潮湿 | 南方的春天很潮湿，衣服很难干。 | Spring in the south is damp, and clothes take ages to dry. | Musim semi di selatan sangat lembap, pakaian sulit kering.
+new 干燥 | 北方的冬天很干燥，要多喝水。 | Northern winters are dry, so drink plenty of water. | Musim dingin di utara sangat kering, jadi banyak minum air.
+listen 干燥 | 干燥 感到 干净
+contrast 潮湿 干燥 | 潮湿 means damp, with a lot of water in the air, like the south in spring. 干燥 is the opposite: dry, with little water in the air, like a northern winter. | 潮湿 berarti lembap, udaranya banyak mengandung air, seperti selatan di musim semi. 干燥 sebaliknya: kering, udaranya sedikit air, seperti musim dingin di utara.
+> 这里的空气很干燥。 | The air here is very dry. | Udara di sini sangat kering.
+build 下午可能有阵雨，别被雨淋了。 | There may be showers this afternoon; don't get soaked. | Sore nanti mungkin hujan sebentar, jangan sampai kehujanan. | 闪电 晴朗
+build 雨停了，天上出现了彩虹。 | The rain stopped and a rainbow appeared. | Hujan berhenti dan muncul pelangi. | 雷 潮湿
+respond Li | 外面在打雷，我们还出去吗？ | It's thundering outside. Are we still going out? | Di luar ada petir. Kita masih jadi keluar?
+* 等雨停了再去吧。 | Let's wait till the rain stops. | Tunggu hujan reda saja.
+- 我已经吃饱了。 | I'm already full. | Aku sudah kenyang.
+- 他是我的同学。 | He's my classmate. | Dia teman sekelasku.
+match 晴朗 打雷 闪 干燥
+
+lesson Nature's rhythms: heat and cold | Irama alam: panas dan dingin
+teach 炎热 严寒 温和 中暑 羽绒服 湿度 适宜 极端 极为 异常 调节
+new 炎热 | 夏天的中午非常炎热。 | Summer middays are scorching hot. | Siang hari di musim panas sangat terik.
+new 严寒 | 北方冬天严寒，有时候到零下二十摄氏度。 | Northern winters are bitterly cold, sometimes twenty below zero. | Musim dingin di utara sangat dingin, kadang sampai dua puluh derajat di bawah nol.
+new 温和 | 这里的气候很温和，不冷也不热。 | The climate here is mild, neither cold nor hot. | Iklim di sini sejuk, tidak dingin dan tidak panas.
+mean 温和 | 温和 炎热 严寒
+new 中暑 | 天气太热，他在外面工作中暑了。 | It was so hot that he got heatstroke working outside. | Cuaca sangat panas sehingga dia terkena sengatan panas saat bekerja di luar.
+new 羽绒服 | 冬天去北方，要带一件厚羽绒服。 | Take a thick down jacket if you go north in winter. | Kalau ke utara di musim dingin, bawalah jaket bulu angsa yang tebal.
+listen 中暑 | 中暑 中午 种
+new 湿度 | 今天的湿度很高，觉得很不舒服。 | Humidity is high today, and it feels uncomfortable. | Kelembapan hari ini tinggi, rasanya tidak nyaman.
+new 适宜 | 春天的温度很适宜，人们都喜欢出去玩。 | Spring temperatures are just right, and everyone likes going out. | Suhu musim semi sangat cocok, semua orang suka keluar bermain.
+new 极端 | 最近极端天气越来越多了。 | Extreme weather has become more common recently. | Akhir-akhir ini cuaca ekstrem makin sering.
++ 极端天气 | extreme weather | cuaca ekstrem
+new 极为 | 这个地方夏天极为炎热。 | It is extremely hot here in summer. | Tempat ini sangat panas di musim panas.
+listen 极为 | 极为 机会 季节
+new 异常 | 今年冬天异常温和，一次雪也没有下。 | This winter has been unusually mild; it hasn't snowed once. | Musim dingin tahun ini luar biasa hangat, salju tidak turun sekali pun.
+new 调节 | 人的身体能自己调节温度。 | The human body can regulate its own temperature. | Tubuh manusia bisa mengatur suhunya sendiri.
+mean 调节 | 调节 适宜 湿度
+contrast 极为 极端 | 极为 is an adverb meaning "extremely" and goes before an adjective: 极为炎热. 极端 is an adjective meaning "extreme", usually before a noun: 极端天气. | 极为 adalah kata keterangan "sangat" dan diletakkan sebelum kata sifat: 极为炎热. 极端 adalah kata sifat "ekstrem", biasanya sebelum kata benda: 极端天气.
+> 这件事极为重要。 | This matter is extremely important. | Hal ini sangat penting.
+build 天气太炎热，多喝水才不会中暑。 | It's scorching; drink plenty of water and you won't get heatstroke. | Cuaca sangat panas; banyak minum air supaya tidak terkena sengatan panas. | 严寒 羽绒服
+build 这里的气候极为温和。 | The climate here is extremely mild. | Iklim di sini sangat sejuk. | 异常 湿度
+respond Rina | 去北方要带什么衣服？ | What clothes should I take to the north? | Pakaian apa yang harus kubawa ke utara?
+- 带一本书吧。 | Take a book. | Bawa sebuah buku.
+* 那里严寒，一定要带羽绒服。 | It's bitterly cold there; you must take a down jacket. | Di sana sangat dingin, kamu harus bawa jaket bulu angsa.
+- 我坐飞机去。 | I'm going by plane. | Aku naik pesawat.
+match 炎热 中暑 适宜 调节
+
+lesson Nature's rhythms: water and sea | Irama alam: air dan laut
+teach 海面 水面 水流 浮 滴 露 沟 鲨鱼 捕 均匀 大地
+new 海面 | 太阳出来了，海面变得很亮。 | The sun came out and the sea's surface grew bright. | Matahari terbit dan permukaan laut menjadi terang.
+new 水面 | 一只小鸟停在水面上。 | A little bird rested on the water. | Seekor burung kecil hinggap di permukaan air.
+mean 水面 | 水面 海面 水流
+new 水流 | 这条河的水流很快，不能下去游泳。 | The river's current is fast; you mustn't swim in it. | Arus sungai ini deras, tidak boleh berenang di sana.
+new 浮 | 一个空瓶子浮在水面上。 | An empty bottle floats on the water. | Sebuah botol kosong mengapung di permukaan air.
+listen 浮 | 浮 不 路
+new 滴 | 天上开始滴雨了。 | It's started to spit with rain. | Langit mulai meneteskan hujan.
++ 一滴水 | a drop of water | setetes air
+new 露 | 早上，草上有很多露。 | In the morning there's a lot of dew on the grass. | Pagi hari banyak embun di rumput.
+new 沟 | 路边有一条沟，雨水都流到了沟里。 | There's a ditch by the road, and the rainwater all ran into it. | Di tepi jalan ada parit, dan air hujan mengalir ke dalamnya.
+new 鲨鱼 | 这片海里有鲨鱼，游泳要小心。 | There are sharks in this sea; be careful swimming. | Di laut ini ada hiu, hati-hati berenang.
+listen 鲨鱼 | 鲨鱼 沙发 上午
+new 捕 | 鸟会到水面上捕鱼。 | Birds come to the water's surface to catch fish. | Burung datang ke permukaan air untuk menangkap ikan.
+new 均匀 | 这个地方一年的雨水很均匀。 | Rain here is spread evenly through the year. | Hujan di tempat ini merata sepanjang tahun.
+new 大地 | 春天来了，大地上开满了花。 | Spring has come and the land is full of flowers. | Musim semi tiba dan bumi penuh bunga.
+contrast 海面 水面 | 海面 is only the surface of the sea. 水面 is the surface of any water, a river, a lake or the sea. | 海面 hanya permukaan laut. 水面 adalah permukaan air apa saja, sungai, danau, atau laut.
+> 河的水面上有很多小船。 | There are many small boats on the river. | Di permukaan sungai ada banyak perahu kecil.
+build 一个空瓶子浮在水面上。 | An empty bottle floats on the water. | Sebuah botol kosong mengapung di permukaan air. | 沟 滴
+build 鸟会到海面上捕鱼。 | Birds come to the sea's surface to catch fish. | Burung datang ke permukaan laut untuk menangkap ikan. | 露 均匀
+respond Friend | 这里可以游泳吗？ | Can you swim here? | Bolehkah berenang di sini?
+- 可以，我明天去买菜。 | Yes, I'm going food shopping tomorrow. | Boleh, besok aku belanja sayur.
+- 不可以，我不认识他。 | No, I don't know him. | Tidak, aku tidak kenal dia.
+* 最好不要，这里水流很快，还有鲨鱼。 | Better not: the current is fast here, and there are sharks. | Sebaiknya jangan, arusnya deras dan ada hiu.
+match 浮 露 沟 鲨鱼
+
+lesson Nature's rhythms: life and its cycles | Irama alam: kehidupan dan siklusnya
+teach 本能 繁殖 野生 野 蚂蚁 蜜蜂 生命力 周期 释放 减弱 景象 成
+new 本能 | 小鸟会飞是一种本能。 | A young bird flying is an instinct. | Burung kecil bisa terbang adalah naluri.
+new 繁殖 | 很多动物在春天繁殖。 | Many animals breed in spring. | Banyak hewan berkembang biak di musim semi.
+new 野生 | 这里有很多野生动物。 | There are many wild animals here. | Di sini ada banyak hewan liar.
++ 野生动物 | wild animal | hewan liar
+mean 野生 | 野生 本能 周期
+new 野 | 他喜欢去野外走走，看看大自然。 | He likes going out into the countryside to see nature. | Dia suka ke alam terbuka untuk melihat alam.
+new 蚂蚁 | 地上有很多蚂蚁在搬东西。 | Lots of ants on the ground are carrying things. | Banyak semut di tanah sedang mengangkut barang.
+new 蜜蜂 | 春天，蜜蜂在花上飞来飞去。 | In spring bees fly from flower to flower. | Di musim semi lebah terbang dari bunga ke bunga.
+listen 蜜蜂 | 蜜蜂 米饭 机会
+new 生命力 | 这种小草的生命力非常强。 | This little grass is incredibly hardy. | Rumput kecil ini daya hidupnya sangat kuat.
+new 周期 | 这种变化有一定的周期。 | This change follows a certain cycle. | Perubahan ini punya siklus tertentu.
+new 释放 | 植物白天会释放很多空气里需要的东西。 | Plants give off a lot of what the air needs during the day. | Tumbuhan melepaskan banyak hal yang dibutuhkan udara pada siang hari.
+new 减弱 | 下午，风慢慢减弱了。 | In the afternoon the wind slowly weakened. | Sore hari angin perlahan melemah.
+listen 减弱 | 减弱 减少 简单
+new 景象 | 春天到处都是美丽的景象。 | In spring there are beautiful sights everywhere. | Di musim semi di mana-mana ada pemandangan indah.
+new 成 | 今年的雨水比去年少了两成。 | Rainfall this year is twenty per cent lower than last year. | Curah hujan tahun ini dua puluh persen lebih sedikit daripada tahun lalu.
+contrast 野生 野 | 野生 means living wild in nature and goes before a noun: 野生动物. 野 alone also means wild, but it is often used for open country outside towns, as in 野外. | 野生 berarti hidup liar di alam dan diletakkan sebelum kata benda: 野生动物. 野 juga berarti liar, tetapi sering untuk alam terbuka di luar kota, seperti 野外.
+> 我们在山里看到了野生的鸟。 | We saw wild birds in the mountains. | Kami melihat burung liar di pegunungan.
+build 春天，很多野生动物开始繁殖。 | In spring many wild animals start to breed. | Di musim semi banyak hewan liar mulai berkembang biak. | 蚂蚁 减弱
+build 这种小草的生命力很强。 | This little grass is very hardy. | Rumput kecil ini daya hidupnya kuat. | 释放 成
+respond Wang | 蚂蚁为什么会找到回家的路？ | How do ants find their way home? | Bagaimana semut menemukan jalan pulang?
+* 这是一种本能。 | It's an instinct. | Itu naluri.
+- 因为今天是星期天。 | Because today is Sunday. | Karena hari ini hari Minggu.
+- 它们坐公共汽车。 | They take the bus. | Mereka naik bus.
+match 本能 繁殖 景象 周期
+
+lesson Reading: nature keeps time | Membaca: alam punya jadwalnya sendiri
+study CYCLES
+grammar 〔六级 450〕 Things as the subject of 把 | 〔六级 450〕 Benda sebagai subjek kalimat 把 | 主语（非生物体）+ 把 + 宾语 + 动词 + 其他成分
+rule In this kind of 把 sentence the subject is not a person but a thing or force of nature, such as rain, wind, sunlight or the moon. It shows what that thing does to the object and what result follows. As with all 把 sentences, the verb needs something after it, such as 了, a complement or 成. | Dalam kalimat 把 jenis ini subjeknya bukan orang, melainkan benda atau kekuatan alam, seperti hujan, angin, sinar matahari, atau bulan. Kalimat ini menunjukkan apa yang dilakukan benda itu terhadap objek dan hasilnya. Seperti semua kalimat 把, kata kerjanya harus diikuti sesuatu, misalnya 了, pelengkap, atau 成.
+> 一场大雨把小路变成了一条小河。 | One downpour turned the path into a stream. | Satu kali hujan lebat mengubah jalan setapak menjadi sungai kecil.
+> 月亮把海水一点儿一点儿地吸向了自己。 | The moon pulls the seawater towards itself little by little. | Bulan menarik air laut sedikit demi sedikit ke arahnya.
+> 一阵大风把门吹开了。 | A gust of wind blew the door open. | Angin kencang meniup pintu hingga terbuka.
+> 阳光把大地照得很亮。 | Sunlight lit the land up brightly. | Sinar matahari menerangi bumi dengan terang.
+read CYCLES 1/4 | 海边的水面为什么会变高？ | Why does the sea by the shore rise? | Mengapa permukaan laut di tepi pantai naik?
+- 因为下了大雨 | Because of heavy rain | Karena hujan lebat
+* 因为月亮把海水吸向了自己 | Because the moon pulls the water towards itself | Karena bulan menarik air laut ke arahnya
+- 因为天气很热 | Because the weather is hot | Karena cuaca panas
+- 因为有鲨鱼 | Because there are sharks | Karena ada hiu
+read CYCLES 2/4 | 南方的气候怎么样？ | What is the southern climate like? | Bagaimana iklim di selatan?
+- 极为严寒 | Bitterly cold | Sangat dingin
+- 非常干燥 | Very dry | Sangat kering
+* 比较温和，常年潮湿 | Fairly mild and damp all year | Cukup sejuk dan lembap sepanjang tahun
+- 夏天下雪 | It snows in summer | Turun salju di musim panas
+read CYCLES 3/4 | 鸟为什么不会走错路？ | Why don't the birds lose their way? | Mengapa burung tidak tersesat?
+- 有人带它们飞 | Someone guides them | Ada yang membimbing mereka terbang
+- 它们看地图 | They read maps | Mereka membaca peta
+- 它们飞得很慢 | They fly slowly | Mereka terbang pelan
+* 这是一种本能 | It's an instinct | Itu naluri
+read CYCLES 4/4 | 根据文章，下面哪个是对的？ | According to the text, which is true? | Menurut teks itu, mana yang benar?
+* 这几年极端天气越来越多 | Extreme weather has become more common in recent years | Beberapa tahun ini cuaca ekstrem makin sering
+- 野生动物在秋天繁殖 | Wild animals breed in autumn | Hewan liar berkembang biak di musim gugur
+- 彩虹在下雨以前出现 | Rainbows appear before the rain | Pelangi muncul sebelum hujan
+- 季节的变化没有周期 | The seasons follow no cycle | Pergantian musim tidak punya siklus
+cloze
+> 北方的冬天极为严寒，南方的气候比较温和。 | Northern winters are bitterly cold, while the south is fairly mild. | Musim dingin di utara sangat dingin, sedangkan iklim selatan cukup sejuk.
+> 春天温度适宜，很多野生动物开始繁殖。 | In spring the temperature is just right, and many wild animals start to breed. | Di musim semi suhunya cocok, dan banyak hewan liar mulai berkembang biak.
+gap 0 严寒 | 严寒 炎热 潮湿 干燥
+gap 0 温和 | 温和 异常 极端 均匀
+gap 1 适宜 | 适宜 减弱 调节 释放
+gap 1 繁殖 | 繁殖 捕 浮 闪
+
+lesson Listening: caught in the rain | Mendengar: kehujanan
+hear STORM 1/3 | 他们本来打算去哪儿？ | Where were they planning to go? | Ke mana mereka awalnya berencana pergi?
+- 去海边 | To the seaside | Ke pantai
+* 去公园 | To the park | Ke taman
+- 去图书馆 | To the library | Ke perpustakaan
+- 去商店 | To the shop | Ke toko
+hear STORM 2/3 | 为什么他们要到房子里去？ | Why do they go into the building? | Mengapa mereka masuk ke bangunan?
+- 因为太热了 | It's too hot | Karena terlalu panas
+- 因为想喝咖啡 | They want coffee | Karena ingin minum kopi
+* 因为要下雨了 | It's about to rain | Karena akan hujan
+- 因为李明累了 | Li Ming is tired | Karena Li Ming lelah
+hear STORM 3/3 | 雨停了以后，天上出现了什么？ | What appeared in the sky after the rain? | Apa yang muncul di langit setelah hujan?
+- 闪电 | Lightning | Kilat
+- 月亮 | The moon | Bulan
+- 很多鸟 | Many birds | Banyak burung
+* 彩虹 | A rainbow | Pelangi
+order Put the afternoon in order. | Urutkan kejadian sore itu.
+> 天气晴朗，他们去公园走走。 | The weather was clear, so they went for a walk in the park. | Cuaca cerah, jadi mereka berjalan-jalan ke taman.
+> 突然打雷了。 | Suddenly it thundered. | Tiba-tiba ada petir.
+> 他们跑到房子里，没有被雨淋。 | They ran into a building and didn't get soaked. | Mereka berlari ke dalam bangunan dan tidak kehujanan.
+> 一阵大雨以后，雨停了。 | After a burst of heavy rain, it stopped. | Setelah hujan lebat sebentar, hujan berhenti.
+> 天上出现了一道彩虹。 | A rainbow appeared in the sky. | Muncul pelangi di langit.
+speak 夏天的雨就是这样，来得快，去得也快。 | Summer rain is like that: it comes fast and goes fast. | Hujan musim panas memang begitu: datang cepat, pergi pun cepat.
+
+lesson Writing: the seasons where I live | Menulis: musim di tempatku
+insert 1 4
+> 我的家乡常年炎热，一年只有两个季节。 | My hometown is hot all year round and has only two seasons a year. | Kampung halamanku panas sepanjang tahun dan hanya punya dua musim setahun.
+> 四月到十月是干燥的季节，天气晴朗，常常很炎热。 | April to October is the dry season: clear skies, often scorching. | April sampai Oktober musim kemarau: cerah dan sering sangat panas.
+> 十一月到第二年三月是雨水多的季节，几乎每天下午都有阵雨。 | November to March is the rainy season, with showers almost every afternoon. | November sampai Maret musim hujan, hampir setiap sore ada hujan sebentar.
+> 这个季节的空气很潮湿，衣服很难干。 | In the rainy season the air is damp, and clothes take ages to dry. | Di musim hujan udaranya lembap, pakaian sulit kering.
+> 有时候一场大雨就把路变成了小河。 | Sometimes one downpour turns the road into a stream. | Kadang satu kali hujan lebat mengubah jalan menjadi sungai kecil.
+> 可是雨停以后，天上常常会出现彩虹。 | But after the rain stops a rainbow often appears. | Tetapi setelah hujan reda sering muncul pelangi.
+x 我的弟弟今年上大学了。 | My younger brother started university this year. | Adikku mulai kuliah tahun ini.
+retell BIRDS | 本能 适宜 繁殖 南方 北方
+compose 适宜 8 | 春天的温度最适宜出去走走。 | Spring temperatures are the best for going out. | Suhu musim semi paling cocok untuk jalan-jalan.
+essay 150 | Describe the weather and seasons where you live: what each season is like, what changes you notice in nature, and how people adjust their lives. Write at least 150 characters. | Gambarkan cuaca dan musim di tempat tinggalmu: seperti apa tiap musim, perubahan alam apa yang kamu perhatikan, dan bagaimana orang menyesuaikan hidupnya. Tulis minimal 150 karakter. | 炎热 潮湿 阵雨
+check I described each season. | Aku menggambarkan tiap musim.
+check I said what changes I notice in nature. | Aku menyebutkan perubahan alam yang kuperhatikan.
+check I explained how people adjust. | Aku menjelaskan bagaimana orang menyesuaikan diri.
+check I used a 把 sentence with a thing as the subject. | Aku memakai kalimat 把 dengan benda sebagai subjek.
+> 我住在雅加达，这里一年只有两个季节，一个干燥，一个潮湿。 | I live in Jakarta, which has only two seasons a year, one dry and one damp. | Aku tinggal di Jakarta, yang hanya punya dua musim setahun, satu kering dan satu lembap.
+> 干燥的季节，天气晴朗，中午极为炎热，在外面走一会儿就会出很多汗。 | In the dry season it's clear and the midday heat is intense; walk outside for a bit and you sweat a lot. | Saat kemarau cuaca cerah dan siang hari sangat panas; berjalan sebentar di luar sudah berkeringat banyak.
+> 很多人这个时候喜欢早上出去运动，因为中午容易中暑。 | Many people like exercising in the morning then, because it's easy to get heatstroke at midday. | Banyak orang suka berolahraga pagi hari, karena siang hari mudah terkena sengatan panas.
+> 雨水多的季节，几乎每天下午都有阵雨，有时候还打雷。 | In the rainy season there are showers almost every afternoon, sometimes with thunder. | Saat musim hujan hampir setiap sore ada hujan sebentar, kadang disertai petir.
+> 空气非常潮湿，一场大雨常常把马路变成小河，交通也很困难。 | The air is very damp, and one downpour often turns the roads into rivers and traffic becomes a nightmare. | Udaranya sangat lembap, satu kali hujan lebat sering mengubah jalan menjadi sungai, dan lalu lintas jadi sulit.
+> 所以大家出门都会带伞，也会早一点儿出发。 | So everyone carries an umbrella and leaves a bit earlier. | Jadi semua orang membawa payung dan berangkat lebih awal.
+> 雨停以后，空气特别新鲜，天上有时还会出现彩虹，这是我最喜欢的时候。 | After the rain the air is wonderfully fresh and sometimes a rainbow appears; that's my favourite moment. | Setelah hujan udara sangat segar dan kadang muncul pelangi; itulah saat favoritku.
+
+lesson Review: the rhythms of nature | Ulasan: irama alam
+mean 本能 | 本能 景象 生命力
+listen 彩虹 | 彩虹 菜单 才
+colloc 极端 天气 | 野生 动物 | 适宜 温度 | 一阵 风
+contrast 潮湿 干燥 | 潮湿 means damp, with a lot of water in the air, like the south in spring. 干燥 is the opposite: dry, with little water in the air, like a northern winter. | 潮湿 berarti lembap, udaranya banyak mengandung air, seperti selatan di musim semi. 干燥 sebaliknya: kering, udaranya sedikit air, seperti musim dingin di utara.
+> 南方的春天特别潮湿。 | Spring in the south is especially damp. | Musim semi di selatan sangat lembap.
+compose 异常 8 | 今年夏天异常炎热，很多人都中暑了。 | This summer was unusually hot, and many people got heatstroke. | Musim panas tahun ini luar biasa panas, banyak orang terkena sengatan panas.
+build 一阵大雨把我们的衣服淋了。 | A burst of heavy rain soaked our clothes. | Hujan lebat sebentar membasahi pakaian kami. | 闪电 露
+respond Rina | 今天出去要带什么？ | What should I take when I go out today? | Apa yang harus kubawa keluar hari ini?
+* 带把伞吧，下午可能有阵雨。 | Take an umbrella; there may be showers this afternoon. | Bawa payung, sore nanti mungkin hujan sebentar.
+- 我昨天看了一个电影。 | I watched a film yesterday. | Kemarin aku menonton film.
+- 他的中文很好。 | His Chinese is very good. | Bahasa Mandarinnya sangat bagus.
+match 蚂蚁 蜜蜂 鲨鱼 彩虹
+listen 释放 | 释放 是否 适宜
+match 水流 大地 湿度 均匀
