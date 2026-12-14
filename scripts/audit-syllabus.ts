@@ -204,7 +204,8 @@ for (const u of COURSE.filter((unit) => unit.level <= 4))
     l.exercises.forEach((ex, i) => {
       for (const t of tokenLists(ex)) {
         const text = t.join('').replace(/_[a-z0-9]+/g, '');
-        for (const [point, re] of ABOVE_4) if (re.test(text)) say(`- ${u.id} ${l.id} #${i} (${point}): ${text}`);
+        // HSK 5/6 units may use their own level's shapes (5: 340–409, 6: 410–459); flag only higher points there.
+        for (const [point, re] of ABOVE_4) if (re.test(text) && (u.level <= 4 || Number(point.slice(0, 3)) >= (u.level === 5 ? 410 : 460))) say(`- ${u.id} ${l.id} #${i} (${point}): ${text}`);
       }
     });
 
