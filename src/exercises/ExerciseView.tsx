@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Avatar, Panda } from '../components/characters';
 import { WordPicture } from '../components/pictures';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
@@ -357,7 +357,22 @@ export function Speaker(props: { who: ReactNode; children: ReactNode }) {
   );
 }
 
-/** NewWordCard introduces a word with audio, pinyin, meaning and an optional example. */
+/**
+ * pictureWidth sizes a new word's drawing to the screen height, so the whole card, the
+ * example and the Continue button fit on one screen from an iPhone SE upwards.
+ */
+function pictureWidth(height: number): number {
+  return Math.round(Math.min(170, Math.max(110, (height - 500) * 0.9)));
+}
+
+/** SIDE_BY_SIDE_BELOW is the screen height under which the picture sits beside the word, not above it. */
+const SIDE_BY_SIDE_BELOW = 620;
+
+/**
+ * NewWordCard introduces a word with a picture, pinyin, meaning, audio and an optional
+ * example. Everything sits in one compact card with the example at full width along its
+ * foot, so the card reads at a glance and never needs scrolling on a phone.
+ */
 function NewWordCard(props: {
   word: WordId;
   example?: Sentence;
@@ -366,7 +381,8 @@ function NewWordCard(props: {
   onAdvance: () => void;
 }) {
   const w = getWord(props.word);
-  const compact = useCompact();
+  const { height } = useWindowDimensions();
+  const side = height < SIDE_BY_SIDE_BELOW;
   // From HSK 5 most new words are abstract: only words with a real drawing get a picture.
   const picture = w.level < 5 || hasPicture(props.word);
   const cardShape = useCardShape();
@@ -379,23 +395,30 @@ function NewWordCard(props: {
           {w.scene && <SceneWordTag locale={props.locale} />}
         </View>
         <View style={[styles.wordCard, cardShape]}>
-          {picture ? (
-            <View style={styles.picture}>
-              <WordPicture word={props.word} width={compact ? 150 : 220} />
+          <View style={[styles.wordTop, side && picture && styles.wordTopSide]}>
+            {picture && (
+              <View style={[styles.picture, side && styles.pictureSide]}>
+                <WordPicture word={props.word} width={side ? 104 : pictureWidth(height)} />
+              </View>
+            )}
+            <View style={[styles.wordText, side && picture && styles.wordTextSide]}>
+              <Text style={styles.cardPinyin}>{w.pinyin}</Text>
+              <Text style={styles.cardHanzi}>{w.hanzi}</Text>
+              <Text style={[styles.cardMeaning, side && picture && styles.cardMeaningSide]}>{w.gloss[props.locale]}</Text>
+              {w.scene && (
+                <Text style={styles.sceneExplain}>{SCENE_WORD_COPY.explain[props.locale]}</Text>
+              )}
+              <View style={styles.cardButtons}>
+                <SpeakButton text={w.hanzi} size={42} />
+                <SpeakButton text={w.hanzi} size={42} slow />
+              </View>
             </View>
-          ) : (
-            <View style={styles.noPicture} />
-          )}
-          <Text style={styles.cardPinyin}>{w.pinyin}</Text>
-          <Text style={[styles.cardHanzi, compact && styles.cardHanziCompact]}>{w.hanzi}</Text>
-          <Text style={styles.cardMeaning}>{w.gloss[props.locale]}</Text>
-          {w.scene && (
-            <Text style={styles.sceneExplain}>{SCENE_WORD_COPY.explain[props.locale]}</Text>
-          )}
-          <View style={styles.cardButtons}>
-            <SpeakButton text={w.hanzi} size={compact ? 46 : 56} />
-            <SpeakButton text={w.hanzi} size={compact ? 46 : 56} slow />
           </View>
+          {props.example && (
+            <View style={styles.cardExample}>
+              <SentenceView sentence={props.example} locale={props.locale} size={18} />
+            </View>
+          )}
         </View>
         {props.collocations && props.collocations.length > 0 && (
           <View style={styles.collocations}>
@@ -410,16 +433,6 @@ function NewWordCard(props: {
             </View>
           </View>
         )}
-        {props.example &&
-          (w.level >= 5 ? (
-            <View style={styles.exampleCard}>
-              <SentenceView sentence={props.example} locale={props.locale} size={19} />
-            </View>
-          ) : (
-            <Speaker who={<Panda size={compact ? 64 : 84} />}>
-              <SentenceView sentence={props.example} locale={props.locale} size={20} />
-            </Speaker>
-          ))}
       </View>
     </ExerciseLayout>
   );
@@ -430,8 +443,7 @@ const styles = StyleSheet.create({
   sceneExplain: { color: SCENE_INK.ink, fontSize: 13, lineHeight: 18, textAlign: 'center', marginTop: 4, paddingHorizontal: 16 },
   flexShrink: { flexShrink: 1 },
   showText: { fontSize: 15, fontWeight: '800', color: COLORS.sky, paddingVertical: 8 },
-  noPicture: { height: 18 },
-  collocations: { marginBottom: 14, gap: 8 },
+  collocations: { marginTop: 12, gap: 8 },
   collocLabel: { fontSize: 12, fontWeight: '900', color: UI.muted, letterSpacing: 0.5 },
   collocRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   collocChip: {
@@ -444,30 +456,32 @@ const styles = StyleSheet.create({
   },
   collocHanzi: { fontFamily: FONT.hanzi, fontSize: 17, fontWeight: '700' },
   collocGloss: { fontSize: 12, fontWeight: '600', color: UI.muted },
-  exampleCard: { backgroundColor: UI.surface, borderWidth: 2, borderColor: UI.line, borderRadius: 18, padding: 12 },
   speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
   bubbleWord: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   bubbleHanzi: { fontFamily: FONT.hanzi, fontSize: 30, fontWeight: '700' },
   muted: { color: UI.muted, fontSize: 15, fontWeight: '600' },
   listen: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 16, paddingVertical: 8 },
-  chips: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 14 },
+  chips: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10 },
   wordCard: {
     backgroundColor: UI.surface,
     borderRadius: 28,
     borderWidth: 2,
     borderBottomWidth: 6,
     borderColor: UI.line,
-    paddingBottom: 16,
-    alignItems: 'center',
-    marginBottom: 16,
     overflow: 'hidden',
   },
-  picture: { alignSelf: 'stretch', alignItems: 'center', backgroundColor: UI.bg, paddingVertical: 10, marginBottom: 8 },
-  cardPinyin: { fontSize: 24, color: UI.primary, fontWeight: '800' },
-  cardHanzi: { fontSize: 72, lineHeight: 94, fontFamily: FONT.hanzi, fontWeight: '700' },
-  cardHanziCompact: { fontSize: 54, lineHeight: 70 },
-  cardMeaning: { fontSize: 20, fontWeight: '700', marginBottom: 16 },
-  cardButtons: { flexDirection: 'row', gap: 14, alignItems: 'flex-end' },
+  wordTop: { alignItems: 'center', paddingBottom: 14 },
+  wordTopSide: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 12, gap: 12 },
+  picture: { alignSelf: 'stretch', alignItems: 'center', backgroundColor: UI.bg, paddingVertical: 8, marginBottom: 8 },
+  pictureSide: { alignSelf: 'auto', backgroundColor: 'transparent', paddingVertical: 0, marginBottom: 0 },
+  wordText: { alignItems: 'center', paddingTop: 6, paddingHorizontal: 16 },
+  wordTextSide: { flex: 1, alignItems: 'flex-start', paddingTop: 0, paddingHorizontal: 0 },
+  cardPinyin: { fontSize: 18, lineHeight: 24, color: UI.primary, fontWeight: '800' },
+  cardHanzi: { fontSize: 40, lineHeight: 52, fontFamily: FONT.hanzi, fontWeight: '700' },
+  cardMeaning: { fontSize: 17, lineHeight: 23, fontWeight: '700', textAlign: 'center', marginBottom: 10 },
+  cardMeaningSide: { textAlign: 'left' },
+  cardButtons: { flexDirection: 'row', gap: 12, alignItems: 'flex-end' },
+  cardExample: { alignSelf: 'stretch', borderTopWidth: 1.5, borderTopColor: UI.line, paddingHorizontal: 16, paddingVertical: 12 },
   grammar: { borderRadius: 24, borderWidth: 2, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
   grammarHead: { backgroundColor: COLORS.sky, padding: 18, gap: 4 },
   grammarKickerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
