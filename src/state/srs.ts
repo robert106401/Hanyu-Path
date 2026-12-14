@@ -86,8 +86,20 @@ const REVIEW_KINDS = [K.ChooseMeaning, K.Listen, K.ChooseHanzi] as const;
  * sound the same as the answer (他/她) are never offered as wrong options.
  */
 export function buildReview(deck: Deck, now: Date, toConfirm: readonly WordId[] = []): SessionItem[] {
-  const known = [...Object.keys(deck).filter(isWordId), ...toConfirm];
   const words = [...dueWords(deck, now).slice(0, SRS_SESSION_SIZE), ...toConfirm.slice(0, CONFIRM_PER_REVIEW)];
+  return reviewItems(words, [...Object.keys(deck).filter(isWordId), ...toConfirm]);
+}
+
+/**
+ * buildConfirm builds a session that only checks the given words still to confirm, for the
+ * "Check now" bar on a tested-out unit in the Words page. Distractors come from the deck too.
+ */
+export function buildConfirm(deck: Deck, words: readonly WordId[]): SessionItem[] {
+  return reviewItems(words.slice(0, SRS_SESSION_SIZE), [...Object.keys(deck).filter(isWordId), ...words]);
+}
+
+/** reviewItems turns words into review exercises, rotating kinds and drawing distractors from known. */
+function reviewItems(words: readonly WordId[], known: readonly WordId[]): SessionItem[] {
   return words.map((word, i): SessionItem => {
     const distractors = shuffled(known.filter((w) => w !== word && WORDS[w].pinyin !== WORDS[word].pinyin)).slice(0, 2);
     const exercise: Exercise = { kind: REVIEW_KINDS[i % REVIEW_KINDS.length], word, options: [word, ...distractors] };

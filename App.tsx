@@ -32,7 +32,7 @@ import {
   type ProgressAction,
 } from './src/state/progress';
 import { momentsBetween, type Moment } from './src/state/achievements';
-import { buildReview, dueWords, wordOfSrsKey } from './src/state/srs';
+import { buildConfirm, buildReview, dueWords, wordOfSrsKey } from './src/state/srs';
 import { COLORS, UI } from './src/theme';
 
 /** Started once at module load so the first render can suspend on it instead of using an effect. */
@@ -273,8 +273,10 @@ function Main() {
             completed={progress.completed}
             line={progress.line}
             deck={progress.deck}
+            toConfirm={wordsToConfirm(progress)}
             locale={progress.locale}
             onReview={() => setRoute({ screen: 'srs', items: buildReview(progress.deck, new Date(), wordsToConfirm(progress)), attempt: Date.now() })}
+            onConfirm={(words) => setRoute({ screen: 'srs', items: buildConfirm(progress.deck, words), attempt: Date.now() })}
           />
         )}
         {tab === Tab.Mistakes && (

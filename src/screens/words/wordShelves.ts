@@ -2,8 +2,8 @@ import { wordsUsed } from '../../content/check';
 import { COURSE, unitNumber } from '../../content/course';
 import { ALL_UNITS, LINES, LineId, lineOf } from '../../content/lines';
 import { TOPICS, topicUnits } from '../../content/topics';
-import type { Gloss, Unit } from '../../content/types';
-import { getWord, type WordId } from '../../content/words';
+import { ExerciseKind, type Gloss, type Lesson, type Sentence, type Unit } from '../../content/types';
+import { getWord, WORDS, type WordId } from '../../content/words';
 import type { Deck } from '../../state/srs';
 
 /**
@@ -15,7 +15,7 @@ export const WordLens = { Level: 'level', Topic: 'topic' } as const;
 export type WordLens = (typeof WordLens)[keyof typeof WordLens];
 
 /** WordFilter narrows the words a shelf or a search shows. */
-export const WordFilter = { All: 'all', Learned: 'learned', Due: 'due' } as const;
+export const WordFilter = { All: 'all', Learned: 'learned', ToConfirm: 'confirm', Due: 'due' } as const;
 export type WordFilter = (typeof WordFilter)[keyof typeof WordFilter];
 
 /**
@@ -84,10 +84,40 @@ export const shelvesOf = (lens: WordLens): readonly Shelf[] => SHELVES.filter((s
 /** shelfByKey finds a shelf by its key, falling back to the first HSK level. */
 export const shelfByKey = (key: string): Shelf => SHELVES.find((s) => s.key === key) ?? SHELVES[0];
 
-/** learnedWords is every word taught in a finished lesson, on any line. */
-export function learnedWords(completed: readonly string[]): ReadonlySet<WordId> {
+/**
+ * learnedWords is every word taught in a finished lesson, on any line, plus the words in review
+ * that the learner showed they know in a placement or jump test, or confirmed afterwards.
+ */
+export function learnedWords(completed: readonly string[], deck: Deck = {}): ReadonlySet<WordId> {
   const done = new Set(completed);
-  return new Set(ALL_UNITS.flatMap((u) => u.lessons.filter((l) => done.has(l.id)).flatMap((l) => l.teaches)));
+  const taught = ALL_UNITS.flatMap((u) => u.lessons.filter((l) => done.has(l.id)).flatMap((l) => l.teaches));
+  return new Set([...taught, ...Object.keys(deck).filter((w): w is WordId => w in WORDS)]);
+}
+
+/** WordStatus is where a word stands for the learner: learned, waiting to be confirmed after a test, or not reached yet. */
+export const WordStatus = { Learned: 'learned', ToConfirm: 'confirm', NotYet: 'notYet' } as const;
+export type WordStatus = (typeof WordStatus)[keyof typeof WordStatus];
+
+/** wordStatus places one word given the words a block counts as known and the words still to confirm. */
+export const wordStatus = (word: WordId, known: ReadonlySet<WordId>, toConfirm: ReadonlySet<WordId>): WordStatus => {
+  if (known.has(word)) return WordStatus.Learned;
+  return toConfirm.has(word) ? WordStatus.ToConfirm : WordStatus.NotYet;
+};
+
+/** WordHome is where a word is first taught: its unit, the lesson and the lesson's number in the unit. */
+export type WordHome = { unit: Unit; lesson: Lesson; number: number };
+
+const HOMES = new Map<WordId, WordHome>();
+for (const unit of ALL_UNITS)
+  unit.lessons.forEach((lesson, i) => lesson.teaches.forEach((w) => HOMES.has(w) || HOMES.set(w, { unit, lesson, number: i + 1 })));
+
+/** wordHome finds the lesson that first teaches a word, for the preview of a word not learned yet. */
+export const wordHome = (word: WordId): WordHome | undefined => HOMES.get(word);
+
+/** exampleOf finds the example sentence a word's teaching card shows, if it has one. */
+export function exampleOf(word: WordId): Sentence | undefined {
+  const card = HOMES.get(word)?.lesson.exercises.find((e) => e.kind === ExerciseKind.NewWord && e.word === word);
+  return card?.kind === ExerciseKind.NewWord ? card.example : undefined;
 }
 
 /**

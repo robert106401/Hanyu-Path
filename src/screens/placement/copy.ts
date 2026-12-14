@@ -81,6 +81,17 @@ const PLACEMENT_COPY = {
   },
   keepStudying: { en: 'Keep studying', id: 'Lanjut belajar' },
   tryAgain: { en: 'Try again', id: 'Coba lagi' },
+  toConfirmCount: { en: '{n} to confirm', id: '{n} perlu dicek' },
+  toConfirmTag: { en: '? confirm', id: '? cek' },
+  previewTag: { en: 'Preview', id: 'Lihat' },
+  legendLearned: { en: 'Learned', id: 'Dipelajari' },
+  legendConfirm: { en: 'To confirm', id: 'Perlu dicek' },
+  legendNotYet: { en: 'Not yet · tap to preview', id: 'Belum · ketuk untuk lihat' },
+  confirmUnitHint: { en: '{n} words from a skipped unit to confirm', id: '{n} kata dari unit yang dilewati perlu dicek' },
+  confirmUnit: { en: 'Check now', id: 'Cek sekarang' },
+  notLearnedYet: { en: 'Not learned yet', id: 'Belum dipelajari' },
+  learnIn: { en: "You'll learn it in {where} · Lesson {n} “{title}”.", id: 'Kamu akan mempelajarinya di {where} · Pelajaran {n} “{title}”.' },
+  close: { en: 'Close', id: 'Tutup' },
   theEnd: { en: 'the end of the course', id: 'akhir kursus' },
 } satisfies Record<string, Gloss>;
 
