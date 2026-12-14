@@ -1,0 +1,263 @@
+unit 6 15
+title How she runs a company | Cara dia memimpin perusahaan
+scene Rina profiles a woman who built a small furniture shop into a group | Rina menulis profil seorang perempuan yang membangun toko mebel kecil menjadi grup perusahaan
+emblem 管理
+doc HSK6_UNIT15 is unit 15 of HSK 6: for her column Rina writes a profile of a woman who
+doc turned a small furniture workshop in Jakarta into a group of companies, and of how she
+doc manages people. Uses 2025 levels 1–5 plus this unit's level-6 words only.
+doc Grammar: 〔六级 421〕 倒是, 干脆, 明明, 总算 and 〔六级 417〕 不时, 仍旧, 依旧, 一向. All text is original.
+
+const PROFILE | is Rina's profile of the woman president, the unit's main reading text.
+ptitle A president who listens | Presiden direktur yang mau mendengar
+= 二十年前，她在雅加达创办了一家很小的家具公司，只有五名职员。 | Twenty years ago she founded a tiny furniture company in Jakarta with only five staff. | Dua puluh tahun lalu dia mendirikan perusahaan mebel yang sangat kecil di Jakarta dengan hanya lima pegawai.
+= 如今，这家公司已经成为一个大集团，她也成为了集团的总裁。 | Today the company has become a large group, and she is its president. | Kini perusahaan itu sudah menjadi grup besar, dan dia menjadi presiden direkturnya.
+= 很多人问她管理的核心是什么，她的回答很简单，就是听取大家的意见。 | Many people ask her what the core of management is. Her answer is simple: listen to everyone. | Banyak orang bertanya apa inti manajemen menurutnya. Jawabannya sederhana: mendengarkan pendapat semua orang.
+= 她一向不喜欢只让职员服从上级，做重要决策以前，总是先征求大家的想法。 | She has never liked staff simply obeying superiors; before any big decision she always asks for everyone's views first. | Dia sejak dulu tidak suka pegawai hanya menaati atasan; sebelum mengambil keputusan penting, dia selalu meminta pendapat semua orang dulu.
+= 有一次，一位年轻职员提出了一个优化流程的办法，她当场就采纳了。 | Once a young employee suggested a way to streamline a process, and she adopted it on the spot. | Suatu kali seorang pegawai muda mengusulkan cara mengoptimalkan alur kerja, dan dia langsung menerimanya.
+= 结果，工作的成效大大提高了，那位职员也得到了年终奖金。 | As a result the work got noticeably better, and that employee received a year-end bonus. | Hasilnya kinerja meningkat jelas, dan pegawai itu mendapat bonus akhir tahun.
+= 她倒是对纪律要求很严格，开会迟到的人，不管是谁，都要当面说明原因。 | She is, however, strict about discipline: anyone late for a meeting, whoever they are, must explain why face to face. | Namun dia sangat tegas soal disiplin: siapa pun yang terlambat rapat harus menjelaskan alasannya secara langsung.
+= 前几年，集团收购了一家工厂，两家公司合并以后，问题不时出现。 | A few years ago the group bought a factory, and after the two companies merged, problems kept cropping up. | Beberapa tahun lalu grup itu mengakuisisi sebuah pabrik, dan setelah kedua perusahaan bergabung, masalah sesekali muncul.
+= 她没有着急，而是请来了顾问，借鉴别的公司的案例，重新分工。 | She didn't panic. She brought in consultants, learned from other companies' cases and reorganized the work. | Dia tidak panik, tetapi mendatangkan konsultan, belajar dari kasus perusahaan lain, dan membagi ulang pekerjaan.
+= 经过一年的努力，新公司总算走上了正常的运营。 | After a year of effort, the new company finally began operating normally. | Setelah setahun berusaha, perusahaan baru itu akhirnya beroperasi normal.
+= 她说，管理不是约束人，而是调动每个人的积极性。 | She says management isn't about restraining people but about bringing out everyone's enthusiasm. | Dia berkata manajemen bukan membatasi orang, melainkan menggerakkan semangat setiap orang.
+= 二十年过去了，她依旧每个月去工厂，跟工人们一起吃饭。 | Twenty years on, she still visits the factory every month and eats with the workers. | Dua puluh tahun berlalu, dia tetap mengunjungi pabrik setiap bulan dan makan bersama para pekerja.
+
+const MEETING | is a meeting between the president (Manager voice) and a department head about the year's results, the unit's listening dialogue.
+ptitle The year-end review | Evaluasi akhir tahun
+= Colleague: 总裁，这是今年的年度汇报，请您看一下。 | President, here is this year's annual report. Please have a look. | Ibu Presiden, ini laporan tahunan tahun ini. Silakan dilihat.
+= Manager: 好。财务方面怎么样？ | All right. How are the finances? | Baik. Bagaimana keuangannya?
+= Colleague: 收入比去年高了八个百分点，可是新工厂仍旧有亏损。 | Income is eight percentage points higher than last year, but the new factory is still losing money. | Pendapatan delapan poin persentase lebih tinggi dari tahun lalu, tetapi pabrik baru masih merugi.
+= Manager: 新工厂的流程，你们评估过_guo了吗？ | Have you evaluated the new factory's processes? | Apakah alur kerja pabrik baru sudah kalian evaluasi?
+= Colleague: 评估过_guo了，顾问说要强化考核，也要提高福利，激励工人。 | Yes. The consultant says we should tighten appraisals and also improve benefits to motivate the workers. | Sudah. Konsultan bilang penilaian kinerja harus diperkuat dan tunjangan juga ditingkatkan untuk memotivasi pekerja.
+= Manager: 我同意。明年的重心就放在新工厂吧。 | I agree. Let's make the new factory next year's focus. | Saya setuju. Tahun depan kita fokuskan pada pabrik baru.
+= Colleague: 明年要不要引入新的技术？ | Should we bring in new technology next year? | Apakah tahun depan kita perlu mendatangkan teknologi baru?
+= Manager: 先听听工人们的反馈。如果大家都说需要，干脆明年一月就买。 | First let's hear the workers' feedback. If they all say we need them, we'll just buy them in January. | Dengar dulu umpan balik para pekerja. Kalau semua bilang perlu, sekalian saja kita beli bulan Januari.
+= Colleague: 好的，我下个星期跟各个部门协调一下。 | Fine. I'll coordinate with each department next week. | Baik, minggu depan saya koordinasikan dengan setiap bagian.
+
+const MERGER | is the short story learners retell aloud.
+ptitle After the merger | Setelah penggabungan
+= 她的集团收购了一家工厂。 | Her group bought a factory. | Grupnya mengakuisisi sebuah pabrik.
+= 两家公司合并以后，问题不时出现。 | After the two companies merged, problems kept cropping up. | Setelah kedua perusahaan bergabung, masalah sesekali muncul.
+= 她请来了顾问，借鉴别的公司的案例。 | She brought in consultants and learned from other companies' cases. | Dia mendatangkan konsultan dan belajar dari kasus perusahaan lain.
+= 她也听取了工人们的意见，重新分工。 | She also listened to the workers and reorganized the work. | Dia juga mendengarkan pendapat para pekerja dan membagi ulang pekerjaan.
+= 一年以后，新公司总算走上了正常的运营。 | A year later the new company was finally operating normally. | Setahun kemudian perusahaan baru itu akhirnya beroperasi normal.
+
+lesson Management: building a group | Manajemen: membangun grup perusahaan
+teach 创办 创建 创立 集团 总裁 带领 高层 收购 合并 运营 核心 重心
+new 创办 | 她二十年前创办了这家公司。 | She founded this company twenty years ago. | Dia mendirikan perusahaan ini dua puluh tahun lalu.
+new 创建 | 这个学校创建于一百年前。 | This school was established a hundred years ago. | Sekolah ini didirikan seratus tahun lalu.
+new 创立 | 他们创立了自己的商标。 | They created their own trademark. | Mereka menciptakan merek dagang sendiri.
+listen 创立 | 创立 创办 传真
+new 集团 | 这个集团有十几家公司。 | This group has more than ten companies. | Grup ini punya lebih dari sepuluh perusahaan.
+new 总裁 | 她是集团的总裁。 | She is the president of the group. | Dia presiden direktur grup itu.
+mean 总裁 | 总裁 高层 集团
+new 带领 | 她带领大家完成了任务。 | She led everyone in finishing the task. | Dia memimpin semua orang menyelesaikan tugas.
+new 高层 | 公司的高层正在开会。 | Senior management are in a meeting. | Manajemen puncak sedang rapat.
+new 收购 | 集团收购了一家工厂。 | The group bought a factory. | Grup itu mengakuisisi sebuah pabrik.
+listen 收购 | 收购 首都 手机
+new 合并 | 两家公司去年合并了。 | The two companies merged last year. | Kedua perusahaan bergabung tahun lalu.
+new 运营 | 新工厂已经开始运营了。 | The new factory has started operating. | Pabrik baru sudah mulai beroperasi.
+new 核心 | 质量是这家公司的核心。 | Quality is at the core of this company. | Kualitas adalah inti perusahaan ini.
+new 重心 | 明年工作的重心是新工厂。 | Next year's focus is the new factory. | Fokus kerja tahun depan adalah pabrik baru.
+listen 重心 | 重心 中间 中午
+contrast 核心 重心 | 核心 is the most important part, the centre that everything else depends on: 核心问题. 重心 is where you put most of your attention or effort for a time: 工作的重心. | 核心 adalah bagian paling penting, pusat yang menjadi tumpuan semua hal: 核心问题. 重心 adalah tempat kamu memusatkan perhatian atau usaha untuk sementara waktu: 工作的重心.
+> 今年的重心是招人。 | This year's focus is recruiting. | Fokus tahun ini adalah merekrut orang.
+build 她带领公司走到了今天。 | She led the company to where it is today. | Dia memimpin perusahaan sampai hari ini. | 高层 收购
+build 两家公司合并以后开始运营。 | After the two companies merged, operations began. | Setelah kedua perusahaan bergabung, mulailah operasional. | 核心 创立
+respond Colleague | 这家公司是谁创办的？ | Who founded this company? | Siapa yang mendirikan perusahaan ini?
+- 是在雅加达。 | It was in Jakarta. | Di Jakarta.
+* 是我们现在的总裁。 | Our current president. | Presiden direktur kita sekarang.
+- 是去年。 | It was last year. | Tahun lalu.
+match 创办 集团 收购 运营
+
+lesson Management: leading people | Manajemen: memimpin orang
+teach 上级 主管 汇报 服从 纪律 约束 分工 协调 调动 激励 福利 年终 年度
+new 上级 | 有问题要先跟上级说。 | If there's a problem, tell your superior first. | Kalau ada masalah, bicarakan dulu dengan atasan.
+new 主管 | 他是我们部门的主管。 | He's the supervisor of our department. | Dia supervisor bagian kami.
+mean 主管 | 主管 上级 福利
+new 汇报 | 每个星期一，我要向经理汇报工作。 | Every Monday I report on my work to the manager. | Setiap Senin aku melaporkan pekerjaan kepada manajer.
++ 汇报工作 | report on work | melaporkan pekerjaan
+new 服从 | 职员要服从公司的规定。 | Staff must obey the company's rules. | Pegawai harus menaati peraturan perusahaan.
+new 纪律 | 这个部门的纪律很严格。 | This department's discipline is strict. | Disiplin di bagian ini sangat ketat.
+listen 纪律 | 纪律 记录 继续
+new 约束 | 好的规定能约束大家。 | Good rules keep everyone in check. | Peraturan yang baik bisa membatasi semua orang.
+new 分工 | 我们三个人分工，一起完成这个任务。 | The three of us divide up the work and finish the task together. | Kami bertiga membagi pekerjaan dan menyelesaikan tugas ini bersama.
+new 协调 | 经理负责协调各个部门。 | The manager coordinates the departments. | Manajer bertugas mengoordinasikan setiap bagian.
+listen 协调 | 协调 学校 学习
+new 调动 | 好的经理能调动每个人的积极性。 | A good manager can bring out everyone's enthusiasm. | Manajer yang baik bisa menggerakkan semangat setiap orang.
+new 激励 | 奖金能激励职员努力工作。 | Bonuses can motivate staff to work hard. | Bonus bisa memotivasi pegawai bekerja keras.
+new 福利 | 这家公司的福利很好。 | This company's benefits are very good. | Tunjangan perusahaan ini sangat bagus.
+new 年终 | 年终的时候，公司会发奖金。 | At year-end the company pays bonuses. | Di akhir tahun perusahaan memberi bonus.
++ 年终奖金 | year-end bonus | bonus akhir tahun
+new 年度 | 这是公司的年度会议。 | This is the company's annual meeting. | Ini rapat tahunan perusahaan.
+colloc 汇报 工作 | 年终 奖金 | 年度 会议 | 公司 福利
+build 我每个星期向主管汇报工作。 | I report on my work to the supervisor every week. | Aku melaporkan pekerjaan kepada supervisor setiap minggu. | 福利 约束
+build 年终奖金能激励大家。 | Year-end bonuses can motivate everyone. | Bonus akhir tahun bisa memotivasi semua orang. | 服从 分工
+respond Manager | 这件事你跟上级汇报了吗？ | Have you reported this to your superior? | Apakah hal ini sudah kamu laporkan kepada atasan?
+* 汇报了，他让我先跟各个部门协调一下。 | Yes, he told me to coordinate with the departments first. | Sudah, dia menyuruhku berkoordinasi dulu dengan setiap bagian.
+- 汇报了，我很喜欢跑步。 | Yes, I really like running. | Sudah, aku sangat suka lari.
+- 没有，我家在北京。 | No, my home is in Beijing. | Belum, rumahku di Beijing.
+match 上级 纪律 协调 激励
+
+lesson Management: making decisions | Manajemen: mengambil keputusan
+teach 决策 策略 征求 听取 采纳 反馈 顾问 借鉴 案例 引入 首要 财务 成效
+new 决策 | 这个决策是公司高层一起做的。 | This decision was made by senior management together. | Keputusan ini diambil bersama oleh manajemen puncak.
+new 策略 | 我们要改变推销的策略。 | We need to change our sales strategy. | Kita harus mengubah strategi pemasaran.
+mean 策略 | 策略 决策 案例
+new 征求 | 做决定以前，她先征求大家的意见。 | Before deciding she asks for everyone's opinion first. | Sebelum memutuskan, dia meminta pendapat semua orang dulu.
+new 听取 | 经理认真听取了职员的想法。 | The manager listened carefully to the staff's ideas. | Manajer mendengarkan pendapat pegawai dengan serius.
++ 听取意见 | listen to opinions | mendengarkan pendapat
+new 采纳 | 公司采纳了他的建议。 | The company adopted his suggestion. | Perusahaan menerima usulannya.
+listen 采纳 | 采纳 才能 菜单
+new 反馈 | 我们收到了很多顾客的反馈。 | We received a lot of customer feedback. | Kami menerima banyak umpan balik dari pelanggan.
+new 顾问 | 公司请了一位财务顾问。 | The company hired a financial adviser. | Perusahaan mempekerjakan seorang penasihat keuangan.
+new 借鉴 | 我们可以借鉴别的公司的经验。 | We can learn from other companies' experience. | Kita bisa belajar dari pengalaman perusahaan lain.
+new 案例 | 老师给我们讲了一个管理的案例。 | The teacher told us about a management case. | Guru menceritakan sebuah kasus manajemen kepada kami.
+new 引入 | 工厂引入了新的技术。 | The factory brought in new technology. | Pabrik memperkenalkan teknologi baru.
+new 首要 | 安全是我们的首要问题。 | Safety is our foremost concern. | Keselamatan adalah masalah utama kami.
+listen 首要 | 首要 手表 收入
+new 财务 | 她在公司负责财务。 | She is in charge of the company's finances. | Dia bertanggung jawab atas keuangan perusahaan.
+new 成效 | 新办法很有成效。 | The new method is very effective. | Cara baru itu sangat efektif.
+contrast 听取 征求 | 听取 means to listen to opinions or reports that people give you: 听取意见, 听取汇报. 征求 means to go out and ask for opinions you don't have yet: 征求大家的意见. | 听取 berarti mendengarkan pendapat atau laporan yang diberikan orang: 听取意见, 听取汇报. 征求 berarti pergi meminta pendapat yang belum kamu punya: 征求大家的意见.
+> 她认真听取了大家的汇报。 | She listened carefully to everyone's reports. | Dia mendengarkan laporan semua orang dengan serius.
+build 公司采纳了顾问的建议。 | The company adopted the consultant's suggestion. | Perusahaan menerima usulan konsultan. | 财务 成效
+build 我们要借鉴别的公司的案例。 | We should learn from other companies' cases. | Kita harus belajar dari kasus perusahaan lain. | 征求 首要
+respond Li | 你觉得新的策略有成效吗？ | Do you think the new strategy is working? | Menurutmu strategi baru itu efektif?
+- 有，我买了一个新手机。 | Yes, I bought a new phone. | Ya, aku membeli ponsel baru.
+- 没有，我不喝咖啡。 | No, I don't drink coffee. | Tidak, aku tidak minum kopi.
+* 很有成效，顾客的反馈都不错。 | Very much so. Customer feedback is good. | Sangat efektif, umpan balik pelanggan bagus semua.
+match 决策 反馈 顾问 案例
+
+lesson Management: processes and results | Manajemen: alur kerja dan hasil
+teach 流程 优化 强化 考核 评估 一向 依旧 仍旧 不时 倒是 干脆 明明 总算
+new 流程 | 我们要把工作流程写清楚。 | We need to write the workflow out clearly. | Kita harus menuliskan alur kerja dengan jelas.
+new 优化 | 公司优化了招人的流程。 | The company streamlined its hiring process. | Perusahaan mengoptimalkan alur perekrutan.
+new 强化 | 我们要强化公司的纪律。 | We need to tighten company discipline. | Kita harus memperkuat disiplin perusahaan.
+mean 强化 | 强化 优化 评估
+new 考核 | 年终的时候，公司会考核每一个人。 | At year-end the company appraises everyone. | Di akhir tahun perusahaan menilai setiap orang.
+new 评估 | 顾问评估了新工厂的情况。 | The consultant evaluated the new factory. | Konsultan mengevaluasi keadaan pabrik baru.
+listen 评估 | 评估 苹果 平时
+new 一向 | 她一向很重视职员的意见。 | She has always valued her staff's opinions. | Dia sejak dulu menghargai pendapat pegawai.
+new 依旧 | 二十年过去了，这里依旧很安静。 | Twenty years have passed, and it's as quiet here as ever. | Dua puluh tahun berlalu, tempat ini tetap tenang.
+new 仍旧 | 我说了很多次，他仍旧迟到。 | I've told him many times, but he's still late. | Sudah berkali-kali kubilang, dia tetap saja terlambat.
+new 不时 | 开会的时候，他不时看看手机。 | During the meeting he kept glancing at his phone. | Saat rapat dia sesekali melihat ponselnya.
+listen 不时 | 不时 不但 不错
+new 倒是 | 这个办法倒是不错，可是太贵了。 | This method is actually good, but it's too expensive. | Cara ini sebenarnya bagus, tapi terlalu mahal.
+new 干脆 | 今天太晚了，干脆明天再谈吧。 | It's too late today. Let's just talk tomorrow. | Hari ini sudah terlalu malam, sekalian saja besok kita bicara.
+new 明明 | 你明明知道，为什么不说？ | You clearly knew, so why didn't you say? | Kamu jelas-jelas tahu, kenapa tidak bilang?
+new 总算 | 等了一个月，订单总算到了。 | After waiting a month, the order finally arrived. | Setelah menunggu sebulan, pesanannya akhirnya datang.
+contrast 依旧 仍旧 | Both mean "still, as before". 依旧 often describes how something looks or is, and sounds a little more literary: 依旧很美. 仍旧 often describes an action that carries on despite something: 说了很多次，他仍旧迟到. | Keduanya berarti "masih, tetap seperti dulu". 依旧 sering menggambarkan keadaan sesuatu dan terdengar sedikit lebih sastrawi: 依旧很美. 仍旧 sering menggambarkan tindakan yang tetap berlanjut walaupun ada sesuatu: 说了很多次，他仍旧迟到.
+> 十年没有回来，家乡依旧那么美。 | I haven't been back in ten years, and my hometown is as lovely as ever. | Sepuluh tahun tidak pulang, kampung halamanku tetap seindah dulu.
+build 新的流程总算优化好了。 | The new process has finally been streamlined. | Alur kerja baru akhirnya selesai dioptimalkan. | 考核 依旧
+build 她一向对纪律要求很严格。 | She has always been strict about discipline. | Dia sejak dulu sangat tegas soal disiplin. | 干脆 不时
+respond Wang | 还有两个问题没有讨论，怎么办？ | There are two more issues we haven't discussed. What shall we do? | Masih ada dua masalah yang belum dibahas. Bagaimana?
+- 我明明在家里。 | I was clearly at home. | Aku jelas-jelas di rumah.
+* 太晚了，干脆明天再讨论吧。 | It's too late. Let's just discuss them tomorrow. | Sudah terlalu malam, sekalian saja besok kita bahas.
+- 总算下雨了。 | It's finally raining. | Akhirnya hujan.
+match 流程 考核 评估 明明
+
+lesson Reading: a president who listens | Membaca: presiden direktur yang mau mendengar
+study PROFILE
+grammar 〔六级 421〕 倒是, 干脆, 明明, 总算: tone adverbs | 〔六级 421〕 倒是, 干脆, 明明, 总算: kata keterangan nada | 主语 + 倒是 / 干脆 / 明明 / 总算 + 动词 / 形容词
+rule These adverbs go before the verb and add the speaker's attitude. 倒是 "actually, though": a point that goes against what you might expect. 干脆 "just, simply": a quick, firm decision. 明明 "clearly, obviously": the fact is plain, yet someone acts as if it isn't. 总算 "finally, at last": something hoped for has happened after a long wait. | Kata keterangan ini diletakkan sebelum kata kerja dan menambahkan sikap pembicara. 倒是 "justru, namun": hal yang berlawanan dengan dugaan. 干脆 "sekalian saja": keputusan yang cepat dan tegas. 明明 "jelas-jelas": faktanya jelas, tetapi seseorang bersikap seolah tidak. 总算 "akhirnya": sesuatu yang diharapkan terjadi setelah lama menunggu.
+> 她倒是对纪律要求很严格。 | She is, however, strict about discipline. | Namun dia sangat tegas soal disiplin.
+> 如果大家都说需要，干脆明年一月就买。 | If everyone says we need them, we'll just buy them in January. | Kalau semua bilang perlu, sekalian saja beli bulan Januari.
+> 你明明知道开会的时间，为什么还迟到？ | You clearly knew the meeting time, so why were you late? | Kamu jelas-jelas tahu waktu rapat, kenapa masih terlambat?
+> 经过一年的努力，新公司总算走上了正常的运营。 | After a year of effort the new company finally began operating normally. | Setelah setahun berusaha, perusahaan baru akhirnya beroperasi normal.
+grammar 〔六级 417〕 不时, 仍旧, 依旧, 一向: time adverbs | 〔六级 417〕 不时, 仍旧, 依旧, 一向: kata keterangan waktu | 主语 + 不时 / 仍旧 / 依旧 / 一向 + 动词 / 形容词
+rule 不时 "from time to time": something happens again and again. 仍旧 and 依旧 "still, as before": nothing has changed, even after time or effort. 一向 "always, all along": a habit or quality that has been true for a long time, often about how someone is. | 不时 "sesekali": sesuatu terjadi berulang kali. 仍旧 dan 依旧 "masih, tetap seperti dulu": tidak ada yang berubah walaupun waktu berlalu atau sudah berusaha. 一向 "sejak dulu, selalu": kebiasaan atau sifat yang sudah lama benar, sering tentang seseorang.
+> 两家公司合并以后，问题不时出现。 | After the two companies merged, problems kept cropping up. | Setelah kedua perusahaan bergabung, masalah sesekali muncul.
+> 新工厂仍旧有亏损。 | The new factory is still losing money. | Pabrik baru masih merugi.
+> 她依旧每个月去工厂，跟工人们一起吃饭。 | She still visits the factory every month and eats with the workers. | Dia tetap mengunjungi pabrik setiap bulan dan makan bersama para pekerja.
+> 她一向不喜欢只让职员服从上级。 | She has never liked staff simply obeying superiors. | Dia sejak dulu tidak suka pegawai hanya menaati atasan.
+read PROFILE 1/4 | 二十年前，她的公司怎么样？ | What was her company like twenty years ago? | Seperti apa perusahaannya dua puluh tahun lalu?
+* 很小，只有五名职员 | Tiny, with only five staff | Sangat kecil, hanya lima pegawai
+- 已经是一个大集团 | Already a large group | Sudah menjadi grup besar
+- 在北京 | In Beijing | Di Beijing
+- 主要卖咖啡 | Mainly selling coffee | Terutama menjual kopi
+read PROFILE 2/4 | 她觉得管理的核心是什么？ | What does she think the core of management is? | Menurutnya apa inti manajemen?
+- 让职员服从上级 | Making staff obey superiors | Membuat pegawai menaati atasan
+- 多发奖金 | Paying more bonuses | Memberi lebih banyak bonus
+* 听取大家的意见 | Listening to everyone | Mendengarkan pendapat semua orang
+- 收购别的公司 | Buying other companies | Mengakuisisi perusahaan lain
+read PROFILE 3/4 | 两家公司合并以后，她做了什么？ | What did she do after the two companies merged? | Apa yang dia lakukan setelah kedua perusahaan bergabung?
+- 把工厂卖了 | Sold the factory | Menjual pabrik itu
+- 让很多工人回家 | Sent many workers home | Memulangkan banyak pekerja
+- 什么也没有做 | Did nothing | Tidak melakukan apa-apa
+* 请顾问，借鉴案例，重新分工 | Brought in consultants, learned from cases and reorganized the work | Mendatangkan konsultan, belajar dari kasus, dan membagi ulang pekerjaan
+read PROFILE 4/4 | 根据文章，下面哪个是对的？ | According to the text, which is true? | Menurut teks itu, mana yang benar?
+- 她不管迟到的人 | She doesn't care about people being late | Dia tidak peduli pada orang yang terlambat
+* 她现在依旧每个月去工厂 | She still goes to the factory every month | Dia masih ke pabrik setiap bulan
+- 年轻职员的办法没有被采纳 | The young employee's idea wasn't adopted | Usulan pegawai muda itu tidak diterima
+- 新公司现在还不能运营 | The new company still can't operate | Perusahaan baru itu masih belum bisa beroperasi
+cloze
+> 做重要决策以前，她总是先征求大家的想法。 | Before any big decision she always asks for everyone's views first. | Sebelum mengambil keputusan penting, dia selalu meminta pendapat semua orang dulu.
+> 一位年轻职员提出了一个优化流程的办法，她当场就采纳了。 | A young employee suggested a way to streamline a process, and she adopted it on the spot. | Seorang pegawai muda mengusulkan cara mengoptimalkan alur kerja, dan dia langsung menerimanya.
+gap 0 决策 | 决策 策略 案例 财务
+gap 0 征求 | 征求 汇报 服从 约束
+gap 1 优化 | 优化 强化 合并 收购
+gap 1 采纳 | 采纳 借鉴 评估 考核
+
+lesson Listening: the year-end review | Mendengar: evaluasi akhir tahun
+hear MEETING 1/3 | 今年的财务情况怎么样？ | How are this year's finances? | Bagaimana keuangan tahun ini?
+- 收入比去年低 | Income is lower than last year | Pendapatan lebih rendah dari tahun lalu
+* 收入高了，可是新工厂仍旧有亏损 | Income is up, but the new factory is still losing money | Pendapatan naik, tetapi pabrik baru masih merugi
+- 新工厂已经不亏损了 | The new factory no longer loses money | Pabrik baru sudah tidak merugi
+- 收入跟去年一样 | Income is the same as last year | Pendapatan sama dengan tahun lalu
+hear MEETING 2/3 | 顾问有什么建议？ | What does the consultant suggest? | Apa usulan konsultan?
+* 强化考核，提高福利 | Tighten appraisals and improve benefits | Memperkuat penilaian kinerja dan meningkatkan tunjangan
+- 把新工厂卖了 | Sell the new factory | Menjual pabrik baru
+- 少招一些人 | Hire fewer people | Merekrut lebih sedikit orang
+- 合并两个部门 | Merge two departments | Menggabungkan dua bagian
+hear MEETING 3/3 | 要不要引入新技术，总裁怎么说？ | What does the president say about bringing in new technology? | Apa kata presiden direktur soal mendatangkan teknologi baru?
+- 明年不买 | Don't buy any next year | Tahun depan tidak beli
+- 马上就买 | Buy them right away | Langsung beli sekarang
+- 让顾问决定 | Let the consultant decide | Biar konsultan yang memutuskan
+* 先听工人们的反馈 | First hear the workers' feedback | Dengar dulu umpan balik para pekerja
+order Put the president's story in order. | Urutkan cerita presiden direktur itu.
+> 她在雅加达创办了一家小家具公司。 | She founded a small furniture company in Jakarta. | Dia mendirikan perusahaan mebel kecil di Jakarta.
+> 公司渐渐成为一个大集团。 | The company gradually became a large group. | Perusahaan itu perlahan menjadi grup besar.
+> 集团收购了一家工厂。 | The group bought a factory. | Grup itu mengakuisisi sebuah pabrik.
+> 合并以后，问题不时出现。 | After the merger, problems kept cropping up. | Setelah penggabungan, masalah sesekali muncul.
+> 一年以后，新公司总算走上了正常的运营。 | A year later the new company was finally operating normally. | Setahun kemudian perusahaan baru itu akhirnya beroperasi normal.
+speak 先听听工人们的反馈，再做决定。 | First let's hear the workers' feedback, then decide. | Dengar dulu umpan balik para pekerja, baru kita putuskan.
+
+lesson Writing: a leader I admire | Menulis: pemimpin yang kukagumi
+insert 1 3
+> 我的第一个主管是一位四十多岁的女经理。 | My first supervisor was a woman manager in her forties. | Supervisor pertamaku seorang manajer perempuan berusia empat puluhan.
+> 她一向对工作要求很严格，迟到一分钟也不行。 | She was always strict about work; even a minute late wasn't allowed. | Dia sejak dulu tegas soal pekerjaan; terlambat satu menit pun tidak boleh.
+> 可是她倒是很关心我们，不时问我们工作累不累。 | But she actually cared about us and would ask from time to time whether we were tired. | Tetapi dia justru sangat peduli pada kami dan sesekali bertanya apakah kami lelah.
+> 每次做决定以前，她都先听取大家的意见。 | Before every decision she listened to everyone first. | Setiap kali sebelum memutuskan, dia mendengarkan pendapat semua orang dulu.
+> 有一次，我提出了一个建议，她马上就采纳了。 | Once I made a suggestion, and she adopted it right away. | Suatu kali aku mengajukan usulan, dan dia langsung menerimanya.
+> 从她那里，我学会了怎样跟人一起工作。 | From her I learned how to work with people. | Darinya aku belajar cara bekerja sama dengan orang.
+x 我们公司离地铁站很近。 | Our company is close to the subway station. | Perusahaan kami dekat dengan stasiun kereta bawah tanah.
+retell MERGER | 收购 合并 顾问 借鉴 运营
+compose 一向 8 | 我的老师一向很重视学生的意见。 | My teacher has always valued students' opinions. | Guruku sejak dulu menghargai pendapat murid.
+essay 150 | Write about a leader you admire, at work, at school or anywhere: who they are, how they manage people, and what you learned from them. Write at least 150 characters. | Tulis tentang seorang pemimpin yang kamu kagumi, di tempat kerja, di sekolah, atau di mana saja: siapa dia, bagaimana dia memimpin orang, dan apa yang kamu pelajari darinya. Tulis minimal 150 karakter. | 一向 听取 激励
+check I said who the leader is. | Aku menyebutkan siapa pemimpin itu.
+check I described how they manage people, with an example. | Aku menggambarkan cara dia memimpin, dengan contoh.
+check I said what I learned. | Aku menyebutkan apa yang kupelajari.
+check I used two of 倒是, 干脆, 明明, 总算, 不时, 一向, 依旧. | Aku memakai dua dari 倒是, 干脆, 明明, 总算, 不时, 一向, 依旧.
+> 我最尊重的人是我们学院的王老师，她带领我们的小组已经三年了。 | The person I respect most is Teacher Wang in our school, who has led our group for three years. | Orang yang paling kuhormati adalah Guru Wang di fakultas kami, yang sudah memimpin kelompok kami tiga tahun.
+> 王老师一向对我们要求很严格，文章写得不好，一定要重新写。 | Teacher Wang has always been strict with us; if an essay isn't good, it has to be rewritten. | Guru Wang sejak dulu tegas pada kami; kalau tulisan kurang bagus, harus ditulis ulang.
+> 可是她倒是从来不批评人，总是先听取我们的想法，再告诉我们怎么改。 | But she actually never scolds anyone; she always hears our ideas first and then tells us how to improve. | Tetapi dia justru tidak pernah memarahi orang; dia selalu mendengarkan pendapat kami dulu, lalu memberi tahu cara memperbaikinya.
+> 她很会激励学生，每个人有一点儿进步，她都会认真地表扬。 | She is very good at motivating students and sincerely praises every bit of progress. | Dia pandai memotivasi murid dan memuji dengan tulus setiap kemajuan kecil.
+> 有一次，我的文章改了五遍，仍旧不满意，我很想放弃。 | Once I revised my essay five times and still wasn't satisfied, and I really wanted to give up. | Suatu kali aku merevisi tulisanku lima kali dan masih belum puas, dan aku sangat ingin menyerah.
+> 王老师陪我一起看了一个晚上，第六遍总算写好了。 | Teacher Wang went through it with me for a whole evening, and the sixth version finally worked. | Guru Wang menemaniku memeriksanya semalaman, dan versi keenam akhirnya jadi.
+> 从她那里，我明白了好的管理不是约束人，而是让人相信自己。 | From her I learned that good management isn't restraining people but helping them believe in themselves. | Darinya aku paham bahwa manajemen yang baik bukan membatasi orang, melainkan membuat orang percaya pada dirinya sendiri.
+
+lesson Review: how she runs a company | Ulasan: cara dia memimpin perusahaan
+mean 福利 | 福利 财务 纪律
+listen 总裁 | 总裁 总算 主管
+colloc 听取 意见 | 年终 奖金 | 汇报 工作 | 优化 流程
+contrast 依旧 仍旧 | Both mean "still, as before". 依旧 often describes how something looks or is, and sounds a little more literary: 依旧很美. 仍旧 often describes an action that carries on despite something: 说了很多次，他仍旧迟到. | Keduanya berarti "masih, tetap seperti dulu". 依旧 sering menggambarkan keadaan sesuatu dan terdengar sedikit lebih sastrawi: 依旧很美. 仍旧 sering menggambarkan tindakan yang tetap berlanjut walaupun ada sesuatu: 说了很多次，他仍旧迟到.
+> 改了五遍，他仍旧不满意。 | After five revisions he still wasn't satisfied. | Setelah lima kali revisi, dia masih belum puas.
+compose 总算 8 | 等了很久，公交车总算来了。 | After a long wait, the bus finally came. | Setelah lama menunggu, bus akhirnya datang.
+build 集团的总裁一向很重视反馈。 | The group's president has always valued feedback. | Presiden direktur grup itu sejak dulu menghargai umpan balik. | 合并 明明
+respond Rina | 您管理公司最看重什么？ | What do you value most in running a company? | Apa yang paling Anda pentingkan dalam memimpin perusahaan?
+- 我最喜欢吃水果。 | I like fruit best. | Aku paling suka makan buah.
+* 听取大家的意见，调动每个人的积极性。 | Listening to everyone and bringing out each person's enthusiasm. | Mendengarkan pendapat semua orang dan menggerakkan semangat setiap orang.
+- 我住在公司旁边。 | I live next to the company. | Aku tinggal di sebelah perusahaan.
+match 创立 高层 分工 引入
+listen 激励 | 激励 机制 鸡蛋
+match 首要 成效 干脆 不时

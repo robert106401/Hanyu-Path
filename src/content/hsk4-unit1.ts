@@ -1,6 +1,37 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U1_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U1_TEXT: Passage = {
+  title: { en: 'Rina\'s diary', id: 'Buku harian Rina' },
+  lines: [
+    { sentence: say(['寒假', '结束', '了', '，', '我', '又', '回', '到', '了', '北京', '。'], 'Winter break is over and I am back in Beijing.', 'Libur musim dingin sudah selesai, aku kembali lagi ke Beijing.') },
+    { sentence: say(['上', '个', '学期', '，', '我', '的', '中文', '说', '得', '不', '太', '好', '，', '上课', '的', '时候', '常常', '不', '想', '说话', '。'], 'Last term I didn\'t speak Chinese very well, and I often didn\'t want to speak in class.', 'Semester lalu bahasa Mandarinku kurang lancar, dan di kelas aku sering tidak mau bicara.') },
+    { sentence: say(['这个', '学期', '，', '我', '想', '重新', '做', '一', '个', '学习', '计划', '。'], 'This term I want to make a new study plan.', 'Semester ini aku ingin membuat rencana belajar yang baru.') },
+    { sentence: say(['首先', '，', '我', '要', '养成', '每', '天', '写', '日记', '的', '习惯', '。'], 'First, I want to get into the habit of writing a diary every day.', 'Pertama, aku mau membiasakan diri menulis buku harian setiap hari.') },
+    { sentence: say(['其次', '，', '我', '要', '多', '和', '中国', '朋友', '聊', '天', '，', '积累', '更', '多', '的', '中文', '知识', '。'], 'Second, I want to chat more with Chinese friends and build up more knowledge of Chinese.', 'Kedua, aku mau lebih sering mengobrol dengan teman Tiongkok dan menambah pengetahuan bahasa Mandarin.') },
+    { sentence: say(['李明', '说', '，', '学', '语言', '要', '先', '打', '好', '基础', '。'], 'Li Ming says that to learn a language you first need a solid foundation.', 'Li Ming bilang, belajar bahasa harus membangun dasar yang kuat dulu.') },
+    { sentence: say(['他', '还', '给', '我', '举例', '说', '了', '他', '自己', '的', '做法', '。'], 'He also used his own method as an example.', 'Dia juga memberi contoh dari caranya sendiri.') },
+    { sentence: say(['他', '学', '外语', '的', '时候', '，', '每', '天', '早上', '读', '半', '个', '小时', '，', '一', '年', '以后', '就', '说', '得', '很', '流利', '了', '。'], 'When he learned a foreign language, he read aloud for half an hour every morning, and a year later he spoke fluently.', 'Waktu dia belajar bahasa asing, dia membaca setengah jam setiap pagi, dan setahun kemudian dia sudah lancar.') },
+    { sentence: say(['我', '觉得', '这个', '做法', '很', '好', '，', '我', '也', '要', '试', '一', '试', '。'], 'I think this method is very good, and I want to try it too.', 'Menurutku cara ini bagus, aku juga mau mencobanya.') },
+    { sentence: say(['现在', '我', '对', '自己', '很', '有', '信心', '，', '我', '再', '也', '不', '怕', '说', '中文', '了', '。'], 'Now I am confident in myself, and I\'m not afraid of speaking Chinese any more.', 'Sekarang aku percaya diri, aku tidak takut lagi berbicara bahasa Mandarin.') },
+  ],
+};
+
+/** HSK4_U1_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U1_TALK: Passage = {
+  title: { en: 'Study tips', id: 'Tips belajar' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '你', '的', '普通话', '比', '上', '个', '学期', '流利', '多', '了', '！'], 'Rina, your Mandarin is much more fluent than last term!', 'Rina, bahasa Mandarinmu jauh lebih lancar daripada semester lalu!') },
+    { speaker: Character.Rina, sentence: say(['真', '的', '吗', '？', '寒假', '的', '时候', '，', '我', '每', '天', '都', '看', '中国', '电影', '。'], 'Really? During winter break I watched Chinese films every day.', 'Benarkah? Waktu libur musim dingin aku menonton film Tiongkok setiap hari.') },
+    { speaker: Character.Li, sentence: say(['看', '电影', '是', '一', '个', '很', '好', '的', '学习', '方法', '。'], 'Watching films is a very good way to learn.', 'Menonton film adalah cara belajar yang bagus.') },
+    { speaker: Character.Rina, sentence: say(['是', '啊', '，', '我', '还', '把', '电影', '里', '的', '好', '句子', '写', '在', '日记', '里', '。'], 'Yes, and I also write the good sentences from the films in my diary.', 'Iya, aku juga menulis kalimat bagus dari film di buku harianku.') },
+    { speaker: Character.Li, sentence: say(['这样', '可以', '积累', '很', '多', '知识', '。', '你', '这个', '学期', '有', '什么', '计划', '？'], 'That way you can build up a lot of knowledge. What are your plans this term?', 'Dengan begitu kamu bisa mengumpulkan banyak pengetahuan. Apa rencanamu semester ini?') },
+    { speaker: Character.Rina, sentence: say(['我', '想', '继续', '练习', '说', '中文', '，', '下', '个', '月', '参加', '学校', '的', '普通话', '比赛', '。'], 'I want to keep practising speaking Chinese and enter the school\'s Mandarin contest next month.', 'Aku mau terus berlatih berbicara bahasa Mandarin dan ikut lomba bahasa Mandarin sekolah bulan depan.') },
+    { speaker: Character.Li, sentence: say(['太', '好', '了', '！', '你', '一定', '没有', '问题', '，', '加油', '！'], 'Great! You\'ll definitely be fine. Go for it!', 'Bagus sekali! Kamu pasti bisa. Semangat!') },
+  ],
+};
 
 /**
  * HSK4_UNIT1 opens HSK 4: Rina's second term in Beijing (diary, plans, study methods), using 2025 level 1–3 words and this unit's level-4 words only. Grammar: 〔四级 281〕再也不/没…… and 〔四级 313〕首先……，其次……. All text is original.
@@ -573,6 +604,106 @@ export const HSK4_UNIT1: Unit = {
         },
         { kind: K.Write, word: '自信', char: '信' },
         { kind: K.Match, words: ['流利', '普通话', '自信', '加油', '信心'] },
+      ],
+    },
+    {
+      id: 'hsk4-u1-text',
+      title: { en: 'Reading & writing: my new-term plan', id: 'Membaca & menulis: rencana semester baruku' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U1_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U1_TEXT,
+          question: {
+            prompt: say(['上', '个', '学期', '丽娜', '上课', '的', '时候', '怎么样', '？'], 'What was Rina like in class last term?', 'Bagaimana Rina di kelas semester lalu?'),
+            options: [
+              say(['每', '天', '都', '写', '日记'], 'She wrote a diary every day', 'Dia menulis buku harian setiap hari'),
+              say(['常常', '不', '想', '说话'], 'She often didn\'t want to speak', 'Dia sering tidak mau bicara'),
+              say(['说', '得', '很', '流利'], 'She spoke fluently', 'Dia bicara dengan lancar'),
+              say(['常常', '和', '老师', '聊', '天'], 'She often chatted with the teacher', 'Dia sering mengobrol dengan guru'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U1_TEXT,
+          question: {
+            prompt: say(['丽娜', '的', '学习', '计划', '，', '首先', '要', '做', '什么', '？'], 'In Rina\'s study plan, what comes first?', 'Dalam rencana belajar Rina, apa yang pertama?'),
+            options: [
+              say(['每', '天', '写', '日记'], 'Write a diary every day', 'Menulis buku harian setiap hari'),
+              say(['多', '和', '朋友', '聊', '天'], 'Chat more with friends', 'Lebih sering mengobrol dengan teman'),
+              say(['每', '天', '早上', '读', '外语'], 'Read a foreign language every morning', 'Membaca bahasa asing setiap pagi'),
+              say(['去', '中国', '朋友', '家'], 'Go to a Chinese friend\'s home', 'Pergi ke rumah teman Tiongkok'),
+            ],
+            answer: 0,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U1_TEXT,
+          question: {
+            prompt: say(['李明', '的', '例子', '告诉', '我们', '什么', '？'], 'What does Li Ming\'s example show?', 'Apa yang ditunjukkan contoh Li Ming?'),
+            options: [
+              say(['外语', '比', '中文', '容易'], 'Foreign languages are easier than Chinese', 'Bahasa asing lebih mudah daripada bahasa Mandarin'),
+              say(['早上', '不', '应该', '学习'], 'You shouldn\'t study in the morning', 'Tidak boleh belajar di pagi hari'),
+              say(['每', '天', '坚持', '读', '，', '就', '能', '说', '得', '流利'], 'If you keep reading every day, you will speak fluently', 'Kalau terus membaca setiap hari, kamu akan bisa lancar'),
+              say(['学', '语言', '不用', '打', '基础'], 'You don\'t need a foundation to learn a language', 'Belajar bahasa tidak perlu dasar'),
+            ],
+            answer: 2,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U1_TALK,
+          question: {
+            prompt: say(['寒假', '的', '时候', '丽娜', '每', '天', '做', '什么', '？'], 'What did Rina do every day during winter break?', 'Apa yang dilakukan Rina setiap hari waktu libur musim dingin?'),
+            options: [
+              say(['去', '学校', '上课'], 'Went to class at school', 'Pergi ke sekolah untuk kelas'),
+              say(['看', '中国', '电影'], 'Watched Chinese films', 'Menonton film Tiongkok'),
+              say(['参加', '比赛'], 'Took part in a contest', 'Ikut lomba'),
+              say(['给', '李明', '打电话'], 'Phoned Li Ming', 'Menelepon Li Ming'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U1_TALK,
+          question: {
+            prompt: say(['丽娜', '下', '个', '月', '要', '做', '什么', '？'], 'What will Rina do next month?', 'Apa yang akan dilakukan Rina bulan depan?'),
+            options: [
+              say(['回', '雅加达'], 'Go back to Jakarta', 'Pulang ke Jakarta'),
+              say(['换', '一', '个', '学校'], 'Change schools', 'Pindah sekolah'),
+              say(['学习', '外语'], 'Study a foreign language', 'Belajar bahasa asing'),
+              say(['参加', '普通话', '比赛'], 'Enter the Mandarin contest', 'Ikut lomba bahasa Mandarin'),
+            ],
+            answer: 3,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Order,
+          items: [
+            say(['寒假', '结束', '了', '，', '丽娜', '回', '到', '了', '北京', '。'], 'Winter break ended and Rina came back to Beijing.', 'Libur musim dingin selesai, Rina kembali ke Beijing.'),
+            say(['她', '想', '重新', '做', '一', '个', '学习', '计划', '。'], 'She wanted to make a new study plan.', 'Dia ingin membuat rencana belajar baru.'),
+            say(['首先', '，', '她', '要', '每', '天', '写', '日记', '。'], 'First, she will write a diary every day.', 'Pertama, dia akan menulis buku harian setiap hari.'),
+            say(['其次', '，', '她', '要', '多', '和', '中国', '朋友', '聊', '天', '。'], 'Second, she will chat more with Chinese friends.', 'Kedua, dia akan lebih sering mengobrol dengan teman Tiongkok.'),
+            say(['最后', '，', '她', '对', '自己', '有', '了', '信心', '。'], 'In the end, she became confident in herself.', 'Akhirnya, dia jadi percaya diri.'),
+          ],
+          hint: { en: 'Put Rina\'s new-term plan in order.', id: 'Urutkan rencana semester baru Rina.' },
+        },
+        {
+          kind: K.Compose,
+          word: '养成',
+          model: say(['我', '想', '养成', '每', '天', '早上', '跑步', '的', '习惯', '。'], 'I want to get into the habit of running every morning.', 'Aku ingin membiasakan diri berlari setiap pagi.'),
+          minChars: 8,
+        },
       ],
     },
     {

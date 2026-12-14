@@ -143,3 +143,14 @@ node e2e/unit.mjs 390x844 && node e2e/unit.mjs 375x667   # errs 和 offscreen �
 | 45 | 综合复习 | 两年专栏文章回顾 | — | — | — |
 
 六级古诗词、成语单元（33、34）的原诗句和成语里常有大纲外的字词，怎么处理要等教研老师定。在那之前仍然零超纲：课文用大纲内的词介绍诗人和诗意，不直接引原诗；成语只用大纲里有的（如 一帆风顺、人山人海）。
+
+## 7. 草稿格式（可选）
+
+`npx tsx scripts/unit-from-text.ts draft.txt src/content/hsk6-unit12.ts` 把纯文本草稿变成单元文件（再跑 prettier）。中文写整句，脚本按词表最长匹配分词；空格强制切开（那 倒 是），`过_guo`、`得_dei` 这类 id 直接写在句子里，“不了”自动用 了_liao。超纲词、不在词表的字、后面单元的词都会报错，“过/得”会列出来让你复查。每行一个元素，句子都是 `中文 | English | Indonesia`：
+
+- 头部：`unit 6 12`、`title`、`scene`、`emblem`、`doc …`（单元注释）
+- 课文：`const NAME | 注释`、`ptitle 英 | 印尼`，每行 `= 句子` 或 `= Li: 句子`（说话人用 Character 的键名）
+- 课：`lesson 英 | 印尼`、`teach 词 词 …`
+- 题：`new 词 | 例句`（下面 `+ 搭配`）、`mean 词 | 选项…`、`listen 词 | 选项…`、`build 句子 | 干扰词…`、`respond Li | 问句`（下面 `* 正确` / `- 错误`）、`match …`、`colloc a b | c d …`、`contrast A B | 英注 | 印尼注`（下面 `> 例句`）、`study NAME`、`grammar 〔六级 431〕… | 印尼标题 | 句型`（下面 `rule 英 | 印尼`、`> 例句`）、`read NAME 1/4 | 问句` / `hear NAME 1/3 | 问句`（下面 `*`/`-`）、`cloze`（下面 `> 句子`、`gap 行号 答案词 | 选项…`）、`order 英提示 | 印尼提示`、`speak 句子`、`insert 1 3`（下面 `>` 和干扰句 `x`）、`retell NAME | 关键词…`、`compose 词 8 | 范句`、`essay 150 | 英题目 | 印尼题目 | 目标词…`（下面 `check 英 | 印尼`、`> 范文`）
+
+例子见 drafts/hsk6/u12.txt（src/content/hsk6-unit12.ts 就是它生成的）。改这些单元时改草稿再重新生成。

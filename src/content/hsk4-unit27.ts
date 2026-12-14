@@ -1,7 +1,36 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U27_TEXT is the short text of the unit's reading & writing lesson. */
+const U27_TEXT: Passage = {
+  title: { en: 'A job ad', id: 'Sebuah lowongan kerja' },
+  lines: [
+    { sentence: say(['有', '一', '天', '，', '丽娜', '在', '网上', '看', '到', '一', '个', '招聘', '广告', '。'], 'One day Rina saw a job ad online.', 'Suatu hari Rina melihat iklan lowongan kerja di internet.') },
+    { sentence: say(['一', '家', '中国', '公司', '正在', '招聘', '会', '说', '中文', '的', '印度尼西亚', '人', '。'], 'A Chinese company was looking for Indonesians who speak Chinese.', 'Sebuah perusahaan Tiongkok mencari orang Indonesia yang bisa berbahasa Mandarin.') },
+    { sentence: say(['这', '家', '公司', '专门', '卖', '东西', '给', '印度尼西亚', '的', '顾客', '。'], 'The company sells specially to customers in Indonesia.', 'Perusahaan itu khusus menjual barang kepada pelanggan di Indonesia.') },
+    { sentence: say(['广告', '上', '写', '着', '，', '应聘', '的', '人', '要', '有', '一', '年', '以上', '的', '经验', '，', '并且', '每', '个', '星期', '能够', '工作', '三', '天', '。'], 'The ad said applicants needed at least a year\'s experience and had to be able to work three days a week.', 'Iklan itu menyebutkan pelamar harus punya pengalaman minimal satu tahun dan bisa bekerja tiga hari seminggu.') },
+    { sentence: say(['丽娜', '还', '没有', '毕业', '，', '以前', '在', '饭馆', '打工', '，', '没有', '别的', '经验', '。'], 'Rina hadn\'t graduated yet; she had worked part-time in a restaurant but had no other experience.', 'Rina belum lulus; dulu dia kerja paruh waktu di restoran, tapi tidak punya pengalaman lain.') },
+    { sentence: say(['她', '觉得', '自己', '的', '条件', '不', '太', '符合', '，', '有点儿', '不', '想', '去', '了', '。'], 'She felt she didn\'t quite meet the requirements and was tempted to give up.', 'Dia merasa kurang memenuhi syarat dan agak ingin menyerah.') },
+    { sentence: say(['李明', '对', '她', '说', '，', '既然', '你', '这么', '喜欢', '这个', '工作', '，', '就', '试', '一', '试', '吧', '。'], 'Li Ming told her: since you like this job so much, give it a try.', 'Li Ming berkata padanya, karena kamu sangat suka pekerjaan ini, cobalah.') },
+    { sentence: say(['他', '还', '说', '，', '公司', '说', '不', '定', '更', '需要', '了解', '两', '个', '国家', '的', '人', '。'], 'He also said the company might well need someone who knows both countries more.', 'Dia juga bilang, siapa tahu perusahaan lebih butuh orang yang memahami dua negara.') },
+    { sentence: say(['丽娜', '考虑', '了', '一', '个', '晚上', '，', '最后', '决定', '去', '应聘', '。'], 'Rina thought it over for a night and finally decided to apply.', 'Rina memikirkannya semalaman dan akhirnya memutuskan melamar.') },
+    { sentence: say(['她', '认真', '准备', '了', '自己', '的', '材料', '，', '第', '二', '天', '就', '发', '给', '了', '公司', '。'], 'She carefully prepared her papers and sent them to the company the next day.', 'Dia menyiapkan berkasnya dengan sungguh-sungguh dan mengirimnya ke perusahaan keesokan harinya.') },
+  ],
+};
+
+/** U27_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U27_TALK: Passage = {
+  title: { en: 'Pay and hours', id: 'Gaji dan jam kerja' },
+  lines: [
+    { speaker: Character.Rina, sentence: say(['你好', '，', '我', '想', '问', '一下', '，', '你们', '招聘', '的', '工作', '每', '天', '要', '工作', '几', '个', '小时', '？'], 'Hello, may I ask how many hours a day the job involves?', 'Halo, boleh tanya, pekerjaan ini berapa jam sehari?') },
+    { speaker: Character.Manager, sentence: say(['每', '天', '六', '个', '小时', '，', '一', '个', '星期', '三', '天', '。'], 'Six hours a day, three days a week.', 'Enam jam sehari, tiga hari seminggu.') },
+    { speaker: Character.Rina, sentence: say(['工资', '是', '怎么', '算', '的', '？'], 'How is the pay worked out?', 'Gajinya dihitung bagaimana?') },
+    { speaker: Character.Manager, sentence: say(['一', '个', '小时', '五', '十', '块', '钱', '。'], 'Fifty yuan an hour.', 'Lima puluh yuan per jam.') },
+    { speaker: Character.Rina, sentence: say(['我', '还是', '学生', '，', '暂时', '只能', '在', '周末', '和', '星期', '五', '工作', '，', '可以', '吗', '？'], 'I\'m still a student, so for now I can only work Fridays and weekends. Is that all right?', 'Aku masih mahasiswa, untuk sementara hanya bisa bekerja Jumat dan akhir pekan. Boleh?') },
+    { speaker: Character.Manager, sentence: say(['可以', '，', '我们', '先', '看', '看', '你', '的', '材料', '，', '再', '跟', '你', '联系', '。'], 'That\'s fine. We\'ll look at your papers first and then get in touch.', 'Boleh. Kami lihat berkasmu dulu, lalu menghubungimu.') },
+  ],
+};
 /**
  * HSK4_UNIT27 is the job-hunting unit: Rina reads a job ad from a Chinese
  * company whose customers are in Indonesia, checks the requirements, gets her
@@ -628,6 +657,45 @@ export const HSK4_UNIT27: Unit = {
         },
         { kind: K.Write, word: '既然', char: '既' },
         { kind: K.Match, words: ['接受', '既然', '并且'] },
+      ],
+    },
+    {
+      id: 'hsk4-u27-text',
+      title: { en: 'Reading & writing: a job ad for me', id: 'Membaca & menulis: lowongan untukku' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U27_TEXT },
+        { kind: K.ReadPassage, passage: U27_TEXT, question: { prompt: say(['这', '家', '公司', '在', '招聘', '什么', '人', '？'], 'What kind of person is the company looking for?', 'Perusahaan itu mencari orang seperti apa?'), options: [say(['会', '做饭', '的', '人'], 'Someone who can cook', 'Orang yang bisa memasak'),
+          say(['会', '说', '中文', '的', '印度尼西亚', '人'], 'An Indonesian who speaks Chinese', 'Orang Indonesia yang bisa berbahasa Mandarin'),
+          say(['刚', '毕业', '的', '大学生'], 'A new graduate', 'Lulusan baru'),
+          say(['在', '雅加达', '工作', '的', '人'], 'Someone working in Jakarta', 'Orang yang bekerja di Jakarta')], answer: 1 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U27_TEXT, question: { prompt: say(['丽娜', '为什么', '有点儿', '不', '想', '去', '了', '？'], 'Why was Rina tempted to give up?', 'Kenapa Rina agak ingin menyerah?'), options: [say(['工资', '太', '少'], 'The pay was too low', 'Gajinya terlalu kecil'),
+          say(['公司', '太', '远'], 'The company was too far', 'Kantornya terlalu jauh'),
+          say(['她', '觉得', '自己', '的', '条件', '不', '太', '符合'], 'She felt she didn\'t quite meet the requirements', 'Dia merasa kurang memenuhi syarat'),
+          say(['李明', '不', '让', '她', '去'], 'Li Ming wouldn\'t let her', 'Li Ming tidak mengizinkan')], answer: 2 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U27_TEXT, question: { prompt: say(['最后', '丽娜', '做', '了', '什么', '？'], 'What did Rina do in the end?', 'Apa yang akhirnya Rina lakukan?'), options: [say(['去', '饭馆', '打工'], 'Worked in a restaurant', 'Kerja di restoran'),
+          say(['回', '雅加达', '了'], 'Went back to Jakarta', 'Pulang ke Jakarta'),
+          say(['不', '去', '应聘', '了'], 'Didn\'t apply', 'Tidak jadi melamar'),
+          say(['准备', '材料', '，', '去', '应聘'], 'Prepared her papers and applied', 'Menyiapkan berkas dan melamar')], answer: 3 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U27_TALK, question: { prompt: say(['这个', '工作', '的', '工资', '怎么', '算', '？'], 'How is the pay for this job worked out?', 'Bagaimana gaji pekerjaan ini dihitung?'), options: [say(['一', '个', '月', '三', '千', '块'], 'Three thousand a month', 'Tiga ribu sebulan'),
+          say(['一', '个', '小时', '五', '十', '块', '钱'], 'Fifty yuan an hour', 'Lima puluh yuan per jam'),
+          say(['一', '天', '一', '百', '块', '钱'], 'A hundred a day', 'Seratus sehari'),
+          say(['一', '个', '星期', '五', '百', '块'], 'Five hundred a week', 'Lima ratus seminggu')], answer: 1 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U27_TALK, question: { prompt: say(['丽娜', '什么', '时候', '能', '工作', '？'], 'When can Rina work?', 'Kapan Rina bisa bekerja?'), options: [say(['每', '天', '都', '能', '工作'], 'Every day', 'Setiap hari'),
+          say(['只能', '在', '晚上'], 'Only in the evenings', 'Hanya malam hari'),
+          say(['周末', '和', '星期', '五'], 'Fridays and weekends', 'Jumat dan akhir pekan'),
+          say(['毕业', '以后'], 'After graduating', 'Setelah lulus')], answer: 2 }, part: { index: 2, of: 2 } },
+        { kind: K.Insert, lines: [say(['丽娜', '在', '网上', '看', '到', '一', '个', '招聘', '广告', '。'], 'Rina saw a job ad online.', 'Rina melihat iklan lowongan kerja di internet.'),
+          say(['公司', '要', '会', '说', '中文', '的', '印度尼西亚', '人', '。'], 'The company wanted Indonesians who speak Chinese.', 'Perusahaan itu mencari orang Indonesia yang bisa berbahasa Mandarin.'),
+          say(['她', '觉得', '自己', '的', '经验', '太', '少', '，', '有点儿', '不', '想', '去', '了', '。'], 'She felt her experience was too little and was tempted to give up.', 'Dia merasa pengalamannya terlalu sedikit dan agak ingin menyerah.'),
+          say(['李明', '说', '，', '既然', '你', '喜欢', '，', '就', '试', '一', '试', '吧', '。'], 'Li Ming said: since you like it, give it a try.', 'Li Ming bilang, karena kamu suka, cobalah.'),
+          say(['最后', '她', '决定', '去', '应聘', '。'], 'In the end she decided to apply.', 'Akhirnya dia memutuskan melamar.')], removed: [1, 3], extra: [say(['李明', '的', '哥哥', '是', '一', '位', '医生', '。'], 'Li Ming\'s older brother is a doctor.', 'Kakak Li Ming seorang dokter.')] },
+        { kind: K.Compose, word: '既然', model: say(['既然', '你', '已经', '决定', '了', '，', '就', '别', '再', '考虑', '了', '。'], 'Since you\'ve already decided, stop thinking it over.', 'Karena kamu sudah memutuskan, jangan dipikirkan lagi.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Imagine you saw a job you would like: what is the job, do you meet its requirements, and why should they choose you? Write at least 80 characters.', id: 'Bayangkan kamu melihat pekerjaan yang kamu inginkan: pekerjaan apa, apakah kamu memenuhi syaratnya, dan kenapa mereka harus memilihmu? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['经验', '符合', '既然'], checklist: [{ en: 'I said what the job is.', id: 'Aku menyebutkan pekerjaannya.' }, { en: 'I compared myself with the requirements.', id: 'Aku membandingkan diriku dengan syaratnya.' }, { en: 'I gave a reason they should choose me.', id: 'Aku memberi alasan mereka harus memilihku.' }], model: [say(['我', '在', '网上', '看', '到', '一', '家', '公司', '正在', '招聘', '会', '说', '中文', '的', '人', '。'], 'I saw online that a company is looking for people who speak Chinese.', 'Aku melihat di internet ada perusahaan yang mencari orang yang bisa berbahasa Mandarin.'),
+          say(['他们', '要', '有', '工作', '经验', '的', '人', '，', '并且', '每', '个', '星期', '要', '工作', '四', '天', '。'], 'They want people with work experience who can work four days a week.', 'Mereka mencari orang berpengalaman yang bisa bekerja empat hari seminggu.'),
+          say(['以前', '我', '在', '饭馆', '打工', '，', '也', '帮', '朋友', '翻译', '过_guo', '文章', '。'], 'I\'ve worked part-time in a restaurant and have translated articles for friends.', 'Aku pernah kerja paruh waktu di restoran dan menerjemahkan tulisan untuk teman.'),
+          say(['虽然', '我', '的', '条件', '不', '是', '都', '符合', '，', '但是', '我', '很', '喜欢', '这个', '工作', '。'], 'Though I don\'t meet every requirement, I really like this job.', 'Meski tidak sepenuhnya memenuhi syarat, aku sangat suka pekerjaan ini.'),
+          say(['既然', '有', '这个', '机会', '，', '我', '就', '要', '试', '一', '试', '。'], 'Since there\'s this chance, I\'m going to give it a try.', 'Karena ada kesempatan ini, aku akan mencobanya.')] },
       ],
     },
     {

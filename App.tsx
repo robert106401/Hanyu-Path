@@ -136,6 +136,10 @@ function Main() {
     <OnboardingFlow
       progress={progress}
       onLocale={(locale) => apply({ type: 'localeChanged', locale })}
+      onStartAt={(units) => {
+        apply({ type: 'levelChosen', units });
+        next();
+      }}
       onPlaced={(choice) => {
         apply(placedAction(choice));
         next();
@@ -348,7 +352,16 @@ function Main() {
         {tab === Tab.Explore && (
           <ExploreScreen key={section} section={section} locale={progress.locale} />
         )}
-        {tab === Tab.Me && <AccountScreen progress={progress} />}
+        {tab === Tab.Me && (
+          <AccountScreen
+            progress={progress}
+            onLine={(line) => {
+              apply({ type: 'lineChanged', line });
+              setRoute({ screen: 'home', tab: Tab.Learn });
+            }}
+            onGoals={(goals) => apply({ type: 'goalsChosen', goals, line: progress.line })}
+          />
+        )}
       </View>
       <TabBar
         tab={tab}

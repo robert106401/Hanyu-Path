@@ -9,7 +9,8 @@ const { levels: listed } = JSON.parse(readFileSync('data/hsk-levels-2025.json', 
  * (一般来说、对……来说) bring in 来说, and 四级语法点 247/248 add the measure
  * words 袋 and 盒 at level 4.
  */
-const FROM_GRAMMAR: Record<string, number> = { 杯: 1, 盘: 3, 来说: 3, 袋: 4, 盒: 4 };
+// 没 on its own comes from level-5 grammar 362 (没A没B: 没日没夜, 没大没小).
+const FROM_GRAMMAR: Record<string, number> = { 杯: 1, 盘: 3, 来说: 3, 袋: 4, 盒: 4, 没: 5 };
 
 const levels: Record<string, number> = { ...listed, ...FROM_GRAMMAR };
 

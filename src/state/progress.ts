@@ -23,6 +23,8 @@ export type Progress = {
   skipped: readonly string[];
   /** placed is set once the learner has chosen where to start, so the welcome question is asked only once. */
   placed: boolean;
+  /** tested is set once the learner passes a placement or jump test, as opposed to just choosing a level. */
+  tested: boolean;
   streak: { days: number; lastDay: string | null };
   /** mistakes is the mistake book: exercise key → how often it was missed and when last. */
   mistakes: Readonly<Record<string, MistakeEntry>>;
@@ -72,6 +74,8 @@ export type ProgressAction =
   | { type: 'localeChanged'; locale: Locale }
   | { type: 'lineChanged'; line: LineId }
   | { type: 'startChosen' }
+  /** levelChosen starts a learner at the level they say they have, skipping the units before it untested. */
+  | { type: 'levelChosen'; units: readonly string[] }
   | { type: 'testPassed'; units: readonly string[]; known: readonly WordId[]; now: Date }
   | { type: 'goalsChosen'; goals: readonly LineId[]; line: LineId }
   | { type: 'shared' }
@@ -89,6 +93,7 @@ const INITIAL: Progress = {
   completed: [],
   skipped: [],
   placed: false,
+  tested: false,
   streak: { days: 0, lastDay: null },
   mistakes: {},
   deck: {},
@@ -124,10 +129,13 @@ function applyAction(state: Progress, action: ProgressAction): Progress {
       return { ...state, line: action.line };
     case 'startChosen':
       return { ...state, placed: true };
+    case 'levelChosen':
+      return { ...state, placed: true, skipped: [...new Set([...state.skipped, ...action.units])] };
     case 'testPassed':
       return {
         ...state,
         placed: true,
+        tested: true,
         skipped: [...new Set([...state.skipped, ...action.units])],
         deck: addKnownWords(state.deck, action.known, action.now),
       };
@@ -225,6 +233,8 @@ export function parseProgress(raw: string | null): Progress {
       skipped: Array.isArray(data.skipped) ? data.skipped.filter((c) => typeof c === 'string') : [],
       // Learners from before placement existed have already chosen their start by studying.
       placed: data.placed === true || (Array.isArray(data.completed) && data.completed.length > 0),
+      // Before levels could be chosen untested, every skipped unit came from a passed test.
+      tested: typeof data.tested === 'boolean' ? data.tested : Array.isArray(data.skipped) && data.skipped.length > 0,
       streak: data.streak ?? INITIAL.streak,
       mistakes: data.mistakes && typeof data.mistakes === 'object' ? data.mistakes : {},
       deck: data.deck && typeof data.deck === 'object' ? data.deck : {},
@@ -320,6 +330,7 @@ export function mergeProgress(device: Progress, cloud: Progress): Progress {
     completed: [...new Set([...cloud.completed, ...device.completed])],
     skipped: [...new Set([...cloud.skipped, ...device.skipped])],
     placed: device.placed || cloud.placed,
+    tested: device.tested || cloud.tested,
     streak,
     mistakes,
     deck,

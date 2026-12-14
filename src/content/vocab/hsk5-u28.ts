@@ -1,0 +1,45 @@
+import type { WordEntry } from '../types';
+
+/**
+ * HSK5_U28_WORDS are the 37 level-5 words HSK 5 unit 28 teaches. Levels follow
+ * the 2025 syllabus as listed in data/hsk-levels-2025.json.
+ */
+export const HSK5_U28_WORDS = {
+  报告: { hanzi: '报告', pinyin: 'bàogào', level: 5, gloss: { en: "report", id: "laporan" } },
+  表明: { hanzi: '表明', pinyin: 'biǎomíng', level: 5, gloss: { en: "to show; to indicate", id: "menunjukkan" } },
+  成果: { hanzi: '成果', pinyin: 'chéngguǒ', level: 5, gloss: { en: "result; achievement", id: "hasil; capaian" } },
+  创造: { hanzi: '创造', pinyin: 'chuàngzào', level: 5, gloss: { en: "to create", id: "menciptakan" } },
+  此前: { hanzi: '此前', pinyin: 'cǐqián', level: 5, gloss: { en: "before this; previously", id: "sebelumnya" } },
+  调研: { hanzi: '调研', pinyin: 'diàoyán', level: 5, gloss: { en: "to investigate and research", id: "meneliti di lapangan" } },
+  发明: { hanzi: '发明', pinyin: 'fāmíng', level: 5, gloss: { en: "to invent; invention", id: "menemukan; penemuan" } },
+  分析: { hanzi: '分析', pinyin: 'fēnxī', level: 5, gloss: { en: "to analyse", id: "menganalisis" } },
+  化学: { hanzi: '化学', pinyin: 'huàxué', level: 5, gloss: { en: "chemistry", id: "kimia" } },
+  机器人: { hanzi: '机器人', pinyin: 'jīqìrén', level: 5, gloss: { en: "robot", id: "robot" } },
+  计算机: { hanzi: '计算机', pinyin: 'jìsuànjī', level: 5, gloss: { en: "computer", id: "komputer" } },
+  结论: { hanzi: '结论', pinyin: 'jiélùn', level: 5, gloss: { en: "conclusion", id: "kesimpulan" } },
+  具有: { hanzi: '具有', pinyin: 'jùyǒu', level: 5, gloss: { en: "to have; to possess", id: "memiliki" } },
+  科研: { hanzi: '科研', pinyin: 'kēyán', level: 5, gloss: { en: "scientific research", id: "riset ilmiah" } },
+  理论: { hanzi: '理论', pinyin: 'lǐlùn', level: 5, gloss: { en: "theory", id: "teori" } },
+  领域: { hanzi: '领域', pinyin: 'lǐngyù', level: 5, gloss: { en: "field; area", id: "bidang" } },
+  论文: { hanzi: '论文', pinyin: 'lùnwén', level: 5, gloss: { en: "academic paper", id: "makalah ilmiah" } },
+  人工: { hanzi: '人工', pinyin: 'réngōng', level: 5, gloss: { en: "man-made; manual", id: "buatan; tenaga manusia" } },
+  深入: { hanzi: '深入', pinyin: 'shēnrù', level: 5, gloss: { en: "in depth; to go deep into", id: "mendalam; mendalami" } },
+  实验: { hanzi: '实验', pinyin: 'shíyàn', level: 5, gloss: { en: "experiment", id: "eksperimen" } },
+  实验室: { hanzi: '实验室', pinyin: 'shíyànshì', level: 5, gloss: { en: "laboratory", id: "laboratorium" } },
+  试验: { hanzi: '试验', pinyin: 'shìyàn', level: 5, gloss: { en: "trial; to test", id: "uji coba" } },
+  数据: { hanzi: '数据', pinyin: 'shùjù', level: 5, gloss: { en: "data", id: "data" } },
+  问卷: { hanzi: '问卷', pinyin: 'wènjuàn', level: 5, gloss: { en: "questionnaire", id: "kuesioner" } },
+  物理: { hanzi: '物理', pinyin: 'wùlǐ', level: 5, gloss: { en: "physics", id: "fisika" } },
+  先进: { hanzi: '先进', pinyin: 'xiānjìn', level: 5, gloss: { en: "advanced", id: "maju; canggih" } },
+  显然: { hanzi: '显然', pinyin: 'xiǎnrán', level: 5, gloss: { en: "obviously", id: "jelas sekali" } },
+  相关: { hanzi: '相关', pinyin: 'xiāngguān', level: 5, gloss: { en: "related", id: "terkait" } },
+  学术: { hanzi: '学术', pinyin: 'xuéshù', level: 5, gloss: { en: "academic", id: "akademis" } },
+  学者: { hanzi: '学者', pinyin: 'xuézhě', level: 5, gloss: { en: "scholar", id: "sarjana; ilmuwan" } },
+  研制: { hanzi: '研制', pinyin: 'yánzhì', level: 5, gloss: { en: "to develop (a product)", id: "meneliti dan membuat" } },
+  医学: { hanzi: '医学', pinyin: 'yīxué', level: 5, gloss: { en: "medicine (as a science)", id: "ilmu kedokteran" } },
+  由此: { hanzi: '由此', pinyin: 'yóucǐ', level: 5, gloss: { en: "from this", id: "dari sini" } },
+  早期: { hanzi: '早期', pinyin: 'zǎoqī', level: 5, gloss: { en: "early stage", id: "tahap awal" } },
+  哲学: { hanzi: '哲学', pinyin: 'zhéxué', level: 5, gloss: { en: "philosophy", id: "filsafat" } },
+  重大: { hanzi: '重大', pinyin: 'zhòngdà', level: 5, gloss: { en: "major; significant", id: "besar; penting" } },
+  专家: { hanzi: '专家', pinyin: 'zhuānjiā', level: 5, gloss: { en: "expert", id: "pakar; ahli" } },
+} as const satisfies Record<string, WordEntry>;

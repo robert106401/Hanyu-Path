@@ -1,7 +1,35 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U37_TEXT is the short text of the unit's reading & writing lesson. */
+const U37_TEXT: Passage = {
+  title: { en: 'Photos for Mum', id: 'Foto untuk Ibu' },
+  lines: [
+    { sentence: say(['打工', '快', '结束', '了', '，', '丽娜', '给', '妈妈', '发', '了', '几', '张', '照片', '，', '介绍', '她', '在', '北京', '的', '朋友', '和', '同事', '。'], 'Her job is nearly over, and Rina sent her mum some photos to introduce her friends and colleagues in Beijing.', 'Masa kerjanya hampir selesai, dan Rina mengirim beberapa foto kepada ibunya untuk memperkenalkan teman dan rekannya di Beijing.') },
+    { sentence: say(['第', '一', '张', '照片', '里', '是', '李明', '，', '他', '戴', '着', '眼镜', '，', '穿', '着', '一', '件', '厚', '厚', '的', '毛衣', '。'], 'The first photo is Li Ming, wearing glasses and a thick jumper.', 'Di foto pertama ada Li Ming, memakai kacamata dan sweter tebal.') },
+    { sentence: say(['尽管', '他', '看', '起来', '很', '安静', '，', '但是', '其实', '非常', '热情', '。'], 'Although he looks quiet, he is actually very warm.', 'Meski kelihatan pendiam, sebenarnya dia sangat ramah.') },
+    { sentence: say(['第', '二', '张', '照片', '里', '是', '王', '老师', '，', '她', '刚', '去', '理发', '了', '，', '样子', '比', '以前', '年轻', '多', '了', '。'], 'The second photo is Teacher Wang; she has just had her hair cut and looks much younger than before.', 'Di foto kedua ada Bu Wang; dia baru potong rambut dan terlihat jauh lebih muda.') },
+    { sentence: say(['王', '老师', '上课', '的', '时候', '常常', '点头', '，', '让', '我们', '觉得', '很', '放心', '。'], 'Teacher Wang often nods in class, which makes us feel at ease.', 'Bu Wang sering mengangguk saat mengajar, membuat kami merasa tenang.') },
+    { sentence: say(['第', '三', '张', '是', '公司', '的', '经理', '，', '他', '穿', '着', '一', '件', '黑色', '的', '外套', '和', '一', '双', '皮鞋', '。'], 'The third is the manager at the company, in a black coat and leather shoes.', 'Foto ketiga manajer di kantor, memakai jaket hitam dan sepatu kulit.') },
+    { sentence: say(['经理', '的', '动作', '很', '快', '，', '做', '事', '能力', '很', '强', '。'], 'The manager moves fast and is very capable.', 'Manajer bergerak cepat dan sangat cakap.') },
+    { sentence: say(['最后', '一', '张', '是', '丽娜', '自己', '，', '她', '戴', '着', '红色', '的', '帽子', '，', '站_stand', '在', '雪', '里', '笑', '。'], 'The last is Rina herself, in a red hat, standing in the snow and laughing.', 'Foto terakhir Rina sendiri, memakai topi merah, berdiri di salju sambil tertawa.') },
+    { sentence: say(['妈妈', '看', '了', '以后', '说', '，', '你', '的', '朋友', '们', '都', '很', '好', '，', '你', '也', '比', '以前', '更', '自信', '了', '。'], 'After looking, her mum said: your friends are all lovely, and you are more confident than before.', 'Setelah melihat, ibunya bilang, teman-temanmu baik semua, dan kamu lebih percaya diri dari sebelumnya.') },
+  ],
+};
+
+/** U37_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U37_TALK: Passage = {
+  title: { en: 'Before going out', id: 'Sebelum keluar' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '外面', '很', '冷', '，', '你', '怎么', '只_zhi', '穿', '了', '一', '件', '毛衣', '？'], 'Rina, it\'s cold outside. Why are you only wearing a jumper?', 'Rina, di luar dingin. Kenapa cuma pakai sweter?') },
+    { speaker: Character.Rina, sentence: say(['我', '的', '外套', '太', '厚', '了', '，', '穿', '着', '不', '方便', '。'], 'My coat is too thick; it\'s awkward to wear.', 'Jaketku terlalu tebal, tidak nyaman dipakai.') },
+    { speaker: Character.Li, sentence: say(['方便', '没有', '暖和', '重要', '，', '快', '去', '穿', '上', '吧', '。'], 'Warmth matters more than convenience. Go and put it on.', 'Hangat lebih penting daripada nyaman. Cepat pakai.') },
+    { speaker: Character.Rina, sentence: say(['好', '吧', '。', '我', '的', '帽子', '在', '哪儿', '？', '我', '找', '不', '到', '了', '。'], 'All right. Where\'s my hat? I can\'t find it.', 'Baiklah. Topiku di mana? Aku tidak menemukannya.') },
+    { speaker: Character.Li, sentence: say(['抬头', '看', '看', '，', '就', '在', '镜子', '上面', '。'], 'Look up. It\'s right above the mirror.', 'Lihat ke atas, ada di atas cermin.') },
+    { speaker: Character.Rina, sentence: say(['真', '的', '！', '谢谢', '你', '，', '我们', '走', '吧', '。'], 'So it is! Thanks, let\'s go.', 'Benar! Terima kasih, ayo berangkat.') },
+  ],
+};
 /**
  * HSK4_UNIT37 teaches how to describe people with 2025 level-1 to level-3
  * words and this unit's level-4 words only. Grammar: 〔四级 321〕尽管……，但是/可是…….
@@ -370,6 +398,44 @@ export const HSK4_UNIT37: Unit = {
         },
         { kind: K.Write, word: '著名', char: '著' },
         { kind: K.Match, words: ['著名', '有着', '熟', '强', '尽管'] },
+      ],
+    },
+    {
+      id: 'hsk4-u37-text',
+      title: { en: 'Reading & writing: people in my photos', id: 'Membaca & menulis: orang-orang di fotoku' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U37_TEXT },
+        { kind: K.ReadPassage, passage: U37_TEXT, question: { prompt: say(['第', '一', '张', '照片', '里', '的', '李明', '是', '什么', '样子', '？'], 'What does Li Ming look like in the first photo?', 'Seperti apa Li Ming di foto pertama?'), options: [say(['戴', '着', '眼镜', '，', '穿', '着', '厚', '毛衣'], 'Wearing glasses and a thick jumper', 'Memakai kacamata dan sweter tebal'),
+          say(['戴', '着', '帽子', '，', '穿', '着', '皮鞋'], 'Wearing a hat and leather shoes', 'Memakai topi dan sepatu kulit'),
+          say(['刚', '理发'], 'Just had a haircut', 'Baru potong rambut'),
+          say(['站', '在', '雪', '里', '笑'], 'Laughing in the snow', 'Tertawa di salju')], answer: 0 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U37_TEXT, question: { prompt: say(['王', '老师', '有', '什么', '变化', '？'], 'How has Teacher Wang changed?', 'Apa perubahan Bu Wang?'), options: [say(['戴', '了', '眼镜'], 'She wears glasses now', 'Sekarang berkacamata'),
+          say(['刚', '理发', '，', '看', '起来', '更', '年轻'], 'New haircut, looks younger', 'Baru potong rambut, terlihat lebih muda'),
+          say(['变', '胖', '了'], 'She\'s put on weight', 'Jadi gemuk'),
+          say(['不', '常', '点头', '了'], 'She nods less', 'Jarang mengangguk')], answer: 1 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U37_TEXT, question: { prompt: say(['妈妈', '看', '了', '照片', '以后', '说', '了', '什么', '？'], 'What did Mum say after seeing the photos?', 'Apa kata Ibu setelah melihat foto-foto itu?'), options: [say(['让', '丽娜', '快', '回', '家'], 'Come home soon', 'Cepat pulang'),
+          say(['北京', '太', '冷', '了'], 'Beijing is too cold', 'Beijing terlalu dingin'),
+          say(['经理', '太', '严格', '了'], 'The manager is too strict', 'Manajer terlalu tegas'),
+          say(['朋友', '们', '都', '很', '好', '，', '丽娜', '更', '自信', '了'], 'Her friends are lovely and she\'s more confident', 'Teman-temannya baik dan dia lebih percaya diri')], answer: 3 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U37_TALK, question: { prompt: say(['丽娜', '为什么', '不', '想', '穿', '外套', '？'], 'Why doesn\'t Rina want to wear her coat?', 'Kenapa Rina tidak mau memakai jaket?'), options: [say(['外套', '太', '小', '了'], 'It\'s too small', 'Terlalu kecil'),
+          say(['外套', '太', '厚', '，', '穿', '着', '不', '方便'], 'It\'s too thick and awkward', 'Terlalu tebal dan tidak nyaman'),
+          say(['外套', '找', '不', '到', '了'], 'She can\'t find it', 'Tidak ketemu'),
+          say(['外面', '不', '冷'], 'It isn\'t cold outside', 'Di luar tidak dingin')], answer: 1 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U37_TALK, question: { prompt: say(['丽娜', '的', '帽子', '在', '哪儿', '？'], 'Where is Rina\'s hat?', 'Di mana topi Rina?'), options: [say(['在', '桌子', '上'], 'On the table', 'Di meja'),
+          say(['在', '李明', '那儿'], 'With Li Ming', 'Di Li Ming'),
+          say(['在', '镜子', '上面'], 'Above the mirror', 'Di atas cermin'),
+          say(['在', '外套', '里'], 'In her coat', 'Di dalam jaket')], answer: 2 }, part: { index: 2, of: 2 } },
+        { kind: K.Order, items: [say(['第', '一', '张', '是', '戴', '着', '眼镜', '的', '李明', '。'], 'First, Li Ming in glasses.', 'Pertama, Li Ming berkacamata.'),
+          say(['第', '二', '张', '是', '刚', '理发', '的', '王', '老师', '。'], 'Second, Teacher Wang with her new haircut.', 'Kedua, Bu Wang dengan potongan rambut baru.'),
+          say(['第', '三', '张', '是', '穿', '着', '外套', '和', '皮鞋', '的', '经理', '。'], 'Third, the manager in a coat and leather shoes.', 'Ketiga, manajer berjaket dan bersepatu kulit.'),
+          say(['最后', '一', '张', '是', '戴', '着', '帽子', '的', '丽娜', '。'], 'Last, Rina in a hat.', 'Terakhir, Rina bertopi.')], hint: { en: 'Put the photos in the order Rina sent them.', id: 'Urutkan foto sesuai urutan Rina mengirimnya.' } },
+        { kind: K.Compose, word: '尽管', model: say(['尽管', '外面', '下', '着', '雨', '，', '但是', '他', '还是', '出去', '跑步', '了', '。'], 'Although it was raining, he still went out running.', 'Meski di luar hujan, dia tetap keluar lari.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Describe a friend or family member: what do they look like, what do they usually wear, and what are they like? Write at least 80 characters.', id: 'Gambarkan seorang teman atau anggota keluarga: seperti apa penampilannya, biasanya memakai apa, dan bagaimana sifatnya? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['戴', '样子', '尽管'], checklist: [{ en: 'I described how they look (样子).', id: 'Aku menggambarkan penampilannya (样子).' }, { en: 'I said what they wear (戴着, 穿着…).', id: 'Aku menyebutkan apa yang dia pakai (戴着, 穿着…).' }, { en: 'I described their personality (尽管……，但是……).', id: 'Aku menggambarkan sifatnya (尽管……，但是……).' }], model: [say(['我', '想', '介绍', '一下', '我', '的', '爸爸', '。'], 'I\'d like to introduce my dad.', 'Aku ingin memperkenalkan ayahku.'),
+          say(['他', '个子', '很', '高', '，', '戴', '着', '眼镜', '，', '样子', '看', '起来', '很', '严格', '。'], 'He\'s tall and wears glasses, and he looks strict.', 'Dia tinggi, berkacamata, dan terlihat tegas.'),
+          say(['上班', '的', '时候', '，', '他', '常常', '穿', '着', '一', '件', '黑色', '的', '外套', '和', '一', '双', '皮鞋', '。'], 'At work he usually wears a black coat and leather shoes.', 'Saat bekerja dia biasanya memakai jaket hitam dan sepatu kulit.'),
+          say(['尽管', '他', '不', '太', '爱', '说话', '，', '但是', '对', '我们', '非常', '好', '。'], 'Although he doesn\'t talk much, he\'s very good to us.', 'Meski jarang bicara, dia sangat baik kepada kami.'),
+          say(['每', '天', '晚上', '，', '他', '都', '会', '问', '我', '学习', '怎么样', '，', '有', '什么', '困难', '。'], 'Every evening he asks how my studies are going and whether I have any problems.', 'Setiap malam dia bertanya bagaimana belajarku dan apakah ada kesulitan.')] },
       ],
     },
     {

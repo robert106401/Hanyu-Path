@@ -1,6 +1,37 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U15_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U15_TEXT: Passage = {
+  title: { en: 'From heatwave to cool change', id: 'Dari gelombang panas ke udara sejuk' },
+  lines: [
+    { sentence: say(['我们', '到', '云南', '的', '前', '两', '天', '，', '天气', '非常', '热', '，', '气温', '高于', '三', '十', '五', '摄氏度', '。'], 'Our first two days in Yunnan were very hot, with temperatures above thirty-five degrees.', 'Dua hari pertama kami di Yunnan sangat panas, suhunya di atas tiga puluh lima derajat.') },
+    { sentence: say(['导游', '说', '，', '这样', '的', '高温', '在', '这里', '很', '少', '有', '。'], 'The guide said heat like this is rare here.', 'Pemandu bilang suhu setinggi ini jarang terjadi di sini.') },
+    { sentence: say(['第', '三', '天', '下', '了', '一', '场', '大', '雨', '，', '温度', '一下', '子', '下降', '了', '十', '摄氏度', '。'], 'On the third day it poured with rain, and the temperature dropped ten degrees all at once.', 'Hari ketiga turun hujan deras, suhu langsung turun sepuluh derajat.') },
+    { sentence: say(['晚上', '风', '吹', '在', '身', '上', '，', '有点儿', '凉', '，', '我们', '都', '多', '穿', '了', '一', '件', '衣服', '。'], 'In the evening the wind felt a bit cool, so we all put on another layer.', 'Malam harinya angin terasa agak dingin, kami semua menambah pakaian.') },
+    { sentence: say(['李明', '说', '，', '现在', '全球', '的', '气候', '变化', '越', '来', '越', '大', '。'], 'Li Ming said the world\'s climate is changing more and more.', 'Li Ming bilang iklim seluruh dunia makin banyak berubah.') },
+    { sentence: say(['很', '多', '城市', '夏天', '越', '来', '越', '热', '，', '可是', '冬天', '不', '怎么', '冷', '了', '。'], 'Many cities are getting hotter in summer but are hardly cold in winter any more.', 'Banyak kota makin panas di musim panas, tapi musim dinginnya tidak begitu dingin lagi.') },
+    { sentence: say(['空气', '污染', '也', '是', '一', '个', '大', '问题', '，', '汽车', '的', '烟', '让', '空气', '变', '得', '很', '差', '。'], 'Air pollution is a big problem too; exhaust from cars makes the air very bad.', 'Polusi udara juga masalah besar; asap mobil membuat udara sangat buruk.') },
+    { sentence: say(['在', '云南', '，', '我们', '闻', '到', '的', '空气', '是', '甜', '的', '，', '跟', '城市', '里', '很', '不', '一样', '。'], 'In Yunnan the air we breathed smelled sweet, very different from the city.', 'Di Yunnan udara yang kami hirup terasa manis, sangat berbeda dengan di kota.') },
+    { sentence: say(['我', '觉得', '保护', '地球', '是', '每', '个', '人', '的', '事', '。'], 'I think protecting the Earth is everyone\'s business.', 'Menurutku menjaga bumi adalah urusan setiap orang.') },
+    { sentence: say(['我们', '可以', '少', '开车', '，', '多', '走路', '，', '把', '垃圾', '放', '在', '应该', '放', '的', '地方', '。'], 'We can drive less, walk more, and put rubbish where it belongs.', 'Kita bisa lebih sedikit menyetir, lebih banyak jalan kaki, dan menaruh sampah di tempatnya.') },
+  ],
+};
+
+/** HSK4_U15_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U15_TALK: Passage = {
+  title: { en: 'No smoking', id: 'Dilarang merokok' },
+  lines: [
+    { speaker: Character.Rina, sentence: say(['李明', '，', '你', '看', '，', '那个', '人', '在', '森林', '旁边', '吸', '烟', '。'], 'Li Ming, look, that man is smoking next to the forest.', 'Li Ming, lihat, orang itu merokok di dekat hutan.') },
+    { speaker: Character.Li, sentence: say(['这里', '禁止', '吸', '烟', '，', '天气', '这么', '干_gan1', '，', '很', '不', '安全', '。'], 'Smoking is banned here. It\'s so dry, it isn\'t safe.', 'Di sini dilarang merokok. Cuacanya kering begini, tidak aman.') },
+    { speaker: Character.Rina, sentence: say(['我们', '去', '告诉', '他', '吧', '。'], 'Let\'s go and tell him.', 'Ayo kita beri tahu dia.') },
+    { speaker: Character.Li, sentence: say(['先生', '，', '对不起', '，', '这里', '不', '能', '吸', '烟', '。'], 'Excuse me, sir, you can\'t smoke here.', 'Maaf, Pak, di sini tidak boleh merokok.') },
+    { speaker: Character.Rina, sentence: say(['他', '停止', '吸', '烟', '了', '，', '还', '说', '谢谢', '我们', '。'], 'He\'s stopped smoking, and he thanked us too.', 'Dia berhenti merokok, dan berterima kasih kepada kami.') },
+    { speaker: Character.Li, sentence: say(['大家', '都', '应该', '注意', '环保', '，', '注意', '安全', '。'], 'Everyone should think about the environment and stay safe.', 'Semua orang harus peduli lingkungan dan menjaga keselamatan.') },
+    { speaker: Character.Rina, sentence: say(['对', '，', '保护', '森林', '也', '是', '保护', '我们', '自己', '。'], 'Right. Protecting the forest is protecting ourselves too.', 'Betul, menjaga hutan berarti menjaga diri kita sendiri.') },
+  ],
+};
 
 /**
  * HSK4_UNIT15 follows the summer trip through a heatwave and a sudden cool
@@ -588,6 +619,129 @@ export const HSK4_UNIT15: Unit = {
         },
         { kind: K.Write, word: '地球', char: '球' },
         { kind: K.Match, words: ['环保', '保护', '地球', '全球'] },
+      ],
+    },
+    {
+      id: 'hsk4-u15-text',
+      title: { en: 'Reading & writing: protecting the Earth', id: 'Membaca & menulis: menjaga bumi' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U15_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U15_TEXT,
+          question: {
+            prompt: say(['前', '两', '天', '的', '天气', '怎么样', '？'], 'What was the weather like on the first two days?', 'Bagaimana cuaca dua hari pertama?'),
+            options: [
+              say(['非常', '热'], 'Very hot', 'Sangat panas'),
+              say(['非常', '冷'], 'Very cold', 'Sangat dingin'),
+              say(['一直', '下雨'], 'Rain all the time', 'Hujan terus'),
+              say(['很', '凉快'], 'Nice and cool', 'Sejuk'),
+            ],
+            answer: 0,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U15_TEXT,
+          question: {
+            prompt: say(['第', '三', '天', '发生', '了', '什么', '？'], 'What happened on the third day?', 'Apa yang terjadi pada hari ketiga?'),
+            options: [
+              say(['气温', '高于', '三', '十', '五', '摄氏度'], 'It went above thirty-five degrees', 'Suhu di atas tiga puluh lima derajat'),
+              say(['下', '了', '大', '雨', '，', '温度', '下降', '了'], 'It rained hard and the temperature dropped', 'Hujan deras dan suhu turun'),
+              say(['他们', '回', '北京', '了'], 'They went back to Beijing', 'Mereka kembali ke Beijing'),
+              say(['李明', '病', '了'], 'Li Ming fell ill', 'Li Ming sakit'),
+            ],
+            answer: 1,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U15_TEXT,
+          question: {
+            prompt: say(['丽娜', '觉得', '我们', '可以', '怎么', '保护', '地球', '？'], 'How does Rina think we can protect the Earth?', 'Menurut Rina bagaimana kita bisa menjaga bumi?'),
+            options: [
+              say(['多', '开车'], 'Drive more', 'Lebih banyak menyetir'),
+              say(['去', '云南', '旅行'], 'Travel to Yunnan', 'Jalan-jalan ke Yunnan'),
+              say(['多', '买', '东西'], 'Buy more things', 'Lebih banyak belanja'),
+              say(['少', '开车', '，', '多', '走路'], 'Drive less, walk more', 'Kurangi menyetir, lebih banyak jalan kaki'),
+            ],
+            answer: 3,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U15_TALK,
+          question: {
+            prompt: say(['为什么', '那里', '禁止', '吸', '烟', '？'], 'Why is smoking banned there?', 'Mengapa di sana dilarang merokok?'),
+            options: [
+              say(['人', '太', '多', '了'], 'There are too many people', 'Terlalu banyak orang'),
+              say(['天气', '很', '干_gan1', '，', '不', '安全'], 'It\'s dry and unsafe', 'Cuacanya kering dan tidak aman'),
+              say(['那里', '是', '学校'], 'It\'s a school', 'Itu sekolah'),
+              say(['空气', '不', '好'], 'The air is bad', 'Udaranya buruk'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U15_TALK,
+          question: {
+            prompt: say(['那个', '人', '听', '了', '以后', '怎么样', '？'], 'What did the man do after hearing them?', 'Apa yang dilakukan orang itu setelah mendengar mereka?'),
+            options: [
+              say(['很', '生气'], 'Got angry', 'Marah'),
+              say(['走', '了'], 'Left', 'Pergi'),
+              say(['停止', '吸', '烟', '了'], 'Stopped smoking', 'Berhenti merokok'),
+              say(['没有', '说话'], 'Said nothing', 'Diam saja'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Insert,
+          lines: [
+            say(['前', '两', '天', '，', '天气', '非常', '热', '。'], 'The first two days were very hot.', 'Dua hari pertama sangat panas.'),
+            say(['第', '三', '天', '下', '了', '一', '场', '大', '雨', '。'], 'On the third day it poured with rain.', 'Hari ketiga turun hujan deras.'),
+            say(['温度', '一下', '子', '下降', '了', '十', '摄氏度', '。'], 'The temperature dropped ten degrees all at once.', 'Suhu langsung turun sepuluh derajat.'),
+            say(['晚上', '有点儿', '凉', '，', '大家', '都', '多', '穿', '了', '一', '件', '衣服', '。'], 'The evening was a bit cool, so everyone put on another layer.', 'Malam agak dingin, semua menambah pakaian.'),
+            say(['李明', '说', '全球', '的', '气候', '变化', '越', '来', '越', '大', '。'], 'Li Ming said the world\'s climate is changing more and more.', 'Li Ming bilang iklim dunia makin banyak berubah.'),
+          ],
+          removed: [1,4],
+          extra: [
+            say(['雅加达', '一', '年', '四季', '都', '很', '热', '。'], 'Jakarta is hot all year round.', 'Jakarta panas sepanjang tahun.'),
+          ],
+        },
+        {
+          kind: K.Compose,
+          word: '保护',
+          model: say(['我们', '应该', '保护', '身边', '的', '环境', '。'], 'We should protect the environment around us.', 'Kita harus menjaga lingkungan di sekitar kita.'),
+          minChars: 8,
+        },
+        {
+          kind: K.Essay,
+          prompt: { en: 'What is the weather and environment like where you live? What can people do to protect it? Write at least 80 characters.', id: 'Bagaimana cuaca dan lingkungan di tempat tinggalmu? Apa yang bisa dilakukan untuk menjaganya? Tulis minimal 80 karakter.' },
+          minChars: 80,
+          targets: ['气候', '污染', '保护'],
+          checklist: [
+            { en: 'I described the climate where I live.', id: 'Aku menggambarkan iklim di tempat tinggalku.' },
+            { en: 'I named one environmental problem.', id: 'Aku menyebutkan satu masalah lingkungan.' },
+            { en: 'I suggested at least two things people can do.', id: 'Aku menyarankan minimal dua hal yang bisa dilakukan.' },
+            { en: 'I used 把 + thing + where + verb at least once.', id: 'Aku memakai 把 + benda + tempat + kata kerja minimal sekali.' },
+          ],
+          model: [
+            say(['雅加达', '的', '气候', '很', '热', '，', '一', '年', '四季', '的', '气温', '都', '在', '三', '十', '摄氏度', '左右', '。'], 'Jakarta\'s climate is hot; it\'s around thirty degrees all year.', 'Iklim Jakarta panas, suhunya sekitar tiga puluh derajat sepanjang tahun.'),
+            say(['这', '几', '年', '，', '城市', '里', '的', '汽车', '越', '来', '越', '多', '，', '空气', '污染', '也', '越', '来', '越', '严重', '。'], 'In recent years there have been more and more cars, and air pollution has got worse and worse.', 'Beberapa tahun ini mobil makin banyak dan polusi udara makin parah.'),
+            say(['我', '觉得', '我们', '每', '个', '人', '都', '应该', '保护', '环境', '。'], 'I think each of us should protect the environment.', 'Menurutku setiap orang harus menjaga lingkungan.'),
+            say(['首先', '，', '我们', '可以', '多', '坐', '地铁', '，', '少', '开车', '。'], 'First, we can take the subway more and drive less.', 'Pertama, kita bisa lebih sering naik kereta dan mengurangi menyetir.'),
+            say(['其次', '，', '我们', '要', '把', '垃圾', '扔', '进', '垃圾', '桶', '，', '不要', '扔', '在', '路上', '。'], 'Second, we should throw rubbish into the bin, not on the road.', 'Kedua, kita harus membuang sampah ke tempat sampah, bukan di jalan.'),
+            say(['要是', '大家', '都', '这样', '做', '，', '我们', '的', '城市', '一定', '会', '越', '来', '越', '美', '。'], 'If everyone does this, our city will definitely get more and more beautiful.', 'Kalau semua melakukannya, kota kita pasti makin indah.'),
+          ],
+        },
       ],
     },
     {

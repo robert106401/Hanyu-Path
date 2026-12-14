@@ -1,0 +1,58 @@
+import type { WordEntry } from '../types';
+
+/**
+ * HSK6_U6_WORDS are the level-6 words of HSK 6 unit 6 (food safety and taste).
+ * 粒 and 盘 are also level 6 but already defined as line scene words in
+ * vocab/tracks.ts, so the unit teaches those ids directly. Levels follow the
+ * 2025 syllabus as listed in data/hsk-levels-2025.json.
+ */
+export const HSK6_U6_WORDS = {
+  产地: { hanzi: '产地', pinyin: 'chǎndì', level: 6, gloss: { en: 'place of origin', id: 'daerah asal' } },
+  原料: { hanzi: '原料', pinyin: 'yuánliào', level: 6, gloss: { en: 'raw materials; ingredients', id: 'bahan baku' } },
+  添加: { hanzi: '添加', pinyin: 'tiānjiā', level: 6, gloss: { en: 'to add (an ingredient)', id: 'menambahkan' } },
+  有机: { hanzi: '有机', pinyin: 'yǒujī', level: 6, gloss: { en: 'organic', id: 'organik' } },
+  纯: { hanzi: '纯', pinyin: 'chún', level: 6, gloss: { en: 'pure', id: 'murni' } },
+  毫升: { hanzi: '毫升', pinyin: 'háoshēng', level: 6, gloss: { en: 'millilitre', id: 'mililiter' } },
+  罐: { hanzi: '罐', pinyin: 'guàn', level: 6, gloss: { en: 'can; jar', id: 'kaleng; stoples' } },
+  常温: { hanzi: '常温', pinyin: 'chángwēn', level: 6, gloss: { en: 'room temperature', id: 'suhu ruang' } },
+  变质: { hanzi: '变质', pinyin: 'biànzhì', level: 6, gloss: { en: 'to go off; to spoil', id: 'basi; rusak' } },
+  不宜: { hanzi: '不宜', pinyin: 'bùyí', level: 6, gloss: { en: 'not advisable; should not', id: 'tidak dianjurkan' } },
+  除: { hanzi: '除', pinyin: 'chú', level: 6, gloss: { en: 'except; apart from (除……外)', id: 'kecuali (除……外)' } },
+  因: { hanzi: '因', pinyin: 'yīn', level: 6, gloss: { en: 'because of (formal)', id: 'karena (formal)' } },
+  细菌: { hanzi: '细菌', pinyin: 'xìjūn', level: 6, gloss: { en: 'bacteria', id: 'bakteri' } },
+  毒: { hanzi: '毒', pinyin: 'dú', level: 6, gloss: { en: 'poison; poisonous', id: 'racun; beracun' } },
+  中毒: { hanzi: '中毒', pinyin: 'zhòngdú', level: 6, gloss: { en: 'to be poisoned', id: 'keracunan' } },
+  检测: { hanzi: '检测', pinyin: 'jiǎncè', level: 6, gloss: { en: 'to test (with instruments)', id: 'menguji (dengan alat)' } },
+  检验: { hanzi: '检验', pinyin: 'jiǎnyàn', level: 6, gloss: { en: 'to inspect and verify', id: 'memeriksa dan memastikan' } },
+  监督: { hanzi: '监督', pinyin: 'jiāndū', level: 6, gloss: { en: 'to supervise; supervision', id: 'mengawasi; pengawasan' } },
+  清洗: { hanzi: '清洗', pinyin: 'qīngxǐ', level: 6, gloss: { en: 'to wash clean; to rinse', id: 'mencuci bersih' } },
+  肥胖: { hanzi: '肥胖', pinyin: 'féipàng', level: 6, gloss: { en: 'obese; obesity', id: 'obesitas; kegemukan' } },
+  功效: { hanzi: '功效', pinyin: 'gōngxiào', level: 6, gloss: { en: 'effect (of a food or medicine)', id: 'khasiat' } },
+  适度: { hanzi: '适度', pinyin: 'shìdù', level: 6, gloss: { en: 'moderate; in moderation', id: 'secukupnya; tidak berlebihan' } },
+  烂: { hanzi: '烂', pinyin: 'làn', level: 6, gloss: { en: 'rotten; very soft (cooked)', id: 'busuk; sangat lunak' } },
+  混: { hanzi: '混', pinyin: 'hùn', level: 6, gloss: { en: 'to mix up; to mingle', id: 'mencampur aduk' } },
+  混合: { hanzi: '混合', pinyin: 'hùnhé', level: 6, gloss: { en: 'to mix; to blend', id: 'mencampur' } },
+  口感: { hanzi: '口感', pinyin: 'kǒugǎn', level: 6, gloss: { en: 'texture in the mouth; mouthfeel', id: 'tekstur di mulut' } },
+  可口: { hanzi: '可口', pinyin: 'kěkǒu', level: 6, gloss: { en: 'tasty; delicious', id: 'enak; lezat' } },
+  气味: { hanzi: '气味', pinyin: 'qìwèi', level: 6, gloss: { en: 'smell; odour', id: 'bau; aroma' } },
+  味觉: { hanzi: '味觉', pinyin: 'wèijué', level: 6, gloss: { en: 'sense of taste', id: 'indra perasa' } },
+  食欲: { hanzi: '食欲', pinyin: 'shíyù', level: 6, gloss: { en: 'appetite (desire to eat)', id: 'nafsu makan' } },
+  胃口: { hanzi: '胃口', pinyin: 'wèikǒu', level: 6, gloss: { en: 'appetite; liking', id: 'selera makan' } },
+  品尝: { hanzi: '品尝', pinyin: 'pǐncháng', level: 6, gloss: { en: 'to taste; to sample', id: 'mencicipi' } },
+  清淡: { hanzi: '清淡', pinyin: 'qīngdàn', level: 6, gloss: { en: 'light (not greasy or salty)', id: 'ringan (tidak berminyak)' } },
+  脆: { hanzi: '脆', pinyin: 'cuì', level: 6, gloss: { en: 'crisp; crunchy', id: 'renyah' } },
+  杂: { hanzi: '杂', pinyin: 'zá', level: 6, gloss: { en: 'mixed; assorted', id: 'campur; beraneka' } },
+  家常: { hanzi: '家常', pinyin: 'jiācháng', level: 6, gloss: { en: 'home-style; everyday', id: 'masakan rumahan' } },
+  用餐: { hanzi: '用餐', pinyin: 'yòngcān', level: 6, gloss: { en: 'to have a meal (formal)', id: 'bersantap' } },
+  醋: { hanzi: '醋', pinyin: 'cù', level: 6, gloss: { en: 'vinegar', id: 'cuka' } },
+  酱: { hanzi: '酱', pinyin: 'jiàng', level: 6, gloss: { en: 'sauce; paste', id: 'saus; pasta' } },
+  酱油: { hanzi: '酱油', pinyin: 'jiàngyóu', level: 6, gloss: { en: 'soy sauce', id: 'kecap asin' } },
+  辣椒: { hanzi: '辣椒', pinyin: 'làjiāo', level: 6, gloss: { en: 'chilli', id: 'cabai' } },
+  花生: { hanzi: '花生', pinyin: 'huāshēng', level: 6, gloss: { en: 'peanut', id: 'kacang tanah' } },
+  面粉: { hanzi: '面粉', pinyin: 'miànfěn', level: 6, gloss: { en: 'wheat flour', id: 'tepung terigu' } },
+  粉: { hanzi: '粉', pinyin: 'fěn', level: 6, gloss: { en: 'powder', id: 'bubuk' } },
+  香肠: { hanzi: '香肠', pinyin: 'xiāngcháng', level: 6, gloss: { en: 'sausage', id: 'sosis' } },
+  夹: { hanzi: '夹', pinyin: 'jiā', level: 6, gloss: { en: 'to pick up (with chopsticks); to put between', id: 'menjepit (dengan sumpit)' } },
+  泡: { hanzi: '泡', pinyin: 'pào', level: 6, gloss: { en: 'to soak; to steep', id: 'merendam; menyeduh' } },
+  料: { hanzi: '料', pinyin: 'liào', level: 6, gloss: { en: 'material; seasoning', id: 'bahan; bumbu' } },
+} as const satisfies Record<string, WordEntry>;

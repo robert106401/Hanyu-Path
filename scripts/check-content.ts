@@ -40,8 +40,12 @@ for (const [level, plan] of plans) {
     console.log(`… hsk${level} plan is a draft: ${planned.length} words assigned so far`);
     continue;
   }
+  // A level-N word whose hanzi a lower level already uses (盘) is planned as a sense id (盘_pan6).
+  const sensed = Object.values(plan.senses ?? {})
+    .flat()
+    .map((id) => id.split('_')[0]);
   for (const [w, l] of Object.entries(levels))
-    if (l === level && !planned.includes(w)) fail(`hsk${level} plan: ${w} is not assigned`);
+    if (l === level && !planned.includes(w) && !sensed.includes(w)) fail(`hsk${level} plan: ${w} is not assigned`);
 }
 
 // Every word's level tag must match the 2025 HSK 3.0 syllabus. Words are
@@ -87,9 +91,12 @@ for (const unit of COURSE) {
   if (!number) fail(`${unit.id}: id must be hsk${unit.level}-u<number>`);
   const taught = unit.lessons.flatMap((l) => l.teaches);
   for (const id of taught) {
-    const { level, proper } = getWord(id);
+    const word = getWord(id);
+    const { level, proper } = word;
     if (level > unit.level) fail(`${unit.id}: teaches ${id} (HSK ${level}) in an HSK ${unit.level} unit`);
-    if (!proper && level < unit.level)
+    // A life or work scene word (助理, 二维码…) that the syllabus places at this unit's level is new here too.
+    const sceneAtLevel = 'scene' in word && syllabusLevel(word.hanzi)?.level === unit.level;
+    if (!proper && level < unit.level && !sceneAtLevel)
       fail(`${unit.id}: teaches ${id} (HSK ${level}) again; lower-level words are not new words here`);
     if (unit.level <= 4 && !pictured.has(id)) fail(`${unit.id}: ${id} has no picture in src/components/scenes/`);
   }
@@ -159,9 +166,9 @@ for (const unit of TRACK_UNITS) {
   for (const id of taught) trackKnown.add(id);
   for (const { lesson, exercise, message } of issues) fail(`${unit.id} / ${lesson} #${exercise}: ${message}`);
   // Every HSK unit needs exactly one topic for the Words page's topic view (src/content/topics.ts).
-for (const id of untopicedUnits()) fail(`${id} is filed under no topic, or more than one, in src/content/topics.ts`);
+  for (const id of untopicedUnits()) fail(`${id} is filed under no topic, or more than one, in src/content/topics.ts`);
 
-if (failures === before)
+  if (failures === before)
     console.log(`✓ ${unit.id}: ${unit.lessons.length} lessons, ${scene.length} scene words, no issues`);
 }
 
