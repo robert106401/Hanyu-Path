@@ -430,7 +430,7 @@ export const HSK5_UNIT37: Unit = {
   lessons: [
     {
       id: 'hsk5-u37-l1',
-      title: { en: 'A long history', id: 'Sejarah panjang' },
+      title: { en: 'Six centuries of contact', id: 'Enam abad hubungan' },
       teaches: ['古代', '悠久', '交往', '访问', '海外', '中外', '非洲', '曾', '至今', '流传', '纪念', '传', '郑和'],
       exercises: [
         {

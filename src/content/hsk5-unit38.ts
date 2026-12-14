@@ -504,8 +504,17 @@ export const HSK5_UNIT38: Unit = {
     {
       id: 'hsk5-u38-l1',
       title: { en: 'Two sides, one project', id: 'Dua pihak, satu proyek' },
-      teaches: ['合作', '项目', '双方', '方', '代表', '协议', '签订', '签字', '达成', '一致'],
+      teaches: ['合作', '项目', '双方', '方', '代表', '协议', '签订', '签字', '达成', '一致', '万隆'],
       exercises: [
+        {
+          kind: K.NewWord,
+          word: '万隆',
+          example: say(
+            ['万隆', '离', '雅加达', '不', '太', '远', '。'],
+            'Bandung is not far from Jakarta.',
+            'Bandung tidak terlalu jauh dari Jakarta.',
+          ),
+        },
         {
           kind: K.NewWord,
           word: '合作',
@@ -585,9 +594,9 @@ export const HSK5_UNIT38: Unit = {
             id: '签订 formal dan objeknya dokumen: 签订协议. 签字 berarti membubuhkan tanda tangan, dokumennya di depan dengan 在……上: 在协议上签字.',
           },
           sentence: say(
-            ['双方', '在', '协议', '上', '签', '了', '字', '。'],
-            'Both sides signed the agreement.',
-            'Kedua pihak menandatangani perjanjian itu.',
+            ['双方', '已经', '在', '协议', '上', '签字', '了', '。'],
+            'Both sides have signed the agreement.',
+            'Kedua pihak sudah menandatangani perjanjian itu.',
           ),
         },
         {
