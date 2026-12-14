@@ -1,63 +1,88 @@
+import { wordsUsed } from '../../content/check';
 import { COURSE, unitNumber } from '../../content/course';
 import { ALL_UNITS, LINES, LineId, lineOf } from '../../content/lines';
-import type { Gloss, HskLevel, Locale, Unit } from '../../content/types';
+import { TOPICS, topicUnits } from '../../content/topics';
+import type { Gloss, Unit } from '../../content/types';
 import { getWord, type WordId } from '../../content/words';
 import type { Deck } from '../../state/srs';
 
 /**
- * WordShelf is one tab of the Words page: an HSK level of the main course, or a life or
- * work line. Shelves keep HSK words and line words (with their scene words) apart, so the
- * HSK counts only ever count syllabus words.
+ * WordLens is how the Words page sorts the word bank: by HSK level (the syllabus, unit by
+ * unit) or by life topic, where HSK units and life/work line scenes about the same thing
+ * (eating, travel, work…) sit together.
  */
-export type WordShelf = { kind: 'level'; level: HskLevel } | { kind: 'line'; line: typeof LineId.Life | typeof LineId.Work };
+export const WordLens = { Level: 'level', Topic: 'topic' } as const;
+export type WordLens = (typeof WordLens)[keyof typeof WordLens];
 
 /** WordFilter narrows the words a shelf or a search shows. */
 export const WordFilter = { All: 'all', Learned: 'learned', Due: 'due' } as const;
 export type WordFilter = (typeof WordFilter)[keyof typeof WordFilter];
 
-/** UnitWords is one unit's block on the Words page: its words in teaching order, each once. */
-export type UnitWords = {
-  unit: Unit;
-  /** label is the short tag before the title: U3 for an HSK unit, the line section's name for a line unit. */
-  label: Gloss;
-  words: readonly WordId[];
+/**
+ * UnitWords is one unit's block on the Words page. An HSK unit lists the words it teaches.
+ * A line scene lists the words the scene is built on: its scene words first, then the
+ * less common HSK words it uses, since a scene teaches only a handful of new words.
+ */
+export type UnitWords = { unit: Unit; line: LineId; tag: Gloss; words: readonly WordId[] };
+
+/** Shelf is one tab of the Words page: an HSK level or a topic, with its unit blocks. */
+export type Shelf = { key: string; lens: WordLens; name: Gloss; units: readonly UnitWords[] };
+
+const NO_TAG: Gloss = { en: '', id: '' };
+const taught = (unit: Unit): WordId[] => [...new Set(unit.lessons.flatMap((l) => l.teaches))];
+
+/**
+ * COMMON_SHARE is the share of all units a word may appear in and still count as a scene's
+ * key word: anything more common (我, 是, 的, 你好…) is grammar glue, not the scene's vocabulary.
+ */
+const COMMON_SHARE = 0.15;
+const USED = new Map(
+  ALL_UNITS.map((u) => [u.id, new Set(u.lessons.flatMap((l) => l.exercises.flatMap(wordsUsed)).filter((w) => !getWord(w).proper))]),
+);
+const SPREAD = new Map<WordId, number>();
+for (const words of USED.values()) for (const w of words) SPREAD.set(w, (SPREAD.get(w) ?? 0) + 1);
+
+/** sceneKeyWords is a line scene's vocabulary: its scene words, then the HSK words it uses that are not everyday glue. */
+function sceneKeyWords(unit: Unit): WordId[] {
+  const words = [...(USED.get(unit.id) ?? [])];
+  const rare = words.filter((w) => !getWord(w).scene && (SPREAD.get(w) ?? 0) / ALL_UNITS.length <= COMMON_SHARE);
+  return [...words.filter((w) => getWord(w).scene), ...rare];
+}
+
+const levelTag = (unit: Unit, withLevel: boolean): Gloss => {
+  const n = unitNumber(unit);
+  if (n === undefined) return NO_TAG;
+  const tag = withLevel ? `HSK ${unit.level} · U${n}` : `U${n}`;
+  return { en: tag, id: tag };
 };
-
-/** ShelfInfo is a shelf with its units and how many of its words are learned. */
-export type ShelfInfo = { shelf: WordShelf; key: string; units: readonly UnitWords[]; learned: number; total: number };
-
-/** shelfKey names a shelf as a string, for React keys and comparisons. */
-export const shelfKey = (shelf: WordShelf): string => (shelf.kind === 'level' ? `hsk${shelf.level}` : shelf.line);
-
-/** shelfName is a shelf's tab label: HSK 2, or the line's name. */
-export const shelfName = (shelf: WordShelf, locale: Locale): string =>
-  shelf.kind === 'level' ? `HSK ${shelf.level}` : lineOf(shelf.line).name[locale];
-
-const unitWords = (unit: Unit, label: Gloss): UnitWords => ({
-  unit,
-  label,
-  words: [...new Set(unit.lessons.flatMap((l) => l.teaches))],
-});
 
 const LEVELS = [...new Set(COURSE.map((u) => u.level))];
 
-/** SHELVES lists every shelf with its units: the HSK levels in order, then the lines that have built units. */
-const SHELVES: readonly { shelf: WordShelf; key: string; units: readonly UnitWords[] }[] = [
-  ...LEVELS.map((level) => {
-    const shelf: WordShelf = { kind: 'level', level };
-    const units = COURSE.filter((u) => u.level === level).map((u) => {
-      const n = unitNumber(u);
-      return unitWords(u, n === undefined ? { en: '', id: '' } : { en: `U${n}`, id: `U${n}` });
-    });
-    return { shelf, key: shelfKey(shelf), units };
-  }),
-  ...LINES.flatMap((line) => {
-    if (line.id === LineId.Hsk) return [];
-    const shelf: WordShelf = { kind: 'line', line: line.id };
-    const units = line.sections.flatMap((s) => s.stops.flatMap((st) => (st.unit ? [unitWords(st.unit, s.name)] : [])));
-    return units.length > 0 ? [{ shelf, key: shelfKey(shelf), units }] : [];
-  }),
+/** SHELVES lists every shelf: the HSK levels, then the topics. */
+const SHELVES: readonly Shelf[] = [
+  ...LEVELS.map((level) => ({
+    key: `hsk${level}`,
+    lens: WordLens.Level,
+    name: { en: `HSK ${level}`, id: `HSK ${level}` },
+    units: COURSE.filter((u) => u.level === level).map((unit) => ({ unit, line: LineId.Hsk, tag: levelTag(unit, false), words: taught(unit) })),
+  })),
+  ...TOPICS.map((topic) => ({
+    key: topic.id,
+    lens: WordLens.Topic,
+    name: topic.name,
+    units: topicUnits(topic.id).map(({ unit, line }) =>
+      line === LineId.Hsk
+        ? { unit, line, tag: levelTag(unit, true), words: taught(unit) }
+        : { unit, line, tag: lineOf(line).name, words: sceneKeyWords(unit) },
+    ),
+  })),
 ];
+
+/** shelvesOf lists the shelves of one lens. */
+export const shelvesOf = (lens: WordLens): readonly Shelf[] => SHELVES.filter((s) => s.lens === lens);
+
+/** shelfByKey finds a shelf by its key, falling back to the first HSK level. */
+export const shelfByKey = (key: string): Shelf => SHELVES.find((s) => s.key === key) ?? SHELVES[0];
 
 /** learnedWords is every word taught in a finished lesson, on any line. */
 export function learnedWords(completed: readonly string[]): ReadonlySet<WordId> {
@@ -65,17 +90,53 @@ export function learnedWords(completed: readonly string[]): ReadonlySet<WordId> 
   return new Set(ALL_UNITS.flatMap((u) => u.lessons.filter((l) => done.has(l.id)).flatMap((l) => l.teaches)));
 }
 
-/** shelvesOf counts each shelf's learned words for the shelf tabs. */
-export function shelvesOf(learned: ReadonlySet<WordId>): readonly ShelfInfo[] {
-  return SHELVES.map((s) => {
-    const words = s.units.flatMap((u) => u.words);
-    return { ...s, learned: words.filter((w) => learned.has(w)).length, total: words.length };
-  });
+/**
+ * knownWords is what a block shows as learned: words learned anywhere, plus, in a line scene,
+ * the words its finished lessons practised (the learner has met them there).
+ */
+export function knownWords(block: UnitWords, learned: ReadonlySet<WordId>, completed: readonly string[]): ReadonlySet<WordId> {
+  if (block.line === LineId.Hsk) return learned;
+  const done = new Set(completed);
+  const met = block.unit.lessons.filter((l) => done.has(l.id)).flatMap((l) => l.exercises.flatMap(wordsUsed));
+  return new Set([...learned, ...met]);
+}
+
+/** shelfCount counts a shelf's distinct words and how many of them are known, for its tab. */
+export function shelfCount(shelf: Shelf, learned: ReadonlySet<WordId>, completed: readonly string[]): { known: number; total: number } {
+  const total = new Set(shelf.units.flatMap((u) => u.words)).size;
+  const known = new Set(
+    shelf.units.flatMap((u) => {
+      const k = knownWords(u, learned, completed);
+      return u.words.filter((w) => k.has(w));
+    }),
+  );
+  return { known: known.size, total };
 }
 
 /**
- * currentUnit is the unit of the last lesson the learner finished among these units, the one
- * the page opens expanded; units with no finished lesson fall back to the first unit.
+ * startingLens opens the Words page in the learner's frame of mind: by level on the HSK line,
+ * by topic on a life or work line.
+ */
+export const startingLens = (line: LineId): WordLens => (line === LineId.Hsk ? WordLens.Level : WordLens.Topic);
+
+/**
+ * startingShelf picks where a lens opens: the HSK level of the next HSK lesson, or the topic
+ * of the unit the learner is on (the last scene they finished on a branch line).
+ */
+export function startingShelf(lens: WordLens, completed: readonly string[], line: LineId): string {
+  const done = new Set(completed);
+  const next = COURSE.find((u) => u.lessons.some((l) => !done.has(l.id))) ?? COURSE[COURSE.length - 1];
+  if (lens === WordLens.Level) return `hsk${next.level}`;
+  const branch = LINES.find((l) => l.id === line && l.id !== LineId.Hsk);
+  const scenes = branch?.sections.flatMap((s) => s.stops.flatMap((st) => st.unit ?? [])) ?? [];
+  const here = [...scenes].reverse().find((u) => u.lessons.some((l) => done.has(l.id))) ?? scenes[0] ?? next;
+  const topics = shelvesOf(WordLens.Topic);
+  return topics.find((s) => s.units.some((u) => u.unit.id === here.id))?.key ?? topics[0].key;
+}
+
+/**
+ * currentUnit is the unit of the last lesson the learner finished on this shelf, the one
+ * the page opens expanded; a shelf with no finished lesson opens its first unit.
  */
 export function currentUnit(units: readonly UnitWords[], completed: readonly string[]): string | undefined {
   for (let i = completed.length - 1; i >= 0; i--) {
@@ -83,17 +144,6 @@ export function currentUnit(units: readonly UnitWords[], completed: readonly str
     if (hit) return hit.unit.id;
   }
   return units[0]?.unit.id;
-}
-
-/**
- * startingShelf opens the page where the learner is, the same place the home screen shows:
- * the life or work line they are on, or else the HSK level of their next lesson.
- */
-export function startingShelf(completed: readonly string[], line: LineId): string {
-  if (line !== LineId.Hsk) return SHELVES.find((s) => s.shelf.kind === 'line' && s.shelf.line === line)?.key ?? SHELVES[0].key;
-  const done = new Set(completed);
-  const next = COURSE.find((u) => u.lessons.some((l) => !done.has(l.id))) ?? COURSE[COURSE.length - 1];
-  return shelfKey({ kind: 'level', level: next.level });
 }
 
 /** isDue reports whether a learned word's review date has come. */
@@ -122,10 +172,22 @@ export function matchesQuery(word: WordId, query: string): boolean {
   return w.hanzi.includes(query.trim()) || fold(w.pinyin).includes(q) || Object.values(w.gloss).some((g) => fold(g).includes(q));
 }
 
-/** searchAll finds matching words on every shelf, keeping them in course order and grouped by shelf. */
-export function searchAll(query: string): readonly { shelf: WordShelf; key: string; words: readonly WordId[] }[] {
-  return SHELVES.flatMap((s) => {
-    const words = [...new Set(s.units.flatMap((u) => u.words))].filter((w) => matchesQuery(w, query));
-    return words.length > 0 ? [{ shelf: s.shelf, key: s.key, words }] : [];
+/** SearchGroup is one group of search results: an HSK level, or the words a branch line teaches. */
+export type SearchGroup = { key: string; name: Gloss; words: readonly WordId[] };
+
+const SEARCH_GROUPS: readonly SearchGroup[] = [
+  ...shelvesOf(WordLens.Level).map((s) => ({ key: s.key, name: s.name, words: s.units.flatMap((u) => u.words) })),
+  ...LINES.filter((l) => l.id !== LineId.Hsk).map((l) => ({
+    key: l.id,
+    name: l.name,
+    words: l.sections.flatMap((s) => s.stops.flatMap((st) => (st.unit ? taught(st.unit) : []))),
+  })),
+];
+
+/** searchAll finds matching words, grouped by the HSK level or line that teaches them. */
+export function searchAll(query: string): readonly SearchGroup[] {
+  return SEARCH_GROUPS.flatMap((g) => {
+    const words = [...new Set(g.words)].filter((w) => matchesQuery(w, query));
+    return words.length > 0 ? [{ ...g, words }] : [];
   });
 }
