@@ -1,13 +1,10 @@
 import type { Gloss } from '../content/types';
-import { CLASSIC_UI, COLORS, FONT, FONT_SYSTEM, ThemeStyle, type UiPalette } from '../theme';
+import { COLORS, FONT, FONT_SYSTEM, ThemeStyle, type UiPalette } from '../theme';
 
 /** ThemeId names each look the learner can pick under Me → Appearance. */
 export const ThemeId = {
   Standard: 'standard',
   Classic: 'classic',
-  Glass: 'glass',
-  Tropis: 'tropis',
-  Batik: 'batik',
   Malam: 'malam',
 } as const;
 export type ThemeId = (typeof ThemeId)[keyof typeof ThemeId];
@@ -45,21 +42,6 @@ export type Theme = {
   levelTints?: readonly [string, string, string, string];
   swatch: readonly [string, string, string];
 };
-
-const GLASS_BACKDROP = [
-  'radial-gradient(circle at 8% 6%, rgba(255,138,115,.55), transparent 42%)',
-  'radial-gradient(circle at 96% 40%, rgba(255,194,61,.45), transparent 40%)',
-  'radial-gradient(circle at 10% 92%, rgba(180,155,255,.5), transparent 45%)',
-  'linear-gradient(160deg, #FFE1D6 0%, #FFF1D2 38%, #FDE3EA 70%, #E9E3FF 100%)',
-].join(', ');
-
-/** MEGA_MENDUNG is a faint Cirebon cloud motif, itself descended from the Chinese auspicious cloud. */
-const MEGA_MENDUNG = `url("data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="70" viewBox="0 0 96 56"><g fill="none" stroke-linecap="round">' +
-    '<path d="M8 44q0-12 12-12q3-11 16-9q9-9 20 0q13-2 13 12q8 1 8 9z" stroke="#23356B" stroke-opacity=".07" stroke-width="3"/>' +
-    '<path d="M16 42q0-8 8-8q3-8 12-6q7-6 14 0q9-1 9 8q6 1 6 6z" stroke="#B5562B" stroke-opacity=".07" stroke-width="3"/>' +
-    '<path d="M25 40q1-5 6-5q3-4 8-3q4-3 8 1q5 0 5 5z" stroke="#D9A441" stroke-opacity=".12" stroke-width="2.5"/></g></svg>',
-)}")`;
 
 /** STANDARD_UI is the default palette: warm paper, white cards, jade for actions and sky for the learner's pick. */
 export const STANDARD_UI: UiPalette = {
@@ -120,8 +102,8 @@ const KIDS_BACKDROP = `${CLOUDS}, linear-gradient(180deg, #CDEBFF 0%, #E6F5FF 45
 
 /**
  * THEMES lists every look. There are two styles: Kids (Classic, the playful look kept
- * for children) and Standard, which comes in several colours (Standard, Glass, Tropis,
- * Batik, Malam) that share the same refined shapes and type and differ only in colour.
+ * for children) and Standard, which comes light (Standard) or dark (Malam), with the same refined shapes
+ * and type.
  */
 export const THEMES: Readonly<Record<ThemeId, Theme>> = {
   standard: {
@@ -144,86 +126,6 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
     style: ThemeStyle.Kids,
     font: FONT.ui,
     swatch: ['#CDEBFF', KIDS_UI.primary, COLORS.gold],
-  },
-  glass: {
-    name: { en: 'Glass', id: 'Kaca' },
-    palette: {
-      bg: 'transparent',
-      surface: 'rgba(255,255,255,.62)',
-      ink: '#1D1B26',
-      muted: '#605C6C',
-      line: 'rgba(255,255,255,.8)',
-      lineEdge: 'rgba(110,90,140,.16)',
-      locked: 'rgba(255,255,255,.5)',
-      lockedEdge: 'rgba(96,80,130,.36)',
-      primary: COLORS.red,
-      primaryEdge: COLORS.redEdge,
-      primarySoft: 'rgba(255,230,225,.72)',
-      primaryLine: 'rgba(255,201,192,.85)',
-      goodSoft: 'rgba(223,247,232,.78)',
-      badSoft: 'rgba(255,227,227,.78)',
-      goldSoft: 'rgba(255,243,209,.78)',
-      goldInk: '#9A6500',
-      skySoft: 'rgba(226,242,253,.78)',
-      plumSoft: 'rgba(241,230,253,.78)',
-      bar: 'rgba(255,255,255,.55)',
-    },
-    backdrop: `${GLASS_BACKDROP} fixed`,
-    blur: 'blur(24px) saturate(180%)',
-    dark: false,
-    style: ThemeStyle.Refined,
-    font: FONT_SYSTEM,
-    levelTints: ['rgba(255,227,220,.6)', 'rgba(223,247,232,.6)', 'rgba(226,242,253,.6)', 'rgba(238,230,255,.6)'],
-    swatch: ['#FFE1D6', '#E9E3FF', COLORS.red],
-  },
-  tropis: {
-    name: { en: 'Tropical', id: 'Tropis' },
-    palette: {
-      ...CLASSIC_UI,
-      bg: '#F3FBF6',
-      ink: '#10331F',
-      muted: '#56675E',
-      line: '#E1EEE6',
-      lineEdge: '#C6DACE',
-      locked: '#E1EEE6',
-      lockedEdge: '#C6DACE',
-      primary: '#14B86A',
-      primaryEdge: '#0E8A4F',
-      primarySoft: '#E3F6EC',
-      primaryLine: '#B9E6CE',
-    },
-    backdrop: '#F3FBF6',
-    blur: 'none',
-    dark: false,
-    style: ThemeStyle.Refined,
-    font: FONT_SYSTEM,
-    swatch: ['#F3FBF6', '#14B86A', '#FFB800'],
-  },
-  batik: {
-    name: { en: 'Batik', id: 'Batik' },
-    palette: {
-      ...CLASSIC_UI,
-      bg: 'transparent',
-      surface: '#FFFDF8',
-      ink: '#1F2A4D',
-      muted: '#6B5E4B',
-      line: '#E8DCC5',
-      lineEdge: '#D6C6A6',
-      locked: '#EFE5D3',
-      lockedEdge: '#DCCDB2',
-      primary: '#23356B',
-      primaryEdge: '#16224A',
-      primarySoft: '#E5E8F2',
-      primaryLine: '#C3CAE2',
-      goldSoft: '#F8EBCB',
-      bar: '#FFFDF8',
-    },
-    backdrop: `${MEGA_MENDUNG}, #FBF5EA`,
-    blur: 'none',
-    dark: false,
-    style: ThemeStyle.Refined,
-    font: FONT_SYSTEM,
-    swatch: ['#FBF5EA', '#23356B', '#B5562B'],
   },
   malam: {
     name: { en: 'Night', id: 'Malam' },

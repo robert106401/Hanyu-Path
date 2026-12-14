@@ -8,8 +8,8 @@ import { COLORS, ThemeStyle, UI } from '../theme';
 import { setTheme, standardColour, THEMES_SUPPORTED, useThemeId } from './store';
 import { APPEARANCE_STRINGS, ThemeId, THEMES, type Theme } from './themes';
 
-/** COLOUR_THEMES are the colours of the Standard style: same calm shapes and type, different colours. */
-const COLOUR_THEMES: readonly ThemeId[] = [ThemeId.Standard, ThemeId.Glass, ThemeId.Tropis, ThemeId.Batik, ThemeId.Malam];
+/** COLOUR_THEMES are the colours of the Standard style: light and dark, with the same calm shapes and type. */
+const COLOUR_THEMES: readonly ThemeId[] = [ThemeId.Standard, ThemeId.Malam];
 
 /**
  * ThemePicker is the Appearance card on the Me tab. It offers one main choice, the

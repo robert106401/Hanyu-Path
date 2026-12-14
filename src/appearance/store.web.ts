@@ -20,24 +20,10 @@ const readSaved = (): ThemeId => {
   }
 };
 
-/**
- * prefersSolidGlass reports when frosted glass would hurt: the browser cannot
- * blur, the learner asked for less transparency, or the phone is low on memory.
- * Glass then keeps its colours but uses near-opaque cards and no live blur.
- */
-const prefersSolidGlass = (): boolean => {
-  const canBlur = CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)');
-  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
-  return !canBlur || matchMedia('(prefers-reduced-transparency: reduce)').matches || (memory !== undefined && memory <= 2);
-};
-
-const SOLID_GLASS: Partial<UiPalette> = { surface: 'rgba(255,255,255,.9)', bar: 'rgba(255,255,255,.94)', locked: 'rgba(255,255,255,.75)' };
-
 const css = (id: ThemeId): string => {
   const theme: Theme = THEMES[id];
-  const solid = id === ThemeId.Glass && prefersSolidGlass();
-  const palette: UiPalette = solid ? { ...theme.palette, ...SOLID_GLASS } : theme.palette;
-  const blur = solid ? 'none' : theme.blur;
+  const palette = theme.palette;
+  const blur = theme.blur;
   const tints = (theme.levelTints ?? []).map((tint, i) => `--hp-level-tint-${i + 1}:${tint};`).join('');
   const vars = Object.values(UiToken).map((token) => `${cssVar(token)}:${palette[token]};`).join('') + tints;
   return (
