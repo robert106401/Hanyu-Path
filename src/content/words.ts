@@ -93,6 +93,13 @@ import { HSK5_U8_WORDS } from './vocab/hsk5-u8';
 import { HSK5_U9_WORDS } from './vocab/hsk5-u9';
 import { HSK5_U10_WORDS } from './vocab/hsk5-u10';
 import { HSK5_U11_WORDS } from './vocab/hsk5-u11';
+import { HSK6_U33_WORDS } from './vocab/hsk6-u33';
+import { HSK6_U32_WORDS } from './vocab/hsk6-u32';
+import { HSK6_U31_WORDS } from './vocab/hsk6-u31';
+import { HSK6_U30_WORDS } from './vocab/hsk6-u30';
+import { HSK6_U29_WORDS } from './vocab/hsk6-u29';
+import { HSK6_U28_WORDS } from './vocab/hsk6-u28';
+import { HSK6_U27_WORDS } from './vocab/hsk6-u27';
 import { HSK6_U34_WORDS } from './vocab/hsk6-u34';
 import { HSK6_U35_WORDS } from './vocab/hsk6-u35';
 import { HSK6_U36_WORDS } from './vocab/hsk6-u36';
@@ -135,6 +142,10 @@ import { HSK5_U28_WORDS } from './vocab/hsk5-u28';
 import { HSK5_U29_WORDS } from './vocab/hsk5-u29';
 import { HSK5_U30_WORDS } from './vocab/hsk5-u30';
 import { HSK5_U31_WORDS } from './vocab/hsk5-u31';
+import { HSK6_U23_WORDS } from './vocab/hsk6-u23';
+import { HSK6_U24_WORDS } from './vocab/hsk6-u24';
+import { HSK6_U25_WORDS } from './vocab/hsk6-u25';
+import { HSK6_U26_WORDS } from './vocab/hsk6-u26';
 import { HSK5_U39_WORDS } from './vocab/hsk5-u39';
 import { HSK5_U38_WORDS } from './vocab/hsk5-u38';
 import { HSK5_U37_WORDS } from './vocab/hsk5-u37';
@@ -297,6 +308,17 @@ export const WORDS = {
   ...HSK5_U29_WORDS,
   ...HSK5_U30_WORDS,
   ...HSK5_U31_WORDS,
+  ...HSK6_U23_WORDS,
+  ...HSK6_U24_WORDS,
+  ...HSK6_U25_WORDS,
+  ...HSK6_U26_WORDS,
+  ...HSK6_U27_WORDS,
+  ...HSK6_U28_WORDS,
+  ...HSK6_U29_WORDS,
+  ...HSK6_U30_WORDS,
+  ...HSK6_U31_WORDS,
+  ...HSK6_U32_WORDS,
+  ...HSK6_U33_WORDS,
   ...HSK5_U39_WORDS,
   ...HSK5_U38_WORDS,
   ...HSK5_U37_WORDS,
