@@ -212,7 +212,7 @@ function HskMoment(props: { level: HskLevel; byTest: boolean; progress: Progress
       footer={
         <ShareFooter
           locale={locale}
-          card={levelCard(level, progress)}
+          card={levelCard(level, progress, props.byTest)}
           onShared={props.onShared}
           onContinue={props.onContinue}
           tone={ButtonTone.Reward}

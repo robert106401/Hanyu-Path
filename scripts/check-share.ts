@@ -1,12 +1,13 @@
 // Checks the Chinese printed on share cards: every fixed line stays inside the HSK level
-// of the cards it appears on, and every numbered HSK unit has a sentence for its card.
+// of the cards it appears on, and every numbered HSK unit has a sentence (and, up to HSK 4, a can-do line) for its card.
 // Run: npm run check:share
 import { readFileSync } from 'node:fs';
 import { COURSE, unitNumber } from '../src/content/course';
 import { parseInvite, unitLine, ZH, ZH_LEVEL } from '../src/sharing/card';
+import { UNIT_GOALS } from '../src/sharing/goals';
 
 const levels: Record<string, number> = JSON.parse(readFileSync('data/hsk-levels-2025.json', 'utf8')).levels;
-const PUNCT = new Set(['，', '。', '！', '？']);
+const PUNCT = new Set(['，', '。', '！', '？', '：']);
 const problems: string[] = [];
 
 for (const [key, max] of Object.entries(ZH_LEVEL)) {
@@ -21,6 +22,8 @@ for (const [key, max] of Object.entries(ZH_LEVEL)) {
 const numbered = COURSE.filter((u) => unitNumber(u) !== undefined);
 for (const unit of numbered) {
   if (!unitLine(unit)) problems.push(`${unit.id}: no spoken or built sentence of 4–12 characters for its card`);
+  // Finished levels (HSK 1–4) need a can-do line, or their unit cards cannot be shared.
+  if (unit.level <= 4 && !UNIT_GOALS[unit.id]) problems.push(`${unit.id}: no can-do line in src/sharing/goals.ts`);
 }
 
 const sample = parseInvite('?s=unit&u=hsk1-u6&n=Rina');
