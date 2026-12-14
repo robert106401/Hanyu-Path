@@ -79,6 +79,7 @@ import { HSK4_U19_WORDS } from './vocab/hsk4-u19';
 import { HSK4_U18_WORDS } from './vocab/hsk4-u18';
 import { HSK4_U17_WORDS } from './vocab/hsk4-u17';
 import { HSK5_U1_WORDS } from './vocab/hsk5-u1';
+import { HSK5_U35_WORDS } from './vocab/hsk5-u35';
 import { HSK5_U34_WORDS } from './vocab/hsk5-u34';
 import { HSK5_U33_WORDS } from './vocab/hsk5-u33';
 import { HSK5_U32_WORDS } from './vocab/hsk5-u32';
@@ -169,6 +170,7 @@ export const WORDS = {
   ...HSK4_U18_WORDS,
   ...HSK4_U17_WORDS,
   ...HSK5_U1_WORDS,
+  ...HSK5_U35_WORDS,
   ...HSK5_U34_WORDS,
   ...HSK5_U33_WORDS,
   ...HSK5_U32_WORDS,
