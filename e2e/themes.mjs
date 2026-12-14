@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module'; const { chromium } = createRequire(process.env.PW_ROOT ?? '/usr/lib/node_modules/')('playwright');
 // Usage: serve dist on :8088, node e2e/themes.mjs [390x844] — screenshots home, a lesson, exams and Me in every theme.
 const [vw, vh] = (process.argv[2] ?? '390x844').split('x').map(Number);
-const themes = (process.env.THEMES ?? 'standard,classic,glass,tropis,batik,malam').split(',');
+const themes = (process.env.THEMES ?? 'standard,classic,malam').split(',');
 const out = '/tmp/e2e/shots/';
 const progress = { locale: 'en', xp: 120, completed: ['hsk1-u1-l1', 'hsk1-u1-l2'], streak: { days: 3, lastDay: null }, mistakes: {}, deck: {},
   feats: { badges: ['first-lesson'], bestStreak: 3, perfect: 1, lessonMs: {} } };
