@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { Avatar } from '../components/characters';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
@@ -39,6 +39,9 @@ const SCENE_COPY = {
   check: { en: 'Check', id: 'Periksa' },
 } satisfies Record<string, Gloss>;
 
+/** SHORT_SCREEN is the window height below which a chat keeps only its latest earlier line. */
+const SHORT_SCREEN = 740;
+
 type Graded = { graded: boolean; onGraded: (correct: boolean) => void };
 
 /**
@@ -57,7 +60,9 @@ export function ChatExercise(
 ) {
   const [reaction, setReaction] = useState<Sentence | null>(null);
   const keyOf = (o: ChatOption) => sentenceText(o.reply);
-  const lines: ChatLine[] = [...props.history, { mine: false, sentence: props.prompt }];
+  // On short phones only the latest earlier line stays, so all the replies and Check fit one screen.
+  const kept = useWindowDimensions().height < SHORT_SCREEN ? props.history.slice(-1) : props.history;
+  const lines: ChatLine[] = [...kept, { mine: false, sentence: props.prompt }];
   return (
     <ChoiceExercise
       title={SCENE_COPY.chat[props.locale]}
