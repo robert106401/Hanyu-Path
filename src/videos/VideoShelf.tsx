@@ -12,7 +12,7 @@ const COPY = {
 } as const satisfies Record<string, Gloss>;
 
 /**
- * VideoShelf is Explore's Videos section: a card per video with its poster, series and length.
+ * VideoShelf is the Review tab's Videos page: a card per video with its poster, series and length.
  * Tapping a card plays it full screen, in the learner's interface language where the video has
  * a version for it.
  */

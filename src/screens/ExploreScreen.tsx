@@ -9,16 +9,14 @@ import { UperLink, uperUrl } from '../partners/uper';
 import { UI } from '../theme';
 import { PathwayList } from './explore/PathwayList';
 import { UperCourses } from './explore/UperCourses';
-import { VideoShelf } from '../videos/VideoShelf';
 
 /**
  * ExploreSection names Explore's parts: online courses, Express Line programmes (university
- * foundation years and study-in-China pathways, usually 3–6 months in China), and videos.
+ * foundation years and study-in-China pathways, usually 3–6 months in China).
  */
 export const ExploreSection = {
   Courses: 'courses',
   Express: 'express',
-  Videos: 'videos',
 } as const;
 export type ExploreSection = (typeof ExploreSection)[keyof typeof ExploreSection];
 
@@ -29,7 +27,6 @@ const COPY = {
   },
   courses: { en: 'Courses', id: 'Kursus' },
   express: { en: 'Express Line', id: 'Jalur Ekspres' },
-  videos: { en: 'Videos', id: 'Video' },
   adviceTag: {
     en: 'Official partner · UPER Education',
     id: 'Mitra resmi · UPER Education',
@@ -48,13 +45,12 @@ const COPY = {
 const SECTION_LABEL: Record<ExploreSection, Gloss> = {
   courses: COPY.courses,
   express: COPY.express,
-  videos: COPY.videos,
 };
 
 /**
  * ExploreScreen is the bottom-bar tab for what lies beyond the lessons. Courses lists UPER
  * Education's live online classes; Express Line gathers intensive programmes that take learners
- * to China; Videos holds the drama and explainers. Keeping them here holds the bar at five tabs.
+ * to China. Videos live under Review, beside word review and the mistake book.
  */
 export function ExploreScreen(props: { locale: Locale; section: ExploreSection }) {
   const { locale } = props;
@@ -80,7 +76,6 @@ export function ExploreScreen(props: { locale: Locale; section: ExploreSection }
       </View>
       <ScrollView contentContainerStyle={styles.body}>
         {section === ExploreSection.Courses && <UperCourses locale={locale} />}
-        {section === ExploreSection.Videos && <VideoShelf locale={locale} />}
         {section === ExploreSection.Express && (
           <>
             <PathwayList locale={locale} />
