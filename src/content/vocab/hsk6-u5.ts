@@ -1,0 +1,50 @@
+import type { WordEntry } from '../types';
+
+/**
+ * HSK6_U5_WORDS are the 41 level-6 words of HSK 6 unit 5 (Rina volunteers at a
+ * neighbourhood service centre). Levels follow the 2025 syllabus as listed in
+ * data/hsk-levels-2025.json.
+ */
+export const HSK6_U5_WORDS = {
+  公告: { hanzi: '公告', pinyin: 'gōnggào', level: 6, gloss: { en: 'official public notice', id: 'pengumuman resmi' } },
+  启事: { hanzi: '启事', pinyin: 'qǐshì', level: 6, gloss: { en: 'notice (lost and found, wanted)', id: 'iklan pemberitahuan (barang hilang dll.)' } },
+  热线: { hanzi: '热线', pinyin: 'rèxiàn', level: 6, gloss: { en: 'hotline', id: 'hotline; saluran siaga' } },
+  窗口: { hanzi: '窗口', pinyin: 'chuāngkǒu', level: 6, gloss: { en: 'service window; counter', id: 'loket' } },
+  事务: { hanzi: '事务', pinyin: 'shìwù', level: 6, gloss: { en: 'affairs; matters (to handle)', id: 'urusan' } },
+  值班: { hanzi: '值班', pinyin: 'zhíbān', level: 6, gloss: { en: 'to be on duty', id: 'bertugas jaga' } },
+  轮流: { hanzi: '轮流', pinyin: 'lúnliú', level: 6, gloss: { en: 'to take turns', id: 'bergiliran' } },
+  收取: { hanzi: '收取', pinyin: 'shōuqǔ', level: 6, gloss: { en: 'to charge (a fee); to collect', id: 'memungut (biaya)' } },
+  转交: { hanzi: '转交', pinyin: 'zhuǎnjiāo', level: 6, gloss: { en: 'to pass on (to someone)', id: 'meneruskan (kepada)' } },
+  归还: { hanzi: '归还', pinyin: 'guīhuán', level: 6, gloss: { en: 'to return (something borrowed)', id: 'mengembalikan' } },
+  隔壁: { hanzi: '隔壁', pinyin: 'gébì', level: 6, gloss: { en: 'next door', id: 'sebelah (rumah)' } },
+  楼道: { hanzi: '楼道', pinyin: 'lóudào', level: 6, gloss: { en: 'stairwell; corridor', id: 'lorong tangga' } },
+  晾: { hanzi: '晾', pinyin: 'liàng', level: 6, gloss: { en: 'to hang out to dry', id: 'menjemur' } },
+  噪声: { hanzi: '噪声', pinyin: 'zàoshēng', level: 6, gloss: { en: 'noise', id: 'kebisingan' } },
+  妨碍: { hanzi: '妨碍', pinyin: 'fáng’ài', level: 6, gloss: { en: 'to hinder; to disturb', id: 'mengganggu; menghalangi' } },
+  纠纷: { hanzi: '纠纷', pinyin: 'jiūfēn', level: 6, gloss: { en: 'dispute', id: 'perselisihan' } },
+  打架: { hanzi: '打架', pinyin: 'dǎjià', level: 6, gloss: { en: 'to fight (physically)', id: 'berkelahi' } },
+  不耐烦: { hanzi: '不耐烦', pinyin: 'bú nàifán', level: 6, gloss: { en: 'impatient', id: 'tidak sabar' } },
+  投诉: { hanzi: '投诉', pinyin: 'tóusù', level: 6, gloss: { en: 'to make a complaint', id: 'mengadu; mengajukan keluhan' } },
+  清洁: { hanzi: '清洁', pinyin: 'qīngjié', level: 6, gloss: { en: 'clean; cleanliness', id: 'bersih; kebersihan' } },
+  清理: { hanzi: '清理', pinyin: 'qīnglǐ', level: 6, gloss: { en: 'to clear out; to tidy up', id: 'membereskan; mengosongkan' } },
+  清扫: { hanzi: '清扫', pinyin: 'qīngsǎo', level: 6, gloss: { en: 'to sweep', id: 'menyapu' } },
+  秩序: { hanzi: '秩序', pinyin: 'zhìxù', level: 6, gloss: { en: 'order (orderliness)', id: 'ketertiban' } },
+  人行道: { hanzi: '人行道', pinyin: 'rénxíngdào', level: 6, gloss: { en: 'pavement; sidewalk', id: 'trotoar' } },
+  拦: { hanzi: '拦', pinyin: 'lán', level: 6, gloss: { en: 'to stop; to block (someone’s way)', id: 'menghadang; menghentikan' } },
+  闭: { hanzi: '闭', pinyin: 'bì', level: 6, gloss: { en: 'to close (eyes, mouth)', id: 'menutup (mata, mulut)' } },
+  不许: { hanzi: '不许', pinyin: 'bùxǔ', level: 6, gloss: { en: 'not allowed', id: 'tidak boleh' } },
+  空闲: { hanzi: '空闲', pinyin: 'kòngxián', level: 6, gloss: { en: 'free (time); idle', id: 'luang' } },
+  户: { hanzi: '户', pinyin: 'hù', level: 6, gloss: { en: 'household', id: 'rumah tangga; keluarga' } },
+  人家: { hanzi: '人家', pinyin: 'rénjia', level: 6, gloss: { en: 'other people; someone else', id: 'orang lain' } },
+  骗子: { hanzi: '骗子', pinyin: 'piànzi', level: 6, gloss: { en: 'swindler; con man', id: 'penipu' } },
+  欺骗: { hanzi: '欺骗', pinyin: 'qīpiàn', level: 6, gloss: { en: 'to deceive', id: 'membohongi; menipu' } },
+  上当: { hanzi: '上当', pinyin: 'shàngdàng', level: 6, gloss: { en: 'to be taken in; to fall for a trick', id: 'tertipu' } },
+  偷: { hanzi: '偷', pinyin: 'tōu', level: 6, gloss: { en: 'to steal', id: 'mencuri' } },
+  偷偷: { hanzi: '偷偷', pinyin: 'tōutōu', level: 6, gloss: { en: 'secretly; stealthily', id: 'diam-diam' } },
+  小偷儿: { hanzi: '小偷儿', pinyin: 'xiǎotōur', level: 6, gloss: { en: 'thief', id: 'pencuri' } },
+  公安: { hanzi: '公安', pinyin: 'gōng’ān', level: 6, gloss: { en: 'public security; the police', id: 'keamanan publik; polisi' } },
+  不禁: { hanzi: '不禁', pinyin: 'bùjīn', level: 6, gloss: { en: 'can’t help (doing)', id: 'tak tahan untuk' } },
+  赶忙: { hanzi: '赶忙', pinyin: 'gǎnmáng', level: 6, gloss: { en: 'hurriedly; at once', id: 'buru-buru' } },
+  特地: { hanzi: '特地', pinyin: 'tèdì', level: 6, gloss: { en: 'specially (making a trip for it)', id: 'khusus (datang untuk itu)' } },
+  特意: { hanzi: '特意', pinyin: 'tèyì', level: 6, gloss: { en: 'on purpose; intentionally', id: 'dengan sengaja' } },
+} as const satisfies Record<string, WordEntry>;

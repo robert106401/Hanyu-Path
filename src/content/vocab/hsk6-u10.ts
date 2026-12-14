@@ -1,0 +1,50 @@
+import type { WordEntry } from '../types';
+
+/**
+ * HSK6_U10_WORDS are the 41 level-6 words of HSK 6 unit 10 (how two
+ * generations see marriage and children). Levels follow the 2025 syllabus as
+ * listed in data/hsk-levels-2025.json.
+ */
+export const HSK6_U10_WORDS = {
+  姑姑: { hanzi: '姑姑', pinyin: 'gūgu', level: 6, gloss: { en: 'aunt (father’s sister)', id: 'bibi (saudari ayah)' } },
+  舅舅: { hanzi: '舅舅', pinyin: 'jiùjiu', level: 6, gloss: { en: 'uncle (mother’s brother)', id: 'paman (saudara ibu)' } },
+  姨: { hanzi: '姨', pinyin: 'yí', level: 6, gloss: { en: 'aunt (mother’s sister)', id: 'bibi (saudari ibu)' } },
+  外甥: { hanzi: '外甥', pinyin: 'wàisheng', level: 6, gloss: { en: 'nephew (sister’s son)', id: 'keponakan (anak saudari)' } },
+  侄子: { hanzi: '侄子', pinyin: 'zhízi', level: 6, gloss: { en: 'nephew (brother’s son)', id: 'keponakan (anak saudara laki-laki)' } },
+  亲属: { hanzi: '亲属', pinyin: 'qīnshǔ', level: 6, gloss: { en: 'relatives; kin', id: 'kerabat' } },
+  长辈: { hanzi: '长辈', pinyin: 'zhǎngbèi', level: 6, gloss: { en: 'elder; senior generation', id: 'orang yang lebih tua; generasi tua' } },
+  媳妇: { hanzi: '媳妇', pinyin: 'xífu', level: 6, gloss: { en: 'daughter-in-law; wife (colloquial)', id: 'menantu perempuan; istri' } },
+  母: { hanzi: '母', pinyin: 'mǔ', level: 6, gloss: { en: 'mother (formal); female', id: 'ibu (formal); betina' } },
+  喜事: { hanzi: '喜事', pinyin: 'xǐshì', level: 6, gloss: { en: 'happy occasion; wedding', id: 'peristiwa bahagia; pernikahan' } },
+  好感: { hanzi: '好感', pinyin: 'hǎogǎn', level: 6, gloss: { en: 'good impression; liking', id: 'kesan baik; rasa suka' } },
+  亲密: { hanzi: '亲密', pinyin: 'qīnmì', level: 6, gloss: { en: 'close; intimate', id: 'akrab; dekat' } },
+  心爱: { hanzi: '心爱', pinyin: 'xīn’ài', level: 6, gloss: { en: 'beloved; treasured', id: 'tersayang' } },
+  温柔: { hanzi: '温柔', pinyin: 'wēnróu', level: 6, gloss: { en: 'gentle; tender', id: 'lembut' } },
+  大方: { hanzi: '大方', pinyin: 'dàfang', level: 6, gloss: { en: 'generous; poised', id: 'murah hati; luwes' } },
+  求婚: { hanzi: '求婚', pinyin: 'qiúhūn', level: 6, gloss: { en: 'to propose marriage', id: 'melamar' } },
+  戒指: { hanzi: '戒指', pinyin: 'jièzhi', level: 6, gloss: { en: 'ring (jewellery)', id: 'cincin' } },
+  订婚: { hanzi: '订婚', pinyin: 'dìnghūn', level: 6, gloss: { en: 'to get engaged', id: 'bertunangan' } },
+  嫁: { hanzi: '嫁', pinyin: 'jià', level: 6, gloss: { en: '(of a woman) to marry', id: '(perempuan) menikah' } },
+  娶: { hanzi: '娶', pinyin: 'qǔ', level: 6, gloss: { en: '(of a man) to take a wife', id: '(laki-laki) memperistri' } },
+  婚姻: { hanzi: '婚姻', pinyin: 'hūnyīn', level: 6, gloss: { en: 'marriage', id: 'perkawinan' } },
+  法定: { hanzi: '法定', pinyin: 'fǎdìng', level: 6, gloss: { en: 'legal; set by law', id: 'menurut hukum' } },
+  酒水: { hanzi: '酒水', pinyin: 'jiǔshuǐ', level: 6, gloss: { en: 'drinks (at a banquet)', id: 'minuman (di jamuan)' } },
+  逼: { hanzi: '逼', pinyin: 'bī', level: 6, gloss: { en: 'to press; to push hard', id: 'mendesak' } },
+  强迫: { hanzi: '强迫', pinyin: 'qiǎngpò', level: 6, gloss: { en: 'to force; to compel', id: 'memaksa' } },
+  嫌: { hanzi: '嫌', pinyin: 'xián', level: 6, gloss: { en: 'to find fault with; to dislike', id: 'tidak suka; mencela' } },
+  在意: { hanzi: '在意', pinyin: 'zàiyì', level: 6, gloss: { en: 'to care about; to mind', id: 'peduli; memedulikan' } },
+  吵架: { hanzi: '吵架', pinyin: 'chǎojià', level: 6, gloss: { en: 'to have a row', id: 'bertengkar' } },
+  争吵: { hanzi: '争吵', pinyin: 'zhēngchǎo', level: 6, gloss: { en: 'to argue; dispute', id: 'berselisih; perselisihan' } },
+  认错: { hanzi: '认错', pinyin: 'rèncuò', level: 6, gloss: { en: 'to admit a mistake', id: 'mengaku salah' } },
+  委屈: { hanzi: '委屈', pinyin: 'wěiqu', level: 6, gloss: { en: 'to feel wronged', id: 'merasa diperlakukan tidak adil' } },
+  怀孕: { hanzi: '怀孕', pinyin: 'huáiyùn', level: 6, gloss: { en: 'to be pregnant', id: 'hamil' } },
+  婴儿: { hanzi: '婴儿', pinyin: 'yīng’ér', level: 6, gloss: { en: 'baby; infant', id: 'bayi' } },
+  奶粉: { hanzi: '奶粉', pinyin: 'nǎifěn', level: 6, gloss: { en: 'powdered milk; formula', id: 'susu bubuk' } },
+  发育: { hanzi: '发育', pinyin: 'fāyù', level: 6, gloss: { en: 'to develop physically', id: 'tumbuh kembang' } },
+  娃娃: { hanzi: '娃娃', pinyin: 'wáwa', level: 6, gloss: { en: 'little child; doll', id: 'anak kecil; boneka' } },
+  淘气: { hanzi: '淘气', pinyin: 'táoqì', level: 6, gloss: { en: 'naughty', id: 'nakal' } },
+  天真: { hanzi: '天真', pinyin: 'tiānzhēn', level: 6, gloss: { en: 'innocent; naive', id: 'polos; lugu' } },
+  听话: { hanzi: '听话', pinyin: 'tīnghuà', level: 6, gloss: { en: 'obedient', id: 'penurut' } },
+  夸奖: { hanzi: '夸奖', pinyin: 'kuājiǎng', level: 6, gloss: { en: 'to praise; to compliment', id: 'memuji' } },
+  心疼: { hanzi: '心疼', pinyin: 'xīnténg', level: 6, gloss: { en: 'to love dearly; to feel for', id: 'sayang; merasa kasihan' } },
+} as const satisfies Record<string, WordEntry>;

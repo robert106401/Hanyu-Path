@@ -83,6 +83,16 @@ import { HSK4_U19_WORDS } from './vocab/hsk4-u19';
 import { HSK4_U18_WORDS } from './vocab/hsk4-u18';
 import { HSK4_U17_WORDS } from './vocab/hsk4-u17';
 import { HSK5_U1_WORDS } from './vocab/hsk5-u1';
+import { HSK5_U2_WORDS } from './vocab/hsk5-u2';
+import { HSK5_U3_WORDS } from './vocab/hsk5-u3';
+import { HSK5_U4_WORDS } from './vocab/hsk5-u4';
+import { HSK5_U5_WORDS } from './vocab/hsk5-u5';
+import { HSK5_U6_WORDS } from './vocab/hsk5-u6';
+import { HSK5_U7_WORDS } from './vocab/hsk5-u7';
+import { HSK5_U8_WORDS } from './vocab/hsk5-u8';
+import { HSK5_U9_WORDS } from './vocab/hsk5-u9';
+import { HSK5_U10_WORDS } from './vocab/hsk5-u10';
+import { HSK5_U11_WORDS } from './vocab/hsk5-u11';
 import { HSK6_U34_WORDS } from './vocab/hsk6-u34';
 import { HSK6_U35_WORDS } from './vocab/hsk6-u35';
 import { HSK6_U36_WORDS } from './vocab/hsk6-u36';
@@ -115,6 +125,16 @@ import { HSK6_U19_WORDS } from './vocab/hsk6-u19';
 import { HSK6_U20_WORDS } from './vocab/hsk6-u20';
 import { HSK6_U21_WORDS } from './vocab/hsk6-u21';
 import { HSK6_U22_WORDS } from './vocab/hsk6-u22';
+import { HSK5_U22_WORDS } from './vocab/hsk5-u22';
+import { HSK5_U23_WORDS } from './vocab/hsk5-u23';
+import { HSK5_U24_WORDS } from './vocab/hsk5-u24';
+import { HSK5_U25_WORDS } from './vocab/hsk5-u25';
+import { HSK5_U26_WORDS } from './vocab/hsk5-u26';
+import { HSK5_U27_WORDS } from './vocab/hsk5-u27';
+import { HSK5_U28_WORDS } from './vocab/hsk5-u28';
+import { HSK5_U29_WORDS } from './vocab/hsk5-u29';
+import { HSK5_U30_WORDS } from './vocab/hsk5-u30';
+import { HSK5_U31_WORDS } from './vocab/hsk5-u31';
 import { HSK5_U39_WORDS } from './vocab/hsk5-u39';
 import { HSK5_U38_WORDS } from './vocab/hsk5-u38';
 import { HSK5_U37_WORDS } from './vocab/hsk5-u37';
@@ -128,6 +148,13 @@ import { HSK6_U2_WORDS } from './vocab/hsk6-u2';
 import { HSK6_U3_WORDS } from './vocab/hsk6-u3';
 import { HSK6_U4_WORDS } from './vocab/hsk6-u4';
 
+import { HSK6_U5_WORDS } from './vocab/hsk6-u5';
+import { HSK6_U6_WORDS } from './vocab/hsk6-u6';
+import { HSK6_U7_WORDS } from './vocab/hsk6-u7';
+import { HSK6_U8_WORDS } from './vocab/hsk6-u8';
+import { HSK6_U9_WORDS } from './vocab/hsk6-u9';
+import { HSK6_U10_WORDS } from './vocab/hsk6-u10';
+import { HSK6_U11_WORDS } from './vocab/hsk6-u11';
 /**
  * WORDS is the vocabulary used by the prototype, keyed by the word itself.
  * Levels follow the HSK 3.0 syllabus (2025); a teaching researcher should
@@ -218,6 +245,16 @@ export const WORDS = {
   ...HSK4_U18_WORDS,
   ...HSK4_U17_WORDS,
   ...HSK5_U1_WORDS,
+  ...HSK5_U2_WORDS,
+  ...HSK5_U3_WORDS,
+  ...HSK5_U4_WORDS,
+  ...HSK5_U5_WORDS,
+  ...HSK5_U6_WORDS,
+  ...HSK5_U7_WORDS,
+  ...HSK5_U8_WORDS,
+  ...HSK5_U9_WORDS,
+  ...HSK5_U10_WORDS,
+  ...HSK5_U11_WORDS,
   ...HSK6_U34_WORDS,
   ...HSK6_U35_WORDS,
   ...HSK6_U36_WORDS,
@@ -250,6 +287,16 @@ export const WORDS = {
   ...HSK6_U20_WORDS,
   ...HSK6_U21_WORDS,
   ...HSK6_U22_WORDS,
+  ...HSK5_U22_WORDS,
+  ...HSK5_U23_WORDS,
+  ...HSK5_U24_WORDS,
+  ...HSK5_U25_WORDS,
+  ...HSK5_U26_WORDS,
+  ...HSK5_U27_WORDS,
+  ...HSK5_U28_WORDS,
+  ...HSK5_U29_WORDS,
+  ...HSK5_U30_WORDS,
+  ...HSK5_U31_WORDS,
   ...HSK5_U39_WORDS,
   ...HSK5_U38_WORDS,
   ...HSK5_U37_WORDS,
@@ -262,6 +309,13 @@ export const WORDS = {
   ...HSK6_U2_WORDS,
   ...HSK6_U3_WORDS,
   ...HSK6_U4_WORDS,
+  ...HSK6_U5_WORDS,
+  ...HSK6_U6_WORDS,
+  ...HSK6_U7_WORDS,
+  ...HSK6_U8_WORDS,
+  ...HSK6_U9_WORDS,
+  ...HSK6_U10_WORDS,
+  ...HSK6_U11_WORDS,
 } as const satisfies Record<string, WordEntry>;
 
 /** WordId is any key of the vocabulary list, checked at compile time. */
