@@ -136,7 +136,7 @@ export const TOPICS: readonly Topic[] = [
   },
 ];
 
-/** LIFE_SECTION_TOPIC files each daily-life district under its topic; the work line all goes under Work. */
+/** LIFE_SECTION_TOPIC files each daily-life district under its topic; the work line all goes under Work and the study line under Study. */
 const LIFE_SECTION_TOPIC: Readonly<Record<string, TopicId>> = {
   eat: TopicId.Eat,
   go: TopicId.Go,
@@ -159,7 +159,7 @@ export function topicUnits(topic: TopicId): readonly TopicUnit[] {
   const hsk = COURSE.filter((u) => ids.has(u.id)).map((unit) => ({ unit, line: LineId.Hsk }));
   const lines = LINES.flatMap((line) =>
     line.sections.flatMap((s) => {
-      const home = line.id === LineId.Work ? TopicId.Work : LIFE_SECTION_TOPIC[s.id];
+      const home = line.id === LineId.Work ? TopicId.Work : line.id === LineId.Study ? TopicId.Study : LIFE_SECTION_TOPIC[s.id];
       return home === topic ? s.stops.flatMap((st) => (st.unit ? [{ unit: st.unit, line: line.id }] : [])) : [];
     }),
   );

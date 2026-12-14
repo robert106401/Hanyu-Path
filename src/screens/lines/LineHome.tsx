@@ -6,16 +6,15 @@ import { useCardShape } from '../../components/ui';
 import { SCENE_INK, SceneWordTag } from '../../components/SceneWordTag';
 import { getWord } from '../../content/words';
 import { COURSE } from '../../content/course';
-import { LIFE, LineId, LINES, WORK, type Line, type LineSection, type LineStop } from '../../content/lines';
+import { LIFE, LineId, LINES, lineOf, STUDY, WORK, type Line, type LineSection, type LineStop } from '../../content/lines';
 import type { Gloss, HskLevel, Lesson, Locale, Unit } from '../../content/types';
 import { COLORS, FONT, UI } from '../../theme';
+import { PartnerCard } from './PartnerCard';
 
 /** LINE_COPY holds the wording of the line chip, the line map and the branch-line homes. */
 const LINE_COPY = {
   hsk: { en: 'HSK path', id: 'Jalur HSK' },
   hskTagline: { en: 'The system: words and grammar, level by level', id: 'Sistemnya: kosakata dan tata bahasa, level demi level' },
-  study: { en: 'Study in China', id: 'Kuliah di Tiongkok' },
-  studyTagline: { en: 'Coming later: campus life and CSCA', id: 'Segera: kehidupan kampus dan CSCA' },
   mapTitle: { en: 'Your learning lines', id: 'Jalur belajarmu' },
   mapHint: { en: 'Switch lines any time; each keeps its own progress.', id: 'Ganti jalur kapan saja; kemajuan tiap jalur tersimpan sendiri.' },
   close: { en: 'Close', id: 'Tutup' },
@@ -37,6 +36,9 @@ const LINE_COPY = {
   earlyTail: { en: 'You can still try it now.', id: 'Kamu tetap bisa mencobanya sekarang.' },
   forkLife: { en: 'Daily life line is open', id: 'Jalur hidup sehari-hari sudah terbuka' },
   forkWork: { en: 'Work line is open', id: 'Jalur kerja sudah terbuka' },
+  forkStudy: { en: 'Study in China line is open', id: 'Jalur kuliah di Tiongkok sudah terbuka' },
+  campus: { en: 'Haichuan University · Hangzhou', id: 'Universitas Haichuan · Hangzhou' },
+  story: { en: "Rizky and Ayu's year", id: 'Setahun Rizky dan Ayu' },
   forkHint: { en: 'Put what you learned to use →', id: 'Pakai yang sudah kamu pelajari →' },
   company: { en: 'Haixing Tech · Jakarta office', id: 'Haixing Tech · Kantor Jakarta' },
   packs: { en: 'Role packs', id: 'Paket peran' },
@@ -56,7 +58,6 @@ export const SLOGAN = {
 
 /** HSK_RED is the trunk line's colour on the map: the app's lantern red. */
 const HSK_RED = '#E5534B';
-const STUDY_PLUM = '#9B5DE5';
 
 const unitDone = (unit: Unit, completed: readonly string[]) => unit.lessons.every((l) => completed.includes(l.id));
 
@@ -75,7 +76,7 @@ const stopsDone = (line: Line, completed: readonly string[]) =>
 const stopCount = (line: Line) => line.sections.reduce((n, s) => n + s.stops.length, 0);
 
 /** colorOf gives a line's map colour. */
-export const colorOf = (id: LineId) => (id === LineId.Hsk ? HSK_RED : id === LineId.Life ? LIFE.color : WORK.color);
+export const colorOf = (id: LineId) => (id === LineId.Hsk ? HSK_RED : lineOf(id).color);
 
 /** startingLine picks the home line after first-run goals: the first goal whose suggested HSK level is done, else HSK. */
 export const startingLine = (goals: readonly LineId[], completed: readonly string[]): LineId =>
@@ -93,7 +94,7 @@ export function LineSwitch(props: {
   onSelect: (line: LineId) => void;
   onMap: () => void;
 }) {
-  const segments = [{ id: LineId.Hsk, name: 'HSK' }, ...LINES.map((l) => ({ id: l.id, name: l.name[props.locale] }))];
+  const segments = [{ id: LineId.Hsk, name: 'HSK' }, ...LINES.map((l) => ({ id: l.id, name: (l.short ?? l.name)[props.locale] }))];
   return (
     <View style={styles.switchWrap}>
       <View style={styles.segments} accessibilityRole="tablist">
@@ -198,13 +199,6 @@ export function LineMap(props: {
               </Pressable>
             );
           })}
-          <View style={[styles.lineCard, cardShape, styles.lineSoon]}>
-            <View style={[styles.lineBar, { backgroundColor: STUDY_PLUM, opacity: 0.4 }]} />
-            <View style={styles.flex}>
-              <Text style={[styles.lineName, { color: UI.muted }]}>{LINE_COPY.study[locale]}</Text>
-              <Text style={styles.lineTagline}>{LINE_COPY.studyTagline[locale]}</Text>
-            </View>
-          </View>
         </ScrollView>
       </View>
     </View>
@@ -253,11 +247,22 @@ export function MetroMap(props: { hskLevel: HskLevel; line: LineId; locale: Loca
           </G>
         );
       })}
-      {/* Study in China is announced with a dashed line from HSK 4. */}
-      <Path d={`M${x0} ${ys[3]} H322`} stroke={STUDY_PLUM} strokeWidth={8} strokeDasharray="2 12" strokeLinecap="round" opacity={0.55} />
-      <SvgText x={112} y={ys[3] - 14} fontSize={11.5} fill={STUDY_PLUM} {...label}>
-        {LINE_COPY.study[props.locale]} · {LINE_COPY.soon[props.locale]}
+      {/* Study in China branches off at HSK 4. */}
+      <Path d={`M${x0} ${ys[3]} H322`} stroke={STUDY.color} strokeWidth={9} strokeLinecap="round" />
+      <SvgText x={112} y={ys[3] - 16} fontSize={11.5} fill={STUDY.edge} {...label}>
+        {STUDY.name[props.locale]}
       </SvgText>
+      {STUDY.sections.map((s, i) => {
+        const x = 130 + i * 46;
+        return (
+          <G key={s.id}>
+            <Circle cx={x} cy={ys[3]} r={7} fill="#fff" stroke={STUDY.color} strokeWidth={3.5} />
+            <SvgText x={x} y={ys[3] + 24} fontSize={10.5} fill={UI.muted} textAnchor="middle" {...label}>
+              {s.icon}
+            </SvgText>
+          </G>
+        );
+      })}
       {ys.map((y, i) => {
         const level = i + 1;
         const here = level === props.hskLevel;
@@ -280,7 +285,7 @@ export function MetroMap(props: { hskLevel: HskLevel; line: LineId; locale: Loca
 
 /** ForkSign stands on the HSK path where a branch line opens, pointing the learner to it. */
 export function ForkSign(props: { line: Line; locale: Locale; onPress: () => void }) {
-  const copy = props.line.id === LineId.Life ? LINE_COPY.forkLife : LINE_COPY.forkWork;
+  const copy = props.line.id === LineId.Life ? LINE_COPY.forkLife : props.line.id === LineId.Work ? LINE_COPY.forkWork : LINE_COPY.forkStudy;
   return (
     <Pressable
       accessibilityRole="button"
@@ -539,8 +544,8 @@ export function WorkTower(props: LineHomeProps) {
               onPress={() => setFloor(i)}
               style={[styles.floor, on && { backgroundColor: line.soft, borderColor: line.color }]}
             >
-              <View style={[styles.floorNo, { backgroundColor: on ? line.color : UI.locked }]}>
-                <Text style={[styles.floorNoText, !on && { color: UI.muted }]}>{s.icon}</Text>
+              <View style={[styles.floorNo, { backgroundColor: on ? line.color : built ? line.soft : UI.locked }]}>
+                <Text style={[styles.floorNoText, !on && { color: built ? line.edge : UI.muted }]}>{s.icon}</Text>
               </View>
               <View style={styles.flex}>
                 <Text style={styles.floorName}>{s.name[locale].replace(/^\dF /, '')}</Text>
@@ -572,6 +577,79 @@ export function WorkTower(props: LineHomeProps) {
         </Text>
         <Text style={styles.packsHint}>{LINE_COPY.packsHint[locale]}</Text>
       </View>
+    </ScrollView>
+  );
+}
+
+/** CAMPUS_SPOTS places each study-line section on the campus map: gate, residence, teaching building, library, exam hall. */
+const CAMPUS_SPOTS = [
+  { x: 40, y: 116, w: 80, h: 34, label: '校门' },
+  { x: 26, y: 28, w: 88, h: 50, label: '生活区' },
+  { x: 130, y: 20, w: 90, h: 62, label: '教学楼' },
+  { x: 236, y: 28, w: 84, h: 54, label: '图书馆' },
+  { x: 222, y: 112, w: 98, h: 38, label: '考场' },
+] as const;
+
+/**
+ * CampusMap is the study line's home: Haichuan University seen from above. Each place on the map is
+ * a section of the line (applying at the gate, the first month in the residence, classes, academic
+ * Chinese in the library, CSCA prep in the exam hall); the chosen place's units are listed below.
+ */
+export function CampusMap(props: LineHomeProps) {
+  const { line, completed, locale } = props;
+  const firstOpen = line.sections.findIndex((s) => s.stops.some((st) => st.unit && !unitDone(st.unit, completed)));
+  const [place, setPlace] = useState(Math.max(0, firstOpen));
+  const section = line.sections[place];
+  return (
+    <ScrollView contentContainerStyle={styles.scroll}>
+      <Text style={[styles.company, { color: line.edge }]}>{LINE_COPY.campus[locale]}</Text>
+      <View style={[styles.street, { backgroundColor: line.soft }]}>
+        <Svg width="100%" height={170} viewBox="0 0 340 170" accessibilityLabel={LINE_COPY.campus[locale]}>
+          <Path d="M80 150 V100 H175 V82 M175 100 H271 V112 M70 78 V100 M278 82 V100" stroke="#fff" strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <Circle cx={180} cy={124} r={16} fill="#BFD9C2" />
+          <Circle cx={24} cy={150} r={10} fill="#BFD9C2" />
+          <Circle cx={318} cy={150} r={10} fill="#BFD9C2" />
+          {CAMPUS_SPOTS.map((p, i) => {
+            const on = i === place;
+            const built = line.sections[i]?.stops.some((st) => st.unit);
+            return (
+              <G key={p.label} opacity={built || on ? 1 : 0.6} onPress={() => setPlace(i)}>
+                <Rect x={p.x + 4} y={p.y + 4} width={p.w} height={p.h} rx={6} fill={line.edge} opacity={0.18} />
+                <Rect x={p.x} y={p.y} width={p.w} height={p.h} rx={6} fill={on ? line.color : '#fff'} stroke={line.color} strokeWidth={1.5} />
+                <Rect x={p.x} y={p.y} width={p.w} height={6} rx={3} fill={on ? line.edge : line.color} opacity={on ? 1 : 0.5} />
+                <SvgText x={p.x + p.w / 2} y={p.y + p.h / 2 + 7} fontSize={14} fontWeight="900" fill={on ? '#fff' : line.edge} textAnchor="middle" fontFamily={FONT.hanzi}>
+                  {p.label}
+                </SvgText>
+              </G>
+            );
+          })}
+        </Svg>
+      </View>
+      <View style={styles.campusTabs}>
+        {line.sections.map((s, i) => {
+          const on = i === place;
+          return (
+            <Pressable
+              key={s.id}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={s.name[locale]}
+              onPress={() => setPlace(i)}
+              style={[styles.campusTab, on && { borderColor: line.color, backgroundColor: line.soft }]}
+            >
+              <Text numberOfLines={1} style={[styles.tabText, on && { color: line.edge }]}>
+                {s.name[locale]}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      <EarlyNote line={line} completed={completed} locale={locale} />
+      <Text style={styles.sectionLabel}>
+        {LINE_COPY.story[locale]} · {section.name[locale]}
+      </Text>
+      <Stops section={section} {...props} />
+      <PartnerCard line={line} completed={completed} locale={locale} />
     </ScrollView>
   );
 }
@@ -625,7 +703,6 @@ const styles = StyleSheet.create({
     padding: 12,
     backgroundColor: UI.surface,
   },
-  lineSoon: { opacity: 0.7 },
   lineBar: { width: 6, borderRadius: 3 },
   lineName: { fontSize: 16, fontWeight: '800' },
   lineTagline: { fontSize: 13, color: UI.muted, marginTop: 1 },
@@ -701,6 +778,8 @@ const styles = StyleSheet.create({
   window: { width: 12, height: 16, borderRadius: 2, backgroundColor: UI.locked },
   lobby: { height: 18, alignItems: 'center', justifyContent: 'flex-end', borderBottomLeftRadius: 6, borderBottomRightRadius: 6 },
   door: { width: 26, height: 12, backgroundColor: '#FFE7A3', borderTopLeftRadius: 4, borderTopRightRadius: 4 },
+  campusTabs: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  campusTab: { borderWidth: 1.5, borderColor: UI.line, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 12, backgroundColor: UI.surface },
   sectionLabel: { fontSize: 13, fontWeight: '900', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 4 },
   packs: { borderWidth: 1.5, borderColor: UI.line, borderStyle: 'dashed', borderRadius: 16, padding: 12, gap: 4 },
   packsTitle: { fontSize: 15, fontWeight: '800', color: UI.muted },

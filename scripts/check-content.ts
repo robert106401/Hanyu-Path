@@ -137,7 +137,7 @@ for (const unit of COURSE) {
 const trackKnown = new Set<WordId>();
 for (const unit of TRACK_UNITS) {
   const before = failures;
-  if (!/^(life|work)-[a-z0-9-]+$/.test(unit.id)) fail(`${unit.id}: id must start with life- or work-`);
+  if (!/^(life|work|study)-[a-z0-9-]+$/.test(unit.id)) fail(`${unit.id}: id must start with life-, work- or study-`);
   if (!unit.goal) fail(`${unit.id}: a life or work unit needs a goal (what the learner can do afterwards)`);
   const taught = unit.lessons.flatMap((l) => l.teaches);
   const scene = taught.filter((id) => 'scene' in getWord(id));
