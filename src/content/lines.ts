@@ -8,6 +8,9 @@ import { LIFE_STAY_HOTEL } from './tracks/life-stay-hotel';
 import { LIFE_CARE_PHARMACY } from './tracks/life-care-pharmacy';
 import { LIFE_FRIENDS_ADD } from './tracks/life-friends-add';
 import { LIFE_SHOP_STORE } from './tracks/life-shop-store';
+import { LIFE_FRIENDS_VISIT } from './tracks/life-friends-visit';
+import { LIFE_FRIENDS_FESTIVAL } from './tracks/life-friends-festival';
+import { LIFE_FRIENDS_PHONE } from './tracks/life-friends-phone';
 import { LIFE_SHOP_SCAN } from './tracks/life-shop-scan';
 import { LIFE_SHOP_RETURN } from './tracks/life-shop-return';
 import { LIFE_SHOP_PARCEL } from './tracks/life-shop-parcel';
@@ -163,9 +166,9 @@ export const LIFE: Line = {
       icon: '☕',
       stops: [
         stop(LIFE_FRIENDS_ADD.id, LIFE_FRIENDS_ADD.title.en, LIFE_FRIENDS_ADD.title.id, 3, LIFE_FRIENDS_ADD),
-        stop('life-friends-visit', "Visit a friend's home", 'Bertamu ke rumah teman', 3),
-        stop('life-friends-festival', 'Festival greetings', 'Ucapan hari raya', 3),
-        stop('life-friends-phone', 'Lost your phone', 'Ponsel hilang', 3),
+        stop(LIFE_FRIENDS_VISIT.id, LIFE_FRIENDS_VISIT.title.en, LIFE_FRIENDS_VISIT.title.id, LIFE_FRIENDS_VISIT.level, LIFE_FRIENDS_VISIT),
+        stop(LIFE_FRIENDS_FESTIVAL.id, LIFE_FRIENDS_FESTIVAL.title.en, LIFE_FRIENDS_FESTIVAL.title.id, LIFE_FRIENDS_FESTIVAL.level, LIFE_FRIENDS_FESTIVAL),
+        stop(LIFE_FRIENDS_PHONE.id, LIFE_FRIENDS_PHONE.title.en, LIFE_FRIENDS_PHONE.title.id, LIFE_FRIENDS_PHONE.level, LIFE_FRIENDS_PHONE),
       ],
     },
   ],

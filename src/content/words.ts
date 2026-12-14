@@ -9,6 +9,7 @@ import { LIFE_WORDS } from './vocab/life';
 import { LIFE_EAT_WORDS } from './vocab/life-eat';
 import { LIFE_GO_WORDS } from './vocab/life-go';
 import { LIFE_SHOP_COMPOUNDS, LIFE_SHOP_WORDS } from './vocab/life-shop';
+import { LIFE_FRIENDS_WORDS } from './vocab/life-friends';
 import { WORK_WORDS } from './vocab/work';
 import { WORK_2F_WORDS } from './vocab/work-2f';
 import { WORK_3F_WORDS } from './vocab/work-3f';
@@ -186,6 +187,7 @@ export const WORDS = {
   ...LIFE_GO_WORDS,
   ...LIFE_SHOP_WORDS,
   ...LIFE_SHOP_COMPOUNDS,
+  ...LIFE_FRIENDS_WORDS,
   ...WORK_WORDS,
   ...WORK_2F_WORDS,
   ...WORK_3F_WORDS,
