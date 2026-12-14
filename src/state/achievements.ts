@@ -1,6 +1,7 @@
 import { COURSE } from '../content/course';
 import type { Gloss, HskLevel, Unit } from '../content/types';
 import { getWord } from '../content/words';
+import { levelPassed } from './course';
 import type { Progress } from './progress';
 
 /**
@@ -66,6 +67,14 @@ export const BADGES: readonly Badge[] = [
     title: { en: 'Trailblazer', id: 'Perintis' },
     detail: { en: 'Finish 15 units', id: 'Selesaikan 15 unit' },
     rule: count(unitsDone, 15),
+  },
+  {
+    id: 'leap',
+    glyph: '跃',
+    tone: BadgeTone.Gold,
+    title: { en: 'Leap ahead', id: 'Lompatan maju' },
+    detail: { en: 'Pass a placement or jump test', id: 'Lulus tes penempatan atau tes lompat' },
+    rule: count((p) => (p.skipped.length > 0 ? 1 : 0), 1),
   },
   {
     id: 'streak-3',
@@ -255,7 +264,8 @@ export function learnerLevel(xp: number): LearnerLevel {
  */
 export type Moment =
   | { kind: 'unit'; unit: Unit }
-  | { kind: 'hsk'; level: HskLevel }
+  /** byTest marks a level the learner tested out of rather than studied through. */
+  | { kind: 'hsk'; level: HskLevel; byTest: boolean }
   | { kind: 'levelUp'; level: number }
   | { kind: 'badges'; badges: readonly Badge[] }
   | { kind: 'streak'; days: number };
@@ -266,11 +276,13 @@ const HSK_LEVELS = [...new Set(COURSE.map((u) => u.level))];
 export function momentsBetween(before: Progress, after: Progress): Moment[] {
   const units = COURSE.filter((u) => unitComplete(after, u) && !unitComplete(before, u));
   const levels = HSK_LEVELS.filter((l) => levelComplete(after, l) && !levelComplete(before, l));
+  const testedOut = HSK_LEVELS.filter((l) => levelPassed(after, l) && !levelPassed(before, l) && !levelComplete(after, l));
   const level = learnerLevel(after.xp).level;
   const badges = after.feats.badges.filter((id) => !before.feats.badges.includes(id)).flatMap((id) => badgeById(id) ?? []);
   return [
     ...units.map((unit): Moment => ({ kind: 'unit', unit })),
-    ...levels.map((l): Moment => ({ kind: 'hsk', level: l })),
+    ...levels.map((l): Moment => ({ kind: 'hsk', level: l, byTest: false })),
+    ...testedOut.map((l): Moment => ({ kind: 'hsk', level: l, byTest: true })),
     ...(level > learnerLevel(before.xp).level ? [{ kind: 'levelUp', level } as const] : []),
     ...(badges.length > 0 ? [{ kind: 'badges', badges } as const] : []),
     ...(after.streak.lastDay !== before.streak.lastDay ? [{ kind: 'streak', days: after.streak.days } as const] : []),

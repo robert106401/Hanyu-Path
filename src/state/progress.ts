@@ -4,7 +4,7 @@ import { LineId } from '../content/lines';
 import { Locale, type Lesson } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { awardBadges, FIRST_SHARE } from './achievements';
-import { addWords, reviewWord, type Deck } from './srs';
+import { addKnownWords, addWords, reviewWord, type Deck } from './srs';
 
 /** Progress is everything the learner keeps between visits. */
 export type Progress = {
@@ -15,6 +15,14 @@ export type Progress = {
   goals: readonly LineId[];
   xp: number;
   completed: readonly string[];
+  /**
+   * skipped lists the HSK units the learner tested out of with a placement or jump test.
+   * They unlock what follows and count toward level progress, but are not "completed":
+   * they earn no XP or unit badges and stay open to study.
+   */
+  skipped: readonly string[];
+  /** placed is set once the learner has chosen where to start, so the welcome question is asked only once. */
+  placed: boolean;
   streak: { days: number; lastDay: string | null };
   /** mistakes is the mistake book: exercise key → how often it was missed and when last. */
   mistakes: Readonly<Record<string, MistakeEntry>>;
@@ -63,6 +71,8 @@ export type ProgressAction =
   | { type: 'mistakeRecorded'; key: string; today: string }
   | { type: 'localeChanged'; locale: Locale }
   | { type: 'lineChanged'; line: LineId }
+  | { type: 'startChosen' }
+  | { type: 'testPassed'; units: readonly string[]; known: readonly WordId[]; now: Date }
   | { type: 'goalsChosen'; goals: readonly LineId[]; line: LineId }
   | { type: 'shared' }
   | { type: 'examFinished'; paperId: string; attempt: ExamAttempt };
@@ -77,6 +87,8 @@ const INITIAL: Progress = {
   goals: [],
   xp: 0,
   completed: [],
+  skipped: [],
+  placed: false,
   streak: { days: 0, lastDay: null },
   mistakes: {},
   deck: {},
@@ -110,6 +122,15 @@ function applyAction(state: Progress, action: ProgressAction): Progress {
       return { ...state, locale: action.locale };
     case 'lineChanged':
       return { ...state, line: action.line };
+    case 'startChosen':
+      return { ...state, placed: true };
+    case 'testPassed':
+      return {
+        ...state,
+        placed: true,
+        skipped: [...new Set([...state.skipped, ...action.units])],
+        deck: addKnownWords(state.deck, action.known, action.now),
+      };
     case 'goalsChosen':
       return { ...state, goals: action.goals, line: action.line };
     case 'shared':
@@ -201,6 +222,9 @@ export function parseProgress(raw: string | null): Progress {
       goals: Array.isArray(data.goals) ? data.goals.filter(isLine) : [],
       xp: typeof data.xp === 'number' ? data.xp : 0,
       completed: Array.isArray(data.completed) ? data.completed.filter((c) => typeof c === 'string') : [],
+      skipped: Array.isArray(data.skipped) ? data.skipped.filter((c) => typeof c === 'string') : [],
+      // Learners from before placement existed have already chosen their start by studying.
+      placed: data.placed === true || (Array.isArray(data.completed) && data.completed.length > 0),
       streak: data.streak ?? INITIAL.streak,
       mistakes: data.mistakes && typeof data.mistakes === 'object' ? data.mistakes : {},
       deck: data.deck && typeof data.deck === 'object' ? data.deck : {},
@@ -238,8 +262,8 @@ export function saveProgress(p: Progress): void {
   AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(p)).catch(() => undefined);
 }
 
-/** freshProgress is a blank start that keeps the learner's interface language, used after signing out. */
-export const freshProgress = (locale: Locale): Progress => ({ ...INITIAL, locale });
+/** freshProgress is a blank start that keeps the learner's interface language, used after signing out; the welcome question is not asked again. */
+export const freshProgress = (locale: Locale): Progress => ({ ...INITIAL, locale, placed: true });
 
 const later = (a: string | null | undefined, b: string | null | undefined) => (a ?? '') >= (b ?? '');
 
@@ -294,6 +318,8 @@ export function mergeProgress(device: Progress, cloud: Progress): Progress {
     goals: device.goals.length > 0 ? device.goals : cloud.goals,
     xp: Math.max(device.xp, cloud.xp),
     completed: [...new Set([...cloud.completed, ...device.completed])],
+    skipped: [...new Set([...cloud.skipped, ...device.skipped])],
+    placed: device.placed || cloud.placed,
     streak,
     mistakes,
     deck,

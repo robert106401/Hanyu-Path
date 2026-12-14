@@ -130,7 +130,7 @@ if (scenario === 'landing') {
   const target = unit ? 'hsk1-u1-review' : lessons.hsk1Last;
   const completed = unit ? ['hsk1-u1-l1', 'hsk1-u1-l2', 'hsk1-u1-l3', 'hsk1-u1-l4'] : lessons.hsk1.filter((l) => l !== target);
   const progress = {
-    locale: process.env.LOCALE ?? 'en', line: 'hsk', goals: ['hsk'], xp: unit ? 40 : 1490, completed, streak: { days: 6, lastDay: day(1) }, mistakes: {}, deck: {}, exams: {},
+    locale: process.env.LOCALE ?? 'en', line: 'hsk', goals: ['hsk'], placed: true, skipped: [], xp: unit ? 40 : 1490, completed, streak: { days: 6, lastDay: day(1) }, mistakes: {}, deck: {}, exams: {},
     feats: { badges: unit ? [] : ['first-lesson', 'first-unit', 'units-5'], bestStreak: 6, perfect: 0, lessonMs: Object.fromEntries(completed.map((l) => [l, 150000])) },
   };
   await p.addInitScript((v) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('hanyu.progress.v1', v); sessionStorage.setItem('seeded', '1'); } }, JSON.stringify(progress));

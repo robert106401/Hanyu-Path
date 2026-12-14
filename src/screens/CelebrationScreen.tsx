@@ -59,7 +59,7 @@ function MomentView(props: { moment: Moment; progress: Progress; onShared: () =>
     case 'unit':
       return <UnitMoment unit={moment.unit} progress={progress} onShared={onShared} onContinue={onContinue} />;
     case 'hsk':
-      return <HskMoment level={moment.level} progress={progress} onShared={onShared} onContinue={onContinue} />;
+      return <HskMoment level={moment.level} byTest={moment.byTest} progress={progress} onShared={onShared} onContinue={onContinue} />;
     case 'levelUp':
       return <LevelUpMoment level={moment.level} locale={progress.locale} onContinue={onContinue} />;
     case 'badges':
@@ -184,7 +184,7 @@ function UnitMoment(props: { unit: Unit; progress: Progress; onShared: () => voi
   );
 }
 
-function HskMoment(props: { level: HskLevel; progress: Progress; onShared: () => void; onContinue: () => void }) {
+function HskMoment(props: { level: HskLevel; byTest: boolean; progress: Progress; onShared: () => void; onContinue: () => void }) {
   const { level, progress } = props;
   const { locale } = progress;
   const compact = useCompact();
@@ -225,9 +225,9 @@ function HskMoment(props: { level: HskLevel; progress: Progress; onShared: () =>
         </Animated.View>
       </Hero>
       <Animated.View entering={FadeInDown.delay(400)} style={styles.words}>
-        <Text style={[styles.title, styles.titleBig, { color: '#fff' }]}>{ct(locale, 'hskComplete', { n: level })}</Text>
+        <Text style={[styles.title, styles.titleBig, { color: '#fff' }]}>{ct(locale, props.byTest ? 'hskPassed' : 'hskComplete', { n: level })}</Text>
         <Text style={[styles.cheer, { color: COLORS.gold }]}>太好了！</Text>
-        <Text style={[styles.hint, { color: '#FFE3DC' }]}>{ct(locale, 'hskCompleteHint', { n: level })}</Text>
+        <Text style={[styles.hint, { color: '#FFE3DC' }]}>{ct(locale, props.byTest ? 'hskPassedHint' : 'hskCompleteHint', { n: level })}</Text>
       </Animated.View>
       <StatRow stats={stats} light />
       {opensNext && (

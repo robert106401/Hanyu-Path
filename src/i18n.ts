@@ -85,6 +85,7 @@ const STRINGS = {
   filterAll: { en: 'All', id: 'Semua' },
   filterLearned: { en: 'Learned', id: 'Dipelajari' },
   filterDue: { en: 'Due', id: 'Perlu diulang' },
+  filterToConfirm: { en: 'To confirm', id: 'Perlu dicek' },
   noWordsMatch: { en: 'No words match.', id: 'Tidak ada kata yang cocok.' },
   noWordsDue: { en: 'Nothing due here. Nice work!', id: 'Tidak ada yang perlu diulang di sini. Bagus!' },
   clearSearch: { en: 'Clear search', id: 'Hapus pencarian' },

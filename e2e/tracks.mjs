@@ -24,8 +24,9 @@ await sleep(1500);
 // A fresh start opens the first-run flow: pick the HSK goal and go straight to Learn.
 await p.evaluate(() => document.querySelector('[role=checkbox][aria-label="Pass HSK exams"]')?.click());
 await sleep(200);
-for (const label of ['Continue', 'Start learning']) {
-  await p.evaluate((label) => [...document.querySelectorAll('[role=button]')].find((e) => e.innerText.trim() === label)?.click(), label);
+// Goals, then the level step ("I'm brand new" starts at once), then the line map.
+for (const label of ['Continue', "I'm brand new", 'Start learning', 'Start learning']) {
+  await p.evaluate((label) => [...document.querySelectorAll('[role=button],[role=radio]')].find((e) => e.innerText.trim() === label || e.innerText.trim().startsWith(label + '\n'))?.click(), label);
   await sleep(400);
 }
 
