@@ -3,6 +3,9 @@ import { LIFE_EAT_MENU } from './tracks/life-eat-menu';
 import { LIFE_GO_METRO } from './tracks/life-go-metro';
 import { LIFE_STAY_HOTEL } from './tracks/life-stay-hotel';
 import { LIFE_CARE_PHARMACY } from './tracks/life-care-pharmacy';
+import { LIFE_CARE_DOCTOR } from './tracks/life-care-doctor';
+import { LIFE_CARE_ALLERGY } from './tracks/life-care-allergy';
+import { LIFE_CARE_LABEL } from './tracks/life-care-label';
 import { LIFE_FRIENDS_ADD } from './tracks/life-friends-add';
 import { LIFE_SHOP_SCAN } from './tracks/life-shop-scan';
 import { LIFE_EAT_HALAL } from './tracks/life-eat-halal';
@@ -144,9 +147,9 @@ export const LIFE: Line = {
       icon: '💊',
       stops: [
         stop(LIFE_CARE_PHARMACY.id, LIFE_CARE_PHARMACY.title.en, LIFE_CARE_PHARMACY.title.id, 3, LIFE_CARE_PHARMACY),
-        stop('life-care-doctor', 'See a doctor', 'Ke dokter', 3),
-        stop('life-care-allergy', 'Allergies and first aid', 'Alergi dan P3K', 3),
-        stop('life-care-label', 'Read a medicine box', 'Membaca kemasan obat', 4),
+        stop(LIFE_CARE_DOCTOR.id, LIFE_CARE_DOCTOR.title.en, LIFE_CARE_DOCTOR.title.id, LIFE_CARE_DOCTOR.level, LIFE_CARE_DOCTOR),
+        stop(LIFE_CARE_ALLERGY.id, LIFE_CARE_ALLERGY.title.en, LIFE_CARE_ALLERGY.title.id, LIFE_CARE_ALLERGY.level, LIFE_CARE_ALLERGY),
+        stop(LIFE_CARE_LABEL.id, LIFE_CARE_LABEL.title.en, LIFE_CARE_LABEL.title.id, LIFE_CARE_LABEL.level, LIFE_CARE_LABEL),
       ],
     },
     {

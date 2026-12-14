@@ -5,6 +5,7 @@ import { COLORS, FONT } from '../theme';
 import { HSK1_CORE_SCENES } from './scenes/hsk1-core';
 import { TRACK_SCENES } from './scenes/tracks';
 import { LIFE_SCENES } from './scenes/life';
+import { LIFE_CARE_SCENES } from './scenes/life-care';
 import { WORK_SCENES } from './scenes/work';
 import { WORK_2F_SCENES } from './scenes/work-2f';
 import { WORK_3F_SCENES } from './scenes/work-3f';
@@ -187,6 +188,7 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...HSK4_U32_SCENES,
   ...TRACK_SCENES,
   ...LIFE_SCENES,
+  ...LIFE_CARE_SCENES,
   ...WORK_SCENES,
   ...WORK_2F_SCENES,
   ...WORK_3F_SCENES,
