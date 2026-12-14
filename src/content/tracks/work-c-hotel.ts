@@ -33,10 +33,10 @@ const SIGHTS: Material = {
   kind: MaterialKind.Notice,
   title: say(['附近', '的', '景点'], 'Sights nearby', 'Tempat wisata terdekat'),
   rows: [
-    { words: say(['海神庙', '，', '看', '太阳', '下', '山'], 'Tanah Lot, watch the sunset', 'Tanah Lot, melihat matahari terbenam'), side: '20 km · 40 min' },
-    { words: say(['海', '边', '，', '可以', '游泳'], 'The beach, good for swimming', 'Pantai, bisa berenang'), side: '300 m' },
-    { words: say(['市场', '，', '买', '礼物'], 'The market, for gifts', 'Pasar, untuk oleh-oleh'), side: '2 km' },
-    { words: say(['进', '寺庙', '要', '穿', '纱笼'], 'Wear a sarong to enter a temple', 'Masuk pura wajib memakai sarung'), side: '!' },
+    { words: say(['海神庙', '看', '太阳', '下', '山'], 'Tanah Lot, watch the sunset', 'Tanah Lot, melihat matahari terbenam'), side: '20 km · 40 min' },
+    { words: say(['海', '边', '游泳'], 'The beach, for swimming', 'Pantai, bisa berenang'), side: '300 m' },
+    { words: say(['市场', '买', '礼物'], 'The market, for gifts', 'Pasar, untuk oleh-oleh'), side: '2 km' },
+    { words: say(['寺庙', '穿', '纱笼'], 'Wear a sarong in a temple', 'Masuk pura wajib memakai sarung'), side: '!' },
   ],
 };
 
@@ -168,7 +168,7 @@ export const WORK_C_HOTEL: Unit = {
         {
           kind: K.Spot,
           material: SIGHTS,
-          question: say(['客人', '想', '穿', '短裤', '去', '寺庙', '，', '看', '哪', '一', '行', '？'], 'A guest wants to visit a temple in shorts. Which line should you show her?', 'Tamu ingin ke pura memakai celana pendek. Tunjukkan baris mana?'),
+          question: say(['穿', '短裤', '去', '寺庙', '，', '看', '哪', '一', '行', '？'], 'Going to a temple in shorts: which line should you show?', 'Ke pura memakai celana pendek: tunjukkan baris mana?'),
           answer: 3,
         },
         {
