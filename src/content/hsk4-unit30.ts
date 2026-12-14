@@ -1,7 +1,36 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U30_TEXT is the short text of the unit's reading & writing lesson. */
+const U30_TEXT: Passage = {
+  title: { en: 'A new task', id: 'Tugas baru' },
+  lines: [
+    { sentence: say(['星期', '一', '上午', '，', '丽娜', '的', '组', '开', '了', '一', '个', '会', '，', '商量', '一', '项', '新', '任务', '。'], 'On Monday morning Rina\'s team held a meeting to talk over a new task.', 'Senin pagi tim Rina rapat untuk membahas tugas baru.') },
+    { sentence: say(['一', '位', '印度尼西亚', '的', '顾客', '要', '买', '很', '多', '东西', '，', '下', '个', '月', '就', '要', '。'], 'An Indonesian customer wants to buy a lot of goods and needs it next month.', 'Seorang pelanggan Indonesia ingin membeli banyak barang dan membutuhkannya bulan depan.') },
+    { sentence: say(['经理', '说', '，', '这', '项', '任务', '的', '重点', '是', '时间', '，', '关键', '是', '不', '能', '出', '错', '。'], 'The manager said the main point of this task is time, and the key is not to make mistakes.', 'Manajer bilang inti tugas ini adalah waktu, dan kuncinya tidak boleh ada kesalahan.') },
+    { sentence: say(['会', '上', '大家', '都', '提出', '了', '自己', '的', '建议', '。'], 'At the meeting everyone put forward their suggestions.', 'Dalam rapat semua orang menyampaikan usulan masing-masing.') },
+    { sentence: say(['丽娜', '提到', '，', '顾客', '对', '中国', '的', '情况', '不', '太', '了解', '，', '最好', '给', '他们', '写', '一', '份', '看', '得', '懂', '的', '说明', '。'], 'Rina mentioned that the customer doesn\'t know much about China, so it would be best to write them an explanation they can understand.', 'Rina menyebutkan pelanggan kurang memahami keadaan di Tiongkok, jadi sebaiknya dibuatkan penjelasan yang mudah mereka pahami.') },
+    { sentence: say(['经理', '很', '重视', '她', '的', '建议', '，', '决定', '这', '份', '说明', '由', '丽娜', '负责', '。'], 'The manager took her suggestion seriously and decided Rina would be in charge of the explanation.', 'Manajer sangat memperhatikan usulannya dan memutuskan penjelasan itu menjadi tanggung jawab Rina.') },
+    { sentence: say(['此外', '，', '小', '张', '负责', '跟', '工厂', '联系', '，', '另', '一', '位', '同事', '负责', '算', '费用', '。'], 'In addition, Xiao Zhang will deal with the factory, and another colleague will work out the costs.', 'Selain itu, Xiao Zhang menghubungi pabrik, dan rekan lain menghitung biaya.') },
+    { sentence: say(['在', '讨论', '的', '过程', '中', '，', '大家', '有', '不同', '的', '看法', '，', '但是', '最后', '都', '同意', '了', '。'], 'During the discussion people had different views, but in the end everyone agreed.', 'Selama diskusi ada pendapat yang berbeda, tapi akhirnya semua setuju.') },
+    { sentence: say(['会议', '结束', '的', '时候', '，', '经理', '做', '了', '总结', '。'], 'At the end of the meeting the manager summed up.', 'Di akhir rapat manajer membuat kesimpulan.') },
+    { sentence: say(['他', '说', '这', '项', '任务', '要', '大家', '共同', '完成', '，', '同时', '每', '个', '人', '也', '要', '做', '好', '自己', '的', '事', '。'], 'He said the task must be done together, and at the same time everyone must do their own part well.', 'Dia bilang tugas ini harus diselesaikan bersama, dan sekaligus setiap orang harus mengerjakan bagiannya dengan baik.') },
+  ],
+};
+
+/** U30_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U30_TALK: Passage = {
+  title: { en: 'Who took my file?', id: 'Siapa yang mengambil berkasku?' },
+  lines: [
+    { speaker: Character.Rina, sentence: say(['我', '的', '文件', '不见', '了', '，', '是', '不', '是', '叫', '谁', '拿', '走', '了', '？'], 'My file is gone. Did someone take it?', 'Berkasku hilang. Apa diambil orang?') },
+    { speaker: Character.Colleague, sentence: say(['别', '着急', '，', '是', '什么', '文件', '？'], 'Don\'t worry. What file?', 'Jangan panik. Berkas apa?') },
+    { speaker: Character.Rina, sentence: say(['是', '给', '顾客', '的', '说明', '，', '明天', '就', '要', '发', '给', '他们', '。'], 'The explanation for the customer. It has to go out tomorrow.', 'Penjelasan untuk pelanggan. Besok harus dikirim.') },
+    { speaker: Character.Colleague, sentence: say(['我', '刚才', '看见', '经理', '拿', '着', '一', '份', '文件', '，', '说', '不', '定', '就是', '你', '的', '。'], 'I just saw the manager holding a file. It might be yours.', 'Tadi aku lihat manajer memegang berkas. Siapa tahu itu punyamu.') },
+    { speaker: Character.Rina, sentence: say(['对', '，', '我', '早上', '请', '经理', '看', '一下', '，', '我', '自己', '却', '忘', '了', '。'], 'Right, I asked him to look at it this morning and then forgot myself.', 'Benar, tadi pagi aku minta manajer memeriksanya, tapi aku sendiri lupa.') },
+    { speaker: Character.Colleague, sentence: say(['那', '你', '快', '去', '问', '问', '他', '吧', '。'], 'Then go and ask him quickly.', 'Kalau begitu cepat tanya dia.') },
+  ],
+};
 /**
  * HSK4_UNIT30 is Rina's first team meeting at Haitian: the team talks over a
  * new task for an Indonesian customer, decides who does what and sums up.
@@ -479,6 +508,45 @@ export const HSK4_UNIT30: Unit = {
         },
         { kind: K.Write, word: '重点', char: '重' },
         { kind: K.Match, words: ['重点', '建议', '同时', '另外', '由'] },
+      ],
+    },
+    {
+      id: 'hsk4-u30-text',
+      title: { en: 'Reading & writing: the team meeting', id: 'Membaca & menulis: rapat tim' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U30_TEXT },
+        { kind: K.ReadPassage, passage: U30_TEXT, question: { prompt: say(['这', '项', '任务', '的', '重点', '是', '什么', '？'], 'What is the main point of this task?', 'Apa inti tugas ini?'), options: [say(['费用'], 'The cost', 'Biaya'),
+          say(['时间'], 'Time', 'Waktu'),
+          say(['工厂'], 'The factory', 'Pabrik'),
+          say(['翻译'], 'Translation', 'Terjemahan')], answer: 1 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U30_TEXT, question: { prompt: say(['丽娜', '提出', '了', '什么', '建议', '？'], 'What did Rina suggest?', 'Apa usulan Rina?'), options: [say(['让', '顾客', '来', '中国'], 'Invite the customer to China', 'Mengundang pelanggan ke Tiongkok'),
+          say(['下', '个', '月', '再', '开会'], 'Meet again next month', 'Rapat lagi bulan depan'),
+          say(['给', '顾客', '写', '一', '份', '看', '得', '懂', '的', '说明'], 'Write the customer an explanation they can understand', 'Membuat penjelasan yang mudah dipahami pelanggan'),
+          say(['换', '一', '个', '工厂'], 'Use another factory', 'Ganti pabrik')], answer: 2 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U30_TEXT, question: { prompt: say(['会议', '结束', '的', '时候', '，', '经理', '做', '了', '什么', '？'], 'What did the manager do at the end?', 'Apa yang dilakukan manajer di akhir rapat?'), options: [say(['给', '顾客', '打电话'], 'Phoned the customer', 'Menelepon pelanggan'),
+          say(['去', '了', '工厂'], 'Went to the factory', 'Pergi ke pabrik'),
+          say(['拒绝', '了', '丽娜', '的', '建议'], 'Rejected Rina\'s suggestion', 'Menolak usulan Rina'),
+          say(['做', '了', '总结'], 'Summed up', 'Membuat kesimpulan')], answer: 3 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U30_TALK, question: { prompt: say(['丽娜', '在', '找', '什么', '？'], 'What is Rina looking for?', 'Apa yang dicari Rina?'), options: [say(['给', '顾客', '的', '说明'], 'The explanation for the customer', 'Penjelasan untuk pelanggan'),
+          say(['她', '的', '手机'], 'Her phone', 'Ponselnya'),
+          say(['经理', '的', '电话'], 'The manager\'s number', 'Nomor manajer'),
+          say(['工厂', '的', '地址'], 'The factory\'s address', 'Alamat pabrik')], answer: 0 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U30_TALK, question: { prompt: say(['文件', '最后', '可能', '在', '哪儿', '？'], 'Where is the file probably?', 'Di mana kemungkinan berkasnya?'), options: [say(['在', '同事', '那儿'], 'With the colleague', 'Di rekan kerja'),
+          say(['在', '丽娜', '家'], 'At Rina\'s home', 'Di rumah Rina'),
+          say(['在', '经理', '那儿'], 'With the manager', 'Di manajer'),
+          say(['在', '顾客', '那儿'], 'With the customer', 'Di pelanggan')], answer: 2 }, part: { index: 2, of: 2 } },
+        { kind: K.Order, items: [say(['丽娜', '的', '组', '开会', '商量', '一', '项', '新', '任务', '。'], 'Rina\'s team met to talk over a new task.', 'Tim Rina rapat membahas tugas baru.'),
+          say(['经理', '说', '了', '这', '项', '任务', '的', '重点', '。'], 'The manager explained the main point.', 'Manajer menjelaskan intinya.'),
+          say(['大家', '都', '提出', '了', '自己', '的', '建议', '。'], 'Everyone made suggestions.', 'Semua orang menyampaikan usulan.'),
+          say(['经理', '决定', '每', '个', '人', '负责', '什么', '。'], 'The manager decided who does what.', 'Manajer menentukan siapa mengerjakan apa.'),
+          say(['最后', '经理', '做', '了', '总结', '。'], 'Finally the manager summed up.', 'Terakhir manajer membuat kesimpulan.')], hint: { en: 'Put the meeting in order.', id: 'Urutkan rapat ini.' } },
+        { kind: K.Compose, word: '建议', model: say(['我', '建议', '我们', '先', '商量', '一下', '，', '再', '决定', '。'], 'I suggest we talk it over first and then decide.', 'Aku usul kita bahas dulu, baru memutuskan.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Write about a time you planned something with others (a trip, a party, a class project): what did people suggest, who did what, and how did it go? Write at least 80 characters.', id: 'Tulis tentang saat kamu merencanakan sesuatu bersama orang lain (perjalanan, pesta, tugas kelas): apa usulan mereka, siapa mengerjakan apa, dan bagaimana hasilnya? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['建议', '重点', '总结'], checklist: [{ en: 'I said what we planned.', id: 'Aku menyebutkan apa yang kami rencanakan.' }, { en: 'I said who suggested what (提出……的建议).', id: 'Aku menyebutkan siapa mengusulkan apa (提出……的建议).' }, { en: 'I summed up how it went.', id: 'Aku menyimpulkan hasilnya.' }], model: [say(['上', '个', '月', '，', '我们', '班', '要', '给', '王', '老师', '过', '生日', '，', '大家', '一起', '商量', '怎么办', '。'], 'Last month our class wanted to celebrate Teacher Wang\'s birthday, and we discussed how to do it together.', 'Bulan lalu kelas kami ingin merayakan ulang tahun Bu Wang, dan kami membahas caranya bersama.'),
+          say(['李明', '提出', '的', '建议', '是', '买', '一', '个', '大', '蛋糕', '，', '我', '建议', '大家', '给', '老师', '写', '一', '张', '卡', '。'], 'Li Ming suggested buying a big cake, and I suggested we all write the teacher a card.', 'Li Ming mengusulkan membeli kue besar, dan aku mengusulkan semua menulis kartu untuk guru.'),
+          say(['我们', '觉得', '重点', '不', '是', '礼物', '，', '而', '是', '让', '老师', '高兴', '。'], 'We felt the point wasn\'t the present but making the teacher happy.', 'Kami merasa intinya bukan hadiah, tapi membuat guru senang.'),
+          say(['最后', '蛋糕', '由', '李明', '去', '买', '，', '卡', '片', '由', '我', '负责', '。'], 'In the end Li Ming bought the cake and I was in charge of the card.', 'Akhirnya Li Ming membeli kue dan aku bertanggung jawab atas kartunya.'),
+          say(['总结', '一下', '，', '这', '次', '活动', '很', '成功', '，', '王', '老师', '非常', '高兴', '。'], 'To sum up, it was a success, and Teacher Wang was very happy.', 'Kesimpulannya, acara itu sukses, dan Bu Wang sangat senang.')] },
       ],
     },
     {
