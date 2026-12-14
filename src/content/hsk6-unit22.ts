@@ -1,11 +1,1615 @@
-import type { Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
-/** HSK6_UNIT22 is a placeholder until the unit draft is built. */
+const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** BRIDGE is Rina's explanatory piece about a new sea bridge, the unit's main reading text. */
+const BRIDGE: Passage = {
+  title: { en: 'A bridge across the sea', id: 'Jembatan di atas laut' },
+  lines: [
+    {
+      sentence: say(
+        [
+          '以前',
+          '，',
+          '从',
+          '这',
+          '座',
+          '海',
+          '边',
+          '城市',
+          '到',
+          '对面',
+          '的',
+          '岛',
+          '上',
+          '，',
+          '只能',
+          '坐',
+          '船',
+          '，',
+          '要',
+          '走',
+          '两',
+          '个',
+          '多',
+          '小时',
+          '。',
+        ],
+        'In the past, the only way from this seaside city to the island opposite was by boat, which took over two hours.',
+        'Dulu, dari kota pesisir ini ke pulau di seberang hanya bisa naik kapal, dan butuh lebih dari dua jam.',
+      ),
+    },
+    {
+      sentence: say(
+        ['遇到', '大', '风', '天气', '，', '船只', '不', '能', '出', '海', '，', '交通', '就', '会', '中断', '。'],
+        "In strong winds, ships couldn't go out to sea, and travel was cut off.",
+        'Saat angin kencang, kapal tidak bisa melaut, dan perjalanan pun terputus.',
+      ),
+    },
+    {
+      sentence: say(
+        ['十', '年', '前', '，', '城市', '开始', '规划', '一', '座', '连', '接', '两', '岸', '的', '大', '桥', '。'],
+        'Ten years ago the city began planning a bridge to link the two shores.',
+        'Sepuluh tahun lalu, kota ini mulai merencanakan jembatan yang menghubungkan kedua tepi.',
+      ),
+    },
+    {
+      sentence: say(
+        [
+          '这个',
+          '工地',
+          '非常',
+          '庞大',
+          '，',
+          '最',
+          '多',
+          '的',
+          '时候',
+          '有',
+          '一',
+          '万',
+          '多',
+          '名',
+          '工人',
+          '同时',
+          '在',
+          '海',
+          '上',
+          '工作',
+          '。',
+        ],
+        'The construction site was huge; at its peak, over ten thousand workers were working on the sea at once.',
+        'Lokasi proyeknya sangat besar; pada puncaknya lebih dari sepuluh ribu pekerja bekerja di laut sekaligus.',
+      ),
+    },
+    {
+      sentence: say(
+        [
+          '海',
+          '底下',
+          '有',
+          '几',
+          '百',
+          '个',
+          '很',
+          '大',
+          '的',
+          '水泥',
+          '块',
+          '，',
+          '它们',
+          '支撑',
+          '着',
+          '整',
+          '座',
+          '桥',
+          '。',
+        ],
+        'Hundreds of huge cement blocks under the seabed hold up the whole bridge.',
+        'Ratusan balok semen besar di dasar laut menopang seluruh jembatan.',
+      ),
+    },
+    {
+      sentence: say(
+        [
+          '桥',
+          '的',
+          '每',
+          '一',
+          '部分',
+          '先',
+          '在',
+          '岸',
+          '上',
+          '做',
+          '好',
+          '，',
+          '再',
+          '用',
+          '大',
+          '船',
+          '送',
+          '到',
+          '海',
+          '上',
+          '，',
+          '一',
+          '块',
+          '一',
+          '块',
+          '吊',
+          '上去',
+          '。',
+        ],
+        'Each section of the bridge was made on shore, carried out to sea by big ships and lifted into place piece by piece.',
+        'Setiap bagian jembatan dibuat dulu di darat, lalu dibawa ke laut dengan kapal besar dan diangkat satu per satu.',
+      ),
+    },
+    {
+      sentence: say(
+        [
+          '桥',
+          '上',
+          '不但',
+          '有',
+          '汽车',
+          '走',
+          '的',
+          '路面',
+          '，',
+          '中间',
+          '还',
+          '有',
+          '一',
+          '条',
+          '高铁',
+          '轨道',
+          '。',
+        ],
+        'The bridge carries not only a road for cars but also a high-speed rail track down the middle.',
+        'Di atas jembatan tidak hanya ada jalan untuk mobil, tetapi juga rel kereta cepat di tengahnya.',
+      ),
+    },
+    {
+      sentence: say(
+        [
+          '桥',
+          '两',
+          '头',
+          '跟',
+          '城市',
+          '的',
+          '地铁',
+          '线',
+          '和',
+          '机场',
+          '相连',
+          '，',
+          '乘客',
+          '下',
+          '了',
+          '车',
+          '就',
+          '能',
+          '换乘',
+          '。',
+        ],
+        "Both ends connect to the city's subway lines and the airport, so passengers can change as soon as they get off.",
+        'Kedua ujungnya terhubung dengan jalur kereta bawah tanah dan bandara, jadi penumpang bisa langsung berganti kendaraan.',
+      ),
+    },
+    {
+      sentence: say(
+        ['去年', '，', '这', '座', '崭新', '的', '大', '桥', '正式', '通', '车', '了', '。'],
+        'Last year the brand-new bridge officially opened to traffic.',
+        'Tahun lalu jembatan baru gres ini resmi dibuka untuk lalu lintas.',
+      ),
+    },
+    {
+      sentence: say(
+        [
+          '现在',
+          '，',
+          '高铁',
+          '的',
+          '时速',
+          '超过',
+          '三',
+          '百',
+          '公里',
+          '，',
+          '到',
+          '对面',
+          '只要',
+          '二',
+          '十',
+          '分钟',
+          '。',
+        ],
+        'Now the train runs at over three hundred kilometres an hour and reaches the other side in twenty minutes.',
+        'Sekarang kecepatan kereta lebih dari tiga ratus kilometer per jam, dan ke seberang hanya dua puluh menit.',
+      ),
+    },
+    {
+      sentence: say(
+        ['桥', '上', '还', '配备', '了', '一流', '的', '照明', '，', '晚上', '也', '能', '安全', '运行', '。'],
+        'The bridge is also equipped with first-class lighting, so it runs safely at night too.',
+        'Jembatan juga dilengkapi penerangan kelas satu, jadi tetap beroperasi dengan aman di malam hari.',
+      ),
+    },
+    {
+      sentence: say(
+        ['一', '座', '桥', '，', '把', '两', '座', '城市', '的', '生活', '连', '在', '了', '一起', '。'],
+        'One bridge has joined the lives of two cities together.',
+        'Satu jembatan telah menyatukan kehidupan dua kota.',
+      ),
+    },
+  ],
+};
+
+/** RIDE is Rina and Li Ming riding the new line, the unit's listening dialogue. */
+const RIDE: Passage = {
+  title: { en: 'On the new line', id: 'Di jalur baru' },
+  lines: [
+    {
+      speaker: Character.Li,
+      sentence: say(
+        ['你', '看', '，', '窗', '外', '就是', '大', '海', '，', '我们', '已经', '在', '桥', '上', '了', '。'],
+        "Look, that's the sea outside the window. We're already on the bridge.",
+        'Lihat, di luar jendela itu laut. Kita sudah di atas jembatan.',
+      ),
+    },
+    {
+      speaker: Character.Rina,
+      sentence: say(
+        ['真', '快', '啊', '！', '上面', '写', '着', '现在', '的', '时速', '是', '三', '百', '二', '十', '公里', '。'],
+        "So fast! It says up there we're doing three hundred and twenty kilometres an hour.",
+        'Cepat sekali! Di atas tertulis kecepatannya sekarang tiga ratus dua puluh kilometer per jam.',
+      ),
+    },
+    {
+      speaker: Character.Li,
+      sentence: say(
+        [
+          '以前',
+          '我',
+          '回',
+          '老家',
+          '，',
+          '要',
+          '先',
+          '坐',
+          '船',
+          '，',
+          '再',
+          '坐',
+          '汽车',
+          '，',
+          '常常',
+          '要',
+          '花',
+          '大',
+          '半天',
+          '。',
+        ],
+        'When I used to go home, I had to take a boat and then a bus. It often took most of the day.',
+        'Dulu kalau pulang kampung, aku harus naik kapal dulu, lalu naik bus. Sering makan waktu hampir seharian.',
+      ),
+    },
+    { speaker: Character.Rina, sentence: say(['现在', '呢', '？'], 'And now?', 'Sekarang?') },
+    {
+      speaker: Character.Li,
+      sentence: say(
+        [
+          '现在',
+          '一',
+          '个',
+          '小时',
+          '就',
+          '到',
+          '了',
+          '，',
+          '而且',
+          '下',
+          '了',
+          '高铁',
+          '就',
+          '能',
+          '换',
+          '地铁',
+          '。',
+        ],
+        'Now it takes an hour, and you can change to the subway as soon as you get off the train.',
+        'Sekarang satu jam sudah sampai, dan turun dari kereta cepat bisa langsung naik kereta bawah tanah.',
+      ),
+    },
+    {
+      speaker: Character.Rina,
+      sentence: say(
+        ['听说', '这', '条', '线', '以后', '还', '要', '跟', '机场', '对接', '。'],
+        'I heard this line will link up with the airport later.',
+        'Kudengar jalur ini nantinya juga akan tersambung dengan bandara.',
+      ),
+    },
+    {
+      speaker: Character.Li,
+      sentence: say(
+        ['对', '，', '机场', '那', '一', '段', '还', '在', '改造', '，', '明年', '就', '能', '通', '了', '。'],
+        "Yes, the airport section is still being rebuilt. It'll open next year.",
+        'Ya, bagian bandara masih direnovasi. Tahun depan sudah bisa dilewati.',
+      ),
+    },
+    {
+      speaker: Character.Rina,
+      sentence: say(
+        ['这么', '宏大', '的', '工作', '，', '真', '不', '容易', '。'],
+        "Such a grand undertaking. It can't have been easy.",
+        'Pekerjaan semegah ini, pasti tidak mudah.',
+      ),
+    },
+    {
+      speaker: Character.Li,
+      sentence: say(
+        ['是', '啊', '，', '我', '爸爸', '说', '，', '以前', '他们', '想', '也', '不', '敢', '想', '。'],
+        "True. My dad says in the old days they wouldn't even have dared dream of it.",
+        'Benar. Kata ayahku, dulu mereka bahkan tidak berani membayangkannya.',
+      ),
+    },
+  ],
+};
+
+/** STATION is the short story learners retell aloud. */
+const STATION: Passage = {
+  title: { en: 'The new stadium', id: 'Stadion baru' },
+  lines: [
+    {
+      sentence: say(
+        ['城市', '东', '边', '原来', '有', '一', '片', '旧', '工厂', '。'],
+        'There used to be some old factories on the east side of the city.',
+        'Dulu di sisi timur kota ada sekumpulan pabrik tua.',
+      ),
+    },
+    {
+      sentence: say(
+        ['前年', '，', '旧', '工厂', '被', '拆除', '了', '，', '那里', '成为', '了', '一', '块', '空地', '。'],
+        'Two years ago the factories were demolished, and the place became an empty lot.',
+        'Dua tahun lalu pabrik-pabrik itu dibongkar, dan tempat itu menjadi lahan kosong.',
+      ),
+    },
+    {
+      sentence: say(
+        ['城市', '规划', '在', '这里', '打造', '一', '个', '体育', '场馆', '。'],
+        'The city planned to build a sports stadium there.',
+        'Kota merencanakan membangun stadion olahraga di sana.',
+      ),
+    },
+    {
+      sentence: say(
+        [
+          '工地',
+          '上',
+          '每',
+          '天',
+          '都',
+          '很',
+          '繁忙',
+          '，',
+          '工人',
+          '们',
+          '用',
+          '水泥',
+          '和',
+          '木材',
+          '一',
+          '点',
+          '一',
+          '点',
+          '地',
+          '修',
+          '。',
+        ],
+        'The site was busy every day, and the workers built it bit by bit with cement and timber.',
+        'Lokasi proyek sibuk setiap hari, dan para pekerja membangunnya sedikit demi sedikit dengan semen dan kayu.',
+      ),
+    },
+    {
+      sentence: say(
+        ['今年', '夏天', '，', '崭新', '的', '场馆', '终于', '打开', '了', '大', '门', '。'],
+        'This summer the brand-new stadium finally opened its doors.',
+        'Musim panas ini stadion baru gres itu akhirnya membuka pintunya.',
+      ),
+    },
+  ],
+};
+
+/**
+ * HSK6_UNIT22 is unit 22 of HSK 6: Rina writes an explanatory piece for her column about a
+ * new bridge across the sea and the high-speed rail line that runs over it, and rides the line
+ * with Li Ming. Uses 2025 levels 1–5 plus HSK 6 units 12–22 words only (units 1–11 words
+ * are not yet in the word list). The syllabus gives this unit no grammar point. All text is original.
+ */
 export const HSK6_UNIT22: Unit = {
   id: 'hsk6-u22',
   level: 6,
-  title: { en: 'Unit 22', id: 'Unit 22' },
-  scene: { en: '', id: '' },
-  emblem: '经济',
-  lessons: [],
+  title: { en: 'Big builds', id: 'Proyek besar' },
+  scene: {
+    en: 'Rina writes about a new sea bridge and rail line that link two cities',
+    id: 'Rina menulis tentang jembatan laut dan jalur kereta baru yang menghubungkan dua kota',
+  },
+  emblem: '桥梁',
+  lessons: [
+    {
+      id: 'hsk6-u22-l1',
+      title: { en: 'Planning a big build', id: 'Merencanakan proyek besar' },
+      teaches: ['规划', '工地', '场地', '空地', '拆除', '改造', '打造', '搭', '吊', '建筑物'],
+      exercises: [
+        {
+          kind: K.NewWord,
+          word: '规划',
+          example: say(
+            ['城市', '要', '先', '做', '好', '规划', '，', '再', '开始', '修', '路', '。'],
+            'A city should plan first and then start building roads.',
+            'Kota harus membuat rencana dulu, baru mulai membangun jalan.',
+          ),
+          collocations: [say(['城市', '规划'], 'city planning', 'perencanaan kota')],
+        },
+        {
+          kind: K.NewWord,
+          word: '工地',
+          example: say(
+            ['工地', '上', '很', '危险', '，', '不', '能', '随便', '进去', '。'],
+            "Construction sites are dangerous; you can't just walk in.",
+            'Lokasi proyek berbahaya; tidak boleh sembarangan masuk.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '场地',
+          example: say(
+            ['我们', '需要', '一', '个', '比较', '大', '的', '场地', '。'],
+            'We need a fairly large site.',
+            'Kami butuh lokasi yang cukup luas.',
+          ),
+        },
+        { kind: K.ChooseMeaning, word: '场地', options: ['场地', '工地', '空地'] },
+        {
+          kind: K.NewWord,
+          word: '空地',
+          example: say(
+            ['楼', '后面', '有', '一', '块', '空地', '，', '孩子', '们', '常', '在', '那里', '玩', '。'],
+            "Behind the building there's an empty lot where the children often play.",
+            'Di belakang gedung ada lahan kosong tempat anak-anak sering bermain.',
+          ),
+        },
+        { kind: K.Listen, word: '空地', options: ['空地', '工地', '场地'] },
+        {
+          kind: K.NewWord,
+          word: '拆除',
+          example: say(
+            ['这些', '旧', '房子', '明年', '就', '要', '拆除', '了', '。'],
+            'These old houses will be demolished next year.',
+            'Rumah-rumah tua ini akan dibongkar tahun depan.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '改造',
+          example: say(
+            ['这个', '老', '车站', '正在', '改造', '。'],
+            'This old station is being renovated.',
+            'Stasiun tua ini sedang direnovasi.',
+          ),
+          collocations: [say(['改造', '车站'], 'renovate a station', 'merenovasi stasiun')],
+        },
+        {
+          kind: K.NewWord,
+          word: '打造',
+          example: say(
+            ['他们', '想', '把', '这里', '打造', '成', '一', '个', '新', '的', '城市', '中', '心', '。'],
+            'They want to turn this place into a new city centre.',
+            'Mereka ingin menjadikan tempat ini pusat kota yang baru.',
+          ),
+        },
+        { kind: K.Listen, word: '打造', options: ['打造', '打扫', '打算'] },
+        {
+          kind: K.NewWord,
+          word: '搭',
+          example: say(
+            ['工人', '们', '在', '空地', '上', '搭', '了', '几', '间', '小', '房子', '。'],
+            'The workers put up a few small huts on the empty lot.',
+            'Para pekerja mendirikan beberapa pondok kecil di lahan kosong.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '吊',
+          example: say(
+            ['工人', '们', '把', '很', '重', '的', '东西', '吊', '到', '了', '楼', '上', '。'],
+            'The workers lifted the heavy things up the building.',
+            'Para pekerja mengangkat barang-barang berat ke atas gedung.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '建筑物',
+          example: say(
+            ['这', '是', '城', '里', '最', '高', '的', '建筑物', '。'],
+            'This is the tallest building in town.',
+            'Ini bangunan tertinggi di kota.',
+          ),
+        },
+        { kind: K.ChooseMeaning, word: '建筑物', options: ['建筑物', '场地', '规划'] },
+        {
+          kind: K.Collocate,
+          pairs: [
+            ['城市', '规划'],
+            ['改造', '车站'],
+            ['拆除', '房子'],
+            ['工地', '安全'],
+          ],
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['这些', '旧', '房子', '要', '拆除', '了', '。'],
+            'These old houses are going to be demolished.',
+            'Rumah-rumah tua ini akan dibongkar.',
+          ),
+          distractors: ['打造', '空地'],
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['他们', '正在', '改造', '这个', '老', '车站', '。'],
+            'They are renovating this old station.',
+            'Mereka sedang merenovasi stasiun tua ini.',
+          ),
+          distractors: ['规划', '吊'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Friend,
+          prompt: say(
+            ['楼', '旁边', '那', '块', '空地', '要', '做', '什么', '？'],
+            "What's the empty lot next to the building going to be used for?",
+            'Lahan kosong di samping gedung itu mau dibuat apa?',
+          ),
+          options: [
+            say(
+              ['我', '昨天', '买', '了', '一', '件', '衣服', '。'],
+              'I bought some clothes yesterday.',
+              'Kemarin aku membeli baju.',
+            ),
+            say(
+              ['听说', '要', '打造', '一', '个', '小', '公园', '。'],
+              "I hear they're going to make a small park.",
+              'Kudengar akan dibuat taman kecil.',
+            ),
+            say(['他', '是', '我', '的', '老师', '。'], 'He is my teacher.', 'Dia guruku.'),
+          ],
+          answer: 1,
+        },
+        { kind: K.Match, words: ['工地', '拆除', '搭', '吊'] },
+      ],
+    },
+    {
+      id: 'hsk6-u22-l2',
+      title: { en: 'Materials and structures', id: 'Bahan dan struktur' },
+      teaches: ['水泥', '木材', '桥梁', '支撑', '庞大', '宏大', '崭新', '一流', '配备', '配套'],
+      exercises: [
+        {
+          kind: K.NewWord,
+          word: '水泥',
+          example: say(
+            ['这', '条', '路', '是', '用', '水泥', '修', '的', '。'],
+            'This road is made of cement.',
+            'Jalan ini dibuat dari semen.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '木材',
+          example: say(
+            ['很', '多', '老', '房子', '是', '用', '木材', '做', '的', '。'],
+            'Many old houses are built of timber.',
+            'Banyak rumah tua dibangun dari kayu.',
+          ),
+        },
+        { kind: K.ChooseMeaning, word: '木材', options: ['木材', '水泥', '建筑物'] },
+        {
+          kind: K.NewWord,
+          word: '桥梁',
+          example: say(
+            ['这', '座', '城市', '有', '很', '多', '河', '，', '所以', '桥梁', '也', '很', '多', '。'],
+            'This city has many rivers, so it has many bridges too.',
+            'Kota ini punya banyak sungai, jadi jembatannya juga banyak.',
+          ),
+        },
+        { kind: K.Listen, word: '桥梁', options: ['桥梁', '漂亮', '商量'] },
+        {
+          kind: K.NewWord,
+          word: '支撑',
+          example: say(
+            ['下面', '的', '几', '个', '水泥', '块', '支撑', '着', '整', '座', '楼', '。'],
+            'A few cement blocks underneath hold up the whole building.',
+            'Beberapa balok semen di bawahnya menopang seluruh gedung.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '庞大',
+          example: say(
+            ['这', '家', '公司', '非常', '庞大', '，', '有', '十', '万', '名', '职员', '。'],
+            'This company is huge, with a hundred thousand staff.',
+            'Perusahaan ini sangat besar, dengan seratus ribu pegawai.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '宏大',
+          example: say(
+            ['他们', '有', '一', '个', '宏大', '的', '计划', '。'],
+            'They have a grand plan.',
+            'Mereka punya rencana yang megah.',
+          ),
+        },
+        {
+          kind: K.Contrast,
+          words: ['庞大', '宏大'] as const,
+          note: {
+            en: '庞大 describes size or number: something huge, often with a feeling of being heavy or hard to manage, as in 庞大的公司. 宏大 describes plans, ideas or scenes that are grand and inspiring, as in 宏大的计划.',
+            id: '庞大 menggambarkan ukuran atau jumlah: sesuatu yang sangat besar, sering terasa berat atau sulit diatur, seperti 庞大的公司. 宏大 menggambarkan rencana, gagasan, atau pemandangan yang megah dan mengesankan, seperti 宏大的计划.',
+          },
+          sentence: say(
+            ['这', '是', '一', '个', '宏大', '的', '城市', '计划', '。'],
+            'This is a grand plan for the city.',
+            'Ini rencana kota yang megah.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '崭新',
+          example: say(
+            ['他们', '搬', '进', '了', '一', '座', '崭新', '的', '大', '楼', '。'],
+            'They moved into a brand-new building.',
+            'Mereka pindah ke gedung baru gres.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '一流',
+          example: say(
+            ['这', '家', '医院', '有', '一流', '的', '医生', '。'],
+            'This hospital has first-class doctors.',
+            'Rumah sakit ini punya dokter kelas satu.',
+          ),
+        },
+        { kind: K.Listen, word: '一流', options: ['一流', '一律', '一起'] },
+        {
+          kind: K.NewWord,
+          word: '配备',
+          example: say(
+            ['每', '辆', '车', '上', '都', '配备', '了', '电脑', '。'],
+            'Every vehicle is equipped with a computer.',
+            'Setiap kendaraan dilengkapi komputer.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '配套',
+          example: say(
+            ['新', '小区', '的', '配套', '很', '好', '，', '有', '学校', '，', '也', '有', '医院', '。'],
+            'The new estate has good facilities, with a school and a hospital.',
+            'Kompleks baru itu fasilitas pendukungnya bagus, ada sekolah dan rumah sakit.',
+          ),
+          collocations: [say(['配套', '服务'], 'supporting services', 'layanan pendukung')],
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['这', '座', '桥', '是', '用', '水泥', '修', '的', '。'],
+            'This bridge was built with cement.',
+            'Jembatan ini dibangun dengan semen.',
+          ),
+          distractors: ['木材', '支撑'],
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['新', '医院', '配备', '了', '一流', '的', '医生', '。'],
+            'The new hospital is staffed with first-class doctors.',
+            'Rumah sakit baru dilengkapi dokter-dokter kelas satu.',
+          ),
+          distractors: ['崭新', '宏大'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Colleague,
+          prompt: say(
+            ['新', '办公', '楼', '怎么样', '？'],
+            "How's the new office building?",
+            'Bagaimana gedung kantor yang baru?',
+          ),
+          options: [
+            say(
+              ['崭新', '的', '，', '配套', '也', '很', '好', '。'],
+              "It's brand-new, and the facilities are good too.",
+              'Baru gres, fasilitasnya juga bagus.',
+            ),
+            say(
+              ['我', '不', '认识', '他', '的', '妹妹', '。'],
+              "I don't know his younger sister.",
+              'Aku tidak kenal adik perempuannya.',
+            ),
+            say(['今天', '是', '星期', '三', '。'], 'Today is Wednesday.', 'Hari ini hari Rabu.'),
+          ],
+          answer: 0,
+        },
+        { kind: K.Match, words: ['水泥', '桥梁', '崭新', '一流'] },
+      ],
+    },
+    {
+      id: 'hsk6-u22-l3',
+      title: { en: 'Getting around', id: 'Bepergian' },
+      teaches: ['轨道', '线', '时速', '运行', '航空', '繁忙', '畅通', '中断', '封闭', '通道'],
+      exercises: [
+        {
+          kind: K.NewWord,
+          word: '轨道',
+          example: say(
+            ['火车', '在', '轨道', '上', '跑', '得', '又', '快', '又', '安全', '。'],
+            'The train runs fast and safely on the tracks.',
+            'Kereta melaju cepat dan aman di atas rel.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '线',
+          example: say(
+            ['坐', '地铁', '二', '号线', '就', '能', '到', '机场', '。'],
+            'Line 2 of the subway takes you to the airport.',
+            'Naik kereta bawah tanah jalur 2 bisa sampai ke bandara.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '时速',
+          example: say(
+            ['这', '种', '高铁', '的', '时速', '是', '三', '百', '五', '十', '公里', '。'],
+            'This kind of high-speed train runs at 350 kilometres an hour.',
+            'Kereta cepat jenis ini kecepatannya 350 kilometer per jam.',
+          ),
+        },
+        { kind: K.Listen, word: '时速', options: ['时速', '实在', '适合'] },
+        {
+          kind: K.NewWord,
+          word: '运行',
+          example: say(
+            ['新', '的', '地铁', '线下', '个', '月', '开始', '运行', '。'],
+            'The new subway line starts running next month.',
+            'Jalur kereta bawah tanah yang baru mulai beroperasi bulan depan.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '航空',
+          example: say(
+            ['他', '在', '一', '家', '航空', '公司', '工作', '。'],
+            'He works for an airline.',
+            'Dia bekerja di sebuah maskapai penerbangan.',
+          ),
+          collocations: [say(['航空', '公司'], 'airline', 'maskapai penerbangan')],
+        },
+        {
+          kind: K.NewWord,
+          word: '繁忙',
+          example: say(
+            ['早上', '八', '点', '，', '这', '条', '路', '非常', '繁忙', '。'],
+            'At eight in the morning this road is extremely busy.',
+            'Pukul delapan pagi jalan ini sangat sibuk.',
+          ),
+        },
+        { kind: K.ChooseMeaning, word: '繁忙', options: ['繁忙', '畅通', '封闭'] },
+        {
+          kind: K.NewWord,
+          word: '畅通',
+          example: say(
+            ['新', '桥', '修', '好', '以后', '，', '交通', '畅通', '多', '了', '。'],
+            'Since the new bridge was finished, traffic flows much more freely.',
+            'Sejak jembatan baru selesai, lalu lintas jauh lebih lancar.',
+          ),
+        },
+        { kind: K.Listen, word: '畅通', options: ['畅通', '普通', '通知'] },
+        {
+          kind: K.NewWord,
+          word: '中断',
+          example: say(
+            ['大', '雨', '让', '火车', '运行', '中断', '了', '两', '个', '小时', '。'],
+            'Heavy rain stopped the trains for two hours.',
+            'Hujan lebat membuat kereta berhenti beroperasi dua jam.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '封闭',
+          example: say(
+            ['这', '条', '路', '正在', '修', '，', '暂时', '封闭', '了', '。'],
+            'This road is being repaired and is closed for now.',
+            'Jalan ini sedang diperbaiki dan untuk sementara ditutup.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '通道',
+          example: say(
+            ['地铁', '站', '里', '有', '一', '条', '通道', '直接', '到', '商场', '。'],
+            "There's a passage in the subway station that leads straight to the mall.",
+            'Di stasiun ada lorong yang langsung menuju mal.',
+          ),
+        },
+        {
+          kind: K.Contrast,
+          words: ['中断', '封闭'] as const,
+          note: {
+            en: '中断 means something that was going on stops in the middle, such as travel, a phone call or work. 封闭 means a place is closed off so people cannot get in or through, such as a road or an area.',
+            id: '中断 berarti sesuatu yang sedang berlangsung berhenti di tengah jalan, seperti perjalanan, telepon, atau pekerjaan. 封闭 berarti suatu tempat ditutup sehingga orang tidak bisa masuk atau lewat, seperti jalan atau kawasan.',
+          },
+          sentence: say(
+            ['下', '大', '雪', '的', '时候', '，', '高速', '公路', '封闭', '了', '。'],
+            'When it snowed heavily, the motorway was closed.',
+            'Saat salju lebat, jalan tol ditutup.',
+          ),
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['这', '条', '地铁', '线下', '个', '月', '开始', '运行', '。'],
+            'This subway line starts running next month.',
+            'Jalur kereta bawah tanah ini mulai beroperasi bulan depan.',
+          ),
+          distractors: ['轨道', '繁忙'],
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['新', '桥', '让', '交通', '畅通', '了', '很', '多', '。'],
+            'The new bridge has made traffic flow much more freely.',
+            'Jembatan baru membuat lalu lintas jauh lebih lancar.',
+          ),
+          distractors: ['中断', '通道'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Rina,
+          prompt: say(
+            ['去', '机场', '坐', '哪', '条', '线', '最', '快', '？'],
+            'Which line is fastest to the airport?',
+            'Jalur mana yang paling cepat ke bandara?',
+          ),
+          options: [
+            say(['我', '很', '喜欢', '坐', '飞机', '。'], 'I really like flying.', 'Aku sangat suka naik pesawat.'),
+            say(['机场', '很', '大', '。'], 'The airport is big.', 'Bandaranya besar.'),
+            say(
+              ['坐', '二', '号线', '，', '三', '十', '分钟', '就', '到', '了', '。'],
+              "Take line 2, it's only thirty minutes.",
+              'Naik jalur 2, tiga puluh menit sudah sampai.',
+            ),
+          ],
+          answer: 2,
+        },
+        { kind: K.Match, words: ['轨道', '航空', '繁忙', '通道'] },
+      ],
+    },
+    {
+      id: 'hsk6-u22-l4',
+      title: { en: 'Pipes, power and venues', id: 'Pipa, listrik, dan gedung' },
+      teaches: ['管道', '自来水', '水库', '照明', '路面', '场馆', '对接', '相连', '落地'],
+      exercises: [
+        {
+          kind: K.NewWord,
+          word: '管道',
+          example: say(
+            ['工人', '们', '在', '路', '下面', '换', '新', '的', '管道', '。'],
+            'The workers are replacing the pipes under the road.',
+            'Para pekerja mengganti pipa di bawah jalan.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '自来水',
+          example: say(
+            ['这个', '村', '子', '去年', '通', '了', '自来水', '。'],
+            'This village got tap water last year.',
+            'Desa ini mendapat air ledeng tahun lalu.',
+          ),
+        },
+        { kind: K.ChooseMeaning, word: '自来水', options: ['自来水', '水库', '管道'] },
+        {
+          kind: K.NewWord,
+          word: '水库',
+          example: say(
+            ['城市', '的', '自来水', '来自', '山', '里', '的', '水库', '。'],
+            "The city's tap water comes from a reservoir in the mountains.",
+            'Air ledeng kota berasal dari waduk di pegunungan.',
+          ),
+        },
+        { kind: K.Listen, word: '水库', options: ['水库', '水果', '睡觉'] },
+        {
+          kind: K.NewWord,
+          word: '照明',
+          example: say(
+            ['晚上', '，', '路上', '的', '照明', '非常', '重要', '。'],
+            'At night, lighting on the roads is very important.',
+            'Di malam hari, penerangan jalan sangat penting.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '路面',
+          example: say(
+            ['下雨', '以后', '路面', '有', '很', '多', '水', '，', '开车', '要', '小心', '。'],
+            'After rain there is a lot of water on the road, so drive carefully.',
+            'Setelah hujan permukaan jalan banyak air, hati-hati menyetir.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '场馆',
+          example: say(
+            ['为了', '这', '次', '比赛', '，', '城市', '修', '了', '几', '个', '新', '场馆', '。'],
+            'The city built several new venues for this competition.',
+            'Kota membangun beberapa gedung olahraga baru untuk pertandingan ini.',
+          ),
+        },
+        { kind: K.Listen, word: '场馆', options: ['场馆', '长城', '常常'] },
+        {
+          kind: K.NewWord,
+          word: '对接',
+          example: say(
+            ['这', '条', '新', '线', '要', '跟', '机场', '的', '线', '对接', '。'],
+            'This new line will link up with the airport line.',
+            'Jalur baru ini akan tersambung dengan jalur bandara.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '相连',
+          example: say(
+            ['两', '座', '城市', '由', '一', '座', '大', '桥', '相连', '。'],
+            'The two cities are connected by a big bridge.',
+            'Dua kota itu terhubung oleh sebuah jembatan besar.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '落地',
+          example: say(
+            ['这个', '计划', '已经', '从', '纸', '上', '落地', '了', '。'],
+            'This plan has gone from paper to reality.',
+            'Rencana ini sudah terwujud dari atas kertas menjadi kenyataan.',
+          ),
+        },
+        {
+          kind: K.Contrast,
+          words: ['对接', '相连'] as const,
+          note: {
+            en: '对接 is an action: two parts are joined so they work together, as in 两条线对接. 相连 describes a state: two things are already connected, as in 两座城市相连.',
+            id: '对接 adalah tindakan: dua bagian disambungkan agar bisa bekerja bersama, seperti 两条线对接. 相连 menggambarkan keadaan: dua hal sudah terhubung, seperti 两座城市相连.',
+          },
+          sentence: say(
+            ['我们', '的', '房间', '跟', '客厅', '相连', '。'],
+            'Our room is connected to the living room.',
+            'Kamar kami terhubung dengan ruang tamu.',
+          ),
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['城市', '的', '自来水', '来自', '这个', '水库', '。'],
+            "The city's tap water comes from this reservoir.",
+            'Air ledeng kota berasal dari waduk ini.',
+          ),
+          distractors: ['管道', '照明'],
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['两', '座', '城市', '由', '一', '座', '大', '桥', '相连', '。'],
+            'The two cities are connected by a big bridge.',
+            'Dua kota itu terhubung oleh sebuah jembatan besar.',
+          ),
+          distractors: ['对接', '路面'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Li,
+          prompt: say(
+            ['新', '场馆', '什么', '时候', '能', '用', '？'],
+            'When can the new venue be used?',
+            'Kapan gedung baru bisa dipakai?',
+          ),
+          options: [
+            say(
+              ['下', '个', '月', '就', '能', '用', '了', '，', '照明', '还', '在', '装', '。'],
+              "Next month. They're still putting in the lighting.",
+              'Bulan depan sudah bisa. Penerangannya masih dipasang.',
+            ),
+            say(
+              ['我', '住', '在', '场馆', '旁边', '的', '饭店', '。'],
+              "I'm staying at the hotel next to the venue.",
+              'Aku menginap di hotel di samping gedung itu.',
+            ),
+            say(['我', '不', '会', '游泳', '。'], "I can't swim.", 'Aku tidak bisa berenang.'),
+          ],
+          answer: 0,
+        },
+        { kind: K.Match, words: ['管道', '路面', '场馆', '落地'] },
+      ],
+    },
+    {
+      id: 'hsk6-u22-l5',
+      title: { en: 'Reading: a bridge across the sea', id: 'Membaca: jembatan di atas laut' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: BRIDGE },
+        {
+          kind: K.ReadPassage,
+          passage: BRIDGE,
+          question: {
+            prompt: say(
+              ['以前', '去', '对面', '的', '岛', '上', '有', '什么', '问题', '？'],
+              'What was the problem with getting to the island before?',
+              'Apa masalahnya dulu untuk ke pulau di seberang?',
+            ),
+            options: [
+              say(['船', '票', '太', '贵'], 'Boat tickets were too expensive', 'Tiket kapal terlalu mahal'),
+              say(
+                ['只能', '坐', '船', '，', '大', '风', '天', '交通', '会', '中断'],
+                'You could only go by boat, and strong winds cut travel off',
+                'Hanya bisa naik kapal, dan angin kencang memutus perjalanan',
+              ),
+              say(['岛', '上', '没有', '路'], 'There were no roads on the island', 'Di pulau tidak ada jalan'),
+              say(['船只', '太', '少'], 'There were too few ships', 'Kapalnya terlalu sedikit'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 4 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: BRIDGE,
+          question: {
+            prompt: say(
+              ['大', '桥', '的', '各个', '部分', '是', '怎么', '做', '的', '？'],
+              'How were the parts of the bridge built?',
+              'Bagaimana bagian-bagian jembatan dibangun?',
+            ),
+            options: [
+              say(['全部', '在', '海', '上', '做'], 'All on the sea', 'Semuanya dibuat di laut'),
+              say(['用', '木材', '搭', '起来'], 'Put together with timber', 'Dirakit dengan kayu'),
+              say(
+                ['先', '在', '岸', '上', '做', '好', '，', '再', '送', '到', '海', '上', '吊', '上去'],
+                'Made on shore, then carried out to sea and lifted into place',
+                'Dibuat di darat, lalu dibawa ke laut dan diangkat',
+              ),
+              say(['从', '别的', '国家', '买', '来'], 'Bought from another country', 'Dibeli dari negara lain'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 4 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: BRIDGE,
+          question: {
+            prompt: say(['桥', '上', '有', '什么', '？'], 'What is on the bridge?', 'Apa yang ada di atas jembatan?'),
+            options: [
+              say(
+                ['汽车', '走', '的', '路面', '和', '高铁', '轨道'],
+                'A road for cars and a high-speed rail track',
+                'Jalan untuk mobil dan rel kereta cepat',
+              ),
+              say(['只有', '汽车', '走', '的', '路'], 'Only a road for cars', 'Hanya jalan untuk mobil'),
+              say(['一', '个', '场馆'], 'A venue', 'Sebuah gedung olahraga'),
+              say(['一', '个', '水库'], 'A reservoir', 'Sebuah waduk'),
+            ],
+            answer: 0,
+          },
+          part: { index: 3, of: 4 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: BRIDGE,
+          question: {
+            prompt: say(
+              ['根据', '文章', '，', '下面', '哪个', '是', '对', '的', '？'],
+              'According to the text, which is true?',
+              'Menurut teks itu, mana yang benar?',
+            ),
+            options: [
+              say(['大', '桥', '还', '在', '规划'], 'The bridge is still being planned', 'Jembatan masih direncanakan'),
+              say(
+                ['现在', '坐', '高铁', '到', '对面', '要', '两', '个', '小时'],
+                'The train now takes two hours to the other side',
+                'Kereta sekarang butuh dua jam ke seberang',
+              ),
+              say(
+                ['桥', '上', '晚上', '不', '能', '运行'],
+                "The bridge can't operate at night",
+                'Jembatan tidak bisa beroperasi malam hari',
+              ),
+              say(
+                ['桥', '两', '头', '跟', '地铁', '线', '和', '机场', '相连'],
+                'Both ends connect to subway lines and the airport',
+                'Kedua ujung terhubung dengan jalur kereta bawah tanah dan bandara',
+              ),
+            ],
+            answer: 3,
+          },
+          part: { index: 4, of: 4 },
+        },
+        {
+          kind: K.Cloze,
+          lines: [
+            say(
+              [
+                '十',
+                '年',
+                '前',
+                '，',
+                '城市',
+                '开始',
+                '规划',
+                '一',
+                '座',
+                '连',
+                '接',
+                '两',
+                '岸',
+                '的',
+                '大',
+                '桥',
+                '。',
+              ],
+              'Ten years ago the city began planning a bridge to link the two shores.',
+              'Sepuluh tahun lalu kota mulai merencanakan jembatan yang menghubungkan kedua tepi.',
+            ),
+            say(
+              ['现在', '，', '这', '座', '崭新', '的', '大', '桥', '已经', '正式', '运行', '了', '。'],
+              'Now the brand-new bridge is officially in service.',
+              'Kini jembatan baru gres itu sudah resmi beroperasi.',
+            ),
+          ],
+          gaps: [
+            { line: 0, index: 6, options: ['规划', '拆除', '改造', '封闭'] },
+            { line: 0, index: 12, options: ['岸', '线', '搭', '吊'] },
+            { line: 1, index: 4, options: ['崭新', '繁忙', '庞大', '畅通'] },
+            { line: 1, index: 10, options: ['运行', '落地', '对接', '支撑'] },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'hsk6-u22-l6',
+      title: { en: 'Listening: on the new line', id: 'Mendengar: di jalur baru' },
+      teaches: [],
+      exercises: [
+        {
+          kind: K.ListenPassage,
+          passage: RIDE,
+          question: {
+            prompt: say(
+              ['现在', '高铁', '的', '时速', '是', '多少', '？'],
+              'How fast is the train going now?',
+              'Berapa kecepatan kereta sekarang?',
+            ),
+            options: [
+              say(['两', '百', '公里'], '200 km/h', '200 km/jam'),
+              say(['三', '百', '二', '十', '公里'], '320 km/h', '320 km/jam'),
+              say(['一', '百', '五', '十', '公里'], '150 km/h', '150 km/jam'),
+              say(['三', '百', '五', '十', '公里'], '350 km/h', '350 km/jam'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: RIDE,
+          question: {
+            prompt: say(
+              ['以前', '李明', '回', '老家', '要', '多', '长', '时间', '？'],
+              'How long did it used to take Li Ming to get home?',
+              'Dulu berapa lama Li Ming pulang kampung?',
+            ),
+            options: [
+              say(['一', '个', '小时'], 'An hour', 'Satu jam'),
+              say(['二', '十', '分钟'], 'Twenty minutes', 'Dua puluh menit'),
+              say(['大', '半天'], 'Most of the day', 'Hampir seharian'),
+              say(['一', '个', '星期'], 'A week', 'Seminggu'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: RIDE,
+          question: {
+            prompt: say(
+              ['机场', '那', '一', '段', '怎么样', '了', '？'],
+              'What about the airport section?',
+              'Bagaimana bagian bandara?',
+            ),
+            options: [
+              say(['已经', '通', '了'], "It's already open", 'Sudah dibuka'),
+              say(
+                ['还', '在', '改造', '，', '明年', '能', '通'],
+                "It's being rebuilt and will open next year",
+                'Masih direnovasi, tahun depan bisa dibuka',
+              ),
+              say(['被', '拆除', '了'], "It's been demolished", 'Sudah dibongkar'),
+              say(['不', '打算', '修', '了'], "They won't build it", 'Tidak jadi dibangun'),
+            ],
+            answer: 1,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.Order,
+          items: [
+            say(
+              ['以前', '去', '岛', '上', '只能', '坐', '船', '。'],
+              'In the past, you could only reach the island by boat.',
+              'Dulu ke pulau hanya bisa naik kapal.',
+            ),
+            say(
+              ['城市', '开始', '规划', '一', '座', '大', '桥', '。'],
+              'The city began planning a bridge.',
+              'Kota mulai merencanakan sebuah jembatan.',
+            ),
+            say(
+              ['一', '万', '多', '名', '工人', '在', '工地', '上', '工作', '。'],
+              'Over ten thousand workers worked on the site.',
+              'Lebih dari sepuluh ribu pekerja bekerja di lokasi proyek.',
+            ),
+            say(
+              ['崭新', '的', '大', '桥', '正式', '通', '车', '了', '。'],
+              'The brand-new bridge opened to traffic.',
+              'Jembatan baru gres resmi dibuka untuk lalu lintas.',
+            ),
+            say(
+              ['现在', '到', '对面', '只要', '二', '十', '分钟', '。'],
+              'Now it takes only twenty minutes to the other side.',
+              'Sekarang ke seberang hanya dua puluh menit.',
+            ),
+          ],
+          hint: { en: "Put the bridge's story in order.", id: 'Urutkan kisah jembatan itu.' },
+        },
+        {
+          kind: K.Speak,
+          sentence: say(
+            ['一', '座', '桥', '，', '把', '两', '座', '城市', '的', '生活', '连', '在', '了', '一起', '。'],
+            'One bridge has joined the lives of two cities together.',
+            'Satu jembatan telah menyatukan kehidupan dua kota.',
+          ),
+        },
+      ],
+    },
+    {
+      id: 'hsk6-u22-l7',
+      title: { en: 'Writing: a change in my city', id: 'Menulis: perubahan di kotaku' },
+      teaches: [],
+      exercises: [
+        {
+          kind: K.Insert,
+          lines: [
+            say(
+              ['我', '家', '附近', '原来', '有', '一', '条', '很', '小', '的', '路', '。'],
+              'There used to be a very narrow road near my home.',
+              'Dulu di dekat rumahku ada jalan yang sangat sempit.',
+            ),
+            say(
+              ['每', '天', '早上', '，', '这', '条', '路', '都', '非常', '繁忙', '，', '常常', '堵车', '。'],
+              'Every morning the road was extremely busy and often jammed.',
+              'Setiap pagi jalan itu sangat sibuk dan sering macet.',
+            ),
+            say(
+              ['前年', '，', '城市', '开始', '改造', '这', '条', '路', '。'],
+              'Two years ago the city began rebuilding the road.',
+              'Dua tahun lalu kota mulai merombak jalan itu.',
+            ),
+            say(
+              [
+                '修',
+                '路',
+                '的',
+                '时候',
+                '，',
+                '路',
+                '封闭',
+                '了',
+                '半',
+                '年',
+                '，',
+                '大家',
+                '都',
+                '不',
+                '太',
+                '方便',
+                '。',
+              ],
+              'While it was being rebuilt, the road was closed for half a year, which was inconvenient for everyone.',
+              'Selama diperbaiki, jalan ditutup setengah tahun, dan semua orang merasa kurang nyaman.',
+            ),
+            say(
+              ['现在', '路面', '大', '了', '，', '照明', '也', '好', '了', '。'],
+              'Now the road is wider and the lighting is better.',
+              'Sekarang jalannya lebih lebar dan penerangannya lebih baik.',
+            ),
+            say(
+              ['早上', '上班', '，', '交通', '畅通', '多', '了', '。'],
+              'Going to work in the morning, traffic flows much more freely.',
+              'Berangkat kerja pagi hari, lalu lintas jauh lebih lancar.',
+            ),
+          ],
+          removed: [1, 3],
+          extra: [
+            say(
+              ['我', '妹妹', '很', '喜欢', '吃', '苹果', '。'],
+              'My younger sister loves apples.',
+              'Adik perempuanku sangat suka apel.',
+            ),
+          ],
+        },
+        { kind: K.Retell, passage: STATION, keywords: ['拆除', '空地', '打造', '繁忙', '崭新'] },
+        {
+          kind: K.Compose,
+          word: '改造',
+          model: say(
+            ['我们', '学校', '的', '图书馆', '去年', '改造', '了', '一', '次', '。'],
+            'Our school library was renovated last year.',
+            'Perpustakaan sekolah kami direnovasi tahun lalu.',
+          ),
+          minChars: 8,
+        },
+        {
+          kind: K.Essay,
+          prompt: {
+            en: "Write about a building, road or bridge in your city that has changed: what it was like before, how it was built or rebuilt, and how it has changed people's lives. Write at least 150 characters.",
+            id: 'Tulis tentang gedung, jalan, atau jembatan di kotamu yang sudah berubah: seperti apa dulu, bagaimana dibangun atau dirombak, dan bagaimana perubahan itu memengaruhi hidup orang. Tulis minimal 150 karakter.',
+          },
+          minChars: 150,
+          targets: ['改造', '畅通', '崭新'],
+          checklist: [
+            { en: 'I described what it was like before.', id: 'Aku menggambarkan keadaannya dulu.' },
+            { en: 'I explained how it was built or rebuilt.', id: 'Aku menjelaskan bagaimana dibangun atau dirombak.' },
+            {
+              en: "I said how it has changed people's lives.",
+              id: 'Aku menyebutkan bagaimana perubahan itu memengaruhi hidup orang.',
+            },
+            { en: 'I used at least three words from this unit.', id: 'Aku memakai minimal tiga kata dari unit ini.' },
+          ],
+          model: [
+            say(
+              [
+                '我',
+                '的',
+                '城市',
+                '有',
+                '一',
+                '个',
+                '很',
+                '老',
+                '的',
+                '火车',
+                '站',
+                '，',
+                '已经',
+                '用',
+                '了',
+                '五',
+                '十',
+                '多',
+                '年',
+                '了',
+                '。',
+              ],
+              'My city has a very old railway station that has been in use for over fifty years.',
+              'Kotaku punya stasiun kereta yang sangat tua, sudah dipakai lebih dari lima puluh tahun.',
+            ),
+            say(
+              [
+                '以前',
+                '，',
+                '车站',
+                '里',
+                '人',
+                '很',
+                '多',
+                '，',
+                '通道',
+                '又',
+                '小',
+                '又',
+                '不安',
+                '全',
+                '，',
+                '坐',
+                '车',
+                '非常',
+                '不',
+                '方便',
+                '。',
+              ],
+              'Before, the station was crowded and the passages were small and unsafe, so travelling was very inconvenient.',
+              'Dulu stasiun itu penuh sesak, lorongnya sempit dan tidak aman, sehingga naik kereta sangat tidak nyaman.',
+            ),
+            say(
+              ['三', '年', '前', '，', '城市', '决定', '改造', '这个', '老', '车站', '。'],
+              'Three years ago the city decided to rebuild the old station.',
+              'Tiga tahun lalu kota memutuskan merombak stasiun tua itu.',
+            ),
+            say(
+              [
+                '工人',
+                '们',
+                '拆除',
+                '了',
+                '旧',
+                '的',
+                '建筑物',
+                '，',
+                '在',
+                '原来',
+                '的',
+                '场地',
+                '上',
+                '修',
+                '了',
+                '一',
+                '座',
+                '崭新',
+                '的',
+                '大',
+                '楼',
+                '。',
+              ],
+              'The workers demolished the old buildings and put up a brand-new one on the same site.',
+              'Para pekerja membongkar bangunan lama dan mendirikan gedung baru gres di lokasi yang sama.',
+            ),
+            say(
+              ['现在', '，', '车站', '配备', '了', '一流', '的', '照明', '，', '还', '跟', '地铁', '线', '相连', '。'],
+              'Now the station has first-class lighting and connects to the subway lines.',
+              'Sekarang stasiun dilengkapi penerangan kelas satu dan terhubung dengan jalur kereta bawah tanah.',
+            ),
+            say(
+              [
+                '下',
+                '了',
+                '火车',
+                '就',
+                '能',
+                '坐',
+                '地铁',
+                '，',
+                '交通',
+                '畅通',
+                '多',
+                '了',
+                '，',
+                '附近',
+                '的',
+                '商店',
+                '和',
+                '饭馆',
+                '也',
+                '多',
+                '了',
+                '起来',
+                '。',
+              ],
+              'You can take the subway as soon as you get off the train, travel is much smoother, and more shops and restaurants have opened nearby.',
+              'Turun dari kereta bisa langsung naik kereta bawah tanah, perjalanan jauh lebih lancar, dan toko serta restoran di sekitarnya makin banyak.',
+            ),
+            say(
+              [
+                '每',
+                '次',
+                '回',
+                '家',
+                '，',
+                '我',
+                '都',
+                '觉得',
+                '这',
+                '座',
+                '城市',
+                '越',
+                '来',
+                '越',
+                '年轻',
+                '了',
+                '。',
+              ],
+              'Every time I go home, I feel the city is getting younger.',
+              'Setiap kali pulang, aku merasa kota ini semakin muda.',
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: 'hsk6-u22-l8',
+      title: { en: 'Review: big builds', id: 'Ulasan: proyek besar' },
+      teaches: [],
+      exercises: [
+        { kind: K.ChooseMeaning, word: '场馆', options: ['场馆', '场地', '管道'] },
+        { kind: K.Listen, word: '轨道', options: ['轨道', '知道', '通道'] },
+        {
+          kind: K.Collocate,
+          pairs: [
+            ['航空', '公司'],
+            ['城市', '规划'],
+            ['配套', '服务'],
+            ['拆除', '房子'],
+          ],
+        },
+        {
+          kind: K.Contrast,
+          words: ['庞大', '宏大'] as const,
+          note: {
+            en: '庞大 describes size or number: something huge, often with a feeling of being heavy or hard to manage, as in 庞大的公司. 宏大 describes plans, ideas or scenes that are grand and inspiring, as in 宏大的计划.',
+            id: '庞大 menggambarkan ukuran atau jumlah: sesuatu yang sangat besar, sering terasa berat atau sulit diatur, seperti 庞大的公司. 宏大 menggambarkan rencana, gagasan, atau pemandangan yang megah dan mengesankan, seperti 宏大的计划.',
+          },
+          sentence: say(
+            ['这个', '工地', '非常', '庞大', '。'],
+            'This construction site is huge.',
+            'Lokasi proyek ini sangat besar.',
+          ),
+        },
+        {
+          kind: K.Compose,
+          word: '畅通',
+          model: say(
+            ['新', '路', '修', '好', '以后', '，', '交通', '畅通', '多', '了', '。'],
+            'Since the new road was finished, traffic flows much more freely.',
+            'Sejak jalan baru selesai, lalu lintas jauh lebih lancar.',
+          ),
+          minChars: 8,
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['工人', '们', '把', '桥', '的', '一', '部分', '吊', '了', '上去', '。'],
+            'The workers lifted part of the bridge up.',
+            'Para pekerja mengangkat sebagian jembatan ke atas.',
+          ),
+          distractors: ['搭', '支撑'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Rina,
+          prompt: say(
+            ['这', '条', '路', '为什么', '封闭', '了', '？'],
+            'Why is this road closed?',
+            'Mengapa jalan ini ditutup?',
+          ),
+          options: [
+            say(['因为', '我', '很', '饿', '。'], "Because I'm hungry.", 'Karena aku lapar.'),
+            say(['因为', '今天', '是', '星期天', '。'], 'Because today is Sunday.', 'Karena hari ini hari Minggu.'),
+            say(
+              ['因为', '下面', '的', '管道', '正在', '改造', '。'],
+              'Because the pipes under it are being replaced.',
+              'Karena pipa di bawahnya sedang diganti.',
+            ),
+          ],
+          answer: 2,
+        },
+        { kind: K.Match, words: ['水泥', '木材', '自来水', '照明'] },
+        { kind: K.Listen, word: '繁忙', options: ['繁忙', '帮忙', '放心'] },
+        { kind: K.Match, words: ['时速', '中断', '相连', '落地'] },
+      ],
+    },
+  ],
 };
