@@ -32,7 +32,7 @@ const STRINGS = {
     id: 'Cek kotak masukmu untuk tautan atur ulang.',
   },
   learner: { en: 'Learner', id: 'Pelajar' },
-  synced: { en: 'Progress saved to the cloud', id: 'Kemajuan tersimpan di cloud' },
+  synced: { en: 'Saved to the cloud', id: 'Tersimpan di cloud' },
   syncing: { en: 'Syncing…', id: 'Menyinkronkan…' },
   offline: { en: 'Offline · will sync later', id: 'Offline · disinkronkan nanti' },
   streakDays: { en: 'Day streak', id: 'Hari beruntun' },
@@ -48,6 +48,27 @@ const STRINGS = {
   deleteConfirm: { en: 'Delete forever', id: 'Hapus permanen' },
   cancel: { en: 'Cancel', id: 'Batal' },
   loading: { en: 'Checking your account…', id: 'Memeriksa akunmu…' },
+  guest: { en: 'Guest', id: 'Tamu' },
+  guestNote: { en: 'Progress is saved on this device only', id: 'Kemajuan hanya tersimpan di perangkat ini' },
+  signUp: { en: 'Sign up', id: 'Daftar' },
+  accountTitle: { en: 'Account', id: 'Akun' },
+  signedInAs: { en: 'Signed in as', id: 'Masuk sebagai' },
+  close: { en: 'Close', id: 'Tutup' },
+  haveAccountAsk: { en: 'Already have an account?', id: 'Sudah punya akun?' },
+  frontTitle: { en: 'Save your path', id: 'Simpan jalurmu' },
+  frontHint: {
+    en: 'A free account keeps your progress safe. Or start as a guest and sign up later.',
+    id: 'Akun gratis menjaga kemajuanmu tetap aman. Atau mulai sebagai tamu dan daftar nanti.',
+  },
+  perkDevices: { en: 'Learn on your phone and the web, pick up where you left off', id: 'Belajar di HP dan web, lanjut dari terakhir kali' },
+  perkSafe: { en: 'Streak, words and badges backed up', id: 'Runtunan, kosakata, dan lencana tersimpan aman' },
+  perkFree: { en: 'Free, and takes under a minute', id: 'Gratis, kurang dari satu menit' },
+  emailCta: { en: 'Continue with email', id: 'Lanjutkan dengan email' },
+  guestCta: { en: 'Continue as guest', id: 'Lanjut sebagai tamu' },
+  guestHint: {
+    en: 'Every lesson works without an account. Sign up any time from Me.',
+    id: 'Semua pelajaran bisa dipakai tanpa akun. Daftar kapan saja di Saya.',
+  },
 } as const satisfies Record<string, Gloss>;
 
 const ERROR_TEXT: Record<AuthError, Gloss> = {
