@@ -8,7 +8,7 @@ const tiles = (tokens: readonly string[]) =>
   tokens.filter((t) => !'，。？！'.includes(t)).map((t) => `${getWord(t as WordId).pinyin}\n${getWord(t as WordId).hanzi}`);
 function step(e: Exercise) {
   switch (e.kind) {
-    case 'new_word': case 'grammar': case 'culture': return { kind: 'next' };
+    case 'new_word': case 'grammar': case 'culture': case 'study': return { kind: 'next' };
     case 'choose_meaning': return { kind: 'pick', label: getWord(e.word).gloss.en };
     case 'choose_hanzi': case 'listen': return { kind: 'pick', label: getWord(e.word).hanzi };
     case 'tone': return { kind: 'pick', label: getWord(e.word).pinyin };
@@ -21,11 +21,11 @@ function step(e: Exercise) {
     case 'speak': return { kind: 'skipSpeak' };
     case 'match': return { kind: 'match', pairs: e.words.map((w) => [getWord(w).hanzi, getWord(w).gloss.en]) };
     case 'order': return { kind: 'order', items: e.items.map(sentenceText) };
-    // CSCA prep units use the HSK text exercises too.
-    case 'contrast': return { kind: 'pick', label: getWord(e.sentence.tokens.find((t) => e.words.includes(t as WordId)) as WordId).hanzi };
+    // CSCA prep units reuse the HSK reading kinds; taps (cloze, insert) play like order: tap each, then Check.
     case 'read_passage': case 'listen_passage': return { kind: 'pick', label: sentenceText(e.question.options[e.question.answer]) };
-    case 'cloze': return { kind: 'taps', labels: e.gaps.map((g) => getWord(e.lines[g.line].tokens[g.index] as WordId).hanzi) };
-    case 'insert': return { kind: 'taps', labels: e.removed.map((i) => sentenceText(e.lines[i])) };
+    case 'contrast': return { kind: 'pick', label: getWord(e.sentence.tokens.find((t) => e.words.includes(t as WordId)) as WordId).hanzi };
+    case 'cloze': return { kind: 'order', items: e.gaps.map((g) => getWord(e.lines[g.line].tokens[g.index] as WordId).hanzi) };
+    case 'insert': return { kind: 'order', items: e.removed.map((i) => sentenceText(e.lines[i])) };
     case 'write': return { kind: 'unsupported' };
   }
 }

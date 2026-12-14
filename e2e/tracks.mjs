@@ -64,7 +64,7 @@ const ctaCheck = async (where) => {
 const openSectionOf = async (title) => {
   const tabs = await p.evaluate(() => [...document.querySelectorAll('[role=tab]')].map((e) => e.getAttribute('aria-label') ?? e.innerText.trim()));
   // Skip the line switch at the top of Learn: tapping it would leave this line.
-  for (const tab of tabs.filter((t) => !['HSK', 'Daily life', 'Life', 'Work', 'Study'].includes(t))) {
+  for (const tab of tabs.filter((t) => !['HSK', 'Life', 'Daily life', 'Work', 'Study', 'Learn', 'Review', 'Exams', 'Explore', 'Me'].includes(t))) {
     await click(tab);
     await sleep(300);
     if (await visible(title)) return;
@@ -99,7 +99,6 @@ for (const unit of units) {
       }
       if (s.kind === 'build') { for (const t of s.tiles) await click(t, true); await click('Check'); }
       if (s.kind === 'order') { for (const t of s.items) await click(t); await click('Check'); }
-      if (s.kind === 'taps') { for (const t of s.labels) await click(t); await p.screenshot({ path: `${shots}/${tag}-filled.png` }); await click('Check'); }
       if (s.kind === 'match') for (const [h, g] of s.pairs) { await click(h); await click(g); }
       const txt = await p.evaluate(() => document.body.innerText);
       if (!['Great job!', 'Nice!', 'Excellent!'].some((w) => txt.includes(w))) {

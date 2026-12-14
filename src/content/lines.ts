@@ -49,6 +49,15 @@ import { STUDY_ARRIVE_WEEK } from './tracks/study-arrive-week';
 import { STUDY_CSCA_HANZI } from './tracks/study-csca-hanzi';
 import { STUDY_CSCA_LOGIC } from './tracks/study-csca-logic';
 import { STUDY_CSCA_WORDS } from './tracks/study-csca-words';
+import { STUDY_CLASS_LIBRARY } from './tracks/study-class-library';
+import { STUDY_CLASS_EXAMS } from './tracks/study-class-exams';
+import { STUDY_CLASS_TALK } from './tracks/study-class-talk';
+import { STUDY_CLASS_FIRST } from './tracks/study-class-first';
+import { STUDY_CLASS_ASK } from './tracks/study-class-ask';
+import { STUDY_CLASS_EMAIL } from './tracks/study-class-email';
+import { STUDY_CLASS_GROUP } from './tracks/study-class-group';
+import { STUDY_CSCA_READING } from './tracks/study-csca-reading';
+import { STUDY_CSCA_TIMED } from './tracks/study-csca-timed';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
@@ -274,13 +283,13 @@ export const STUDY: Line = {
       name: { en: 'In class', id: 'Di kelas' },
       icon: '3',
       stops: [
-        stop('study-class-first', 'The first major class', 'Kuliah jurusan pertama', 4),
-        stop('study-class-ask', 'Ask the professor', 'Bertanya kepada dosen', 4),
-        stop('study-class-email', 'Email a professor', 'Mengirim email ke dosen', 4),
-        stop('study-class-group', 'Group work', 'Kerja kelompok', 4),
-        stop('study-class-library', 'Research in the library', 'Mencari bahan di perpustakaan', 4),
-        stop('study-class-exams', 'Midterms and finals', 'UTS dan UAS', 4),
-        stop('study-class-talk', 'Challenge: a group presentation', 'Tantangan: presentasi kelompok', 4),
+        stop(STUDY_CLASS_FIRST.id, STUDY_CLASS_FIRST.title.en, STUDY_CLASS_FIRST.title.id, 4, STUDY_CLASS_FIRST),
+        stop(STUDY_CLASS_ASK.id, STUDY_CLASS_ASK.title.en, STUDY_CLASS_ASK.title.id, 4, STUDY_CLASS_ASK),
+        stop(STUDY_CLASS_EMAIL.id, STUDY_CLASS_EMAIL.title.en, STUDY_CLASS_EMAIL.title.id, 4, STUDY_CLASS_EMAIL),
+        stop(STUDY_CLASS_GROUP.id, STUDY_CLASS_GROUP.title.en, STUDY_CLASS_GROUP.title.id, 4, STUDY_CLASS_GROUP),
+        stop('study-class-library', 'Research in the library', 'Mencari bahan di perpustakaan', 4, STUDY_CLASS_LIBRARY),
+        stop('study-class-exams', 'Midterms and finals', 'UTS dan UAS', 4, STUDY_CLASS_EXAMS),
+        stop('study-class-talk', 'Challenge: a group presentation', 'Tantangan: presentasi kelompok', 4, STUDY_CLASS_TALK),
       ],
     },
     {
@@ -306,8 +315,8 @@ export const STUDY: Line = {
         stop(STUDY_CSCA_HANZI.id, STUDY_CSCA_HANZI.title.en, STUDY_CSCA_HANZI.title.id, 5, STUDY_CSCA_HANZI),
         stop(STUDY_CSCA_WORDS.id, STUDY_CSCA_WORDS.title.en, STUDY_CSCA_WORDS.title.id, 5, STUDY_CSCA_WORDS),
         stop(STUDY_CSCA_LOGIC.id, STUDY_CSCA_LOGIC.title.en, STUDY_CSCA_LOGIC.title.id, 5, STUDY_CSCA_LOGIC),
-        stop('study-csca-reading', 'Subject reading', 'Bacaan bidang studi', 5),
-        stop('study-csca-timed', 'Timed practice', 'Latihan berwaktu', 5),
+        stop(STUDY_CSCA_READING.id, STUDY_CSCA_READING.title.en, STUDY_CSCA_READING.title.id, 5, STUDY_CSCA_READING),
+        stop(STUDY_CSCA_TIMED.id, STUDY_CSCA_TIMED.title.en, STUDY_CSCA_TIMED.title.id, 5, STUDY_CSCA_TIMED),
       ],
     },
   ],
