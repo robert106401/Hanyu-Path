@@ -399,4 +399,17 @@ export const STUDY_SCENES: Record<keyof typeof STUDY_WORDS, () => ReactNode> = {
       <Path d="M113 75 l30 -30" stroke="#B8433A" strokeWidth={4} strokeLinecap="round" />
     </G>
   ),
+  护目镜: () => (
+    <G>
+      <Backdrop color="#E8F0EC" />
+      <Path d="M14 56 q-6 -2 -6 8 q0 10 8 8 M146 56 q6 -2 6 8 q0 10 -8 8" stroke={INK} strokeWidth={2} fill="none" />
+      <Path d="M16 52 h128 v24 h-128 Z" fill="#3E4A44" stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+      <Path d="M26 46 h46 q8 0 8 8 v22 q0 8 -8 8 h-38 q-8 0 -8 -8 Z" fill="#CFE6F2" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
+      <Path d="M134 46 h-46 q-8 0 -8 8 v22 q0 8 8 8 h38 q8 0 8 -8 Z" fill="#CFE6F2" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
+      <Path d="M72 80 q8 -10 16 0" stroke={INK} strokeWidth={2.2} fill="#3E4A44" />
+      <Path d="M36 56 l10 -6 M98 56 l10 -6" stroke="#fff" strokeWidth={3} strokeLinecap="round" />
+      <Rect x={52} y={94} width={56} height={18} rx={4} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <Path d="M60 103 h40" stroke={GREEN} strokeWidth={3} strokeLinecap="round" />
+    </G>
+  ),
 };

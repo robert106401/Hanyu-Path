@@ -55,6 +55,10 @@ import { STUDY_CLASS_EMAIL } from './tracks/study-class-email';
 import { STUDY_CLASS_GROUP } from './tracks/study-class-group';
 import { STUDY_CSCA_READING } from './tracks/study-csca-reading';
 import { STUDY_CSCA_TIMED } from './tracks/study-csca-timed';
+import { STUDY_ACADEMIC_LECTURE } from './tracks/study-academic-lecture';
+import { STUDY_ACADEMIC_TEXTBOOK } from './tracks/study-academic-textbook';
+import { STUDY_ACADEMIC_LAB } from './tracks/study-academic-lab';
+import { STUDY_ACADEMIC_ARTICLE } from './tracks/study-academic-article';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
@@ -294,10 +298,10 @@ export const STUDY: Line = {
       name: { en: 'Academic', id: 'Akademik' },
       icon: '4',
       stops: [
-        stop('study-academic-lecture', 'Take notes at a lecture', 'Mencatat kuliah umum', 5),
-        stop('study-academic-textbook', 'Read a textbook', 'Membaca buku teks', 5),
-        stop('study-academic-lab', 'Lab class (science)', 'Praktikum (sains)', 5),
-        stop('study-academic-article', 'Find the argument (humanities)', 'Menemukan argumen (humaniora)', 5),
+        stop('study-academic-lecture', 'Take notes at a lecture', 'Mencatat kuliah umum', 5, STUDY_ACADEMIC_LECTURE),
+        stop('study-academic-textbook', 'Read a textbook', 'Membaca buku teks', 5, STUDY_ACADEMIC_TEXTBOOK),
+        stop('study-academic-lab', 'Lab class (science)', 'Praktikum (sains)', 5, STUDY_ACADEMIC_LAB),
+        stop('study-academic-article', 'Find the argument (humanities)', 'Menemukan argumen (humaniora)', 5, STUDY_ACADEMIC_ARTICLE),
         stop('study-academic-discuss', 'Speak up in class', 'Berpendapat di kelas', 5),
         stop('study-academic-paper', 'Write a short paper', 'Menulis makalah pendek', 5),
         stop('study-academic-advisor', 'Talk with your supervisor', 'Berdiskusi dengan pembimbing', 5),
