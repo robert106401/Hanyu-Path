@@ -15,6 +15,7 @@ import { CelebrationScreen, playMomentSound } from './src/screens/CelebrationScr
 import { ExamScreen } from './src/screens/ExamScreen';
 import { ExamsScreen } from './src/screens/ExamsScreen';
 import { ExploreScreen, ExploreSection } from './src/screens/ExploreScreen';
+import { TalkScreen } from './src/screens/TalkScreen';
 import { VideosScreen } from './src/screens/VideosScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
 import { FirstRun, type LevelSlot } from './src/screens/onboarding/FirstRun';
@@ -343,6 +344,7 @@ function Main() {
               onConfirm={(words) => setRoute({ screen: 'srs', items: buildConfirm(progress.deck, words), attempt: Date.now() })}
             />
           )}
+          {tab === Tab.Talk && <TalkScreen locale={progress.locale} />}
           {tab === Tab.Videos && <VideosScreen locale={progress.locale} />}
           {tab === Tab.Mistakes && (
             <MistakesScreen
