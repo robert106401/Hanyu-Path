@@ -21,6 +21,11 @@ function step(e: Exercise) {
     case 'speak': return { kind: 'skipSpeak' };
     case 'match': return { kind: 'match', pairs: e.words.map((w) => [getWord(w).hanzi, getWord(w).gloss.en]) };
     case 'order': return { kind: 'order', items: e.items.map(sentenceText) };
+    // CSCA prep units use the HSK text exercises too.
+    case 'contrast': return { kind: 'pick', label: getWord(e.sentence.tokens.find((t) => e.words.includes(t as WordId)) as WordId).hanzi };
+    case 'read_passage': case 'listen_passage': return { kind: 'pick', label: sentenceText(e.question.options[e.question.answer]) };
+    case 'cloze': return { kind: 'taps', labels: e.gaps.map((g) => getWord(e.lines[g.line].tokens[g.index] as WordId).hanzi) };
+    case 'insert': return { kind: 'taps', labels: e.removed.map((i) => sentenceText(e.lines[i])) };
     case 'write': return { kind: 'unsupported' };
   }
 }
