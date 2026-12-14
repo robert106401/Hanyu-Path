@@ -18,7 +18,7 @@ const LINE_COPY = {
   mapTitle: { en: 'Your learning lines', id: 'Jalur belajarmu' },
   mapHint: { en: 'Switch lines any time; each keeps its own progress.', id: 'Ganti jalur kapan saja; kemajuan tiap jalur tersimpan sendiri.' },
   close: { en: 'Close', id: 'Tutup' },
-  mapLink: { en: 'See all lines on the map →', id: 'Lihat semua jalur di peta →' },
+  mapButton: { en: 'Map', id: 'Peta' },
   current: { en: 'You are here', id: 'Kamu di sini' },
   after: { en: 'Best after HSK', id: 'Paling pas setelah HSK' },
   open: { en: 'Open', id: 'Terbuka' },
@@ -85,14 +85,13 @@ export const startingLine = (goals: readonly LineId[], completed: readonly strin
 /**
  * LineSwitch sits at the top of the home screen and shows every learning line at once, so learners
  * see there is more than HSK without having to discover a menu. Lines the learner picked as goals
- * carry a small star; the link under it opens the line map for the bigger picture.
+ * carry a small star. The line map opens from MapButton in the top bar.
  */
 export function LineSwitch(props: {
   line: LineId;
   goals: readonly LineId[];
   locale: Locale;
   onSelect: (line: LineId) => void;
-  onMap: () => void;
 }) {
   const segments = [{ id: LineId.Hsk, name: 'HSK' }, ...LINES.map((l) => ({ id: l.id, name: (l.short ?? l.name)[props.locale] }))];
   return (
@@ -119,10 +118,32 @@ export function LineSwitch(props: {
           );
         })}
       </View>
-      <Pressable accessibilityRole="link" onPress={props.onMap} hitSlop={8} style={styles.mapLink}>
-        <Text style={styles.mapLinkText}>{LINE_COPY.mapLink[props.locale]}</Text>
-      </Pressable>
     </View>
+  );
+}
+
+/**
+ * MapButton sits in the home screen's top bar and opens the line map. Its icon is a tiny map of
+ * the lines in their own colours, so it reads as "the map of these lines" without explanation.
+ */
+export function MapButton(props: { locale: Locale; onPress: () => void }) {
+  const label = LINE_COPY.mapButton[props.locale];
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={LINE_COPY.mapTitle[props.locale]}
+      onPress={props.onPress}
+      hitSlop={6}
+      style={({ pressed }) => [styles.mapButton, pressed && styles.pressed]}
+    >
+      <Svg width={16} height={16} viewBox="0 0 24 24">
+        <Path d="M5 3v18" stroke={HSK_RED} strokeWidth={3} strokeLinecap="round" />
+        {LINES.map((l, i) => (
+          <Path key={l.id} d={`M5 ${6 + i * 6}h15`} stroke={l.color} strokeWidth={3} strokeLinecap="round" />
+        ))}
+      </Svg>
+      <Text style={styles.mapButtonText}>{label}</Text>
+    </Pressable>
   );
 }
 
@@ -672,8 +693,18 @@ const styles = StyleSheet.create({
   segmentOn: { backgroundColor: UI.surface, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 3, shadowOffset: { width: 0, height: 1 } },
   segmentDot: { width: 9, height: 9, borderRadius: 5 },
   segmentText: { fontSize: 13.5, fontWeight: '800', color: UI.muted, flexShrink: 1 },
-  mapLink: { alignSelf: 'flex-end', paddingVertical: 6, paddingHorizontal: 2 },
-  mapLinkText: { fontSize: 12.5, fontWeight: '700', color: COLORS.skyEdge },
+  mapButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: 1.5,
+    borderColor: UI.line,
+    borderRadius: 12,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    backgroundColor: UI.surface,
+  },
+  mapButtonText: { fontSize: 13, fontWeight: '800', color: UI.ink },
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 20 },
   dim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#1D1C2477' },
   sheet: {

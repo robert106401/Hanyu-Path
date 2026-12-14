@@ -68,7 +68,7 @@ const openSectionOf = async (title) => {
 };
 
 // Switch to the line of the first unit with the switch at the top of Learn.
-await click(units[0].id.startsWith('life-') ? 'Daily life' : units[0].id.startsWith('study-') ? 'Study' : 'Work');
+await click(units[0].id.startsWith('life-') ? 'Life' : units[0].id.startsWith('study-') ? 'Study' : 'Work');
 await sleep(600);
 
 for (const unit of units) {

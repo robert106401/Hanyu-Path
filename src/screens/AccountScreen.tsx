@@ -12,36 +12,67 @@ import { Button, ButtonTone, Press3D, useCardShape } from '../components/ui';
 import { useThemeStyle } from '../appearance/store';
 import type { Locale } from '../content/types';
 import type { Progress } from '../state/progress';
+import type { LineId } from '../content/lines';
+import { passedLessons } from '../state/course';
+import { currentHskLevel, LineMap } from './lines/LineHome';
+import { MyLines } from './lines/MyLines';
 import { COLORS, ThemeStyle, UI } from '../theme';
 
 /**
  * AccountScreen is the Me tab. Signed-in learners see their profile and sync state on top;
- * everyone sees their achievements; guests get the sign-up / sign-in form below them.
+ * everyone sees their learning lines and achievements; guests get the sign-up / sign-in form below them.
  */
-export function AccountScreen(props: { progress: Progress }) {
+export function AccountScreen(props: {
+  progress: Progress;
+  /** onLine switches the home screen to a line and goes there. */
+  onLine: (line: LineId) => void;
+  onGoals: (goals: readonly LineId[]) => void;
+}) {
   const { account } = useAccount();
+  const [mapOpen, setMapOpen] = useState(false);
+  const passed = passedLessons(props.progress);
   const locale = props.progress.locale;
   const signedIn = account.status === AccountStatus.SignedIn;
   return (
-    <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
-      <ProfileHero
-        user={signedIn ? account.user : null}
-        sync={signedIn ? account.sync : null}
-        xp={props.progress.xp}
-        locale={locale}
-      />
-      <StatsRow progress={props.progress} />
-      <ThemePicker locale={locale} />
-      <TrophyRoom progress={props.progress} />
-      {signedIn && <ProfileActions locale={locale} />}
-      {account.status === AccountStatus.Guest && <AuthForm locale={locale} />}
-      {account.status === AccountStatus.Loading && (
-        <View style={styles.center}>
-          <ActivityIndicator color={COLORS.red} size="large" />
-          <Text style={styles.muted}>{at(locale, 'loading')}</Text>
-        </View>
+    <View style={styles.flex}>
+      <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
+        <ProfileHero
+          user={signedIn ? account.user : null}
+          sync={signedIn ? account.sync : null}
+          xp={props.progress.xp}
+          locale={locale}
+        />
+        <StatsRow progress={props.progress} />
+        <MyLines
+          line={props.progress.line}
+          goals={props.progress.goals}
+          locale={locale}
+          onGoals={props.onGoals}
+          onOpen={props.onLine}
+          onMap={() => setMapOpen(true)}
+        />
+        <ThemePicker locale={locale} />
+        <TrophyRoom progress={props.progress} />
+        {signedIn && <ProfileActions locale={locale} />}
+        {account.status === AccountStatus.Guest && <AuthForm locale={locale} />}
+        {account.status === AccountStatus.Loading && (
+          <View style={styles.center}>
+            <ActivityIndicator color={COLORS.red} size="large" />
+            <Text style={styles.muted}>{at(locale, 'loading')}</Text>
+          </View>
+        )}
+      </ScrollView>
+      {mapOpen && (
+        <LineMap
+          line={props.progress.line}
+          hskLevel={currentHskLevel(passed)}
+          completed={passed}
+          locale={locale}
+          onClose={() => setMapOpen(false)}
+          onSelect={props.onLine}
+        />
       )}
-    </ScrollView>
+    </View>
   );
 }
 
@@ -279,6 +310,7 @@ function GoogleMark() {
 }
 
 const styles = StyleSheet.create({
+  flex: { flex: 1 },
   center: { alignItems: 'center', justifyContent: 'center', gap: 12, paddingVertical: 24 },
   section: { gap: 12 },
   page: { padding: 16, paddingBottom: 28, gap: 14, maxWidth: 480, width: '100%', alignSelf: 'center' },

@@ -342,7 +342,16 @@ function Main() {
             onStart={(paper) => setRoute({ screen: 'exam', paper, attempt: Date.now() })}
           />
         )}
-        {tab === Tab.Me && <AccountScreen progress={progress} />}
+        {tab === Tab.Me && (
+          <AccountScreen
+            progress={progress}
+            onLine={(line) => {
+              apply({ type: 'lineChanged', line });
+              setRoute({ screen: 'home', tab: Tab.Learn });
+            }}
+            onGoals={(goals) => apply({ type: 'goalsChosen', goals, line: progress.line })}
+          />
+        )}
       </View>
       <TabBar
         tab={tab}

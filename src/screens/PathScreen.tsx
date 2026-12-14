@@ -21,7 +21,7 @@ import { STAGES } from '../content/stages';
 import { currentLesson, currentStageIndex, LessonState, lessonState, levelPassed, passedLessons, unitFinished, unitsToSkip } from '../state/course';
 import { JumpSheet } from './placement/JumpSheet';
 import { pt } from './placement/copy';
-import { CampusMap, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, WorkTower } from './lines/LineHome';
+import { CampusMap, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
 
 /** NodeState is a lesson stop's look; it is the lesson's place in the course (done, tested out, next, locked). */
 const NodeState = LessonState;
@@ -201,20 +201,23 @@ export function PathScreen(props: Props) {
             <Text style={[styles.statText, { color: UI.goldInk }]}>{xp}</Text>
           </View>
         </View>
-        <View style={styles.switch}>
-          {Object.values(Locale).map((l) => (
-            <Pressable
-              key={l}
-              accessibilityRole="button"
-              onPress={() => props.onLocale(l)}
-              style={[styles.switchItem, l === locale && styles.switchOn]}
-            >
-              <Text style={[styles.switchText, l === locale && { color: '#fff' }]}>{LOCALE_LABELS[l]}</Text>
-            </Pressable>
-          ))}
+        <View style={styles.topRight}>
+          <MapButton locale={locale} onPress={() => setMapOpen(true)} />
+          <View style={styles.switch}>
+            {Object.values(Locale).map((l) => (
+              <Pressable
+                key={l}
+                accessibilityRole="button"
+                onPress={() => props.onLocale(l)}
+                style={[styles.switchItem, l === locale && styles.switchOn]}
+              >
+                <Text style={[styles.switchText, l === locale && { color: '#fff' }]}>{LOCALE_LABELS[l]}</Text>
+              </Pressable>
+            ))}
+          </View>
         </View>
       </View>
-      <LineSwitch line={line} goals={goals} locale={locale} onSelect={props.onLine} onMap={() => setMapOpen(true)} />
+      <LineSwitch line={line} goals={goals} locale={locale} onSelect={props.onLine} />
 
       {line === LineId.Life && <LifeTown line={LIFE} completed={passed} locale={locale} onStart={props.onStart} />}
       {line === LineId.Work && <WorkTower line={WORK} completed={passed} locale={locale} onStart={props.onStart} />}
@@ -766,6 +769,7 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     backgroundColor: UI.bg,
   },
+  topRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   stats: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   stat: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   statText: { fontSize: 18, fontWeight: '900' },
