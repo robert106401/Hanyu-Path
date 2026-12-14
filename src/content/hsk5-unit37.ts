@@ -1,0 +1,1768 @@
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
+
+const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HISTORY is Rina's column on Zheng He and the two countries, the unit's main reading text. */
+const HISTORY: Passage = {
+  title: { en: 'Six hundred years of friendship', id: 'Enam ratus tahun persahabatan' },
+  lines: [
+    {
+      sentence: say(
+        ['中国', '和', '印度尼西亚', '的', '交往', '有着', '悠久', '的', '历史', '。'],
+        'Contact between China and Indonesia has a long history.',
+        'Hubungan Tiongkok dan Indonesia punya sejarah panjang.',
+      ),
+    },
+    {
+      sentence: say(
+        [
+          '六',
+          '百',
+          '多',
+          '年',
+          '前',
+          '，',
+          '中国',
+          '古代',
+          '有',
+          '一',
+          '位',
+          '叫',
+          '郑和',
+          '的',
+          '人',
+          '，',
+          '曾经',
+          '带',
+          '着',
+          '很',
+          '大',
+          '的',
+          '船',
+          '队',
+          '七',
+          '次',
+          '出',
+          '海',
+          '。',
+        ],
+        'Over six hundred years ago a man named Zheng He led a huge fleet out to sea seven times.',
+        'Lebih dari enam ratus tahun lalu, seorang tokoh bernama Zheng He tujuh kali memimpin armada besar berlayar.',
+      ),
+    },
+    {
+      sentence: say(
+        ['他', '访问', '了', '很', '多', '海外', '的', '国家', '，', '最', '远', '到', '过_guo', '非洲', '。'],
+        'He visited many lands overseas, reaching as far as Africa.',
+        'Dia mengunjungi banyak negeri di seberang laut, paling jauh sampai Afrika.',
+      ),
+    },
+    {
+      sentence: say(
+        [
+          '郑和',
+          '的',
+          '船',
+          '队',
+          '曾经',
+          '几',
+          '次',
+          '来',
+          '到',
+          '印度尼西亚',
+          '，',
+          '跟',
+          '当',
+          '地',
+          '人',
+          '交换',
+          '东西',
+          '，',
+          '交',
+          '了',
+          '很',
+          '多',
+          '朋友',
+          '。',
+        ],
+        'His fleet came to Indonesia several times, trading goods and making many friends.',
+        'Armadanya beberapa kali datang ke Indonesia, bertukar barang dan berteman dengan banyak orang.',
+      ),
+    },
+    {
+      sentence: say(
+        [
+          '至今',
+          '，',
+          '印度尼西亚',
+          '还',
+          '有',
+          '不',
+          '少',
+          '地方',
+          '流传',
+          '着',
+          '郑和',
+          '的',
+          '故事',
+          '，',
+          '有的',
+          '城市',
+          '还',
+          '建',
+          '了',
+          '纪念',
+          '他',
+          '的',
+          '地方',
+          '。',
+        ],
+        'To this day stories of Zheng He are told in many places in Indonesia, and some cities have built memorials to him.',
+        'Sampai sekarang kisah Zheng He masih diceritakan di banyak tempat di Indonesia, dan beberapa kota membangun tempat untuk mengenangnya.',
+      ),
+    },
+    {
+      sentence: say(
+        [
+          '后来',
+          '，',
+          '很',
+          '多',
+          '中国',
+          '人',
+          '来',
+          '到',
+          '这里',
+          '生活',
+          '，',
+          '把',
+          '中华',
+          '的',
+          '风俗',
+          '和',
+          '传统',
+          '也',
+          '带',
+          '了',
+          '过来',
+          '。',
+        ],
+        'Later many Chinese came to live here and brought Chinese customs and traditions with them.',
+        'Kemudian banyak orang Tiongkok datang tinggal di sini dan membawa adat serta tradisi Tionghoa.',
+      ),
+    },
+    {
+      sentence: say(
+        ['比如', '，', '中医', '和', '中药', '现在', '在', '雅加达', '也', '很', '受', '欢迎', '。'],
+        'For example, Chinese medicine is now popular in Jakarta too.',
+        'Misalnya, pengobatan dan obat tradisional Tiongkok kini juga populer di Jakarta.',
+      ),
+    },
+    {
+      sentence: say(
+        [
+          '每',
+          '年',
+          '除夕',
+          '，',
+          '很',
+          '多',
+          '家庭',
+          '都',
+          '会',
+          '一起',
+          '吃',
+          '年夜饭',
+          '，',
+          '给',
+          '孩子',
+          '压岁钱',
+          '。',
+        ],
+        "Every New Year's Eve many families have dinner together and give children New Year money.",
+        'Setiap malam Tahun Baru Imlek banyak keluarga makan malam bersama dan memberi angpau kepada anak-anak.',
+      ),
+    },
+    {
+      sentence: say(
+        [
+          '街',
+          '上',
+          '还',
+          '能',
+          '看',
+          '到',
+          '红色',
+          '的',
+          '福',
+          '字',
+          '和',
+          '龙',
+          '，',
+          '它们',
+          '象征',
+          '着',
+          '幸福',
+          '和',
+          '快乐',
+          '。',
+        ],
+        'In the streets you see red 福 characters and dragons, symbols of happiness and joy.',
+        'Di jalan terlihat huruf 福 merah dan naga, lambang kebahagiaan dan kegembiraan.',
+      ),
+    },
+    {
+      sentence: say(
+        [
+          '同时',
+          '，',
+          '中国',
+          '人',
+          '也',
+          '通过',
+          '印度尼西亚',
+          '的',
+          '音乐',
+          '和',
+          '饭',
+          '菜',
+          '，',
+          '体验',
+          '到',
+          '了',
+          '这里',
+          '的',
+          '魅力',
+          '。',
+        ],
+        "At the same time, Chinese people have come to feel this country's charm through its music and food.",
+        'Sementara itu, orang Tiongkok juga merasakan pesona negeri ini lewat musik dan makanannya.',
+      ),
+    },
+    {
+      sentence: say(
+        ['两', '国', '人民', '的', '交往', '，', '体现', '了', '一', '个', '开放', '的', '世界', '。'],
+        'The contact between the two peoples reflects an open world.',
+        'Hubungan rakyat kedua negara mencerminkan dunia yang terbuka.',
+      ),
+    },
+    {
+      sentence: say(
+        [
+          '我',
+          '希望',
+          '我',
+          '的',
+          '文章',
+          '也',
+          '能',
+          '为',
+          '两',
+          '国',
+          '人民',
+          '传递',
+          '一点儿',
+          '友谊',
+          '，',
+          '增进',
+          '大家',
+          '的',
+          '了解',
+          '。',
+        ],
+        'I hope my articles can carry a little friendship between our peoples and deepen our understanding.',
+        'Aku berharap tulisanku bisa menyampaikan sedikit persahabatan dan meningkatkan saling pengertian.',
+      ),
+    },
+  ],
+};
+
+/** EVE is Rina and Li Ming on a video call on New Year's Eve, the unit's listening dialogue. */
+const EVE: Passage = {
+  title: { en: "New Year's Eve on video", id: 'Malam Tahun Baru lewat video' },
+  lines: [
+    {
+      speaker: Character.Li,
+      sentence: say(
+        ['丽娜', '，', '过年', '好', '！', '你们', '那儿', '几', '点', '了', '？'],
+        'Rina, happy New Year! What time is it there?',
+        'Rina, selamat Tahun Baru! Di sana jam berapa?',
+      ),
+    },
+    {
+      speaker: Character.Rina,
+      sentence: say(
+        ['晚上', '八', '点', '，', '我们', '和', '北京', '有', '一', '个', '小时', '的', '时差', '。'],
+        "Eight in the evening; we're an hour behind Beijing.",
+        'Jam delapan malam; kita beda satu jam dengan Beijing.',
+      ),
+    },
+    {
+      speaker: Character.Li,
+      sentence: say(
+        ['你', '在', '做', '什么', '呢', '？', '吃', '年夜饭', '了', '吗', '？'],
+        "What are you doing? Have you had New Year's Eve dinner?",
+        'Kamu sedang apa? Sudah makan malam Tahun Baru?',
+      ),
+    },
+    {
+      speaker: Character.Rina,
+      sentence: say(
+        ['正在', '吃', '呢', '，', '王', '老师', '请', '我', '去', '家', '里', '过_guo', '除夕', '。'],
+        "We're eating now; Teacher Wang invited me over for New Year's Eve.",
+        'Sedang makan; Pak/Bu Wang mengundangku merayakan malam Tahun Baru di rumah.',
+      ),
+    },
+    {
+      speaker: Character.Li,
+      sentence: say(
+        ['太', '好', '了', '，', '请', '你', '帮', '我', '谢谢', '王', '老师', '。'],
+        'Great. Please thank Teacher Wang for me.',
+        'Bagus, sampaikan terima kasihku kepada Pak/Bu Wang.',
+      ),
+    },
+    {
+      speaker: Character.Rina,
+      sentence: say(
+        ['王', '老师', '说', '了', '，', '什么', '麻烦', '不', '麻烦', '的', '，', '大家', '都', '是', '熟人', '。'],
+        "Teacher Wang says it's no trouble at all; we all know each other.",
+        'Kata Pak/Bu Wang, tidak merepotkan sama sekali, kita semua kenalan.',
+      ),
+    },
+    {
+      speaker: Character.Li,
+      sentence: say(['你', '今年', '的', '生肖', '是', '什么', '？'], "What's your zodiac animal?", 'Shiomu apa?'),
+    },
+    {
+      speaker: Character.Rina,
+      sentence: say(
+        [
+          '我',
+          '的',
+          '生肖',
+          '是',
+          '龙',
+          '，',
+          '王',
+          '老师',
+          '还',
+          '给',
+          '了',
+          '我',
+          '一',
+          '个',
+          '红包',
+          '，',
+          '说',
+          '是',
+          '压岁钱',
+          '。',
+        ],
+        'My sign is the dragon. Teacher Wang even gave me a red envelope as New Year money.',
+        'Shioku naga. Pak/Bu Wang bahkan memberiku angpau sebagai uang Tahun Baru.',
+      ),
+    },
+    {
+      speaker: Character.Li,
+      sentence: say(
+        ['你', '都', '工作', '了', '还', '能', '拿', '压岁钱', '，', '真', '幸运', '！'],
+        "You're working and still get New Year money. Lucky you!",
+        'Sudah bekerja masih dapat angpau, beruntung sekali!',
+      ),
+    },
+  ],
+};
+
+/** SHIP is the short story learners retell aloud. */
+const SHIP: Passage = {
+  title: { en: 'A visit from the sea', id: 'Kunjungan dari laut' },
+  lines: [
+    {
+      sentence: say(
+        ['六', '百', '多', '年', '前', '，', '郑和', '带', '着', '船', '队', '来', '到', '了', '印度尼西亚', '。'],
+        'Over six hundred years ago Zheng He brought his fleet to Indonesia.',
+        'Lebih dari enam ratus tahun lalu Zheng He membawa armadanya ke Indonesia.',
+      ),
+    },
+    {
+      sentence: say(
+        ['当', '地', '人', '亲切', '地', '迎', '接', '了', '他们', '。'],
+        'The local people welcomed them warmly.',
+        'Penduduk setempat menyambut mereka dengan ramah.',
+      ),
+    },
+    {
+      sentence: say(
+        ['两', '边', '的', '人', '互相', '交换', '东西', '，', '还', '交', '了', '朋友', '。'],
+        'People on both sides traded goods and made friends.',
+        'Kedua pihak saling bertukar barang dan berteman.',
+      ),
+    },
+    {
+      sentence: say(
+        ['郑和', '离开', '以后', '，', '他', '的', '故事', '一直', '流传', '到', '今天', '。'],
+        'After Zheng He left, his story was handed down to this day.',
+        'Setelah Zheng He pergi, kisahnya terus diwariskan sampai hari ini.',
+      ),
+    },
+    {
+      sentence: say(
+        ['现在', '，', '人', '们', '还', '会', '去', '纪念', '他', '的', '地方', '看', '看', '。'],
+        'People still visit the places that remember him.',
+        'Kini orang masih mengunjungi tempat-tempat untuk mengenangnya.',
+      ),
+    },
+  ],
+};
+
+/**
+ * HSK5_UNIT37 is Rina's column on six hundred years of contact between China and Indonesia: Zheng He's voyages, the customs they left behind, and New Year's Eve with friends today. 春节 is not a syllabus word, so the festival is 过年 / 除夕. Grammar: 〔五级 377〕 什么X不X（的）. Uses 2025 levels 1–4, HSK 5 units 1, 22 and 32–36 and this unit's words only. All text is original.
+ */
+export const HSK5_UNIT37: Unit = {
+  id: 'hsk5-u37',
+  level: 5,
+  title: { en: 'Old friends across the sea', id: 'Sahabat lama di seberang laut' },
+  scene: {
+    en: "Rina writes about Zheng He's voyages and how Chinese New Year is celebrated in Jakarta",
+    id: 'Rina menulis tentang pelayaran Zheng He dan perayaan Tahun Baru Imlek di Jakarta',
+  },
+  emblem: '交往',
+  lessons: [
+    {
+      id: 'hsk5-u37-l1',
+      title: { en: 'Six centuries of contact', id: 'Enam abad hubungan' },
+      teaches: ['古代', '悠久', '交往', '访问', '海外', '中外', '非洲', '曾', '至今', '流传', '纪念', '传', '郑和'],
+      exercises: [
+        {
+          kind: K.NewWord,
+          word: '郑和',
+          example: say(
+            ['郑和', '是', '中国', '古代', '很', '有名', '的', '人', '。'],
+            'Zheng He was a famous figure in ancient China.',
+            'Zheng He tokoh terkenal di Tiongkok kuno.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '古代',
+          example: say(
+            ['古代', '的', '人', '怎么', '过年', '？'],
+            'How did people celebrate the New Year in ancient times?',
+            'Bagaimana orang zaman kuno merayakan Tahun Baru?',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '悠久',
+          example: say(
+            ['中国', '有', '悠久', '的', '历史', '。'],
+            'China has a long history.',
+            'Tiongkok punya sejarah yang panjang.',
+          ),
+          collocations: [say(['历史', '悠久'], 'a long history', 'sejarah panjang')],
+        },
+        {
+          kind: K.NewWord,
+          word: '交往',
+          example: say(
+            ['两', '国', '人民', '的', '交往', '越', '来', '越', '多', '。'],
+            'Contact between the two peoples keeps growing.',
+            'Hubungan rakyat kedua negara makin erat.',
+          ),
+        },
+        { kind: K.ChooseMeaning, word: '交往', options: ['交往', '访问', '纪念'] },
+        {
+          kind: K.NewWord,
+          word: '访问',
+          example: say(
+            ['他', '明年', '要', '去', '北京', '访问', '。'],
+            "He'll make a visit to Beijing next year.",
+            'Tahun depan dia akan berkunjung ke Beijing.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '海外',
+          example: say(
+            ['很', '多', '中国', '人', '在', '海外', '生活', '。'],
+            'Many Chinese people live overseas.',
+            'Banyak orang Tiongkok tinggal di luar negeri.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '中外',
+          example: say(
+            ['这', '家', '饭馆', '的', '客人', '来自', '中外', '各地', '。'],
+            "This restaurant's guests come from all over China and abroad.",
+            'Tamu restoran ini datang dari Tiongkok dan berbagai negara.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '非洲',
+          example: say(
+            ['他', '去', '过_guo', '非洲', '旅行', '。'],
+            'He has travelled to Africa.',
+            'Dia pernah berwisata ke Afrika.',
+          ),
+        },
+        { kind: K.Listen, word: '非洲', options: ['非洲', '飞机', '发烧'] },
+        {
+          kind: K.NewWord,
+          word: '曾',
+          example: say(
+            ['他', '曾', '在', '雅加达', '住', '过_guo', '三', '年', '。'],
+            'He once lived in Jakarta for three years.',
+            'Dia pernah tinggal di Jakarta tiga tahun.',
+          ),
+        },
+        {
+          kind: K.Contrast,
+          words: ['曾', '曾经'],
+          note: {
+            en: '曾 is the shorter, more formal, written form of 曾经 "once, at some time in the past". Both often go with 过.',
+            id: '曾 adalah bentuk pendek, lebih formal dan tertulis dari 曾经 "pernah". Keduanya sering dengan 过.',
+          },
+          sentence: say(
+            ['郑和', '曾', '七', '次', '出', '海', '。'],
+            'Zheng He went to sea seven times.',
+            'Zheng He pernah tujuh kali berlayar.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '至今',
+          example: say(
+            ['这个', '故事', '至今', '还', '在', '流传', '。'],
+            'This story is still told to this day.',
+            'Kisah ini masih diceritakan sampai sekarang.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '流传',
+          example: say(
+            ['这', '首', '歌', '已经', '流传', '了', '很', '多', '年', '。'],
+            'This song has been handed down for many years.',
+            'Lagu ini sudah diwariskan bertahun-tahun.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '纪念',
+          example: say(
+            ['我们', '一起', '照', '了', '一', '张', '照片', '做', '纪念', '。'],
+            'We took a photo together as a keepsake.',
+            'Kami berfoto bersama sebagai kenang-kenangan.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '传',
+          example: say(
+            ['这个', '消息', '很', '快', '就', '传', '开', '了', '。'],
+            'The news spread quickly.',
+            'Kabar ini cepat tersebar.',
+          ),
+        },
+        {
+          kind: K.Collocate,
+          pairs: [
+            ['历史', '悠久'],
+            ['访问', '中国'],
+            ['流传', '至今'],
+          ],
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['中国', '和', '印度尼西亚', '的', '交往', '有着', '悠久', '的', '历史', '。'],
+            'Contact between China and Indonesia has a long history.',
+            'Hubungan Tiongkok dan Indonesia punya sejarah panjang.',
+          ),
+          distractors: ['非洲', '纪念'],
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['郑和', '的', '故事', '至今', '还', '在', '流传', '。'],
+            "Zheng He's story is still told today.",
+            'Kisah Zheng He masih diceritakan sampai sekarang.',
+          ),
+          distractors: ['访问', '海外'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Li,
+          prompt: say(['你', '知道', '郑和', '吗', '？'], 'Do you know about Zheng He?', 'Kamu tahu Zheng He?'),
+          options: [
+            say(
+              ['知道', '，', '他', '今天', '没有', '来', '上课', '。'],
+              "Yes, he didn't come to class today.",
+              'Tahu, hari ini dia tidak masuk kelas.',
+            ),
+            say(
+              ['知道', '，', '他', '曾经', '带', '着', '船', '队', '来', '过_guo', '印度尼西亚', '。'],
+              'Yes, he once brought a fleet to Indonesia.',
+              'Tahu, dia pernah membawa armada ke Indonesia.',
+            ),
+            say(
+              ['不', '知道', '，', '我', '没有', '去', '过_guo', '非洲', '。'],
+              "No, I've never been to Africa.",
+              'Tidak, aku belum pernah ke Afrika.',
+            ),
+          ],
+          answer: 1,
+        },
+        { kind: K.Match, words: ['古代', '海外', '中外', '传'] },
+      ],
+    },
+    {
+      id: 'hsk5-u37-l2',
+      title: { en: 'New Year customs', id: 'Adat Tahun Baru' },
+      teaches: ['传统', '风俗', '除夕', '年夜饭', '压岁钱', '福', '龙', '生肖', '元旦', '象征', '迎', '赏'],
+      exercises: [
+        {
+          kind: K.NewWord,
+          word: '传统',
+          example: say(
+            ['过年', '吃', '饺子', '是', '北方', '的', '传统', '。'],
+            'Eating dumplings at New Year is a northern tradition.',
+            'Makan pangsit saat Tahun Baru adalah tradisi utara.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '风俗',
+          example: say(
+            ['每', '个', '地方', '过年', '的', '风俗', '都', '不', '一样', '。'],
+            'New Year customs differ from place to place.',
+            'Adat Tahun Baru berbeda di setiap tempat.',
+          ),
+        },
+        {
+          kind: K.Contrast,
+          words: ['传统', '风俗'],
+          note: {
+            en: '传统 is anything handed down over time: ideas, arts, ways of doing things, and it is also an adjective (传统节日). 风俗 is a custom of a place, how people there do things on certain days (过年的风俗).',
+            id: '传统 adalah apa pun yang diwariskan: gagasan, seni, cara, dan juga kata sifat (传统节日). 风俗 adalah adat suatu tempat pada hari tertentu (过年的风俗).',
+          },
+          sentence: say(
+            ['这里', '有', '一', '个', '特别', '的', '风俗', '。'],
+            "There's a special custom here.",
+            'Di sini ada adat yang khas.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '除夕',
+          example: say(
+            ['除夕', '晚上', '，', '一', '家人', '坐', '在', '一起', '。'],
+            "On New Year's Eve the whole family sits together.",
+            'Pada malam Tahun Baru seluruh keluarga berkumpul.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '年夜饭',
+          example: say(
+            ['妈妈', '做', '了', '很', '多', '菜', '，', '这', '就是', '我们', '家', '的', '年夜饭', '。'],
+            "Mum cooked lots of dishes: our New Year's Eve dinner.",
+            'Ibu memasak banyak hidangan: makan malam Tahun Baru keluarga kami.',
+          ),
+        },
+        { kind: K.ChooseMeaning, word: '年夜饭', options: ['年夜饭', '除夕', '风俗'] },
+        {
+          kind: K.NewWord,
+          word: '压岁钱',
+          example: say(
+            ['孩子', '们', '最', '喜欢', '拿', '压岁钱', '。'],
+            'Children love getting New Year money most.',
+            'Anak-anak paling suka menerima angpau.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '福',
+          example: say(
+            ['门', '上', '有', '一', '个', '红色', '的', '福', '字', '。'],
+            'There is a red 福 character on the door.',
+            'Di pintu ada huruf 福 merah.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '龙',
+          example: say(
+            ['在', '中国', '，', '龙', '象征', '着', '力量', '。'],
+            'In China the dragon symbolises strength.',
+            'Di Tiongkok naga melambangkan kekuatan.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '象征',
+          example: say(
+            ['红色', '象征', '着', '幸福', '。'],
+            'Red symbolises happiness.',
+            'Warna merah melambangkan kebahagiaan.',
+          ),
+        },
+        { kind: K.Listen, word: '象征', options: ['象征', '想象', '现在'] },
+        {
+          kind: K.NewWord,
+          word: '生肖',
+          example: say(
+            ['中国', '人', '用', '十', '二', '个', '动物', '做', '生肖', '。'],
+            'Chinese people use twelve animals as zodiac signs.',
+            'Orang Tiongkok memakai dua belas hewan sebagai shio.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '元旦',
+          example: say(
+            ['元旦', '是', '一', '月', '一', '号', '。'],
+            "New Year's Day is the first of January.",
+            'Tahun Baru jatuh pada tanggal satu Januari.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '迎',
+          example: say(
+            ['大家', '一起', '放', '音乐', '迎', '新年', '。'],
+            'Everyone played music together to welcome the New Year.',
+            'Semua orang memutar musik bersama menyambut Tahun Baru.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '赏',
+          example: say(
+            ['晚上', '我们', '一起', '去', '公园', '赏', '月', '。'],
+            'In the evening we went to the park to admire the moon.',
+            'Malam hari kami ke taman menikmati bulan.',
+          ),
+        },
+        {
+          kind: K.Collocate,
+          pairs: [
+            ['传统', '节日'],
+            ['吃', '年夜饭'],
+            ['迎', '新年'],
+          ],
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['除夕', '晚上', '，', '一', '家人', '一起', '吃', '年夜饭', '。'],
+            "On New Year's Eve the family has dinner together.",
+            'Pada malam Tahun Baru keluarga makan malam bersama.',
+          ),
+          distractors: ['元旦', '赏'],
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['红色', '的', '福', '字', '象征', '着', '幸福', '。'],
+            'A red 福 character symbolises happiness.',
+            'Huruf 福 merah melambangkan kebahagiaan.',
+          ),
+          distractors: ['生肖', '压岁钱'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Rina,
+          prompt: say(['你', '的', '生肖', '是', '什么', '？'], "What's your zodiac sign?", 'Shiomu apa?'),
+          options: [
+            say(
+              ['我', '喜欢', '吃', '年夜饭', '。'],
+              "I like New Year's Eve dinner.",
+              'Aku suka makan malam Tahun Baru.',
+            ),
+            say(['我', '的', '生肖', '是', '龙', '。'], 'My sign is the dragon.', 'Shioku naga.'),
+            say(
+              ['元旦', '是', '一', '月', '一', '号', '。'],
+              "New Year's Day is the first of January.",
+              'Tahun Baru tanggal satu Januari.',
+            ),
+          ],
+          answer: 1,
+        },
+        { kind: K.Match, words: ['风俗', '压岁钱', '龙', '元旦'] },
+      ],
+    },
+    {
+      id: 'hsk5-u37-l3',
+      title: { en: 'Friends and acquaintances', id: 'Teman dan kenalan' },
+      teaches: ['贵姓', '熟人', '握手', '亲切', '真诚', '尊敬', '约定', '分别', '时差', '长久', '深厚', '交换', '提起'],
+      exercises: [
+        {
+          kind: K.NewWord,
+          word: '贵姓',
+          example: say(
+            ['您', '贵姓', '？', '我', '姓', '王', '。'],
+            'May I ask your surname? My surname is Wang.',
+            'Boleh tahu nama keluarga Anda? Saya bermarga Wang.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '熟人',
+          example: say(
+            ['在', '这里', '我', '一', '个', '熟人', '也', '没有', '。'],
+            "I don't know anyone here.",
+            'Di sini aku tidak punya satu kenalan pun.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '握手',
+          example: say(
+            ['两', '个', '人', '见面', '的', '时候', '握', '了', '握手', '。'],
+            'The two shook hands when they met.',
+            'Keduanya berjabat tangan saat bertemu.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '亲切',
+          example: say(
+            ['王', '老师', '说话', '总是', '很', '亲切', '。'],
+            'Teacher Wang always speaks warmly.',
+            'Pak/Bu Wang selalu berbicara dengan ramah.',
+          ),
+        },
+        { kind: K.ChooseMeaning, word: '亲切', options: ['亲切', '真诚', '熟人'] },
+        {
+          kind: K.NewWord,
+          word: '真诚',
+          example: say(
+            ['谢谢', '你', '真诚', '的', '帮助', '。'],
+            'Thank you for your sincere help.',
+            'Terima kasih atas bantuanmu yang tulus.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '尊敬',
+          example: say(
+            ['学生', '们', '都', '很', '尊敬', '这', '位', '老师', '。'],
+            'The students all respect this teacher.',
+            'Murid-murid semua menghormati guru ini.',
+          ),
+        },
+        { kind: K.Listen, word: '尊敬', options: ['尊敬', '准备', '遵守'] },
+        {
+          kind: K.NewWord,
+          word: '约定',
+          example: say(
+            ['我们', '约定', '明年', '再见', '面', '。'],
+            'We agreed to meet again next year.',
+            'Kami berjanji bertemu lagi tahun depan.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '分别',
+          example: say(
+            ['我们', '分别', '了', '五', '年', '，', '终于', '又', '见面', '了', '。'],
+            "We'd been apart five years and finally met again.",
+            'Kami berpisah lima tahun dan akhirnya bertemu lagi.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '时差',
+          example: say(
+            ['北京', '和', '雅加达', '有', '一', '个', '小时', '的', '时差', '。'],
+            "There's a one-hour time difference between Beijing and Jakarta.",
+            'Beijing dan Jakarta berbeda waktu satu jam.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '长久',
+          example: say(
+            ['我', '希望', '我们', '的', '友谊', '长久', '。'],
+            'I hope our friendship lasts.',
+            'Aku harap persahabatan kita langgeng.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '深厚',
+          example: say(
+            ['他们', '之间', '有', '很', '深厚', '的', '友谊', '。'],
+            'There is a deep friendship between them.',
+            'Di antara mereka ada persahabatan yang mendalam.',
+          ),
+          collocations: [say(['深厚', '的', '友谊'], 'a deep friendship', 'persahabatan yang mendalam')],
+        },
+        {
+          kind: K.NewWord,
+          word: '交换',
+          example: say(
+            ['我们', '交换', '了', '电话', '号码', '。'],
+            'We exchanged phone numbers.',
+            'Kami bertukar nomor telepon.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '提起',
+          example: say(
+            ['一', '提起', '北京', '，', '她', '就', '很', '想', '那里', '的', '朋友', '。'],
+            'Whenever Beijing comes up, she misses her friends there.',
+            'Setiap kali Beijing disebut, dia rindu teman-temannya di sana.',
+          ),
+        },
+        {
+          kind: K.Collocate,
+          pairs: [
+            ['交换', '礼物'],
+            ['深厚', '友谊'],
+            ['尊敬', '老师'],
+          ],
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['我们', '约定', '明年', '在', '北京', '见面', '。'],
+            'We agreed to meet in Beijing next year.',
+            'Kami berjanji bertemu di Beijing tahun depan.',
+          ),
+          distractors: ['时差', '贵姓'],
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['他们', '之间', '有', '深厚', '的', '友谊', '。'],
+            'There is a deep friendship between them.',
+            'Di antara mereka ada persahabatan yang mendalam.',
+          ),
+          distractors: ['熟人', '分别'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Wang,
+          prompt: say(['您', '贵姓', '？'], 'May I ask your surname?', 'Boleh tahu nama keluarga Anda?'),
+          options: [
+            say(['我', '是', '雅加达', '人', '。'], "I'm from Jakarta.", 'Saya orang Jakarta.'),
+            say(['我', '今年', '二', '十', '五', '岁', '。'], "I'm twenty-five.", 'Saya dua puluh lima tahun.'),
+            say(
+              ['我', '也', '姓', '王', '，', '跟', '您', '一样', '。'],
+              'My surname is Wang too, like yours.',
+              'Saya juga bermarga Wang, sama seperti Anda.',
+            ),
+          ],
+          answer: 2,
+        },
+        { kind: K.Match, words: ['握手', '约定', '长久', '提起'] },
+      ],
+    },
+    {
+      id: 'hsk5-u37-l4',
+      title: { en: 'Getting to know each other', id: 'Saling mengenal' },
+      teaches: [
+        '中华',
+        '中华民族',
+        '族',
+        '中医',
+        '中药',
+        '魅力',
+        '体现',
+        '体验',
+        '接触',
+        '开放',
+        '加深',
+        '增进',
+        '传递',
+      ],
+      exercises: [
+        {
+          kind: K.NewWord,
+          word: '中华',
+          example: say(
+            ['这里', '的', '人', '很', '喜欢', '中华', '文化', '。'],
+            'People here love Chinese culture.',
+            'Orang di sini suka budaya Tionghoa.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '中华民族',
+          example: say(
+            ['中华民族', '有', '很', '多', '传统', '节日', '。'],
+            'The Chinese nation has many traditional festivals.',
+            'Bangsa Tionghoa punya banyak hari raya tradisional.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '族',
+          example: say(
+            ['中国', '各', '族', '人民', '都', '过年', '。'],
+            "All of China's ethnic groups celebrate the New Year.",
+            'Semua suku bangsa di Tiongkok merayakan Tahun Baru.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '中医',
+          example: say(
+            ['奶奶', '身体', '不', '舒服', '的', '时候', '喜欢', '看', '中医', '。'],
+            'When Grandma feels unwell, she likes to see a Chinese medicine doctor.',
+            'Saat tidak enak badan, nenek suka berobat ke tabib Tiongkok.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '中药',
+          example: say(
+            ['中药', '有点儿', '苦', '，', '但是', '很', '有用', '。'],
+            'Chinese medicine is a bit bitter but works.',
+            'Obat Tiongkok agak pahit tapi manjur.',
+          ),
+        },
+        { kind: K.ChooseMeaning, word: '中药', options: ['中药', '中医', '中华'] },
+        {
+          kind: K.NewWord,
+          word: '魅力',
+          example: say(
+            ['这个', '城市', '很', '有', '魅力', '。'],
+            'This city is full of charm.',
+            'Kota ini penuh pesona.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '体现',
+          example: say(
+            ['这个', '节日', '体现', '了', '两', '种', '文化', '的', '交流', '。'],
+            'This festival reflects an exchange between two cultures.',
+            'Hari raya ini mencerminkan pertukaran dua budaya.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '体验',
+          example: say(
+            ['我', '想', '去', '中国', '体验', '一下', '那里', '的', '生活', '。'],
+            'I want to experience life in China.',
+            'Aku ingin merasakan kehidupan di Tiongkok.',
+          ),
+        },
+        {
+          kind: K.Contrast,
+          words: ['体现', '体验'],
+          note: {
+            en: '体现 means something shows or reflects an idea or quality (体现了友谊). 体验 means a person experiences something for themselves (体验生活).',
+            id: '体现 berarti sesuatu mencerminkan gagasan atau sifat (体现了友谊). 体验 berarti seseorang mengalami sendiri (体验生活).',
+          },
+          sentence: say(
+            ['他', '去', '农村', '体验', '了', '一', '个', '月', '的', '生活', '。'],
+            'He went to the countryside to experience life there for a month.',
+            'Dia ke desa untuk merasakan kehidupan di sana selama sebulan.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '接触',
+          example: say(
+            ['她', '第', '一', '次', '接触', '中文', '是', '在', '十', '五', '岁', '。'],
+            'She first came across Chinese at fifteen.',
+            'Dia pertama kali mengenal bahasa Mandarin pada usia lima belas.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '开放',
+          example: say(
+            ['这个', '城市', '很', '开放', '，', '欢迎', '世界', '各地', '的', '人', '。'],
+            'This city is open and welcomes people from all over.',
+            'Kota ini terbuka dan menyambut orang dari seluruh dunia.',
+          ),
+        },
+        { kind: K.Listen, word: '开放', options: ['开放', '开始', '方法'] },
+        {
+          kind: K.NewWord,
+          word: '加深',
+          example: say(
+            ['这', '次', '旅行', '加深', '了', '我', '对', '中国', '的', '了解', '。'],
+            'This trip deepened my understanding of China.',
+            'Perjalanan ini memperdalam pemahamanku tentang Tiongkok.',
+          ),
+        },
+        {
+          kind: K.NewWord,
+          word: '增进',
+          example: say(
+            ['交流', '可以', '增进', '两', '国', '人民', '的', '友谊', '。'],
+            'Exchanges can strengthen the friendship between two peoples.',
+            'Pertukaran bisa mempererat persahabatan rakyat dua negara.',
+          ),
+          collocations: [say(['增进', '友谊'], 'strengthen friendship', 'mempererat persahabatan')],
+        },
+        {
+          kind: K.NewWord,
+          word: '传递',
+          example: say(
+            ['一', '张', '照片', '也', '能', '传递', '很', '多', '情感', '。'],
+            'A single photo can convey a lot of feeling.',
+            'Satu foto pun bisa menyampaikan banyak perasaan.',
+          ),
+        },
+        {
+          kind: K.Collocate,
+          pairs: [
+            ['增进', '友谊'],
+            ['加深', '了解'],
+            ['体验', '生活'],
+          ],
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['这', '次', '访问', '增进', '了', '两', '国', '人民', '的', '友谊', '。'],
+            'This visit strengthened the friendship between the two peoples.',
+            'Kunjungan ini mempererat persahabatan rakyat kedua negara.',
+          ),
+          distractors: ['中药', '族'],
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['我', '想', '去', '北京', '体验', '一下', '传统', '的', '风俗', '。'],
+            "I'd like to go to Beijing to experience its traditional customs.",
+            'Aku ingin ke Beijing merasakan adat tradisionalnya.',
+          ),
+          distractors: ['魅力', '接触'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Li,
+          prompt: say(
+            ['你', '第', '一', '次', '接触', '中国', '文化', '是', '什么', '时候', '？'],
+            'When did you first come across Chinese culture?',
+            'Kapan kamu pertama kali mengenal budaya Tiongkok?',
+          ),
+          options: [
+            say(
+              ['小时候', '，', '我', '奶奶', '常', '给', '我', '讲', '中国', '的', '故事', '。'],
+              'As a child; my grandma often told me Chinese stories.',
+              'Waktu kecil, nenekku sering bercerita tentang Tiongkok.',
+            ),
+            say(
+              ['我', '很', '喜欢', '吃', '中药', '。'],
+              'I really like taking Chinese medicine.',
+              'Aku suka minum obat Tiongkok.',
+            ),
+            say(['中国', '很', '大', '。'], 'China is big.', 'Tiongkok besar.'),
+          ],
+          answer: 0,
+        },
+        { kind: K.Match, words: ['中华', '中医', '魅力', '开放'] },
+      ],
+    },
+    {
+      id: 'hsk5-u37-l5',
+      title: { en: 'Reading: six hundred years of friendship', id: 'Membaca: enam ratus tahun persahabatan' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HISTORY },
+        {
+          kind: K.Grammar,
+          card: {
+            title: {
+              en: '〔五级 377〕 什么X不X（的）: no need to talk about X',
+              id: '〔五级 377〕 什么X不X（的）: tidak usah bicara soal X',
+            },
+            pattern: '什么 + X + 不 + X（的）',
+            rule: {
+              en: '什么X不X的 brushes aside what someone just said, often thanks, apologies or worries, to show it does not matter between friends: 什么谢不谢的 "don\'t mention thanks". The next sentence usually gives the reason.',
+              id: '什么X不X的 menepis ucapan seseorang, sering terima kasih, maaf, atau kekhawatiran, untuk menunjukkan itu tidak penting di antara teman: 什么谢不谢的 "tidak usah berterima kasih". Kalimat berikutnya biasanya memberi alasan.',
+            },
+            examples: [
+              say(
+                ['什么', '客气', '不客气', '的', '，', '大家', '都', '是', '熟人', '。'],
+                'No need to be polite; we all know each other.',
+                'Tidak usah sungkan segala, kita semua kenalan.',
+              ),
+              say(
+                ['什么', '麻烦', '不', '麻烦', '的', '，', '朋友', '就', '应该', '互相', '帮忙', '。'],
+                "It's no trouble at all; friends should help each other.",
+                'Tidak merepotkan sama sekali, teman memang harus saling membantu.',
+              ),
+              say(
+                ['什么', '贵', '不', '贵', '的', '，', '你', '喜欢', '就', '好', '。'],
+                'Never mind the price; as long as you like it.',
+                'Tidak usah pikirkan mahal atau tidak, yang penting kamu suka.',
+              ),
+            ],
+          },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HISTORY,
+          question: {
+            prompt: say(
+              ['郑和', '最', '远', '到', '过_guo', '哪里', '？'],
+              'How far did Zheng He travel?',
+              'Seberapa jauh perjalanan Zheng He?',
+            ),
+            options: [
+              say(['北京'], 'Beijing', 'Beijing'),
+              say(['非洲'], 'Africa', 'Afrika'),
+              say(['雅加达'], 'Jakarta', 'Jakarta'),
+              say(['亚洲'], 'Asia', 'Asia'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 4 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HISTORY,
+          question: {
+            prompt: say(
+              ['郑和', '的', '船', '队', '来', '到', '印度尼西亚', '以后', '做', '了', '什么', '？'],
+              "What did Zheng He's fleet do in Indonesia?",
+              'Apa yang dilakukan armada Zheng He di Indonesia?',
+            ),
+            options: [
+              say(['建', '了', '很', '多', '大厦'], 'Built many towers', 'Membangun banyak gedung'),
+              say(['一直', '住', '在', '那里'], 'Stayed there for good', 'Menetap di sana'),
+              say(
+                ['跟', '当', '地', '人', '交换', '东西', '，', '交', '了', '朋友'],
+                'Traded with locals and made friends',
+                'Bertukar barang dengan penduduk dan berteman',
+              ),
+              say(['教', '当', '地', '人', '中文'], 'Taught locals Chinese', 'Mengajari penduduk bahasa Mandarin'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 4 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HISTORY,
+          question: {
+            prompt: say(
+              ['街', '上', '的', '福', '字', '和', '龙', '象征', '着', '什么', '？'],
+              'What do the 福 characters and dragons symbolise?',
+              'Apa yang dilambangkan huruf 福 dan naga?',
+            ),
+            options: [
+              say(['力量', '和', '胜利'], 'Strength and victory', 'Kekuatan dan kemenangan'),
+              say(['古代', '的', '历史'], 'Ancient history', 'Sejarah kuno'),
+              say(['两', '国', '的', '友谊'], 'Friendship between the countries', 'Persahabatan dua negara'),
+              say(['幸福', '和', '快乐'], 'Happiness and joy', 'Kebahagiaan dan kegembiraan'),
+            ],
+            answer: 3,
+          },
+          part: { index: 3, of: 4 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HISTORY,
+          question: {
+            prompt: say(
+              ['丽娜', '希望', '她', '的', '文章', '能', '做', '什么', '？'],
+              'What does Rina hope her articles can do?',
+              'Apa harapan Rina untuk tulisannya?',
+            ),
+            options: [
+              say(
+                ['增进', '两', '国', '人民', '的', '了解'],
+                'Deepen understanding between the two peoples',
+                'Meningkatkan saling pengertian rakyat dua negara',
+              ),
+              say(
+                ['让', '更', '多', '人', '去', '非洲'],
+                'Get more people to visit Africa',
+                'Membuat lebih banyak orang ke Afrika',
+              ),
+              say(['介绍', '中药'], 'Introduce Chinese medicine', 'Memperkenalkan obat Tiongkok'),
+              say(['让', '她', '成为', '作家'], 'Make her a writer', 'Menjadikannya penulis'),
+            ],
+            answer: 0,
+          },
+          part: { index: 4, of: 4 },
+        },
+        {
+          kind: K.Cloze,
+          lines: [
+            say(
+              [
+                '中国',
+                '和',
+                '印度尼西亚',
+                '的',
+                '交往',
+                '有着',
+                '悠久',
+                '的',
+                '历史',
+                '，',
+                '郑和',
+                '的',
+                '故事',
+                '至今',
+                '还',
+                '在',
+                '流传',
+                '。',
+              ],
+              "China and Indonesia have a long history of contact, and Zheng He's story is still told today.",
+              'Tiongkok dan Indonesia punya sejarah hubungan panjang, dan kisah Zheng He masih diceritakan sampai sekarang.',
+            ),
+            say(
+              [
+                '街',
+                '上',
+                '红色',
+                '的',
+                '福',
+                '字',
+                '象征',
+                '着',
+                '幸福',
+                '，',
+                '体现',
+                '了',
+                '中华',
+                '的',
+                '传统',
+                '。',
+              ],
+              'The red 福 characters in the streets symbolise happiness and reflect Chinese tradition.',
+              'Huruf 福 merah di jalan melambangkan kebahagiaan dan mencerminkan tradisi Tionghoa.',
+            ),
+          ],
+          gaps: [
+            { line: 0, index: 6, options: ['悠久', '长久', '深厚', '亲切'] },
+            { line: 0, index: 16, options: ['流传', '传递', '交换', '访问'] },
+            { line: 1, index: 6, options: ['象征', '提起', '接触', '纪念'] },
+            { line: 1, index: 10, options: ['体现', '体验', '增进', '加深'] },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'hsk5-u37-l6',
+      title: { en: "Listening: New Year's Eve on video", id: 'Mendengar: malam Tahun Baru lewat video' },
+      teaches: [],
+      exercises: [
+        {
+          kind: K.ListenPassage,
+          passage: EVE,
+          question: {
+            prompt: say(
+              ['北京', '和', '雅加达', '有', '多少', '时差', '？'],
+              "What's the time difference between Beijing and Jakarta?",
+              'Berapa perbedaan waktu Beijing dan Jakarta?',
+            ),
+            options: [
+              say(['没有', '时差'], 'None', 'Tidak ada'),
+              say(['一', '个', '小时'], 'One hour', 'Satu jam'),
+              say(['两', '个', '小时'], 'Two hours', 'Dua jam'),
+              say(['八', '个', '小时'], 'Eight hours', 'Delapan jam'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: EVE,
+          question: {
+            prompt: say(
+              ['丽娜', '在', '哪儿', '过_guo', '除夕', '？'],
+              "Where is Rina spending New Year's Eve?",
+              'Di mana Rina merayakan malam Tahun Baru?',
+            ),
+            options: [
+              say(['在', '自己', '家'], 'At her own home', 'Di rumahnya sendiri'),
+              say(['在', '饭馆'], 'At a restaurant', 'Di restoran'),
+              say(['在', '王', '老师', '家'], "At Teacher Wang's home", 'Di rumah Pak/Bu Wang'),
+              say(['在', '北京'], 'In Beijing', 'Di Beijing'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: EVE,
+          question: {
+            prompt: say(
+              ['王', '老师', '给', '了', '丽娜', '什么', '？'],
+              'What did Teacher Wang give Rina?',
+              'Apa yang diberikan Pak/Bu Wang kepada Rina?',
+            ),
+            options: [
+              say(['一', '本', '书'], 'A book', 'Sebuah buku'),
+              say(['一', '张', '照片'], 'A photo', 'Sebuah foto'),
+              say(['一', '支', '毛笔'], 'A writing brush', 'Sebatang kuas'),
+              say(['压岁钱'], 'New Year money', 'Angpau'),
+            ],
+            answer: 3,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.Order,
+          items: [
+            say(
+              ['郑和', '带', '着', '船', '队', '出', '海', '。'],
+              'Zheng He set out to sea with his fleet.',
+              'Zheng He berlayar bersama armadanya.',
+            ),
+            say(
+              ['船', '队', '来', '到', '了', '印度尼西亚', '。'],
+              'The fleet reached Indonesia.',
+              'Armada itu tiba di Indonesia.',
+            ),
+            say(
+              ['两', '边', '的', '人', '交换', '东西', '，', '交', '了', '朋友', '。'],
+              'People on both sides traded and made friends.',
+              'Kedua pihak bertukar barang dan berteman.',
+            ),
+            say(
+              ['后来', '很', '多', '中国', '人', '来', '到', '这里', '生活', '。'],
+              'Later many Chinese came to live here.',
+              'Kemudian banyak orang Tiongkok datang tinggal di sini.',
+            ),
+            say(
+              ['中华', '的', '风俗', '在', '这里', '流传', '到', '今天', '。'],
+              'Chinese customs here have been handed down to this day.',
+              'Adat Tionghoa di sini diwariskan sampai hari ini.',
+            ),
+          ],
+          hint: { en: 'Put the history in order.', id: 'Urutkan sejarahnya.' },
+        },
+        {
+          kind: K.Speak,
+          sentence: say(
+            ['什么', '麻烦', '不', '麻烦', '的', '，', '大家', '都', '是', '朋友', '。'],
+            "It's no trouble at all; we're all friends.",
+            'Tidak merepotkan sama sekali, kita semua teman.',
+          ),
+        },
+      ],
+    },
+    {
+      id: 'hsk5-u37-l7',
+      title: { en: 'Writing: a festival in my home', id: 'Menulis: hari raya di rumahku' },
+      teaches: [],
+      exercises: [
+        {
+          kind: K.Insert,
+          lines: [
+            say(
+              ['在', '我们', '家', '，', '元旦', '是', '一', '个', '很', '重要', '的', '节日', '。'],
+              "In our family New Year's Day is an important holiday.",
+              'Di keluarga kami Tahun Baru adalah hari yang penting.',
+            ),
+            say(
+              ['前', '一', '天', '晚上', '，', '全', '家人', '都', '回', '到', '爷爷', '奶奶', '家', '。'],
+              "The night before, the whole family goes back to Grandpa and Grandma's.",
+              'Malam sebelumnya seluruh keluarga pulang ke rumah kakek nenek.',
+            ),
+            say(
+              [
+                '大家',
+                '一起',
+                '做饭',
+                '，',
+                '一起',
+                '看',
+                '电视',
+                '，',
+                '十',
+                '二',
+                '点',
+                '的',
+                '时候',
+                '一起',
+                '迎',
+                '新年',
+                '。',
+              ],
+              'We cook and watch TV together and welcome the New Year at midnight.',
+              'Kami memasak dan menonton TV bersama, lalu menyambut Tahun Baru pada tengah malam.',
+            ),
+            say(
+              [
+                '第',
+                '二',
+                '天',
+                '，',
+                '我们',
+                '去',
+                '看',
+                '亲戚',
+                '和',
+                '熟人',
+                '，',
+                '互相',
+                '说',
+                '新年',
+                '快乐',
+                '。',
+              ],
+              'The next day we visit relatives and friends and wish each other Happy New Year.',
+              'Esok harinya kami mengunjungi kerabat dan kenalan, saling mengucapkan selamat Tahun Baru.',
+            ),
+            say(
+              ['我', '觉得', '这个', '传统', '体现', '了', '家人', '之间', '深厚', '的', '情感', '。'],
+              'I think this tradition reflects the deep bond within a family.',
+              'Menurutku tradisi ini mencerminkan ikatan mendalam dalam keluarga.',
+            ),
+          ],
+          removed: [1, 3],
+          extra: [
+            say(
+              ['我', '哥哥', '在', '一', '家', '银行', '工作', '，', '每', '天', '都', '很', '忙', '。'],
+              'My older brother works at a bank and is busy every day.',
+              'Kakakku bekerja di bank dan setiap hari sibuk.',
+            ),
+          ],
+        },
+        { kind: K.Retell, passage: SHIP, keywords: ['郑和', '亲切', '交换', '流传', '纪念'] },
+        {
+          kind: K.Compose,
+          word: '体验',
+          model: say(
+            ['我', '想', '去', '中国', '体验', '一下', '过年', '的', '风俗', '。'],
+            'I want to go to China to experience New Year customs.',
+            'Aku ingin ke Tiongkok merasakan adat Tahun Baru.',
+          ),
+          minChars: 8,
+        },
+        {
+          kind: K.Essay,
+          prompt: {
+            en: 'Write about a festival or custom in your home: when is it, what do people do, and what does it mean to you? Write at least 100 characters.',
+            id: 'Tulis tentang hari raya atau adat di daerahmu: kapan, apa yang dilakukan orang, dan apa artinya bagimu? Tulis minimal 100 karakter.',
+          },
+          minChars: 100,
+          targets: ['传统', '风俗', '象征'],
+          checklist: [
+            { en: 'I said when the festival is.', id: 'Aku menyebutkan kapan hari raya itu.' },
+            { en: 'I described what people do.', id: 'Aku menceritakan apa yang dilakukan orang.' },
+            { en: 'I said what it symbolises or means.', id: 'Aku menyebutkan lambang atau maknanya.' },
+            { en: 'I used 什么X不X的 or 体现 once.', id: 'Aku memakai 什么X不X的 atau 体现 sekali.' },
+          ],
+          model: [
+            say(
+              [
+                '我',
+                '的',
+                '老家',
+                '在',
+                '雅加达',
+                '，',
+                '每',
+                '年',
+                '除夕',
+                '，',
+                '我们',
+                '家',
+                '都',
+                '会',
+                '去',
+                '奶奶',
+                '家',
+                '吃',
+                '年夜饭',
+                '。',
+              ],
+              "My home is Jakarta; every New Year's Eve my family goes to Grandma's for dinner.",
+              'Kampungku Jakarta; setiap malam Tahun Baru keluargaku makan malam di rumah nenek.',
+            ),
+            say(
+              [
+                '奶奶',
+                '会',
+                '做',
+                '很',
+                '多',
+                '菜',
+                '，',
+                '每',
+                '个',
+                '菜',
+                '都',
+                '有',
+                '自己',
+                '的',
+                '意思',
+                '，',
+                '比如',
+                '鱼',
+                '象征',
+                '着',
+                '新',
+                '的',
+                '一',
+                '年',
+                '生活',
+                '越',
+                '来',
+                '越',
+                '好',
+                '。',
+              ],
+              'Grandma cooks many dishes, each with its own meaning; fish, for example, stands for life getting better in the new year.',
+              'Nenek memasak banyak hidangan dengan makna masing-masing; ikan misalnya melambangkan hidup yang makin baik di tahun baru.',
+            ),
+            say(
+              ['吃', '完', '饭', '，', '大人', '给', '孩子', '压岁钱', '，', '孩子', '要', '说', '新年', '快乐', '。'],
+              'After dinner the adults give the children New Year money, and the children say Happy New Year.',
+              'Setelah makan orang dewasa memberi angpau, dan anak-anak mengucapkan selamat Tahun Baru.',
+            ),
+            say(
+              ['这个', '风俗', '体现', '了', '家人', '之间', '深厚', '的', '情感', '。'],
+              'This custom reflects the deep bond within a family.',
+              'Adat ini mencerminkan ikatan mendalam dalam keluarga.',
+            ),
+            say(
+              [
+                '去年',
+                '，',
+                '我',
+                '的',
+                '中国',
+                '朋友',
+                '第',
+                '一',
+                '次',
+                '来',
+                '我们',
+                '家',
+                '过_guo',
+                '除夕',
+                '，',
+                '一直',
+                '对',
+                '奶奶',
+                '说',
+                '谢谢',
+                '。',
+              ],
+              "Last year my Chinese friend spent New Year's Eve with us for the first time and kept thanking Grandma.",
+              'Tahun lalu teman Tiongkokku pertama kali merayakan malam Tahun Baru bersama kami dan terus berterima kasih kepada nenek.',
+            ),
+            say(
+              [
+                '奶奶',
+                '笑',
+                '着',
+                '说',
+                '，',
+                '什么',
+                '客气',
+                '不客气',
+                '的',
+                '，',
+                '来',
+                '了',
+                '就是',
+                '一',
+                '家人',
+                '。',
+              ],
+              'Grandma laughed and said, "No need to be polite; once you\'re here you\'re family."',
+              'Nenek tertawa dan berkata, tidak usah sungkan, datang ke sini berarti keluarga.',
+            ),
+            say(
+              ['我', '觉得', '，', '这', '就是', '传统', '的', '魅力', '。'],
+              "I think that's the charm of tradition.",
+              'Menurutku, itulah pesona tradisi.',
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      id: 'hsk5-u37-l8',
+      title: { en: 'Review: old friends across the sea', id: 'Ulasan: sahabat lama di seberang laut' },
+      teaches: [],
+      exercises: [
+        { kind: K.ChooseMeaning, word: '风俗', options: ['风俗', '传统', '魅力'] },
+        { kind: K.Listen, word: '交换', options: ['交换', '交往', '教室'] },
+        {
+          kind: K.Collocate,
+          pairs: [
+            ['历史', '悠久'],
+            ['增进', '友谊'],
+            ['吃', '年夜饭'],
+            ['交换', '礼物'],
+          ],
+        },
+        {
+          kind: K.Contrast,
+          words: ['体现', '体验'],
+          note: {
+            en: '体现 means something shows or reflects an idea or quality (体现了友谊). 体验 means a person experiences something for themselves (体验生活).',
+            id: '体现 berarti sesuatu mencerminkan gagasan atau sifat (体现了友谊). 体验 berarti seseorang mengalami sendiri (体验生活).',
+          },
+          sentence: say(
+            ['这', '件', '礼物', '体现', '了', '他', '的', '真诚', '。'],
+            'This gift shows his sincerity.',
+            'Hadiah ini mencerminkan ketulusannya.',
+          ),
+        },
+        {
+          kind: K.Compose,
+          word: '尊敬',
+          model: say(
+            ['我', '很', '尊敬', '我', '的', '中文', '老师', '。'],
+            'I really respect my Chinese teacher.',
+            'Aku sangat menghormati guru Mandarinku.',
+          ),
+          minChars: 8,
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['两', '国', '人民', '的', '交往', '加深', '了', '大家', '的', '了解', '。'],
+            'Contact between the two peoples has deepened their understanding.',
+            'Hubungan rakyat kedua negara memperdalam saling pengertian.',
+          ),
+          distractors: ['除夕', '曾'],
+        },
+        {
+          kind: K.Respond,
+          speaker: Character.Li,
+          prompt: say(
+            ['谢谢', '你', '请', '我', '吃', '年夜饭', '！'],
+            "Thanks for inviting me to New Year's Eve dinner!",
+            'Terima kasih sudah mengundangku makan malam Tahun Baru!',
+          ),
+          options: [
+            say(
+              ['年夜饭', '在', '除夕', '吃', '。'],
+              "It's eaten on New Year's Eve.",
+              'Dimakan pada malam Tahun Baru.',
+            ),
+            say(
+              ['什么', '客气', '不客气', '的', '，', '我们', '是', '老', '朋友', '了', '。'],
+              "No need to be polite; we're old friends.",
+              'Tidak usah sungkan, kita teman lama.',
+            ),
+            say(['我', '的', '生肖', '是', '龙', '。'], 'My sign is the dragon.', 'Shioku naga.'),
+          ],
+          answer: 1,
+        },
+        { kind: K.Match, words: ['熟人', '时差', '分别', '握手'] },
+        { kind: K.Listen, word: '至今', options: ['至今', '知道', '只好'] },
+        { kind: K.Match, words: ['中外', '海外', '非洲', '族'] },
+      ],
+    },
+  ],
+};

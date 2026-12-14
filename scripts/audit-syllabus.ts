@@ -192,7 +192,7 @@ const ABOVE_4: [string, RegExp][] = [
   ['408 不……不……（不尝不知道）', /不\S不(知道|行|安全|明白)/],
   ['409 再……也……（再忙也）', /再(忙|累|贵|难|远|晚|冷|热|好|多|大|小)也/],
   ['428 啦、嘛', /啦|嘛/],
-  ['434/435 算了、得了', /算了|(?<![吃记觉懂认])得了[。！，]/],
+  ['434/435 算了、得了', /算了|(?<![吃记觉懂认不])得了[。！，]/],
   ['432 好不容易', /好不容易/],
   ['525 得要命/要死', /得要命|得要死/],
   ['526 X都不/没X', /(\S)都[不没]\1/],
@@ -206,7 +206,8 @@ for (const u of COURSE.filter((unit) => unit.level <= 4))
     l.exercises.forEach((ex, i) => {
       for (const t of tokenLists(ex)) {
         const text = t.join('').replace(/_[a-z0-9]+/g, '');
-        for (const [point, re] of ABOVE_4) if (re.test(text)) say(`- ${u.id} ${l.id} #${i} (${point}): ${text}`);
+        // HSK 5/6 units may use their own level's shapes (5: 340–409, 6: 410–459); flag only higher points there.
+        for (const [point, re] of ABOVE_4) if (re.test(text) && (u.level <= 4 || Number(point.slice(0, 3)) >= (u.level === 5 ? 410 : 460))) say(`- ${u.id} ${l.id} #${i} (${point}): ${text}`);
       }
     });
 

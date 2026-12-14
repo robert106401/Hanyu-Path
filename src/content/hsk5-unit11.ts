@@ -573,7 +573,7 @@ export const HSK5_UNIT11: Unit = {
     },
     {
       id: 'hsk5-u11-l2',
-      title: { en: 'Good study habits', id: 'Kebiasaan belajar yang baik' },
+      title: { en: 'Focus and effort', id: 'Fokus dan usaha' },
       teaches: ['专心', '集中', '勤奋', '虚心', '请教', '尽量', '足够', '尝试'],
       exercises: [
         {
