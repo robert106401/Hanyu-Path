@@ -83,6 +83,40 @@ export const STANDARD_UI: UiPalette = {
   bar: '#FFFFFF',
 };
 
+/** KIDS_UI is the children's palette: white cards and coral actions over a sky backdrop, with soft blue lines. */
+const KIDS_UI: UiPalette = {
+  bg: 'transparent',
+  surface: '#FFFFFF',
+  ink: '#2A2D4A',
+  muted: '#62698F',
+  line: '#D5E5F5',
+  lineEdge: '#B4CBE4',
+  locked: '#E4EDF6',
+  lockedEdge: '#C0D2E6',
+  primary: '#FF6A47',
+  primaryEdge: '#D9482A',
+  primarySoft: '#FFE8E1',
+  primaryLine: '#FFC6B6',
+  goodSoft: COLORS.jadeSoft,
+  badSoft: COLORS.badSoft,
+  goldSoft: COLORS.goldSoft,
+  goldInk: '#A66E00',
+  skySoft: COLORS.skySoft,
+  plumSoft: COLORS.plumSoft,
+  bar: '#FFFFFF',
+};
+
+/** CLOUDS is the Kids backdrop: soft white clouds drifting over a morning sky. */
+const CLOUDS = `url("data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="260" height="220" viewBox="0 0 260 220"><g fill="#fff">' +
+    '<path d="M24 58a16 16 0 0 1 22-15a22 22 0 0 1 40 6a14 14 0 0 1 4 27H30a12 12 0 0 1-6-18z" opacity=".75"/>' +
+    '<path d="M150 150a12 12 0 0 1 17-11a17 17 0 0 1 31 5a11 11 0 0 1 3 21h-46a9 9 0 0 1-5-15z" opacity=".6"/>' +
+    '<circle cx="214" cy="40" r="3" opacity=".8"/><circle cx="96" cy="190" r="2.5" opacity=".8"/></g></svg>',
+)}")`;
+
+/** KIDS_BACKDROP layers the clouds over a sky that warms toward the bottom. */
+const KIDS_BACKDROP = `${CLOUDS}, linear-gradient(180deg, #CDEBFF 0%, #E6F5FF 45%, #FFF6E6 100%) fixed`;
+
 /** THEMES lists every look; Standard is the default and Classic is the original playful look, kept for children. */
 export const THEMES: Readonly<Record<ThemeId, Theme>> = {
   standard: {
@@ -98,13 +132,13 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
   },
   classic: {
     name: { en: 'Kids', id: 'Anak' },
-    palette: CLASSIC_UI,
-    backdrop: COLORS.paper,
+    palette: KIDS_UI,
+    backdrop: KIDS_BACKDROP,
     blur: 'none',
     dark: false,
-    style: ThemeStyle.Playful,
+    style: ThemeStyle.Kids,
     font: FONT.ui,
-    swatch: [COLORS.paper, COLORS.red, COLORS.jade],
+    swatch: ['#CDEBFF', KIDS_UI.primary, COLORS.gold],
   },
   glass: {
     name: { en: 'Glass', id: 'Kaca' },
