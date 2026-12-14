@@ -519,7 +519,7 @@ function CheckIcon(props: { color: string }) {
 
 /**
  * UnitCard is the refined look's unit header: a plain card with the level tag, the
- * unit's title and scene, a slim progress bar and the unit's emblem in a level-tinted tile.
+ * unit's title and scene, a slim progress bar and the unit's emblem as a small seal at the top right.
  */
 function UnitCard(props: { unit: Unit; index: number; done: number; skipped: boolean; locale: Locale }) {
   const { unit, locale } = props;
@@ -545,9 +545,9 @@ function UnitCard(props: { unit: Unit; index: number; done: number; skipped: boo
         </View>
       </View>
       {complete ? (
-        <Medal emblem={unit.emblem} tone={levelTone(unit.level)} size={60} />
+        <Medal emblem={unit.emblem} tone={levelTone(unit.level)} size={48} />
       ) : (
-        <View style={[styles.emblemTile, { backgroundColor: theme.soft }]}>
+        <View style={[styles.emblemTile, { borderColor: theme.edge }]}>
           <Text style={[styles.emblemText, { color: theme.edge }]}>{unit.emblem}</Text>
         </View>
       )}
@@ -826,7 +826,7 @@ const styles = StyleSheet.create({
   path: { alignItems: 'center', marginTop: 24 },
   unitCard: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: 14,
     padding: 16,
     borderRadius: 16,
@@ -841,8 +841,9 @@ const styles = StyleSheet.create({
   unitMeterTrack: { flex: 1, height: 6, borderRadius: 3, backgroundColor: UI.line, overflow: 'hidden' },
   unitMeterFill: { height: '100%', borderRadius: 3 },
   unitMeterCount: { fontSize: 13, fontWeight: '600', color: UI.muted },
-  emblemTile: { width: 60, height: 60, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  emblemText: { fontFamily: FONT.hanzi, fontSize: 30, lineHeight: 38, fontWeight: '700' },
+  // A small seal in the card's top-right corner: a thin level-coloured frame around the unit's hanzi.
+  emblemTile: { minWidth: 46, height: 46, paddingHorizontal: 6, borderRadius: 10, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', opacity: 0.9 },
+  emblemText: { fontFamily: FONT.hanzi, fontSize: 18, lineHeight: 24, fontWeight: '700' },
   timeline: { marginTop: 14, marginBottom: 18 },
   step: { flexDirection: 'row', height: STEP },
   rail: { width: 40, alignItems: 'center' },
