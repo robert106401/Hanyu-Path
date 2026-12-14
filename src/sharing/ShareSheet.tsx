@@ -6,24 +6,27 @@ import { Button, ButtonTone } from '../components/ui';
 import type { Locale } from '../content/types';
 import { canShareImages, copyLink, saveImage, sendToWhatsApp, shareImage, ShareOutcome } from '../share';
 import { UI } from '../theme';
-import { CardFormat, MAX_NAME, shareLink, ShareKind, type ShareCard } from './card';
+import { CardFormat, CardStyle, defaultStyle, MAX_NAME, shareLink, ShareKind, type ShareCard } from './card';
 import { drawCard } from './render';
 import { st, type ShareStringKey } from './strings';
 
 /** CardImage is a drawn card: the PNG to share and a URL the preview can show. */
 type CardImage = { blob: Blob; uri: string } | null;
 
-/** drawn caches each card's images by format and name, so switching back and forth does not redraw. */
+/** Look is how the learner wants the card drawn: its shape and its style. */
+type Look = { format: CardFormat; style: CardStyle };
+
+/** drawn caches each card's images by look and name, so switching back and forth does not redraw. */
 const drawn = new WeakMap<ShareCard, Map<string, Promise<CardImage>>>();
 
-/** cardImage draws a card once per format, name and language and keeps the promise for later renders. */
-function cardImage(card: ShareCard, format: CardFormat, name: string, locale: Locale): Promise<CardImage> {
+/** cardImage draws a card once per look, name and language and keeps the promise for later renders. */
+function cardImage(card: ShareCard, look: Look, name: string, locale: Locale): Promise<CardImage> {
   const byKey = drawn.get(card) ?? new Map<string, Promise<CardImage>>();
   drawn.set(card, byKey);
-  const key = `${format}|${locale}|${name}`;
+  const key = `${look.format}|${look.style}|${locale}|${name}`;
   const cached = byKey.get(key);
   if (cached) return cached;
-  const made = drawCard(card, format, locale, name).then((blob) => (blob ? { blob, uri: URL.createObjectURL(blob) } : null));
+  const made = drawCard(card, look.format, look.style, locale, name).then((blob) => (blob ? { blob, uri: URL.createObjectURL(blob) } : null));
   byKey.set(key, made);
   return made;
 }
@@ -53,7 +56,8 @@ const NOTICE: Partial<Record<ShareOutcome, ShareStringKey>> = {
  */
 export function ShareSheet(props: { card: ShareCard; locale: Locale; onShared: () => void; onClose: () => void }) {
   const { card, locale } = props;
-  const [format, setFormat] = useState<CardFormat>(CardFormat.Story);
+  const [look, setLook] = useState<Look>({ format: CardFormat.Story, style: defaultStyle(card) });
+  const { format } = look;
   const [typed, setTyped] = useState('');
   // The card redraws with the name once typing ends, not on every key.
   const [name, setName] = useState('');
@@ -92,27 +96,26 @@ export function ShareSheet(props: { card: ShareCard; locale: Locale; onShared: (
             }
           >
             <CardActions
-              promise={cardImage(card, format, name, locale)}
+              promise={cardImage(card, look, name, locale)}
               format={format}
               locale={locale}
               onShare={async (image) => finish(await shareImage(image, text, link))}
               onSave={(image) => finish(saveImage(image))}
             />
           </Suspense>
-          <View style={styles.segment}>
-            {[CardFormat.Story, CardFormat.Square].map((f) => (
-              <Pressable
-                key={f}
-                accessibilityRole="button"
-                accessibilityState={{ selected: f === format }}
-                onPress={() => setFormat(f)}
-                style={[styles.segmentItem, f === format && styles.segmentOn]}
-              >
-                <Text style={[styles.segmentText, f === format && styles.segmentTextOn]}>
-                  {st(locale, f === CardFormat.Story ? 'formatStory' : 'formatSquare')}
-                </Text>
-              </Pressable>
-            ))}
+          <View style={styles.row}>
+            <Segment
+              options={[CardStyle.Proof, CardStyle.Route]}
+              value={look.style}
+              label={(v) => st(locale, v === CardStyle.Proof ? 'styleProof' : 'styleRoute')}
+              onChange={(style) => setLook({ ...look, style })}
+            />
+            <Segment
+              options={[CardFormat.Story, CardFormat.Square]}
+              value={format}
+              label={(v) => st(locale, v === CardFormat.Story ? 'formatStory' : 'formatSquare')}
+              onChange={(f) => setLook({ ...look, format: f })}
+            />
           </View>
           <Text style={styles.label}>{st(locale, 'nameLabel')}</Text>
           <TextInput
@@ -165,6 +168,27 @@ function CardActions(props: {
   );
 }
 
+/** Segment is a two-way switch, used for the card's style and its shape. */
+function Segment<T extends string>(props: { options: readonly T[]; value: T; label: (v: T) => string; onChange: (v: T) => void }) {
+  return (
+    <View style={styles.segment}>
+      {props.options.map((v) => (
+        <Pressable
+          key={v}
+          accessibilityRole="button"
+          accessibilityState={{ selected: v === props.value }}
+          onPress={() => props.onChange(v)}
+          style={[styles.segmentItem, v === props.value && styles.segmentOn]}
+        >
+          <Text style={[styles.segmentText, v === props.value && styles.segmentTextOn]} numberOfLines={1}>
+            {props.label(v)}
+          </Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
 /** PREVIEW_HEIGHT is how tall the card preview stands in the sheet, whatever its format. */
 const PREVIEW_HEIGHT = 230;
 
@@ -208,7 +232,7 @@ const styles = StyleSheet.create({
   preview: { borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, shadowColor: '#000', shadowOpacity: 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
   placeholder: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: UI.line },
   placeholderText: { fontSize: 12, color: UI.muted, textAlign: 'center', paddingHorizontal: 8 },
-  segment: { flexDirection: 'row', backgroundColor: UI.locked, borderRadius: 10, padding: 3 },
+  segment: { flex: 1, flexDirection: 'row', backgroundColor: UI.locked, borderRadius: 10, padding: 3 },
   segmentItem: { flex: 1, alignItems: 'center', paddingVertical: 7, borderRadius: 8 },
   segmentOn: { backgroundColor: UI.surface },
   segmentText: { fontSize: 13, fontWeight: '700', color: UI.muted },
