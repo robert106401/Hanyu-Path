@@ -88,6 +88,8 @@ export const TOPICS: readonly Topic[] = [
       'hsk4-u23',
       'hsk4-u24',
       'hsk4-u40',
+      'hsk6-u44',
+      'hsk6-u45',
     ],
   },
   {
@@ -117,7 +119,7 @@ export const TOPICS: readonly Topic[] = [
   {
     id: TopicId.Culture,
     name: { en: 'Culture & fun', id: 'Budaya & hiburan' },
-    hskUnits: ['hsk1-u13', 'hsk2-u12', 'hsk3-u13', 'hsk3-u18', 'hsk3-u21', 'hsk4-u4', 'hsk4-u16', 'hsk4-u17', 'hsk4-u25', 'hsk4-u26'],
+    hskUnits: ['hsk1-u13', 'hsk2-u12', 'hsk3-u13', 'hsk3-u18', 'hsk3-u21', 'hsk4-u4', 'hsk4-u16', 'hsk4-u17', 'hsk4-u25', 'hsk4-u26', 'hsk6-u34', 'hsk6-u35', 'hsk6-u36', 'hsk6-u37', 'hsk6-u38', 'hsk6-u39', 'hsk6-u40', 'hsk6-u41', 'hsk6-u42', 'hsk6-u43'],
   },
 ];
 

@@ -21,7 +21,7 @@ export const HSK6_U44_WORDS = {
   灰心: { hanzi: '灰心', pinyin: 'huīxīn', level: 6, gloss: { en: 'to lose heart', id: 'patah semangat' } },
   回顾: { hanzi: '回顾', pinyin: 'huígù', level: 6, gloss: { en: 'to look back', id: 'menengok kembali' } },
   艰辛: { hanzi: '艰辛', pinyin: 'jiānxīn', level: 6, gloss: { en: 'hardship', id: 'kesulitan; jerih payah' } },
-  尽: { hanzi: '尽', pinyin: 'jǐn', level: 6, gloss: { en: 'to the greatest extent', id: 'sebisa mungkin; paling' } },
+  尽: { hanzi: '尽', pinyin: 'jǐn', level: 6, gloss: { en: 'to give priority to; to the utmost', id: 'mendahulukan; semaksimal mungkin' } },
   考验: { hanzi: '考验', pinyin: 'kǎoyàn', level: 6, gloss: { en: 'test; trial', id: 'ujian; cobaan' } },
   渴望: { hanzi: '渴望', pinyin: 'kěwàng', level: 6, gloss: { en: 'to long for', id: 'sangat mendambakan' } },
   迈: { hanzi: '迈', pinyin: 'mài', level: 6, gloss: { en: 'to step; to stride', id: 'melangkah' } },
