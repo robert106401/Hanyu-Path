@@ -7,7 +7,9 @@ import { LOCALE_LABELS } from '../../i18n';
 import type { Progress } from '../../state/progress';
 import { COLORS, FONT, UI } from '../../theme';
 import { pt, type PlacementKey } from '../placement/copy';
-import { PageFrame, PageHead, Tick } from '../placement/parts';
+import { firstStageOfLevel } from '../../content/stages';
+import { unitsBeforeStage } from '../../state/course';
+import { PageFrame, PageHead, TextLink, Tick } from '../placement/parts';
 import { TestScreen, type SkipChoice } from '../placement/TestScreen';
 
 /** Step is where a new learner is in the first-run flow: choosing their level, or taking the placement test. */
@@ -16,13 +18,15 @@ type Step = { kind: 'level' } | { kind: 'test'; level: HskLevel; attempt: number
 type Props = {
   progress: Progress;
   onLocale: (locale: Locale) => void;
-  /** onPlaced ends the flow: empty units means the learner starts at the very beginning. */
+  /** onPlaced ends the flow after a test, or with empty units when the learner starts at the very beginning. */
   onPlaced: (choice: SkipChoice) => void;
+  /** onStartAt ends the flow at the level the learner chose, skipping the units before it without a test. */
+  onStartAt: (units: readonly string[]) => void;
 };
 
 /**
  * OnboardingFlow is what a new learner sees before the home screen. It asks how much Chinese
- * they know; anyone past "brand new" takes the placement test, so nobody skips on a claim alone.
+ * they know and starts them there; the placement test is an offer for anyone unsure, never a gate.
  * The learning-lines intro (goal before, line map after) slots in around this step.
  */
 export function OnboardingFlow(props: Props) {
@@ -45,6 +49,7 @@ export function OnboardingFlow(props: Props) {
       locale={props.progress.locale}
       onLocale={props.onLocale}
       onBrandNew={() => props.onPlaced({ units: [], known: [] })}
+      onStartAt={(level) => props.onStartAt(unitsBeforeStage(firstStageOfLevel(level)).map((u) => u.id))}
       onTest={(level) => setStep({ kind: 'test', level, attempt: Date.now() })}
     />
   );
@@ -81,20 +86,27 @@ function LevelMeter(props: { bars: number; on: boolean }) {
   );
 }
 
-/** LevelStep asks how much Chinese the learner knows; the answer only picks where the placement test begins. */
-function LevelStep(props: { locale: Locale; onLocale: (l: Locale) => void; onBrandNew: () => void; onTest: (level: HskLevel) => void }) {
+type LevelStepProps = {
+  locale: Locale;
+  onLocale: (l: Locale) => void;
+  onBrandNew: () => void;
+  onStartAt: (level: HskLevel) => void;
+  onTest: (level: HskLevel) => void;
+};
+
+/**
+ * LevelStep asks how much Chinese the learner knows and starts them at that level. The test is a
+ * second, quieter option for anyone unsure, and Skip starts from the beginning without answering.
+ */
+function LevelStep(props: LevelStepProps) {
   const { locale } = props;
   const [picked, setPicked] = useState<LevelChoice | null>(null);
-  const start = () => {
-    if (!picked) return;
-    if (picked.level === null) return props.onBrandNew();
-    props.onTest(picked.level);
-  };
+  const level = picked?.level ?? null;
   return (
     <PageFrame
       top={
         <View style={styles.top}>
-          <View />
+          <TextLink label={pt(locale, 'skipStep')} onPress={props.onBrandNew} />
           <View style={styles.switch}>
             {Object.values(Locale).map((l) => (
               <Pressable key={l} accessibilityRole="button" onPress={() => props.onLocale(l)} style={[styles.switchItem, l === locale && styles.switchOn]}>
@@ -107,11 +119,14 @@ function LevelStep(props: { locale: Locale; onLocale: (l: Locale) => void; onBra
       footer={
         <>
           <Button
-            label={picked?.level === null ? pt(locale, 'startNow') : pt(locale, 'findLevel')}
+            label={level === null ? pt(locale, 'startNow') : pt(locale, 'startAt', { n: level })}
             disabled={!picked}
-            onPress={start}
+            onPress={() => (level === null ? props.onBrandNew() : props.onStartAt(level))}
           />
-          <Text style={styles.note}>{pt(locale, 'welcomeNote')}</Text>
+          {level !== null && <TextLink label={pt(locale, 'testInstead')} onPress={() => props.onTest(level)} />}
+          <Text style={styles.note}>
+            {level !== null && level > 1 ? pt(locale, 'startAtNote', { from: level > 2 ? `1–${level - 1}` : '1' }) : pt(locale, 'welcomeNote')}
+          </Text>
         </>
       }
     >

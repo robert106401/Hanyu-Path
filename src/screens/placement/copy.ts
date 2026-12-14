@@ -17,7 +17,12 @@ const PLACEMENT_COPY = {
   studied4Hint: { en: 'Handle work, travel and the news', id: 'Urusan kerja, perjalanan, dan berita' },
   pickTip: { en: 'Not sure? Pick the last sentence you can read without help.', id: 'Ragu? Pilih kalimat terakhir yang bisa kamu baca sendiri.' },
   startNow: { en: 'Start learning', id: 'Mulai belajar' },
-  findLevel: { en: 'Find my level · about 10 min', id: 'Cari levelku · sekitar 10 menit' },
+  testInstead: { en: 'Not sure? Take a placement test · 10 min', id: 'Ragu? Ikuti tes penempatan · 10 menit' },
+  skipStep: { en: 'Skip', id: 'Lewati' },
+  startAtNote: {
+    en: 'You can still open HSK {from} any time. Its words show up in review to confirm.',
+    id: 'HSK {from} tetap bisa dibuka kapan saja. Kosakatanya muncul di ulasan untuk dicek.',
+  },
   welcomeNote: { en: 'You can stop any time. No sign-in needed.', id: 'Kamu bisa berhenti kapan saja. Tidak perlu masuk akun.' },
   findingLevel: { en: 'Finding your level', id: 'Mencari levelmu' },
   stage: { en: 'Stage {n}', id: 'Tahap {n}' },

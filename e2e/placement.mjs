@@ -30,7 +30,7 @@ const click = async (txt, { contains = false } = {}) => {
 const offscreen = async (where) => {
   const bad = await p.evaluate(() => [...document.querySelectorAll('[role=button]')]
     .filter((e) => e.getBoundingClientRect().bottom > window.innerHeight + 1 && e.getBoundingClientRect().height > 30 && !e.closest('[data-scroll]'))
-    .map((e) => e.innerText.trim()).filter((t) => ['Check', 'Continue', 'Find my level · about 10 min', 'Start learning', 'Start jump test'].includes(t) || /^Start HSK/.test(t)));
+    .map((e) => e.innerText.trim()).filter((t) => ['Check', 'Continue', 'Not sure? Take a placement test · 10 min', 'Start learning', 'Start jump test'].includes(t) || /^Start HSK/.test(t)));
   if (bad.length) errs.push(`offscreen ${where}: ${bad.join(',')}`);
 };
 
@@ -68,7 +68,20 @@ await shot('welcome');
 await offscreen('welcome');
 await click("I've studied HSK 3", { contains: true });
 await shot('welcome-picked');
-await click('Find my level · about 10 min');
+await offscreen('welcome-picked');
+// DIRECT=1 starts at the chosen level without the test, and stops at home.
+if (process.env.DIRECT) {
+  await click('Start at HSK 3');
+  await sleep(600);
+  await shot('direct-lines');
+  for (const label of ['Start learning', 'Continue']) await click(label).catch(() => {});
+  await sleep(800);
+  await shot('direct-home');
+  console.log(errs.length ? errs : 'no errors');
+  await b.close();
+  process.exit(0);
+}
+await click('Not sure? Take a placement test · 10 min');
 await sleep(500);
 await shot('test-first');
 for (let i = 0; i < 60; i++) {
@@ -92,7 +105,7 @@ if (!process.env.WRONG) {
   await click('Start learning');
   await sleep(1200);
   await shot('home');
-  await click('HSK 2'); await sleep(600); await shot('home-hsk2-skipped');
+  await click('HSK'); await click('HSK 2', { contains: true }); await sleep(600); await shot('home-hsk2-skipped');
   await click('HSK 4'); await sleep(600); await shot('home-hsk4-locked');
   await click('Jump test'); await sleep(700); await shot('jump-sheet');
   await offscreen('jump-sheet');

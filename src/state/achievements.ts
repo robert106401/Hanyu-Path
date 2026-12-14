@@ -74,7 +74,7 @@ export const BADGES: readonly Badge[] = [
     tone: BadgeTone.Gold,
     title: { en: 'Leap ahead', id: 'Lompatan maju' },
     detail: { en: 'Pass a placement or jump test', id: 'Lulus tes penempatan atau tes lompat' },
-    rule: count((p) => (p.skipped.length > 0 ? 1 : 0), 1),
+    rule: count((p) => (p.tested ? 1 : 0), 1),
   },
   {
     id: 'streak-3',
