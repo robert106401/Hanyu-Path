@@ -30,6 +30,17 @@
       body {
         overflow: hidden;
       }
+      /* Pin the page itself so iOS Safari never scrolls or rubber-bands it: a page
+         scroll collapses Safari's toolbars, which resizes the app and moves the
+         bottom button. Only the app's own scroll areas scroll. */
+      html,
+      body {
+        overscroll-behavior: none;
+      }
+      body {
+        position: fixed;
+        inset: 0;
+      }
       /* These styles make the root element full-height */
       #root {
         display: flex;
