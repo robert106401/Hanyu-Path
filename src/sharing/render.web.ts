@@ -1,3 +1,4 @@
+import { BRAND_COLORS, ICON_RADIUS, iconTransform, markParts } from '../brand/mark';
 import { LINES } from '../content/lines';
 import type { Locale } from '../content/types';
 import { SHARE_URL } from '../share.shared';
@@ -14,9 +15,7 @@ const INNER = GRID - PAD * 2;
 const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", sans-serif';
 const SERIF = '"Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", STSong, serif';
 
-/** LINE_COLORS are the four line-map colours, used for the brand mark. */
-const LINE_COLORS = ['#E5483B', '#14A08A', '#3D5A99', '#8A5CD6'] as const;
-const HSK_RED = LINE_COLORS[0];
+const HSK_RED = '#E5483B';
 const CHECK = '#25A866';
 
 /**
@@ -147,25 +146,49 @@ function studyTime(locale: Locale, minutes: number): string {
   return st(locale, 'hoursShort', { n: Math.round(minutes / 60) });
 }
 
-/** mark draws the four-quadrant brand mark, clockwise from the top left as the lines appear on the map. */
+/** mark draws the brand icon, the 中-shaped interchange on a dark rounded square. */
 function mark(pen: Pen, x: number, y: number, size: number) {
   const { ctx } = pen;
-  const half = size / 2;
+  const unit = size / 100;
+  const at = iconTransform(64);
   ctx.save();
+  ctx.translate(x, y);
   ctx.beginPath();
-  ctx.roundRect(x, y, size, size, size * 0.3);
+  ctx.roundRect(0, 0, size, size, ICON_RADIUS * unit);
   ctx.clip();
-  const corners = [[0, 0], [half, 0], [half, half], [0, half]] as const;
-  LINE_COLORS.forEach((color, i) => {
-    ctx.fillStyle = color;
-    ctx.fillRect(x + corners[i][0], y + corners[i][1], half, half);
-  });
+  ctx.fillStyle = BRAND_COLORS.night;
+  ctx.fillRect(0, 0, size, size);
+  ctx.scale(unit, unit);
+  ctx.translate(at.x, at.y);
+  ctx.scale(at.scale, at.scale);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (const p of markParts(true)) {
+    ctx.lineWidth = p.width;
+    if (p.kind === 'line') {
+      ctx.strokeStyle = BRAND_COLORS.lines[p.color];
+      ctx.stroke(new Path2D(p.d));
+      continue;
+    }
+    ctx.beginPath();
+    ctx.roundRect(p.x, p.y, p.w, p.h, p.r);
+    ctx.fillStyle = BRAND_COLORS.night;
+    ctx.fill();
+    ctx.strokeStyle = BRAND_COLORS.station;
+    ctx.stroke();
+  }
   ctx.restore();
+  // A faint rim keeps the dark square visible on the dark route cards.
+  ctx.beginPath();
+  ctx.roundRect(x + 0.25, y + 0.25, size - 0.5, size - 0.5, ICON_RADIUS * unit);
+  ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+  ctx.lineWidth = 0.5;
+  ctx.stroke();
 }
 
 /** kicker draws the brand mark and a small caps line at the top, with the learner's nickname at the right if they added one. */
 function kicker(pen: Pen, label: string, color: string, name: string, locale: Locale) {
-  mark(pen, PAD, 24, 14);
+  mark(pen, PAD, 23, 16);
   const byline = name ? st(locale, 'byName', { name }) : '';
   const room = INNER - 22 - (byline ? pen.width(byline, 10, 600) + 10 : 0);
   let size = 10.5;
