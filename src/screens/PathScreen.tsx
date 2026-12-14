@@ -18,7 +18,7 @@ import { HomeLayout } from '../appearance/themes';
 import { getWord } from '../content/words';
 import { LIFE, LineId, STUDY, WORK } from '../content/lines';
 import { STAGES } from '../content/stages';
-import { currentLesson, currentStageIndex, LessonState, lessonState, levelPassed, passedLessons, unitFinished, unitsToSkip } from '../state/course';
+import { currentLesson, currentStageIndex, LessonState, lessonState, levelPassed, passedLessons, unitFinished, unitPassed, unitsToSkip } from '../state/course';
 import { JumpSheet } from './placement/JumpSheet';
 import { pt } from './placement/copy';
 import { CampusMap, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
@@ -180,12 +180,11 @@ export function PathScreen(props: Props) {
     if (l.done || l.viewport === undefined || l.unitY === undefined || l.pathY === undefined) return;
     l.done = true;
     const stopY = l.unitY + l.pathY + currentRow * geo.row + geo.center;
-    // Centre the stop, but never leave the unit's banner half cut off at the top: when the
-    // banner and the stop (with its title) fit on screen together, start at the banner instead.
-    const centred = stopY - l.viewport / 2;
+    // Start at the unit's banner when it and the stop (with its title) fit on screen together, so
+    // neither the banner nor the end of the previous unit shows half cut off at the top; else centre the stop.
     const bannerTop = l.unitY - 12;
     const fitsWithBanner = stopY + geo.row / 2 - bannerTop <= l.viewport;
-    const y = fitsWithBanner ? Math.min(centred, bannerTop) : centred;
+    const y = fitsWithBanner ? bannerTop : stopY - l.viewport / 2;
     scrollRef.current?.scrollTo({ y: Math.max(0, y), animated: false });
   };
   const measuredY = (e: LayoutChangeEvent) => e.nativeEvent.layout.y;
@@ -230,6 +229,7 @@ export function PathScreen(props: Props) {
         selected={level}
         reached={currentLevel}
         unitsDone={(lv) => COURSE.filter((u) => u.level === lv && unitFinished(props.progress, u)).length}
+        unitsSkipped={(lv) => COURSE.filter((u) => u.level === lv && !unitFinished(props.progress, u) && unitPassed(props.progress, u)).length}
         testedOut={(lv) => levelPassed(props.progress, lv)}
         locale={locale}
         onSelect={setLevel}
@@ -389,12 +389,15 @@ export function PathScreen(props: Props) {
 
 /**
  * LevelTabs switches the home path between HSK levels. Each tab carries the level's unit
- * progress as a thin bar and count; levels not reached yet show a lock, finished ones a tick.
+ * progress as a thin bar and count; levels not reached yet carry a lock badge on the corner,
+ * finished or skipped ones a tick badge, so the label itself stays centred.
  */
 function LevelTabs(props: {
   selected: HskLevel;
   reached: HskLevel;
   unitsDone: (level: HskLevel) => number;
+  /** unitsSkipped counts a level's units tested out of and not studied since; they count toward its progress, shown fainter. */
+  unitsSkipped: (level: HskLevel) => number;
   /** testedOut reports a level that is behind the learner, studied or tested out of. */
   testedOut: (level: HskLevel) => boolean;
   locale: Locale;
@@ -411,6 +414,7 @@ function LevelTabs(props: {
         const locked = lv > props.reached;
         const total = COURSE.filter((u) => u.level === lv).length;
         const done = props.unitsDone(lv);
+        const tested = props.unitsSkipped(lv);
         const skipped = done < total && props.testedOut(lv);
         const filled = on && solid;
         const ink = filled ? '#fff' : locked ? ui.lockedEdge : theme.edge;
@@ -429,22 +433,28 @@ function LevelTabs(props: {
               on && !solid && { backgroundColor: theme.soft },
             ]}
           >
-            <View style={styles.levelTabHead}>
-              <Text numberOfLines={1} style={[styles.levelTabText, { color: ink }]}>HSK {lv}</Text>
-              {locked && <LockIcon color={ink} />}
-              {(done === total || skipped) && <CheckIcon color={ink} />}
-            </View>
+            <Text numberOfLines={1} style={[styles.levelTabText, { color: ink }]}>HSK {lv}</Text>
+            {locked && (
+              <View style={[styles.levelTabBadge, { backgroundColor: UI.surface, borderColor: UI.line }]}>
+                <LockIcon color={ui.lockedEdge} size={9} />
+              </View>
+            )}
+            {!locked && (done === total || skipped) && (
+              <View style={[styles.levelTabBadge, { backgroundColor: theme.bg, borderColor: UI.surface }]}>
+                <CheckIcon color="#fff" size={10} />
+              </View>
+            )}
             <View style={[styles.levelTabTrack, { backgroundColor: filled ? '#ffffff55' : UI.line }]}>
+              <View style={[styles.levelTabFill, { width: `${(done / total) * 100}%`, backgroundColor: filled ? '#fff' : theme.bg }]} />
               <View
                 style={[
                   styles.levelTabFill,
-                  { width: `${(skipped ? 1 : done / total) * 100}%`, backgroundColor: filled ? '#fff' : theme.bg },
-                  skipped && { opacity: 0.4 },
+                  { width: `${(tested / total) * 100}%`, backgroundColor: filled ? '#fff' : theme.bg, opacity: 0.4 },
                 ]}
               />
             </View>
             <Text style={[styles.levelTabCount, { color: filled ? '#fff' : UI.muted }]}>
-              {skipped ? pt(props.locale, 'skippedTag') : `${done}/${total}`}
+              {skipped ? pt(props.locale, 'skippedTag') : `${done + tested}/${total}`}
             </Text>
           </Pressable>
         );
@@ -502,18 +512,20 @@ function NextLevel(props: { level: HskLevel; locale: Locale; onSelect: (level: H
   );
 }
 
-function LockIcon(props: { color: string }) {
+function LockIcon(props: { color: string; size?: number }) {
+  const size = props.size ?? 12;
   return (
-    <Svg width={12} height={12} viewBox="0 0 24 24">
+    <Svg width={size} height={size} viewBox="0 0 24 24">
       <Path d="M7 10V7a5 5 0 0 1 10 0v3" stroke={props.color} strokeWidth={3} fill="none" />
       <Path d="M5 10h14v11H5z" fill={props.color} />
     </Svg>
   );
 }
 
-function CheckIcon(props: { color: string }) {
+function CheckIcon(props: { color: string; size?: number }) {
+  const size = props.size ?? 12;
   return (
-    <Svg width={12} height={12} viewBox="0 0 24 24">
+    <Svg width={size} height={size} viewBox="0 0 24 24">
       <Path d="M5 12.5l4.5 4.5L19 7.5" stroke={props.color} strokeWidth={3.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </Svg>
   );
@@ -795,16 +807,27 @@ const styles = StyleSheet.create({
     gap: 3,
     paddingTop: 6,
     paddingBottom: 4,
-    paddingHorizontal: 4,
+    paddingHorizontal: 2,
     borderRadius: 12,
     borderWidth: 2,
     borderBottomWidth: 4,
   },
   levelTabFlat: { borderWidth: 1.5, borderBottomWidth: 1.5 },
-  levelTabHead: { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  levelTabText: { fontSize: 14, fontWeight: '900' },
-  levelTabTrack: { alignSelf: 'stretch', height: 5, borderRadius: 3, overflow: 'hidden' },
-  levelTabFill: { height: '100%', borderRadius: 3 },
+  // The status badge sits on the tab's top-right corner so the "HSK n" label stays centred.
+  levelTabBadge: {
+    position: 'absolute',
+    top: -7,
+    right: -7,
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  levelTabText: { fontSize: 13.5, fontWeight: '900', letterSpacing: -0.2 },
+  levelTabTrack: { alignSelf: 'stretch', flexDirection: 'row', height: 5, borderRadius: 3, overflow: 'hidden' },
+  levelTabFill: { height: '100%' },
   levelTabCount: { fontSize: 10, fontWeight: '800' },
   flexShrink: { flexShrink: 1 },
   banner: {
