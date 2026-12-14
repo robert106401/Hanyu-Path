@@ -1,9 +1,15 @@
-import { Pressable, StyleSheet, View } from 'react-native';
-import { UI } from '../theme';
-import { Text } from './Text';
+import { Pressable, StyleSheet, View } from "react-native";
+import { UI } from "../theme";
+import { Text } from "./Text";
 
 /** ActionCardTone colours a card's tag and action: the accent ink and its soft background. */
 export type ActionCardTone = { ink: string; soft: string };
+
+/** PRIMARY_TONE colours an action card with the theme's primary colour. */
+export const PRIMARY_TONE: ActionCardTone = {
+  ink: UI.primaryEdge,
+  soft: UI.primarySoft,
+};
 
 /**
  * ActionCard is a tappable card that leads somewhere: a tag, a title, a short pitch, an optional
@@ -46,24 +52,42 @@ export function ActionCard(props: {
 }
 
 const styles = StyleSheet.create({
-  card: { marginTop: 12, borderRadius: 16, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
+  card: {
+    marginTop: 12,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: UI.line,
+    backgroundColor: UI.surface,
+    overflow: "hidden",
+  },
   pressed: { opacity: 0.85 },
   main: { padding: 14, gap: 6 },
-  tag: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 },
-  tagText: { fontSize: 12, fontWeight: '700' },
-  title: { fontSize: 17, fontWeight: '800', color: UI.ink },
+  tag: {
+    alignSelf: "flex-start",
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+  },
+  tagText: { fontSize: 12, fontWeight: "700" },
+  title: { fontSize: 17, fontWeight: "800", color: UI.ink },
   body: { fontSize: 14, lineHeight: 20, color: UI.muted },
   note: { fontSize: 12, color: UI.muted },
   foot: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     borderTopWidth: 1,
     borderTopColor: UI.line,
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
-  action: { fontSize: 14, fontWeight: '800' },
-  arrow: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  arrowText: { fontSize: 15, fontWeight: '800' },
+  action: { fontSize: 14, fontWeight: "800" },
+  arrow: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  arrowText: { fontSize: 15, fontWeight: "800" },
 });

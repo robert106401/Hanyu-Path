@@ -1,21 +1,31 @@
-import type { Gloss, Locale } from '../content/types';
+import type { Gloss, Locale } from "../content/types";
 
 /**
- * PrepFormat says where a Chinese foundation programme happens: at a school in China, live
- * online from home, or a mix. Learners filter by it first, since it decides cost and visas.
+ * PrepFormat says where a pathway programme happens. Most run for three to six months at a school
+ * in China; some start in Indonesia. Learners filter by it first, since it decides cost and visas.
  */
-export const PrepFormat = { InChina: 'inChina', Online: 'online', Hybrid: 'hybrid' } as const;
+export const PrepFormat = {
+  InChina: "inChina",
+  InIndonesia: "inIndonesia",
+} as const;
 export type PrepFormat = (typeof PrepFormat)[keyof typeof PrepFormat];
 
 /**
  * PrepKind says who runs a programme: a Chinese university's own foundation year (预科班), or an
  * education company's pathway programme (留学直通车) that bundles Chinese study with applying.
  */
-export const PrepKind = { University: 'university', Pathway: 'pathway' } as const;
+export const PrepKind = {
+  University: "university",
+  Pathway: "pathway",
+} as const;
 export type PrepKind = (typeof PrepKind)[keyof typeof PrepKind];
 
 /** PrepFocus is the kind of degree a programme prepares for, matching CSCA's two Chinese papers. */
-export const PrepFocus = { Any: 'any', Humanities: 'humanities', Stem: 'stem' } as const;
+export const PrepFocus = {
+  Any: "any",
+  Humanities: "humanities",
+  Stem: "stem",
+} as const;
 export type PrepFocus = (typeof PrepFocus)[keyof typeof PrepFocus];
 
 /** PrepProvider is a school or company that runs foundation programmes. */
@@ -44,7 +54,7 @@ export type PrepProgram = {
   weeks: number;
   /** starts lists the next start dates, as ISO days. */
   starts: readonly string[];
-  /** city is where an in-China or hybrid programme runs. */
+  /** city is the city the programme runs in. */
   city?: Gloss;
   /** entry says what a learner needs before joining, when the provider states it. */
   entry?: Gloss;
@@ -56,12 +66,16 @@ export type PrepProgram = {
 export const PREP_PROVIDERS: readonly PrepProvider[] = [];
 
 /**
- * PREP_PROGRAMS lists every programme, partner programmes first. It is empty until providers'
- * foundation programmes are confirmed: UPER Education's online courses are language classes,
- * not foundation programmes, so they stay on its partner card instead.
+ * PREP_PROGRAMS lists every pathway programme, partner programmes first. It is empty until
+ * providers' programmes are confirmed. Online language courses, such as UPER Education's HSK
+ * classes, are not pathway programmes and live under Explore's Courses instead.
  */
 export const PREP_PROGRAMS: readonly PrepProgram[] = [];
 
 /** providerOf finds a programme's provider, falling back to its id as a name if it is not listed yet. */
 export const providerOf = (program: PrepProgram): PrepProvider =>
-  PREP_PROVIDERS.find((p) => p.id === program.provider) ?? { id: program.provider, name: program.provider, partner: false };
+  PREP_PROVIDERS.find((p) => p.id === program.provider) ?? {
+    id: program.provider,
+    name: program.provider,
+    partner: false,
+  };

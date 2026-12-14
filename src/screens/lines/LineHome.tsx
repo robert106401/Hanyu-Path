@@ -38,7 +38,7 @@ const LINE_COPY = {
   forkWork: { en: 'Work line is open', id: 'Jalur kerja sudah terbuka' },
   forkStudy: { en: 'Study in China line is open', id: 'Jalur kuliah di Tiongkok sudah terbuka' },
   campus: { en: 'Haichuan University · Hangzhou', id: 'Universitas Haichuan · Hangzhou' },
-  exploreTitle: { en: 'Foundation programmes, live classes and study advice', id: 'Program persiapan, kelas live, dan konsultasi kuliah' },
+  exploreTitle: { en: 'Express Line: 3–6 months of Chinese in China before your degree', id: 'Jalur Ekspres: 3–6 bulan belajar Mandarin di Tiongkok sebelum kuliah' },
   exploreLink: { en: 'Open in', id: 'Buka di' },
   story: { en: "Rizky and Ayu's year", id: 'Setahun Rizky dan Ayu' },
   forkHint: { en: 'Put what you learned to use →', id: 'Pakai yang sudah kamu pelajari →' },
@@ -657,8 +657,8 @@ export function CampusMap(props: LineHomeProps & { onExplore: () => void }) {
 }
 
 /**
- * ExploreLink is the campus home's one line pointing to the Explore tab, where foundation
- * programmes and UPER Education's advice and classes live, so Learn stays about lessons.
+ * ExploreLink is the campus home's one line pointing to Explore's Express Line, where pathway
+ * programmes and study advice live, so Learn stays about lessons.
  */
 function ExploreLink(props: { line: Line; locale: Locale; onPress: () => void }) {
   return (
