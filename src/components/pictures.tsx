@@ -4,6 +4,8 @@ import { getWord, type WordId } from '../content/words';
 import { COLORS, FONT } from '../theme';
 import { HSK1_CORE_SCENES } from './scenes/hsk1-core';
 import { TRACK_SCENES } from './scenes/tracks';
+import { LIFE_SCENES } from './scenes/life';
+import { WORK_SCENES } from './scenes/work';
 import { HSK1_U6_SCENES } from './scenes/hsk1-u6';
 import { HSK1_U7_SCENES } from './scenes/hsk1-u7';
 import { HSK1_U8_SCENES } from './scenes/hsk1-u8';
@@ -181,6 +183,8 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...HSK4_U17_SCENES,
   ...HSK4_U32_SCENES,
   ...TRACK_SCENES,
+  ...LIFE_SCENES,
+  ...WORK_SCENES,
 };
 
 /** hasPicture reports whether a word has its own drawing rather than the hanzi stand-in card. */

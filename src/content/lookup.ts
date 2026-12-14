@@ -59,6 +59,8 @@ export function answerOf(ex: Exercise): Answer | null {
       return fromSentence(ex.material.rows[ex.answer].words);
     case K.Overhear:
       return fromSentence(ex.audio);
+    case K.GroupReply:
+      return fromSentence(ex.reply);
     case K.NewWord:
     case K.Grammar:
     case K.Match:
@@ -99,6 +101,7 @@ export function skillOf(ex: Exercise): Skill | null {
     case K.Tone:
       return Skill.Tones;
     case K.Build:
+    case K.GroupReply:
       return Skill.Sentences;
     case K.Respond:
     case K.Chat:

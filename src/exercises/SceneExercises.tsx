@@ -1,32 +1,38 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Svg, { Circle, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { Avatar } from '../components/characters';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
-import { Button, HanziLine, Press3D, SentenceView, SpeakButton, useCardShape } from '../components/ui';
+import { Button, HanziLine, Press3D, SceneHanzi, SentenceView, SpeakButton, useCardShape } from '../components/ui';
+import type { WordId } from '../content/words';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import {
   MaterialKind,
   MaterialTag,
+  OverhearSetting,
   type ChatLine,
   type ChatOption,
   type Character,
   type CultureCard,
   type Gloss,
+  type GroupMessage,
   type Locale,
   type Material,
   type Sentence,
 } from '../content/types';
 import { COLORS, FONT, UI } from '../theme';
+import { BuildExercise } from './BuildExercise';
 import { ChoiceExercise, ChoiceLayout } from './ChoiceExercise';
 
 /** SCENE_COPY holds the instructions of the life and work lines' exercise types. */
 const SCENE_COPY = {
   chat: { en: 'Pick your reply', id: 'Pilih balasanmu' },
-  spotMenu: { en: 'Find it on the menu', id: 'Cari di menu' },
-  spotSign: { en: 'Find it on the sign', id: 'Cari di papan' },
+  groupReply: { en: 'Reply in the work group', id: 'Balas di grup kerja' },
+  replyHint: { en: 'Say', id: 'Katakan' },
   overhear: { en: 'Listen to the voice message', id: 'Dengarkan pesan suara' },
+  announce: { en: 'Listen to the announcement', id: 'Dengarkan pengumuman' },
+  broadcast: { en: 'Announcement', id: 'Pengumuman' },
   transcript: { en: 'What was said', id: 'Yang dikatakan' },
   culture: { en: 'Good to know', id: 'Perlu diketahui' },
   gotIt: { en: 'Got it', id: 'Mengerti' },
@@ -81,7 +87,9 @@ function ChatBubble(props: { line: ChatLine; speaker: Character; faded?: boolean
     return (
       <View style={[styles.mineRow, props.faded && styles.faded]}>
         <View style={[styles.bubble, styles.mine]}>
-          <Text style={styles.chatHanzi}>{text}</Text>
+          <Text style={styles.chatHanzi}>
+            <SceneHanzi sentence={props.line.sentence} />
+          </Text>
         </View>
       </View>
     );
@@ -94,7 +102,7 @@ function ChatBubble(props: { line: ChatLine; speaker: Character; faded?: boolean
           {props.faded ? (
             <Text style={styles.chatHanzi}>{text}</Text>
           ) : (
-            <HanziLine hanzi={text} pinyin={sentencePinyin(props.line.sentence)} size={19} />
+            <HanziLine hanzi={text} pinyin={sentencePinyin(props.line.sentence)} size={19} sentence={props.line.sentence} />
           )}
         </View>
       </View>
@@ -102,20 +110,68 @@ function ChatBubble(props: { line: ChatLine; speaker: Character; faded?: boolean
   );
 }
 
-/** SpotExercise shows a drawn menu or sign and asks the learner to tap the line that answers the question. */
+/** Skin is how one kind of material is drawn: its frame, title, idle rows and where a row's side text sits. */
+type Skin = {
+  copy: Gloss;
+  frame: object;
+  title: object;
+  idle: { bg: string; edge: string };
+  /** dark marks skins with light text on a dark ground. */
+  dark: boolean;
+  /** badge draws the side text as a badge before the words (floors, line numbers); otherwise it is a price at the end. */
+  badge: boolean;
+};
+
+/** SKINS gives every material kind its own look, so a menu, a station sign, a notice and a phone screen read as different things. */
+const SKINS: Record<MaterialKind, Skin> = {
+  [MaterialKind.Menu]: {
+    copy: { en: 'Find it on the menu', id: 'Cari di menu' },
+    frame: { backgroundColor: '#FBF4E4', borderWidth: 2, borderColor: '#E7DCC3' },
+    title: { color: '#8A5A1F', letterSpacing: 6 },
+    idle: { bg: '#FFFDF6', edge: '#E7DCC3' },
+    dark: false,
+    badge: false,
+  },
+  [MaterialKind.Directory]: {
+    copy: { en: 'Find it on the sign', id: 'Cari di papan' },
+    frame: { backgroundColor: '#243044', borderWidth: 2, borderColor: '#1A2333' },
+    title: { color: '#fff', letterSpacing: 6 },
+    idle: { bg: '#2F3A4E', edge: '#46536B' },
+    dark: true,
+    badge: true,
+  },
+  [MaterialKind.Notice]: {
+    copy: { en: 'Find it on the notice', id: 'Cari di pemberitahuan' },
+    frame: { backgroundColor: '#FFFFFF', borderWidth: 1.5, borderColor: '#D9DEE7', borderTopWidth: 6, borderTopColor: '#2E6DB4' },
+    title: { color: '#1F4F86', letterSpacing: 2, textAlign: 'left' },
+    idle: { bg: '#F6F8FB', edge: '#E1E6EE' },
+    dark: false,
+    badge: true,
+  },
+  [MaterialKind.Screen]: {
+    copy: { en: 'Find it on the screen', id: 'Cari di layar' },
+    frame: { backgroundColor: '#EEF1F4', borderWidth: 6, borderColor: '#1E2430', borderRadius: 30, paddingTop: 18 },
+    title: { color: '#1E2430', fontSize: 18, letterSpacing: 1 },
+    idle: { bg: '#FFFFFF', edge: '#DCE1E8' },
+    dark: false,
+    badge: false,
+  },
+};
+
+/** SpotExercise shows a drawn menu, sign, notice or phone screen and asks the learner to tap the line that answers the question. */
 export function SpotExercise(props: Graded & { locale: Locale; material: Material; question: Sentence; answer: number }) {
   const [picked, setPicked] = useState<number | null>(null);
-  const menu = props.material.kind === MaterialKind.Menu;
+  const skin = SKINS[props.material.kind];
   const question = sentenceText(props.question);
   const toneOf = (i: number) => {
     if (props.graded && i === props.answer) return { bg: UI.goodSoft, edge: COLORS.jade };
     if (props.graded && i === picked) return { bg: UI.badSoft, edge: COLORS.bad };
     if (i === picked) return { bg: UI.skySoft, edge: COLORS.sky };
-    return { bg: menu ? '#FFFDF6' : '#2F3A4E', edge: menu ? '#E7DCC3' : '#46536B' };
+    return skin.idle;
   };
   return (
     <ExerciseLayout
-      title={SCENE_COPY[menu ? 'spotMenu' : 'spotSign'][props.locale]}
+      title={skin.copy[props.locale]}
       footer={
         <Button
           label={SCENE_COPY.check[props.locale]}
@@ -127,15 +183,17 @@ export function SpotExercise(props: Graded & { locale: Locale; material: Materia
       <View style={styles.question}>
         <SpeakButton text={question} size={40} />
         <View style={styles.flexShrink}>
-          <HanziLine hanzi={question} pinyin={sentencePinyin(props.question)} size={21} />
+          <HanziLine hanzi={question} pinyin={sentencePinyin(props.question)} size={21} sentence={props.question} />
         </View>
       </View>
-      <View style={[styles.material, menu ? styles.menu : styles.sign]}>
-        <Text style={[styles.materialTitle, !menu && styles.signTitle]}>{sentenceText(props.material.title)}</Text>
+      <View style={[styles.material, skin.frame]}>
+        {props.material.kind === MaterialKind.Screen && <View style={styles.notch} />}
+        <Text style={[styles.materialTitle, skin.title]}>{sentenceText(props.material.title)}</Text>
         <View style={styles.rows}>
           {props.material.rows.map((row, i) => {
             const tone = toneOf(i);
-            const active = props.graded ? i === props.answer || i === picked : i === picked;
+            const lit = props.graded ? i === props.answer || i === picked : i === picked;
+            const light = skin.dark && !lit;
             return (
               <Press3D
                 key={i}
@@ -146,17 +204,19 @@ export function SpotExercise(props: Graded & { locale: Locale; material: Materia
                 edge={tone.edge}
               >
                 <View style={styles.row}>
-                  {!menu && row.side && (
+                  {skin.badge && row.side && (
                     <View style={styles.floor}>
                       <Text style={styles.floorText}>{row.side}</Text>
                     </View>
                   )}
                   <View style={styles.flexGrow}>
-                    <Text style={[styles.rowPinyin, !menu && !active && styles.signPinyin]}>{sentencePinyin(row.words)}</Text>
-                    <Text style={[styles.rowHanzi, !menu && !active && styles.signHanzi]}>{sentenceText(row.words)}</Text>
+                    <Text style={[styles.rowPinyin, light && styles.signPinyin]}>{sentencePinyin(row.words)}</Text>
+                    <Text style={[styles.rowHanzi, light && styles.signHanzi]}>
+                      <SceneHanzi sentence={row.words} />
+                    </Text>
                   </View>
                   {row.tag && <Tag tag={row.tag} />}
-                  {menu && row.side && <Text style={styles.price}>{row.side}</Text>}
+                  {!skin.badge && row.side && <Text style={styles.price}>{row.side}</Text>}
                 </View>
               </Press3D>
             );
@@ -218,19 +278,66 @@ export function VoiceMessage(props: { speaker: Character; audio: Sentence; local
   );
 }
 
-/** OverhearExercise plays a voice message without its text and asks what it said, in the learner's language. */
+/** Announcement draws a public-address panel, as on a metro platform; its words appear once answered. */
+function Announcement(props: { audio: Sentence; locale: Locale; reveal: boolean }) {
+  const text = sentenceText(props.audio);
+  const bars = [8, 16, 24, 14, 20, 28, 18, 12, 22, 26, 14, 10, 18, 24, 12, 8];
+  return (
+    <View style={styles.voice}>
+      <View style={styles.pa}>
+        <View style={styles.paHead}>
+          <Svg width={22} height={22} viewBox="0 0 22 22">
+            <Path d="M3 8 h4 l6 -5 v16 l-6 -5 h-4 Z" fill="#fff" />
+            <Path d="M16 7 q3 4 0 8" stroke="#fff" strokeWidth={2} fill="none" strokeLinecap="round" />
+          </Svg>
+          <Text style={styles.paLabel}>{SCENE_COPY.broadcast[props.locale]}</Text>
+        </View>
+        <View style={styles.paBody}>
+          <SpeakButton text={text} size={50} />
+          <View style={styles.wave}>
+            {bars.map((h, i) => (
+              <View key={i} style={[styles.bar, styles.paBar, { height: h }]} />
+            ))}
+          </View>
+          <SpeakButton text={text} size={36} slow />
+        </View>
+      </View>
+      {props.reveal && (
+        <View style={styles.transcript}>
+          <Text style={styles.transcriptLabel}>{SCENE_COPY.transcript[props.locale]}</Text>
+          <SentenceView sentence={props.audio} locale={props.locale} size={18} />
+        </View>
+      )}
+    </View>
+  );
+}
+
+/** OverhearExercise plays a voice message or announcement without its text and asks what it said, in the learner's language. */
 export function OverhearExercise(
-  props: Graded & { locale: Locale; speaker: Character; audio: Sentence; question: Gloss; options: readonly Gloss[]; answer: number },
+  props: Graded & {
+    locale: Locale;
+    setting: OverhearSetting;
+    speaker: Character;
+    audio: Sentence;
+    question: Gloss;
+    options: readonly Gloss[];
+    answer: number;
+  },
 ) {
+  const announced = props.setting === OverhearSetting.Announcement;
   return (
     <ChoiceExercise
-      title={SCENE_COPY.overhear[props.locale]}
+      title={SCENE_COPY[announced ? 'announce' : 'overhear'][props.locale]}
       checkLabel={SCENE_COPY.check[props.locale]}
       graded={props.graded}
       onGraded={props.onGraded}
       prompt={
         <View style={styles.overhear}>
-          <VoiceMessage speaker={props.speaker} audio={props.audio} locale={props.locale} reveal={props.graded} />
+          {announced ? (
+            <Announcement audio={props.audio} locale={props.locale} reveal={props.graded} />
+          ) : (
+            <VoiceMessage speaker={props.speaker} audio={props.audio} locale={props.locale} reveal={props.graded} />
+          )}
           <Text style={styles.ask}>{props.question[props.locale]}</Text>
         </View>
       }
@@ -260,6 +367,78 @@ export function CultureNote(props: { card: CultureCard; locale: Locale; onAdvanc
   );
 }
 
+/** GROUP_NAMES are the name tags shown above messages in a work group chat (names the work line teaches). */
+const GROUP_NAMES: Partial<Record<Character, string>> = { manager: '张经理', colleague: '小陈', client: '林总' };
+
+/**
+ * GroupReplyExercise shows the last messages of a work group chat and asks the learner to
+ * build their reply from word tiles, as they would type it in the office's group.
+ */
+export function GroupReplyExercise(
+  props: Graded & {
+    locale: Locale;
+    group: Sentence;
+    messages: readonly GroupMessage[];
+    reply: Sentence;
+    distractors: readonly WordId[];
+  },
+) {
+  return (
+    <BuildExercise
+      sentence={props.reply}
+      distractors={props.distractors}
+      locale={props.locale}
+      graded={props.graded}
+      onGraded={props.onGraded}
+      title={SCENE_COPY.groupReply[props.locale]}
+      prompt={<GroupThread group={props.group} messages={props.messages} hint={props.reply.gloss[props.locale]} locale={props.locale} />}
+    />
+  );
+}
+
+/** GroupThread draws a phone-style group chat: the group name, the latest messages and what the learner wants to say. */
+function GroupThread(props: { group: Sentence; messages: readonly GroupMessage[]; hint: string; locale: Locale }) {
+  // On short screens earlier messages shrink to one line so the word tiles stay above the Check button.
+  const compact = useCompact();
+  return (
+    <View style={styles.group}>
+      <View style={styles.groupHead}>
+        <Text style={styles.groupName}>{sentenceText(props.group)}</Text>
+      </View>
+      <View style={styles.groupBody}>
+        {props.messages.map((m, i) => {
+          const text = sentenceText(m.sentence);
+          const last = i === props.messages.length - 1;
+          return (
+            <View key={i} style={[styles.theirsRow, !last && styles.faded]}>
+              <Avatar who={m.from} size={compact ? 30 : 36} />
+              <View style={styles.flexShrink}>
+                {GROUP_NAMES[m.from] && <Text style={styles.groupSender}>{GROUP_NAMES[m.from]}</Text>}
+                <View style={[styles.bubble, styles.theirs, compact && styles.groupBubbleCompact]}>
+                  {last && <SpeakButton text={text} size={compact ? 26 : 30} />}
+                  <View style={styles.flexShrink}>
+                    {last ? (
+                      <HanziLine hanzi={text} pinyin={sentencePinyin(m.sentence)} size={compact ? 16 : 17} sentence={m.sentence} />
+                    ) : (
+                      <Text style={styles.chatHanzi} numberOfLines={compact ? 1 : undefined}>
+                        {text}
+                      </Text>
+                    )}
+                  </View>
+                </View>
+              </View>
+            </View>
+          );
+        })}
+      </View>
+      <View style={[styles.groupHint, compact && styles.groupHintCompact]}>
+        <Text style={styles.groupHintLabel}>{SCENE_COPY.replyHint[props.locale]}</Text>
+        <Text style={[styles.groupHintText, compact && styles.groupHintTextCompact]}>{props.hint}</Text>
+      </View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   flexShrink: { flexShrink: 1 },
   flexGrow: { flex: 1 },
@@ -282,17 +461,13 @@ const styles = StyleSheet.create({
   chatHanzi: { fontFamily: FONT.hanzi, fontSize: 17, lineHeight: 24, fontWeight: '600' },
   question: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14 },
   material: { borderRadius: 18, padding: 14, gap: 10 },
-  menu: { backgroundColor: '#FBF4E4', borderWidth: 2, borderColor: '#E7DCC3' },
-  sign: { backgroundColor: '#243044', borderWidth: 2, borderColor: '#1A2333' },
+  notch: { alignSelf: 'center', width: 64, height: 6, borderRadius: 3, backgroundColor: '#1E2430', marginTop: -8, marginBottom: 2 },
   materialTitle: {
     fontFamily: FONT.hanzi,
     fontSize: 22,
     fontWeight: '900',
     textAlign: 'center',
-    color: '#8A5A1F',
-    letterSpacing: 6,
   },
-  signTitle: { color: '#fff' },
   rows: { gap: 8 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, paddingHorizontal: 12 },
   rowPinyin: { fontSize: 12, color: UI.muted, fontWeight: '700' },
@@ -303,6 +478,11 @@ const styles = StyleSheet.create({
   floor: { backgroundColor: COLORS.gold, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
   floorText: { fontSize: 15, fontWeight: '900', color: COLORS.ink },
   overhear: { gap: 14 },
+  pa: { borderRadius: 18, backgroundColor: '#1F2A3C', overflow: 'hidden' },
+  paHead: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#2E6DB4' },
+  paLabel: { color: '#fff', fontSize: 13, fontWeight: '900', letterSpacing: 0.6 },
+  paBody: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14 },
+  paBar: { backgroundColor: '#8FC1F2' },
   voice: { gap: 12 },
   voiceBubble: { paddingVertical: 10 },
   wave: { flexDirection: 'row', alignItems: 'center', gap: 3, flexShrink: 1 },
@@ -316,4 +496,15 @@ const styles = StyleSheet.create({
   cultureTitle: { color: '#fff', fontSize: 23, lineHeight: 30, fontWeight: '900' },
   cultureBody: { padding: 18, gap: 16 },
   cultureText: { fontSize: 16, lineHeight: 24 },
+  group: { borderRadius: 18, borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden', marginBottom: 10 },
+  groupHead: { backgroundColor: '#3D5A99', paddingVertical: 7, paddingHorizontal: 14 },
+  groupName: { color: '#fff', fontFamily: FONT.hanzi, fontSize: 15, fontWeight: '800' },
+  groupBody: { padding: 10, gap: 8 },
+  groupSender: { fontSize: 12, fontWeight: '800', color: UI.muted, marginLeft: 4, marginBottom: 2, fontFamily: FONT.hanzi },
+  groupHint: { flexDirection: 'row', alignItems: 'baseline', gap: 8, borderTopWidth: 1.5, borderColor: UI.line, padding: 10 },
+  groupHintLabel: { fontSize: 12, fontWeight: '900', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.6 },
+  groupHintText: { fontSize: 16, fontWeight: '700', flexShrink: 1 },
+  groupBubbleCompact: { paddingVertical: 5, paddingHorizontal: 10 },
+  groupHintCompact: { paddingVertical: 6 },
+  groupHintTextCompact: { fontSize: 14 },
 });

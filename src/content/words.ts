@@ -3,6 +3,8 @@ import { HSK1_ALL_WORDS } from './vocab/hsk1-all';
 import { HSK3_ALL_WORDS } from './vocab/hsk3-all';
 import { HSK4_ALL_WORDS } from './vocab/hsk4-all';
 import { TRACK_WORDS } from './vocab/tracks';
+import { LIFE_WORDS } from './vocab/life';
+import { WORK_WORDS } from './vocab/work';
 import { HSK1_CORE_WORDS } from './vocab/hsk1-core';
 import { HSK1_U6_WORDS } from './vocab/hsk1-u6';
 import { HSK1_U7_WORDS } from './vocab/hsk1-u7';
@@ -87,6 +89,8 @@ export const WORDS = {
   ...HSK3_ALL_WORDS,
   ...HSK4_ALL_WORDS,
   ...TRACK_WORDS,
+  ...LIFE_WORDS,
+  ...WORK_WORDS,
   ...HSK1_CORE_WORDS,
   ...HSK1_U6_WORDS,
   ...HSK1_U7_WORDS,
@@ -167,3 +171,6 @@ export type WordId = keyof typeof WORDS;
 
 /** getWord returns a word entry widened to the shared WordEntry shape. */
 export const getWord = (id: WordId): WordEntry => WORDS[id];
+
+/** isWordId tells a word token from punctuation, so a sentence can be drawn word by word. */
+export const isWordId = (token: string): token is WordId => token in WORDS;

@@ -19,6 +19,14 @@ p.on('console', (m) => { if (m.type() === 'error') errs.push('console ' + m.text
 await p.addInitScript((theme) => { if (!sessionStorage.getItem('seeded')) { localStorage.clear(); if (theme) localStorage.setItem('hanyu.theme', theme); sessionStorage.setItem('seeded', '1'); } }, process.env.THEME ?? '');
 await p.goto('http://localhost:8088/');
 await sleep(1800);
+// A fresh start opens the first-run flow: pick the HSK goal and go straight to Learn.
+await p.evaluate(() => document.querySelector('[role=checkbox][aria-label="Pass HSK exams"]')?.click());
+await sleep(200);
+// Goals, then the level step ("I'm brand new" starts at once), then the line map.
+for (const label of ['Continue', "I'm brand new", 'Start learning', 'Start learning']) {
+  await p.evaluate((label) => [...document.querySelectorAll('[role=button],[role=radio]')].find((e) => e.innerText.trim() === label || e.innerText.trim().startsWith(label + '\n'))?.click(), label);
+  await sleep(400);
+}
 let n = 0;
 const shot = async (name) => { await p.screenshot({ path: `${out}${String(n++).padStart(2, '0')}-${name}.png` }); };
 const click = async (txt, last = false) => {

@@ -18,7 +18,7 @@ let n = 0;
 const shot = async (name) => { await p.screenshot({ path: `${out}${String(n++).padStart(2, '0')}-${name}.png` }); };
 const click = async (txt, { contains = false } = {}) => {
   const ok = await p.evaluate(([txt, contains]) => {
-    const els = [...document.querySelectorAll('[role=button],[role=tab],[role=radio]')].filter((e) => {
+    const els = [...document.querySelectorAll('[role=button],[role=tab],[role=radio],[role=checkbox]')].filter((e) => {
       const s = e.innerText.trim();
       return (contains ? s.includes(txt) : s === txt || e.getAttribute('aria-label') === txt) && e.getAttribute('aria-disabled') !== 'true';
     });
@@ -59,6 +59,11 @@ const answerRight = () => p.evaluate(() => {
   return 'none';
 });
 
+// First run: the goal step comes first (pick HSK and Work), then this flow's level step.
+await click('Pass HSK exams', { contains: true });
+await click('Work at a Chinese company', { contains: true });
+await click('Continue');
+await sleep(400);
 await shot('welcome');
 await offscreen('welcome');
 await click("I've studied HSK 3", { contains: true });
@@ -82,6 +87,9 @@ await shot('result');
 await offscreen('result');
 if (!process.env.WRONG) {
   await click('Start HSK', { contains: true });
+  await sleep(800);
+  await shot('lines-tour');
+  await click('Start learning');
   await sleep(1200);
   await shot('home');
   await click('HSK 2'); await sleep(600); await shot('home-hsk2-skipped');

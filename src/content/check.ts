@@ -75,6 +75,8 @@ export function wordsUsed(ex: Exercise): WordId[] {
       return sentenceWords(ex.audio);
     case K.Culture:
       return ex.card.example ? sentenceWords(ex.card.example) : [];
+    case K.GroupReply:
+      return [ex.group, ...ex.messages.map((m) => m.sentence), ex.reply].flatMap(sentenceWords).concat(ex.distractors);
   }
 }
 
@@ -110,8 +112,9 @@ function shapeIssues(ex: Exercise): string[] {
       const hits = ex.options.filter((o) => o === getWord(ex.word).pinyin).length;
       return hits === 1 ? [] : [`tone options must contain ${getWord(ex.word).pinyin} exactly once`];
     }
-    case K.Build: {
-      const used = new Set<Token>(ex.sentence.tokens);
+    case K.Build:
+    case K.GroupReply: {
+      const used = new Set<Token>((ex.kind === K.Build ? ex.sentence : ex.reply).tokens);
       return ex.distractors.filter((d) => used.has(d)).map((d) => `distractor ${d} also appears in the sentence`);
     }
     case K.Match: {

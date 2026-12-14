@@ -11,6 +11,8 @@ export type Progress = {
   locale: Locale;
   /** line is the learning line the home screen shows: the HSK trunk or a life or work branch. */
   line: LineId;
+  /** goals are the lines the learner said they want when first opening the app; empty until asked. */
+  goals: readonly LineId[];
   xp: number;
   completed: readonly string[];
   /**
@@ -71,6 +73,7 @@ export type ProgressAction =
   | { type: 'lineChanged'; line: LineId }
   | { type: 'startChosen' }
   | { type: 'testPassed'; units: readonly string[]; known: readonly WordId[]; now: Date }
+  | { type: 'goalsChosen'; goals: readonly LineId[]; line: LineId }
   | { type: 'examFinished'; paperId: string; attempt: ExamAttempt };
 
 const STORAGE_KEY = 'hanyu.progress.v1';
@@ -80,6 +83,7 @@ const NO_FEATS: Feats = { badges: [], bestStreak: 0, perfect: 0, lessonMs: {} };
 const INITIAL: Progress = {
   locale: Locale.En,
   line: LineId.Hsk,
+  goals: [],
   xp: 0,
   completed: [],
   skipped: [],
@@ -126,6 +130,8 @@ function applyAction(state: Progress, action: ProgressAction): Progress {
         skipped: [...new Set([...state.skipped, ...action.units])],
         deck: addKnownWords(state.deck, action.known, action.now),
       };
+    case 'goalsChosen':
+      return { ...state, goals: action.goals, line: action.line };
     case 'examFinished': {
       const attempts = [...(state.exams[action.paperId] ?? []), action.attempt].slice(-EXAM_HISTORY);
       return { ...state, exams: { ...state.exams, [action.paperId]: attempts } };
@@ -210,6 +216,7 @@ export function parseProgress(raw: string | null): Progress {
     const base: Progress = {
       locale: isLocale(data.locale) ? data.locale : INITIAL.locale,
       line: isLine(data.line) ? data.line : INITIAL.line,
+      goals: Array.isArray(data.goals) ? data.goals.filter(isLine) : [],
       xp: typeof data.xp === 'number' ? data.xp : 0,
       completed: Array.isArray(data.completed) ? data.completed.filter((c) => typeof c === 'string') : [],
       skipped: Array.isArray(data.skipped) ? data.skipped.filter((c) => typeof c === 'string') : [],
@@ -305,6 +312,7 @@ export function mergeProgress(device: Progress, cloud: Progress): Progress {
   return {
     locale: device.locale,
     line: device.line,
+    goals: device.goals.length > 0 ? device.goals : cloud.goals,
     xp: Math.max(device.xp, cloud.xp),
     completed: [...new Set([...cloud.completed, ...device.completed])],
     skipped: [...new Set([...cloud.skipped, ...device.skipped])],
