@@ -1,6 +1,38 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U20_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U20_TEXT: Passage = {
+  title: { en: 'A class discussion', id: 'Diskusi kelas' },
+  lines: [
+    { sentence: say(['今天', '的', '口语', '课', '上', '，', '王', '老师', '让', '我们', '讨论', '一', '个', '问题', '。'], 'In today\'s speaking class, Teacher Wang had us discuss a question.', 'Di kelas berbicara hari ini, Guru Wang menyuruh kami mendiskusikan satu pertanyaan.') },
+    { sentence: say(['父母', '应该', '严格', '，', '还是', '应该', '多', '理解', '孩子', '？'], 'Should parents be strict, or more understanding?', 'Orang tua sebaiknya ketat, atau lebih memahami anak?') },
+    { sentence: say(['我', '的', '看法', '是', '父母', '应该', '严格', '一点儿', '。'], 'My view is that parents should be a bit strict.', 'Pendapatku, orang tua sebaiknya agak ketat.') },
+    { sentence: say(['我', '小时候', '，', '父母', '规定', '我', '每', '天', '九', '点', '以前', '必须', '睡觉', '，', '不', '允许', '在', '房间', '里', '玩', '手机', '。'], 'When I was little, my parents ruled that I had to be in bed by nine and weren\'t allowed to play on my phone in my room.', 'Waktu kecil, orang tuaku menetapkan aku harus tidur sebelum jam sembilan dan tidak boleh main ponsel di kamar.') },
+    { sentence: say(['那', '时候', '我', '觉得', '很', '不', '高兴', '，', '可是', '现在', '我', '发现', '这样', '做', '有', '很', '多', '好处', '。'], 'Back then I wasn\'t happy about it, but now I see it had lots of benefits.', 'Waktu itu aku tidak senang, tapi sekarang aku sadar banyak manfaatnya.') },
+    { sentence: say(['李明', '的', '意见', '跟', '我', '相反', '。'], 'Li Ming\'s opinion was the opposite of mine.', 'Pendapat Li Ming kebalikan dariku.') },
+    { sentence: say(['他', '说', '，', '对于', '孩子', '来说', '，', '最', '重要', '的', '是', '父母', '的', '理解', '和', '尊重', '。'], 'He said that for children the most important thing is their parents\' understanding and respect.', 'Dia bilang, bagi anak yang paling penting adalah pengertian dan rasa hormat orang tua.') },
+    { sentence: say(['父母', '应该', '多', '和', '孩子', '交流', '，', '不', '应该', '总是', '说', '，', '让', '你', '做', '你', '就', '做', '。'], 'Parents should talk with their children more, not always say "just do as you\'re told".', 'Orang tua harus lebih banyak berkomunikasi dengan anak, jangan selalu bilang "lakukan saja yang disuruh".') },
+    { sentence: say(['王', '老师', '说', '，', '每', '个', '家庭', '都', '不', '一样', '，', '两', '种', '做法', '都', '有', '优点', '和', '缺点', '。'], 'Teacher Wang said every family is different, and both approaches have strengths and weaknesses.', 'Guru Wang bilang setiap keluarga berbeda, kedua cara punya kelebihan dan kekurangan.') },
+    { sentence: say(['在', '教育', '方面', '，', '最好', '的', '办法', '是', '又', '有', '耐心', '又', '有', '要求', '。'], 'When it comes to education, the best way is to be both patient and demanding.', 'Dalam hal pendidikan, cara terbaik adalah sabar sekaligus menuntut.') },
+    { sentence: say(['这', '次', '讨论', '让', '我', '更', '了解', '了', '中国', '和', '印度尼西亚', '的', '家庭', '。'], 'This discussion helped me understand Chinese and Indonesian families better.', 'Diskusi ini membuatku lebih memahami keluarga Tiongkok dan Indonesia.') },
+  ],
+};
+
+/** HSK4_U20_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U20_TALK: Passage = {
+  title: { en: 'After class', id: 'Sesudah kelas' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '你', '刚才', '说', '得', '很', '好', '，', '我', '很', '尊重', '你', '的', '看法', '。'], 'Rina, you spoke well just now. I respect your view.', 'Rina, tadi kamu bicara bagus, aku menghormati pendapatmu.') },
+    { speaker: Character.Rina, sentence: say(['谢谢', '！', '我', '也', '觉得', '你', '说', '的', '很', '对', '。'], 'Thanks! I think what you said was right too.', 'Terima kasih! Menurutku omonganmu juga benar.') },
+    { speaker: Character.Li, sentence: say(['你', '的', '父母', '对', '你', '那么', '严格', '，', '你', '不', '生气', '吗', '？'], 'Your parents were so strict with you. Didn\'t you get angry?', 'Orang tuamu begitu ketat, kamu tidak marah?') },
+    { speaker: Character.Rina, sentence: say(['小时候', '会', '生气', '，', '不过', '他们', '一直', '很', '有', '耐心', '，', '也', '会', '告诉', '我', '为什么', '。'], 'I did as a kid, but they were always patient and told me why.', 'Waktu kecil marah, tapi mereka selalu sabar dan menjelaskan alasannya.') },
+    { speaker: Character.Li, sentence: say(['我', '的', '父母', '脾气', '很', '好', '，', '什么', '都', '允许', '我', '做', '。'], 'My parents are very easy-going and let me do anything.', 'Orang tuaku sabar sekali, apa saja boleh kulakukan.') },
+    { speaker: Character.Rina, sentence: say(['所以', '你', '的', '性格', '这么', '快乐', '！'], 'That\'s why you\'re so cheerful!', 'Makanya sifatmu ceria sekali!') },
+    { speaker: Character.Li, sentence: say(['可能', '吧', '。'], 'Maybe.', 'Mungkin.') },
+  ],
+};
 
 /**
  * HSK4_UNIT20 is a class discussion on how Chinese and Indonesian parents
@@ -423,6 +455,128 @@ export const HSK4_UNIT20: Unit = {
         },
         { kind: K.Write, word: '同样', char: '同' },
         { kind: K.Match, words: ['对于', '与', '同样', '相同', '脾气'] },
+      ],
+    },
+    {
+      id: 'hsk4-u20-text',
+      title: { en: 'Reading & writing: strict or relaxed?', id: 'Membaca & menulis: ketat atau santai?' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U20_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U20_TEXT,
+          question: {
+            prompt: say(['丽娜', '的', '看法', '是', '什么', '？'], 'What is Rina\'s view?', 'Apa pendapat Rina?'),
+            options: [
+              say(['父母', '应该', '严格', '一点儿'], 'Parents should be a bit strict', 'Orang tua sebaiknya agak ketat'),
+              say(['父母', '什么', '都', '应该', '允许'], 'Parents should allow everything', 'Orang tua harus mengizinkan semuanya'),
+              say(['孩子', '不', '应该', '上学'], 'Children shouldn\'t go to school', 'Anak tidak perlu sekolah'),
+              say(['父母', '不用', '照顾', '孩子'], 'Parents needn\'t look after children', 'Orang tua tidak perlu mengurus anak'),
+            ],
+            answer: 0,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U20_TEXT,
+          question: {
+            prompt: say(['李明', '觉得', '对于', '孩子', '来说', '，', '什么', '最', '重要', '？'], 'What does Li Ming think matters most for children?', 'Menurut Li Ming apa yang paling penting bagi anak?'),
+            options: [
+              say(['很', '多', '零花钱'], 'Lots of pocket money', 'Banyak uang jajan'),
+              say(['严格', '的', '规定'], 'Strict rules', 'Aturan yang ketat'),
+              say(['父母', '的', '理解', '和', '尊重'], 'Their parents\' understanding and respect', 'Pengertian dan rasa hormat orang tua'),
+              say(['好', '的', '学校'], 'A good school', 'Sekolah yang bagus'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U20_TEXT,
+          question: {
+            prompt: say(['王', '老师', '觉得', '在', '教育', '方面', '，', '最好', '的', '办法', '是', '什么', '？'], 'What does Teacher Wang think is the best way in education?', 'Menurut Guru Wang cara terbaik dalam pendidikan apa?'),
+            options: [
+              say(['非常', '严格'], 'Very strict', 'Sangat ketat'),
+              say(['什么', '都', '允许'], 'Allow everything', 'Mengizinkan semuanya'),
+              say(['让', '孩子', '自己', '决定'], 'Let children decide', 'Membiarkan anak memutuskan'),
+              say(['又', '有', '耐心', '又', '有', '要求'], 'Patient but demanding', 'Sabar sekaligus menuntut'),
+            ],
+            answer: 3,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U20_TALK,
+          question: {
+            prompt: say(['李明', '觉得', '丽娜', '说', '得', '怎么样', '？'], 'What does Li Ming think of what Rina said?', 'Menurut Li Ming bagaimana omongan Rina?'),
+            options: [
+              say(['说', '得', '很', '好', '，', '他', '尊重', '她', '的', '看法'], 'She spoke well, and he respects her view', 'Bicaranya bagus, dia menghormati pendapatnya'),
+              say(['说', '得', '不', '对'], 'She was wrong', 'Omongannya salah'),
+              say(['说', '得', '太', '快', '了'], 'She spoke too fast', 'Bicaranya terlalu cepat'),
+              say(['他', '没有', '听'], 'He didn\'t listen', 'Dia tidak mendengarkan'),
+            ],
+            answer: 0,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U20_TALK,
+          question: {
+            prompt: say(['李明', '的', '父母', '怎么样', '？'], 'What are Li Ming\'s parents like?', 'Bagaimana orang tua Li Ming?'),
+            options: [
+              say(['非常', '严格'], 'Very strict', 'Sangat ketat'),
+              say(['常常', '生气'], 'Often angry', 'Sering marah'),
+              say(['脾气', '很', '好'], 'Easy-going', 'Sabar sekali'),
+              say(['工作', '很', '忙'], 'Very busy at work', 'Sangat sibuk bekerja'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Insert,
+          lines: [
+            say(['王', '老师', '让', '大家', '讨论', '一', '个', '问题', '。'], 'Teacher Wang had everyone discuss a question.', 'Guru Wang menyuruh semua mendiskusikan satu pertanyaan.'),
+            say(['丽娜', '觉得', '父母', '应该', '严格', '一点儿', '。'], 'Rina thought parents should be a bit strict.', 'Rina berpendapat orang tua sebaiknya agak ketat.'),
+            say(['她', '小时候', '，', '父母', '不', '允许', '她', '在', '房间', '里', '玩', '手机', '。'], 'When she was little, her parents didn\'t let her play on her phone in her room.', 'Waktu kecil orang tuanya tidak mengizinkannya main ponsel di kamar.'),
+            say(['李明', '的', '意见', '跟', '她', '相反', '。'], 'Li Ming\'s opinion was the opposite.', 'Pendapat Li Ming kebalikannya.'),
+            say(['他', '觉得', '父母', '应该', '多', '理解', '孩子', '。'], 'He thought parents should be more understanding.', 'Dia berpendapat orang tua harus lebih memahami anak.'),
+          ],
+          removed: [1,4],
+          extra: [
+            say(['丽娜', '的', '母亲', '是', '医生', '。'], 'Rina\'s mother is a doctor.', 'Ibu Rina dokter.'),
+          ],
+        },
+        {
+          kind: K.Compose,
+          word: '尊重',
+          model: say(['我们', '应该', '尊重', '别人', '的', '看法', '。'], 'We should respect other people\'s views.', 'Kita harus menghormati pendapat orang lain.'),
+          minChars: 8,
+        },
+        {
+          kind: K.Essay,
+          prompt: { en: 'Should parents be strict or relaxed? Give your view, one reason and an example from your own life. Write at least 80 characters.', id: 'Orang tua sebaiknya ketat atau santai? Berikan pendapatmu, satu alasan, dan contoh dari hidupmu. Tulis minimal 80 karakter.' },
+          minChars: 80,
+          targets: ['教育', '严格', '看法'],
+          checklist: [
+            { en: 'I gave my view clearly at the start.', id: 'Aku menyampaikan pendapatku dengan jelas di awal.' },
+            { en: 'I gave at least one reason.', id: 'Aku memberikan minimal satu alasan.' },
+            { en: 'I gave an example from my own life.', id: 'Aku memberikan contoh dari hidupku sendiri.' },
+            { en: 'I used 在……方面 or 对于 at least once.', id: 'Aku memakai 在……方面 atau 对于 minimal sekali.' },
+          ],
+          model: [
+            say(['对于', '孩子', '的', '教育', '，', '我', '的', '看法', '是', '父母', '不', '能', '太', '严格', '，', '也', '不', '能', '什么', '都', '允许', '。'], 'On bringing up children, my view is that parents shouldn\'t be too strict, nor allow everything.', 'Tentang pendidikan anak, pendapatku orang tua tidak boleh terlalu ketat, juga tidak boleh mengizinkan semuanya.'),
+            say(['太', '严格', '的', '父母', '会', '让', '孩子', '很', '紧张', '，', '不', '敢', '说', '自己', '的', '想法', '。'], 'Parents who are too strict make children nervous and afraid to say what they think.', 'Orang tua yang terlalu ketat membuat anak tegang dan tidak berani mengungkapkan pikirannya.'),
+            say(['什么', '都', '允许', '的', '父母', '，', '孩子', '可能', '会', '养成', '不', '好', '的', '习惯', '。'], 'With parents who allow everything, children may form bad habits.', 'Dengan orang tua yang mengizinkan semuanya, anak mungkin punya kebiasaan buruk.'),
+            say(['我', '的', '父母', '在', '学习', '方面', '对', '我', '很', '严格', '，', '可是', '在', '生活', '方面', '很', '尊重', '我', '。'], 'My parents were strict about my studies but respected me in daily life.', 'Orang tuaku ketat soal belajar, tapi menghormatiku dalam kehidupan sehari-hari.'),
+            say(['我', '觉得', '这样', '的', '教育', '最好', '。'], 'I think this kind of upbringing is best.', 'Menurutku pendidikan seperti ini paling baik.'),
+          ],
+        },
       ],
     },
     {

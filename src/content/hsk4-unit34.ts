@@ -1,7 +1,36 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U34_TEXT is the short text of the unit's reading & writing lesson. */
+const U34_TEXT: Passage = {
+  title: { en: 'A busy week at work', id: 'Minggu yang sibuk di kantor' },
+  lines: [
+    { sentence: say(['这个', '星期', '，', '经理', '要', '去', '雅加达', '出差', '，', '需要', '办', '签证', '。'], 'This week the manager has to go to Jakarta on business and needs a visa.', 'Minggu ini manajer harus dinas ke Jakarta dan perlu mengurus visa.') },
+    { sentence: say(['由于', '丽娜', '是', '印度尼西亚', '人', '，', '经理', '让', '她', '陪', '自己', '去', '使馆', '。'], 'Because Rina is Indonesian, the manager asked her to go to the embassy with him.', 'Karena Rina orang Indonesia, manajer memintanya menemaninya ke kedutaan.') },
+    { sentence: say(['使馆', '的', '人', '说', '，', '除了', '护照', '，', '还', '要', '带', '身份证', '和', '别的', '证件', '。'], 'The embassy staff said that besides his passport he had to bring his ID card and other documents.', 'Petugas kedutaan bilang selain paspor, harus membawa KTP dan dokumen lain.') },
+    { sentence: say(['经理', '忘', '了', '带', '身份证', '，', '因此', '第', '二', '天', '他们', '又', '去', '了', '一', '次', '。'], 'The manager forgot his ID card, so they went again the next day.', 'Manajer lupa membawa KTP, jadi keesokan harinya mereka datang lagi.') },
+    { sentence: say(['回', '到', '公司', '，', '丽娜', '又', '遇到', '了', '一', '个', '新', '问题', '。'], 'Back at the office, Rina ran into a new problem.', 'Kembali ke kantor, Rina menghadapi masalah baru.') },
+    { sentence: say(['一', '位', '印度尼西亚', '顾客', '打', '来', '电话', '，', '说', '他', '买', '的', '电脑', '坏', '了', '。'], 'An Indonesian customer phoned to say the computer he bought had broken.', 'Seorang pelanggan Indonesia menelepon, bilang komputer yang dia beli rusak.') },
+    { sentence: say(['顾客', '很', '生气', '，', '说', '给', '他', '带', '来', '了', '很', '大', '的', '不便', '。'], 'The customer was angry and said it had caused him a lot of trouble.', 'Pelanggan itu marah dan bilang itu sangat merepotkannya.') },
+    { sentence: say(['丽娜', '先', '认真', '听', '他', '说', '，', '然后', '向', '他', '解释', '了', '原因', '。'], 'Rina first listened carefully, then explained the reason to him.', 'Rina mendengarkan dengan sungguh-sungguh, lalu menjelaskan penyebabnya.') },
+    { sentence: say(['原来', '电脑', '在', '路上', '被', '弄', '坏', '了', '，', '加上', '天气', '太', '热', '，', '所以', '出', '了', '问题', '。'], 'It turned out the computer was damaged on the way, and on top of that the weather was very hot, so it went wrong.', 'Ternyata komputernya rusak di perjalanan, ditambah cuaca sangat panas, jadi bermasalah.') },
+    { sentence: say(['丽娜', '向', '顾客', '保证', '，', '公司', '会', '马上', '找', '人', '去', '修理', '。'], 'Rina promised the customer the company would send someone to repair it right away.', 'Rina menjamin pelanggan bahwa perusahaan akan segera mengirim orang untuk memperbaikinya.') },
+  ],
+};
+
+/** U34_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U34_TALK: Passage = {
+  title: { en: 'At the embassy', id: 'Di kedutaan' },
+  lines: [
+    { speaker: Character.Manager, sentence: say(['丽娜', '，', '你', '看', '我', '的', '材料', '都', '带', '了', '吗', '？'], 'Rina, can you check whether I\'ve brought all my papers?', 'Rina, coba lihat apakah berkasku sudah lengkap?') },
+    { speaker: Character.Rina, sentence: say(['护照', '带', '了', '，', '照片', '也', '带', '了', '。', '您', '的', '身份证', '呢', '？'], 'Passport, yes, photos, yes. What about your ID card?', 'Paspor ada, foto juga ada. KTP Bapak mana?') },
+    { speaker: Character.Manager, sentence: say(['我', '忘', '了', '，', '我', '放', '在', '办公室', '了', '。'], 'I forgot. I left it at the office.', 'Aku lupa, ketinggalan di kantor.') },
+    { speaker: Character.Rina, sentence: say(['没关系', '，', '我们', '明天', '再', '来', '吧', '，', '还', '来得及', '。'], 'Never mind, let\'s come back tomorrow. There\'s still time.', 'Tidak apa-apa, kita datang lagi besok saja, masih sempat.') },
+    { speaker: Character.Manager, sentence: say(['签证', '几', '天', '能', '办', '好', '？'], 'How many days does the visa take?', 'Visanya jadi berapa hari?') },
+    { speaker: Character.Rina, sentence: say(['一般', '五', '天', '，', '还', '早', '呢', '，', '您', '别', '着急', '。'], 'Usually five days. It\'s still early; don\'t worry.', 'Biasanya lima hari. Masih lama kok, Bapak jangan khawatir.') },
+  ],
+};
 /**
  * HSK4_UNIT34 is HSK 4 unit 34: Rina helps a colleague get an Indonesian visa at the
  * embassy and handles a customer's problem at the company. It uses 2025 level 1–3
@@ -431,6 +460,45 @@ export const HSK4_UNIT34: Unit = {
         },
         { kind: K.Write, word: '解释', char: '解' },
         { kind: K.Match, words: ['解释', '保证', '加上', '修理', '不便'] },
+      ],
+    },
+    {
+      id: 'hsk4-u34-text',
+      title: { en: 'Reading & writing: sorting it out', id: 'Membaca & menulis: menyelesaikan masalah' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U34_TEXT },
+        { kind: K.ReadPassage, passage: U34_TEXT, question: { prompt: say(['经理', '为什么', '让', '丽娜', '陪', '他', '去', '使馆', '？'], 'Why did the manager ask Rina to go to the embassy with him?', 'Kenapa manajer meminta Rina menemaninya ke kedutaan?'), options: [say(['丽娜', '也', '要', '办', '签证'], 'Rina needed a visa too', 'Rina juga perlu visa'),
+          say(['丽娜', '是', '印度尼西亚', '人'], 'Rina is Indonesian', 'Rina orang Indonesia'),
+          say(['丽娜', '会', '开车'], 'Rina can drive', 'Rina bisa menyetir'),
+          say(['使馆', '离', '丽娜', '家', '很', '近'], 'The embassy is near Rina\'s home', 'Kedutaan dekat rumah Rina')], answer: 1 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U34_TEXT, question: { prompt: say(['他们', '为什么', '第', '二', '天', '又', '去', '了', '一', '次', '使馆', '？'], 'Why did they go to the embassy again the next day?', 'Kenapa mereka ke kedutaan lagi keesokan harinya?'), options: [say(['使馆', '没有', '开', '门'], 'The embassy was closed', 'Kedutaan tutup'),
+          say(['丽娜', '忘', '了', '带', '护照'], 'Rina forgot her passport', 'Rina lupa membawa paspor'),
+          say(['经理', '忘', '了', '带', '身份证'], 'The manager forgot his ID card', 'Manajer lupa membawa KTP'),
+          say(['人', '太', '多', '了'], 'It was too crowded', 'Terlalu ramai')], answer: 2 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U34_TEXT, question: { prompt: say(['顾客', '的', '电脑', '为什么', '出', '了', '问题', '？'], 'Why did the customer\'s computer go wrong?', 'Kenapa komputer pelanggan bermasalah?'), options: [say(['顾客', '不', '会', '用'], 'The customer couldn\'t use it', 'Pelanggan tidak bisa memakainya'),
+          say(['电脑', '太', '旧', '了'], 'It was too old', 'Komputernya terlalu tua'),
+          say(['丽娜', '弄', '坏', '了'], 'Rina broke it', 'Rina merusaknya'),
+          say(['在', '路上', '被', '弄', '坏', '了', '，', '加上', '天气', '太', '热'], 'Damaged on the way, plus the heat', 'Rusak di perjalanan, ditambah cuaca panas')], answer: 3 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U34_TALK, question: { prompt: say(['经理', '的', '身份证', '在', '哪儿', '？'], 'Where is the manager\'s ID card?', 'Di mana KTP manajer?'), options: [say(['在', '丽娜', '那儿'], 'With Rina', 'Di Rina'),
+          say(['丢', '了'], 'Lost', 'Hilang'),
+          say(['在', '办公室'], 'At the office', 'Di kantor'),
+          say(['在', '使馆'], 'At the embassy', 'Di kedutaan')], answer: 2 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U34_TALK, question: { prompt: say(['签证', '一般', '几', '天', '能', '办', '好', '？'], 'How long does the visa usually take?', 'Biasanya visa jadi berapa hari?'), options: [say(['两', '天'], 'Two days', 'Dua hari'),
+          say(['五', '天'], 'Five days', 'Lima hari'),
+          say(['一', '个', '星期'], 'A week', 'Seminggu'),
+          say(['一', '个', '月'], 'A month', 'Sebulan')], answer: 1 }, part: { index: 2, of: 2 } },
+        { kind: K.Insert, lines: [say(['一', '位', '顾客', '打', '来', '电话', '，', '说', '他', '买', '的', '电脑', '坏', '了', '。'], 'A customer phoned to say his computer had broken.', 'Seorang pelanggan menelepon bilang komputernya rusak.'),
+          say(['顾客', '很', '生气', '，', '说', '给', '他', '带', '来', '了', '很', '大', '的', '不便', '。'], 'The customer was angry and said it caused him a lot of trouble.', 'Pelanggan marah dan bilang itu sangat merepotkannya.'),
+          say(['丽娜', '先', '认真', '听', '他', '说', '。'], 'Rina first listened carefully.', 'Rina mendengarkan dengan sungguh-sungguh dulu.'),
+          say(['然后', '她', '向', '顾客', '解释', '了', '原因', '。'], 'Then she explained the reason to the customer.', 'Lalu dia menjelaskan penyebabnya kepada pelanggan.'),
+          say(['最后', '她', '保证', '公司', '会', '马上', '找', '人', '去', '修理', '。'], 'Finally she promised the company would send someone to repair it.', 'Akhirnya dia menjamin perusahaan akan segera mengirim orang untuk memperbaiki.')], removed: [1, 3], extra: [say(['使馆', '每', '天', '上午', '九', '点', '开', '门', '。'], 'The embassy opens at nine every morning.', 'Kedutaan buka jam sembilan setiap pagi.')] },
+        { kind: K.Compose, word: '由于', model: say(['由于', '天气', '不', '好', '，', '飞机', '晚', '到', '了', '两', '个', '小时', '。'], 'Because of the bad weather, the plane was two hours late.', 'Karena cuaca buruk, pesawat terlambat dua jam.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Write about a problem you once had to sort out (a broken item, a lost paper, a misunderstanding): what happened, why, and how did you solve it? Write at least 80 characters.', id: 'Tulis tentang masalah yang pernah harus kamu selesaikan (barang rusak, dokumen hilang, salah paham): apa yang terjadi, kenapa, dan bagaimana kamu menyelesaikannya? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['由于', '因此', '解释'], checklist: [{ en: 'I said what the problem was.', id: 'Aku menyebutkan masalahnya.' }, { en: 'I explained the cause (由于……，因此……).', id: 'Aku menjelaskan penyebabnya (由于……，因此……).' }, { en: 'I said how it was solved.', id: 'Aku menyebutkan cara menyelesaikannya.' }], model: [say(['上', '个', '月', '，', '我', '在', '网上', '买', '了', '一', '部', '手机', '，', '可是', '用', '了', '三', '天', '就', '坏', '了', '。'], 'Last month I bought a phone online, but it broke after three days.', 'Bulan lalu aku membeli ponsel lewat internet, tapi baru tiga hari sudah rusak.'),
+          say(['我', '给', '商店', '打电话', '，', '请', '他们', '解释', '原因', '。'], 'I phoned the shop and asked them to explain why.', 'Aku menelepon tokonya dan meminta mereka menjelaskan penyebabnya.'),
+          say(['他们', '说', '，', '由于', '手机', '在', '路上', '被', '弄', '坏', '了', '，', '因此', '出', '了', '问题', '。'], 'They said it had been damaged on the way, and that was why it went wrong.', 'Mereka bilang ponselnya rusak di perjalanan, karena itu bermasalah.'),
+          say(['商店', '向', '我', '保证', '，', '会', '马上', '给', '我', '换', '一', '部', '新', '的', '。'], 'The shop promised to replace it with a new one right away.', 'Toko itu menjamin akan segera menggantinya dengan yang baru.'),
+          say(['两', '天', '以后', '，', '我', '就', '收到', '了', '新', '手机', '，', '问题', '终于', '解决', '了', '。'], 'Two days later I got the new phone, and the problem was finally solved.', 'Dua hari kemudian aku menerima ponsel baru, dan masalahnya akhirnya beres.')] },
       ],
     },
     {

@@ -1,6 +1,37 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U12_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U12_TEXT: Passage = {
+  title: { en: 'Where shall we go?', id: 'Ke mana kita pergi?' },
+  lines: [
+    { sentence: say(['暑假', '快', '到', '了', '，', '我', '和', '李明', '还', '有', '两', '个', '同学', '打算', '一起', '去', '旅行', '。'], 'The summer holiday is coming, and Li Ming, two classmates and I plan to travel together.', 'Libur musim panas sudah dekat, aku, Li Ming, dan dua teman berencana jalan-jalan bersama.') },
+    { sentence: say(['可是', '去', '哪儿', '呢', '？', '大家', '想', '去', '的', '地方', '都', '不', '一样', '。'], 'But where? Everyone wanted to go somewhere different.', 'Tapi ke mana? Semua ingin ke tempat yang berbeda.') },
+    { sentence: say(['有', '人', '想', '去', '东部', '的', '海', '边', '度假', '，', '有', '人', '想', '去', '北部', '的', '城市', '玩', '。'], 'Some wanted a beach holiday in the east, others wanted to visit cities in the north.', 'Ada yang ingin berlibur ke pantai di timur, ada yang ingin ke kota-kota di utara.') },
+    { sentence: say(['我', '还', '没有', '去', '过_guo', '西南', '，', '于是', '我', '说', '想', '去', '南部', '看', '看', '大', '山', '。'], 'I\'d never been to the southwest, so I said I wanted to see the mountains in the south.', 'Aku belum pernah ke barat daya, jadi aku bilang ingin melihat pegunungan di selatan.') },
+    { sentence: say(['最后', '大家', '同意', '了', '，', '目的地', '就', '这么', '定', '了', '。'], 'In the end everyone agreed, and that settled the destination.', 'Akhirnya semua setuju, tujuan pun ditetapkan.') },
+    { sentence: say(['李明', '在', '网上', '查', '了', '很', '多', '资料', '，', '我', '来', '订', '旅馆', '。'], 'Li Ming looked up lots of information online, and I booked the hotel.', 'Li Ming mencari banyak informasi di internet, dan aku yang memesan hotel.') },
+    { sentence: say(['暑假', '的', '时候', '人', '很', '多', '，', '所以', '我们', '提前', '一', '个', '月', '就', '订', '好', '了', '。'], 'It\'s busy in the summer, so we booked a month ahead.', 'Saat libur musim panas ramai, jadi kami sudah memesan sebulan sebelumnya.') },
+    { sentence: say(['我们', '还', '做', '了', '一', '个', '详细', '的', '时间表', '，', '每', '天', '去', '哪个', '景点', '都', '写', '得', '很', '清楚', '。'], 'We also made a detailed timetable, with every day\'s sights written clearly.', 'Kami juga membuat jadwal terperinci, setiap hari ke tempat wisata mana ditulis jelas.') },
+    { sentence: say(['我们', '打算', '七', '月', '一', '号', '出发', '，', '不过', '有', '一', '个', '同学', '要', '考试', '，', '所以', '推迟', '了', '三', '天', '。'], 'We planned to leave on 1 July, but one classmate had an exam, so we put it off three days.', 'Kami berencana berangkat 1 Juli, tapi satu teman ada ujian, jadi ditunda tiga hari.') },
+    { sentence: say(['现在', '什么', '都', '准备', '好', '了', '，', '我们', '就', '等', '着', '出发', '了', '！'], 'Now everything is ready, and we\'re just waiting to set off!', 'Sekarang semua sudah siap, kami tinggal menunggu berangkat!') },
+  ],
+};
+
+/** HSK4_U12_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U12_TALK: Passage = {
+  title: { en: 'Booking a room', id: 'Memesan kamar' },
+  lines: [
+    { speaker: Character.Rina, sentence: say(['您', '好', '，', '我', '想', '订', '房间', '，', '七', '月', '四', '号', '入住', '。'], 'Hello, I\'d like to book a room, checking in on 4 July.', 'Halo, saya ingin memesan kamar, check-in tanggal 4 Juli.') },
+    { speaker: Character.Wang, sentence: say(['好', '的', '，', '你们', '几', '个', '人', '？', '住', '几', '天', '？'], 'All right. How many of you, and how many nights?', 'Baik, berapa orang? Menginap berapa hari?') },
+    { speaker: Character.Rina, sentence: say(['四', '个', '人', '，', '住', '五', '天', '。'], 'Four people, five nights.', 'Empat orang, lima hari.') },
+    { speaker: Character.Wang, sentence: say(['请', '把', '你们', '的', '名字', '和', '日期', '填写', '在', '这里', '。'], 'Please fill in your names and dates here.', 'Silakan isi nama dan tanggal kalian di sini.') },
+    { speaker: Character.Rina, sentence: say(['好', '的', '。', '请问', '附近', '有', '什么', '景点', '吗', '？'], 'OK. Are there any sights nearby?', 'Baik. Apakah ada tempat wisata di dekat sini?') },
+    { speaker: Character.Wang, sentence: say(['有', '，', '旁边', '有', '一', '个', '很', '大', '的', '景区', '，', '你们', '可以', '找', '一', '个', '导游', '。'], 'Yes, there\'s a big scenic area right next door. You could get a guide.', 'Ada, di sebelah ada kawasan wisata besar, kalian bisa mencari pemandu.') },
+    { speaker: Character.Rina, sentence: say(['太', '好', '了', '，', '谢谢', '您', '！'], 'Great, thank you!', 'Bagus sekali, terima kasih!') },
+  ],
+};
 
 /**
  * HSK4_UNIT12: before the summer holiday Rina and her friends plan a trip —
@@ -548,6 +579,125 @@ export const HSK4_UNIT12: Unit = {
         },
         { kind: K.Write, word: '申请', char: '申' },
         { kind: K.Match, words: ['时间表', '推迟', '取消', '申请', '材料'] },
+      ],
+    },
+    {
+      id: 'hsk4-u12-text',
+      title: { en: 'Reading & writing: planning the summer trip', id: 'Membaca & menulis: merencanakan liburan musim panas' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U12_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U12_TEXT,
+          question: {
+            prompt: say(['丽娜', '为什么', '想', '去', '南部', '？'], 'Why did Rina want to go south?', 'Mengapa Rina ingin ke selatan?'),
+            options: [
+              say(['那里', '的', '旅馆', '便宜'], 'The hotels there are cheap', 'Hotel di sana murah'),
+              say(['她', '没有', '去', '过_guo', '西南'], 'She had never been to the southwest', 'Dia belum pernah ke barat daya'),
+              say(['她', '想', '去', '海', '边'], 'She wanted to go to the beach', 'Dia ingin ke pantai'),
+              say(['李明', '的', '家', '在', '那里'], 'Li Ming\'s home is there', 'Rumah Li Ming di sana'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U12_TEXT,
+          question: {
+            prompt: say(['丽娜', '做', '了', '什么', '？'], 'What did Rina do?', 'Apa yang dilakukan Rina?'),
+            options: [
+              say(['查', '资料'], 'Looking up information', 'Mencari informasi'),
+              say(['做', '时间表'], 'Making the timetable', 'Membuat jadwal'),
+              say(['订', '旅馆'], 'Booking the hotel', 'Memesan hotel'),
+              say(['找', '导游'], 'Finding a guide', 'Mencari pemandu'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U12_TEXT,
+          question: {
+            prompt: say(['他们', '为什么', '推迟', '了', '三', '天', '出发', '？'], 'Why did they put off leaving by three days?', 'Mengapa mereka menunda keberangkatan tiga hari?'),
+            options: [
+              say(['一', '个', '同学', '要', '考试'], 'A classmate had an exam', 'Satu teman ada ujian'),
+              say(['旅馆', '没有', '房间'], 'The hotel had no rooms', 'Hotel tidak ada kamar'),
+              say(['天气', '不', '好'], 'The weather was bad', 'Cuacanya buruk'),
+              say(['李明', '病', '了'], 'Li Ming was ill', 'Li Ming sakit'),
+            ],
+            answer: 0,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U12_TALK,
+          question: {
+            prompt: say(['丽娜', '订', '了', '几', '天', '的', '房间', '？'], 'How many nights did Rina book?', 'Rina memesan kamar berapa hari?'),
+            options: [
+              say(['三', '天'], 'Three', 'Tiga hari'),
+              say(['四', '天'], 'Four', 'Empat hari'),
+              say(['五', '天'], 'Five', 'Lima hari'),
+              say(['七', '天'], 'Seven', 'Tujuh hari'),
+            ],
+            answer: 2,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U12_TALK,
+          question: {
+            prompt: say(['旅馆', '旁边', '有', '什么', '？'], 'What is next to the hotel?', 'Ada apa di sebelah hotel?'),
+            options: [
+              say(['一', '个', '机场'], 'An airport', 'Sebuah bandara'),
+              say(['一', '个', '很', '大', '的', '景区'], 'A big scenic area', 'Kawasan wisata yang besar'),
+              say(['一', '个', '火车', '站'], 'A railway station', 'Sebuah stasiun kereta'),
+              say(['一', '个', '大学'], 'A university', 'Sebuah universitas'),
+            ],
+            answer: 1,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Order,
+          items: [
+            say(['大家', '打算', '暑假', '一起', '去', '旅行', '。'], 'Everyone planned to travel together in the summer.', 'Semua berencana jalan-jalan bersama saat libur musim panas.'),
+            say(['大家', '同意', '去', '南部', '。'], 'Everyone agreed to go south.', 'Semua setuju ke selatan.'),
+            say(['丽娜', '提前', '一', '个', '月', '订', '好', '了', '旅馆', '。'], 'Rina booked the hotel a month ahead.', 'Rina memesan hotel sebulan sebelumnya.'),
+            say(['有', '一', '个', '同学', '要', '考试', '，', '他们', '推迟', '了', '三', '天', '。'], 'A classmate had an exam, so they put it off three days.', 'Satu teman ada ujian, jadi mereka menunda tiga hari.'),
+          ],
+          hint: { en: 'Put the trip planning in order.', id: 'Urutkan perencanaan liburan.' },
+        },
+        {
+          kind: K.Compose,
+          word: '提前',
+          model: say(['我们', '最好', '提前', '一', '个', '星期', '订', '机票', '。'], 'We\'d better book plane tickets a week ahead.', 'Sebaiknya kita memesan tiket pesawat seminggu sebelumnya.'),
+          minChars: 8,
+        },
+        {
+          kind: K.Essay,
+          prompt: { en: 'Plan a trip you would like to take: where, when, with whom, and what you will do. Write at least 80 characters.', id: 'Rencanakan perjalanan yang ingin kamu lakukan: ke mana, kapan, dengan siapa, dan apa yang akan kamu lakukan. Tulis minimal 80 karakter.' },
+          minChars: 80,
+          targets: ['旅行', '目的地', '提前'],
+          checklist: [
+            { en: 'I said where and when I want to go.', id: 'Aku menyebutkan ke mana dan kapan aku ingin pergi.' },
+            { en: 'I said who I will go with and why I chose this place.', id: 'Aku menyebutkan dengan siapa dan mengapa memilih tempat ini.' },
+            { en: 'I listed at least two things I will prepare or do.', id: 'Aku menyebutkan minimal dua hal yang akan kusiapkan atau lakukan.' },
+            { en: 'I used 于是 or 不过 at least once.', id: 'Aku memakai 于是 atau 不过 minimal sekali.' },
+          ],
+          model: [
+            say(['今年', '暑假', '，', '我', '想', '和', '家人', '一起', '去', '旅行', '。'], 'This summer holiday I want to travel with my family.', 'Libur musim panas tahun ini aku ingin jalan-jalan dengan keluarga.'),
+            say(['我们', '的', '目的地', '是', '北京', '，', '因为', '我', '妹妹', '还', '没有', '去', '过_guo', '中国', '。'], 'Our destination is Beijing, because my younger sister has never been to China.', 'Tujuan kami Beijing, karena adikku belum pernah ke Tiongkok.'),
+            say(['我', '打算', '提前', '两', '个', '月', '订', '机票', '和', '旅馆', '，', '这样', '比较', '便宜', '。'], 'I plan to book flights and the hotel two months ahead; that\'s cheaper.', 'Aku berencana memesan tiket dan hotel dua bulan sebelumnya, supaya lebih murah.'),
+            say(['我', '还', '会', '在', '网上', '查', '一些', '资料', '，', '做', '一', '个', '详细', '的', '时间表', '。'], 'I\'ll also look up some information online and make a detailed timetable.', 'Aku juga akan mencari informasi di internet dan membuat jadwal terperinci.'),
+            say(['北京', '的', '景点', '很', '多', '，', '不过', '时间', '不', '长', '，', '我们', '只能', '去', '几', '个', '最', '有名', '的', '地方', '。'], 'Beijing has lots of sights, but we don\'t have long, so we can only go to a few of the most famous places.', 'Beijing punya banyak tempat wisata, tapi waktunya tidak lama, jadi kami hanya bisa ke beberapa tempat paling terkenal.'),
+            say(['我', '希望', '这', '次', '旅行', '让', '家人', '都', '很', '开心', '。'], 'I hope this trip makes my whole family happy.', 'Aku berharap perjalanan ini membuat seluruh keluargaku senang.'),
+          ],
+        },
       ],
     },
     {

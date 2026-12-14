@@ -1,0 +1,46 @@
+import type { WordEntry } from '../types';
+
+/**
+ * HSK6_U13_WORDS are the level-6 words of HSK 6 unit 13 (cross-border trade).
+ * Levels follow the 2025 syllabus as listed in data/hsk-levels-2025.json.
+ */
+export const HSK6_U13_WORDS = {
+  本土: { hanzi: '本土', pinyin: 'běntǔ', level: 6, gloss: { en: 'local; native', id: 'lokal' } },
+  博览会: { hanzi: '博览会', pinyin: 'bólǎnhuì', level: 6, gloss: { en: 'expo; trade fair', id: 'pameran besar; ekspo' } },
+  采购: { hanzi: '采购', pinyin: 'cǎigòu', level: 6, gloss: { en: 'to purchase (for a company)', id: 'pengadaan; membeli (untuk perusahaan)' } },
+  参展: { hanzi: '参展', pinyin: 'cānzhǎn', level: 6, gloss: { en: 'to exhibit at a fair', id: 'ikut pameran' } },
+  仓库: { hanzi: '仓库', pinyin: 'cāngkù', level: 6, gloss: { en: 'warehouse', id: 'gudang' } },
+  厂家: { hanzi: '厂家', pinyin: 'chǎngjiā', level: 6, gloss: { en: 'manufacturer', id: 'pabrik; produsen' } },
+  厂商: { hanzi: '厂商', pinyin: 'chǎngshāng', level: 6, gloss: { en: 'manufacturer; firm', id: 'produsen; perusahaan' } },
+  成交: { hanzi: '成交', pinyin: 'chéngjiāo', level: 6, gloss: { en: 'to close a deal', id: 'mencapai kesepakatan jual beli' } },
+  诚信: { hanzi: '诚信', pinyin: 'chéngxìn', level: 6, gloss: { en: 'honesty; integrity', id: 'kejujuran; integritas' } },
+  传真: { hanzi: '传真', pinyin: 'chuánzhēn', level: 6, gloss: { en: 'fax', id: 'faks' } },
+  船只: { hanzi: '船只', pinyin: 'chuánzhī', level: 6, gloss: { en: 'ships; vessels', id: 'kapal-kapal' } },
+  代理: { hanzi: '代理', pinyin: 'dàilǐ', level: 6, gloss: { en: 'agent; to act as agent', id: 'agen; mewakili' } },
+  订单: { hanzi: '订单', pinyin: 'dìngdān', level: 6, gloss: { en: 'order (for goods)', id: 'pesanan' } },
+  定价: { hanzi: '定价', pinyin: 'dìngjià', level: 6, gloss: { en: 'to set a price; set price', id: 'menetapkan harga; harga patokan' } },
+  番: { hanzi: '番', pinyin: 'fān', level: 6, gloss: { en: '(measure word for effort or deeds)', id: '(kata satuan untuk usaha, upaya)' } },
+  港口: { hanzi: '港口', pinyin: 'gǎngkǒu', level: 6, gloss: { en: 'port; harbour', id: 'pelabuhan' } },
+  汇: { hanzi: '汇', pinyin: 'huì', level: 6, gloss: { en: 'to remit; to transfer money', id: 'mengirim uang; mentransfer' } },
+  货车: { hanzi: '货车', pinyin: 'huòchē', level: 6, gloss: { en: 'truck; goods vehicle', id: 'truk' } },
+  经商: { hanzi: '经商', pinyin: 'jīngshāng', level: 6, gloss: { en: 'to be in business', id: 'berdagang; berbisnis' } },
+  码头: { hanzi: '码头', pinyin: 'mǎtou', level: 6, gloss: { en: 'dock; wharf', id: 'dermaga' } },
+  贸易: { hanzi: '贸易', pinyin: 'màoyì', level: 6, gloss: { en: 'trade', id: 'perdagangan' } },
+  免税: { hanzi: '免税', pinyin: 'miǎnshuì', level: 6, gloss: { en: 'tax-free; duty-free', id: 'bebas pajak' } },
+  农产品: { hanzi: '农产品', pinyin: 'nóngchǎnpǐn', level: 6, gloss: { en: 'farm produce', id: 'hasil pertanian' } },
+  赔偿: { hanzi: '赔偿', pinyin: 'péicháng', level: 6, gloss: { en: 'to compensate; compensation', id: 'mengganti rugi; ganti rugi' } },
+  渠道: { hanzi: '渠道', pinyin: 'qúdào', level: 6, gloss: { en: 'channel (of distribution)', id: 'saluran' } },
+  商标: { hanzi: '商标', pinyin: 'shāngbiāo', level: 6, gloss: { en: 'trademark', id: 'merek dagang' } },
+  艘: { hanzi: '艘', pinyin: 'sōu', level: 6, gloss: { en: '(measure word for ships)', id: '(kata satuan untuk kapal)' } },
+  谈判: { hanzi: '谈判', pinyin: 'tánpàn', level: 6, gloss: { en: 'to negotiate; negotiation', id: 'berunding; perundingan' } },
+  推销: { hanzi: '推销', pinyin: 'tuīxiāo', level: 6, gloss: { en: 'to promote and sell', id: 'memasarkan; menjajakan' } },
+  退税: { hanzi: '退税', pinyin: 'tuìshuì', level: 6, gloss: { en: 'tax refund', id: 'pengembalian pajak' } },
+  往来: { hanzi: '往来', pinyin: 'wǎnglái', level: 6, gloss: { en: 'dealings; contact', id: 'hubungan; interaksi' } },
+  委托: { hanzi: '委托', pinyin: 'wěituō', level: 6, gloss: { en: 'to entrust', id: 'memercayakan; menitipkan' } },
+  现货: { hanzi: '现货', pinyin: 'xiànhuò', level: 6, gloss: { en: 'goods in stock', id: 'barang siap stok' } },
+  于: { hanzi: '于', pinyin: 'yú', level: 6, gloss: { en: 'in; at; on (formal)', id: 'di; pada (formal)' } },
+  原材料: { hanzi: '原材料', pinyin: 'yuáncáiliào', level: 6, gloss: { en: 'raw materials', id: 'bahan baku' } },
+  运送: { hanzi: '运送', pinyin: 'yùnsòng', level: 6, gloss: { en: 'to transport', id: 'mengangkut' } },
+  制品: { hanzi: '制品', pinyin: 'zhìpǐn', level: 6, gloss: { en: 'products (made of a material)', id: 'produk olahan' } },
+  转让: { hanzi: '转让', pinyin: 'zhuǎnràng', level: 6, gloss: { en: 'to transfer (ownership)', id: 'mengalihkan (hak milik)' } },
+} as const satisfies Record<string, WordEntry>;
