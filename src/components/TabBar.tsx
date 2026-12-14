@@ -3,13 +3,14 @@ import Svg, { Path, Rect } from 'react-native-svg';
 import { at } from '../account/strings';
 import { useUiPalette } from '../appearance/store';
 import { et } from '../exam/strings';
+import { TALK_LABEL } from '../screens/TalkScreen';
 import type { Locale } from '../content/types';
 import { t, type StringKey } from '../i18n';
 import { COLORS, UI, FROSTED } from '../theme';
 import { Text } from './Text';
 
 /** Tab lists the home screen's sections reachable from the bottom bar. */
-export const Tab = { Learn: 'learn', Words: 'words', Videos: 'videos', Mistakes: 'mistakes', Exams: 'exams', Explore: 'explore', Me: 'me' } as const;
+export const Tab = { Learn: 'learn', Talk: 'talk', Words: 'words', Videos: 'videos', Mistakes: 'mistakes', Exams: 'exams', Explore: 'explore', Me: 'me' } as const;
 export type Tab = (typeof Tab)[keyof typeof Tab];
 
 /** REVIEW_LABEL names the one bottom-bar button that holds both word review and the mistake book. */
@@ -19,7 +20,7 @@ const REVIEW_LABEL: Record<Locale, string> = { en: 'Review', id: 'Ulang' };
 export const EXPLORE_LABEL: Record<Locale, string> = { en: 'Explore', id: 'Jelajah' };
 
 /** BarItem is one bottom-bar button; Review stands for the words and mistakes tabs together. */
-const BarItem = { Learn: Tab.Learn, Review: 'review', Exams: Tab.Exams, Explore: Tab.Explore, Me: Tab.Me } as const;
+const BarItem = { Learn: Tab.Learn, Talk: Tab.Talk, Review: 'review', Exams: Tab.Exams, Explore: Tab.Explore, Me: Tab.Me } as const;
 type BarItem = (typeof BarItem)[keyof typeof BarItem];
 
 /** ReviewTab is one of the three pages under the Review button: words, videos and the mistake book. */
@@ -32,13 +33,14 @@ const label = (locale: Locale, tab: Tab): string => {
   if (tab === Tab.Me) return at(locale, 'tabMe');
   if (tab === Tab.Exams) return et(locale, 'tabExams');
   if (tab === Tab.Explore) return EXPLORE_LABEL[locale];
+  if (tab === Tab.Talk) return TALK_LABEL[locale];
   if (tab === Tab.Videos) return REVIEW_LABEL[locale];
-  const keys: Record<Exclude<Tab, 'me' | 'exams' | 'explore' | 'videos'>, StringKey> = { learn: 'tabLearn', words: 'tabWords', mistakes: 'mistakeBook' };
+  const keys: Record<Exclude<Tab, 'me' | 'exams' | 'explore' | 'videos' | 'talk'>, StringKey> = { learn: 'tabLearn', words: 'tabWords', mistakes: 'mistakeBook' };
   return t(locale, keys[tab]);
 };
 
 /**
- * TabBar is the bottom navigation between learning, review (words and the mistake book), mock exams, Explore
+ * TabBar is the bottom navigation between learning, spoken practice with the AI, review (words and the mistake book), mock exams, Explore
  * (partner courses and Express Line) and the learner's account; badges show pending reviews. The Me tab only appears when accounts are switched on.
  */
 export function TabBar(props: {
@@ -49,8 +51,8 @@ export function TabBar(props: {
   showMe: boolean;
   onChange: (tab: Tab) => void;
 }) {
-  // Word review, videos and the mistake book share one Review button, so the bar holds five buttons.
-  const counts: Record<BarItem, number> = { learn: 0, review: props.due + props.mistakes, exams: 0, explore: 0, me: 0 };
+  // Word review, videos and the mistake book share one Review button, so the bar holds six buttons.
+  const counts: Record<BarItem, number> = { learn: 0, talk: 0, review: props.due + props.mistakes, exams: 0, explore: 0, me: 0 };
   const items = Object.values(BarItem).filter((item) => item !== BarItem.Me || props.showMe);
   const itemOf = (tab: Tab): BarItem => (isReviewTab(tab) ? BarItem.Review : tab);
   const tabOf = (item: BarItem): Tab => (item === BarItem.Review ? (props.due > 0 || props.mistakes === 0 ? Tab.Words : Tab.Mistakes) : item);
@@ -94,6 +96,13 @@ function TabIcon(props: { tab: Tab; on: boolean }) {
         <Svg width={30} height={30} viewBox="0 0 30 30">
           <Path d="M4 14L15 5l11 9v11a2 2 0 0 1-2 2h-6v-7h-6v7H6a2 2 0 0 1-2-2z" fill={main} />
           <Path d="M12 27v-7h6v7" fill={accent} />
+        </Svg>
+      );
+    case Tab.Talk:
+      return (
+        <Svg width={30} height={30} viewBox="0 0 30 30">
+          <Path d="M5 5h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H13l-6 5v-5H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill={main} />
+          <Path d="M10 11v4M14 9v8M18 11v4M22 12v2" stroke={accent} strokeWidth={2.2} strokeLinecap="round" />
         </Svg>
       );
     case Tab.Words:
