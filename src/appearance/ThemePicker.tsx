@@ -4,7 +4,7 @@ import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { Section } from '../components/Section';
 import { Text } from '../components/Text';
 import type { Locale } from '../content/types';
-import { ThemeStyle, UI } from '../theme';
+import { COLORS, ThemeStyle, UI } from '../theme';
 import { setHomeLayout, setTheme, THEMES_SUPPORTED, useHomeLayout, useThemeId, useUiPalette } from './store';
 import { APPEARANCE_STRINGS, HomeLayout, ThemeId, THEMES, type Theme } from './themes';
 
@@ -114,17 +114,31 @@ function Option(props: { selected: boolean; label: string; hint: string; onPress
  */
 function ThemePreview(props: { theme: Theme }) {
   const p = props.theme.palette;
-  const chunky = props.theme.style === ThemeStyle.Playful;
+  const chunky = props.theme.style !== ThemeStyle.Refined;
   return (
     <View style={[styles.preview, { backgroundColor: props.theme.swatch[0] }]}>
       <View style={styles.previewHead}>
         <View style={[styles.previewDot, { backgroundColor: p.primary }]} />
         <View style={[styles.previewLine, { backgroundColor: p.lineEdge, width: '45%' }]} />
       </View>
-      <View style={[styles.previewCard, { backgroundColor: p.surface, borderColor: p.line, borderBottomWidth: chunky ? 3 : 1 }]}>
-        <View style={[styles.previewLine, { backgroundColor: p.ink, width: '60%', opacity: 0.75 }]} />
-        <View style={[styles.previewLine, { backgroundColor: p.muted, width: '85%', opacity: 0.45 }]} />
-      </View>
+      {chunky ? (
+        <Svg width="100%" height={32} viewBox="0 0 64 32">
+          <Path d="M14 6 C30 6 34 14 30 17 C26 21 34 26 44 26" stroke={COLORS.gold} strokeWidth={2.4} strokeDasharray="0.5 4" strokeLinecap="round" fill="none" />
+          <Circle cx={14} cy={7} r={5} fill={COLORS.gold} />
+          <Circle cx={30} cy={17} r={5.5} fill={p.primary} />
+          <Circle cx={45} cy={26} r={4.5} fill={p.locked} stroke={p.lockedEdge} strokeWidth={1} />
+          <Circle cx={50} cy={6} r={2.6} fill={COLORS.ink} />
+          <Circle cx={58} cy={6} r={2.6} fill={COLORS.ink} />
+          <Circle cx={54} cy={10} r={5.5} fill="#fff" stroke={COLORS.ink} strokeWidth={1} />
+          <Circle cx={52} cy={10} r={1.3} fill={COLORS.ink} />
+          <Circle cx={56} cy={10} r={1.3} fill={COLORS.ink} />
+        </Svg>
+      ) : (
+        <View style={[styles.previewCard, { backgroundColor: p.surface, borderColor: p.line }]}>
+          <View style={[styles.previewLine, { backgroundColor: p.ink, width: '60%', opacity: 0.75 }]} />
+          <View style={[styles.previewLine, { backgroundColor: p.muted, width: '85%', opacity: 0.45 }]} />
+        </View>
+      )}
       <View
         style={[
           styles.previewButton,
