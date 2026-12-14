@@ -3,7 +3,6 @@ import type { WordEntry } from '../types';
 /**
  * HSK5_U20_WORDS are the level-5 words of HSK 5 unit 20 (Brands and stories).
  * Levels follow the 2025 syllabus as listed in data/hsk-levels-2025.json.
- * 凭 is a unit-17 word, defined here too so this unit can use it for grammar 354 before unit 17 merges.
  */
 export const HSK5_U20_WORDS = {
   品牌: { hanzi: '品牌', pinyin: 'pǐnpái', level: 5, gloss: { en: 'brand', id: 'merek' } },
@@ -37,5 +36,4 @@ export const HSK5_U20_WORDS = {
   服装: { hanzi: '服装', pinyin: 'fúzhuāng', level: 5, gloss: { en: 'clothing; garments', id: 'pakaian; busana' } },
   日历: { hanzi: '日历', pinyin: 'rìlì', level: 5, gloss: { en: 'calendar', id: 'kalender' } },
   式: { hanzi: '式', pinyin: 'shì', level: 5, gloss: { en: 'style; type', id: 'gaya; model' } },
-  凭: { hanzi: '凭', pinyin: 'píng', level: 5, gloss: { en: 'to rely on; by virtue of', id: 'mengandalkan; berkat' } },
 } satisfies Record<string, WordEntry>;

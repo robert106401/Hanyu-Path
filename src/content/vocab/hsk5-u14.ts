@@ -3,7 +3,6 @@ import type { WordEntry } from '../types';
 /**
  * HSK5_U14_WORDS are the level-5 words of HSK 5 unit 14 (Campus life).
  * Levels follow the 2025 syllabus as listed in data/hsk-levels-2025.json.
- * 便 is assigned to HSK 5 unit 8; it is defined here too (not taught) because this unit’s grammar point 395 needs it.
  */
 export const HSK5_U14_WORDS = {
   组织: { hanzi: '组织', pinyin: 'zǔzhī', level: 5, gloss: { en: 'to organize; organization', id: 'mengorganisasi; organisasi' } },
@@ -37,5 +36,4 @@ export const HSK5_U14_WORDS = {
   合影: { hanzi: '合影', pinyin: 'héyǐng', level: 5, gloss: { en: 'group photo; to take a group photo', id: 'foto bersama' } },
   国庆: { hanzi: '国庆', pinyin: 'guóqìng', level: 5, gloss: { en: 'National Day', id: 'Hari Nasional' } },
   哈: { hanzi: '哈', pinyin: 'hā', level: 5, gloss: { en: 'ha (laughter)', id: 'ha (tawa)' } },
-  便: { hanzi: '便', pinyin: 'biàn', level: 5, gloss: { en: 'then; thereupon (written style)', id: 'lalu; maka' } },
 } satisfies Record<string, WordEntry>;

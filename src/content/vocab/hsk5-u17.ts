@@ -3,7 +3,6 @@ import type { WordEntry } from '../types';
 /**
  * HSK5_U17_WORDS are the level-5 words of HSK 5 unit 17 (Hiring and training).
  * Levels follow the 2025 syllabus as listed in data/hsk-levels-2025.json.
- * Also defines 尽量 and 不然 (HSK 5 units 11 and 10) for grammar 347 and 400 until hsk5-all.ts lands.
  */
 export const HSK5_U17_WORDS = {
   人才: { hanzi: '人才', pinyin: 'réncái', level: 5, gloss: { en: 'talent; talented person', id: 'orang berbakat; talenta' } },
@@ -41,6 +40,4 @@ export const HSK5_U17_WORDS = {
   变动: { hanzi: '变动', pinyin: 'biàndòng', level: 5, gloss: { en: 'change', id: 'perubahan' } },
   辞职: { hanzi: '辞职', pinyin: 'cízhí', level: 5, gloss: { en: 'to resign', id: 'mengundurkan diri' } },
   离职: { hanzi: '离职', pinyin: 'lízhí', level: 5, gloss: { en: 'to leave one\'s job', id: 'keluar dari pekerjaan' } },
-  尽量: { hanzi: '尽量', pinyin: 'jǐnliàng', level: 5, gloss: { en: 'as far as possible', id: 'sebisa mungkin' } },
-  不然: { hanzi: '不然', pinyin: 'bùrán', level: 5, gloss: { en: 'otherwise', id: 'kalau tidak' } },
 } satisfies Record<string, WordEntry>;

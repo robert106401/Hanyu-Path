@@ -3,7 +3,6 @@ import type { WordEntry } from '../types';
 /**
  * HSK5_U18_WORDS are the level-5 words of HSK 5 unit 18 (Import and export).
  * Levels follow the 2025 syllabus as listed in data/hsk-levels-2025.json.
- * Also defines 替, 同 and 较 (HSK 5 units 3 and 5) for grammar 353 until hsk5-all.ts lands.
  */
 export const HSK5_U18_WORDS = {
   进口: { hanzi: '进口', pinyin: 'jìnkǒu', level: 5, gloss: { en: 'to import', id: 'mengimpor' } },
@@ -43,7 +42,4 @@ export const HSK5_U18_WORDS = {
   引进: { hanzi: '引进', pinyin: 'yǐnjìn', level: 5, gloss: { en: 'to bring in; to introduce', id: 'mendatangkan' } },
   繁荣: { hanzi: '繁荣', pinyin: 'fánróng', level: 5, gloss: { en: 'prosperous', id: 'makmur' } },
   据: { hanzi: '据', pinyin: 'jù', level: 5, gloss: { en: 'according to', id: 'menurut' } },
-  替: { hanzi: '替', pinyin: 'tì', level: 5, gloss: { en: 'for; on behalf of', id: 'untuk; menggantikan' } },
-  同: { hanzi: '同', pinyin: 'tóng', level: 5, gloss: { en: 'with; and', id: 'dengan; dan' } },
-  较: { hanzi: '较', pinyin: 'jiào', level: 5, gloss: { en: 'compared with; relatively', id: 'dibanding; relatif' } },
 } satisfies Record<string, WordEntry>;

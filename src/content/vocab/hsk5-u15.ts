@@ -3,7 +3,6 @@ import type { WordEntry } from '../types';
 /**
  * HSK5_U15_WORDS are the level-5 words of HSK 5 unit 15 (The art of translation).
  * Levels follow the 2025 syllabus as listed in data/hsk-levels-2025.json.
- * 里头 is assigned to HSK 5 unit 2; it is defined here too (not taught) because this unit’s grammar point 340 needs it.
  */
 export const HSK5_U15_WORDS = {
   拼音: { hanzi: '拼音', pinyin: 'pīnyīn', level: 5, gloss: { en: 'pinyin (romanization)', id: 'pinyin' } },
@@ -36,5 +35,4 @@ export const HSK5_U15_WORDS = {
   在于: { hanzi: '在于', pinyin: 'zàiyú', level: 5, gloss: { en: 'to lie in; to depend on', id: 'terletak pada; tergantung pada' } },
   翻: { hanzi: '翻', pinyin: 'fān', level: 5, gloss: { en: 'to turn over; to translate', id: 'membalik; menerjemahkan' } },
   以: { hanzi: '以', pinyin: 'yǐ', level: 5, gloss: { en: 'with; by means of', id: 'dengan; menggunakan' } },
-  里头: { hanzi: '里头', pinyin: 'lǐtou', level: 5, gloss: { en: 'inside', id: 'di dalam' } },
 } satisfies Record<string, WordEntry>;
