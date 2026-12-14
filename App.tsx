@@ -6,7 +6,7 @@ import { COURSE } from './src/content/course';
 import { findItem, lessonItems, type SessionItem } from './src/content/lookup';
 import type { Lesson } from './src/content/types';
 import { accounts, AccountStatus, useAccount } from './src/account/account';
-import { AudioHelpSheet } from './src/components/AudioHelpSheet';
+import { AudioHelpSheet, VolumeHint } from './src/components/AudioHelpSheet';
 import { ReviewSwitch } from './src/components/ReviewSwitch';
 import { Tab, TabBar } from './src/components/TabBar';
 import type { ExamPaper } from './src/exam/types';
@@ -392,6 +392,7 @@ function Main() {
   return (
     <>
       {screen}
+      <VolumeHint locale={progress.locale} />
       <AudioHelpSheet locale={progress.locale} />
     </>
   );

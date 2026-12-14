@@ -1,9 +1,10 @@
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, SlideInDown } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOutUp, SlideInDown, SlideInUp } from 'react-native-reanimated';
+import Svg, { Path } from 'react-native-svg';
 import { speakChinese } from '../audio';
-import { AudioHelp, dismissAudioHelp, useAudioHelp } from '../audioHelp';
+import { AudioHelp, dismissAudioHelp, hideVolumeHint, openAudioHelp, useAudioHelp, useVolumeHint } from '../audioHelp';
 import type { Gloss, Locale } from '../content/types';
-import { UI } from '../theme';
+import { COLORS, UI } from '../theme';
 import { Text } from './Text';
 import { Button, ButtonTone } from './ui';
 
@@ -31,6 +32,12 @@ const STRINGS = {
   },
   test: { en: 'Play a test sound', id: 'Putar suara tes' },
   done: { en: 'Got it', id: 'Mengerti' },
+  hintTitle: { en: 'Not hearing anything?', id: 'Tidak terdengar apa-apa?' },
+  hintBody: {
+    en: 'Turn the volume up and switch Silent mode off.',
+    id: 'Besarkan volume dan matikan mode Senyap.',
+  },
+  hintMore: { en: 'Help', id: 'Bantuan' },
 } as const satisfies Record<string, Gloss>;
 
 /** STEPS are the checks in the order most likely to bring the sound back. */
@@ -76,7 +83,65 @@ export function AudioHelpSheet(props: { locale: Locale }) {
   );
 }
 
+/**
+ * VolumeHint drops in from the top when the learner taps the same sound again and
+ * again, the usual sign of a muted phone, and offers the full help sheet. It sits at
+ * the top so it never covers the answer buttons, and hides by itself after a few seconds.
+ */
+export function VolumeHint(props: { locale: Locale }) {
+  const visible = useVolumeHint();
+  if (!visible) return null;
+  const say = (key: keyof typeof STRINGS) => STRINGS[key][props.locale];
+  const more = () => {
+    hideVolumeHint();
+    openAudioHelp();
+  };
+
+  return (
+    <View pointerEvents="box-none" style={styles.hintSlot}>
+      <Animated.View entering={SlideInUp.springify().damping(18)} exiting={FadeOutUp} style={styles.hint} accessibilityRole="alert">
+        <Svg width={22} height={22} viewBox="0 0 24 24">
+          <Path d="M3 9v6h4l5 4V5L7 9H3z" fill={UI.ink} />
+          <Path d="M16 9l5 6M21 9l-5 6" stroke={UI.ink} strokeWidth={2.2} strokeLinecap="round" />
+        </Svg>
+        <Pressable style={styles.hintText} onPress={hideVolumeHint} accessibilityRole="button">
+          <Text style={styles.hintTitle}>{say('hintTitle')}</Text>
+          <Text style={styles.hintBody}>{say('hintBody')}</Text>
+        </Pressable>
+        <Pressable onPress={more} accessibilityRole="button" style={styles.hintMore}>
+          <Text style={styles.hintMoreText}>{say('hintMore')}</Text>
+        </Pressable>
+      </Animated.View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  hintSlot: { position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center', paddingTop: 12, paddingHorizontal: 12 },
+  hint: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    width: '100%',
+    maxWidth: 480,
+    backgroundColor: UI.surface,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: UI.line,
+    paddingVertical: 10,
+    paddingLeft: 14,
+    paddingRight: 8,
+    shadowColor: '#000',
+    shadowOpacity: 0.14,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 6,
+  },
+  hintText: { flex: 1 },
+  hintTitle: { fontSize: 14.5, fontWeight: '800', color: UI.ink },
+  hintBody: { fontSize: 13.5, lineHeight: 19, color: UI.muted },
+  hintMore: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, backgroundColor: UI.bg },
+  hintMoreText: { fontSize: 14, fontWeight: '800', color: COLORS.sky },
   overlay: { flex: 1, justifyContent: 'flex-end' },
   dim: { flex: 1, backgroundColor: 'rgba(34,33,42,0.42)' },
   sheet: {
