@@ -22,6 +22,9 @@ await p.goto('file://' + resolve(page));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 await sleep(1500);
 // A fresh start opens the first-run flow: pick the HSK goal and go straight to Learn.
+// A fresh start opens with the swipeable intro; skip it to reach the goal question.
+await p.evaluate(() => [...document.querySelectorAll('[role=button]')].find((e) => e.innerText.trim() === 'Skip')?.click());
+await sleep(300);
 await p.evaluate(() => document.querySelector('[role=checkbox][aria-label="Pass HSK exams"]')?.click());
 await sleep(200);
 // Goals, then the level step (HSK 1 "I'm new to Chinese" starts at once), then the line map.
