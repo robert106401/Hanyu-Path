@@ -70,6 +70,8 @@ export const Character = {
   Advisor: 'advisor',
   /** Roommate is Nurlan, Rizky's roommate from Kazakhstan on the study line. */
   Roommate: 'roommate',
+  /** Professor is Professor Liu, Rizky's major-class teacher on the study line and later his supervisor. */
+  Professor: 'professor',
 } as const;
 export type Character = (typeof Character)[keyof typeof Character];
 
