@@ -97,8 +97,8 @@ const SYNC_LOOK: Record<SyncState, { key: AccountStringKey; bg: string; ink: str
 
 /**
  * ProfileHero tops the Me tab and is where the account lives. A guest sees a blank avatar, a note
- * that progress stays on this device, and one Sign in or sign up button under it. A signed-in learner sees
- * their avatar, name, email and sync state, with the account settings behind the gear.
+ * that progress stays on this device, and the whole row opens sign-in. A signed-in learner sees
+ * their avatar, name, email and sync state, with the row (and its gear) opening account settings.
  */
 function ProfileHero(props: {
   user: AccountUser | null;
@@ -121,13 +121,14 @@ function ProfileHero(props: {
           <Text style={styles.bannerGlyph}>学</Text>
         </View>
       )}
-      <View style={[styles.heroBody, !refined && styles.heroBodyUnderBanner]}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={at(locale, user ? 'accountTitle' : 'authCta')}
-          onPress={() => (user ? props.onSettings() : props.onAuth())}
-          style={[styles.avatar, refined && styles.avatarQuiet, !refined && styles.avatarRing]}
-        >
+      {/* The whole row is the account button: a guest signs in from it, a signed-in learner opens settings. */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={at(locale, user ? 'accountTitle' : 'authCta')}
+        onPress={user ? props.onSettings : props.onAuth}
+        style={({ pressed }) => [styles.heroBody, !refined && styles.heroBodyUnderBanner, pressed && styles.pressed]}
+      >
+        <View style={[styles.avatar, refined && styles.avatarQuiet, !refined && styles.avatarRing]}>
           {user ? (
             <Text style={[styles.avatarText, refined && { color: UI.primaryEdge }]}>
               {displayName(user, locale).slice(0, 1).toUpperCase()}
@@ -142,7 +143,7 @@ function ProfileHero(props: {
               <Text style={styles.avatarPlusText}>+</Text>
             </View>
           )}
-        </Pressable>
+        </View>
         <View style={[styles.heroText, !refined && styles.heroNamesUnderBanner]}>
           <Text style={styles.title} numberOfLines={1}>
             {user ? displayName(user, locale) : at(locale, 'guest')}
@@ -161,29 +162,17 @@ function ProfileHero(props: {
             </View>
           )}
           {!user && (
-            <View style={styles.localNote}>
-              <View style={styles.localDot} />
-              <Text style={styles.localText}>{at(locale, 'guestNote')}</Text>
-            </View>
+            <>
+              <Text style={styles.authHint}>{at(locale, 'authCta')}</Text>
+              <View style={styles.localNote}>
+                <View style={styles.localDot} />
+                <Text style={styles.localText}>{at(locale, 'guestNote')}</Text>
+              </View>
+            </>
           )}
         </View>
-        {user && (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={at(locale, 'accountTitle')}
-            onPress={props.onSettings}
-            hitSlop={8}
-            style={styles.gear}
-          >
-            <GearMark />
-          </Pressable>
-        )}
-      </View>
-      {!user && (
-        <View style={styles.authRow}>
-          <Button label={at(locale, 'authCta')} onPress={props.onAuth} />
-        </View>
-      )}
+        <View style={[styles.gear, !user && styles.centered]}>{user ? <GearMark /> : <ChevronMark />}</View>
+      </Pressable>
       <View style={styles.heroLevel}>
         <LevelBar xp={props.xp} locale={locale} />
       </View>
@@ -257,6 +246,14 @@ function GuestMark() {
   );
 }
 
+function ChevronMark() {
+  return (
+    <Svg width={20} height={20} viewBox="0 0 24 24">
+      <Path d="M9 5l7 7-7 7" stroke={UI.muted} strokeWidth={2.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </Svg>
+  );
+}
+
 function GearMark() {
   return (
     <Svg width={22} height={22} viewBox="0 0 24 24">
@@ -317,7 +314,9 @@ const styles = StyleSheet.create({
   localDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: COLORS.gold },
   localText: { flex: 1, fontSize: 13, lineHeight: 18, color: UI.muted },
   gear: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start', marginTop: 2 },
-  authRow: { paddingHorizontal: 16, paddingTop: 14 },
+  authHint: { fontSize: 15, fontWeight: '700', color: UI.primaryEdge },
+  pressed: { opacity: 0.7 },
+  centered: { alignSelf: 'center', marginTop: 0 },
   sync: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, marginTop: 2 },
   syncText: { fontSize: 12, fontWeight: '700' },
   whoBox: { gap: 2, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
