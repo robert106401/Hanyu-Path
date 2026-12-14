@@ -1,6 +1,37 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U4_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U4_TEXT: Passage = {
+  title: { en: 'A message to the wrong person', id: 'Pesan yang salah kirim' },
+  lines: [
+    { sentence: say(['现在', '，', '我们', '每', '天', '都', '离', '不', '开', '手机', '和', '互联网', '。'], 'These days we can’t get through a day without phones and the internet.', 'Sekarang kita tidak bisa lepas dari ponsel dan internet setiap hari.') },
+    { sentence: say(['我', '每', '个', '周末', '都', '和', '家', '里', '人', '发', '视频', '，', '告诉', '他们', '我', '在', '北京', '的', '生活', '。'], 'Every weekend I video-call my family and tell them about my life in Beijing.', 'Setiap akhir pekan aku video call dengan keluarga dan bercerita tentang hidupku di Beijing.') },
+    { sentence: say(['可是', '我', '住', '的', '地方', '信号', '不', '太', '好', '，', '视频', '常常', '打', '不', '通', '。'], 'But the signal where I live isn\'t very good, so the video call often won\'t connect.', 'Tapi sinyal di tempat tinggalku kurang bagus, jadi video call sering tidak tersambung.') },
+    { sentence: say(['上', '个', '星期', '，', '我', '遇到', '了', '一', '件', '很', '有意思', '的', '事', '。'], 'Last week something funny happened to me.', 'Minggu lalu aku mengalami kejadian lucu.') },
+    { sentence: say(['我', '想', '给', '李明', '发', '短信', '，', '问', '他', '明天', '几', '点', '去', '打印', '文件', '。'], 'I wanted to text Li Ming to ask him what time we\'d go and print the files tomorrow.', 'Aku ingin mengirim SMS ke Li Ming untuk bertanya jam berapa besok kami mencetak dokumen.') },
+    { sentence: say(['发送', '以后', '，', '我', '才', '发现', '发', '给', '了', '王', '老师', '。'], 'After sending it I realised I had sent it to Teacher Wang.', 'Setelah terkirim, aku baru sadar pesannya terkirim ke Guru Wang.') },
+    { sentence: say(['我', '很', '不好意思', '，', '马上', '给', '王', '老师', '打电话', '。'], 'I was so embarrassed and phoned Teacher Wang right away.', 'Aku malu sekali dan langsung menelepon Guru Wang.') },
+    { sentence: say(['电话', '响', '了', '很', '久', '，', '王', '老师', '才', '接', '。'], 'The phone rang for a long time before Teacher Wang answered.', 'Telepon berdering lama sebelum Guru Wang mengangkatnya.') },
+    { sentence: say(['她', '笑', '着', '说', '没关系', '，', '还', '回复', '我', '说', '，', '学校', '的', '打印机', '就', '可以', '用', '。'], 'She laughed and said it was fine, and replied that we could use the school printer.', 'Dia tertawa dan bilang tidak apa-apa, lalu membalas bahwa kami bisa memakai printer sekolah.') },
+    { sentence: say(['从', '那', '天', '以后', '，', '我', '发', '消息', '以前', '都', '会', '先', '查看', '一下', '名字', '。'], 'Since that day I always check the name before I send a message.', 'Sejak hari itu aku selalu memeriksa nama dulu sebelum mengirim pesan.') },
+  ],
+};
+
+/** HSK4_U4_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U4_TALK: Passage = {
+  title: { en: 'The page won\'t open', id: 'Halamannya tidak terbuka' },
+  lines: [
+    { speaker: Character.Rina, sentence: say(['李明', '，', '你', '知道', '这个', '网址', '吗', '？', '我', '的', '手机', '打', '不', '开', '这个', '网页', '。'], 'Li Ming, do you know this web address? My phone can\'t open this page.', 'Li Ming, kamu tahu alamat web ini? Ponselku tidak bisa membuka halaman ini.') },
+    { speaker: Character.Li, sentence: say(['嗯', '，', '我', '看', '看', '。', '啊_a1', '，', '你', '的', '手机', '没有', '连', '上网', '。'], 'Hmm, let me see. Ah, your phone isn\'t connected to the internet.', 'Hmm, coba kulihat. Ah, ponselmu tidak tersambung ke internet.') },
+    { speaker: Character.Rina, sentence: say(['是', '吗', '？', '那', '我', '要', '怎么', '上网', '？'], 'Really? So how do I get online?', 'Oh, ya? Lalu bagaimana caranya aku online?') },
+    { speaker: Character.Li, sentence: say(['先', '扫码', '，', '然后', '写', '上', '密码', '就', '可以', '了', '。'], 'Scan the code first, then fill in the password and that\'s it.', 'Pindai kode ini, lalu masukkan kata sandinya, selesai.') },
+    { speaker: Character.Rina, sentence: say(['密码', '是', '什么', '？'], 'What\'s the password?', 'Apa kata sandinya?') },
+    { speaker: Character.Li, sentence: say(['是', '八', '个', '数字', '，', '我', '写', '给', '你', '。'], 'It\'s eight digits. I\'ll write it for you.', 'Delapan angka, aku tuliskan untukmu.') },
+    { speaker: Character.Rina, sentence: say(['好', '了', '，', '网页', '打开', '了', '！', '谢谢', '你', '。'], 'Done, the page is open! Thank you.', 'Sudah, halamannya terbuka! Terima kasih.') },
+  ],
+};
 
 /**
  * HSK4_UNIT4 is phones and the internet in Rina's second Beijing term (video, messages, web pages, passwords, printing), using 2025 level 1–3 words, units 1–3's level-4 words and this unit's level-4 words only. Grammar: 〔四级 267〕 the interjections 啊 ā and 嗯 ǹg; 啊 ā is the level-4 sense 啊_a1. All text is original.
@@ -579,6 +610,105 @@ export const HSK4_UNIT4: Unit = {
         },
         { kind: K.Write, word: '方式', char: '式' },
         { kind: K.Match, words: ['电视剧', '暂停', '方式', '视频', '图片'] },
+      ],
+    },
+    {
+      id: 'hsk4-u4-text',
+      title: { en: 'Reading & writing: life online', id: 'Membaca & menulis: hidup di dunia maya' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U4_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U4_TEXT,
+          question: {
+            prompt: say(['丽娜', '为什么', '常常', '打', '不', '通', '视频', '？'], 'Why can\'t Rina often get the video call through?', 'Mengapa video call Rina sering tidak tersambung?'),
+            options: [
+              say(['她', '的', '手机', '太', '旧', '了'], 'Her phone is too old', 'Ponselnya terlalu tua'),
+              say(['她', '住', '的', '地方', '信号', '不', '好'], 'The signal where she lives is poor', 'Sinyal di tempat tinggalnya buruk'),
+              say(['家', '里', '人', '太', '忙', '了'], 'Her family is too busy', 'Keluarganya terlalu sibuk'),
+              say(['她', '不', '会', '用', '手机'], 'She can\'t use her phone', 'Dia tidak bisa memakai ponsel'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U4_TEXT,
+          question: {
+            prompt: say(['丽娜', '的', '短信', '发', '给', '了', '谁', '？'], 'Who did Rina\'s text go to?', 'Pesan Rina terkirim ke siapa?'),
+            options: [
+              say(['李明'], 'Li Ming', 'Li Ming'),
+              say(['她', '的', '妈妈'], 'Her mum', 'Ibunya'),
+              say(['王', '老师'], 'Teacher Wang', 'Guru Wang'),
+              say(['她', '的', '同学'], 'Her classmate', 'Teman sekelasnya'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U4_TEXT,
+          question: {
+            prompt: say(['现在', '丽娜', '发', '消息', '以前', '会', '做', '什么', '？'], 'What does Rina do now before sending a message?', 'Apa yang dilakukan Rina sekarang sebelum mengirim pesan?'),
+            options: [
+              say(['先', '查看', '名字'], 'Check the name first', 'Memeriksa nama dulu'),
+              say(['先', '打电话'], 'Phone first', 'Menelepon dulu'),
+              say(['先', '问', '李明'], 'Ask Li Ming first', 'Bertanya pada Li Ming dulu'),
+              say(['先', '打印', '出来'], 'Print it out first', 'Mencetaknya dulu'),
+            ],
+            answer: 0,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U4_TALK,
+          question: {
+            prompt: say(['丽娜', '的', '手机', '为什么', '打', '不', '开', '网页', '？'], 'Why can\'t Rina\'s phone open the page?', 'Mengapa ponsel Rina tidak bisa membuka halaman itu?'),
+            options: [
+              say(['网址', '错', '了'], 'The address was wrong', 'Alamatnya salah'),
+              say(['手机', '坏', '了'], 'The phone was broken', 'Ponselnya rusak'),
+              say(['手机', '没有', '连', '上网'], 'The phone wasn\'t online', 'Ponselnya tidak tersambung ke internet'),
+              say(['网页', '太', '大', '了'], 'The page was too big', 'Halamannya terlalu besar'),
+            ],
+            answer: 2,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U4_TALK,
+          question: {
+            prompt: say(['密码', '是', '什么', '？'], 'What is the password?', 'Apa kata sandinya?'),
+            options: [
+              say(['是', '丽娜', '的', '名字'], 'It\'s Rina\'s name', 'Nama Rina'),
+              say(['是', '八', '个', '数字'], 'Eight digits', 'Delapan angka'),
+              say(['是', '一', '个', '句子'], 'A sentence', 'Sebuah kalimat'),
+              say(['是', '李明', '的', '生日'], 'Li Ming\'s birthday', 'Ulang tahun Li Ming'),
+            ],
+            answer: 1,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Order,
+          items: [
+            say(['丽娜', '想', '给', '李明', '发', '短信', '。'], 'Rina wanted to text Li Ming.', 'Rina ingin mengirim SMS ke Li Ming.'),
+            say(['发送', '以后', '，', '她', '发现', '发', '给', '了', '王', '老师', '。'], 'After sending, she realised it went to Teacher Wang.', 'Setelah terkirim, dia sadar pesannya ke Guru Wang.'),
+            say(['她', '马上', '给', '王', '老师', '打电话', '。'], 'She phoned Teacher Wang right away.', 'Dia langsung menelepon Guru Wang.'),
+            say(['王', '老师', '笑', '着', '说', '没关系', '。'], 'Teacher Wang laughed and said it was fine.', 'Guru Wang tertawa dan bilang tidak apa-apa.'),
+          ],
+          hint: { en: 'Put the story of the wrong message in order.', id: 'Urutkan cerita pesan yang salah kirim.' },
+        },
+        {
+          kind: K.Compose,
+          word: '回复',
+          model: say(['我', '收到', '他', '的', '消息', '以后', '，', '马上', '回复', '了', '他', '。'], 'After I got his message, I replied to him right away.', 'Setelah menerima pesannya, aku langsung membalasnya.'),
+          minChars: 8,
+        },
       ],
     },
     {

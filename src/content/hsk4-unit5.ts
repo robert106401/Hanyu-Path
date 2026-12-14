@@ -1,6 +1,38 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U5_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U5_TEXT: Passage = {
+  title: { en: 'My first online order', id: 'Belanja online pertamaku' },
+  lines: [
+    { sentence: say(['来', '中国', '以前', '，', '我', '很', '少', '网购', '。'], 'Before coming to China I rarely shopped online.', 'Sebelum datang ke Tiongkok, aku jarang belanja online.') },
+    { sentence: say(['现在', '我', '差不多', '每', '个', '星期', '都', '在', '网上', '购买', '东西', '。'], 'Now I buy things online almost every week.', 'Sekarang hampir setiap minggu aku membeli barang online.') },
+    { sentence: say(['跟', '商店', '相比', '，', '网上', '的', '商品', '又', '多', '又', '便宜', '，', '还', '常常', '打折', '。'], 'Compared with shops, online goods are plentiful and cheap, and often on sale.', 'Dibandingkan toko, barang online banyak, murah, dan sering diskon.') },
+    { sentence: say(['上', '个', '月', '，', '我', '在', '网上', '看', '到', '一', '双', '运动', '鞋', '，', '价格', '只_zhi', '有', '商店', '的', '一半', '。'], 'Last month I saw a pair of trainers online at half the shop price.', 'Bulan lalu aku melihat sepasang sepatu olahraga online, harganya setengah dari harga toko.') },
+    { sentence: say(['我', '马上', '就', '买', '了', '，', '第', '二', '天', '快递', '就', '送', '到', '了', '。'], 'I bought them at once, and the courier delivered them the next day.', 'Aku langsung membelinya, besoknya kurir sudah mengantarnya.') },
+    { sentence: say(['鞋', '好看', '是', '好看', '，', '就', '是', '质量', '不', '太', '好', '，', '穿', '了', '一', '个', '星期', '就', '坏', '了', '。'], 'They looked nice all right, but the quality wasn\'t good; they broke after a week.', 'Sepatunya memang bagus, tapi kualitasnya kurang; baru seminggu dipakai sudah rusak.') },
+    { sentence: say(['李明', '说', '，', '这么', '便宜', '的', '牌子', '鞋', '，', '可能', '是', '假', '的', '。'], 'Li Ming said brand-name shoes that cheap might be fake.', 'Li Ming bilang sepatu bermerek semurah itu mungkin palsu.') },
+    { sentence: say(['我', '有点儿', '生气', '，', '可是', '坏', '了', '就', '坏', '了', '吧', '，', '以后', '注意', '就', '行', '了', '。'], 'I was a bit annoyed, but if they\'re broken, so be it; I\'ll just be careful next time.', 'Aku agak kesal, tapi kalau sudah rusak ya sudahlah, lain kali hati-hati saja.') },
+    { sentence: say(['现在', '买', '东西', '以前', '，', '我', '会', '先', '看', '看', '别的', '顾客', '怎么', '说', '。'], 'Now before buying, I first look at what other customers say.', 'Sekarang sebelum membeli, aku melihat dulu apa kata pembeli lain.') },
+    { sentence: say(['有', '时候', '我', '也', '去', '市场', '逛', '逛', '，', '在', '那儿', '可以', '直接', '看', '到', '东西', '的', '质量', '。'], 'Sometimes I also stroll round the market, where I can see the quality for myself.', 'Kadang aku juga jalan-jalan ke pasar, di sana aku bisa langsung melihat kualitas barangnya.') },
+  ],
+};
+
+/** HSK4_U5_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U5_TALK: Passage = {
+  title: { en: 'At the market', id: 'Di pasar' },
+  lines: [
+    { speaker: Character.Rina, sentence: say(['李明', '，', '这个', '市场', '真', '大', '！', '东西', '也', '不', '贵', '。'], 'Li Ming, this market is huge! And things aren\'t expensive.', 'Li Ming, pasar ini besar sekali! Barangnya juga tidak mahal.') },
+    { speaker: Character.Li, sentence: say(['是', '啊', '，', '你', '看', '这些', '水果', '，', '比', '超市', '便宜', '多', '了', '。'], 'Yes, look at this fruit. It\'s much cheaper than the supermarket.', 'Iya, lihat buah-buahan ini, jauh lebih murah daripada supermarket.') },
+    { speaker: Character.Rina, sentence: say(['我', '想', '买', '一点儿', '。', '可以', '用', '手机', '支付', '吗', '？'], 'I\'d like to buy some. Can I pay by phone?', 'Aku mau beli sedikit. Boleh bayar pakai ponsel?') },
+    { speaker: Character.Li, sentence: say(['可以', '，', '这里', '也', '有', '很', '多', '人', '用', '现金', '。'], 'Yes, and lots of people here use cash too.', 'Boleh, di sini juga banyak yang pakai uang tunai.') },
+    { speaker: Character.Rina, sentence: say(['我', '今天', '没有', '带', '零钱', '，', '还是', '用', '手机', '付', '吧', '。'], 'I didn\'t bring any change today, so I\'ll pay by phone.', 'Hari ini aku tidak bawa uang kecil, pakai ponsel saja.') },
+    { speaker: Character.Li, sentence: say(['好', '，', '结账', '以后', '，', '我们', '再', '去', '那边', '逛', '逛', '。'], 'OK. After we pay, let\'s go and look round over there.', 'Oke, setelah bayar, kita jalan-jalan ke sebelah sana.') },
+    { speaker: Character.Rina, sentence: say(['那边', '的', '东西', '要', '收费', '吗', '？'], 'Do you have to pay for things over there?', 'Barang di sebelah sana harus bayar?') },
+    { speaker: Character.Li, sentence: say(['不用', '，', '那边', '有', '免费', '的', '茶', '，', '大家', '都', '可以', '喝', '。'], 'No, there\'s free tea over there that anyone can drink.', 'Tidak, di sana ada teh gratis, siapa saja boleh minum.') },
+  ],
+};
 
 /**
  * HSK4_UNIT5 teaches online shopping, prices and delivery.
@@ -491,6 +523,105 @@ export const HSK4_UNIT5: Unit = {
         { kind: K.Speak, sentence: say(['快递', '是', '免费', '的', '。'], 'Delivery is free.', 'Pengirimannya gratis.') },
         { kind: K.Write, word: '逛', char: '逛' },
         { kind: K.Match, words: ['逛', '市场', '收费', '免费', '商品'] },
+      ],
+    },
+    {
+      id: 'hsk4-u5-text',
+      title: { en: 'Reading & writing: shopping online', id: 'Membaca & menulis: belanja online' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U5_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U5_TEXT,
+          question: {
+            prompt: say(['丽娜', '觉得', '网上', '的', '商品', '怎么样', '？'], 'What does Rina think of online goods?', 'Menurut Rina barang online bagaimana?'),
+            options: [
+              say(['又', '多', '又', '便宜'], 'Plentiful and cheap', 'Banyak dan murah'),
+              say(['质量', '都', '很', '好'], 'The quality is always good', 'Kualitasnya selalu bagus'),
+              say(['比', '商店', '贵'], 'Dearer than shops', 'Lebih mahal daripada toko'),
+              say(['送', '得', '很', '慢'], 'Delivered slowly', 'Pengirimannya lambat'),
+            ],
+            answer: 0,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U5_TEXT,
+          question: {
+            prompt: say(['那', '双', '运动', '鞋', '有', '什么', '问题', '？'], 'What was wrong with the trainers?', 'Apa masalah sepatu olahraga itu?'),
+            options: [
+              say(['太', '大', '了'], 'Too big', 'Terlalu besar'),
+              say(['颜色', '不', '好看'], 'The colour was ugly', 'Warnanya jelek'),
+              say(['质量', '不', '好', '，', '很', '快', '就', '坏', '了'], 'Poor quality, broke quickly', 'Kualitas buruk, cepat rusak'),
+              say(['快递', '送', '错', '了'], 'The courier delivered the wrong item', 'Kurir salah kirim'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U5_TEXT,
+          question: {
+            prompt: say(['现在', '丽娜', '买', '东西', '以前', '会', '做', '什么', '？'], 'What does Rina do now before buying?', 'Apa yang dilakukan Rina sekarang sebelum membeli?'),
+            options: [
+              say(['问', '商店', '的', '人'], 'Ask the shop staff', 'Bertanya pada penjaga toko'),
+              say(['先', '付', '一半', '的', '钱'], 'Pay half first', 'Membayar setengah dulu'),
+              say(['只_zhi', '买', '打折', '的', '东西'], 'Only buy things on sale', 'Hanya membeli barang diskon'),
+              say(['看', '看', '别的', '顾客', '怎么', '说'], 'See what other customers say', 'Melihat apa kata pembeli lain'),
+            ],
+            answer: 3,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U5_TALK,
+          question: {
+            prompt: say(['丽娜', '为什么', '用', '手机', '付', '钱', '？'], 'Why does Rina pay by phone?', 'Mengapa Rina membayar pakai ponsel?'),
+            options: [
+              say(['市场', '不', '收', '现金'], 'The market doesn\'t take cash', 'Pasar tidak menerima uang tunai'),
+              say(['她', '没有', '带', '零钱'], 'She didn\'t bring change', 'Dia tidak bawa uang kecil'),
+              say(['手机', '支付', '更', '便宜'], 'Paying by phone is cheaper', 'Bayar pakai ponsel lebih murah'),
+              say(['李明', '让', '她', '用', '手机'], 'Li Ming told her to', 'Li Ming menyuruhnya'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U5_TALK,
+          question: {
+            prompt: say(['那边', '有', '什么', '？'], 'What is over there?', 'Ada apa di sebelah sana?'),
+            options: [
+              say(['打折', '的', '水果'], 'Fruit on sale', 'Buah diskon'),
+              say(['卖', '鞋', '的', '商店'], 'A shoe shop', 'Toko sepatu'),
+              say(['免费', '的', '茶'], 'Free tea', 'Teh gratis'),
+              say(['快递', '公司'], 'A courier company', 'Perusahaan kurir'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Order,
+          items: [
+            say(['丽娜', '在', '网上', '看', '到', '一', '双', '便宜', '的', '运动', '鞋', '。'], 'Rina saw a pair of cheap trainers online.', 'Rina melihat sepasang sepatu olahraga murah di internet.'),
+            say(['她', '马上', '就', '买', '了', '。'], 'She bought them at once.', 'Dia langsung membelinya.'),
+            say(['第', '二', '天', '，', '快递', '把', '鞋', '送', '到', '了', '。'], 'The next day the courier delivered the shoes.', 'Besoknya kurir mengantar sepatunya.'),
+            say(['穿', '了', '一', '个', '星期', '，', '鞋', '就', '坏', '了', '。'], 'After a week of wearing them, the shoes broke.', 'Baru seminggu dipakai, sepatunya rusak.'),
+          ],
+          hint: { en: 'Put Rina\'s online order in order.', id: 'Urutkan cerita belanja online Rina.' },
+        },
+        {
+          kind: K.Compose,
+          word: '相比',
+          model: say(['跟', '去年', '相比', '，', '今年', '的', '东西', '贵', '多', '了', '。'], 'Compared with last year, things are much dearer this year.', 'Dibandingkan tahun lalu, harga barang tahun ini jauh lebih mahal.'),
+          minChars: 8,
+        },
       ],
     },
     {

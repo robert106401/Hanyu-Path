@@ -1,7 +1,39 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U22_TEXT is the short text of the unit's reading & writing lesson. */
+const U22_TEXT: Passage = {
+  title: { en: 'A purse comes back', id: 'Dompet yang kembali' },
+  lines: [
+    { sentence: say(['星期天', '下午', '，', '丽娜', '坐', '公共', '汽车', '去', '朋友', '家', '。'], 'On Sunday afternoon Rina took the bus to a friend\'s home.', 'Minggu sore Rina naik bus ke rumah temannya.') },
+    { sentence: say(['车', '上', '人', '很', '多', '，', '她', '一直', '站_stand', '着', '看', '手机', '。'], 'The bus was crowded, and she stood looking at her phone the whole way.', 'Busnya penuh, dan dia terus berdiri sambil melihat ponsel.') },
+    { sentence: say(['下', '车', '以后', '，', '她', '忽然', '发现', '自己', '的', '钱', '包', '不见', '了', '。'], 'After getting off, she suddenly found her purse was gone.', 'Setelah turun, dia tiba-tiba sadar dompetnya hilang.') },
+    { sentence: say(['钱', '包', '里', '有', '她', '的', '银行卡', '和', '护照', '，', '她', '吃惊', '得', '差点儿', '哭', '了', '。'], 'Her bank card and passport were in it. She was so shocked she nearly cried.', 'Di dalamnya ada kartu bank dan paspornya. Dia kaget sampai hampir menangis.') },
+    { sentence: say(['她', '怀疑', '钱', '包', '是', '在', '车', '上', '被', '人', '拿', '走', '的', '，', '恐怕', '找', '不', '回来', '了', '。'], 'She suspected someone had taken it on the bus and feared she would never get it back.', 'Dia curiga dompetnya diambil orang di bus dan khawatir tidak akan kembali.') },
+    { sentence: say(['她', '很', '后悔', '，', '在', '车', '上', '应该', '把', '钱', '包', '放', '好', '。'], 'She regretted it: she should have put her purse away safely on the bus.', 'Dia menyesal, seharusnya dompetnya disimpan baik-baik di bus.') },
+    { sentence: say(['后来', '她', '让', '自己', '冷静', '下来', '，', '给', '警察', '打', '了', '电话', '。'], 'Then she made herself calm down and phoned the police.', 'Lalu dia menenangkan diri dan menelepon polisi.') },
+    { sentence: say(['警察', '问', '了', '她', '很', '多', '情况', '，', '让', '她', '别', '着急', '。'], 'The police officer asked her a lot about what happened and told her not to worry.', 'Polisi bertanya banyak tentang kejadiannya dan menyuruhnya tidak panik.') },
+    { sentence: say(['一', '个', '小时', '以后', '，', '警察', '打', '来', '电话', '，', '说', '她', '的', '钱', '包', '找', '到', '了', '。'], 'An hour later the police called to say her purse had been found.', 'Satu jam kemudian polisi menelepon, bilang dompetnya sudah ditemukan.') },
+    { sentence: say(['原来', '钱', '包', '掉', '在', '了', '车', '上', '，', '一', '个', '坐', '车', '的', '人', '把', '它', '给', '了', '司机', '。'], 'It turned out the purse had dropped on the bus, and a passenger had handed it to the driver.', 'Ternyata dompet itu jatuh di bus, dan seorang penumpang menyerahkannya ke sopir.') },
+    { sentence: say(['丽娜', '没有', '想', '到', '事情', '竟然', '这么', '巧', '，', '她', '觉得', '北京', '的', '人', '真', '好', '。'], 'Rina never expected things to turn out so luckily. She thought people in Beijing were really kind.', 'Rina tak menyangka kebetulannya begitu pas. Dia merasa orang Beijing sangat baik.') },
+  ],
+};
+
+/** U22_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U22_TALK: Passage = {
+  title: { en: 'Telling Li Ming', id: 'Bercerita kepada Li Ming' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '听说', '你', '昨天', '把', '钱', '包', '弄', '丢', '了', '？'], 'Rina, I heard you lost your purse yesterday?', 'Rina, katanya kemarin dompetmu hilang?') },
+    { speaker: Character.Rina, sentence: say(['是', '啊', '，', '我', '当时', '吃惊', '极', '了', '，', '怎么', '都', '找', '不', '到', '。'], 'Yes. I was terribly shocked; I couldn\'t find it anywhere.', 'Iya. Waktu itu aku kaget sekali, dicari ke mana pun tidak ketemu.') },
+    { speaker: Character.Li, sentence: say(['你', '怎么', '没有', '给', '我', '打电话', '？'], 'Why didn\'t you call me?', 'Kenapa tidak meneleponku?') },
+    { speaker: Character.Rina, sentence: say(['我', '太', '着急', '了', '，', '只好', '先', '给', '警察', '打电话', '。'], 'I was too worried, so the only thing I could do was call the police first.', 'Aku terlalu panik, jadi terpaksa menelepon polisi dulu.') },
+    { speaker: Character.Li, sentence: say(['后来', '呢', '？'], 'And then?', 'Lalu?') },
+    { speaker: Character.Rina, sentence: say(['后来', '警察', '告诉', '我', '，', '有', '人', '把', '钱', '包', '给', '了', '司机', '。'], 'Then the police told me someone had handed my purse to the driver.', 'Lalu polisi bilang ada orang yang menyerahkan dompetku ke sopir.') },
+    { speaker: Character.Li, sentence: say(['太', '好', '了', '！', '钱', '包', '里', '的', '东西', '都', '在', '吗', '？'], 'Great! Was everything in your purse still there?', 'Bagus! Isinya masih lengkap?') },
+    { speaker: Character.Rina, sentence: say(['都', '在', '，', '一点儿', '都', '没有', '少', '。', '下', '次', '我', '一定', '把', '钱', '包', '放', '好', '。'], 'All there, nothing missing. Next time I\'ll definitely put my purse away safely.', 'Lengkap, tidak ada yang kurang. Lain kali aku pasti menyimpannya baik-baik.') },
+  ],
+};
 /**
  * HSK4_UNIT22 teaches mishaps and asking for help with 2025 level 1–3 words,
  * level-4 words planned for units 1–21 and this unit's level-4 words.
@@ -402,6 +434,46 @@ export const HSK4_UNIT22: Unit = {
         },
         { kind: K.Write, word: '火', char: '火' },
         { kind: K.Match, words: ['交警', '车速', '危险', '火', '着火'] },
+      ],
+    },
+    {
+      id: 'hsk4-u22-text',
+      title: { en: 'Reading & writing: the lost purse', id: 'Membaca & menulis: dompet yang hilang' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U22_TEXT },
+        { kind: K.ReadPassage, passage: U22_TEXT, question: { prompt: say(['丽娜', '什么', '时候', '发现', '钱', '包', '不见', '了', '？'], 'When did Rina find her purse was gone?', 'Kapan Rina sadar dompetnya hilang?'), options: [say(['上', '车', '以前'], 'Before she got on', 'Sebelum naik'),
+          say(['在', '朋友', '家'], 'At her friend\'s home', 'Di rumah temannya'),
+          say(['下', '车', '以后'], 'After she got off', 'Setelah turun'),
+          say(['回', '到', '家', '以后'], 'After she got home', 'Setelah sampai di rumah')], answer: 2 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U22_TEXT, question: { prompt: say(['丽娜', '为什么', '后悔', '？'], 'Why did Rina regret it?', 'Kenapa Rina menyesal?'), options: [say(['她', '在', '车', '上', '没有', '把', '钱', '包', '放', '好'], 'She didn\'t put her purse away safely', 'Dia tidak menyimpan dompetnya baik-baik'),
+          say(['她', '没有', '给', '警察', '打电话'], 'She didn\'t call the police', 'Dia tidak menelepon polisi'),
+          say(['她', '坐', '错', '了', '车'], 'She took the wrong bus', 'Dia salah naik bus'),
+          say(['她', '把', '护照', '忘', '在', '家', '里', '了'], 'She left her passport at home', 'Paspornya tertinggal di rumah')], answer: 0 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U22_TEXT, question: { prompt: say(['钱', '包', '最后', '是', '怎么', '找', '到', '的', '？'], 'How was the purse found in the end?', 'Bagaimana dompet itu akhirnya ditemukan?'), options: [say(['丽娜', '自己', '在', '车', '上', '找', '到', '的'], 'Rina found it on the bus herself', 'Rina sendiri menemukannya di bus'),
+          say(['朋友', '在', '家', '里', '找', '到', '的'], 'Her friend found it at home', 'Temannya menemukannya di rumah'),
+          say(['警察', '在', '路上', '找', '到', '的'], 'The police found it in the street', 'Polisi menemukannya di jalan'),
+          say(['一', '个', '坐', '车', '的', '人', '把', '它', '给', '了', '司机'], 'A passenger handed it to the driver', 'Seorang penumpang menyerahkannya ke sopir')], answer: 3 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U22_TALK, question: { prompt: say(['丽娜', '为什么', '先', '给', '警察', '打电话', '？'], 'Why did Rina call the police first?', 'Kenapa Rina menelepon polisi dulu?'), options: [say(['李明', '让', '她', '打', '的'], 'Li Ming told her to', 'Li Ming menyuruhnya'),
+          say(['她', '太', '着急', '了'], 'She was too worried', 'Dia terlalu panik'),
+          say(['她', '没有', '李明', '的', '电话'], 'She didn\'t have Li Ming\'s number', 'Dia tidak punya nomor Li Ming'),
+          say(['警察', '是', '她', '的', '朋友'], 'The officer was her friend', 'Polisinya temannya')], answer: 1 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U22_TALK, question: { prompt: say(['钱', '包', '里', '的', '东西', '怎么样', '？'], 'What about the things in the purse?', 'Bagaimana isi dompet itu?'), options: [say(['少', '了', '很', '多', '钱'], 'A lot of money was missing', 'Banyak uang hilang'),
+          say(['护照', '不见', '了'], 'The passport was gone', 'Paspornya hilang'),
+          say(['都', '在', '，', '没有', '少'], 'All there, nothing missing', 'Lengkap, tidak ada yang kurang'),
+          say(['银行卡', '破', '了'], 'The bank card was broken', 'Kartu banknya rusak')], answer: 2 }, part: { index: 2, of: 2 } },
+        { kind: K.Insert, lines: [say(['丽娜', '坐', '公共', '汽车', '去', '朋友', '家', '。'], 'Rina took the bus to a friend\'s home.', 'Rina naik bus ke rumah temannya.'),
+          say(['下', '车', '以后', '，', '她', '忽然', '发现', '钱', '包', '不见', '了', '。'], 'After getting off, she suddenly found her purse was gone.', 'Setelah turun, dia tiba-tiba sadar dompetnya hilang.'),
+          say(['她', '很', '着急', '，', '差点儿', '哭', '了', '。'], 'She was very worried and nearly cried.', 'Dia sangat panik dan hampir menangis.'),
+          say(['后来', '她', '冷静', '下来', '，', '给', '警察', '打', '了', '电话', '。'], 'Then she calmed down and phoned the police.', 'Lalu dia tenang dan menelepon polisi.'),
+          say(['原来', '钱', '包', '掉', '在', '了', '车', '上', '，', '有', '人', '把', '它', '给', '了', '司机', '。'], 'It turned out it had dropped on the bus and someone handed it to the driver.', 'Ternyata dompet itu jatuh di bus dan ada yang menyerahkannya ke sopir.')], removed: [1, 3], extra: [say(['她', '的', '朋友', '很', '喜欢', '喝', '咖啡', '。'], 'Her friend likes coffee a lot.', 'Temannya sangat suka minum kopi.')] },
+        { kind: K.Compose, word: '差点儿', model: say(['我', '今天', '起', '晚', '了', '，', '差点儿', '没有', '赶上', '公共', '汽车', '。'], 'I got up late today and nearly missed the bus.', 'Hari ini aku bangun kesiangan dan hampir ketinggalan bus.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Write about a time you lost something: what was it, how did you feel, and did you find it? Write at least 80 characters.', id: 'Tulis tentang saat kamu kehilangan sesuatu: barang apa, bagaimana perasaanmu, dan apakah ketemu? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['忽然', '着急', '原来'], checklist: [{ en: 'I said what I lost and where.', id: 'Aku menyebutkan barang apa yang hilang dan di mana.' }, { en: 'I said how I felt (着急, 后悔…).', id: 'Aku menyebutkan perasaanku (着急, 后悔…).' }, { en: 'I said how it ended (原来……).', id: 'Aku menyebutkan akhirnya (原来……).' }], model: [say(['去年', '冬天', '，', '我', '在', '地铁', '上', '看', '书', '。'], 'Last winter I was reading on the underground.', 'Musim dingin lalu aku membaca buku di kereta bawah tanah.'),
+          say(['下', '车', '的', '时候', '，', '我', '忽然', '发现', '自己', '的', '手机', '不见', '了', '。'], 'When I got off, I suddenly found my phone was gone.', 'Waktu turun, aku tiba-tiba sadar ponselku hilang.'),
+          say(['我', '很', '着急', '，', '因为', '手机', '里', '有', '很', '多', '照片', '。'], 'I was very worried because there were lots of photos on it.', 'Aku sangat panik karena di ponsel ada banyak foto.'),
+          say(['我', '回', '到', '车站', '去', '问', '，', '可是', '怎么', '都', '找', '不', '到', '。'], 'I went back to the station to ask, but couldn\'t find it anywhere.', 'Aku kembali ke stasiun untuk bertanya, tapi tidak ketemu juga.'),
+          say(['回', '到', '家', '以后', '，', '我', '才', '发现', '，', '原来', '手机', '在', '我', '的', '书包', '里', '。'], 'Back home, I found that the phone had been in my schoolbag all along.', 'Sampai di rumah, baru aku sadar ternyata ponselnya ada di tasku.'),
+          say(['我', '又', '高兴', '又', '不好意思', '，', '以后', '我', '一定', '要', '冷静', '一点儿', '。'], 'I was happy and embarrassed. From now on I\'ll stay calmer.', 'Aku senang sekaligus malu. Lain kali aku harus lebih tenang.')] },
       ],
     },
     {

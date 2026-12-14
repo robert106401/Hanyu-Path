@@ -1,6 +1,37 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U19_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U19_TEXT: Passage = {
+  title: { en: 'Growing up in Jakarta', id: 'Tumbuh besar di Jakarta' },
+  lines: [
+    { sentence: say(['我', '的', '童年', '是', '在', '雅加达', '过', '的', '。'], 'I spent my childhood in Jakarta.', 'Masa kecilku kuhabiskan di Jakarta.') },
+    { sentence: say(['我', '家', '有', '五', '口', '人', '，', '父亲', '在', '一', '家', '公司', '工作', '，', '母亲', '是', '医生', '。'], 'There are five of us. My father works at a company, and my mother is a doctor.', 'Keluargaku lima orang. Ayahku bekerja di perusahaan, ibuku dokter.') },
+    { sentence: say(['我', '还', '有', '一', '个', '姐姐', '和', '一', '个', '弟弟', '，', '我们', '三', '个', '人', '的', '感情', '非常', '好', '。'], 'I also have an older sister and a younger brother, and the three of us are very close.', 'Aku juga punya kakak perempuan dan adik laki-laki, kami bertiga sangat akrab.') },
+    { sentence: say(['小时候', '，', '父母', '每', '个', '星期', '给', '我们', '一点儿', '零花钱', '。'], 'When we were little, our parents gave us a bit of pocket money every week.', 'Waktu kecil, orang tua memberi kami sedikit uang jajan setiap minggu.') },
+    { sentence: say(['要是', '我们', '在', '家', '里', '帮忙', '干活儿', '，', '妈妈', '就', '会', '表扬', '我们', '。'], 'If we helped with chores at home, Mum would praise us.', 'Kalau kami membantu pekerjaan rumah, ibu akan memuji kami.') },
+    { sentence: say(['我', '十', '岁', '那', '年', '，', '第', '一', '次', '看', '了', '一', '个', '中国', '电影', '。'], 'The year I was ten, I watched a Chinese film for the first time.', 'Tahun aku berumur sepuluh, aku pertama kali menonton film Tiongkok.') },
+    { sentence: say(['我', '把', '那个', '电影', '看', '了', '三', '遍', '，', '从此', '就', '爱', '上', '了', '中文', '。'], 'I watched the film three times, and from then on I loved Chinese.', 'Aku menonton film itu tiga kali, dan sejak itu aku jatuh cinta pada bahasa Mandarin.') },
+    { sentence: say(['当时', '我', '就', '做', '了', '一', '个', '梦', '，', '梦', '到', '自己', '在', '北京', '上', '大学', '。'], 'Back then I dreamed I was at university in Beijing.', 'Saat itu aku bermimpi kuliah di Beijing.') },
+    { sentence: say(['那', '时候', '我', '年龄', '还', '小', '，', '大家', '都', '觉得', '这', '只是', '一', '个', '孩子', '的', '梦', '。'], 'I was still young then, and everyone thought it was just a child\'s dream.', 'Waktu itu aku masih kecil, semua mengira itu hanya mimpi anak-anak.') },
+    { sentence: say(['现在', '我', '真', '的', '在', '北京', '学习', '了', '，', '我', '的', '梦', '变成', '了', '真', '的', '。'], 'Now I really am studying in Beijing; my dream has come true.', 'Sekarang aku benar-benar belajar di Beijing; mimpiku menjadi kenyataan.') },
+  ],
+};
+
+/** HSK4_U19_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U19_TALK: Passage = {
+  title: { en: 'Old photos', id: 'Foto-foto lama' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '照片', '上', '这个', '小', '孩子', '是', '你', '吗', '？'], 'Rina, is this little kid in the photo you?', 'Rina, anak kecil di foto ini kamu?') },
+    { speaker: Character.Rina, sentence: say(['是', '我', '，', '那', '年', '我', '六', '岁', '。', '旁边', '是', '我', '父亲', '。'], 'Yes, I was six. Next to me is my father.', 'Iya, waktu itu aku enam tahun. Di sebelahku ayahku.') },
+    { speaker: Character.Li, sentence: say(['你们', '父女', '俩', '笑', '得', '真', '开心', '！'], 'Father and daughter, you\'re both smiling so happily!', 'Ayah dan anak, kalian tersenyum bahagia sekali!') },
+    { speaker: Character.Rina, sentence: say(['那', '天', '我', '考', '了', '第', '一', '名', '，', '爸爸', '带', '我', '去', '公园', '玩', '。'], 'That day I\'d come top in an exam, so Dad took me to the park.', 'Hari itu aku juara satu di ujian, jadi ayah mengajakku ke taman.') },
+    { speaker: Character.Li, sentence: say(['你', '小时候', '是', '不', '是', '很', '少', '被', '批评', '？'], 'Were you hardly ever told off as a child?', 'Waktu kecil kamu jarang dimarahi, ya?') },
+    { speaker: Character.Rina, sentence: say(['不', '是', '，', '我', '有', '时候', '很', '懒', '，', '不', '想', '干活儿', '，', '妈妈', '就', '会', '批评', '我', '。'], 'No. Sometimes I was lazy and didn\'t want to do chores, and Mum would tell me off.', 'Tidak, kadang aku malas dan tidak mau bekerja, lalu ibu memarahiku.') },
+    { speaker: Character.Li, sentence: say(['真', '的', '吗', '？', '我', '小时候', '也', '一样', '！'], 'Really? I was just the same as a child!', 'Benarkah? Waktu kecil aku juga sama!') },
+  ],
+};
 
 /**
  * HSK4_UNIT19 has Rina telling Li Ming about her family and her childhood in
@@ -446,6 +477,126 @@ export const HSK4_UNIT19: Unit = {
         },
         { kind: K.Write, word: '表扬', char: '表' },
         { kind: K.Match, words: ['零花钱', '干活儿', '懒', '批评', '表扬'] },
+      ],
+    },
+    {
+      id: 'hsk4-u19-text',
+      title: { en: 'Reading & writing: my childhood dream', id: 'Membaca & menulis: mimpi masa kecilku' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U19_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U19_TEXT,
+          question: {
+            prompt: say(['丽娜', '的', '母亲', '做', '什么', '工作', '？'], 'What does Rina\'s mother do?', 'Apa pekerjaan ibu Rina?'),
+            options: [
+              say(['在', '公司', '工作'], 'Works at a company', 'Bekerja di perusahaan'),
+              say(['是', '医生'], 'She\'s a doctor', 'Dokter'),
+              say(['是', '老师'], 'She\'s a teacher', 'Guru'),
+              say(['在', '家', '干活儿'], 'Works at home', 'Bekerja di rumah'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U19_TEXT,
+          question: {
+            prompt: say(['丽娜', '几', '岁', '的', '时候', '第', '一', '次', '看', '中国', '电影', '？'], 'How old was Rina when she first watched a Chinese film?', 'Berapa umur Rina saat pertama menonton film Tiongkok?'),
+            options: [
+              say(['六', '岁'], 'Six', 'Enam tahun'),
+              say(['八', '岁'], 'Eight', 'Delapan tahun'),
+              say(['十', '岁'], 'Ten', 'Sepuluh tahun'),
+              say(['十', '五', '岁'], 'Fifteen', 'Lima belas tahun'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U19_TEXT,
+          question: {
+            prompt: say(['丽娜', '小时候', '的', '梦', '是', '什么', '？'], 'What was Rina\'s childhood dream?', 'Apa mimpi masa kecil Rina?'),
+            options: [
+              say(['做', '医生'], 'To be a doctor', 'Menjadi dokter'),
+              say(['拍', '电影'], 'To make films', 'Membuat film'),
+              say(['去', '公司', '工作'], 'To work at a company', 'Bekerja di perusahaan'),
+              say(['在', '北京', '上', '大学'], 'To go to university in Beijing', 'Kuliah di Beijing'),
+            ],
+            answer: 3,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U19_TALK,
+          question: {
+            prompt: say(['照片', '上', '丽娜', '和', '谁', '在', '一起', '？'], 'Who is Rina with in the photo?', 'Rina bersama siapa di foto?'),
+            options: [
+              say(['她', '的', '父亲'], 'Her father', 'Ayahnya'),
+              say(['她', '的', '母亲'], 'Her mother', 'Ibunya'),
+              say(['她', '的', '姐姐'], 'Her sister', 'Kakaknya'),
+              say(['李明'], 'Li Ming', 'Li Ming'),
+            ],
+            answer: 0,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U19_TALK,
+          question: {
+            prompt: say(['丽娜', '小时候', '什么', '时候', '会', '被', '批评', '？'], 'When did Rina get told off as a child?', 'Kapan Rina dimarahi waktu kecil?'),
+            options: [
+              say(['考试', '考', '得', '不', '好', '的', '时候'], 'When she did badly in exams', 'Saat nilai ujiannya jelek'),
+              say(['很', '懒', '，', '不', '想', '干活儿', '的', '时候'], 'When she was lazy about chores', 'Saat malas bekerja di rumah'),
+              say(['回', '家', '很', '晚', '的', '时候'], 'When she came home late', 'Saat pulang larut'),
+              say(['看', '电影', '的', '时候'], 'When she watched films', 'Saat menonton film'),
+            ],
+            answer: 1,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Order,
+          items: [
+            say(['丽娜', '在', '雅加达', '过', '了', '她', '的', '童年', '。'], 'Rina spent her childhood in Jakarta.', 'Rina melewati masa kecilnya di Jakarta.'),
+            say(['十', '岁', '那', '年', '，', '她', '看', '了', '一', '个', '中国', '电影', '。'], 'The year she was ten, she watched a Chinese film.', 'Tahun dia berumur sepuluh, dia menonton film Tiongkok.'),
+            say(['从此', '她', '就', '爱', '上', '了', '中文', '。'], 'From then on she loved Chinese.', 'Sejak itu dia jatuh cinta pada bahasa Mandarin.'),
+            say(['她', '梦', '到', '自己', '在', '北京', '上', '大学', '。'], 'She dreamed she was at university in Beijing.', 'Dia bermimpi kuliah di Beijing.'),
+            say(['现在', '她', '真', '的', '在', '北京', '学习', '了', '。'], 'Now she really is studying in Beijing.', 'Sekarang dia benar-benar belajar di Beijing.'),
+          ],
+          hint: { en: 'Put Rina\'s story in order.', id: 'Urutkan cerita Rina.' },
+        },
+        {
+          kind: K.Compose,
+          word: '表扬',
+          model: say(['老师', '表扬', '他', '作业', '写', '得', '很', '好', '。'], 'The teacher praised him for doing his homework well.', 'Guru memujinya karena PR-nya bagus.'),
+          minChars: 8,
+        },
+        {
+          kind: K.Essay,
+          prompt: { en: 'Write about your childhood: your family, something you remember well, and a dream you had. Write at least 80 characters.', id: 'Tulis tentang masa kecilmu: keluargamu, sesuatu yang kamu ingat, dan mimpi yang pernah kamu punya. Tulis minimal 80 karakter.' },
+          minChars: 80,
+          targets: ['童年', '父母', '从此'],
+          checklist: [
+            { en: 'I introduced my family.', id: 'Aku memperkenalkan keluargaku.' },
+            { en: 'I described one thing I remember from my childhood.', id: 'Aku menggambarkan satu hal yang kuingat dari masa kecil.' },
+            { en: 'I said what my childhood dream was.', id: 'Aku menyebutkan mimpi masa kecilku.' },
+            { en: 'I used 把 + verb + times / time, or 表扬 / 批评 + someone.', id: 'Aku memakai 把 + kata kerja + berapa kali / lama, atau 表扬 / 批评 + seseorang.' },
+          ],
+          model: [
+            say(['我', '的', '童年', '过', '得', '很', '快乐', '。'], 'My childhood was very happy.', 'Masa kecilku sangat bahagia.'),
+            say(['我', '家', '有', '四', '口', '人', '，', '父母', '都', '很', '忙', '，', '可是', '周末', '常常', '带', '我', '出去', '玩', '。'], 'There are four of us. My parents were busy, but at weekends they often took me out.', 'Keluargaku empat orang. Orang tuaku sibuk, tapi akhir pekan sering mengajakku jalan-jalan.'),
+            say(['我', '记得', '八', '岁', '那', '年', '，', '爸爸', '送', '给', '我', '一', '本', '关于', '动物', '的', '书', '。'], 'I remember that when I was eight, Dad gave me a book about animals.', 'Aku ingat waktu umur delapan, ayah memberiku buku tentang hewan.'),
+            say(['我', '把', '那', '本', '书', '看', '了', '很', '多', '遍', '，', '从此', '就', '特别', '喜欢', '动物', '。'], 'I read that book many times, and from then on I loved animals.', 'Aku membaca buku itu berkali-kali, dan sejak itu aku sangat suka hewan.'),
+            say(['当时', '我', '的', '梦', '是', '长_zhang', '大', '以后', '做', '一', '个', '动物', '医生', '。'], 'Back then my dream was to be a vet when I grew up.', 'Saat itu mimpiku adalah menjadi dokter hewan saat dewasa.'),
+            say(['现在', '我', '还是', '很', '喜欢', '动物', '，', '周末', '常常', '去', '帮忙', '照顾', '小', '猫', '小', '狗', '。'], 'I still love animals, and at weekends I often go and help look after cats and dogs.', 'Sekarang aku masih suka hewan, akhir pekan sering membantu merawat kucing dan anjing.'),
+          ],
+        },
       ],
     },
     {
