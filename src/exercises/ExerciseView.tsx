@@ -38,6 +38,9 @@ export function ExerciseView(props: Props) {
   const compact = useCompact();
   const face = compact ? 72 : 96;
   const shared = { checkLabel: t(locale, 'check'), graded: props.graded, onGraded: props.onGraded };
+  const { pinyin } = useReading();
+  // Answer cards carry pinyin where the level shows it; the translation waits until the answer is graded.
+  const pinyinOf = (s: Sentence) => (pinyin === PinyinMode.Always ? sentencePinyin(s) : undefined);
 
   switch (ex.kind) {
     case K.NewWord:
@@ -177,7 +180,7 @@ export function ExerciseView(props: Props) {
             </Speaker>
           }
           layout={ChoiceLayout.List}
-          choices={ex.options.map((s) => ({ key: sentenceText(s), main: sentenceText(s), sub: s.gloss[locale] }))}
+          choices={ex.options.map((s) => ({ key: sentenceText(s), main: sentenceText(s), sub: pinyinOf(s), meaning: s.gloss[locale] }))}
           answerKey={sentenceText(ex.options[ex.answer])}
         />
       );
