@@ -48,6 +48,7 @@ import { STUDY_ARRIVE_ROOM } from './tracks/study-arrive-room';
 import { STUDY_ARRIVE_WEEK } from './tracks/study-arrive-week';
 import { STUDY_CLASS_FIRST } from './tracks/study-class-first';
 import { STUDY_CLASS_ASK } from './tracks/study-class-ask';
+import { STUDY_CLASS_EMAIL } from './tracks/study-class-email';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
@@ -275,7 +276,7 @@ export const STUDY: Line = {
       stops: [
         stop(STUDY_CLASS_FIRST.id, STUDY_CLASS_FIRST.title.en, STUDY_CLASS_FIRST.title.id, 4, STUDY_CLASS_FIRST),
         stop(STUDY_CLASS_ASK.id, STUDY_CLASS_ASK.title.en, STUDY_CLASS_ASK.title.id, 4, STUDY_CLASS_ASK),
-        stop('study-class-email', 'Email a professor', 'Mengirim email ke dosen', 4),
+        stop(STUDY_CLASS_EMAIL.id, STUDY_CLASS_EMAIL.title.en, STUDY_CLASS_EMAIL.title.id, 4, STUDY_CLASS_EMAIL),
         stop('study-class-group', 'Group work', 'Kerja kelompok', 4),
         stop('study-class-library', 'Research in the library', 'Mencari bahan di perpustakaan', 4),
         stop('study-class-exams', 'Midterms and finals', 'UTS dan UAS', 4),
