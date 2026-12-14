@@ -1,6 +1,7 @@
 import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
-import Svg, { Path, Rect } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
+import { BrandLockup } from '../brand/Brand';
 import { speakChinese } from '../audio';
 import { Text } from '../components/Text';
 import { unitNumber } from '../content/course';
@@ -13,9 +14,6 @@ import { st } from './strings';
 
 /** SERIF is the type for the big Chinese lines, matching the share cards. */
 const SERIF = '"Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", STSong, serif';
-
-/** LINE_COLORS are the four line-map colours of the brand mark. */
-const LINE_COLORS = ['#E5483B', '#14A08A', '#3D5A99', '#8A5CD6'] as const;
 
 /** sentLine says what the friend shared, in one line naming them (or "A friend"). */
 function sentLine(invite: Invite, locale: Locale): string {
@@ -65,10 +63,7 @@ export function LandingScreen(props: {
       )}
       <ScrollView contentContainerStyle={styles.body}>
         <View style={styles.topRow}>
-          <View style={styles.brand}>
-            <BrandMark />
-            <Text style={styles.brandText}>{st(locale, 'brand')}</Text>
-          </View>
+          <BrandLockup />
           <LocaleSwitch locale={locale} onLocale={props.onLocale} />
         </View>
         <Animated.View entering={FadeInDown.delay(100)} style={styles.sent}>
@@ -134,18 +129,6 @@ function Way(props: { title: string; hint: string; primary?: boolean; onPress: (
   );
 }
 
-/** BrandMark is the small four-colour square of the four learning lines. */
-function BrandMark() {
-  return (
-    <Svg width={18} height={18} viewBox="0 0 16 16">
-      <Rect x={0} y={0} width={8} height={8} fill={LINE_COLORS[0]} />
-      <Rect x={8} y={0} width={8} height={8} fill={LINE_COLORS[1]} />
-      <Rect x={8} y={8} width={8} height={8} fill={LINE_COLORS[2]} />
-      <Rect x={0} y={8} width={8} height={8} fill={LINE_COLORS[3]} />
-    </Svg>
-  );
-}
-
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: UI.bg, width: '100%', maxWidth: 560, alignSelf: 'center' },
   hint: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#FFF6E3', paddingHorizontal: 16, paddingVertical: 8 },
@@ -153,8 +136,6 @@ const styles = StyleSheet.create({
   hintLink: { fontSize: 12.5, fontWeight: '800', color: '#9A5B0A' },
   body: { paddingHorizontal: 20, paddingTop: 14, paddingBottom: 12, gap: 22 },
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 5, overflow: 'hidden' },
-  brandText: { fontSize: 14, fontWeight: '800', color: UI.ink },
   sent: { borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, borderRadius: 16, padding: 14, gap: 10 },
   sentText: { fontSize: 13, color: UI.muted },
   sentence: { flexDirection: 'row', alignItems: 'center', gap: 12 },

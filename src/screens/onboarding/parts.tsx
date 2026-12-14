@@ -22,13 +22,15 @@ export function StepFrame(props: {
   onCta: () => void;
   /** top sits at the right of the step count, for the host's language switch. */
   top?: ReactNode;
+  /** lead takes the step count's place at the left, for the brand on the very first screen. */
+  lead?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <View style={styles.frame}>
       <ScrollView contentContainerStyle={styles.body}>
         <View style={styles.topRow}>
-          <Text style={styles.step}>{props.step ?? ''}</Text>
+          {props.lead ?? <Text style={styles.step}>{props.step ?? ''}</Text>}
           {props.top}
         </View>
         <Text style={styles.title} accessibilityRole="header">

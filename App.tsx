@@ -135,6 +135,10 @@ function Main() {
     <OnboardingFlow
       progress={progress}
       onLocale={(locale) => apply({ type: 'localeChanged', locale })}
+      onStartAt={(units) => {
+        apply({ type: 'levelChosen', units });
+        next();
+      }}
       onPlaced={(choice) => {
         apply(placedAction(choice));
         next();

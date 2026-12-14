@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, TextInput, View }
 import Svg, { Path } from 'react-native-svg';
 import { accounts, AccountStatus, SyncState, useAccount, type AccountUser, type AuthError, type AuthResult } from '../account/account';
 import { at, errorText, type AccountStringKey } from '../account/strings';
+import { BrandSignature } from '../brand/Brand';
 import { ThemePicker } from '../appearance/ThemePicker';
 import { Panda } from '../components/characters';
 import { Text } from '../components/Text';
@@ -61,6 +62,7 @@ export function AccountScreen(props: {
             <Text style={styles.muted}>{at(locale, 'loading')}</Text>
           </View>
         )}
+        <BrandSignature />
       </ScrollView>
       {mapOpen && (
         <LineMap
