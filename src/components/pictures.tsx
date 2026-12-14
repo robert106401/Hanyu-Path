@@ -1,7 +1,11 @@
 import Svg, { Rect, Text as SvgText } from 'react-native-svg';
 import type { ReactNode } from 'react';
 import { getWord, type WordId } from '../content/words';
-import { COLORS, FONT } from '../theme';
+import { COLORS, FONT, ThemeStyle } from '../theme';
+import { useThemeStyle } from '../appearance/store';
+import { ArtFrame } from './ArtFrame';
+import { REFINED_SCENES } from './scenes-refined';
+import { ArtKind } from './artStyle';
 import { HSK1_CORE_SCENES } from './scenes/hsk1-core';
 import { TRACK_SCENES } from './scenes/tracks';
 import { LIFE_SCENES } from './scenes/life';
@@ -220,10 +224,14 @@ export const hasPicture = (word: WordId): boolean => word in SCENES;
 
 export function WordPicture(props: { word: WordId; width?: number }) {
   const width = props.width ?? 200;
+  const refined = useThemeStyle() === ThemeStyle.Refined;
+  const scene = (refined ? REFINED_SCENES[props.word] : undefined) ?? SCENES[props.word];
   return (
-    <Svg width={width} height={(width * 120) / 160} viewBox="0 0 160 120">
-      {SCENES[props.word]?.() ?? <HanziCard word={props.word} />}
-    </Svg>
+    <ArtFrame kind={ArtKind.Word}>
+      <Svg width={width} height={(width * 120) / 160} viewBox="0 0 160 120">
+        {scene?.() ?? <HanziCard word={props.word} />}
+      </Svg>
+    </ArtFrame>
   );
 }
 

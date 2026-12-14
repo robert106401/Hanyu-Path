@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 import { useThemeStyle } from '../appearance/store';
@@ -75,6 +76,7 @@ export function Avatar(props: { who: Character; size?: number }) {
 }
 
 function Face(props: { skin: string; smile?: boolean }) {
+  if (useThemeStyle() === ThemeStyle.Refined) return <FlatFace cy={50} />;
   return (
     <G>
       <Circle cx={41} cy={50} r={3.2} fill={COLORS.ink} />
@@ -90,6 +92,7 @@ function Face(props: { skin: string; smile?: boolean }) {
 
 /** RinaArt, WangArt and LiArt draw each character in a 100×100 box for reuse inside larger scenes. */
 export function RinaArt() {
+  if (useThemeStyle() === ThemeStyle.Refined) return <RinaFlat />;
   return (
     <G>
       <Path d="M18 100 Q20 76 50 74 Q80 76 82 100 Z" fill="#F7A23B" />
@@ -103,6 +106,7 @@ export function RinaArt() {
 }
 
 export function WangArt() {
+  if (useThemeStyle() === ThemeStyle.Refined) return <WangFlat />;
   return (
     <G>
       <Path d="M16 100 Q18 74 50 72 Q82 74 84 100 Z" fill={COLORS.red} />
@@ -120,6 +124,7 @@ export function WangArt() {
 }
 
 export function LiArt() {
+  if (useThemeStyle() === ThemeStyle.Refined) return <LiFlat />;
   return (
     <G>
       <Path d="M16 100 Q18 74 50 72 Q82 74 84 100 Z" fill={COLORS.sky} />
@@ -134,6 +139,86 @@ export function LiArt() {
     </G>
   );
 }
+
+/**
+ * FLAT holds the refined look's character colours: the same identities (teal
+ * hijab, blue shirt, red jacket) in calmer tones, so learners still recognise who is who.
+ */
+const FLAT = { skin: '#E2B596', line: '#454B59' } as const;
+
+/** FlatHair is the head covering a refined bust wears. */
+export const FlatHair = { Short: 'short', Long: 'long', Scarf: 'scarf', Bob: 'bob' } as const;
+export type FlatHair = (typeof FlatHair)[keyof typeof FlatHair];
+
+/** FlatFace is the refined face: small eyes and a thin mouth, no highlights or blush. */
+function FlatFace(props: { cy: number; worried?: boolean }) {
+  const cy = props.cy;
+  const mouth = props.worried ? `M46.5 ${cy + 10} Q50 ${cy + 7.5} 53.5 ${cy + 10}` : `M46.5 ${cy + 8} Q50 ${cy + 10} 53.5 ${cy + 8}`;
+  return (
+    <G>
+      <Circle cx={44} cy={cy} r={1.7} fill={FLAT.line} />
+      <Circle cx={56} cy={cy} r={1.7} fill={FLAT.line} />
+      {props.worried && (
+        <Path d={`M40 ${cy - 6} L46 ${cy - 4.5} M60 ${cy - 6} L54 ${cy - 4.5}`} stroke={FLAT.line} strokeWidth={1.5} strokeLinecap="round" />
+      )}
+      <Path d={mouth} stroke={FLAT.line} strokeWidth={1.6} fill="none" strokeLinecap="round" />
+    </G>
+  );
+}
+
+/**
+ * FlatBust draws a refined character in adult proportions: a smaller head on
+ * broad shoulders, flat colour, no outline. child shrinks it into the lower part
+ * of the box so a son or brother stands shorter than the adults beside him.
+ */
+export function FlatBust(props: { top: string; hair: FlatHair; hairColor: string; scarfShade?: string; collar?: 'v' | 'shirt'; glasses?: boolean; child?: boolean; worried?: boolean }) {
+  const body = (
+    <G>
+      {props.hair === FlatHair.Scarf && (
+        <Path d="M31 52 Q29 27 50 26 Q71 27 69 52 Q71 72 63 82 Q50 88 37 82 Q29 72 31 52 Z" fill={props.hairColor} />
+      )}
+      {props.hair === FlatHair.Long && <Path d="M33 50 Q31 27 50 27 Q69 27 67 50 L70 80 Q50 84 30 80 Z" fill={props.hairColor} />}
+      <Path d="M12 100 Q14 77 50 75 Q86 77 88 100 Z" fill={props.top} />
+      {props.hair !== FlatHair.Scarf && <Rect x={45} y={62} width={10} height={14} fill={FLAT.skin} />}
+      {props.collar === 'v' && <Path d="M44 75 L50 83 L56 75 Z" fill="#fff" />}
+      {props.collar === 'shirt' && (
+        <Path d="M43 75 L50 84 L57 75" stroke="#fff" strokeWidth={2.4} fill="none" strokeLinejoin="round" />
+      )}
+      <Ellipse cx={50} cy={50} rx={14} ry={16.5} fill={FLAT.skin} />
+      {props.hair === FlatHair.Scarf && (
+        <Path d="M36 46 Q38 34 50 34 Q62 34 64 46 Q58 40 50 40 Q42 40 36 46 Z" fill={props.scarfShade ?? props.hairColor} />
+      )}
+      {props.hair === FlatHair.Short && (
+        <Path d="M35.5 47 Q33 29 50 29 Q67 29 64.5 47 Q63 39 57 37 Q48 41 38 39 Q36 42 35.5 47 Z" fill={props.hairColor} />
+      )}
+      {(props.hair === FlatHair.Long || props.hair === FlatHair.Bob) && (
+        <Path d="M35 50 Q33 29 50 29 Q67 29 65 50 Q63 38 52 37 Q42 40 35 50 Z" fill={props.hairColor} />
+      )}
+      {props.hair === FlatHair.Bob && <Path d="M35 50 L34 62 Q38 64 40 60 L39 46 Z M65 50 L66 62 Q62 64 60 60 L61 46 Z" fill={props.hairColor} />}
+      <FlatFace cy={51} worried={props.worried} />
+      {props.glasses && (
+        <G>
+          <Circle cx={44} cy={51} r={4.6} stroke={FLAT.line} strokeWidth={1.3} fill="none" />
+          <Circle cx={56} cy={51} r={4.6} stroke={FLAT.line} strokeWidth={1.3} fill="none" />
+          <Path d="M48.6 51 h2.8" stroke={FLAT.line} strokeWidth={1.3} />
+        </G>
+      )}
+    </G>
+  );
+  return props.child ? <G transform="translate(50 100) scale(0.78) translate(-50 -100)">{body}</G> : body;
+}
+
+const RinaFlat = () => <FlatBust top="#D99A55" hair={FlatHair.Scarf} hairColor="#2F857F" scarfShade="#276F6A" />;
+const LiFlat = () => <FlatBust top="#4C83BF" hair={FlatHair.Short} hairColor="#2A2D36" collar="shirt" />;
+const WangFlat = () => <FlatBust top="#B9514A" hair={FlatHair.Short} hairColor="#8E8A96" collar="v" glasses />;
+
+/** FAMILY_FLAT is each family member's refined bust, keeping the playful version's colours as cues. */
+const FAMILY_FLAT: Record<FamilyMember, () => ReactNode> = {
+  dad: () => <FlatBust top="#3F6FA8" hair={FlatHair.Short} hairColor="#2B2730" collar="v" />,
+  mum: () => <FlatBust top="#B4527C" hair={FlatHair.Scarf} hairColor="#6E4B93" scarfShade="#5C3E7C" />,
+  sister: () => <FlatBust top="#3A9466" hair={FlatHair.Long} hairColor="#3A2A22" />,
+  brother: () => <FlatBust top="#D9A441" hair={FlatHair.Short} hairColor="#2B2730" child />,
+};
 
 /**
  * Panda is An'an, the course mascot, sitting and waving; mood changes the face.
@@ -220,6 +305,7 @@ const FAMILY_SKIN = '#E2AA80';
 
 /** FamilyArt draws one of Rina's family in the same 100×100 style as the main characters. */
 export function FamilyArt(props: { member: FamilyMember }) {
+  if (useThemeStyle() === ThemeStyle.Refined) return FAMILY_FLAT[props.member]();
   switch (props.member) {
     case FamilyMember.Dad:
       return (

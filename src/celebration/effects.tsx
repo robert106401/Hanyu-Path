@@ -10,9 +10,10 @@ import Animated, {
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
-import Svg, { Defs, Path, RadialGradient, Stop } from 'react-native-svg';
+import Svg, { Circle, Defs, Path, RadialGradient, Stop } from 'react-native-svg';
 import { Text } from '../components/Text';
-import { COLORS, UI } from '../theme';
+import { useThemeStyle } from '../appearance/store';
+import { COLORS, ThemeStyle, UI } from '../theme';
 
 /**
  * useAnimateOnLayout starts an animation the first time a view is laid out,
@@ -32,6 +33,12 @@ export function useAnimateOnLayout(start: (value: SharedValue<number>) => void) 
 
 const PARTY = [UI.primary, COLORS.gold, COLORS.sky, COLORS.jade, COLORS.flame, COLORS.plum] as const;
 
+/** QUIET_PARTY is the refined look's confetti: a few calm tones instead of the full party set. */
+const QUIET_PARTY = [UI.primary, '#C29A3E', '#3F78B3', '#3D8F68'] as const;
+
+/** useRefined reports whether celebrations should play in the refined look's quieter way. */
+const useRefined = () => useThemeStyle() === ThemeStyle.Refined;
+
 /** CONFETTI_SECONDS is how long the whole confetti shower lasts. */
 const CONFETTI_SECONDS = 4.6;
 
@@ -39,7 +46,7 @@ const CONFETTI_SECONDS = 4.6;
 type Piece = { x: number; delay: number; fall: number; sway: number; spin: number; w: number; h: number; color: string };
 
 /** pieces lays out a deterministic shower, so every render of a screen looks the same. */
-const pieces = (count: number): Piece[] =>
+const pieces = (count: number, palette: readonly string[]): Piece[] =>
   Array.from({ length: count }, (_, i) => ({
     x: ((i * 61) % 100) / 100,
     delay: ((i * 37) % 23) / 23,
@@ -48,12 +55,15 @@ const pieces = (count: number): Piece[] =>
     spin: (i % 2 === 0 ? 1 : -1) * (240 + ((i * 29) % 4) * 120),
     w: i % 4 === 0 ? 9 : 8,
     h: i % 4 === 0 ? 9 : 14,
-    color: PARTY[i % PARTY.length],
+    color: palette[i % palette.length],
   }));
 
 /** Confetti is a one-off shower of fluttering paper scraps across the whole screen, drawn behind the content. */
 export function Confetti(props: { count?: number }) {
-  const shower = pieces(props.count ?? 44);
+  // The refined look keeps a light shower in calm tones: a nod to the moment, not a party.
+  const refined = useRefined();
+  const count = props.count ?? 44;
+  const shower = refined ? pieces(Math.round(count / 2), QUIET_PARTY) : pieces(count, PARTY);
   const height = useSharedValue(800);
   const { value, onLayout } = useAnimateOnLayout((v) => {
     v.value = withTiming(1, { duration: CONFETTI_SECONDS * 1000, easing: Easing.linear });
@@ -98,11 +108,8 @@ function ConfettiPiece(props: { piece: Piece; clock: SharedValue<number>; height
   return <Animated.View style={[styles.piece, box, style]} />;
 }
 
-/**
- * Burst is one firework: sparks fly out from a point and fade. With repeat it
- * keeps going off, which the HSK level celebration uses for a fireworks show.
- */
-export function Burst(props: {
+/** BurstProps places one firework and sets its colour, timing and size. */
+type BurstProps = {
   x: ViewStyle['left'];
   y: ViewStyle['top'];
   color: string;
@@ -110,7 +117,18 @@ export function Burst(props: {
   radius?: number;
   sparks?: number;
   repeat?: boolean;
-}) {
+};
+
+/**
+ * Burst is one firework: sparks fly out from a point and fade. With repeat it
+ * keeps going off, which the HSK level celebration uses for a fireworks show.
+ * The refined look has no fireworks.
+ */
+export function Burst(props: BurstProps) {
+  return useRefined() ? null : <Firework {...props} />;
+}
+
+function Firework(props: BurstProps) {
   const radius = props.radius ?? 70;
   const sparks = props.sparks ?? 12;
   const { value, onLayout } = useAnimateOnLayout((v) => {
@@ -143,8 +161,36 @@ function Spark(props: { angle: number; radius: number; color: string; clock: Sha
   return <Animated.View style={[styles.spark, { backgroundColor: props.color }, style]} />;
 }
 
-/** Rays is a slowly turning sunburst drawn behind a trophy, medal or badge. */
+/**
+ * Rays is a slowly turning sunburst drawn behind a trophy, medal or badge; the
+ * refined look shows a still, soft halo instead.
+ */
 export function Rays(props: { size: number; color: string; opacity?: number }) {
+  return useRefined() ? <Halo {...props} /> : <Sunburst {...props} />;
+}
+
+/** Halo is a soft round glow of the colour, fading to nothing at its edge. */
+function Halo(props: { size: number; color: string; opacity?: number }) {
+  const gradient = `halo${props.color.replace(/[^a-zA-Z0-9]/g, '')}`;
+  return (
+    <View
+      pointerEvents="none"
+      style={[styles.rays, { width: props.size, height: props.size, marginLeft: -props.size / 2, marginTop: -props.size / 2 }]}
+    >
+      <Svg width={props.size} height={props.size} viewBox="0 0 100 100" opacity={(props.opacity ?? 0.55) * 0.6}>
+        <Defs>
+          <RadialGradient id={gradient} cx="50" cy="50" r="50" gradientUnits="userSpaceOnUse">
+            <Stop offset="0" stopColor={props.color} stopOpacity={0.9} />
+            <Stop offset="1" stopColor={props.color} stopOpacity={0} />
+          </RadialGradient>
+        </Defs>
+        <Circle cx={50} cy={50} r={50} fill={`url(#${gradient})`} />
+      </Svg>
+    </View>
+  );
+}
+
+function Sunburst(props: { size: number; color: string; opacity?: number }) {
   const { value, onLayout } = useAnimateOnLayout((v) => {
     v.value = withRepeat(withTiming(1, { duration: 24000, easing: Easing.linear }), -1, false);
   });

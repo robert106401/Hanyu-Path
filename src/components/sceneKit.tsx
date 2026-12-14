@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
-import { COLORS, FONT } from '../theme';
+import { useThemeStyle } from '../appearance/store';
+import { COLORS, FONT, ThemeStyle } from '../theme';
 
 /** Shared drawing pieces for word pictures; every scene file builds from these so units can be drawn in parallel. */
 export const INK = COLORS.ink;
@@ -27,8 +28,11 @@ export function Hand(props: { x: number; y: number; rotate?: number; color?: str
   );
 }
 
+/** Sparkle adds a twinkle for delight; the refined look leaves it out as decoration. */
 export function Sparkle(props: { x: number; y: number; r?: number; color?: string }) {
+  const refined = useThemeStyle() === ThemeStyle.Refined;
   const r = props.r ?? 6;
+  if (refined) return null;
   return (
     <Path
       d={`M${props.x} ${props.y - r} Q${props.x} ${props.y} ${props.x + r} ${props.y} Q${props.x} ${props.y} ${props.x} ${props.y + r} Q${props.x} ${props.y} ${props.x - r} ${props.y} Q${props.x} ${props.y} ${props.x} ${props.y - r} Z`}
