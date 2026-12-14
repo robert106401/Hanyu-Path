@@ -62,6 +62,10 @@ import { STUDY_ACADEMIC_LECTURE } from './tracks/study-academic-lecture';
 import { STUDY_ACADEMIC_TEXTBOOK } from './tracks/study-academic-textbook';
 import { STUDY_ACADEMIC_LAB } from './tracks/study-academic-lab';
 import { STUDY_ACADEMIC_ARTICLE } from './tracks/study-academic-article';
+import { STUDY_ACADEMIC_DISCUSS } from './tracks/study-academic-discuss';
+import { STUDY_ACADEMIC_PAPER } from './tracks/study-academic-paper';
+import { STUDY_ACADEMIC_ADVISOR } from './tracks/study-academic-advisor';
+import { STUDY_ACADEMIC_FINAL } from './tracks/study-academic-final';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
@@ -305,10 +309,10 @@ export const STUDY: Line = {
         stop('study-academic-textbook', 'Read a textbook', 'Membaca buku teks', 5, STUDY_ACADEMIC_TEXTBOOK),
         stop('study-academic-lab', 'Lab class (science)', 'Praktikum (sains)', 5, STUDY_ACADEMIC_LAB),
         stop('study-academic-article', 'Find the argument (humanities)', 'Menemukan argumen (humaniora)', 5, STUDY_ACADEMIC_ARTICLE),
-        stop('study-academic-discuss', 'Speak up in class', 'Berpendapat di kelas', 5),
-        stop('study-academic-paper', 'Write a short paper', 'Menulis makalah pendek', 5),
-        stop('study-academic-advisor', 'Talk with your supervisor', 'Berdiskusi dengan pembimbing', 5),
-        stop('study-academic-final', 'Challenge: final presentation', 'Tantangan: presentasi akhir', 5),
+        stop('study-academic-discuss', 'Speak up in class', 'Berpendapat di kelas', 5, STUDY_ACADEMIC_DISCUSS),
+        stop('study-academic-paper', 'Write a short paper', 'Menulis makalah pendek', 5, STUDY_ACADEMIC_PAPER),
+        stop('study-academic-advisor', 'Talk with your supervisor', 'Berdiskusi dengan pembimbing', 5, STUDY_ACADEMIC_ADVISOR),
+        stop('study-academic-final', 'Challenge: final presentation', 'Tantangan: presentasi akhir', 5, STUDY_ACADEMIC_FINAL),
       ],
     },
     {
