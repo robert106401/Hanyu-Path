@@ -72,7 +72,7 @@ export const WORK_B_REPAIR: Unit = {
     {
       id: 'work-b-repair-l1',
       title: { en: 'Machine and button', id: 'Mesin dan tombol' },
-      teaches: ['机床', '按钮', '报修'],
+      teaches: ['机床', '按钮'],
       exercises: [
         {
           kind: K.NewWord,

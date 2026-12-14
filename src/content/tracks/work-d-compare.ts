@@ -110,7 +110,7 @@ export const WORK_D_COMPARE: Unit = {
     },
     {
       id: 'work-d-compare-l2',
-      title: { en: 'The price board', id: 'Papan harga' },
+      title: { en: 'Read the showroom price board', id: 'Papan harga' },
       teaches: [],
       exercises: [
         {

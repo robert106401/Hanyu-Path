@@ -138,21 +138,6 @@ export const WORK_D_SCENES: Record<keyof typeof WORK_D_WORDS, () => ReactNode> =
       <Path d="M110 48 l13 -14 l13 14" fill="none" stroke="#1E9E5A" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
     </G>
   ),
-  导航: () => (
-    <G>
-      <Backdrop color="#E8EDF7" />
-      <Rect x={22} y={18} width={116} height={78} rx={8} fill="#2B2F3A" stroke={INK} strokeWidth={2} />
-      <Rect x={28} y={24} width={104} height={66} rx={4} fill="#E9F0E4" />
-      <Path d="M28 70 q30 -6 46 -24 t58 -10" stroke="#fff" strokeWidth={8} fill="none" />
-      <Path d="M28 70 q30 -6 46 -24 t58 -10" stroke={COLORS.sky} strokeWidth={3} fill="none" strokeLinecap="round" />
-      <Path d="M60 84 l8 -18 l8 18 l-8 -5 Z" fill={NAVY} stroke={INK} strokeWidth={1.2} strokeLinejoin="round" />
-      <G transform="translate(118 46)">
-        <Path d="M0 0 q-8 -9 -8 -15 a8 8 0 0 1 16 0 q0 6 -8 15 Z" fill={COLORS.red} stroke={INK} strokeWidth={1.4} />
-        <Circle cx={0} cy={-15} r={3} fill="#fff" />
-      </G>
-      <Path d="M70 96 v10 h20 v-10" fill="#3A3F4B" stroke={INK} strokeWidth={1.6} />
-    </G>
-  ),
   划痕: () => (
     <G>
       <Backdrop color="#ECEFF4" />

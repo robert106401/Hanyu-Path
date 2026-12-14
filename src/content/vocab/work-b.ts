@@ -15,7 +15,5 @@ export const WORK_B_WORDS = {
   巡检: { hanzi: '巡检', pinyin: 'xúnjiǎn', level: 4, scene: true, gloss: { en: 'inspection round', id: 'patroli inspeksi' } },
   机床: { hanzi: '机床', pinyin: 'jīchuáng', level: 4, scene: true, gloss: { en: 'machine tool', id: 'mesin perkakas' } },
   按钮: { hanzi: '按钮', pinyin: 'ànniǔ', level: 4, scene: true, gloss: { en: 'button', id: 'tombol' } },
-  报修: { hanzi: '报修', pinyin: 'bàoxiū', level: 4, scene: true, gloss: { en: 'to report for repair', id: 'melapor untuk perbaikan' } },
-  春节: { hanzi: '春节', pinyin: 'Chūn Jié', level: 4, scene: true, gloss: { en: 'Spring Festival (Chinese New Year)', id: 'Tahun Baru Imlek' } },
   沙爹: { hanzi: '沙爹', pinyin: 'shādiē', level: 4, scene: true, gloss: { en: 'satay', id: 'sate' } },
 } as const satisfies Record<string, WordEntry>;

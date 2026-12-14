@@ -152,31 +152,6 @@ export const WORK_B_SCENES: Record<keyof typeof WORK_B_WORDS, () => ReactNode> =
       <Ellipse cx={74} cy={53} rx={7} ry={4} fill="#fff" opacity={0.45} />
     </G>
   ),
-  报修: () => (
-    <G>
-      <Backdrop color="#EEF0F4" />
-      <Machine x={14} y={44} s={0.7} />
-      <Path d="M48 34 q2 -8 8 -6 M58 30 q4 -10 10 -6" stroke={COLORS.red} strokeWidth={2.4} fill="none" strokeLinecap="round" />
-      <Rect x={96} y={20} width={44} height={80} rx={8} fill="#2B2F3A" stroke={INK} strokeWidth={2} />
-      <Rect x={100} y={28} width={36} height={60} rx={3} fill="#F3F6FB" />
-      <Rect x={104} y={34} width={24} height={12} rx={4} fill="#D7F0E2" />
-      <Rect x={108} y={52} width={24} height={12} rx={4} fill="#DCE6F5" />
-      <Path d="M108 74 l6 6 l12 -12" stroke="#1E9E5A" strokeWidth={2.4} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-    </G>
-  ),
-  春节: () => (
-    <G>
-      <Backdrop color="#F7E9E4" />
-      <Path d="M80 8 v14" stroke={INK} strokeWidth={1.6} />
-      <Ellipse cx={80} cy={46} rx={32} ry={24} fill={COLORS.red} stroke={INK} strokeWidth={2} />
-      <Path d="M58 46 h44 M80 22 v48" stroke="#B83A2E" strokeWidth={1.4} />
-      <Rect x={70} y={18} width={20} height={6} rx={2} fill={COLORS.gold} stroke={INK} strokeWidth={1.4} />
-      <Rect x={70} y={68} width={20} height={6} rx={2} fill={COLORS.gold} stroke={INK} strokeWidth={1.4} />
-      <Path d="M76 74 v22 M80 74 v26 M84 74 v22" stroke={COLORS.gold} strokeWidth={2} strokeLinecap="round" />
-      <Rect x={18} y={30} width={14} height={60} rx={2} fill={COLORS.red} stroke={INK} strokeWidth={1.6} />
-      <Rect x={128} y={30} width={14} height={60} rx={2} fill={COLORS.red} stroke={INK} strokeWidth={1.6} />
-    </G>
-  ),
   沙爹: () => (
     <G>
       <Backdrop color="#F4EEE2" />

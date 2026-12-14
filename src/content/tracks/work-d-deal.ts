@@ -100,7 +100,7 @@ export const WORK_D_DEAL: Unit = {
     {
       id: 'work-d-deal-l1',
       title: { en: 'Deposit and satnav', id: 'Uang muka dan navigasi' },
-      teaches: ['定金', '导航'],
+      teaches: ['定金'],
       exercises: [
         {
           kind: K.NewWord,

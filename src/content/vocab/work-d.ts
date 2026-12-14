@@ -12,7 +12,6 @@ export const WORK_D_WORDS = {
   后备箱: { hanzi: '后备箱', pinyin: 'hòubèixiāng', level: 4, scene: true, gloss: { en: 'boot (of a car)', id: 'bagasi mobil' } },
   快充: { hanzi: '快充', pinyin: 'kuàichōng', level: 4, scene: true, gloss: { en: 'fast charging', id: 'pengisian cepat' } },
   定金: { hanzi: '定金', pinyin: 'dìngjīn', level: 4, scene: true, gloss: { en: 'deposit', id: 'uang muka; DP' } },
-  导航: { hanzi: '导航', pinyin: 'dǎoháng', level: 4, scene: true, gloss: { en: 'satnav; navigation', id: 'navigasi' } },
   划痕: { hanzi: '划痕', pinyin: 'huáhén', level: 4, scene: true, gloss: { en: 'scratch (on paint)', id: 'goresan' } },
   回访: { hanzi: '回访', pinyin: 'huífǎng', level: 4, scene: true, gloss: { en: 'follow-up call or visit', id: 'kunjungan atau telepon tindak lanjut' } },
 } as const satisfies Record<string, WordEntry>;

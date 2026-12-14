@@ -79,7 +79,7 @@ export const WORK_B_LIFE: Unit = {
     {
       id: 'work-b-life-l1',
       title: { en: 'Satay and New Year', id: 'Sate dan Imlek' },
-      teaches: ['沙爹', '春节'],
+      teaches: ['沙爹'],
       exercises: [
         {
           kind: K.NewWord,
