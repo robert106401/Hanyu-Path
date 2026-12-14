@@ -22,7 +22,7 @@ import {
   type Response,
 } from './paper';
 import { et, PART_HINTS, PART_NUMERALS } from './strings';
-import { PartKind, type Ask, type Heard, type Line, type Part, type Piece } from './types';
+import { PartKind, type Ask, type ExamLevel, type Heard, type Line, type Part, type Piece } from './types';
 
 /**
  * Mode says how a part is shown: answering it, listening to one question of
@@ -48,10 +48,12 @@ type PartProps = {
   locale: Locale;
   /** Whether lines carry pinyin: HSK 1–2 papers print it over every word, HSK 3 and up only over a gap to write. */
   ruby: boolean;
+  /** The paper's level, for wording that differs by level (an essay task is phrased one way in 四级, another in 五六级). */
+  level: ExamLevel;
 };
 
 /** CLOSING marks punctuation that must not begin a printed line. */
-const CLOSING = new Set(['，', '。', '？', '！', '：', '、', '”']);
+const CLOSING = new Set(['，', '。', '？', '！', '：', '、', '；', '”', '》', '……']);
 
 /** RubyLine prints a line word by word, with pinyin above each word when `ruby` is on. */
 export function RubyLine(props: { line: Line; size?: number; star?: boolean; inverse?: boolean; ruby?: boolean }) {
@@ -252,6 +254,8 @@ function Prompt(props: PartProps & { q: Question }) {
   const heard = heardOf(part, q);
   const ask = askOf(part, q);
   const opensPassage = (q.sub ?? 0) === 0;
+  // One question per page: a passage's later questions reprint it, so the text is always beside its question.
+  const showsText = opensPassage || props.focus !== undefined;
   if (heard) {
     const reveal = mode === PartMode.Review || q.no === 0;
     return (
@@ -283,7 +287,7 @@ function Prompt(props: PartProps & { q: Question }) {
     case PartKind.ReadPassage:
       return (
         <View style={styles.readBlock}>
-          {opensPassage && <RubyLine line={itemOf(part, q).body} ruby={ruby} />}
+          {showsText && <RubyLine line={itemOf(part, q).body} ruby={ruby} />}
           {ask && <RubyLine line={ask.ask} star ruby={ruby} />}
         </View>
       );
@@ -302,10 +306,10 @@ function Prompt(props: PartProps & { q: Question }) {
     }
     case PartKind.Cloze: {
       const text = part.items[q.item];
-      if ((q.sub ?? 0) > 0) return null;
+      if (!showsText) return null;
       return (
         <View style={styles.readBlock}>
-          <ClozeBody body={text.body} first={q.no} />
+          <ClozeBody body={text.body} first={q.no - (q.sub ?? 0)} current={props.focus ? q.no : undefined} />
           <View style={styles.lineBoard}>
             {text.options.map((line, i) => (
               <View key={i} style={styles.lineOption}>
@@ -317,12 +321,60 @@ function Prompt(props: PartProps & { q: Question }) {
         </View>
       );
     }
-    case PartKind.WriteEssay: {
-      const essay = part.items[q.item];
+    case PartKind.ClozePick: {
+      const text = part.items[q.item];
+      if (!showsText) return null;
+      return <ClozeBody body={text.body} first={q.no - (q.sub ?? 0)} current={props.focus ? q.no : undefined} />;
+    }
+    case PartKind.Order: {
+      const story = part.items[q.item];
+      const first = q.no - (q.sub ?? 0);
+      if (!showsText) return null;
       return (
         <View style={styles.readBlock}>
-          <Text style={styles.essayAsk}>请写一篇不少于{essay.minChars}字的短文，</Text>
+          <View style={styles.lineBoard}>
+            {story.paragraphs.map((line, i) => (
+              <View key={i} style={styles.lineOption}>
+                <Text style={styles.letter}>{LETTERS[i]}</Text>
+                <View style={styles.flex}>
+                  <RubyLine line={line} size={17} ruby={ruby} />
+                </View>
+              </View>
+            ))}
+          </View>
+          <View style={styles.orderStrip}>
+            {story.order.map((_, i) => {
+              const no = first + i;
+              const picked = props.responses[no];
+              return (
+                <View key={no} style={[styles.orderSlot, props.focus && no === q.no && styles.orderSlotNow]}>
+                  <Text style={styles.orderNo}>{no}</Text>
+                  <Text style={styles.orderLetter}>{typeof picked === 'number' ? LETTERS[picked] : '＿'}</Text>
+                </View>
+              );
+            })}
+          </View>
+        </View>
+      );
+    }
+    case PartKind.WriteEssay: {
+      const essay = part.items[q.item];
+      // 四级 prints 请写一篇不少于80字的短文，+ topic; 五六级 word the task themselves and state the length after it.
+      return (
+        <View style={styles.readBlock}>
+          {essay.pictures && (
+            <View style={styles.storyRow}>
+              {essay.pictures.map((word, i) => (
+                <View key={i} style={styles.storyCell}>
+                  <Text style={styles.letterSmall}>{i + 1}</Text>
+                  <WordPicture word={word} width={72} />
+                </View>
+              ))}
+            </View>
+          )}
+          {props.level <= 4 && <Text style={styles.essayAsk}>请写一篇不少于{essay.minChars}字的短文，</Text>}
           <RubyLine line={essay.topic} ruby={ruby} />
+          {props.level > 4 && <Text style={styles.essayAsk}>（不少于{essay.minChars}字）</Text>}
         </View>
       );
     }
@@ -331,14 +383,25 @@ function Prompt(props: PartProps & { q: Question }) {
   }
 }
 
-/** ClozeBody prints a 四级 cloze passage with its gaps numbered by question, as the paper prints （58）. */
-function ClozeBody(props: { body: Line; first: number }) {
+/**
+ * ClozeBody prints a cloze passage with its gaps numbered by question, as the paper prints （58）;
+ * the gap of the question on screen is highlighted, so a long text shows where to look.
+ */
+function ClozeBody(props: { body: Line; first: number; current?: number }) {
   let gap = props.first;
   return (
     <Text style={styles.clozeText}>
-      {glyphsOf(props.body)
-        .map((g) => (g.kind === 'word' ? g.hanzi : g.kind === 'punct' ? g.text : g.kind === 'gap' ? `（${gap++}）＿＿＿＿` : ''))
-        .join('')}
+      {glyphsOf(props.body).map((g, i) => {
+        if (g.kind === 'word') return g.hanzi;
+        if (g.kind === 'punct') return g.text;
+        if (g.kind !== 'gap') return '';
+        const no = gap++;
+        return (
+          <Text key={i} style={no === props.current ? styles.gapNow : undefined}>
+            （{no}）＿＿＿＿
+          </Text>
+        );
+      })}
     </Text>
   );
 }
@@ -451,7 +514,7 @@ function Answer(props: {
           placeholderTextColor={UI.muted}
           style={[styles.input, styles.essayInput]}
           multiline
-          maxLength={400}
+          maxLength={minChars * 3}
           autoCorrect={false}
         />
         <Text style={[styles.counter, hanziCount(text) >= minChars && { color: COLORS.jadeEdge }]}>
@@ -461,8 +524,8 @@ function Answer(props: {
       </View>
     );
   }
-  if (part.kind === PartKind.Cloze) {
-    const count = part.items[q.item].options.length;
+  if (part.kind === PartKind.Cloze || part.kind === PartKind.Order) {
+    const count = part.kind === PartKind.Cloze ? part.items[q.item].options.length : part.items[q.item].paragraphs.length;
     return (
       <View style={styles.letters}>
         {LETTERS.slice(0, count).map((letter, i) => (
@@ -534,6 +597,8 @@ function pickOptions(part: Part, q: Question): readonly Line[] {
       return itemOf<{ options: readonly Line[] }>(part, q).options;
     case PartKind.ListenQuestion:
       return itemOf(part, q).options;
+    case PartKind.ClozePick:
+      return part.items[q.item].gaps[q.sub ?? 0]?.options ?? [];
     default:
       return [];
   }
@@ -692,5 +757,14 @@ const styles = StyleSheet.create({
   essayInput: { width: '100%', fontSize: 18, minHeight: 180, textAlignVertical: 'top' },
   counter: { fontSize: 13, color: UI.muted, fontWeight: '700' },
   clozeText: { fontSize: 18, lineHeight: 30, fontFamily: FONT.hanzi, color: UI.ink },
+  gapNow: { color: COLORS.skyEdge, fontWeight: '800' },
+  flex: { flex: 1 },
+  orderStrip: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, justifyContent: 'center' },
+  orderSlot: { alignItems: 'center', minWidth: 48, paddingVertical: 4, paddingHorizontal: 8, borderRadius: 10, borderWidth: 2, borderColor: UI.line, backgroundColor: UI.surface },
+  orderSlotNow: { borderColor: COLORS.skyEdge },
+  orderNo: { fontSize: 12, color: UI.muted, fontWeight: '700' },
+  orderLetter: { fontSize: 18, fontWeight: '800', color: UI.ink },
+  storyRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
+  storyCell: { alignItems: 'center', gap: 2, padding: 4, borderRadius: 12, borderWidth: 2, borderColor: UI.line, backgroundColor: UI.surface },
   sentenceInput: { width: '100%', fontSize: 20, minHeight: 56 },
 });
