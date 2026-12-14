@@ -7,7 +7,6 @@ import { BRAND_COLORS, markParts } from '../../brand/mark';
 import { themeOf } from '../../components/levelTheme';
 import { Text } from '../../components/Text';
 import { Button } from '../../components/ui';
-import { COURSE } from '../../content/course';
 import { LIFE, LineId, STUDY, WORK, type Line } from '../../content/lines';
 import type { Gloss, HskLevel, Locale } from '../../content/types';
 import { FONT, UI, UI_FONT, type UiPalette } from '../../theme';
@@ -22,14 +21,10 @@ const INTRO_COPY = {
   next: { en: 'Next', id: 'Lanjut' },
   start: { en: 'Choose my line', id: 'Pilih jalurku' },
   units: { en: 'units', id: 'unit' },
-  syllabus: { en: '2025 HSK syllabus', id: 'Silabus HSK 2025' },
   skipped: { en: 'Skipped', id: 'Dilewati' },
   startHere: { en: 'Start here', id: 'Mulai di sini' },
   test: { en: 'Not sure? A 10-minute test is optional', id: 'Belum yakin? Tes 10 menit, opsional' },
 } satisfies Record<string, Gloss>;
-
-/** unitsAt counts the units built for one HSK level, so the slides never claim more than the app has. */
-const unitsAt = (level: HskLevel) => COURSE.filter((u) => u.level === level).length;
 
 /** builtUnits counts the units a branch line has ready to play. */
 const builtUnits = (line: Line) => line.sections.flatMap((s) => s.stops).filter((s) => s.unit).length;
@@ -62,13 +57,13 @@ const SLIDES: readonly Slide[] = [
   {
     id: 'hsk',
     color: colorOf(LineId.Hsk),
-    kicker: { en: 'HSK, done right', id: 'HSK yang benar' },
-    title: { en: 'Walk into the exam ready', id: 'Masuk ruang ujian dengan siap' },
+    kicker: { en: 'Syllabus-aligned', id: 'Sesuai silabus' },
+    title: { en: '100% on the 2025 HSK syllabus', id: '100% sesuai silabus HSK 2025' },
     body: {
-      en: 'HSK 1–6 follow the 2025 syllabus: no word above your level, grammar in its order, and mock papers in the new exam format.',
-      id: 'HSK 1–6 mengikuti silabus 2025: tak ada kata di atas levelmu, tata bahasa sesuai urutannya, dan soal simulasi format ujian baru.',
+      en: 'HSK 1–6 teach every word of the syllabus released in November 2025, each at its own level and never above yours. Mock papers follow the new exam format.',
+      id: 'HSK 1–6 mengajarkan semua kata dari silabus yang terbit November 2025, masing-masing di levelnya dan tak pernah di atas levelmu. Soal simulasi mengikuti format ujian baru.',
     },
-    art: (locale, ui) => <LevelsArt locale={locale} ui={ui} />,
+    art: (locale, ui) => <SyllabusArt locale={locale} ui={ui} />,
   },
   {
     id: 'use',
@@ -303,32 +298,98 @@ function NetworkArt({ locale, ui }: ArtProps) {
   );
 }
 
-/** LevelsArt sets the six HSK levels side by side as bars, each as long as the units it holds. */
-function LevelsArt({ locale, ui }: ArtProps) {
-  const most = Math.max(...HSK_LEVELS.map(unitsAt));
-  const total = HSK_LEVELS.reduce((n, l) => n + unitsAt(l), 0);
+/**
+ * SYLLABUS_WORDS counts the new words of each level in the 2025 HSK syllabus (data/hsk-levels-2025.json).
+ * The content check makes the course teach every one of them at its level, so the intro can say 100%.
+ */
+const SYLLABUS_WORDS: Readonly<Partial<Record<HskLevel, number>>> = { 1: 300, 2: 197, 3: 491, 4: 990, 5: 1579, 6: 1777 };
+
+/** wordsAt is a level's new-word count, zero for the levels above 6 the course does not teach. */
+const wordsAt = (level: HskLevel) => SYLLABUS_WORDS[level] ?? 0;
+
+/** SYLLABUS_COPY is the wording on the syllabus page's illustration. */
+const SYLLABUS_COPY = {
+  name: { en: 'Aligned to the 2025 HSK syllabus', id: 'Selaras silabus HSK 2025' },
+  dates: { en: 'Released Nov 2025 · in force Jul 2026', id: 'Terbit Nov 2025 · berlaku Jul 2026' },
+  covered: { en: 'words covered', id: 'kata tercakup' },
+  above: { en: 'above your level', id: 'di atas levelmu' },
+  format: { en: 'exam format', id: 'format ujian' },
+  perLevel: { en: 'New words per level', id: 'Kata baru per level' },
+} satisfies Record<string, Gloss>;
+
+/**
+ * SyllabusSeal is Mandarin Lines's own stamp for courses built on the 2025 HSK syllabus, centred
+ * at (x, y). It is our mark, not an exam body's, so it says "aligned", never "certified".
+ */
+function SyllabusSeal(props: { x: number; y: number }) {
+  const { x, y } = props;
+  const red = colorOf(LineId.Hsk);
+  return (
+    <G>
+      <Circle cx={x} cy={y} r={26} fill={red} />
+      <Circle cx={x} cy={y} r={22} fill="none" stroke="#fff" strokeWidth={1} strokeDasharray="1.6 2.2" />
+      <SvgText x={x} y={y - 8} fontSize={7.5} fill="#fff" textAnchor="middle" {...artText} letterSpacing={1}>
+        HSK
+      </SvgText>
+      <SvgText x={x} y={y + 5} fontSize={13.5} fill="#fff" textAnchor="middle" {...artText} fontWeight="800">
+        2025
+      </SvgText>
+      <SvgText x={x} y={y + 15} fontSize={5.8} fill="#fff" textAnchor="middle" {...artText} letterSpacing={0.8}>
+        ALIGNED
+      </SvgText>
+    </G>
+  );
+}
+
+/** SyllabusArt is the syllabus page: the edition with a seal, three plain facts, and the new words level by level. */
+function SyllabusArt({ locale, ui }: ArtProps) {
+  const red = colorOf(LineId.Hsk);
+  const most = Math.max(...HSK_LEVELS.map(wordsAt));
+  const total = HSK_LEVELS.reduce((n, l) => n + wordsAt(l), 0);
+  const facts = [
+    { big: '100%', small: `${total.toLocaleString('en-US')} ${SYLLABUS_COPY.covered[locale]}` },
+    { big: '0', small: SYLLABUS_COPY.above[locale] },
+    { big: '2025', small: SYLLABUS_COPY.format[locale] },
+  ];
   return (
     <Svg width="100%" height="100%" viewBox="0 0 320 250">
-      <SvgText x={16} y={22} fontSize={12} fill={ui.muted} {...artText}>
-        {INTRO_COPY.syllabus[locale]}
+      <Rect x={2} y={2} width={316} height={64} rx={14} fill={ui.surface} stroke={ui.line} strokeWidth={1.5} />
+      <SyllabusSeal x={36} y={34} />
+      <SvgText x={72} y={30} fontSize={14} fill={ui.ink} {...artText}>
+        {SYLLABUS_COPY.name[locale]}
       </SvgText>
-      <SvgText x={304} y={22} fontSize={12} fill={ui.muted} textAnchor="end" {...artText}>
-        {`${total} ${INTRO_COPY.units[locale]}`}
+      <SvgText x={72} y={48} fontSize={11.5} fill={ui.muted} {...artText} fontWeight="500">
+        {SYLLABUS_COPY.dates[locale]}
+      </SvgText>
+      {facts.map((f, i) => {
+        const x = 2 + i * 107;
+        return (
+          <G key={f.big}>
+            <Rect x={x} y={76} width={102} height={60} rx={12} fill={ui.surface} stroke={ui.line} strokeWidth={1.5} />
+            <SvgText x={x + 51} y={104} fontSize={21} fill={red} textAnchor="middle" {...artText}>
+              {f.big}
+            </SvgText>
+            <SvgText x={x + 51} y={123} fontSize={10} fill={ui.muted} textAnchor="middle" {...artText} fontWeight="500">
+              {f.small}
+            </SvgText>
+          </G>
+        );
+      })}
+      <SvgText x={4} y={156} fontSize={11.5} fill={ui.muted} {...artText}>
+        {SYLLABUS_COPY.perLevel[locale]}
       </SvgText>
       {HSK_LEVELS.map((level, i) => {
-        const y = 40 + i * 35;
-        const units = unitsAt(level);
-        const w = 24 + (178 * units) / most;
-        const theme = themeOf(level);
+        const x = 6 + i * 53;
+        const words = wordsAt(level);
+        const h = 8 + (58 * words) / most;
         return (
           <G key={level}>
-            <SvgText x={16} y={y + 18} fontSize={13} fill={ui.ink} {...artText}>
-              HSK {level}
+            <SvgText x={x + 22} y={228 - h - 6} fontSize={11} fill={ui.ink} textAnchor="middle" {...artText}>
+              {words.toLocaleString('en-US')}
             </SvgText>
-            <Rect x={70} y={y + 2} width={202} height={24} rx={7} fill={ui.line} />
-            <Rect x={70} y={y + 2} width={w} height={24} rx={7} fill={theme.bg} />
-            <SvgText x={304} y={y + 18} fontSize={12.5} fill={ui.muted} textAnchor="end" {...artText}>
-              {units}
+            <Rect x={x} y={228 - h} width={44} height={h} rx={6} fill={themeOf(level).bg} />
+            <SvgText x={x + 22} y={245} fontSize={11} fill={ui.muted} textAnchor="middle" {...artText}>
+              HSK {level}
             </SvgText>
           </G>
         );
