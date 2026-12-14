@@ -53,6 +53,8 @@ import { STUDY_CLASS_FIRST } from './tracks/study-class-first';
 import { STUDY_CLASS_ASK } from './tracks/study-class-ask';
 import { STUDY_CLASS_EMAIL } from './tracks/study-class-email';
 import { STUDY_CLASS_GROUP } from './tracks/study-class-group';
+import { STUDY_CSCA_READING } from './tracks/study-csca-reading';
+import { STUDY_CSCA_TIMED } from './tracks/study-csca-timed';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
@@ -310,8 +312,8 @@ export const STUDY: Line = {
         stop('study-csca-hanzi', 'Look-alike characters', 'Karakter yang mirip', 5),
         stop('study-csca-words', 'Choosing the right word', 'Memilih kata yang tepat', 5),
         stop('study-csca-logic', 'Following a paragraph', 'Memahami alur paragraf', 5),
-        stop('study-csca-reading', 'Subject reading', 'Bacaan bidang studi', 5),
-        stop('study-csca-timed', 'Timed practice', 'Latihan berwaktu', 5),
+        stop(STUDY_CSCA_READING.id, STUDY_CSCA_READING.title.en, STUDY_CSCA_READING.title.id, 5, STUDY_CSCA_READING),
+        stop(STUDY_CSCA_TIMED.id, STUDY_CSCA_TIMED.title.en, STUDY_CSCA_TIMED.title.id, 5, STUDY_CSCA_TIMED),
       ],
     },
   ],
