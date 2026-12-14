@@ -18,6 +18,7 @@ import { STUDY_APPLY_PAPERS } from './tracks/study-apply-papers';
 import { STUDY_APPLY_PLAN } from './tracks/study-apply-plan';
 import { STUDY_APPLY_TEST } from './tracks/study-apply-test';
 import { STUDY_APPLY_INTERVIEW } from './tracks/study-apply-interview';
+import { STUDY_APPLY_VISA } from './tracks/study-apply-visa';
 import { STUDY_APPLY_GUIDE } from './tracks/study-apply-guide';
 import { STUDY_ARRIVE_HALAL } from './tracks/study-arrive-halal';
 import type { Gloss, HskLevel, Unit } from './types';
@@ -221,7 +222,7 @@ export const STUDY: Line = {
         stop(STUDY_APPLY_PLAN.id, STUDY_APPLY_PLAN.title.en, STUDY_APPLY_PLAN.title.id, 4, STUDY_APPLY_PLAN),
         stop(STUDY_APPLY_TEST.id, STUDY_APPLY_TEST.title.en, STUDY_APPLY_TEST.title.id, 4, STUDY_APPLY_TEST),
         stop(STUDY_APPLY_INTERVIEW.id, STUDY_APPLY_INTERVIEW.title.en, STUDY_APPLY_INTERVIEW.title.id, 4, STUDY_APPLY_INTERVIEW),
-        stop('study-apply-visa', 'Challenge: the offer and the visa', 'Tantangan: surat diterima dan visa', 4),
+        stop(STUDY_APPLY_VISA.id, STUDY_APPLY_VISA.title.en, STUDY_APPLY_VISA.title.id, 4, STUDY_APPLY_VISA),
       ],
     },
     {
