@@ -3,4 +3,4 @@ export const ShareOutcome = { Shared: 'shared', Copied: 'copied', Saved: 'saved'
 export type ShareOutcome = (typeof ShareOutcome)[keyof typeof ShareOutcome];
 
 /** SHARE_URL is the public site that shared links point friends to. */
-export const SHARE_URL = 'https://hanyu-path.pages.dev';
+export const SHARE_URL = 'https://mandarinlines.com';

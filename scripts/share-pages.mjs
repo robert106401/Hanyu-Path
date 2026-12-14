@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 
 const { chromium } = createRequire(process.env.PW_ROOT ?? '/usr/lib/node_modules/')('playwright');
 
-const SITE = 'https://hanyu-path.pages.dev';
+const SITE = 'https://mandarinlines.com';
 const DESCRIPTION = 'Daily life, work and HSK. Free, no sign-up. · Hidup, kerja, dan HSK. Gratis, tanpa daftar.';
 
 /** KINDS lists each shared moment: its preview title and the words on its picture. */
