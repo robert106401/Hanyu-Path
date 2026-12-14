@@ -319,4 +319,25 @@ export const STUDY_SCENES: Record<keyof typeof STUDY_WORDS, () => ReactNode> = {
       <Path d="M106 80 l6 6 l12 -12" stroke="#2F7D5B" strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </G>
   ),
+  刘教授: () => (
+    <G>
+      <Backdrop color="#F1ECE4" />
+      <Rect x={10} y={14} width={92} height={60} rx={4} fill="#2F3B35" stroke={INK} strokeWidth={2} />
+      <Path d="M20 30 h40 M20 42 h56 M20 54 q12 -14 24 0 t24 0" stroke="#E9EFE9" strokeWidth={2} fill="none" strokeLinecap="round" />
+      <Person x={118} y={44} shirt="#6B4E2E" glasses />
+      <Path d="M94 70 l-14 -10" stroke={INK} strokeWidth={2.4} strokeLinecap="round" />
+    </G>
+  ),
+  幻灯片: () => (
+    <G>
+      <Backdrop color="#EEEAF5" />
+      <Path d="M80 10 v8" stroke={INK} strokeWidth={2} />
+      <Rect x={22} y={18} width={116} height={70} rx={4} fill="#fff" stroke={INK} strokeWidth={2} />
+      <Rect x={22} y={18} width={116} height={14} rx={4} fill={PLUM} />
+      <Rect x={34} y={42} width={44} height={34} rx={2} fill="#E3DAF0" />
+      <Path d="M38 70 l10 -12 l8 8 l8 -14 l10 18" stroke={PLUM} strokeWidth={2.2} fill="none" strokeLinejoin="round" />
+      <Path d="M88 46 h38 M88 56 h38 M88 66 h26" stroke={COLORS.lineEdge} strokeWidth={2.4} strokeLinecap="round" />
+      <Path d="M60 88 l-12 22 M100 88 l12 22" stroke={INK} strokeWidth={2} strokeLinecap="round" />
+    </G>
+  ),
 };
