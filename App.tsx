@@ -110,7 +110,7 @@ function Main() {
     return (
       <FirstRun
         locale={progress.locale}
-        completed={progress.completed}
+        passed={progress.completed}
         onLocale={(locale) => apply({ type: 'localeChanged', locale })}
         onGoals={(goals, line) => apply({ type: 'goalsChosen', goals, line })}
         onDone={() => setRoute({ screen: 'home', tab: Tab.Learn })}
