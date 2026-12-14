@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { LIFE, LineId, WORK } from '../../content/lines';
+import { LIFE, LineId, STUDY, WORK } from '../../content/lines';
 import type { Gloss, Locale } from '../../content/types';
 import { colorOf } from '../lines/LineHome';
 import { ChoiceCard, StepFrame } from './parts';
@@ -34,6 +34,13 @@ const GOALS: readonly { line: LineId; badge: string; soft: string; title: Gloss;
     soft: WORK.soft,
     title: { en: 'Work at a Chinese company', id: 'Kerja di perusahaan Tiongkok' },
     detail: { en: 'Meetings, work chats, clients', id: 'Rapat, chat kerja, klien' },
+  },
+  {
+    line: LineId.Study,
+    badge: '留',
+    soft: STUDY.soft,
+    title: { en: 'Study in China', id: 'Kuliah di Tiongkok' },
+    detail: { en: 'Apply, CSCA, degree classes in Chinese', id: 'Mendaftar, CSCA, kuliah dalam bahasa Mandarin' },
   },
 ];
 
