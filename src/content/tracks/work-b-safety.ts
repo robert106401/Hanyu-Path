@@ -293,7 +293,7 @@ export const WORK_B_SAFETY: Unit = {
         },
         {
           kind: K.Build,
-          sentence: say(['这里', '很', '危险', '，', '没有', '戴', '安全帽', '的', '人', '禁止', '进入', '。'], "It's dangerous here: no entry without a safety helmet.", 'Di sini berbahaya, yang tidak memakai helm dilarang masuk.'),
+          sentence: say(['没有', '戴', '安全帽', '的', '人', '禁止', '进入', '。'], 'No entry without a safety helmet.', 'Yang tidak memakai helm dilarang masuk.'),
           distractors: ['出口', '护目镜'],
         },
         { kind: K.Speak, sentence: SAFE },
