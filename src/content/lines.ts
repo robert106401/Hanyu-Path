@@ -46,6 +46,9 @@ import { STUDY_ARRIVE_HALAL } from './tracks/study-arrive-halal';
 import { STUDY_ARRIVE_PERMIT } from './tracks/study-arrive-permit';
 import { STUDY_ARRIVE_ROOM } from './tracks/study-arrive-room';
 import { STUDY_ARRIVE_WEEK } from './tracks/study-arrive-week';
+import { STUDY_CSCA_HANZI } from './tracks/study-csca-hanzi';
+import { STUDY_CSCA_LOGIC } from './tracks/study-csca-logic';
+import { STUDY_CSCA_WORDS } from './tracks/study-csca-words';
 import { STUDY_CLASS_LIBRARY } from './tracks/study-class-library';
 import { STUDY_CLASS_EXAMS } from './tracks/study-class-exams';
 import { STUDY_CLASS_TALK } from './tracks/study-class-talk';
@@ -313,9 +316,9 @@ export const STUDY: Line = {
       name: { en: 'CSCA prep', id: 'Persiapan CSCA' },
       icon: 'C',
       stops: [
-        stop('study-csca-hanzi', 'Look-alike characters', 'Karakter yang mirip', 5),
-        stop('study-csca-words', 'Choosing the right word', 'Memilih kata yang tepat', 5),
-        stop('study-csca-logic', 'Following a paragraph', 'Memahami alur paragraf', 5),
+        stop(STUDY_CSCA_HANZI.id, STUDY_CSCA_HANZI.title.en, STUDY_CSCA_HANZI.title.id, 5, STUDY_CSCA_HANZI),
+        stop(STUDY_CSCA_WORDS.id, STUDY_CSCA_WORDS.title.en, STUDY_CSCA_WORDS.title.id, 5, STUDY_CSCA_WORDS),
+        stop(STUDY_CSCA_LOGIC.id, STUDY_CSCA_LOGIC.title.en, STUDY_CSCA_LOGIC.title.id, 5, STUDY_CSCA_LOGIC),
         stop(STUDY_CSCA_READING.id, STUDY_CSCA_READING.title.en, STUDY_CSCA_READING.title.id, 5, STUDY_CSCA_READING),
         stop(STUDY_CSCA_TIMED.id, STUDY_CSCA_TIMED.title.en, STUDY_CSCA_TIMED.title.id, 5, STUDY_CSCA_TIMED),
       ],
