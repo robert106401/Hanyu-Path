@@ -141,7 +141,7 @@ export const STUDY_ARRIVE_PERMIT: Unit = {
     },
     {
       id: 'study-arrive-permit-l3',
-      title: { en: 'Ask Ms Zhou', id: 'Bertanya kepada Bu Zhou' },
+      title: { en: 'What to bring', id: 'Apa yang dibawa' },
       teaches: [],
       exercises: [
         {

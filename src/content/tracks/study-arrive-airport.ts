@@ -37,7 +37,7 @@ const PLACARD: Material = {
  * STUDY_ARRIVE_AIRPORT is station 2, unit 1 of the study line. Rizky lands in Hangzhou, follows the
  * signs to the meeting point, finds Lin Xiao, a second-year student holding the university's
  * welcome board, and rides the university bus while his roommate Nurlan waits at the south gate.
- * Scene words: 接机, 行李箱, 学姐, 室友; names: 杭州, 林晓, 努尔兰 (the roommate and his name come first
+ * Scene words: 接机, 行李箱, 学姐, 室友; names: 林晓, 努尔兰 (the roommate and his name come first
  * here, since this unit comes before the halal-canteen unit). All text is original.
  */
 export const STUDY_ARRIVE_AIRPORT: Unit = {
@@ -57,7 +57,7 @@ export const STUDY_ARRIVE_AIRPORT: Unit = {
     {
       id: 'study-arrive-airport-l1',
       title: { en: 'Someone to meet you', id: 'Ada yang menjemput' },
-      teaches: ['杭州', '接机', '行李箱', '学姐', '林晓'],
+      teaches: ['接机', '行李箱', '学姐', '林晓'],
       exercises: [
         {
           kind: K.NewWord,

@@ -17,7 +17,6 @@ export const STUDY_WORDS = {
   清真寺: { hanzi: '清真寺', pinyin: 'qīngzhēnsì', level: 4, scene: true, gloss: { en: 'mosque', id: 'masjid' } },
   主麻: { hanzi: '主麻', pinyin: 'zhǔmá', level: 4, scene: true, gloss: { en: 'Friday prayer (Jumu’ah)', id: 'salat Jumat' } },
   开斋: { hanzi: '开斋', pinyin: 'kāizhāi', level: 4, scene: true, gloss: { en: 'to break the fast (iftar)', id: 'berbuka puasa' } },
-  杭州: { hanzi: '杭州', pinyin: 'Hángzhōu', level: 4, proper: true, gloss: { en: 'Hangzhou (city)', id: 'Hangzhou (kota)' } },
   林晓: { hanzi: '林晓', pinyin: 'Lín Xiǎo', level: 4, proper: true, gloss: { en: 'Lin Xiao (name)', id: 'Lin Xiao (nama)' } },
   接机: { hanzi: '接机', pinyin: 'jiējī', level: 4, scene: true, gloss: { en: 'to meet someone at the airport', id: 'menjemput di bandara' } },
   行李箱: { hanzi: '行李箱', pinyin: 'xínglixiāng', level: 4, scene: true, gloss: { en: 'suitcase', id: 'koper' } },

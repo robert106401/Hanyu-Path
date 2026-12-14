@@ -190,20 +190,6 @@ export const STUDY_SCENES: Record<keyof typeof STUDY_WORDS, () => ReactNode> = {
       <Path d="M80 44 a10 10 0 1 0 8 14 a8 8 0 1 1 -8 -14 Z" fill={COLORS.gold} stroke={INK} strokeWidth={1.2} transform="translate(-50 -26)" />
     </G>
   ),
-  杭州: () => (
-    <G>
-      <Backdrop color="#E4EEF0" />
-      <Path d="M0 54 q20 -22 40 -8 q18 -26 44 -6 q22 -18 40 -2 q18 -10 36 4 v78 h-160 Z" fill="#C9D9CF" />
-      <Path d="M0 74 h160 v46 h-160 Z" fill="#BFD6E2" />
-      <Path d="M16 86 h40 M80 96 h56 M30 106 h34" stroke="#fff" strokeWidth={2} strokeLinecap="round" />
-      <Rect x={98} y={36} width={10} height={38} fill="#E9E1D2" stroke={INK} strokeWidth={1.6} />
-      <Path d="M94 36 l9 -12 l9 12 Z" fill="#B85C4A" stroke={INK} strokeWidth={1.4} strokeLinejoin="round" />
-      <Path d="M92 50 h22 M92 62 h22" stroke={INK} strokeWidth={1.4} />
-      <Path d="M20 74 q24 -14 48 0" fill="none" stroke={INK} strokeWidth={2} />
-      <Path d="M28 74 v-6 M44 74 v-9 M60 74 v-6" stroke={INK} strokeWidth={1.4} />
-      <Sign x={112} y={8} w={40} text="杭州" fill={PLUM} ink="#fff" />
-    </G>
-  ),
   林晓: () => (
     <G>
       <Backdrop color="#F4E8EE" />
