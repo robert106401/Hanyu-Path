@@ -96,7 +96,9 @@ import type { Unit } from './types';
 
 /**
  * COURSE is the ordered list of units on the learning path: every HSK 1 unit
- * by number, then every HSK 2 unit by number (one line per unit).
+ * by number, then every HSK 2 unit by number, and so on up to HSK 6 (one line
+ * per unit). Each level starts after its "HSK N units go below" comment, so
+ * threads writing different units of a level can add lines without clashing.
  */
 export const COURSE: readonly Unit[] = [
   HSK1_UNIT1,
