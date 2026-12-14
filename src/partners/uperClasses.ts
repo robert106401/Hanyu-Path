@@ -248,6 +248,6 @@ export const UPER_CLASSES: readonly UperClass[] = [
 /** upcomingClasses keeps the classes a learner can still join on a given day: group classes not yet started, and every one-to-one course. */
 export const upcomingClasses = (today: string): readonly UperClass[] => UPER_CLASSES.filter((c) => !c.starts || c.starts >= today);
 
-/** uperClassUrl opens a class's own page in the learner's language, tagged as coming from Hanyu Path. */
+/** uperClassUrl opens a class's own page in the learner's language, tagged as coming from Mandarin Lines. */
 export const uperClassUrl = (c: UperClass, locale: Locale): string =>
   `https://uperedu.com/${c.path}${c.path.includes('?') ? '&' : '?'}lang=${locale}&utm_source=hanyupath&utm_medium=app&utm_campaign=explore_courses`;

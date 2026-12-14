@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 
 const { chromium } = createRequire(process.env.PW_ROOT ?? '/usr/lib/node_modules/')('playwright');
 
-const SITE = 'https://hanyu-path.pages.dev';
+const SITE = 'https://mandarinlines.com';
 const DESCRIPTION = 'Daily life, work and HSK. Free, no sign-up. · Hidup, kerja, dan HSK. Gratis, tanpa daftar.';
 
 /** KINDS lists each shared moment: its preview title and the words on its picture. */
@@ -21,7 +21,7 @@ const KINDS = [
 ];
 
 const tags = (title, image, url) => `<meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Hanyu Path" />
+    <meta property="og:site_name" content="Mandarin Lines" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${DESCRIPTION}" />
     <meta property="og:image" content="${image}" />
@@ -67,7 +67,7 @@ svg{position:absolute;right:0;top:0}
 <path d="M150 560 C 320 590, 480 600, 660 606" stroke="#8A5CD6" stroke-dasharray="2 26"/>
 <g fill="#fff" stroke="#E5483B" stroke-width="9"><circle cx="330" cy="380" r="16"/><circle cx="250" cy="470" r="16"/><circle cx="150" cy="560" r="16"/></g>
 </svg>
-<div class="mark"><i></i>Hanyu Path</div>
+<div class="mark"><i></i>Mandarin Lines</div>
 <h1 class="serif">你的路，<br>你来走。</h1>
 <div class="sub serif">Your path, your way. · Jalurmu, pilihanmu.</div>
 <div class="tag">${tag}</div>

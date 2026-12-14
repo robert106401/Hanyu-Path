@@ -32,7 +32,7 @@ export type PrepFocus = (typeof PrepFocus)[keyof typeof PrepFocus];
 export type PrepProvider = {
   id: string;
   name: string;
-  /** partner marks Hanyu Path's official partners; everyone else is listed without endorsement. */
+  /** partner marks Mandarin Lines's official partners; everyone else is listed without endorsement. */
   partner: boolean;
   /** advisorUrl opens a chat with the provider's advisors, when it offers one. */
   advisorUrl?: (locale: Locale) => string;
