@@ -29,12 +29,12 @@ export const TOPICS: readonly Topic[] = [
   {
     id: TopicId.Eat,
     name: { en: 'Eat & drink', id: 'Makan & minum' },
-    hskUnits: ['hsk1-u5', 'hsk1-u11', 'hsk2-u7', 'hsk3-u7', 'hsk3-u19', 'hsk4-u6', 'hsk4-u7'],
+    hskUnits: ['hsk5-u6', 'hsk1-u5', 'hsk1-u11', 'hsk2-u7', 'hsk3-u7', 'hsk3-u19', 'hsk4-u6', 'hsk4-u7'],
   },
   {
     id: TopicId.Go,
     name: { en: 'Travel', id: 'Perjalanan' },
-    hskUnits: ['hsk1-u6', 'hsk2-u3', 'hsk2-u10', 'hsk3-u11', 'hsk3-u16', 'hsk4-u11', 'hsk4-u12', 'hsk4-u13'],
+    hskUnits: ['hsk5-u8', 'hsk1-u6', 'hsk2-u3', 'hsk2-u10', 'hsk3-u11', 'hsk3-u16', 'hsk4-u11', 'hsk4-u12', 'hsk4-u13'],
   },
   {
     id: TopicId.Home,
@@ -44,17 +44,19 @@ export const TOPICS: readonly Topic[] = [
   {
     id: TopicId.Shop,
     name: { en: 'Shopping', id: 'Belanja' },
-    hskUnits: ['hsk1-u10', 'hsk2-u6', 'hsk3-u8', 'hsk3-u20', 'hsk4-u5'],
+    hskUnits: ['hsk5-u7', 'hsk1-u10', 'hsk2-u6', 'hsk3-u8', 'hsk3-u20', 'hsk4-u5'],
   },
   {
     id: TopicId.Health,
     name: { en: 'Health & sport', id: 'Sehat & olahraga' },
-    hskUnits: ['hsk1-u14', 'hsk2-u5', 'hsk2-u8', 'hsk3-u4', 'hsk3-u9', 'hsk4-u8', 'hsk4-u9'],
+    hskUnits: ['hsk5-u5', 'hsk5-u4', 'hsk1-u14', 'hsk2-u5', 'hsk2-u8', 'hsk3-u4', 'hsk3-u9', 'hsk4-u8', 'hsk4-u9'],
   },
   {
     id: TopicId.People,
     name: { en: 'People', id: 'Orang' },
     hskUnits: [
+      'hsk5-u10',
+      'hsk5-u9',
       'hsk1-u1',
       'hsk1-u2',
       'hsk1-u4',
@@ -75,6 +77,7 @@ export const TOPICS: readonly Topic[] = [
     id: TopicId.Study,
     name: { en: 'Study', id: 'Belajar' },
     hskUnits: [
+      'hsk5-u11',
       'hsk1-u12',
       'hsk2-u2',
       'hsk3-u2',
@@ -93,7 +96,8 @@ export const TOPICS: readonly Topic[] = [
   {
     id: TopicId.Work,
     name: { en: 'Work', id: 'Kerja' },
-    hskUnits: ['hsk5-u3', 
+    hskUnits: [
+      'hsk5-u3',
       'hsk3-u12',
       'hsk4-u27',
       'hsk4-u28',

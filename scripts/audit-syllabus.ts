@@ -193,7 +193,7 @@ const ABOVE_4: [string, RegExp][] = [
   ['547 罢了、而已', /罢了|而已/],
 ];
 say('## Level-5+ grammar shapes in HSK 1–4 units');
-for (const u of COURSE)
+for (const u of COURSE.filter((u) => u.level <= 4))
   for (const l of u.lessons)
     l.exercises.forEach((ex, i) => {
       for (const t of tokenLists(ex)) {
