@@ -1,4 +1,5 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { levelTint, themeOf } from '../components/levelTheme';
 import { Text } from '../components/Text';
@@ -9,52 +10,117 @@ import { CSCA } from '../content/lines';
 import { Locale, type Gloss, type HskLevel } from '../content/types';
 import { hasExams, papersOf } from '../exam/papers';
 import { EXAM_SPECS } from '../exam/spec';
-import { et } from '../exam/strings';
+import { et, sectionName } from '../exam/strings';
 import type { ExamPaper } from '../exam/types';
+import { unitPassed, type CourseProgress } from '../state/course';
 import type { ExamAttempt, Progress } from '../state/progress';
 import { COLORS, UI, FONT, ThemeStyle } from '../theme';
 
-/** LEVELS lists the HSK levels the course covers; each gets a section, with or without papers yet. */
+/** LEVELS lists the HSK levels the course covers; each gets a shelf, with or without papers yet. */
 const LEVELS: readonly HskLevel[] = [...new Set(COURSE.map((u) => u.level))];
 
-/** RECENT is how many past attempts each paper card lists. */
+/** CSCA_SHELF names the CSCA shelf, which sits after the HSK levels. */
+export const CSCA_SHELF = 'csca' as const;
+
+/** ExamShelf is one tab of the exams screen: an HSK level, or CSCA. */
+export type ExamShelf = HskLevel | typeof CSCA_SHELF;
+
+/** RECENT is how many past attempts each paper row lists. */
 const RECENT = 3;
 
-type Props = { locale: Locale; exams: Progress['exams']; onStart: (paper: ExamPaper) => void };
+type Props = {
+  locale: Locale;
+  exams: Progress['exams'];
+  /** course is the learner's place in the course, for each level's units-done line. */
+  course: CourseProgress;
+  /** shelf is the tab to open on: the level of the paper just left, or else the learner's current level. */
+  shelf: ExamShelf;
+  onStart: (paper: ExamPaper) => void;
+};
 
 /**
- * ExamsScreen is the mock-exam section, kept apart from the course path: every
- * HSK level's papers with the best score and recent attempts of each.
+ * ExamsScreen is the mock-exam section, kept apart from the course path. A tab row picks
+ * one HSK level (or CSCA) at a time, so the learner sees that level's format and its
+ * papers on one screen instead of scrolling through every level.
  */
 export function ExamsScreen(props: Props) {
+  const [shelf, setShelf] = useState<ExamShelf>(props.shelf);
   return (
     <View style={styles.screen}>
       <ScreenHeader title={et(props.locale, 'mockExams')} subtitle={et(props.locale, 'mockExamsHint')} />
+      <ShelfTabs selected={shelf} exams={props.exams} locale={props.locale} onSelect={setShelf} />
       <ScrollView contentContainerStyle={styles.body}>
-        {LEVELS.map((level) => (
-          <LevelExams key={level} level={level} locale={props.locale} exams={props.exams} onStart={props.onStart} />
-        ))}
-        <CscaExams locale={props.locale} />
+        {shelf === CSCA_SHELF ? (
+          <CscaExams locale={props.locale} />
+        ) : (
+          <LevelExams key={shelf} level={shelf} locale={props.locale} course={props.course} exams={props.exams} onStart={props.onStart} />
+        )}
       </ScrollView>
     </View>
   );
 }
 
-/** LevelExams is one level's block: its papers, or a coming-soon line for levels without papers yet. */
-function LevelExams(props: { level: HskLevel } & Props) {
-  const theme = themeOf(props.level);
-  // The refined look drops the tinted, outlined block: the level name heads a plain list of papers.
-  const refined = useThemeStyle() === ThemeStyle.Refined;
+/** takenCount counts a level's papers the learner has handed in at least once. */
+const takenCount = (level: HskLevel, exams: Progress['exams']): number => papersOf(level).filter((p) => (exams[p.id] ?? []).length > 0).length;
+
+/** ShelfTabs is the HSK 1–6 · CSCA switch; each level tab counts the papers taken out of those offered. */
+function ShelfTabs(props: { selected: ExamShelf; exams: Progress['exams']; locale: Locale; onSelect: (shelf: ExamShelf) => void }) {
+  // The refined look outlines the chosen tab instead of filling it, as the home level tabs do.
+  const solid = useThemeStyle() !== ThemeStyle.Refined;
+  const shelves: readonly ExamShelf[] = [...LEVELS, CSCA_SHELF];
   return (
-    <View style={[styles.level, refined ? styles.levelPlain : { backgroundColor: levelTint(props.level), borderColor: theme.bg }]}>
-      <Text style={[styles.levelName, { color: theme.edge }]}>HSK {props.level}</Text>
-      {hasExams(props.level) ? (
-        papersOf(props.level).map((paper) => (
-          <PaperCard key={paper.id} paper={paper} locale={props.locale} attempts={props.exams[paper.id] ?? []} onStart={props.onStart} />
-        ))
-      ) : (
-        <Text style={styles.soon}>{et(props.locale, 'comingSoon')}</Text>
-      )}
+    <View style={styles.tabs} accessibilityRole="tablist">
+      {shelves.map((s) => {
+        const on = s === props.selected;
+        const colors = s === CSCA_SHELF ? { bg: CSCA.color, edge: CSCA.edge, soft: CSCA.soft } : themeOf(s);
+        const filled = on && solid;
+        const label = s === CSCA_SHELF ? 'CSCA' : `HSK ${s}`;
+        const total = s === CSCA_SHELF ? 0 : papersOf(s).length;
+        const count = s === CSCA_SHELF || total === 0 ? et(props.locale, 'soon') : `${takenCount(s, props.exams)}/${total}`;
+        return (
+          <Pressable
+            key={s}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: on }}
+            accessibilityLabel={label}
+            onPress={() => props.onSelect(s)}
+            style={[
+              styles.tab,
+              { borderColor: on ? colors.edge : UI.line, backgroundColor: filled ? colors.bg : UI.surface },
+              !solid && styles.tabFlat,
+              on && !solid && { backgroundColor: colors.soft },
+            ]}
+          >
+            <Text numberOfLines={1} style={[styles.tabText, { color: filled ? '#fff' : colors.edge }]}>
+              {label}
+            </Text>
+            <Text numberOfLines={1} style={[styles.tabCount, { color: filled ? '#fff' : UI.muted }]}>
+              {count}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+/** LevelExams is one level's shelf: how far the learner is in that level's course, then a card per paper. */
+function LevelExams(props: { level: HskLevel; locale: Locale; course: CourseProgress; exams: Progress['exams']; onStart: (paper: ExamPaper) => void }) {
+  if (!hasExams(props.level)) return <Text style={styles.soonLine}>{et(props.locale, 'comingSoon')}</Text>;
+  const spec = EXAM_SPECS[props.level];
+  const units = COURSE.filter((u) => u.level === props.level);
+  const passed = units.filter((u) => unitPassed(props.course, u)).length;
+  const papers = papersOf(props.level);
+  // The first paper never handed in is the one to try next.
+  const next = papers.find((p) => (props.exams[p.id] ?? []).length === 0);
+  return (
+    <View style={styles.shelf}>
+      <Text style={styles.levelLine}>
+        {et(props.locale, 'levelPaper', { q: spec.questions, m: spec.totalMinutes })} · {et(props.locale, 'courseUnits', { done: passed, total: units.length })}
+      </Text>
+      {papers.map((paper) => (
+        <PaperCard key={paper.id} paper={paper} locale={props.locale} attempts={props.exams[paper.id] ?? []} next={paper.id === next?.id} onStart={props.onStart} />
+      ))}
     </View>
   );
 }
@@ -73,21 +139,17 @@ const CSCA_PAPERS: readonly { glyph: string; name: Gloss; format: Gloss }[] = [
   ].map((p) => ({ ...p, format: { en: '48 questions · 60 minutes · Chinese or English', id: '48 soal · 60 menit · Mandarin atau Inggris' } })),
 ];
 
-/** CscaExams is the CSCA block below the HSK levels: each subject's format, with practice papers coming soon. */
+/** CscaExams is the CSCA shelf: each subject's format, with practice papers coming soon. */
 function CscaExams(props: { locale: Locale }) {
-  const refined = useThemeStyle() === ThemeStyle.Refined;
   return (
-    <View style={[styles.level, refined ? styles.levelPlain : { backgroundColor: CSCA.soft, borderColor: CSCA.color }]}>
-      <Text style={[styles.levelName, { color: CSCA.edge }]}>CSCA</Text>
+    <View style={styles.shelf}>
+      <Text style={styles.soonLine}>{et(props.locale, 'comingSoon')}</Text>
       {CSCA_PAPERS.map((p) => (
-        <View key={p.glyph} style={[styles.paper, refined && styles.paperQuiet]}>
-          <View style={styles.paperHead}>
-            <Text style={[styles.cscaGlyph, { color: CSCA.edge }]}>{p.glyph}</Text>
-            <View style={styles.flex}>
-              <Text style={styles.paperName}>{p.name[props.locale]}</Text>
-              <Text style={styles.meta}>{p.format[props.locale]}</Text>
-              <Text style={styles.soon}>{et(props.locale, 'comingSoon')}</Text>
-            </View>
+        <View key={p.glyph} style={styles.row}>
+          <Text style={[styles.cscaGlyph, { color: CSCA.edge }]}>{p.glyph}</Text>
+          <View style={styles.flex}>
+            <Text style={styles.paperName}>{p.name[props.locale]}</Text>
+            <Text style={styles.meta}>{p.format[props.locale]}</Text>
           </View>
         </View>
       ))}
@@ -95,53 +157,82 @@ function CscaExams(props: { locale: Locale }) {
   );
 }
 
-/** PaperCard shows one paper's size, best score and latest attempts, with its start button. */
-function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly ExamAttempt[]; onStart: (paper: ExamPaper) => void }) {
+/**
+ * PaperCard is one paper: its name and Start, a bar of its sections sized by question count
+ * (with the best attempt's score in each once there is one), and the learner's record.
+ */
+function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly ExamAttempt[]; next: boolean; onStart: (paper: ExamPaper) => void }) {
   const { paper, locale, attempts } = props;
   const spec = EXAM_SPECS[paper.level];
   const theme = themeOf(paper.level);
   const refined = useThemeStyle() === ThemeStyle.Refined;
   const best = attempts.reduce<ExamAttempt | null>((b, a) => (!b || a.total > b.total ? a : b), null);
+  const last = attempts[attempts.length - 1];
   return (
-    <View style={[styles.paper, refined && styles.paperQuiet]}>
-      <View style={styles.paperHead}>
+    <View style={[styles.paper, props.next && { borderColor: theme.bg }]}>
+      <View style={styles.row}>
         <View style={styles.flex}>
-          <Text style={styles.paperName}>
-            {et(locale, 'set')} {paper.set}
-          </Text>
-          <Text style={styles.meta}>
-            {spec.questions} {et(locale, 'questions')} · ≈{spec.totalMinutes} {et(locale, 'minutes')}
-          </Text>
+          <View style={styles.nameRow}>
+            <Text style={styles.paperName}>
+              {et(locale, 'set')} {paper.set}
+            </Text>
+            {props.next && (
+              <View style={[styles.tag, { backgroundColor: levelTint(paper.level) }]}>
+                <Text style={[styles.tagText, { color: theme.edge }]}>{et(locale, 'upNext')}</Text>
+              </View>
+            )}
+          </View>
+          {best ? (
+            <>
+              <View style={styles.best}>
+                <Trophy />
+                <Text style={styles.bestText}>
+                  {et(locale, 'best')} {best.total}/{best.max}
+                </Text>
+              </View>
+              <Text style={styles.meta}>{et(locale, 'attemptsLast', { n: attempts.length, date: shortDate(last.at, locale) })}</Text>
+            </>
+          ) : (
+            <Text style={styles.meta}>{et(locale, 'notTaken')}</Text>
+          )}
         </View>
         <Press3D label={`${et(locale, 'startPaper')} ${et(locale, 'set')} ${paper.set}`} onPress={() => props.onStart(paper)} bg={refined ? UI.primary : theme.bg} edge={refined ? UI.primaryEdge : theme.edge} radius={refined ? undefined : 14}>
-          <Text style={styles.start}>{et(locale, 'startPaper')}</Text>
+          <Text style={styles.start}>{best ? et(locale, 'retake') : et(locale, 'startPaper')}</Text>
         </Press3D>
       </View>
-      {best ? (
-        <View style={styles.history}>
-          <View style={styles.best}>
-            <Trophy />
-            <Text style={styles.bestText}>
-              {et(locale, 'best')} {best.total}/{best.max}
-            </Text>
-            <Text style={styles.meta}>
-              · {attempts.length} {et(locale, 'attempts')}
-            </Text>
-          </View>
-          <View style={styles.recent}>
-            {attempts
-              .slice(-RECENT)
-              .reverse()
-              .map((a) => (
-                <View key={a.at} style={styles.chip}>
-                  <Text style={styles.chipScore}>{a.total}</Text>
-                  <Text style={styles.chipDate}>{shortDate(a.at, locale)}</Text>
-                </View>
-              ))}
-          </View>
+      <View style={styles.sections}>
+        {spec.sections.map((s, i) => {
+          const name = sectionName(s.kind, paper.level);
+          const count = s.parts.reduce((n, p) => n + p.count, 0);
+          const score = best?.points[i];
+          return (
+            <View key={s.kind} style={styles.section}>
+              <View style={[styles.sectionTrack, { backgroundColor: levelTint(paper.level) }]}>
+                {score !== undefined && <View style={[styles.sectionFill, { width: `${score}%`, backgroundColor: theme.bg }]} />}
+              </View>
+              <Text numberOfLines={1} style={styles.sectionName}>
+                {name.zh} <Text style={styles.sectionGloss}>{name.gloss[locale]}</Text>
+              </Text>
+              <Text numberOfLines={1} style={styles.sectionMeta}>
+                {score === undefined ? et(locale, 'sectionSize', { q: count, m: s.minutes }) : et(locale, 'sectionScore', { score, q: count })}
+              </Text>
+            </View>
+          );
+        })}
+      </View>
+      {attempts.length > 1 && (
+        <View style={styles.recent}>
+          <Text style={styles.meta}>{et(locale, 'recent')}</Text>
+          {attempts
+            .slice(-RECENT)
+            .reverse()
+            .map((a) => (
+              <View key={a.at} style={styles.chip}>
+                <Text style={styles.chipScore}>{a.total}</Text>
+                <Text style={styles.chipDate}>{shortDate(a.at, locale)}</Text>
+              </View>
+            ))}
         </View>
-      ) : (
-        <Text style={styles.meta}>{et(locale, 'notTaken')}</Text>
       )}
     </View>
   );
@@ -153,7 +244,7 @@ const shortDate = (iso: string, locale: Locale): string =>
 
 function Trophy() {
   return (
-    <Svg width={18} height={18} viewBox="0 0 24 24">
+    <Svg width={16} height={16} viewBox="0 0 24 24">
       <Path d="M7 4h10v4a5 5 0 0 1-10 0z M5 5H3v2a3 3 0 0 0 4 3 M19 5h2v2a3 3 0 0 1-4 3 M10 14h4v3h-4z M8 20h8v-3H8z" fill={COLORS.goldEdge} />
     </Svg>
   );
@@ -161,24 +252,36 @@ function Trophy() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  body: { padding: 16, paddingTop: 4, gap: 14, paddingBottom: 40 },
-  level: { borderRadius: 20, borderWidth: 2, padding: 14, gap: 10 },
-  levelPlain: { borderWidth: 0, paddingHorizontal: 0, paddingVertical: 4 },
-  levelName: { fontSize: 22, fontWeight: '900' },
-  soon: { fontSize: 14, fontWeight: '700', color: UI.muted },
-  paper: { backgroundColor: UI.surface, borderRadius: 16, borderWidth: 2, borderColor: UI.line, padding: 12, gap: 8 },
-  paperQuiet: { borderWidth: 1.5, padding: 14 },
-  paperHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  tabs: { flexDirection: 'row', gap: 6, paddingHorizontal: 16, paddingTop: 4, paddingBottom: 10 },
+  tab: { flex: 1, alignItems: 'center', gap: 1, paddingVertical: 6, paddingHorizontal: 1, borderRadius: 12, borderWidth: 2, borderBottomWidth: 4 },
+  tabFlat: { borderWidth: 1.5, borderBottomWidth: 1.5 },
+  tabText: { fontSize: 12.5, fontWeight: '900', letterSpacing: -0.3 },
+  tabCount: { fontSize: 10, fontWeight: '800' },
+  body: { padding: 16, paddingTop: 2, paddingBottom: 40 },
+  shelf: { gap: 10 },
+  levelLine: { fontSize: 13, color: UI.muted, fontWeight: '700', paddingHorizontal: 2 },
+  sections: { flexDirection: 'row', gap: 8 },
+  section: { flex: 1, gap: 3, minWidth: 0 },
+  sectionTrack: { height: 6, borderRadius: 3, overflow: 'hidden' },
+  sectionFill: { height: '100%', borderRadius: 3 },
+  sectionName: { fontSize: 13, fontWeight: '900', color: UI.ink, fontFamily: FONT.hanzi },
+  sectionGloss: { fontSize: 11, fontWeight: '700', color: UI.muted, fontFamily: FONT.ui },
+  sectionMeta: { fontSize: 11.5, color: UI.muted, fontWeight: '700' },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  tag: { borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2 },
+  tagText: { fontSize: 11, fontWeight: '900' },
+  soonLine: { fontSize: 14, fontWeight: '700', color: UI.muted, paddingVertical: 4 },
+  paper: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1.5, borderColor: UI.line, paddingHorizontal: 14, paddingVertical: 12, gap: 10 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   flex: { flex: 1 },
-  paperName: { fontSize: 18, fontWeight: '900', color: UI.ink },
+  paperName: { fontSize: 17, fontWeight: '900', color: UI.ink },
   meta: { fontSize: 13, color: UI.muted, fontWeight: '700' },
-  start: { color: '#fff', fontWeight: '900', fontSize: 15, paddingHorizontal: 18, paddingVertical: 10 },
-  history: { gap: 6 },
-  best: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  bestText: { fontSize: 15, fontWeight: '900', color: UI.goldInk },
-  recent: { flexDirection: 'row', gap: 8 },
-  chip: { backgroundColor: UI.goldSoft, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4, alignItems: 'center' },
-  chipScore: { fontSize: 15, fontWeight: '900', color: UI.ink, fontFamily: FONT.ui },
+  start: { color: '#fff', fontWeight: '900', fontSize: 15, paddingHorizontal: 18, paddingVertical: 9 },
+  best: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  bestText: { fontSize: 14, fontWeight: '900', color: UI.goldInk },
+  recent: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  chip: { backgroundColor: UI.goldSoft, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 3, alignItems: 'center' },
+  chipScore: { fontSize: 14, fontWeight: '900', color: UI.ink, fontFamily: FONT.ui },
   chipDate: { fontSize: 11, color: UI.muted, fontWeight: '700' },
   cscaGlyph: { fontSize: 24, fontWeight: '900', fontFamily: FONT.hanzi, width: 32, textAlign: 'center' },
 });

@@ -8,6 +8,15 @@ const STRINGS = {
   attempts: { en: 'attempts', id: 'kali' },
   notTaken: { en: 'Not taken yet', id: 'Belum dicoba' },
   startPaper: { en: 'Start', id: 'Mulai' },
+  soon: { en: 'Soon', id: 'Segera' },
+  upNext: { en: 'Up next', id: 'Berikutnya' },
+  retake: { en: 'Retake', id: 'Ulangi' },
+  recent: { en: 'Recent', id: 'Terakhir' },
+  attemptsLast: { en: '{n} attempts · last {date}', id: '{n} kali · terakhir {date}' },
+  levelPaper: { en: '{q} questions · ≈{m} min per paper', id: '{q} soal · ≈{m} mnt per paket' },
+  courseUnits: { en: 'course {done}/{total} units', id: 'kursus {done}/{total} unit' },
+  sectionSize: { en: '{q} Q · {m} min', id: '{q} soal · {m} mnt' },
+  sectionScore: { en: '{score}/100 · {q} Q', id: '{score}/100 · {q} soal' },
   comingSoon: { en: 'Mock papers coming soon', id: 'Simulasi segera hadir' },
   mockExamsHint: {
     en: 'Full papers in the new HSK format (2026): same parts, question counts and times as the real test.',
@@ -71,7 +80,8 @@ const STRINGS = {
 export type ExamStringKey = keyof typeof STRINGS;
 
 /** et returns a mock-exam interface string in the learner's language. */
-export const et = (locale: Locale, key: ExamStringKey): string => STRINGS[key][locale];
+export const et = (locale: Locale, key: ExamStringKey, vars: Record<string, string | number> = {}): string =>
+  STRINGS[key][locale].replace(/\{(\w+)\}/g, (_, name: string) => String(vars[name] ?? ''));
 
 /** SECTION_NAMES gives each section's name as printed on the paper, with a translation. */
 export const SECTION_NAMES: Record<SectionKind, { zh: string; gloss: Gloss }> = {
