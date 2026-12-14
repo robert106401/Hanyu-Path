@@ -651,15 +651,6 @@ export function WorkTower(props: LineHomeProps) {
   );
 }
 
-/** CAMPUS_SPOTS places each study-line section on the campus map: gate, residence, teaching building, library, exam hall. */
-const CAMPUS_SPOTS = [
-  { x: 40, y: 116, w: 80, h: 34, label: '校门' },
-  { x: 26, y: 28, w: 88, h: 50, label: '生活区' },
-  { x: 130, y: 20, w: 90, h: 62, label: '教学楼' },
-  { x: 236, y: 28, w: 84, h: 54, label: '图书馆' },
-  { x: 222, y: 112, w: 98, h: 38, label: '考场' },
-] as const;
-
 /**
  * CampusMap is the study line's home: Haichuan University seen from above. Each place on the map is
  * a section of the line (applying at the gate, the first month in the residence, classes, academic
@@ -673,47 +664,7 @@ export function CampusMap(props: LineHomeProps & { onExplore: () => void; onCsca
   return (
     <ScrollView contentContainerStyle={styles.scroll}>
       <Text style={[styles.company, { color: line.edge }]}>{LINE_COPY.campus[locale]}</Text>
-      <View style={[styles.street, { backgroundColor: line.soft }]}>
-        <Svg width="100%" height={170} viewBox="0 0 340 170" accessibilityLabel={LINE_COPY.campus[locale]}>
-          <Path d="M80 150 V100 H175 V82 M175 100 H271 V112 M70 78 V100 M278 82 V100" stroke="#fff" strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <Circle cx={180} cy={124} r={16} fill="#BFD9C2" />
-          <Circle cx={24} cy={150} r={10} fill="#BFD9C2" />
-          <Circle cx={318} cy={150} r={10} fill="#BFD9C2" />
-          {CAMPUS_SPOTS.map((p, i) => {
-            const on = i === place;
-            const built = line.sections[i]?.stops.some((st) => st.unit);
-            return (
-              <G key={p.label} opacity={built || on || i >= line.sections.length ? 1 : 0.6} onPress={() => (i < line.sections.length ? setPlace(i) : props.onCsca())}>
-                <Rect x={p.x + 4} y={p.y + 4} width={p.w} height={p.h} rx={6} fill={line.edge} opacity={0.18} />
-                <Rect x={p.x} y={p.y} width={p.w} height={p.h} rx={6} fill={on ? line.color : '#fff'} stroke={line.color} strokeWidth={1.5} />
-                <Rect x={p.x} y={p.y} width={p.w} height={6} rx={3} fill={on ? line.edge : line.color} opacity={on ? 1 : 0.5} />
-                <SvgText x={p.x + p.w / 2} y={p.y + p.h / 2 + 7} fontSize={14} fontWeight="900" fill={on ? '#fff' : line.edge} textAnchor="middle" fontFamily={FONT.hanzi}>
-                  {p.label}
-                </SvgText>
-              </G>
-            );
-          })}
-        </Svg>
-      </View>
-      <View style={styles.campusTabs}>
-        {line.sections.map((s, i) => {
-          const on = i === place;
-          return (
-            <Pressable
-              key={s.id}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: on }}
-              accessibilityLabel={s.name[locale]}
-              onPress={() => setPlace(i)}
-              style={[styles.campusTab, on && { borderColor: line.color, backgroundColor: line.soft }]}
-            >
-              <Text numberOfLines={1} style={[styles.tabText, on && { color: line.edge }]}>
-                {s.name[locale]}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      <StationStrip line={line} completed={completed} locale={locale} selected={place} onSelect={setPlace} />
       <EarlyNote line={line} completed={completed} locale={locale} />
       <Text style={styles.sectionLabel}>
         {LINE_COPY.story[locale]} · {section.name[locale]}
@@ -722,6 +673,52 @@ export function CampusMap(props: LineHomeProps & { onExplore: () => void; onCsca
       <CscaLink locale={locale} onPress={props.onCsca} />
       <ExploreLink line={line} locale={locale} onPress={props.onExplore} />
     </ScrollView>
+  );
+}
+
+/**
+ * StationStrip is the study line's home navigator: the line's stations on one track, each with its
+ * progress. Tapping a station shows its units below, so one control does what a map and tabs did.
+ */
+function StationStrip(props: { line: Line; completed: readonly string[]; locale: Locale; selected: number; onSelect: (i: number) => void }) {
+  const { line, completed, locale } = props;
+  return (
+    <View style={styles.strip} accessibilityRole="tablist">
+      <View style={[styles.stripTrack, { backgroundColor: line.color }]} />
+      {line.sections.map((s, i) => {
+        const on = i === props.selected;
+        const built = s.stops.filter((st) => st.unit);
+        const done = built.filter((st) => st.unit && unitDone(st.unit, completed)).length;
+        const finished = built.length > 0 && done === built.length;
+        return (
+          <Pressable
+            key={s.id}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: on }}
+            accessibilityLabel={s.name[locale]}
+            onPress={() => props.onSelect(i)}
+            style={({ pressed }) => [styles.station, pressed && styles.pressed]}
+          >
+            <View
+              style={[
+                styles.stationDot,
+                { borderColor: line.color },
+                (on || finished) && { backgroundColor: line.color },
+                on && styles.stationDotOn,
+              ]}
+            >
+              <Text style={[styles.stationNo, { color: on || finished ? '#fff' : line.edge }]}>{finished && !on ? '✓' : i + 1}</Text>
+            </View>
+            <Text numberOfLines={2} style={[styles.stationName, on && { color: line.edge }]}>
+              {s.name[locale]}
+            </Text>
+            <Text style={styles.stationCount}>
+              {done}/{built.length}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
   );
 }
 
@@ -948,7 +945,14 @@ const styles = StyleSheet.create({
   window: { width: 12, height: 16, borderRadius: 2, backgroundColor: UI.locked },
   lobby: { height: 18, alignItems: 'center', justifyContent: 'flex-end', borderBottomLeftRadius: 6, borderBottomRightRadius: 6 },
   door: { width: 26, height: 12, backgroundColor: '#FFE7A3', borderTopLeftRadius: 4, borderTopRightRadius: 4 },
-  campusTabs: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  strip: { flexDirection: 'row', paddingTop: 6 },
+  stripTrack: { position: 'absolute', left: '12.5%', right: '12.5%', top: 24, height: 6, borderRadius: 3 },
+  station: { flex: 1, alignItems: 'center', gap: 4 },
+  stationDot: { width: 34, height: 34, borderRadius: 17, borderWidth: 4, backgroundColor: UI.surface, alignItems: 'center', justifyContent: 'center' },
+  stationDotOn: { width: 40, height: 40, borderRadius: 20, marginVertical: -3, borderColor: '#fff', shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
+  stationNo: { fontSize: 14, fontWeight: '900' },
+  stationName: { fontSize: 12.5, fontWeight: '800', color: UI.muted, textAlign: 'center' },
+  stationCount: { fontSize: 11.5, fontWeight: '700', color: UI.muted },
   subjects: { flexDirection: 'row', gap: 8 },
   subject: { flex: 1, alignItems: 'center', gap: 2, borderWidth: 1.5, borderRadius: 14, paddingVertical: 10, backgroundColor: UI.surface },
   subjectGlyph: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
@@ -957,7 +961,6 @@ const styles = StyleSheet.create({
   examNote: { fontSize: 12.5, color: UI.muted, lineHeight: 17 },
   examSoon: { alignItems: 'center', gap: 6, borderWidth: 1.5, borderStyle: 'dashed', borderRadius: 16, padding: 24 },
   examSoonGlyph: { fontSize: 44, fontWeight: '900', fontFamily: FONT.hanzi },
-  campusTab: { borderWidth: 1.5, borderColor: UI.line, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 12, backgroundColor: UI.surface },
   sectionLabel: { fontSize: 13, fontWeight: '900', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 4 },
   packGrid: { flexDirection: 'row', gap: 6 },
   pack: { flex: 1, borderWidth: 1.5, borderColor: UI.line, borderRadius: 12, paddingVertical: 8, paddingHorizontal: 6, gap: 4, backgroundColor: UI.surface },

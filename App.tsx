@@ -8,13 +8,14 @@ import type { Lesson } from './src/content/types';
 import { accounts, AccountStatus, useAccount } from './src/account/account';
 import { AudioHelpSheet, VolumeHint } from './src/components/AudioHelpSheet';
 import { ReviewSwitch } from './src/components/ReviewSwitch';
-import { Tab, TabBar } from './src/components/TabBar';
+import { isReviewTab, Tab, TabBar } from './src/components/TabBar';
 import type { ExamPaper } from './src/exam/types';
 import { AccountScreen } from './src/screens/AccountScreen';
 import { CelebrationScreen, playMomentSound } from './src/screens/CelebrationScreen';
 import { ExamScreen } from './src/screens/ExamScreen';
 import { ExamsScreen } from './src/screens/ExamsScreen';
 import { ExploreScreen, ExploreSection } from './src/screens/ExploreScreen';
+import { VideosScreen } from './src/screens/VideosScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
 import { FirstRun, type LevelSlot } from './src/screens/onboarding/FirstRun';
 import { PathScreen } from './src/screens/PathScreen';
@@ -322,7 +323,7 @@ function Main() {
               }
             />
           )}
-          {(tab === Tab.Words || tab === Tab.Mistakes) && (
+          {isReviewTab(tab) && (
             <ReviewSwitch
               tab={tab}
               locale={progress.locale}
@@ -342,6 +343,7 @@ function Main() {
               onConfirm={(words) => setRoute({ screen: 'srs', items: buildConfirm(progress.deck, words), attempt: Date.now() })}
             />
           )}
+          {tab === Tab.Videos && <VideosScreen locale={progress.locale} />}
           {tab === Tab.Mistakes && (
             <MistakesScreen
               mistakes={progress.mistakes}

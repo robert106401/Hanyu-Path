@@ -9,33 +9,37 @@ import { COLORS, UI, FROSTED } from '../theme';
 import { Text } from './Text';
 
 /** Tab lists the home screen's sections reachable from the bottom bar. */
-export const Tab = { Learn: 'learn', Words: 'words', Mistakes: 'mistakes', Exams: 'exams', Explore: 'explore', Me: 'me' } as const;
+export const Tab = { Learn: 'learn', Words: 'words', Videos: 'videos', Mistakes: 'mistakes', Exams: 'exams', Explore: 'explore', Me: 'me' } as const;
 export type Tab = (typeof Tab)[keyof typeof Tab];
 
 /** REVIEW_LABEL names the one bottom-bar button that holds both word review and the mistake book. */
 const REVIEW_LABEL: Record<Locale, string> = { en: 'Review', id: 'Ulang' };
 
-/** EXPLORE_LABEL names the tab for partner courses and, later, the video channel. */
+/** EXPLORE_LABEL names the tab for partner courses and Express Line programmes. */
 export const EXPLORE_LABEL: Record<Locale, string> = { en: 'Explore', id: 'Jelajah' };
 
 /** BarItem is one bottom-bar button; Review stands for the words and mistakes tabs together. */
 const BarItem = { Learn: Tab.Learn, Review: 'review', Exams: Tab.Exams, Explore: Tab.Explore, Me: Tab.Me } as const;
 type BarItem = (typeof BarItem)[keyof typeof BarItem];
 
-/** isReviewTab reports whether a tab lives under the Review button (word review or the mistake book). */
-export const isReviewTab = (tab: Tab): boolean => tab === Tab.Words || tab === Tab.Mistakes;
+/** ReviewTab is one of the three pages under the Review button: words, videos and the mistake book. */
+export type ReviewTab = typeof Tab.Words | typeof Tab.Videos | typeof Tab.Mistakes;
+
+/** isReviewTab reports whether a tab lives under the Review button (words, videos or the mistake book). */
+export const isReviewTab = (tab: Tab): tab is ReviewTab => tab === Tab.Words || tab === Tab.Videos || tab === Tab.Mistakes;
 
 const label = (locale: Locale, tab: Tab): string => {
   if (tab === Tab.Me) return at(locale, 'tabMe');
   if (tab === Tab.Exams) return et(locale, 'tabExams');
   if (tab === Tab.Explore) return EXPLORE_LABEL[locale];
-  const keys: Record<Exclude<Tab, 'me' | 'exams' | 'explore'>, StringKey> = { learn: 'tabLearn', words: 'tabWords', mistakes: 'mistakeBook' };
+  if (tab === Tab.Videos) return REVIEW_LABEL[locale];
+  const keys: Record<Exclude<Tab, 'me' | 'exams' | 'explore' | 'videos'>, StringKey> = { learn: 'tabLearn', words: 'tabWords', mistakes: 'mistakeBook' };
   return t(locale, keys[tab]);
 };
 
 /**
  * TabBar is the bottom navigation between learning, review (words and the mistake book), mock exams, Explore
- * (partner courses now, the video channel later) and the learner's account; badges show pending reviews. The Me tab only appears when accounts are switched on.
+ * (partner courses and Express Line) and the learner's account; badges show pending reviews. The Me tab only appears when accounts are switched on.
  */
 export function TabBar(props: {
   tab: Tab;
@@ -45,14 +49,10 @@ export function TabBar(props: {
   showMe: boolean;
   onChange: (tab: Tab) => void;
 }) {
-  // Word review and the mistake book share one Review button, so five buttons is the most the bar holds;
-  // the future video channel goes inside Explore rather than adding a sixth.
+  // Word review, videos and the mistake book share one Review button, so the bar holds five buttons.
   const counts: Record<BarItem, number> = { learn: 0, review: props.due + props.mistakes, exams: 0, explore: 0, me: 0 };
   const items = Object.values(BarItem).filter((item) => item !== BarItem.Me || props.showMe);
-  const itemOf = (tab: Tab): BarItem => {
-    if (tab === Tab.Words || tab === Tab.Mistakes) return BarItem.Review;
-    return tab;
-  };
+  const itemOf = (tab: Tab): BarItem => (isReviewTab(tab) ? BarItem.Review : tab);
   const tabOf = (item: BarItem): Tab => (item === BarItem.Review ? (props.due > 0 || props.mistakes === 0 ? Tab.Words : Tab.Mistakes) : item);
   return (
     <View style={styles.bar}>

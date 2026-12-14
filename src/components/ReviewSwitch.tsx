@@ -3,18 +3,20 @@ import type { Locale } from '../content/types';
 import { t } from '../i18n';
 import { UI } from '../theme';
 import { Text } from './Text';
-import { Tab } from './TabBar';
+import { Tab, type ReviewTab } from './TabBar';
 
-/** ReviewTab is one of the two pages under the Review button. */
-type ReviewTab = typeof Tab.Words | typeof Tab.Mistakes;
+/** VIDEOS_LABEL names the videos page on the switch. */
+const VIDEOS_LABEL: Record<Locale, string> = { en: 'Videos', id: 'Video' };
+
 
 /**
- * ReviewSwitch sits at the top of the Review button's page and flips between word review and the
- * mistake book, each with its own count, so the two share one place in the bottom bar.
+ * ReviewSwitch sits at the top of the Review button's page and flips between word review, videos and
+ * the mistake book, with counts where something is waiting, so the three share one place in the bottom bar.
  */
 export function ReviewSwitch(props: { tab: ReviewTab; locale: Locale; due: number; mistakes: number; onChange: (tab: ReviewTab) => void }) {
   const items: { tab: ReviewTab; label: string; count: number }[] = [
     { tab: Tab.Words, label: t(props.locale, 'tabWords'), count: props.due },
+    { tab: Tab.Videos, label: VIDEOS_LABEL[props.locale], count: 0 },
     { tab: Tab.Mistakes, label: t(props.locale, 'mistakeBook'), count: props.mistakes },
   ];
   return (

@@ -5,7 +5,7 @@ export const VideoSeries = { LinaDiary: 'linaDiary', Basics: 'basics' } as const
 export type VideoSeries = (typeof VideoSeries)[keyof typeof VideoSeries];
 
 /**
- * VideoItem is one video on Explore's Videos shelf. A video recorded once per interface language
+ * VideoItem is one video on the Review tab's Videos page. A video recorded once per interface language
  * gives a source per locale, so learners hear it explained in English or Indonesian; a Chinese
  * drama gives the same source for both. Files are served from the site's own video/ folder, with
  * no third-party player, so the page loads where Google and YouTube are blocked.
