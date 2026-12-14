@@ -3,6 +3,7 @@ import { HSK1_ALL_WORDS } from './vocab/hsk1-all';
 import { HSK3_ALL_WORDS } from './vocab/hsk3-all';
 import { HSK4_ALL_WORDS } from './vocab/hsk4-all';
 import { HSK5_ALL_WORDS } from './vocab/hsk5-all';
+import { HSK6_ALL_WORDS } from './vocab/hsk6-all';
 import { TRACK_WORDS } from './vocab/tracks';
 import { LIFE_WORDS } from './vocab/life';
 import { WORK_WORDS } from './vocab/work';
@@ -93,6 +94,7 @@ export const WORDS = {
   ...HSK3_ALL_WORDS,
   ...HSK4_ALL_WORDS,
   ...HSK5_ALL_WORDS,
+  ...HSK6_ALL_WORDS,
   ...TRACK_WORDS,
   ...LIFE_WORDS,
   ...WORK_WORDS,
