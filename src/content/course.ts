@@ -245,6 +245,10 @@ export const COURSE: readonly Unit[] = [
   HSK5_UNIT39,
   HSK5_UNIT40,
   // HSK 6 units go below, in unit order.
+  HSK6_UNIT1,
+  HSK6_UNIT2,
+  HSK6_UNIT3,
+  HSK6_UNIT4,
   HSK6_UNIT12,
   HSK6_UNIT13,
   HSK6_UNIT14,
@@ -256,10 +260,6 @@ export const COURSE: readonly Unit[] = [
   HSK6_UNIT20,
   HSK6_UNIT21,
   HSK6_UNIT22,
-  HSK6_UNIT1,
-  HSK6_UNIT2,
-  HSK6_UNIT3,
-  HSK6_UNIT4,
 ];
 
 /**
