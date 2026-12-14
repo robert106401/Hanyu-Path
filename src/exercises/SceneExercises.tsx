@@ -261,7 +261,7 @@ function Tag(props: { tag: MaterialTag }) {
   );
 }
 
-/** VoiceMessage draws a chat voice note: the speaker, a play button and a waveform; its words appear once answered. */
+/** VoiceMessage draws a chat voice note, left-aligned as in a messaging app: a play button and a waveform; its words appear once answered. */
 export function VoiceMessage(props: { speaker: Character; audio: Sentence; locale: Locale; reveal: boolean }) {
   const compact = useCompact();
   const text = sentenceText(props.audio);
@@ -269,7 +269,6 @@ export function VoiceMessage(props: { speaker: Character; audio: Sentence; local
   return (
     <View style={styles.voice}>
       <View style={styles.theirsRow}>
-        <Avatar who={props.speaker} size={compact ? 44 : 52} />
         <View style={[styles.bubble, styles.theirs, styles.voiceBubble]}>
           <SpeakButton text={text} size={compact ? 46 : 52} />
           <View style={styles.wave}>

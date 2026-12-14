@@ -9,7 +9,7 @@ import { COLORS, UI, FONT } from '../theme';
 
 /** Choice is one tappable answer: a main line plus an optional small line (pinyin or translation). */
 /**
- * Choice is one answer card. sub sits under the main text from the start (pinyin, say); meaning is a
+ * Choice is one answer card. sub is pinyin, set above the main text as in the prompts; meaning is a
  * translation shown only once the answer is graded, so it teaches without giving the answer away.
  */
 export type Choice = { key: string; main: string; sub?: string; meaning?: string; picture?: ReactNode };
@@ -89,7 +89,7 @@ export function ChoiceExercise(props: Props) {
                 )}
                 {hanzi && c.picture}
                 <View style={styles.flexShrink}>
-                  {hanzi && c.sub && <Text style={[styles.sub, styles.center]}>{c.sub}</Text>}
+                  {c.sub && <Text style={[styles.sub, hanzi && styles.center]}>{c.sub}</Text>}
                   <Text
                     style={[
                       hanzi ? styles.hanzi : styles.main,
@@ -100,7 +100,6 @@ export function ChoiceExercise(props: Props) {
                   >
                     {c.main}
                   </Text>
-                  {!hanzi && c.sub && <Text style={styles.sub}>{c.sub}</Text>}
                   {!hanzi && props.graded && c.meaning && <Text style={styles.sub}>{c.meaning}</Text>}
                 </View>
               </View>
