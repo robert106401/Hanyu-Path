@@ -7,7 +7,10 @@ import { LIFE_GO_AIRPORT } from './tracks/life-go-airport';
 import { LIFE_STAY_HOTEL } from './tracks/life-stay-hotel';
 import { LIFE_CARE_PHARMACY } from './tracks/life-care-pharmacy';
 import { LIFE_FRIENDS_ADD } from './tracks/life-friends-add';
+import { LIFE_SHOP_STORE } from './tracks/life-shop-store';
 import { LIFE_SHOP_SCAN } from './tracks/life-shop-scan';
+import { LIFE_SHOP_RETURN } from './tracks/life-shop-return';
+import { LIFE_SHOP_PARCEL } from './tracks/life-shop-parcel';
 import { LIFE_EAT_HALAL } from './tracks/life-eat-halal';
 import { LIFE_EAT_TEA } from './tracks/life-eat-tea';
 import { LIFE_EAT_DELIVERY } from './tracks/life-eat-delivery';
@@ -137,10 +140,10 @@ export const LIFE: Line = {
       name: { en: 'Shop', id: 'Belanja' },
       icon: '🛒',
       stops: [
-        stop('life-shop-store', 'At the convenience store', 'Di minimarket', 1),
+        stop(LIFE_SHOP_STORE.id, LIFE_SHOP_STORE.title.en, LIFE_SHOP_STORE.title.id, 1, LIFE_SHOP_STORE),
         stop(LIFE_SHOP_SCAN.id, LIFE_SHOP_SCAN.title.en, LIFE_SHOP_SCAN.title.id, 4, LIFE_SHOP_SCAN),
-        stop('life-shop-return', 'Return something', 'Mengembalikan barang', 3),
-        stop('life-shop-parcel', 'Send a parcel', 'Mengirim paket', 4),
+        stop(LIFE_SHOP_RETURN.id, LIFE_SHOP_RETURN.title.en, LIFE_SHOP_RETURN.title.id, 3, LIFE_SHOP_RETURN),
+        stop(LIFE_SHOP_PARCEL.id, LIFE_SHOP_PARCEL.title.en, LIFE_SHOP_PARCEL.title.id, 4, LIFE_SHOP_PARCEL),
       ],
     },
     {
