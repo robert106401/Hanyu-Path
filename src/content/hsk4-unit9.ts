@@ -14,7 +14,7 @@ const HSK4_U9_TEXT: Passage = {
     { sentence: say(['比赛', '一', '场', '比', '一', '场', '难', '，', '对', '手', '的', '速度', '也', '越', '来', '越', '快', '。'], 'Each match was harder than the last, and our opponents got faster and faster.', 'Setiap pertandingan makin sulit, dan lawan kami makin cepat.') },
     { sentence: say(['第', '三', '场', '比赛', '，', '我们', '一', '开始', '打', '得', '不', '好', '，', '大家', '都', '很', '着急', '。'], 'In the third match we started badly and everyone was worried.', 'Di pertandingan ketiga kami awalnya bermain buruk, semua cemas.') },
     { sentence: say(['队长', '说', '，', '别', '怕', '，', '我们', '一定', '能', '打败', '她们', '。'], 'The captain said, don\'t be afraid, we can definitely beat them.', 'Kapten bilang, jangan takut, kita pasti bisa mengalahkan mereka.') },
-    { sentence: say(['最后', '我们', '赢', '了', '，', '还', '得', '了', '第', '三', '名', '，', '每', '个', '队员', '都', '得到', '了', '奖金', '。'], 'In the end we won and came third, and every player got prize money.', 'Akhirnya kami menang dan meraih juara ketiga, setiap pemain mendapat hadiah uang.') },
+    { sentence: say(['最后', '我们', '赢', '了', '，', '还', '得_get', '了', '第', '三', '名', '，', '每', '个', '队员', '都', '得到', '了', '奖金', '。'], 'In the end we won and came third, and every player got prize money.', 'Akhirnya kami menang dan meraih juara ketiga, setiap pemain mendapat hadiah uang.') },
     { sentence: say(['我', '的', '同学', '都', '说', '我们', '太', '棒', '了', '！'], 'My classmates all said we were brilliant!', 'Teman-temanku bilang kami hebat sekali!') },
   ],
 };
@@ -580,10 +580,10 @@ export const HSK4_UNIT9: Unit = {
           question: {
             prompt: say(['比赛', '的', '结果', '是', '什么', '？'], 'What was the result?', 'Apa hasil pertandingannya?'),
             options: [
-              say(['她们', '得', '了', '第', '一', '名'], 'They came first', 'Mereka juara pertama'),
+              say(['她们', '得_get', '了', '第', '一', '名'], 'They came first', 'Mereka juara pertama'),
               say(['她们', '都', '输', '了'], 'They lost every match', 'Mereka kalah semua'),
-              say(['她们', '得', '了', '第', '二', '名'], 'They came second', 'Mereka juara kedua'),
-              say(['她们', '得', '了', '第', '三', '名'], 'They came third', 'Mereka juara ketiga'),
+              say(['她们', '得_get', '了', '第', '二', '名'], 'They came second', 'Mereka juara kedua'),
+              say(['她们', '得_get', '了', '第', '三', '名'], 'They came third', 'Mereka juara ketiga'),
             ],
             answer: 3,
           },
@@ -626,7 +626,7 @@ export const HSK4_UNIT9: Unit = {
             say(['一', '开始', '她', '力气', '不', '大', '，', '也', '不', '敢', '接', '球', '。'], 'At first she wasn\'t strong and didn\'t dare take the ball.', 'Awalnya tenaganya kecil dan dia tidak berani menerima bola.'),
             say(['教练', '让', '她', '每', '天', '去', '健身房', '练习', '。'], 'The coach had her train in the gym every day.', 'Pelatih menyuruhnya berlatih di gym setiap hari.'),
             say(['比赛', '一', '场', '比', '一', '场', '难', '。'], 'Each match was harder than the last.', 'Setiap pertandingan makin sulit.'),
-            say(['最后', '她们', '得', '了', '第', '三', '名', '。'], 'In the end they came third.', 'Akhirnya mereka juara ketiga.'),
+            say(['最后', '她们', '得_get', '了', '第', '三', '名', '。'], 'In the end they came third.', 'Akhirnya mereka juara ketiga.'),
           ],
           removed: [1,3],
           extra: [

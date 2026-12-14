@@ -12,7 +12,7 @@ const HSK4_U10_TEXT: Passage = {
     { sentence: say(['房子', '有', '三', '个', '房间', '，', '还', '有', '一', '个', '客厅', '和', '一', '个', '小', '厨房', '。'], 'The flat has three bedrooms, plus a living room and a small kitchen.', 'Apartemennya punya tiga kamar, ruang tamu, dan dapur kecil.') },
     { sentence: say(['客厅', '的', '窗户', '很', '大', '，', '冬天', '的', '时候', '，', '房间', '里', '也', '够', '热', '的', '。'], 'The living room window is big, and even in winter the room is really quite warm.', 'Jendela ruang tamu besar, di musim dingin pun ruangannya cukup hangat.') },
     { sentence: say(['搬家', '那', '天', '，', '房东', '把', '钥匙', '给', '了', '我们', '，', '还', '帮', '我们', '把', '家具', '推', '进', '了', '房间', '。'], 'On moving day the landlord gave us the keys and helped push the furniture into the rooms.', 'Pada hari pindahan, pemilik memberi kami kunci dan membantu mendorong perabot ke dalam kamar.') },
-    { sentence: say(['东西', '放', '进去', '以后', '，', '房间', '里', '乱', '得', '不', '得', '了', '。'], 'Once everything was in, the flat was a terrible mess.', 'Setelah barang masuk, ruangan berantakan sekali.') },
+    { sentence: say(['东西', '放', '进去', '以后', '，', '房间', '里', '乱', '极', '了', '。'], 'Once everything was in, the flat was a terrible mess.', 'Setelah barang masuk, ruangan berantakan sekali.') },
     { sentence: say(['我们', '花', '了', '一', '个', '下午', '收拾', '房子', '，', '有', '人', '擦', '窗户', '，', '有', '人', '扔', '垃圾', '。'], 'We spent an afternoon tidying up; some cleaned windows, some took out the rubbish.', 'Kami menghabiskan satu sore membereskan rumah; ada yang mengelap jendela, ada yang membuang sampah.') },
     { sentence: say(['我', '把', '自己', '的', '房间', '整理', '了', '整理', '，', '把', '书', '放', '在', '了', '桌子', '上', '。'], 'I tidied up my room and put my books on the desk.', 'Aku merapikan kamarku dan menaruh buku-buku di meja.') },
     { sentence: say(['晚上', '，', '看', '着', '干净', '的', '新', '家', '，', '我们', '都', '觉得', '非常', '开心', '。'], 'In the evening, looking at our clean new home, we all felt very happy.', 'Malam harinya, melihat rumah baru yang bersih, kami semua merasa bahagia.') },
@@ -645,7 +645,7 @@ export const HSK4_UNIT10: Unit = {
           items: [
             say(['房东', '把', '钥匙', '给', '了', '她们', '。'], 'The landlord gave them the keys.', 'Pemilik memberi mereka kunci.'),
             say(['大家', '把', '家具', '推', '进', '了', '房间', '。'], 'Everyone pushed the furniture into the rooms.', 'Semua mendorong perabot ke kamar.'),
-            say(['房间', '里', '乱', '得', '不', '得', '了', '。'], 'The flat was a terrible mess.', 'Ruangan berantakan sekali.'),
+            say(['房间', '里', '乱', '极', '了', '。'], 'The flat was a terrible mess.', 'Ruangan berantakan sekali.'),
             say(['她们', '花', '了', '一', '个', '下午', '收拾', '房子', '。'], 'They spent an afternoon tidying up.', 'Mereka menghabiskan satu sore membereskan rumah.'),
             say(['晚上', '，', '新', '家', '干净', '了', '。'], 'By evening the new home was clean.', 'Malam harinya rumah baru sudah bersih.'),
           ],
