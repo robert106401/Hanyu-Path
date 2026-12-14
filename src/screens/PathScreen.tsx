@@ -140,6 +140,8 @@ type Props = {
   onLocale: (locale: Locale) => void;
   onLine: (line: LineId) => void;
   onStart: (lesson: Lesson) => void;
+  /** onExplore opens the Explore tab, where the study line's courses and partner help live. */
+  onExplore: () => void;
   /** onJumpTest starts a jump test to the start of a stage, once the learner has read what it involves. */
   onJumpTest: (stage: number) => void;
 };
@@ -221,7 +223,7 @@ export function PathScreen(props: Props) {
 
       {line === LineId.Life && <LifeTown line={LIFE} completed={passed} locale={locale} onStart={props.onStart} />}
       {line === LineId.Work && <WorkTower line={WORK} completed={passed} locale={locale} onStart={props.onStart} />}
-      {line === LineId.Study && <CampusMap line={STUDY} completed={passed} locale={locale} onStart={props.onStart} />}
+      {line === LineId.Study && <CampusMap line={STUDY} completed={passed} locale={locale} onStart={props.onStart} onExplore={props.onExplore} />}
       {line === LineId.Hsk && (
       <>
       <LevelTabs

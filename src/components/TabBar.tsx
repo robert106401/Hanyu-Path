@@ -9,14 +9,17 @@ import { COLORS, UI, FROSTED } from '../theme';
 import { Text } from './Text';
 
 /** Tab lists the home screen's sections reachable from the bottom bar. */
-export const Tab = { Learn: 'learn', Words: 'words', Mistakes: 'mistakes', Exams: 'exams', Me: 'me' } as const;
+export const Tab = { Learn: 'learn', Words: 'words', Mistakes: 'mistakes', Exams: 'exams', Explore: 'explore', Me: 'me' } as const;
 export type Tab = (typeof Tab)[keyof typeof Tab];
 
 /** REVIEW_LABEL names the one bottom-bar button that holds both word review and the mistake book. */
 const REVIEW_LABEL: Record<Locale, string> = { en: 'Review', id: 'Ulang' };
 
+/** EXPLORE_LABEL names the tab for partner courses and, later, the video channel. */
+export const EXPLORE_LABEL: Record<Locale, string> = { en: 'Explore', id: 'Jelajah' };
+
 /** BarItem is one bottom-bar button; Review stands for the words and mistakes tabs together. */
-const BarItem = { Learn: Tab.Learn, Review: 'review', Exams: Tab.Exams, Me: Tab.Me } as const;
+const BarItem = { Learn: Tab.Learn, Review: 'review', Exams: Tab.Exams, Explore: Tab.Explore, Me: Tab.Me } as const;
 type BarItem = (typeof BarItem)[keyof typeof BarItem];
 
 /** isReviewTab reports whether a tab lives under the Review button (word review or the mistake book). */
@@ -25,13 +28,14 @@ export const isReviewTab = (tab: Tab): boolean => tab === Tab.Words || tab === T
 const label = (locale: Locale, tab: Tab): string => {
   if (tab === Tab.Me) return at(locale, 'tabMe');
   if (tab === Tab.Exams) return et(locale, 'tabExams');
-  const keys: Record<Exclude<Tab, 'me' | 'exams'>, StringKey> = { learn: 'tabLearn', words: 'tabWords', mistakes: 'mistakeBook' };
+  if (tab === Tab.Explore) return EXPLORE_LABEL[locale];
+  const keys: Record<Exclude<Tab, 'me' | 'exams' | 'explore'>, StringKey> = { learn: 'tabLearn', words: 'tabWords', mistakes: 'mistakeBook' };
   return t(locale, keys[tab]);
 };
 
 /**
- * TabBar is the bottom navigation between learning, review (words and the mistake book), mock exams and the
- * learner's account; badges show pending reviews. The Me tab only appears when accounts are switched on.
+ * TabBar is the bottom navigation between learning, review (words and the mistake book), mock exams, Explore
+ * (partner courses now, the video channel later) and the learner's account; badges show pending reviews. The Me tab only appears when accounts are switched on.
  */
 export function TabBar(props: {
   tab: Tab;
@@ -41,8 +45,9 @@ export function TabBar(props: {
   showMe: boolean;
   onChange: (tab: Tab) => void;
 }) {
-  // Word review and the mistake book share one Review button, which leaves room for a future video tab.
-  const counts: Record<BarItem, number> = { learn: 0, review: props.due + props.mistakes, exams: 0, me: 0 };
+  // Word review and the mistake book share one Review button, so five buttons is the most the bar holds;
+  // the future video channel goes inside Explore rather than adding a sixth.
+  const counts: Record<BarItem, number> = { learn: 0, review: props.due + props.mistakes, exams: 0, explore: 0, me: 0 };
   const items = Object.values(BarItem).filter((item) => item !== BarItem.Me || props.showMe);
   const itemOf = (tab: Tab): BarItem => {
     if (tab === Tab.Words || tab === Tab.Mistakes) return BarItem.Review;
@@ -122,6 +127,14 @@ function TabIcon(props: { tab: Tab; on: boolean }) {
           <Path d="M19 3v5h5z" fill={accent} />
           <Path d="M9 13h7M9 17h5M9 21h8" stroke="#fff" strokeWidth={2} strokeLinecap="round" />
           <Path d="M17.5 16.5l2 2 3.5-4" stroke={accent} strokeWidth={2.4} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        </Svg>
+      );
+    case Tab.Explore:
+      return (
+        <Svg width={30} height={30} viewBox="0 0 30 30">
+          <Path d="M15 3a12 12 0 1 1 0 24a12 12 0 1 1 0-24z" fill={main} />
+          <Path d="M20.5 9.5l-3.2 7.8l-7.8 3.2l3.2-7.8z" fill={accent} />
+          <Path d="M15 13.6a1.4 1.4 0 1 1 0 2.8a1.4 1.4 0 1 1 0-2.8z" fill="#fff" />
         </Svg>
       );
     case Tab.Me:
