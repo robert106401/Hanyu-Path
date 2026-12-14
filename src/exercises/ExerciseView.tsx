@@ -225,6 +225,7 @@ export function ExerciseView(props: Props) {
       return (
         <OverhearExercise
           locale={locale}
+          setting={ex.setting}
           graded={props.graded}
           onGraded={props.onGraded}
           speaker={ex.speaker}

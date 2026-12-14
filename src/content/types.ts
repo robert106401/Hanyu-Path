@@ -50,6 +50,10 @@ export const Character = {
   Manager: 'manager',
   /** Colleague is Dewi's Chinese colleague on the work line. */
   Colleague: 'colleague',
+  /** Staff is a front-line worker on the life line: station staff, a hotel receptionist, a pharmacist, a cashier. */
+  Staff: 'staff',
+  /** Friend is a Chinese friend the learner makes on the life line. */
+  Friend: 'friend',
 } as const;
 export type Character = (typeof Character)[keyof typeof Character];
 
@@ -150,7 +154,15 @@ export const MaterialTag = { Halal: 'halal', Pork: 'pork' } as const;
 export type MaterialTag = (typeof MaterialTag)[keyof typeof MaterialTag];
 
 /** MaterialKind decides how a piece of material is drawn. */
-export const MaterialKind = { Menu: 'menu', Directory: 'directory' } as const;
+export const MaterialKind = {
+  Menu: 'menu',
+  /** Directory is a dark wayfinding sign: a building directory or a metro station sign. */
+  Directory: 'directory',
+  /** Notice is a printed paper notice or label, such as a hotel info card or a medicine box. */
+  Notice: 'notice',
+  /** Screen is a phone screen, such as a chat profile or a payment page. */
+  Screen: 'screen',
+} as const;
 export type MaterialKind = (typeof MaterialKind)[keyof typeof MaterialKind];
 
 /** Material is a drawn piece of real-life text, made up for the course (never copied from a real business). */
