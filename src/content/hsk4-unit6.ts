@@ -1,6 +1,38 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U6_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U6_TEXT: Passage = {
+  title: { en: 'Snack street', id: 'Jalan jajanan' },
+  lines: [
+    { sentence: say(['来', '北京', '以后', '，', '我', '最', '喜欢', '的', '事', '是', '找', '美食', '。'], 'Since coming to Beijing, my favourite thing has been hunting for good food.', 'Sejak datang ke Beijing, hal yang paling kusukai adalah mencari makanan enak.') },
+    { sentence: say(['上', '个', '周末', '，', '李明', '带', '我', '去', '了', '一', '条', '有名', '的', '小吃', '街', '。'], 'Last weekend Li Ming took me to a famous snack street.', 'Akhir pekan lalu Li Ming mengajakku ke jalan jajanan yang terkenal.') },
+    { sentence: say(['街', '上', '的', '小吃', '非常', '多', '，', '有的', '甜', '，', '有的', '咸', '，', '有的', '辣', '。'], 'There were lots of snacks on the street, some sweet, some salty, some spicy.', 'Jajanan di jalan itu banyak sekali, ada yang manis, asin, dan pedas.') },
+    { sentence: say(['我', '先', '吃', '了', '烤', '羊肉', '，', '又', '香', '又', '好吃', '。'], 'First I ate roast lamb, fragrant and delicious.', 'Pertama aku makan sate kambing panggang, harum dan enak.') },
+    { sentence: say(['然后', '我', '喝', '了', '一', '碗', '汤', '，', '汤', '里', '的', '油', '不', '多', '，', '味道', '很', '鲜', '。'], 'Then I had a bowl of soup; it wasn\'t oily and tasted fresh.', 'Lalu aku minum semangkuk sup; tidak banyak minyak dan rasanya gurih.') },
+    { sentence: say(['李明', '说', '北方', '人', '早上', '常常', '吃', '馒头', '，', '我', '也', '买', '了', '两', '个', '。'], 'Li Ming said northerners often eat steamed buns for breakfast, so I bought two too.', 'Li Ming bilang orang utara sering makan mantou di pagi hari, jadi aku juga membeli dua.') },
+    { sentence: say(['有', '一', '种', '黑色', '的', '小吃', '，', '看', '起来', '不', '怎么', '好看', '，', '但是', '很', '好吃', '。'], 'One black snack didn\'t look very nice, but it tasted great.', 'Ada jajanan berwarna hitam, kelihatannya kurang menarik, tapi enak sekali.') },
+    { sentence: say(['中国', '菜', '既', '好吃', '又', '便宜', '，', '我', '没有', '一', '天', '不', '想', '吃', '。'], 'Chinese food is both tasty and cheap; there isn\'t a day I don\'t want it.', 'Masakan Tiongkok enak dan murah, tidak ada hari aku tidak ingin memakannya.') },
+    { sentence: say(['可是', '我', '也', '很', '想', '家', '里', '的', '菜', '，', '特别', '是', '妈妈', '做', '的', '辣', '菜', '。'], 'But I also miss food from home, especially the spicy dishes my mum makes.', 'Tapi aku juga rindu masakan rumah, terutama masakan pedas buatan ibu.') },
+    { sentence: say(['下', '次', '我', '想', '在', '家', '做', '一', '道', '印度尼西亚', '菜', '，', '请', '李明', '来', '吃', '。'], 'Next time I want to cook an Indonesian dish at home and invite Li Ming to eat.', 'Lain kali aku ingin memasak masakan Indonesia di rumah dan mengundang Li Ming makan.') },
+  ],
+};
+
+/** HSK4_U6_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U6_TALK: Passage = {
+  title: { en: 'Tomato and egg soup', id: 'Sup tomat dan telur' },
+  lines: [
+    { speaker: Character.Rina, sentence: say(['李明', '，', '西红柿', '鸡蛋', '汤', '怎么', '做', '？'], 'Li Ming, how do you make tomato and egg soup?', 'Li Ming, bagaimana cara membuat sup tomat dan telur?') },
+    { speaker: Character.Li, sentence: say(['很', '简单', '。', '首先', '把', '西红柿', '放', '进', '热', '水', '里', '，', '等', '十', '分钟', '。'], 'It\'s easy. First put the tomatoes into hot water and wait ten minutes.', 'Gampang. Pertama masukkan tomat ke air panas, tunggu sepuluh menit.') },
+    { speaker: Character.Rina, sentence: say(['然后', '呢', '？'], 'Then what?', 'Lalu?') },
+    { speaker: Character.Li, sentence: say(['然后', '把', '鸡蛋', '放', '进去', '，', '再', '等', '两', '分钟', '。'], 'Then put the eggs in and wait two more minutes.', 'Lalu masukkan telurnya, tunggu dua menit lagi.') },
+    { speaker: Character.Rina, sentence: say(['要', '放', '多少', '盐', '？'], 'How much salt?', 'Garamnya berapa banyak?') },
+    { speaker: Character.Li, sentence: say(['一点儿', '就', '可以', '了', '，', '太', '咸', '了', '就', '不', '好吃', '了', '。'], 'Just a little. Too salty and it\'s not nice.', 'Sedikit saja cukup, terlalu asin jadi tidak enak.') },
+    { speaker: Character.Rina, sentence: say(['我', '能', '放', '一点儿', '糖', '吗', '？', '我', '喜欢', '甜', '一点儿', '的', '。'], 'Can I add a little sugar? I like it a bit sweeter.', 'Boleh kutambah sedikit gula? Aku suka yang agak manis.') },
+    { speaker: Character.Li, sentence: say(['当然', '可以', '，', '很', '多', '南方', '人', '都', '这样', '做', '。'], 'Of course. Lots of southerners do that.', 'Tentu boleh, banyak orang selatan melakukannya.') },
+  ],
+};
 
 /**
  * HSK4_UNIT6 teaches food, flavours, cooking and snacks.
@@ -351,6 +383,109 @@ export const HSK4_UNIT6: Unit = {
         { kind: K.Speak, sentence: say(['没有', '人', '不', '喜欢', '北京', '的', '小吃', '。'], "There is nobody who doesn't like Beijing's snacks.", 'Tidak ada orang yang tidak suka jajanan Beijing.') },
         { kind: K.Write, word: '果汁', char: '汁' },
         { kind: K.Match, words: ['果汁', '汽水', '茶叶', '食品', '酸奶'] },
+      ],
+    },
+    {
+      id: 'hsk4-u6-text',
+      title: { en: 'Reading & writing: tastes of Beijing', id: 'Membaca & menulis: rasa Beijing' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U6_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U6_TEXT,
+          question: {
+            prompt: say(['丽娜', '觉得', '烤', '羊肉', '怎么样', '？'], 'What did Rina think of the roast lamb?', 'Menurut Rina sate kambing panggang bagaimana?'),
+            options: [
+              say(['又', '香', '又', '好吃'], 'Fragrant and delicious', 'Harum dan enak'),
+              say(['太', '辣', '了'], 'Too spicy', 'Terlalu pedas'),
+              say(['有点儿', '咸'], 'A bit salty', 'Agak asin'),
+              say(['不', '怎么', '好吃'], 'Not very tasty', 'Kurang enak'),
+            ],
+            answer: 0,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U6_TEXT,
+          question: {
+            prompt: say(['那', '种', '黑色', '的', '小吃', '怎么样', '？'], 'What was the black snack like?', 'Jajanan hitam itu bagaimana?'),
+            options: [
+              say(['又', '好看', '又', '好吃'], 'Nice-looking and tasty', 'Menarik dan enak'),
+              say(['很', '贵'], 'Expensive', 'Mahal'),
+              say(['不', '怎么', '好看', '，', '但是', '很', '好吃'], 'Not very nice-looking, but tasty', 'Kurang menarik, tapi enak'),
+              say(['丽娜', '没有', '吃'], 'Rina didn\'t eat it', 'Rina tidak memakannya'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U6_TEXT,
+          question: {
+            prompt: say(['丽娜', '下', '次', '想', '做', '什么', '？'], 'What does Rina want to do next time?', 'Apa yang ingin dilakukan Rina lain kali?'),
+            options: [
+              say(['再', '去', '小吃', '街'], 'Go to the snack street again', 'Ke jalan jajanan lagi'),
+              say(['回', '家', '吃', '妈妈', '做', '的', '菜'], 'Go home for mum\'s cooking', 'Pulang makan masakan ibu'),
+              say(['请', '李明', '去', '饭店'], 'Take Li Ming to a restaurant', 'Mengajak Li Ming ke restoran'),
+              say(['在', '家', '做', '印度尼西亚', '菜'], 'Cook an Indonesian dish at home', 'Memasak masakan Indonesia di rumah'),
+            ],
+            answer: 3,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U6_TALK,
+          question: {
+            prompt: say(['做', '这个', '菜', '，', '首先', '要', '做', '什么', '？'], 'What do you do first for this dish?', 'Apa yang pertama dilakukan untuk masakan ini?'),
+            options: [
+              say(['放', '鸡蛋'], 'Put in the eggs', 'Memasukkan telur'),
+              say(['把', '西红柿', '放', '进', '热', '水', '里'], 'Put the tomatoes into hot water', 'Memasukkan tomat ke air panas'),
+              say(['放', '盐'], 'Add salt', 'Menambah garam'),
+              say(['放', '糖'], 'Add sugar', 'Menambah gula'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U6_TALK,
+          question: {
+            prompt: say(['丽娜', '想', '在', '菜', '里', '放', '什么', '？'], 'What does Rina want to put in the dish?', 'Apa yang ingin ditambahkan Rina?'),
+            options: [
+              say(['很', '多', '盐'], 'Lots of salt', 'Banyak garam'),
+              say(['一点儿', '油'], 'A little oil', 'Sedikit minyak'),
+              say(['一点儿', '糖'], 'A little sugar', 'Sedikit gula'),
+              say(['辣', '的', '东西'], 'Something spicy', 'Sesuatu yang pedas'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Insert,
+          lines: [
+            say(['上', '个', '周末', '，', '李明', '带', '丽娜', '去', '了', '小吃', '街', '。'], 'Last weekend Li Ming took Rina to the snack street.', 'Akhir pekan lalu Li Ming mengajak Rina ke jalan jajanan.'),
+            say(['街', '上', '的', '小吃', '有的', '甜', '，', '有的', '咸', '，', '有的', '辣', '。'], 'The snacks there were sweet, salty or spicy.', 'Jajanan di sana ada yang manis, asin, dan pedas.'),
+            say(['丽娜', '先', '吃', '了', '烤', '羊肉', '，', '又', '香', '又', '好吃', '。'], 'Rina first ate roast lamb, fragrant and delicious.', 'Rina pertama makan sate kambing panggang, harum dan enak.'),
+            say(['然后', '她', '喝', '了', '一', '碗', '汤', '，', '味道', '很', '鲜', '。'], 'Then she had a bowl of soup that tasted fresh.', 'Lalu dia minum semangkuk sup yang gurih.'),
+            say(['最后', '她', '还', '买', '了', '两', '个', '馒头', '。'], 'Finally she also bought two steamed buns.', 'Terakhir dia juga membeli dua mantou.'),
+          ],
+          removed: [2,4],
+          extra: [
+            say(['丽娜', '的', '妈妈', '做', '的', '菜', '很', '辣', '。'], 'Rina\'s mum\'s cooking is very spicy.', 'Masakan ibu Rina sangat pedas.'),
+          ],
+        },
+        {
+          kind: K.Compose,
+          word: '既',
+          model: say(['这', '家', '饭店', '的', '菜', '既', '便宜', '又', '好吃', '。'], 'This restaurant\'s food is both cheap and tasty.', 'Masakan restoran ini murah dan enak.'),
+          minChars: 8,
+        },
       ],
     },
     {

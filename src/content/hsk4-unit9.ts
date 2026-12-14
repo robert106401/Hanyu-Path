@@ -1,6 +1,37 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U9_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U9_TEXT: Passage = {
+  title: { en: 'The volleyball contest', id: 'Pertandingan voli' },
+  lines: [
+    { sentence: say(['这个', '学期', '，', '我', '参加', '了', '学校', '的', '女', '子', '排球', '队', '。'], 'This term I joined the school\'s women\'s volleyball team.', 'Semester ini aku bergabung dengan tim voli putri sekolah.') },
+    { sentence: say(['一', '开始', '我', '力气', '不', '大', '，', '也', '不', '敢', '接', '球', '。'], 'At first I wasn\'t strong and didn\'t dare to take the ball.', 'Awalnya tenagaku tidak besar dan aku tidak berani menerima bola.') },
+    { sentence: say(['教练', '让', '我', '每', '天', '去', '健身房', '练习', '，', '还', '要', '在', '操场', '上', '跑步', '。'], 'The coach had me train in the gym every day and run on the sports field too.', 'Pelatih menyuruhku berlatih di gym setiap hari dan juga berlari di lapangan.') },
+    { sentence: say(['每', '次', '练', '完', '，', '我', '都', '出', '一', '身', '汗', '，', '可是', '我', '觉得', '很', '快乐', '。'], 'After every session I was covered in sweat, but I felt very happy.', 'Setiap selesai latihan aku berkeringat, tapi aku merasa sangat senang.') },
+    { sentence: say(['上', '个', '月', '，', '我们', '球队', '参加', '了', '北京', '的', '大学生', '排球', '大赛', '。'], 'Last month our team entered Beijing\'s university volleyball contest.', 'Bulan lalu tim kami ikut lomba voli mahasiswa Beijing.') },
+    { sentence: say(['比赛', '一', '场', '比', '一', '场', '难', '，', '对', '手', '的', '速度', '也', '越', '来', '越', '快', '。'], 'Each match was harder than the last, and our opponents got faster and faster.', 'Setiap pertandingan makin sulit, dan lawan kami makin cepat.') },
+    { sentence: say(['第', '三', '场', '比赛', '，', '我们', '一', '开始', '打', '得', '不', '好', '，', '大家', '都', '很', '着急', '。'], 'In the third match we started badly and everyone was worried.', 'Di pertandingan ketiga kami awalnya bermain buruk, semua cemas.') },
+    { sentence: say(['队长', '说', '，', '别', '怕', '，', '我们', '一定', '能', '打败', '她们', '。'], 'The captain said, don\'t be afraid, we can definitely beat them.', 'Kapten bilang, jangan takut, kita pasti bisa mengalahkan mereka.') },
+    { sentence: say(['最后', '我们', '赢', '了', '，', '还', '得', '了', '第', '三', '名', '，', '每', '个', '队员', '都', '得到', '了', '奖金', '。'], 'In the end we won and came third, and every player got prize money.', 'Akhirnya kami menang dan meraih juara ketiga, setiap pemain mendapat hadiah uang.') },
+    { sentence: say(['我', '的', '同学', '都', '说', '我们', '太', '棒', '了', '！'], 'My classmates all said we were brilliant!', 'Teman-temanku bilang kami hebat sekali!') },
+  ],
+};
+
+/** HSK4_U9_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U9_TALK: Passage = {
+  title: { en: 'Watching table tennis', id: 'Menonton tenis meja' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '今天', '晚上', '有', '乒乓球', '比赛', '，', '一起', '看', '吧', '！'], 'Rina, there\'s a table-tennis match tonight. Let\'s watch together!', 'Rina, malam ini ada pertandingan tenis meja, ayo nonton bareng!') },
+    { speaker: Character.Rina, sentence: say(['好', '啊', '！', '你', '是', '乒乓球', '的', '球迷', '吗', '？'], 'Sure! Are you a table-tennis fan?', 'Boleh! Kamu penggemar tenis meja?') },
+    { speaker: Character.Li, sentence: say(['当然', '，', '我', '从小', '就', '喜欢', '打', '乒乓球', '。'], 'Of course. I\'ve loved playing table tennis since I was little.', 'Tentu, sejak kecil aku suka main tenis meja.') },
+    { speaker: Character.Rina, sentence: say(['你', '觉得', '今天', '谁', '会', '赢', '？'], 'Who do you think will win today?', 'Menurutmu siapa yang akan menang hari ini?') },
+    { speaker: Character.Li, sentence: say(['我', '觉得', '中国', '队', '会', '赢', '，', '他们', '的', '速度', '非常', '快', '。'], 'I think the Chinese team will win; they\'re really fast.', 'Menurutku tim Tiongkok akan menang, mereka sangat cepat.') },
+    { speaker: Character.Rina, sentence: say(['我们', '球队', '下', '个', '星期', '也', '有', '比赛', '，', '你', '能', '来', '看', '吗', '？'], 'Our team has a match next week too. Can you come and watch?', 'Tim kami juga ada pertandingan minggu depan, kamu bisa datang menonton?') },
+    { speaker: Character.Li, sentence: say(['一定', '去', '！', '我', '给', '你们', '加油', '。'], 'Definitely! I\'ll cheer you on.', 'Pasti datang! Aku akan menyemangati kalian.') },
+  ],
+};
 
 /**
  * HSK4_UNIT9 follows Rina onto the school volleyball team in her second
@@ -505,6 +536,109 @@ export const HSK4_UNIT9: Unit = {
         },
         { kind: K.Write, word: '奖', char: '奖' },
         { kind: K.Match, words: ['大赛', '参赛', '获奖', '奖', '奖金'] },
+      ],
+    },
+    {
+      id: 'hsk4-u9-text',
+      title: { en: 'Reading & writing: our volleyball team', id: 'Membaca & menulis: tim voli kami' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U9_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U9_TEXT,
+          question: {
+            prompt: say(['丽娜', '刚', '参加', '排球', '队', '的', '时候', '怎么样', '？'], 'What was Rina like when she first joined the team?', 'Bagaimana Rina saat baru bergabung dengan tim voli?'),
+            options: [
+              say(['打', '得', '非常', '好'], 'She played very well', 'Dia main sangat bagus'),
+              say(['力气', '不', '大', '，', '不', '敢', '接', '球'], 'Not strong, didn\'t dare take the ball', 'Tenaganya kecil, tidak berani menerima bola'),
+              say(['每', '天', '都', '不', '想', '练习'], 'Didn\'t want to practise', 'Tidak mau berlatih'),
+              say(['是', '球队', '的', '队长'], 'She was the captain', 'Dia kapten tim'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U9_TEXT,
+          question: {
+            prompt: say(['第', '三', '场', '比赛', '开始', '的', '时候', '怎么样', '？'], 'How did the third match start?', 'Bagaimana awal pertandingan ketiga?'),
+            options: [
+              say(['她们', '打', '得', '非常', '好'], 'They played very well', 'Mereka bermain sangat bagus'),
+              say(['对', '手', '没有', '来'], 'The opponents didn\'t come', 'Lawan tidak datang'),
+              say(['她们', '打', '得', '不', '好'], 'They played badly', 'Mereka bermain buruk'),
+              say(['队长', '受伤', '了'], 'The captain was hurt', 'Kapten cedera'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U9_TEXT,
+          question: {
+            prompt: say(['比赛', '的', '结果', '是', '什么', '？'], 'What was the result?', 'Apa hasil pertandingannya?'),
+            options: [
+              say(['她们', '得', '了', '第', '一', '名'], 'They came first', 'Mereka juara pertama'),
+              say(['她们', '都', '输', '了'], 'They lost every match', 'Mereka kalah semua'),
+              say(['她们', '得', '了', '第', '二', '名'], 'They came second', 'Mereka juara kedua'),
+              say(['她们', '得', '了', '第', '三', '名'], 'They came third', 'Mereka juara ketiga'),
+            ],
+            answer: 3,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U9_TALK,
+          question: {
+            prompt: say(['李明', '喜欢', '什么', '运动', '？'], 'What sport does Li Ming like?', 'Olahraga apa yang disukai Li Ming?'),
+            options: [
+              say(['乒乓球'], 'Table tennis', 'Tenis meja'),
+              say(['排球'], 'Volleyball', 'Voli'),
+              say(['足球'], 'Football', 'Sepak bola'),
+              say(['跑步'], 'Running', 'Lari'),
+            ],
+            answer: 0,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U9_TALK,
+          question: {
+            prompt: say(['李明', '为什么', '觉得', '中国', '队', '会', '赢', '？'], 'Why does Li Ming think the Chinese team will win?', 'Mengapa Li Ming merasa tim Tiongkok akan menang?'),
+            options: [
+              say(['他们', '人', '多'], 'There are more of them', 'Pemain mereka lebih banyak'),
+              say(['他们', '是', '老', '队员'], 'They\'re experienced players', 'Mereka pemain lama'),
+              say(['他们', '的', '速度', '很', '快'], 'They\'re very fast', 'Mereka sangat cepat'),
+              say(['他们', '的', '教练', '很', '有名'], 'Their coach is famous', 'Pelatih mereka terkenal'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Insert,
+          lines: [
+            say(['丽娜', '参加', '了', '学校', '的', '女', '子', '排球', '队', '。'], 'Rina joined the school\'s women\'s volleyball team.', 'Rina bergabung dengan tim voli putri sekolah.'),
+            say(['一', '开始', '她', '力气', '不', '大', '，', '也', '不', '敢', '接', '球', '。'], 'At first she wasn\'t strong and didn\'t dare take the ball.', 'Awalnya tenaganya kecil dan dia tidak berani menerima bola.'),
+            say(['教练', '让', '她', '每', '天', '去', '健身房', '练习', '。'], 'The coach had her train in the gym every day.', 'Pelatih menyuruhnya berlatih di gym setiap hari.'),
+            say(['比赛', '一', '场', '比', '一', '场', '难', '。'], 'Each match was harder than the last.', 'Setiap pertandingan makin sulit.'),
+            say(['最后', '她们', '得', '了', '第', '三', '名', '。'], 'In the end they came third.', 'Akhirnya mereka juara ketiga.'),
+          ],
+          removed: [1,3],
+          extra: [
+            say(['李明', '从小', '就', '喜欢', '打', '乒乓球', '。'], 'Li Ming has loved table tennis since he was little.', 'Li Ming suka tenis meja sejak kecil.'),
+          ],
+        },
+        {
+          kind: K.Compose,
+          word: '敢',
+          model: say(['我', '不', '敢', '一', '个', '人', '晚上', '出去', '。'], 'I don\'t dare go out alone at night.', 'Aku tidak berani keluar sendirian malam hari.'),
+          minChars: 8,
+        },
       ],
     },
     {

@@ -1,6 +1,38 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U10_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U10_TEXT: Passage = {
+  title: { en: 'Moving into the new flat', id: 'Pindah ke apartemen baru' },
+  lines: [
+    { sentence: say(['这个', '学期', '，', '我', '和', '两', '个', '同学', '一起', '在', '学校', '外面', '租', '了', '一', '个', '房子', '。'], 'This term two classmates and I rented a flat outside the school.', 'Semester ini aku dan dua teman menyewa sebuah apartemen di luar kampus.') },
+    { sentence: say(['房子', '离', '学校', '很', '近', '，', '走路', '只要', '十', '分钟', '。'], 'It\'s close to school, only ten minutes\' walk.', 'Apartemennya dekat kampus, jalan kaki hanya sepuluh menit.') },
+    { sentence: say(['房东', '是', '一', '位', '六', '十', '多', '岁', '的', '老人', '，', '对', '我们', '非常', '好', '。'], 'The landlord is a man in his sixties who is very good to us.', 'Pemiliknya seorang bapak berusia enam puluhan yang sangat baik kepada kami.') },
+    { sentence: say(['房子', '有', '三', '个', '房间', '，', '还', '有', '一', '个', '客厅', '和', '一', '个', '小', '厨房', '。'], 'The flat has three bedrooms, plus a living room and a small kitchen.', 'Apartemennya punya tiga kamar, ruang tamu, dan dapur kecil.') },
+    { sentence: say(['客厅', '的', '窗户', '很', '大', '，', '冬天', '的', '时候', '，', '房间', '里', '也', '够', '热', '的', '。'], 'The living room window is big, and even in winter the room is really quite warm.', 'Jendela ruang tamu besar, di musim dingin pun ruangannya cukup hangat.') },
+    { sentence: say(['搬家', '那', '天', '，', '房东', '把', '钥匙', '给', '了', '我们', '，', '还', '帮', '我们', '把', '家具', '推', '进', '了', '房间', '。'], 'On moving day the landlord gave us the keys and helped push the furniture into the rooms.', 'Pada hari pindahan, pemilik memberi kami kunci dan membantu mendorong perabot ke dalam kamar.') },
+    { sentence: say(['东西', '放', '进去', '以后', '，', '房间', '里', '乱', '得', '不', '得', '了', '。'], 'Once everything was in, the flat was a terrible mess.', 'Setelah barang masuk, ruangan berantakan sekali.') },
+    { sentence: say(['我们', '花', '了', '一', '个', '下午', '收拾', '房子', '，', '有', '人', '擦', '窗户', '，', '有', '人', '扔', '垃圾', '。'], 'We spent an afternoon tidying up; some cleaned windows, some took out the rubbish.', 'Kami menghabiskan satu sore membereskan rumah; ada yang mengelap jendela, ada yang membuang sampah.') },
+    { sentence: say(['我', '把', '自己', '的', '房间', '整理', '了', '整理', '，', '把', '书', '放', '在', '了', '桌子', '上', '。'], 'I tidied up my room and put my books on the desk.', 'Aku merapikan kamarku dan menaruh buku-buku di meja.') },
+    { sentence: say(['晚上', '，', '看', '着', '干净', '的', '新', '家', '，', '我们', '都', '觉得', '非常', '开心', '。'], 'In the evening, looking at our clean new home, we all felt very happy.', 'Malam harinya, melihat rumah baru yang bersih, kami semua merasa bahagia.') },
+  ],
+};
+
+/** HSK4_U10_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U10_TALK: Passage = {
+  title: { en: 'Looking at a flat', id: 'Melihat apartemen' },
+  lines: [
+    { speaker: Character.Rina, sentence: say(['您', '好', '，', '我们', '想', '看', '看', '这个', '出租', '的', '房子', '。'], 'Hello, we\'d like to see this flat for rent.', 'Halo, kami ingin melihat apartemen yang disewakan ini.') },
+    { speaker: Character.Wang, sentence: say(['丽娜', '，', '你们', '也', '在', '找', '房子', '吗', '？'], 'Rina, are you looking for a flat too?', 'Rina, kalian juga sedang cari apartemen?') },
+    { speaker: Character.Rina, sentence: say(['王', '老师', '！', '这', '是', '您', '的', '房子', '吗', '？'], 'Teacher Wang! Is this your flat?', 'Guru Wang! Ini apartemen Ibu?') },
+    { speaker: Character.Wang, sentence: say(['不', '是', '，', '是', '我', '朋友', '的', '。', '房租', '一', '个', '月', '三', '千', '块', '。'], 'No, it\'s my friend\'s. The rent is three thousand a month.', 'Bukan, punya teman saya. Sewanya tiga ribu sebulan.') },
+    { speaker: Character.Rina, sentence: say(['房间', '够', '大', '吗', '？', '我们', '有', '三', '个', '人', '。'], 'Are the rooms big enough? There are three of us.', 'Kamarnya cukup besar? Kami bertiga.') },
+    { speaker: Character.Wang, sentence: say(['够', '了', '，', '有', '三', '个', '房间', '，', '还', '有', '一', '个', '小', '院子', '。'], 'Yes, there are three bedrooms and a small yard.', 'Cukup, ada tiga kamar dan halaman kecil.') },
+    { speaker: Character.Rina, sentence: say(['要是', '房租', '可以', '便宜', '一点儿', '，', '我们', '今天', '就', '租', '。'], 'If the rent can be a bit lower, we\'ll take it today.', 'Kalau sewanya bisa sedikit lebih murah, kami sewa hari ini juga.') },
+    { speaker: Character.Wang, sentence: say(['我', '帮', '你们', '问', '问', '吧', '。'], 'I\'ll ask for you.', 'Saya bantu tanyakan.') },
+  ],
+};
 
 /**
  * HSK4_UNIT10: in her second Beijing term Rina rents a flat near the school
@@ -525,6 +557,126 @@ export const HSK4_UNIT10: Unit = {
         },
         { kind: K.Write, word: '扔', char: '扔' },
         { kind: K.Match, words: ['乱', '收拾', '整理', '擦', '垃圾'] },
+      ],
+    },
+    {
+      id: 'hsk4-u10-text',
+      title: { en: 'Reading & writing: our new flat', id: 'Membaca & menulis: apartemen baru kami' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U10_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U10_TEXT,
+          question: {
+            prompt: say(['丽娜', '她们', '的', '房子', '离', '学校', '怎么样', '？'], 'How far is the flat from school?', 'Seberapa jauh apartemen mereka dari kampus?'),
+            options: [
+              say(['很', '近', '，', '走路', '十', '分钟'], 'Close, ten minutes on foot', 'Dekat, jalan kaki sepuluh menit'),
+              say(['很', '远', '，', '要', '坐', '车'], 'Far, you need to take a bus', 'Jauh, harus naik kendaraan'),
+              say(['就', '在', '学校', '里面'], 'Right inside the school', 'Di dalam kampus'),
+              say(['走路', '一', '个', '小时'], 'An hour\'s walk', 'Jalan kaki satu jam'),
+            ],
+            answer: 0,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U10_TEXT,
+          question: {
+            prompt: say(['搬家', '那', '天', '，', '房东', '帮', '了', '什么', '忙', '？'], 'How did the landlord help on moving day?', 'Apa yang dibantu pemilik pada hari pindahan?'),
+            options: [
+              say(['帮', '她们', '擦', '窗户'], 'Cleaned the windows', 'Mengelap jendela'),
+              say(['帮', '她们', '做饭'], 'Cooked for them', 'Memasak untuk mereka'),
+              say(['帮', '她们', '把', '家具', '推', '进', '了', '房间'], 'Pushed the furniture into the rooms', 'Mendorong perabot ke kamar'),
+              say(['帮', '她们', '扔', '垃圾'], 'Took out the rubbish', 'Membuang sampah'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U10_TEXT,
+          question: {
+            prompt: say(['收拾', '完', '以后', '，', '大家', '觉得', '怎么样', '？'], 'How did everyone feel after tidying up?', 'Bagaimana perasaan semua setelah beres-beres?'),
+            options: [
+              say(['非常', '累', '，', '不', '想', '说话'], 'Exhausted, too tired to talk', 'Sangat lelah, tidak mau bicara'),
+              say(['房子', '太', '乱', '了'], 'The flat was too messy', 'Rumahnya terlalu berantakan'),
+              say(['想', '换', '一', '个', '房子'], 'Wanted another flat', 'Ingin pindah apartemen lain'),
+              say(['非常', '开心'], 'Very happy', 'Sangat senang'),
+            ],
+            answer: 3,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U10_TALK,
+          question: {
+            prompt: say(['这个', '房子', '是', '谁', '的', '？'], 'Whose flat is it?', 'Apartemen siapa ini?'),
+            options: [
+              say(['王', '老师', '的'], 'Teacher Wang\'s', 'Milik Guru Wang'),
+              say(['王', '老师', '朋友', '的'], 'Teacher Wang\'s friend\'s', 'Milik teman Guru Wang'),
+              say(['李明', '的'], 'Li Ming\'s', 'Milik Li Ming'),
+              say(['学校', '的'], 'The school\'s', 'Milik kampus'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U10_TALK,
+          question: {
+            prompt: say(['丽娜', '她们', '什么', '时候', '租', '这个', '房子', '？'], 'When will Rina and her friends take the flat?', 'Kapan Rina dan teman-temannya menyewa apartemen ini?'),
+            options: [
+              say(['下', '个', '星期'], 'Next week', 'Minggu depan'),
+              say(['下', '个', '月'], 'Next month', 'Bulan depan'),
+              say(['要是', '便宜', '一点儿', '，', '今天', '就', '租'], 'Today, if it\'s a bit cheaper', 'Hari ini, kalau lebih murah'),
+              say(['她们', '不', '想', '租'], 'They don\'t want it', 'Mereka tidak mau menyewa'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Order,
+          items: [
+            say(['房东', '把', '钥匙', '给', '了', '她们', '。'], 'The landlord gave them the keys.', 'Pemilik memberi mereka kunci.'),
+            say(['大家', '把', '家具', '推', '进', '了', '房间', '。'], 'Everyone pushed the furniture into the rooms.', 'Semua mendorong perabot ke kamar.'),
+            say(['房间', '里', '乱', '得', '不', '得', '了', '。'], 'The flat was a terrible mess.', 'Ruangan berantakan sekali.'),
+            say(['她们', '花', '了', '一', '个', '下午', '收拾', '房子', '。'], 'They spent an afternoon tidying up.', 'Mereka menghabiskan satu sore membereskan rumah.'),
+            say(['晚上', '，', '新', '家', '干净', '了', '。'], 'By evening the new home was clean.', 'Malam harinya rumah baru sudah bersih.'),
+          ],
+          hint: { en: 'Put moving day in order.', id: 'Urutkan hari pindahan.' },
+        },
+        {
+          kind: K.Compose,
+          word: '要是',
+          model: say(['要是', '明天', '下雨', '，', '我们', '就', '在', '家', '休息', '。'], 'If it rains tomorrow, we\'ll rest at home.', 'Kalau besok hujan, kami istirahat di rumah.'),
+          minChars: 8,
+        },
+        {
+          kind: K.Essay,
+          prompt: { en: 'Describe your home or your room: where it is, what it has, and what you like about it. Write at least 80 characters.', id: 'Ceritakan rumah atau kamarmu: di mana, ada apa saja, dan apa yang kamu sukai. Tulis minimal 80 karakter.' },
+          minChars: 80,
+          targets: ['客厅', '窗户', '收拾'],
+          checklist: [
+            { en: 'I said where my home is.', id: 'Aku menyebutkan di mana rumahku.' },
+            { en: 'I described at least three rooms or things in it.', id: 'Aku menggambarkan minimal tiga ruangan atau barang.' },
+            { en: 'I said what I like about it and why.', id: 'Aku menyebutkan apa yang kusukai dan alasannya.' },
+            { en: 'I used 要是……，就…… or 把 at least once.', id: 'Aku memakai 要是……，就…… atau 把 minimal sekali.' },
+          ],
+          model: [
+            say(['我', '家', '在', '雅加达', '，', '离', '我', '爸爸', '的', '公司', '不', '远', '。'], 'My home is in Jakarta, not far from my dad\'s company.', 'Rumahku di Jakarta, tidak jauh dari kantor ayahku.'),
+            say(['我', '家', '有', '一', '个', '很', '大', '的', '客厅', '，', '客厅', '的', '窗户', '外面', '有', '一', '个', '小', '院子', '。'], 'We have a big living room, and outside its window there is a small yard.', 'Rumahku punya ruang tamu besar, dan di luar jendelanya ada halaman kecil.'),
+            say(['我', '最', '喜欢', '我', '的', '房间', '，', '房间', '不', '大', '，', '可是', '很', '安静', '。'], 'I like my room best. It isn\'t big, but it\'s very quiet.', 'Aku paling suka kamarku. Tidak besar, tapi sangat tenang.'),
+            say(['我', '每', '个', '星期', '都', '把', '房间', '收拾', '得', '很', '干净', '。'], 'Every week I tidy my room until it\'s spotless.', 'Setiap minggu aku membereskan kamarku sampai bersih.'),
+            say(['要是', '有', '空_kong4', '，', '我', '就', '坐', '在', '窗户', '旁边', '看', '书', '。'], 'When I have free time, I sit by the window and read.', 'Kalau ada waktu luang, aku duduk di dekat jendela dan membaca.'),
+            say(['我', '觉得', '家', '是', '世界', '上', '最', '舒服', '的', '地方', '。'], 'I think home is the most comfortable place in the world.', 'Menurutku rumah adalah tempat paling nyaman di dunia.'),
+          ],
+        },
       ],
     },
     {
