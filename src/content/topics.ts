@@ -29,7 +29,7 @@ export const TOPICS: readonly Topic[] = [
   {
     id: TopicId.Eat,
     name: { en: 'Eat & drink', id: 'Makan & minum' },
-    hskUnits: ['hsk1-u5', 'hsk1-u11', 'hsk2-u7', 'hsk3-u7', 'hsk3-u19', 'hsk4-u6', 'hsk4-u7'],
+    hskUnits: ['hsk1-u5', 'hsk1-u11', 'hsk2-u7', 'hsk3-u7', 'hsk3-u19', 'hsk4-u6', 'hsk4-u7', 'hsk6-u6'],
   },
   {
     id: TopicId.Go,
