@@ -1,13 +1,10 @@
 import { useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
-import { Text } from '../../components/Text';
 import type { LineId } from '../../content/lines';
-import { Locale } from '../../content/types';
-import { LOCALE_LABELS } from '../../i18n';
-import { COLORS, UI } from '../../theme';
+import type { Locale } from '../../content/types';
 import { startingLine } from '../lines/LineHome';
 import { GoalStep } from './GoalStep';
 import { LinesTourStep } from './LinesTourStep';
+import { LocaleSwitch } from './parts';
 
 /** FirstRunStep is where a new learner is in the first-run flow; the tour knows the goals picked. */
 type FirstRunStep =
@@ -30,20 +27,7 @@ export function FirstRun(props: {
   onDone: () => void;
 }) {
   const [step, setStep] = useState<FirstRunStep>({ kind: 'goal' });
-  const top = (
-    <View style={styles.switch}>
-      {Object.values(Locale).map((l) => (
-        <Pressable
-          key={l}
-          accessibilityRole="button"
-          onPress={() => props.onLocale(l)}
-          style={[styles.switchItem, l === props.locale && styles.switchOn]}
-        >
-          <Text style={[styles.switchText, l === props.locale && { color: '#fff' }]}>{LOCALE_LABELS[l]}</Text>
-        </Pressable>
-      ))}
-    </View>
-  );
+  const top = <LocaleSwitch locale={props.locale} onLocale={props.onLocale} />;
 
   if (step.kind === 'goal')
     return (
@@ -73,10 +57,3 @@ export function FirstRun(props: {
     />
   );
 }
-
-const styles = StyleSheet.create({
-  switch: { flexDirection: 'row', borderWidth: 1.5, borderColor: UI.line, borderRadius: 12, overflow: 'hidden' },
-  switchItem: { paddingHorizontal: 9, paddingVertical: 5, minWidth: 34, alignItems: 'center' },
-  switchOn: { backgroundColor: COLORS.sky },
-  switchText: { fontWeight: '800', color: UI.muted, fontSize: 13 },
-});

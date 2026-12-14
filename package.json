@@ -32,7 +32,9 @@
     "web": "expo start --web",
     "check:content": "tsx scripts/check-content.ts",
     "check:exams": "tsx scripts/check-exams.ts",
-    "build:preview": "expo export -p web && node scripts/build-single-html.mjs dist dist/single.html"
+    "check:placement": "tsx scripts/check-placement.ts",
+    "build:preview": "expo export -p web && node scripts/build-single-html.mjs dist dist/single.html",
+    "check:share": "tsx scripts/check-share.ts"
   },
   "private": true
 }

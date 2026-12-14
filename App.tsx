@@ -2,6 +2,7 @@ import { StatusBar } from 'expo-status-bar';
 import './src/webFonts';
 import { Suspense, use, useState } from 'react';
 import { ActivityIndicator, SafeAreaView, StyleSheet, View } from 'react-native';
+import { COURSE } from './src/content/course';
 import { findItem, lessonItems, type SessionItem } from './src/content/lookup';
 import type { Lesson } from './src/content/types';
 import { accounts, AccountStatus, useAccount } from './src/account/account';
@@ -17,6 +18,13 @@ import { FirstRun } from './src/screens/onboarding/FirstRun';
 import { PathScreen } from './src/screens/PathScreen';
 import { SessionMode, SessionScreen, type SessionResult } from './src/screens/SessionScreen';
 import { WordsScreen } from './src/screens/WordsScreen';
+import { OnboardingFlow } from './src/screens/onboarding/OnboardingFlow';
+import { TestScreen, type SkipChoice } from './src/screens/placement/TestScreen';
+import { passedLessons, unitsToSkip, wordsToConfirm } from './src/state/course';
+import type { TestSpec } from './src/state/testRun';
+import type { Invite } from './src/sharing/card';
+import { browserLocale, takeInvite } from './src/sharing/invite';
+import { LandingScreen } from './src/sharing/LandingScreen';
 import {
   loadProgress,
   localDay,
@@ -28,11 +36,14 @@ import {
   type ProgressAction,
 } from './src/state/progress';
 import { momentsBetween, type Moment } from './src/state/achievements';
-import { buildReview, dueWords, wordOfSrsKey } from './src/state/srs';
+import { buildConfirm, buildReview, dueWords, wordOfSrsKey } from './src/state/srs';
 import { COLORS, UI } from './src/theme';
 
 /** Started once at module load so the first render can suspend on it instead of using an effect. */
 const savedProgress = loadProgress();
+
+/** invite is what a shared link carried, read once as the app starts and then cleared from the address. */
+const invite = takeInvite();
 
 /** Route is the screen currently shown; a session knows whether it is a lesson or a mistake review. */
 type Route =
@@ -42,7 +53,10 @@ type Route =
   | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
   | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab }
   | { screen: 'exam'; paper: ExamPaper; attempt: number }
-  | { screen: 'firstRun' };
+  | { screen: 'test'; spec: TestSpec; attempt: number }
+  | { screen: 'placement' }
+  | { screen: 'firstRun' }
+  | { screen: 'landing'; invite: Invite };
 
 export default function App() {
   return (
@@ -64,11 +78,18 @@ function Loading() {
 }
 
 function Main() {
-  const [progress, setProgress] = useState<Progress>(use(savedProgress));
-  // A brand-new learner (no goals asked yet, nothing learned) starts with the first-run flow.
+  const saved = use(savedProgress);
+  // A brand-new learner (no goals asked yet, nothing learned) starts with the first-run flow,
+  // or, when a friend's link brought them, with the landing page in their browser's language.
+  const fresh = !saved.placed && saved.goals.length === 0;
+  const landing = fresh ? invite : null;
+  const [progress, setProgress] = useState<Progress>(landing ? { ...saved, locale: browserLocale() } : saved);
   const [route, setRoute] = useState<Route>(
-    progress.goals.length === 0 && progress.completed.length === 0 ? { screen: 'firstRun' } : { screen: 'home', tab: Tab.Learn },
+    landing ? { screen: 'landing', invite: landing } : fresh ? { screen: 'firstRun' } : { screen: 'home', tab: Tab.Learn },
   );
+  // A friend who tried a lesson straight from the landing page meets the first-run questions afterwards.
+  const [firstRunPending, setFirstRunPending] = useState(landing !== null);
+  const goHome = (tab: Tab) => setRoute(firstRunPending ? { screen: 'firstRun' } : { screen: 'home', tab });
   const today = () => localDay(new Date());
 
   // Signing in merges cloud progress and signing out clears it; adopt each new revision once, during render.
@@ -101,25 +122,93 @@ function Main() {
   const finishSession = (action: ProgressAction, tab: Tab) => {
     const moments = momentsBetween(progress, progressReducer(progress, action));
     apply(action);
-    if (moments.length === 0) return setRoute({ screen: 'home', tab });
+    if (moments.length === 0) return goHome(tab);
     playMomentSound(moments[0]);
     setRoute({ screen: 'celebrate', moments, tab });
   };
+
+  // A placed learner's result: tested-out units are saved with the words they showed they know.
+  const placedAction = (choice: SkipChoice): ProgressAction =>
+    choice.units.length === 0 ? { type: 'startChosen' } : { type: 'testPassed', units: choice.units, known: choice.known, now: new Date() };
+
+  const placement = (next: () => void) => (
+    <OnboardingFlow
+      progress={progress}
+      onLocale={(locale) => apply({ type: 'localeChanged', locale })}
+      onPlaced={(choice) => {
+        apply(placedAction(choice));
+        next();
+      }}
+    />
+  );
+
+  if (route.screen === 'test') {
+    const { spec } = route;
+    return (
+      <TestScreen
+        key={route.attempt}
+        spec={spec}
+        progress={progress}
+        locale={progress.locale}
+        onLeave={() => setRoute({ screen: 'home', tab: Tab.Learn })}
+        onRetry={() =>
+          setRoute({ screen: 'test', spec: spec.kind === 'jump' ? { ...spec, units: unitsToSkip(progress, spec.target) } : spec, attempt: Date.now() })
+        }
+        onAccept={(choice) =>
+          choice.units.length === 0 ? setRoute({ screen: 'home', tab: Tab.Learn }) : finishSession(placedAction(choice), Tab.Learn)
+        }
+      />
+    );
+  }
 
   if (route.screen === 'firstRun')
     return (
       <FirstRun
         locale={progress.locale}
-        passed={progress.completed}
+        passed={passedLessons(progress)}
         onLocale={(locale) => apply({ type: 'localeChanged', locale })}
         onGoals={(goals, line) => apply({ type: 'goalsChosen', goals, line })}
-        onDone={() => setRoute({ screen: 'home', tab: Tab.Learn })}
+        level={progress.placed ? undefined : placement}
+        onDone={() => {
+          setFirstRunPending(false);
+          setRoute({ screen: 'home', tab: Tab.Learn });
+        }}
       />
     );
 
+  if (route.screen === 'placement') return placement(() => setRoute({ screen: 'firstRun' }));
+
+  if (route.screen === 'landing')
+    return (
+      <LandingScreen
+        invite={route.invite}
+        locale={progress.locale}
+        onLocale={(locale) => apply({ type: 'localeChanged', locale })}
+        onBeginner={() => {
+          apply({ type: 'startChosen' });
+          setRoute({ screen: 'lesson', lesson: COURSE[0].lessons[0], attempt: Date.now() });
+        }}
+        onSomeChinese={() => setRoute({ screen: 'placement' })}
+        onSignIn={() => {
+          setFirstRunPending(false);
+          setRoute({ screen: 'home', tab: Tab.Me });
+        }}
+      />
+    );
+
+  // A learner who chose goals before placement existed is asked their level once, on its own.
+  if (!progress.placed) return placement(() => undefined);
+
   if (route.screen === 'celebrate') {
     const tab = route.tab;
-    return <CelebrationScreen moments={route.moments} progress={progress} onDone={() => setRoute({ screen: 'home', tab })} />;
+    return (
+      <CelebrationScreen
+        moments={route.moments}
+        progress={progress}
+        onShared={() => apply({ type: 'shared' })}
+        onDone={() => goHome(tab)}
+      />
+    );
   }
 
   if (route.screen === 'lesson') {
@@ -130,7 +219,7 @@ function Main() {
         mode={SessionMode.Lesson}
         locale={progress.locale}
         totalXp={progress.xp}
-        onExit={() => setRoute({ screen: 'home', tab: Tab.Learn })}
+        onExit={() => goHome(Tab.Learn)}
         onMistake={onMistake}
         onComplete={(r: SessionResult) =>
           finishSession(
@@ -211,6 +300,9 @@ function Main() {
             onLocale={(locale) => apply({ type: 'localeChanged', locale })}
             onLine={(line) => apply({ type: 'lineChanged', line })}
             onStart={(lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() })}
+            onJumpTest={(stage) =>
+              setRoute({ screen: 'test', spec: { kind: 'jump', target: stage, units: unitsToSkip(progress, stage) }, attempt: Date.now() })
+            }
           />
         )}
         {(tab === Tab.Words || tab === Tab.Mistakes) && (
@@ -227,8 +319,10 @@ function Main() {
             completed={progress.completed}
             line={progress.line}
             deck={progress.deck}
+            toConfirm={wordsToConfirm(progress)}
             locale={progress.locale}
-            onReview={() => setRoute({ screen: 'srs', items: buildReview(progress.deck, new Date()), attempt: Date.now() })}
+            onReview={() => setRoute({ screen: 'srs', items: buildReview(progress.deck, new Date(), wordsToConfirm(progress)), attempt: Date.now() })}
+            onConfirm={(words) => setRoute({ screen: 'srs', items: buildConfirm(progress.deck, words), attempt: Date.now() })}
           />
         )}
         {tab === Tab.Mistakes && (

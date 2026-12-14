@@ -1,6 +1,7 @@
 import { COURSE } from '../content/course';
 import type { Gloss, HskLevel, Unit } from '../content/types';
 import { getWord } from '../content/words';
+import { levelPassed } from './course';
 import type { Progress } from './progress';
 
 /**
@@ -12,11 +13,13 @@ export type BadgeTone = (typeof BadgeTone)[keyof typeof BadgeTone];
 
 /**
  * BadgeRule says how a badge is earned: by a running count reaching a target,
- * or by finishing a session at a special moment (early morning, late night).
+ * by finishing a session at a special moment (early morning, late night), or
+ * by doing something once that progress does not otherwise record (sharing).
  */
 type BadgeRule =
   | { kind: 'count'; measure: (p: Progress) => number; target: number }
-  | { kind: 'moment'; when: (now: Date) => boolean };
+  | { kind: 'moment'; when: (now: Date) => boolean }
+  | { kind: 'event' };
 
 /** Badge is one collectible achievement, drawn as a medallion stamped with a hanzi. */
 export type Badge = { id: string; glyph: string; tone: BadgeTone; title: Gloss; detail: Gloss; rule: BadgeRule };
@@ -25,6 +28,9 @@ const lessonsDone = (p: Progress) => p.completed.length;
 const wordsLearned = (p: Progress) => Object.keys(p.deck).length;
 const bestStreak = (p: Progress) => Math.max(p.feats.bestStreak, p.streak.days);
 const unitsDone = (p: Progress) => COURSE.filter((u) => unitComplete(p, u)).length;
+
+/** FIRST_SHARE is the badge for sharing a card for the first time; the share action awards it directly. */
+export const FIRST_SHARE = 'first-share';
 
 const count = (measure: (p: Progress) => number, target: number): BadgeRule => ({ kind: 'count', measure, target });
 
@@ -61,6 +67,14 @@ export const BADGES: readonly Badge[] = [
     title: { en: 'Trailblazer', id: 'Perintis' },
     detail: { en: 'Finish 15 units', id: 'Selesaikan 15 unit' },
     rule: count(unitsDone, 15),
+  },
+  {
+    id: 'leap',
+    glyph: '跃',
+    tone: BadgeTone.Gold,
+    title: { en: 'Leap ahead', id: 'Lompatan maju' },
+    detail: { en: 'Pass a placement or jump test', id: 'Lulus tes penempatan atau tes lompat' },
+    rule: count((p) => (p.skipped.length > 0 ? 1 : 0), 1),
   },
   {
     id: 'streak-3',
@@ -151,6 +165,14 @@ export const BADGES: readonly Badge[] = [
     rule: count((p) => p.xp, 2000),
   },
   {
+    id: FIRST_SHARE,
+    glyph: '引',
+    tone: BadgeTone.Plum,
+    title: { en: 'Guide', id: 'Penunjuk jalan' },
+    detail: { en: 'Share your progress with a friend', id: 'Bagikan pencapaianmu ke teman' },
+    rule: { kind: 'event' },
+  },
+  {
     id: 'early-bird',
     glyph: '早',
     tone: BadgeTone.Plum,
@@ -183,8 +205,11 @@ export function badgeProgress(p: Progress, badge: Badge): { value: number; targe
  * Pass now only when a session has just ended, so moment badges are judged then.
  */
 export function awardBadges(p: Progress, now: Date | null): Progress {
-  const qualifies = (b: Badge) =>
-    b.rule.kind === 'count' ? b.rule.measure(p) >= b.rule.target : now !== null && b.rule.when(now);
+  const qualifies = (b: Badge) => {
+    if (b.rule.kind === 'count') return b.rule.measure(p) >= b.rule.target;
+    if (b.rule.kind === 'moment') return now !== null && b.rule.when(now);
+    return false;
+  };
   const fresh = BADGES.filter((b) => !p.feats.badges.includes(b.id) && qualifies(b)).map((b) => b.id);
   const best = bestStreak(p);
   if (fresh.length === 0 && best === p.feats.bestStreak) return p;
@@ -206,7 +231,7 @@ export const unitStudyMs = (p: Progress, unit: Unit): number =>
  * LEVEL_UNITS is how many units each HSK level has in the syllabus plan, so a
  * level only counts as finished once all of its planned units exist and are done.
  */
-const LEVEL_UNITS: Partial<Record<HskLevel, number>> = { 1: 15, 2: 13, 3: 21, 4: 40 };
+export const LEVEL_UNITS: Partial<Record<HskLevel, number>> = { 1: 15, 2: 13, 3: 21, 4: 40 };
 
 /** levelUnits lists the units of one HSK level that are on the path today. */
 export const levelUnits = (level: number): Unit[] => COURSE.filter((u) => u.level === level);
@@ -239,7 +264,8 @@ export function learnerLevel(xp: number): LearnerLevel {
  */
 export type Moment =
   | { kind: 'unit'; unit: Unit }
-  | { kind: 'hsk'; level: HskLevel }
+  /** byTest marks a level the learner tested out of rather than studied through. */
+  | { kind: 'hsk'; level: HskLevel; byTest: boolean }
   | { kind: 'levelUp'; level: number }
   | { kind: 'badges'; badges: readonly Badge[] }
   | { kind: 'streak'; days: number };
@@ -250,11 +276,13 @@ const HSK_LEVELS = [...new Set(COURSE.map((u) => u.level))];
 export function momentsBetween(before: Progress, after: Progress): Moment[] {
   const units = COURSE.filter((u) => unitComplete(after, u) && !unitComplete(before, u));
   const levels = HSK_LEVELS.filter((l) => levelComplete(after, l) && !levelComplete(before, l));
+  const testedOut = HSK_LEVELS.filter((l) => levelPassed(after, l) && !levelPassed(before, l) && !levelComplete(after, l));
   const level = learnerLevel(after.xp).level;
   const badges = after.feats.badges.filter((id) => !before.feats.badges.includes(id)).flatMap((id) => badgeById(id) ?? []);
   return [
     ...units.map((unit): Moment => ({ kind: 'unit', unit })),
-    ...levels.map((l): Moment => ({ kind: 'hsk', level: l })),
+    ...levels.map((l): Moment => ({ kind: 'hsk', level: l, byTest: false })),
+    ...testedOut.map((l): Moment => ({ kind: 'hsk', level: l, byTest: true })),
     ...(level > learnerLevel(before.xp).level ? [{ kind: 'levelUp', level } as const] : []),
     ...(badges.length > 0 ? [{ kind: 'badges', badges } as const] : []),
     ...(after.streak.lastDay !== before.streak.lastDay ? [{ kind: 'streak', days: after.streak.days } as const] : []),

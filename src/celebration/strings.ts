@@ -7,6 +7,11 @@ const STRINGS = {
     en: 'You have learned every word of HSK {n}. That is a real milestone.',
     id: 'Kamu sudah mempelajari semua kosakata HSK {n}. Ini pencapaian besar!',
   },
+  hskPassed: { en: 'HSK {n} passed by test', id: 'HSK {n} lulus lewat tes' },
+  hskPassedHint: {
+    en: 'You tested out of HSK {n}. Its lessons stay open whenever you want to practise.',
+    id: 'Kamu lulus tes HSK {n}. Pelajarannya tetap terbuka kapan pun kamu ingin berlatih.',
+  },
   nextLevel: { en: 'HSK {n} is now open', id: 'HSK {n} sekarang terbuka' },
   levelUp: { en: 'Level up!', id: 'Naik level!' },
   levelUpHint: { en: 'You reached level {n}. Keep going!', id: 'Kamu mencapai level {n}. Terus semangat!' },
@@ -26,15 +31,6 @@ const STRINGS = {
   lessons: { en: 'Lessons', id: 'Pelajaran' },
   units: { en: 'Units', id: 'Unit' },
   share: { en: 'Share', id: 'Bagikan' },
-  copied: { en: 'Copied! Paste it anywhere', id: 'Tersalin! Tempel di mana saja' },
-  shareUnit: {
-    en: 'I just finished “{title}” (HSK {level}) on Hanyu Path and learned {words} Chinese words! 🎉',
-    id: 'Aku baru menyelesaikan “{title}” (HSK {level}) di Jalur Hanyu dan belajar {words} kata Mandarin! 🎉',
-  },
-  shareHsk: {
-    en: 'I finished all of HSK {level} on Hanyu Path! 🏆 {words} Chinese words learned.',
-    id: 'Aku menuntaskan HSK {level} di Jalur Hanyu! 🏆 {words} kata Mandarin dipelajari.',
-  },
   bestRun: { en: 'Best run: {n} in a row', id: 'Terbaik: {n} berturut-turut' },
   level: { en: 'Level {n}', id: 'Level {n}' },
   toNextLevel: { en: '{n} XP to level {next}', id: '{n} XP lagi ke level {next}' },

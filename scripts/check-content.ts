@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { checkUnit } from '../src/content/check';
 import { COURSE, unitNumber } from '../src/content/course';
 import { TRACK_UNITS } from '../src/content/lines';
+import { untopicedUnits } from '../src/content/topics';
 import { SCENE_WORDS_PER_UNIT } from '../src/content/types';
 import { getWord, WORDS, type WordId } from '../src/content/words';
 import { syllabusLevel } from './hsk-level';
@@ -157,7 +158,10 @@ for (const unit of TRACK_UNITS) {
   const issues = checkUnit(unit, allowed);
   for (const id of taught) trackKnown.add(id);
   for (const { lesson, exercise, message } of issues) fail(`${unit.id} / ${lesson} #${exercise}: ${message}`);
-  if (failures === before)
+  // Every HSK unit needs exactly one topic for the Words page's topic view (src/content/topics.ts).
+for (const id of untopicedUnits()) fail(`${id} is filed under no topic, or more than one, in src/content/topics.ts`);
+
+if (failures === before)
     console.log(`✓ ${unit.id}: ${unit.lessons.length} lessons, ${scene.length} scene words, no issues`);
 }
 
@@ -168,5 +172,8 @@ const titles = [...COURSE, ...TRACK_UNITS].flatMap((u) =>
 for (const { unit, lesson, title } of titles)
   if (titles.find((t) => t.title === title)?.lesson !== lesson)
     fail(`${unit} / ${lesson}: lesson title "${title}" is already used`);
+
+// Every HSK unit needs exactly one topic for the Words page's topic view (src/content/topics.ts).
+for (const id of untopicedUnits()) fail(`${id} is filed under no topic, or more than one, in src/content/topics.ts`);
 
 process.exit(failures > 0 ? 1 : 0);
