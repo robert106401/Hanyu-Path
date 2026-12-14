@@ -46,7 +46,18 @@ for (let i = 0; i < 8; i++) {
 }
 if (!(await click(L.tab))) errors.push(`missing tab ${L.tab}`);
 await sleep(500);
-await p.screenshot({ path: `${shots}/${locale}-${size}.png` });
+// Scroll the card list a screen at a time so every card's preview is captured.
+for (let part = 1; part <= 4; part++) {
+  await p.screenshot({ path: `${shots}/${locale}-${size}-${part}.png` });
+  const moved = await p.evaluate((h) => {
+    const list = [...document.querySelectorAll('div')].find((d) => d.scrollHeight > d.clientHeight + 20 && ['auto', 'scroll'].includes(getComputedStyle(d).overflowY));
+    if (!list || list.scrollTop + list.clientHeight >= list.scrollHeight - 2) return false;
+    list.scrollTop += h * 0.6;
+    return true;
+  }, height);
+  if (!moved) break;
+  await sleep(300);
+}
 const bar = await p.evaluate(() => [...document.querySelectorAll('[role=tab]')].map((e) => [e.innerText.trim(), Math.round(e.getBoundingClientRect().width)]));
 console.log(JSON.stringify({ size, locale, bar, errors }));
 await browser.close();
