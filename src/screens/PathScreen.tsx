@@ -373,7 +373,7 @@ function LevelTabs(props: {
 }) {
   const ui = useUiPalette();
   // The refined look outlines the chosen level instead of filling it, so the bar stays calm.
-  const solid = useThemeStyle() === ThemeStyle.Playful;
+  const solid = useThemeStyle() !== ThemeStyle.Refined;
   return (
     <View style={styles.levelTabs}>
       {LEVELS.map((lv) => {
