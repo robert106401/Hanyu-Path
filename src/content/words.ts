@@ -7,6 +7,7 @@ import { HSK6_ALL_WORDS } from './vocab/hsk6-all';
 import { TRACK_WORDS } from './vocab/tracks';
 import { LIFE_WORDS } from './vocab/life';
 import { LIFE_EAT_WORDS } from './vocab/life-eat';
+import { LIFE_GO_WORDS } from './vocab/life-go';
 import { WORK_WORDS } from './vocab/work';
 import { WORK_2F_WORDS } from './vocab/work-2f';
 import { WORK_3F_WORDS } from './vocab/work-3f';
@@ -181,6 +182,7 @@ export const WORDS = {
   ...TRACK_WORDS,
   ...LIFE_WORDS,
   ...LIFE_EAT_WORDS,
+  ...LIFE_GO_WORDS,
   ...WORK_WORDS,
   ...WORK_2F_WORDS,
   ...WORK_3F_WORDS,
