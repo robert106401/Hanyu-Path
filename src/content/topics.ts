@@ -93,7 +93,7 @@ export const TOPICS: readonly Topic[] = [
   {
     id: TopicId.Work,
     name: { en: 'Work', id: 'Kerja' },
-    hskUnits: [
+    hskUnits: ['hsk5-u3', 
       'hsk3-u12',
       'hsk4-u27',
       'hsk4-u28',
