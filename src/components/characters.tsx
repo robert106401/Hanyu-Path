@@ -27,6 +27,9 @@ const MONOGRAMS: Record<Character, { glyph: string; color: string }> = {
   friend: { glyph: '友', color: '#C2577A' },
   client: { glyph: '林', color: '#8C5A2B' },
   recruiter: { glyph: '周', color: '#2E6E5E' },
+  engineer: { glyph: '工', color: '#4F6B2E' },
+  customer: { glyph: '客', color: '#B5523B' },
+  teammate: { glyph: '布', color: '#1F7A6B' },
 };
 
 /** MONOGRAM_SCALE is how much of a portrait's box its monogram disc fills, so layouts keep their size. */

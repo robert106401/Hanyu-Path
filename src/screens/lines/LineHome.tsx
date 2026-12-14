@@ -539,8 +539,8 @@ export function WorkTower(props: LineHomeProps) {
               onPress={() => setFloor(i)}
               style={[styles.floor, on && { backgroundColor: line.soft, borderColor: line.color }]}
             >
-              <View style={[styles.floorNo, { backgroundColor: on ? line.color : UI.locked }]}>
-                <Text style={[styles.floorNoText, !on && { color: UI.muted }]}>{s.icon}</Text>
+              <View style={[styles.floorNo, { backgroundColor: on ? line.color : built ? line.soft : UI.locked }]}>
+                <Text style={[styles.floorNoText, !on && { color: built ? line.edge : UI.muted }]}>{s.icon}</Text>
               </View>
               <View style={styles.flex}>
                 <Text style={styles.floorName}>{s.name[locale].replace(/^\dF /, '')}</Text>
