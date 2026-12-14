@@ -92,6 +92,7 @@ import { HSK6_UNIT1 } from './hsk6-unit1';
 import { HSK6_UNIT5 } from './hsk6-unit5';
 import { HSK6_UNIT6 } from './hsk6-unit6';
 import { HSK6_UNIT7 } from './hsk6-unit7';
+import { HSK6_UNIT8 } from './hsk6-unit8';
 import type { Unit } from './types';
 
 /**
@@ -198,6 +199,7 @@ export const COURSE: readonly Unit[] = [
   HSK6_UNIT5,
   HSK6_UNIT6,
   HSK6_UNIT7,
+  HSK6_UNIT8,
 ];
 
 /**

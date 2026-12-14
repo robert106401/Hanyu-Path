@@ -49,7 +49,7 @@ export const TOPICS: readonly Topic[] = [
   {
     id: TopicId.Health,
     name: { en: 'Health & sport', id: 'Sehat & olahraga' },
-    hskUnits: ['hsk1-u14', 'hsk2-u5', 'hsk2-u8', 'hsk3-u4', 'hsk3-u9', 'hsk4-u8', 'hsk4-u9'],
+    hskUnits: ['hsk1-u14', 'hsk2-u5', 'hsk2-u8', 'hsk3-u4', 'hsk3-u9', 'hsk4-u8', 'hsk4-u9', 'hsk6-u8'],
   },
   {
     id: TopicId.People,
