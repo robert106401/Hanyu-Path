@@ -394,7 +394,7 @@ function ClozeBody(props: { body: Line; first: number; current?: number }) {
       {glyphsOf(props.body).map((g, i) => {
         if (g.kind === 'word') return g.hanzi;
         if (g.kind === 'punct') return g.text;
-        if (g.kind !== 'gap') return '';
+        if (g.kind === 'break') return '\n';
         const no = gap++;
         return (
           <Text key={i} style={no === props.current ? styles.gapNow : undefined}>

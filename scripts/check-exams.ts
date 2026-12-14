@@ -35,6 +35,7 @@ const isWordId = (token: string): token is WordId => token in WORDS;
 function checkLine(paper: ExamPaper, where: string, line: Line) {
   checkShapes(paper, where, line);
   const tokens = tokensOf(line);
+  checkHidden(paper, where, tokens);
   tokens.forEach((token, i) => {
     if (token === BLANK || token === TURN || (PUNCT as readonly string[]).includes(token)) return;
     const id = wordOfToken(token);
@@ -56,6 +57,41 @@ function checkLine(paper: ExamPaper, where: string, line: Line) {
     if (NUMBERS.has(id) && next === '多') fail(where, `${id}多 is an approximate number (二级语法点 147)`);
   });
 }
+
+/** HIDDEN_LEVELS maps every listed syllabus word of two or more characters to its level, for checkHidden. */
+const HIDDEN_LEVELS = new Map(
+  Object.entries((JSON.parse(readFileSync('data/hsk-levels-2025.json', 'utf8')) as { levels: Record<string, number> }).levels).filter(([w]) => w.length > 1),
+);
+
+/**
+ * checkHidden catches a word above the level that segmentation split into lower-level pieces
+ * (当初 → 当 + 初, 吵架 → 吵 + 架): any run of whole tokens that spells a listed word above the
+ * paper's level fails. Only runs that start and end on token boundaries count, so 学生 inside
+ * 大学生 is not mistaken for anything.
+ */
+function checkHidden(paper: ExamPaper, where: string, tokens: readonly string[]) {
+  const hanzi = tokens.map((t) => {
+    const id = wordOfToken(t);
+    return isWordId(id) && !getWord(id).proper ? getWord(id).hanzi : null;
+  });
+  for (let i = 0; i < hanzi.length; i++) {
+    let joined = hanzi[i];
+    for (let j = i + 1; j < hanzi.length && j < i + 4 && joined !== null; j++) {
+      const next = hanzi[j];
+      if (next === null) break;
+      joined += next;
+      const level = HIDDEN_LEVELS.get(joined);
+      if (level !== undefined && level > paper.level && !ALLOWED_SPLITS.has(joined))
+        fail(where, `${tokens.slice(i, j + 1).join(' ')} spells ${joined}, an HSK ${level} word`);
+    }
+  }
+}
+
+/**
+ * ALLOWED_SPLITS are higher-level words whose pieces also make an ordinary low-level phrase:
+ * 一个人 (个人), 才+能 (才能), 学+会 resultative (学会), 得_get+了 (得了 第一名), 一道 题 (道 as measure word).
+ */
+const ALLOWED_SPLITS = new Set<string>(['个人', '才能', '学会', '得了', '一道']);
 
 /** ABOVE_LEVEL lists grammar shapes above a level that can be built from its words, by the highest level they are allowed at. */
 const ABOVE_LEVEL: [number, string, RegExp][] = [
@@ -324,10 +360,11 @@ function checkAnswerOrder(where: string, part: Part, spec: PartSpec) {
     return;
   }
   if (part.kind === PartKind.Order) {
-    // The paragraphs are printed shuffled: the story order must stay far from A B C D E (or its reverse).
+    // The paragraphs are printed shuffled: the story order must not nearly follow A B C D E (or its reverse).
+    // Every order of five has a run of three (the sample's B A E D C too), so a run of four is the limit.
     part.items.forEach((story, i) => {
       const n = story.order.length;
-      if (longestRun(story.order, 1) >= n - 2 || longestRun(story.order, -1) >= n - 2)
+      if (longestRun(story.order, 1) >= n - 1 || longestRun(story.order, -1) >= n - 1)
         fail(`${where} story ${i + 1}`, `story order ${letters(story.order)} is close to the printed order`);
     });
     return;
