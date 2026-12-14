@@ -6,6 +6,8 @@ import { LIFE_CARE_PHARMACY } from './tracks/life-care-pharmacy';
 import { LIFE_FRIENDS_ADD } from './tracks/life-friends-add';
 import { LIFE_SHOP_SCAN } from './tracks/life-shop-scan';
 import { LIFE_EAT_HALAL } from './tracks/life-eat-halal';
+import { LIFE_EAT_TEA } from './tracks/life-eat-tea';
+import { LIFE_EAT_DELIVERY } from './tracks/life-eat-delivery';
 import { WORK_FIRST_DAY } from './tracks/work-first-day';
 import { WORK_1F_TASKS } from './tracks/work-1f-tasks';
 import { WORK_1F_MEETING } from './tracks/work-1f-meeting';
@@ -101,8 +103,8 @@ export const LIFE: Line = {
       stops: [
         stop(LIFE_EAT_MENU.id, LIFE_EAT_MENU.title.en, LIFE_EAT_MENU.title.id, 1, LIFE_EAT_MENU),
         stop(LIFE_EAT_HALAL.id, LIFE_EAT_HALAL.title.en, LIFE_EAT_HALAL.title.id, 3, LIFE_EAT_HALAL),
-        stop('life-eat-tea', 'Milk tea, less sugar', 'Teh susu, kurang gula', 2),
-        stop('life-eat-delivery', 'Order a delivery', 'Pesan antar makanan', 3),
+        stop(LIFE_EAT_TEA.id, LIFE_EAT_TEA.title.en, LIFE_EAT_TEA.title.id, 3, LIFE_EAT_TEA),
+        stop(LIFE_EAT_DELIVERY.id, LIFE_EAT_DELIVERY.title.en, LIFE_EAT_DELIVERY.title.id, 4, LIFE_EAT_DELIVERY),
       ],
     },
     {
