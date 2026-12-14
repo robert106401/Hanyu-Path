@@ -209,6 +209,7 @@ function Main() {
         {tab === Tab.Words && (
           <WordsScreen
             completed={progress.completed}
+            line={progress.line}
             deck={progress.deck}
             locale={progress.locale}
             onReview={() => setRoute({ screen: 'srs', items: buildReview(progress.deck, new Date()), attempt: Date.now() })}
