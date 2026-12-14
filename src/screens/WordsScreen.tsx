@@ -10,7 +10,7 @@ import { Press3D, useCardShape } from '../components/ui';
 import type { Locale } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t, type StringKey } from '../i18n';
-import { daysUntilDue, dueWords, type Deck } from '../state/srs';
+import { CONFIRM_PER_REVIEW, daysUntilDue, dueWords, type Deck } from '../state/srs';
 import { COLORS, UI, FONT, ThemeStyle, UI_FONT } from '../theme';
 import { SCENE_INK, SCENE_WORD_COPY, SceneWordTag } from '../components/SceneWordTag';
 import { LineId, lineOf } from '../content/lines';
@@ -27,7 +27,11 @@ import {
   startingShelf,
   WordFilter,
   WordLens,
+  wordStatus,
+  WordStatus,
 } from './words/wordShelves';
+import { WordPreview } from './words/WordPreview';
+import { pt } from './placement/copy';
 
 /**
  * WordsView is everything the learner has picked on the page: the lens (level or topic), which
@@ -45,6 +49,7 @@ const LENS_LABELS: readonly { lens: WordLens; label: StringKey }[] = [
 const FILTER_LABELS: readonly { filter: WordFilter; label: StringKey }[] = [
   { filter: WordFilter.All, label: 'filterAll' },
   { filter: WordFilter.Learned, label: 'filterLearned' },
+  { filter: WordFilter.ToConfirm, label: 'filterToConfirm' },
   { filter: WordFilter.Due, label: 'filterDue' },
 ];
 
@@ -61,6 +66,8 @@ type WordBlock = {
   words: readonly WordId[];
   known: ReadonlySet<WordId>;
   learned: number;
+  /** confirming counts the block's words from tested-out units still to confirm. */
+  confirming: number;
   shown: readonly WordId[];
   /** levelTags marks each HSK word with its level, in line scenes where HSK and scene words mix. */
   levelTags: boolean;
@@ -72,9 +79,22 @@ type WordBlock = {
  * short list of units. A search box finds any word by hanzi, pinyin or meaning on every shelf,
  * and a filter narrows to learned words or the ones due for review.
  */
-export function WordsScreen(props: { completed: readonly string[]; line: LineId; deck: Deck; locale: Locale; onReview: () => void }) {
+export function WordsScreen(props: {
+  completed: readonly string[];
+  line: LineId;
+  deck: Deck;
+  /** toConfirm lists words from tested-out units the learner has not confirmed yet. */
+  toConfirm: readonly WordId[];
+  locale: Locale;
+  onReview: () => void;
+  /** onConfirm checks the given words now, e.g. one unit's words still to confirm. */
+  onConfirm: (words: readonly WordId[]) => void;
+}) {
   const { locale, deck, completed } = props;
-  const learned = learnedWords(completed);
+  const learned = learnedWords(completed, deck);
+  const confirm = new Set(props.toConfirm);
+  // The word being previewed in the sheet; the sheet shows while this is set.
+  const [preview, setPreview] = useState<WordId | null>(null);
   const openAt = (key: string): ReadonlySet<string> => {
     const unit = currentUnit(shelfByKey(key).units, completed);
     return new Set(unit ? [unit] : []);
@@ -92,7 +112,7 @@ export function WordsScreen(props: { completed: readonly string[]; line: LineId;
   const shelfRow = useRef<ScrollViewInstance>(null);
   const revealShelf = (e: LayoutChangeEvent) => shelfRow.current?.scrollTo({ x: Math.max(0, e.nativeEvent.layout.x - CONTENT_PAD), animated: false });
 
-  const pool: readonly Omit<WordBlock, 'learned' | 'shown'>[] = searching
+  const pool: readonly Omit<WordBlock, 'learned' | 'confirming' | 'shown'>[] = searching
     ? searchAll(view.query).map((g) => ({ id: g.key, tag: '', title: g.name[locale], words: g.words, known: learned, levelTags: false }))
     : shelf.units.map((u) => ({
         id: u.unit.id,
@@ -105,19 +125,28 @@ export function WordsScreen(props: { completed: readonly string[]; line: LineId;
       }));
   const keep = (w: WordId, known: ReadonlySet<WordId>): boolean => {
     if (view.filter === WordFilter.Learned) return known.has(w);
+    if (view.filter === WordFilter.ToConfirm) return !known.has(w) && confirm.has(w);
     if (view.filter === WordFilter.Due) return isDue(deck, w, now);
     return true;
   };
   const counts: Record<WordFilter, number> = {
     [WordFilter.All]: new Set(pool.flatMap((b) => b.words)).size,
     [WordFilter.Learned]: new Set(pool.flatMap((b) => b.words.filter((w) => b.known.has(w)))).size,
+    [WordFilter.ToConfirm]: new Set(pool.flatMap((b) => b.words.filter((w) => !b.known.has(w) && confirm.has(w)))).size,
     [WordFilter.Due]: new Set(pool.flatMap((b) => b.words.filter((w) => isDue(deck, w, now)))).size,
   };
   const blocks: WordBlock[] = pool
-    .map((b) => ({ ...b, learned: b.words.filter((w) => b.known.has(w)).length, shown: b.words.filter((w) => keep(w, b.known)) }))
+    .map((b) => ({
+      ...b,
+      learned: b.words.filter((w) => b.known.has(w)).length,
+      confirming: b.words.filter((w) => !b.known.has(w) && confirm.has(w)).length,
+      shown: b.words.filter((w) => keep(w, b.known)),
+    }))
     .filter((b) => b.shown.length > 0);
   // A search or the due filter shows a short, chosen set, so every block opens; otherwise the learner decides.
-  const expandAll = searching || view.filter === WordFilter.Due;
+  const expandAll = searching || view.filter === WordFilter.Due || view.filter === WordFilter.ToConfirm;
+  // The To confirm chip only appears for learners who tested out of units.
+  const filters = FILTER_LABELS.filter((f) => f.filter !== WordFilter.ToConfirm || confirm.size > 0);
 
   const pickShelf = (key: string) => setView({ ...view, shelf: key, open: openAt(key) });
   const pickLens = (lens: WordLens) => {
@@ -134,7 +163,9 @@ export function WordsScreen(props: { completed: readonly string[]; line: LineId;
   return (
     <View style={styles.screen}>
       <ScrollView style={styles.body} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        {learned.size > 0 && <ReviewStrip due={due} locale={locale} onReview={props.onReview} />}
+        {(learned.size > 0 || confirm.size > 0) && (
+          <ReviewStrip due={due} confirming={Math.min(confirm.size, CONFIRM_PER_REVIEW)} locale={locale} onReview={props.onReview} />
+        )}
         <View style={styles.toolRow}>
           <SearchBox query={view.query} locale={locale} onChange={(query) => setView({ ...view, query })} />
           <View style={styles.lens}>
@@ -169,7 +200,7 @@ export function WordsScreen(props: { completed: readonly string[]; line: LineId;
           })}
         </ScrollView>
         <View style={styles.filters}>
-          {FILTER_LABELS.map((f) => (
+          {filters.map((f) => (
             <FilterChip
               key={f.filter}
               label={t(locale, f.label)}
@@ -179,6 +210,7 @@ export function WordsScreen(props: { completed: readonly string[]; line: LineId;
             />
           ))}
         </View>
+        <Legend confirming={confirm.size > 0} locale={locale} />
         {blocks.length === 0 && (
           <Text style={styles.empty}>{t(locale, view.filter === WordFilter.Due && !searching ? 'noWordsDue' : 'noWordsMatch')}</Text>
         )}
@@ -190,25 +222,33 @@ export function WordsScreen(props: { completed: readonly string[]; line: LineId;
             deck={deck}
             now={now}
             locale={locale}
+            toConfirm={confirm}
             onToggle={expandAll ? undefined : () => toggleUnit(b.id)}
+            onPreview={setPreview}
+            onConfirm={() => props.onConfirm(b.words.filter((w) => !b.known.has(w) && confirm.has(w)))}
           />
         ))}
       </ScrollView>
+      {preview && <WordPreview word={preview} locale={locale} onClose={() => setPreview(null)} />}
     </View>
   );
 }
 
 /** ReviewStrip is the one-line daily review bar: how many words are due and the button to start. */
-function ReviewStrip(props: { due: number; locale: Locale; onReview: () => void }) {
+function ReviewStrip(props: { due: number; confirming: number; locale: Locale; onReview: () => void }) {
   const refined = useThemeStyle() === ThemeStyle.Refined;
-  const done = props.due === 0;
+  const done = props.due === 0 && props.confirming === 0;
+  const parts = [
+    ...(props.due > 0 ? [`${props.due} ${t(props.locale, 'wordsDue')}`] : []),
+    ...(props.confirming > 0 ? [pt(props.locale, 'toConfirmCount', { n: props.confirming })] : []),
+  ];
   return (
     <View style={[styles.review, useCardShape(), done && !refined && styles.reviewDone]}>
       {refined ? <ReviewIcon done={done} /> : <Panda size={44} mood={done ? 'cheer' : 'happy'} />}
       <View style={styles.reviewText}>
         <Text style={styles.reviewTitle}>{t(props.locale, 'reviewDue')}</Text>
-        <Text style={styles.reviewHint} numberOfLines={1}>
-          {done ? t(props.locale, 'allCaughtUp') : `${props.due} ${t(props.locale, 'wordsDue')}`}
+        <Text style={styles.reviewHint} numberOfLines={2}>
+          {done ? t(props.locale, 'allCaughtUp') : parts.join(' · ')}
         </Text>
       </View>
       {!done && (
@@ -298,7 +338,10 @@ function UnitBlock(props: {
   deck: Deck;
   now: Date;
   locale: Locale;
+  toConfirm: ReadonlySet<WordId>;
   onToggle?: () => void;
+  onPreview: (word: WordId) => void;
+  onConfirm: () => void;
 }) {
   const { item, locale } = props;
   const words = item.words;
@@ -333,6 +376,7 @@ function UnitBlock(props: {
         </View>
         <Text style={styles.blockCount}>
           {item.learned}/{words.length}
+          {item.confirming > 0 && <Text style={styles.blockConfirm}> · {item.confirming}?</Text>}
         </Text>
         {props.onToggle && (
           <Svg width={14} height={14} viewBox="0 0 24 24" style={props.open ? styles.chevronOpen : undefined}>
@@ -346,13 +390,20 @@ function UnitBlock(props: {
           <Text style={styles.sceneNoteText}>{SCENE_WORD_COPY.explain[locale]}</Text>
         </View>
       )}
+      {props.open && item.confirming > 0 && (
+        <Pressable accessibilityRole="button" onPress={props.onConfirm} style={({ pressed }) => [styles.confirmBar, pressed && { opacity: 0.8 }]}>
+          <Text style={styles.confirmText}>{pt(locale, 'confirmUnitHint', { n: item.confirming })}</Text>
+          <Text style={styles.confirmAction}>{pt(locale, 'confirmUnit')}</Text>
+        </Pressable>
+      )}
       {props.open && (
         <View style={styles.grid}>
           {item.shown.map((id) => (
             <WordCard
               key={id}
               id={id}
-              open={item.known.has(id)}
+              status={wordStatus(id, item.known, props.toConfirm)}
+              onPreview={() => props.onPreview(id)}
               days={props.deck[id] ? daysUntilDue(props.deck[id], props.now) : undefined}
               locale={locale}
               levelTag={item.levelTags}
@@ -365,15 +416,26 @@ function UnitBlock(props: {
   );
 }
 
-/** WordCard is one word: picture, pinyin, hanzi and meaning; learned words play their sound when tapped. */
-function WordCard(props: { id: WordId; open: boolean; days?: number; locale: Locale; levelTag: boolean; style: object }) {
+/**
+ * WordCard is one word: picture, pinyin, hanzi and meaning. Learned words and words to confirm
+ * play their sound when tapped; a word not reached yet is faded and opens a preview instead.
+ */
+function WordCard(props: { id: WordId; status: WordStatus; onPreview: () => void; days?: number; locale: Locale; levelTag: boolean; style: object }) {
   const w = getWord(props.id);
+  const notYet = props.status === WordStatus.NotYet;
+  const confirming = props.status === WordStatus.ToConfirm;
   return (
-    <Press3D label={w.hanzi} disabled={!props.open} onPress={() => speakChinese(w.hanzi)} bg={UI.surface} edge={UI.line} style={props.style}>
-      <View style={!props.open && styles.locked}>
-        <View style={styles.art}>
+    <Press3D
+      label={w.hanzi}
+      onPress={notYet ? props.onPreview : () => speakChinese(w.hanzi)}
+      bg={UI.surface}
+      edge={confirming ? COLORS.gold : UI.line}
+      style={[props.style, confirming && styles.confirmCard]}
+    >
+      <View>
+        <View style={[styles.art, notYet && styles.faded]}>
           <WordPicture word={props.id} width={76} />
-          <View style={styles.corner}>{props.open ? <SoundIcon /> : <LockIcon />}</View>
+          <View style={styles.corner}>{notYet ? <LockIcon /> : <SoundIcon />}</View>
           {w.scene ? (
             <View style={[styles.sceneTag, styles.sceneCorner]}>
               <Text style={styles.sceneCornerText}>{SCENE_WORD_COPY.short[props.locale]}</Text>
@@ -386,7 +448,7 @@ function WordCard(props: { id: WordId; open: boolean; days?: number; locale: Loc
             )
           )}
         </View>
-        <View style={styles.card}>
+        <View style={[styles.card, notYet && styles.faded]}>
           <Text style={styles.pinyin} numberOfLines={1}>
             {w.pinyin}
           </Text>
@@ -398,8 +460,49 @@ function WordCard(props: { id: WordId; open: boolean; days?: number; locale: Loc
           </Text>
         </View>
         {props.days !== undefined && <DueTag days={props.days} locale={props.locale} />}
+        {confirming && <CardFoot text={pt(props.locale, 'toConfirmTag')} tone={FootTone.Confirm} />}
+        {notYet && <CardFoot text={pt(props.locale, 'previewTag')} tone={FootTone.NotYet} />}
       </View>
     </Press3D>
+  );
+}
+
+/** FootTone colours a card's footer: gold for a word to confirm, quiet for one not reached yet. */
+const FootTone = { Confirm: 'confirm', NotYet: 'notYet' } as const;
+type FootTone = (typeof FootTone)[keyof typeof FootTone];
+
+/** CardFoot is the footer strip of a word that has no review date: to confirm, or tap to preview. */
+function CardFoot(props: { text: string; tone: FootTone }) {
+  const confirm = props.tone === FootTone.Confirm;
+  return (
+    <View style={[styles.due, confirm ? styles.footConfirm : styles.footNotYet]}>
+      <Text style={[styles.dueText, confirm && { color: UI.goldInk }]}>{props.text}</Text>
+    </View>
+  );
+}
+
+/**
+ * Legend explains the card looks in one line: learned, to confirm (only after a test), and
+ * faded words not reached yet, which can be tapped to preview.
+ */
+function Legend(props: { confirming: boolean; locale: Locale }) {
+  return (
+    <View style={styles.legend}>
+      <View style={styles.legendItem}>
+        <View style={[styles.swatch, { borderColor: UI.lineEdge, backgroundColor: UI.surface }]} />
+        <Text style={styles.legendText}>{pt(props.locale, 'legendLearned')}</Text>
+      </View>
+      {props.confirming && (
+        <View style={styles.legendItem}>
+          <View style={[styles.swatch, styles.swatchConfirm]} />
+          <Text style={styles.legendText}>{pt(props.locale, 'legendConfirm')}</Text>
+        </View>
+      )}
+      <View style={styles.legendItem}>
+        <View style={[styles.swatch, { borderColor: UI.line, backgroundColor: UI.locked }]} />
+        <Text style={styles.legendText}>{pt(props.locale, 'legendNotYet')}</Text>
+      </View>
+    </View>
   );
 }
 
@@ -547,7 +650,29 @@ const styles = StyleSheet.create({
   lensText: { fontSize: 13, fontWeight: '800', color: UI.muted },
   lensTextOn: { color: UI.ink },
   card: { alignItems: 'center', paddingTop: 5, paddingBottom: 7, paddingHorizontal: 4 },
-  locked: { opacity: 0.4 },
+  faded: { opacity: 0.4 },
+  confirmCard: { borderStyle: 'dashed' },
+  footConfirm: { backgroundColor: UI.goldSoft },
+  footNotYet: { backgroundColor: UI.bg },
+  blockConfirm: { color: UI.goldInk },
+  confirmBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginHorizontal: BLOCK_PAD,
+    marginBottom: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 10,
+    backgroundColor: UI.goldSoft,
+  },
+  confirmText: { flex: 1, fontSize: 12.5, fontWeight: '600', color: UI.goldInk },
+  confirmAction: { fontSize: 13, fontWeight: '800', color: UI.goldInk },
+  legend: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingHorizontal: 2 },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  swatch: { width: 12, height: 12, borderRadius: 3, borderWidth: 1.5 },
+  swatchConfirm: { borderColor: COLORS.gold, borderStyle: 'dashed', backgroundColor: UI.goldSoft },
+  legendText: { fontSize: 12, fontWeight: '600', color: UI.muted },
   pinyin: { fontSize: 11.5, fontWeight: '700', color: UI.primary },
   hanzi: { fontFamily: FONT.hanzi, fontSize: 24, lineHeight: 31, fontWeight: '700' },
   meaning: { fontSize: 11.5, fontWeight: '600', color: UI.muted },

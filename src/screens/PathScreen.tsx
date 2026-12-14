@@ -17,10 +17,15 @@ import { useHomeLayout, useThemeStyle, useUiPalette } from '../appearance/store'
 import { HomeLayout } from '../appearance/themes';
 import { getWord } from '../content/words';
 import { LIFE, LineId, WORK } from '../content/lines';
+import { STAGES } from '../content/stages';
+import { currentLesson, currentStageIndex, LessonState, lessonState, levelPassed, passedLessons, unitFinished, unitsToSkip } from '../state/course';
+import { JumpSheet } from './placement/JumpSheet';
+import { pt } from './placement/copy';
 import { ForkSign, levelDone, LifeTown, LineMap, LineSwitch, WorkTower } from './lines/LineHome';
 
-const NodeState = { Done: 'done', Current: 'current', Locked: 'locked' } as const;
-type NodeState = (typeof NodeState)[keyof typeof NodeState];
+/** NodeState is a lesson stop's look; it is the lesson's place in the course (done, tested out, next, locked). */
+const NodeState = LessonState;
+type NodeState = LessonState;
 
 /** ROW is the vertical space each lesson stop takes on the path. */
 const ROW = 140;
@@ -135,31 +140,33 @@ type Props = {
   onLocale: (locale: Locale) => void;
   onLine: (line: LineId) => void;
   onStart: (lesson: Lesson) => void;
+  /** onJumpTest starts a jump test to the start of a stage, once the learner has read what it involves. */
+  onJumpTest: (stage: number) => void;
 };
 
 /** PathScreen is the home screen: streak and XP, then each unit's winding lesson path. */
 export function PathScreen(props: Props) {
   const { locale, completed, xp, streak, line, goals } = props.progress;
   const [mapOpen, setMapOpen] = useState(false);
+  // The stage a jump test is being offered for; the sheet explaining it shows while this is set.
+  const [offer, setOffer] = useState<number | null>(null);
   // The theme decides how unit headers and the mascot look; the learner's layout pick decides map or outline.
   const refined = useThemeStyle() === ThemeStyle.Refined;
   const homeLayout = useHomeLayout();
   const outline = homeLayout === HomeLayout.List;
   const geo = GEOMETRY[homeLayout];
-  const lessons = COURSE.flatMap((u) => u.lessons);
-  const firstOpen = lessons.findIndex((l) => !completed.includes(l.id));
-
-  const stateOf = (lesson: Lesson): NodeState => {
-    if (completed.includes(lesson.id)) return NodeState.Done;
-    return lessons.indexOf(lesson) === firstOpen ? NodeState.Current : NodeState.Locked;
-  };
+  const current = currentLesson(props.progress);
+  const stateOf = (lesson: Lesson): NodeState => lessonState(props.progress, lesson, current);
+  // Gates such as "past HSK 3" count tested-out units as passed; done counts below do not.
+  const passed = passedLessons(props.progress);
+  const hereStage = currentStageIndex(props.progress);
 
   // The home screen remounts every time the learner comes back from a lesson, so centring the
   // current stop once its layout is known covers both the first open and the return trip.
   // The scroll view is keyed by the current lesson, so a cloud merge that moves it re-measures and re-centres.
   const scrollRef = useRef<ScrollViewInstance>(null);
   const layout = useRef<CurrentStopLayout>({ done: false });
-  const currentId = lessons[firstOpen]?.id;
+  const currentId = current?.id;
   const currentUnit = COURSE.findIndex((u) => u.lessons.some((l) => l.id === currentId));
   const currentRow = currentUnit < 0 ? -1 : COURSE[currentUnit].lessons.findIndex((l) => l.id === currentId);
   const currentLevel = COURSE[currentUnit]?.level ?? LEVELS[LEVELS.length - 1];
@@ -209,14 +216,16 @@ export function PathScreen(props: Props) {
       </View>
       <LineSwitch line={line} goals={goals} locale={locale} onSelect={props.onLine} onMap={() => setMapOpen(true)} />
 
-      {line === LineId.Life && <LifeTown line={LIFE} completed={completed} locale={locale} onStart={props.onStart} />}
-      {line === LineId.Work && <WorkTower line={WORK} completed={completed} locale={locale} onStart={props.onStart} />}
+      {line === LineId.Life && <LifeTown line={LIFE} completed={passed} locale={locale} onStart={props.onStart} />}
+      {line === LineId.Work && <WorkTower line={WORK} completed={passed} locale={locale} onStart={props.onStart} />}
       {line === LineId.Hsk && (
       <>
       <LevelTabs
         selected={level}
         reached={currentLevel}
-        unitsDone={(lv) => COURSE.filter((u) => u.level === lv && u.lessons.every((l) => completed.includes(l.id))).length}
+        unitsDone={(lv) => COURSE.filter((u) => u.level === lv && unitFinished(props.progress, u)).length}
+        testedOut={(lv) => levelPassed(props.progress, lv)}
+        locale={locale}
         onSelect={setLevel}
       />
 
@@ -226,8 +235,14 @@ export function PathScreen(props: Props) {
         contentContainerStyle={styles.scroll}
         onLayout={(e) => centreCurrentStop({ viewport: e.nativeEvent.layout.height })}
       >
+        {level > currentLevel && <JumpLevelCard level={level} locale={locale} onPress={() => setOffer(STAGES.findIndex((s) => s.level === level))} />}
         {COURSE.map((unit, ui) => {
           if (unit.level !== level) return null;
+          const stage = STAGES.findIndex((s) => s.units[0] === unit);
+          const stageInfo = STAGES[stage];
+          const divider = stageInfo && stage > hereStage && stageInfo.number > 1 && (
+            <StageDivider key={`d-${unit.id}`} stage={stage} locale={locale} onJump={() => setOffer(stage)} />
+          );
           const done = unit.lessons.filter((l) => completed.includes(l.id)).length;
           const holdsCurrent = ui === currentUnit;
           const look = lookOf(unit, ui);
@@ -238,8 +253,9 @@ export function PathScreen(props: Props) {
           );
           return (
             <View key={unit.id} onLayout={holdsCurrent ? (e) => centreCurrentStop({ unitY: measuredY(e) }) : undefined}>
+              {divider}
               {refined ? (
-                <UnitCard unit={unit} index={ui} done={done} locale={locale} />
+                <UnitCard unit={unit} index={ui} done={done} skipped={props.progress.skipped.includes(unit.id) && done < unit.lessons.length} locale={locale} />
               ) : (
                 <Animated.View
                   entering={FadeInDown.duration(400)}
@@ -329,19 +345,29 @@ export function PathScreen(props: Props) {
           );
         })}
 
-        {level === 1 && levelDone(1, completed) && <ForkSign line={LIFE} locale={locale} onPress={() => props.onLine(LineId.Life)} />}
-        {level === 3 && levelDone(3, completed) && <ForkSign line={WORK} locale={locale} onPress={() => props.onLine(LineId.Work)} />}
+        {level === 1 && levelDone(1, passed) && <ForkSign line={LIFE} locale={locale} onPress={() => props.onLine(LineId.Life)} />}
+        {level === 3 && levelDone(3, passed) && <ForkSign line={WORK} locale={locale} onPress={() => props.onLine(LineId.Work)} />}
         <NextLevel level={level} locale={locale} onSelect={setLevel} />
         <Text style={styles.note}>{t(locale, 'prototype')}</Text>
       </ScrollView>
       </>
       )}
 
+      {offer !== null && (
+        <JumpSheet
+          target={offer}
+          units={unitsToSkip(props.progress, offer)}
+          locale={locale}
+          onClose={() => setOffer(null)}
+          onStart={() => props.onJumpTest(offer)}
+        />
+      )}
+
       {mapOpen && (
         <LineMap
           line={line}
           hskLevel={currentLevel}
-          completed={completed}
+          completed={passed}
           locale={locale}
           onClose={() => setMapOpen(false)}
           onSelect={(next) => {
@@ -362,6 +388,9 @@ function LevelTabs(props: {
   selected: HskLevel;
   reached: HskLevel;
   unitsDone: (level: HskLevel) => number;
+  /** testedOut reports a level that is behind the learner, studied or tested out of. */
+  testedOut: (level: HskLevel) => boolean;
+  locale: Locale;
   onSelect: (level: HskLevel) => void;
 }) {
   const ui = useUiPalette();
@@ -375,6 +404,7 @@ function LevelTabs(props: {
         const locked = lv > props.reached;
         const total = COURSE.filter((u) => u.level === lv).length;
         const done = props.unitsDone(lv);
+        const skipped = done < total && props.testedOut(lv);
         const filled = on && solid;
         const ink = filled ? '#fff' : locked ? ui.lockedEdge : theme.edge;
         return (
@@ -395,17 +425,56 @@ function LevelTabs(props: {
             <View style={styles.levelTabHead}>
               <Text numberOfLines={1} style={[styles.levelTabText, { color: ink }]}>HSK {lv}</Text>
               {locked && <LockIcon color={ink} />}
-              {done === total && <CheckIcon color={ink} />}
+              {(done === total || skipped) && <CheckIcon color={ink} />}
             </View>
             <View style={[styles.levelTabTrack, { backgroundColor: filled ? '#ffffff55' : UI.line }]}>
-              <View style={[styles.levelTabFill, { width: `${(done / total) * 100}%`, backgroundColor: filled ? '#fff' : theme.bg }]} />
+              <View
+                style={[
+                  styles.levelTabFill,
+                  { width: `${(skipped ? 1 : done / total) * 100}%`, backgroundColor: filled ? '#fff' : theme.bg },
+                  skipped && { opacity: 0.4 },
+                ]}
+              />
             </View>
             <Text style={[styles.levelTabCount, { color: filled ? '#fff' : UI.muted }]}>
-              {done}/{total}
+              {skipped ? pt(props.locale, 'skippedTag') : `${done}/${total}`}
             </Text>
           </Pressable>
         );
       })}
+    </View>
+  );
+}
+
+/** JumpLevelCard heads a level the learner has not reached yet with the offer to test into it. */
+function JumpLevelCard(props: { level: HskLevel; locale: Locale; onPress: () => void }) {
+  return (
+    <View style={styles.jumpCard}>
+      <View style={styles.jumpCardText}>
+        <Text style={styles.jumpCardTitle}>{pt(props.locale, 'jumpLevelCard', { n: props.level })}</Text>
+        <Text style={styles.jumpCardHint}>{pt(props.locale, 'jumpLevelHint')}</Text>
+      </View>
+      <Pressable accessibilityRole="button" onPress={props.onPress} style={({ pressed }) => [styles.jumpButton, pressed && { opacity: 0.85 }]}>
+        <Text style={styles.jumpButtonText}>{pt(props.locale, 'jumpTest')}</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+/** StageDivider marks where a later stage of a level begins, with a "Jump here" test. */
+function StageDivider(props: { stage: number; locale: Locale; onJump: () => void }) {
+  const s = STAGES[props.stage];
+  const first = unitNumber(s.units[0]);
+  const last = unitNumber(s.units[s.units.length - 1]);
+  return (
+    <View style={styles.divider}>
+      <Text style={styles.dividerText}>
+        {pt(props.locale, 'stage', { n: s.number })} · {t(props.locale, 'unit')} {first}–{last}
+      </Text>
+      <View style={styles.dividerLine} />
+      <Pressable accessibilityRole="button" onPress={props.onJump} style={({ pressed }) => [styles.dividerJump, pressed && { opacity: 0.7 }]}>
+        <Text style={styles.dividerJumpText}>{pt(props.locale, 'jumpHere')}</Text>
+      </Pressable>
     </View>
   );
 }
@@ -447,7 +516,7 @@ function CheckIcon(props: { color: string }) {
  * UnitCard is the refined look's unit header: a plain card with the level tag, the
  * unit's title and scene, a slim progress bar and the unit's emblem in a level-tinted tile.
  */
-function UnitCard(props: { unit: Unit; index: number; done: number; locale: Locale }) {
+function UnitCard(props: { unit: Unit; index: number; done: number; skipped: boolean; locale: Locale }) {
   const { unit, locale } = props;
   const theme = themeOf(unit.level);
   const total = unit.lessons.length;
@@ -457,6 +526,7 @@ function UnitCard(props: { unit: Unit; index: number; done: number; locale: Loca
       <View style={styles.bannerText}>
         <Text style={[styles.unitKicker, { color: theme.edge }]}>
           HSK {unit.level} · {t(locale, 'unit')} {unitNumber(unit) ?? props.index + 1}
+          {props.skipped && <Text style={{ color: UI.muted }}> · {pt(locale, 'skippedTag')}</Text>}
         </Text>
         <Text style={styles.unitTitle}>{unit.title[locale]}</Text>
         <Text style={styles.unitScene}>{unit.scene[locale]}</Text>
@@ -497,10 +567,12 @@ function LessonStep(props: {
   const done = state === NodeState.Done;
   const current = state === NodeState.Current;
   const locked = state === NodeState.Locked;
+  const skipped = state === NodeState.Skipped;
   const words = lesson.teaches.map((id) => getWord(id).hanzi);
-  const detail = words.length === 0
+  const about = words.length === 0
     ? LEVEL_COPY.mixedPractice[locale]
     : `${words.length} ${LEVEL_COPY.words[locale]} · ${words.slice(0, 4).join(' ')}${words.length > 4 ? ' …' : ''}`;
+  const detail = skipped ? `${pt(locale, 'skippedTag')} · ${about}` : about;
   return (
     <View style={styles.step}>
       <View style={styles.rail}>
@@ -510,9 +582,12 @@ function LessonStep(props: {
             styles.stop,
             done && { backgroundColor: UI.primary, borderColor: UI.primary },
             current && { borderColor: UI.primary, backgroundColor: UI.surface },
+            skipped && styles.stopSkipped,
           ]}
         >
-          {done ? (
+          {skipped ? (
+            <CheckIcon color={UI.primary} />
+          ) : done ? (
             <CheckIcon color="#fff" />
           ) : (
             <Text style={[styles.stopText, current && { color: UI.primary }]}>{props.number}</Text>
@@ -580,6 +655,7 @@ function Trail(props: { offsets: readonly number[]; doneCount: number }) {
 const NODE_COLORS: Record<NodeState, { bg: string; edge: string; icon: string }> = {
   done: { bg: COLORS.gold, edge: COLORS.goldEdge, icon: '#fff' },
   current: { bg: UI.primary, edge: UI.primaryEdge, icon: '#fff' },
+  skipped: { bg: UI.primarySoft, edge: UI.primaryLine, icon: UI.primaryEdge },
   locked: { bg: UI.locked, edge: UI.lockedEdge, icon: '#B7AFA3' },
 };
 
@@ -624,7 +700,7 @@ function LessonNode(props: {
 }
 
 function NodeIcon(props: { state: NodeState; review: boolean; color: string }) {
-  if (props.state === NodeState.Done) {
+  if (props.state === NodeState.Done || props.state === NodeState.Skipped) {
     return (
       <Svg width={36} height={36} viewBox="0 0 24 24">
         <Path
@@ -658,6 +734,28 @@ function NodeIcon(props: { state: NodeState; review: boolean; color: string }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
+  stopSkipped: { borderColor: UI.primary, borderStyle: 'dashed', backgroundColor: UI.surface },
+  jumpCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    padding: 14,
+    marginBottom: 14,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: UI.primaryLine,
+    backgroundColor: UI.primarySoft,
+  },
+  jumpCardText: { flex: 1 },
+  jumpCardTitle: { fontSize: 16, fontWeight: '700', color: UI.ink },
+  jumpCardHint: { fontSize: 13, color: UI.muted, marginTop: 2 },
+  jumpButton: { borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: UI.primary },
+  jumpButtonText: { fontSize: 14, fontWeight: '700', color: '#fff' },
+  divider: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 6, marginBottom: 14 },
+  dividerLine: { flex: 1, height: 1, backgroundColor: UI.line },
+  dividerText: { fontSize: 12, fontWeight: '700', color: UI.muted },
+  dividerJump: { borderRadius: 999, borderWidth: 1, borderColor: UI.primaryLine, backgroundColor: UI.surface, paddingHorizontal: 10, paddingVertical: 5 },
+  dividerJumpText: { fontSize: 12, fontWeight: '700', color: UI.primaryEdge },
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',

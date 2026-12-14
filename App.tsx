@@ -17,6 +17,10 @@ import { FirstRun } from './src/screens/onboarding/FirstRun';
 import { PathScreen } from './src/screens/PathScreen';
 import { SessionMode, SessionScreen, type SessionResult } from './src/screens/SessionScreen';
 import { WordsScreen } from './src/screens/WordsScreen';
+import { OnboardingFlow } from './src/screens/onboarding/OnboardingFlow';
+import { TestScreen, type SkipChoice } from './src/screens/placement/TestScreen';
+import { passedLessons, unitsToSkip, wordsToConfirm } from './src/state/course';
+import type { TestSpec } from './src/state/testRun';
 import {
   loadProgress,
   localDay,
@@ -28,7 +32,7 @@ import {
   type ProgressAction,
 } from './src/state/progress';
 import { momentsBetween, type Moment } from './src/state/achievements';
-import { buildReview, dueWords, wordOfSrsKey } from './src/state/srs';
+import { buildConfirm, buildReview, dueWords, wordOfSrsKey } from './src/state/srs';
 import { COLORS, UI } from './src/theme';
 
 /** Started once at module load so the first render can suspend on it instead of using an effect. */
@@ -42,6 +46,7 @@ type Route =
   | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
   | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab }
   | { screen: 'exam'; paper: ExamPaper; attempt: number }
+  | { screen: 'test'; spec: TestSpec; attempt: number }
   | { screen: 'firstRun' };
 
 export default function App() {
@@ -67,7 +72,7 @@ function Main() {
   const [progress, setProgress] = useState<Progress>(use(savedProgress));
   // A brand-new learner (no goals asked yet, nothing learned) starts with the first-run flow.
   const [route, setRoute] = useState<Route>(
-    progress.goals.length === 0 && progress.completed.length === 0 ? { screen: 'firstRun' } : { screen: 'home', tab: Tab.Learn },
+    !progress.placed && progress.goals.length === 0 ? { screen: 'firstRun' } : { screen: 'home', tab: Tab.Learn },
   );
   const today = () => localDay(new Date());
 
@@ -106,16 +111,54 @@ function Main() {
     setRoute({ screen: 'celebrate', moments, tab });
   };
 
+  // A placed learner's result: tested-out units are saved with the words they showed they know.
+  const placedAction = (choice: SkipChoice): ProgressAction =>
+    choice.units.length === 0 ? { type: 'startChosen' } : { type: 'testPassed', units: choice.units, known: choice.known, now: new Date() };
+
+  const placement = (next: () => void) => (
+    <OnboardingFlow
+      progress={progress}
+      onLocale={(locale) => apply({ type: 'localeChanged', locale })}
+      onPlaced={(choice) => {
+        apply(placedAction(choice));
+        next();
+      }}
+    />
+  );
+
+  if (route.screen === 'test') {
+    const { spec } = route;
+    return (
+      <TestScreen
+        key={route.attempt}
+        spec={spec}
+        progress={progress}
+        locale={progress.locale}
+        onLeave={() => setRoute({ screen: 'home', tab: Tab.Learn })}
+        onRetry={() =>
+          setRoute({ screen: 'test', spec: spec.kind === 'jump' ? { ...spec, units: unitsToSkip(progress, spec.target) } : spec, attempt: Date.now() })
+        }
+        onAccept={(choice) =>
+          choice.units.length === 0 ? setRoute({ screen: 'home', tab: Tab.Learn }) : finishSession(placedAction(choice), Tab.Learn)
+        }
+      />
+    );
+  }
+
   if (route.screen === 'firstRun')
     return (
       <FirstRun
         locale={progress.locale}
-        passed={progress.completed}
+        passed={passedLessons(progress)}
         onLocale={(locale) => apply({ type: 'localeChanged', locale })}
         onGoals={(goals, line) => apply({ type: 'goalsChosen', goals, line })}
+        level={placement}
         onDone={() => setRoute({ screen: 'home', tab: Tab.Learn })}
       />
     );
+
+  // A learner who chose goals before placement existed is asked their level once, on its own.
+  if (!progress.placed) return placement(() => undefined);
 
   if (route.screen === 'celebrate') {
     const tab = route.tab;
@@ -211,6 +254,9 @@ function Main() {
             onLocale={(locale) => apply({ type: 'localeChanged', locale })}
             onLine={(line) => apply({ type: 'lineChanged', line })}
             onStart={(lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() })}
+            onJumpTest={(stage) =>
+              setRoute({ screen: 'test', spec: { kind: 'jump', target: stage, units: unitsToSkip(progress, stage) }, attempt: Date.now() })
+            }
           />
         )}
         {(tab === Tab.Words || tab === Tab.Mistakes) && (
@@ -227,8 +273,10 @@ function Main() {
             completed={progress.completed}
             line={progress.line}
             deck={progress.deck}
+            toConfirm={wordsToConfirm(progress)}
             locale={progress.locale}
-            onReview={() => setRoute({ screen: 'srs', items: buildReview(progress.deck, new Date()), attempt: Date.now() })}
+            onReview={() => setRoute({ screen: 'srs', items: buildReview(progress.deck, new Date(), wordsToConfirm(progress)), attempt: Date.now() })}
+            onConfirm={(words) => setRoute({ screen: 'srs', items: buildConfirm(progress.deck, words), attempt: Date.now() })}
           />
         )}
         {tab === Tab.Mistakes && (
