@@ -3,14 +3,13 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Svg, { Circle, G, Line as SvgLine, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { Text } from '../../components/Text';
 import { useCardShape } from '../../components/ui';
+import { EXPLORE_LABEL } from '../../components/TabBar';
 import { SCENE_INK, SceneWordTag } from '../../components/SceneWordTag';
 import { getWord } from '../../content/words';
 import { COURSE } from '../../content/course';
 import { LIFE, LineId, LINES, lineOf, STUDY, WORK, type Line, type LineSection, type LineStop } from '../../content/lines';
 import type { Gloss, HskLevel, Lesson, Locale, Unit } from '../../content/types';
 import { COLORS, FONT, UI } from '../../theme';
-import { PartnerCard } from './PartnerCard';
-import { PrepCard } from './PrepCard';
 
 /** LINE_COPY holds the wording of the line chip, the line map and the branch-line homes. */
 const LINE_COPY = {
@@ -39,6 +38,8 @@ const LINE_COPY = {
   forkWork: { en: 'Work line is open', id: 'Jalur kerja sudah terbuka' },
   forkStudy: { en: 'Study in China line is open', id: 'Jalur kuliah di Tiongkok sudah terbuka' },
   campus: { en: 'Haichuan University · Hangzhou', id: 'Universitas Haichuan · Hangzhou' },
+  exploreTitle: { en: 'Foundation programmes, live classes and study advice', id: 'Program persiapan, kelas live, dan konsultasi kuliah' },
+  exploreLink: { en: 'Open in', id: 'Buka di' },
   story: { en: "Rizky and Ayu's year", id: 'Setahun Rizky dan Ayu' },
   forkHint: { en: 'Put what you learned to use →', id: 'Pakai yang sudah kamu pelajari →' },
   company: { en: 'Haixing Tech · Jakarta office', id: 'Haixing Tech · Kantor Jakarta' },
@@ -596,7 +597,7 @@ const CAMPUS_SPOTS = [
  * a section of the line (applying at the gate, the first month in the residence, classes, academic
  * Chinese in the library, CSCA prep in the exam hall); the chosen place's units are listed below.
  */
-export function CampusMap(props: LineHomeProps) {
+export function CampusMap(props: LineHomeProps & { onExplore: () => void }) {
   const { line, completed, locale } = props;
   const firstOpen = line.sections.findIndex((s) => s.stops.some((st) => st.unit && !unitDone(st.unit, completed)));
   const [place, setPlace] = useState(Math.max(0, firstOpen));
@@ -650,14 +651,33 @@ export function CampusMap(props: LineHomeProps) {
         {LINE_COPY.story[locale]} · {section.name[locale]}
       </Text>
       <Stops section={section} {...props} />
-      <PrepCard line={line} locale={locale} />
-      <PartnerCard line={line} completed={completed} locale={locale} />
+      <ExploreLink line={line} locale={locale} onPress={props.onExplore} />
     </ScrollView>
+  );
+}
+
+/**
+ * ExploreLink is the campus home's one line pointing to the Explore tab, where foundation
+ * programmes and UPER Education's advice and classes live, so Learn stays about lessons.
+ */
+function ExploreLink(props: { line: Line; locale: Locale; onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="link"
+      onPress={props.onPress}
+      style={({ pressed }) => [styles.explore, { borderColor: props.line.color }, pressed && styles.pressed]}
+    >
+      <Text style={styles.exploreTitle}>{LINE_COPY.exploreTitle[props.locale]}</Text>
+      <Text style={[styles.exploreLink, { color: props.line.edge }]}>{LINE_COPY.exploreLink[props.locale]} {EXPLORE_LABEL[props.locale]} →</Text>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  explore: { marginTop: 18, borderRadius: 14, borderWidth: 1.5, borderStyle: 'dashed', padding: 12, gap: 2 },
+  exploreTitle: { fontSize: 14, fontWeight: '700', color: UI.ink },
+  exploreLink: { fontSize: 14, fontWeight: '800' },
   pressed: { opacity: 0.85 },
   switchWrap: { paddingHorizontal: 14, paddingTop: 10, paddingBottom: 4, backgroundColor: UI.bg },
   segments: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: 14, backgroundColor: UI.line },

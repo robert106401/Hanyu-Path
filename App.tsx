@@ -13,6 +13,7 @@ import { AccountScreen } from './src/screens/AccountScreen';
 import { CelebrationScreen, playMomentSound } from './src/screens/CelebrationScreen';
 import { ExamScreen } from './src/screens/ExamScreen';
 import { ExamsScreen } from './src/screens/ExamsScreen';
+import { ExploreScreen } from './src/screens/ExploreScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
 import { FirstRun } from './src/screens/onboarding/FirstRun';
 import { PathScreen } from './src/screens/PathScreen';
@@ -300,6 +301,7 @@ function Main() {
             onLocale={(locale) => apply({ type: 'localeChanged', locale })}
             onLine={(line) => apply({ type: 'lineChanged', line })}
             onStart={(lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() })}
+            onExplore={() => setRoute({ screen: 'home', tab: Tab.Explore })}
             onJumpTest={(stage) =>
               setRoute({ screen: 'test', spec: { kind: 'jump', target: stage, units: unitsToSkip(progress, stage) }, attempt: Date.now() })
             }
@@ -342,6 +344,7 @@ function Main() {
             onStart={(paper) => setRoute({ screen: 'exam', paper, attempt: Date.now() })}
           />
         )}
+        {tab === Tab.Explore && <ExploreScreen completed={progress.completed} locale={progress.locale} />}
         {tab === Tab.Me && <AccountScreen progress={progress} />}
       </View>
       <TabBar
