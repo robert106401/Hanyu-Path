@@ -74,7 +74,7 @@ export const BADGES: readonly Badge[] = [
     tone: BadgeTone.Gold,
     title: { en: 'Leap ahead', id: 'Lompatan maju' },
     detail: { en: 'Pass a placement or jump test', id: 'Lulus tes penempatan atau tes lompat' },
-    rule: count((p) => (p.skipped.length > 0 ? 1 : 0), 1),
+    rule: count((p) => (p.tested ? 1 : 0), 1),
   },
   {
     id: 'streak-3',
@@ -231,7 +231,7 @@ export const unitStudyMs = (p: Progress, unit: Unit): number =>
  * LEVEL_UNITS is how many units each HSK level has in the syllabus plan, so a
  * level only counts as finished once all of its planned units exist and are done.
  */
-export const LEVEL_UNITS: Partial<Record<HskLevel, number>> = { 1: 15, 2: 13, 3: 21, 4: 40 };
+export const LEVEL_UNITS: Partial<Record<HskLevel, number>> = { 1: 15, 2: 13, 3: 21, 4: 40, 5: 40, 6: 45 };
 
 /** levelUnits lists the units of one HSK level that are on the path today. */
 export const levelUnits = (level: number): Unit[] => COURSE.filter((u) => u.level === level);

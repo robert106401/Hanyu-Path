@@ -1,5 +1,10 @@
 {
 "source": "docs/hsk5-6-writing-guide.md: the level-5 words each HSK 5 unit teaches (2025 syllabus, 1,579 words), grouped by unit topic; grammar points that name a word sit in or after the unit teaching it. Unit 40 is the review unit.",
+"senses": {
+"5": [
+"没"
+]
+},
 "units": {
 "1": [
 "即将",

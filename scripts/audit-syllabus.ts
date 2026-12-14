@@ -15,7 +15,9 @@ const { levels } = JSON.parse(readFileSync('data/hsk-levels-2025.json', 'utf8'))
 // that the HSK 3/4 unit plans make units teach; they count towards coverage of their level.
 const plannedSenses = new Map<string, number>();
 for (const lv of [3, 4]) {
-  const plan = JSON.parse(readFileSync(`data/hsk${lv}-units-2025.json`, 'utf8')) as { senses?: Record<string, string[]> };
+  const plan = JSON.parse(readFileSync(`data/hsk${lv}-units-2025.json`, 'utf8')) as {
+    senses?: Record<string, string[]>;
+  };
   for (const id of Object.values(plan.senses ?? {}).flat()) plannedSenses.set(id, lv);
 }
 
@@ -57,7 +59,8 @@ const say = (s: string) => out.push(s);
 // 1. who teaches what
 const taughtBy = new Map<string, string[]>();
 for (const u of COURSE)
-  for (const l of u.lessons) for (const w of l.teaches) taughtBy.set(w, [...(taughtBy.get(w) ?? []), `${u.id}/${l.id}`]);
+  for (const l of u.lessons)
+    for (const w of l.teaches) taughtBy.set(w, [...(taughtBy.get(w) ?? []), `${u.id}/${l.id}`]);
 say('## Taught in more than one place');
 for (const [w, at] of taughtBy) if (at.length > 1) say(`- ${w}: ${at.join(', ')}`);
 
@@ -67,7 +70,9 @@ for (const u of COURSE)
     for (const w of l.teaches) {
       const e = getWord(w);
       if (e.proper) continue;
-      if (e.level !== u.level) say(`- ${u.id}: teaches ${w} (HSK ${e.level})`);
+      // A scene word (tagged with the line level that first taught it) counts at its syllabus level here.
+      const level = 'scene' in e ? (syllabusLevel(e.hanzi)?.level ?? e.level) : e.level;
+      if (level !== u.level) say(`- ${u.id}: teaches ${w} (HSK ${level})`);
     }
 
 say('## Words used above unit level');
@@ -144,7 +149,9 @@ say('(level 1: 28–48 are phrase and sentence types often taught without their 
 for (const lv of courseLevels) {
   const points = [...grammarLevel].filter(([, l]) => l === lv).map(([n]) => n);
   const missing = points.filter((n) => !carded.has(n));
-  say(`- HSK ${lv} (${points[0]}–${points.at(-1)}): ${missing.length} of ${points.length} uncarded: ${missing.join(' ')}`);
+  say(
+    `- HSK ${lv} (${points[0]}–${points.at(-1)}): ${missing.length} of ${points.length} uncarded: ${missing.join(' ')}`,
+  );
 }
 say('## Grammar points carded above unit level');
 for (const u of COURSE)
@@ -163,7 +170,10 @@ for (const u of COURSE) {
       for (const t of tokenLists(ex)) {
         const bare把 = t.some(
           (tok, k) =>
-            tok === '把' && t[k + 3] === '了' && /^[。！？，]$/.test(String(t[k + 4] ?? '。')) && String(t[k + 2]).length === 1,
+            tok === '把' &&
+            t[k + 3] === '了' &&
+            /^[。！？，]$/.test(String(t[k + 4] ?? '。')) &&
+            String(t[k + 2]).length === 1,
         );
         if (t.includes('了_liao') || bare把) say(`- ${u.id} ${l.id} #${i}: ${t.join('')}`);
       }
@@ -182,7 +192,7 @@ const ABOVE_4: [string, RegExp][] = [
   ['408 不……不……（不尝不知道）', /不\S不(知道|行|安全|明白)/],
   ['409 再……也……（再忙也）', /再(忙|累|贵|难|远|晚|冷|热|好|多|大|小)也/],
   ['428 啦、嘛', /啦|嘛/],
-  ['434/435 算了、得了', /算了|(?<![吃记觉懂认])得了[。！，]/],
+  ['434/435 算了、得了', /算了|(?<![吃记觉懂认不])得了[。！，]/],
   ['432 好不容易', /好不容易/],
   ['525 得要命/要死', /得要命|得要死/],
   ['526 X都不/没X', /(\S)都[不没]\1/],
@@ -191,12 +201,13 @@ const ABOVE_4: [string, RegExp][] = [
   ['547 罢了、而已', /罢了|而已/],
 ];
 say('## Level-5+ grammar shapes in HSK 1–4 units');
-for (const u of COURSE)
+for (const u of COURSE.filter((unit) => unit.level <= 4))
   for (const l of u.lessons)
     l.exercises.forEach((ex, i) => {
       for (const t of tokenLists(ex)) {
         const text = t.join('').replace(/_[a-z0-9]+/g, '');
-        for (const [point, re] of ABOVE_4) if (re.test(text)) say(`- ${u.id} ${l.id} #${i} (${point}): ${text}`);
+        // HSK 5/6 units may use their own level's shapes (5: 340–409, 6: 410–459); flag only higher points there.
+        for (const [point, re] of ABOVE_4) if (re.test(text) && (u.level <= 4 || Number(point.slice(0, 3)) >= (u.level === 5 ? 410 : 460))) say(`- ${u.id} ${l.id} #${i} (${point}): ${text}`);
       }
     });
 

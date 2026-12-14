@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Svg, { Circle, G, Line as SvgLine, Path, Rect, Text as SvgText } from 'react-native-svg';
+import { BrandGlyph } from '../../brand/Brand';
 import { Text } from '../../components/Text';
 import { useCardShape } from '../../components/ui';
+import { EXPLORE_LABEL } from '../../components/TabBar';
 import { SCENE_INK, SceneWordTag } from '../../components/SceneWordTag';
 import { getWord } from '../../content/words';
 import { COURSE } from '../../content/course';
 import { LIFE, LineId, LINES, lineOf, STUDY, WORK, type Line, type LineSection, type LineStop } from '../../content/lines';
 import type { Gloss, HskLevel, Lesson, Locale, Unit } from '../../content/types';
 import { COLORS, FONT, UI } from '../../theme';
-import { PartnerCard } from './PartnerCard';
 
 /** LINE_COPY holds the wording of the line chip, the line map and the branch-line homes. */
 const LINE_COPY = {
@@ -18,7 +19,7 @@ const LINE_COPY = {
   mapTitle: { en: 'Your learning lines', id: 'Jalur belajarmu' },
   mapHint: { en: 'Switch lines any time; each keeps its own progress.', id: 'Ganti jalur kapan saja; kemajuan tiap jalur tersimpan sendiri.' },
   close: { en: 'Close', id: 'Tutup' },
-  mapLink: { en: 'See all lines on the map →', id: 'Lihat semua jalur di peta →' },
+  mapButton: { en: 'Map', id: 'Peta' },
   current: { en: 'You are here', id: 'Kamu di sini' },
   after: { en: 'Best after HSK', id: 'Paling pas setelah HSK' },
   open: { en: 'Open', id: 'Terbuka' },
@@ -38,6 +39,8 @@ const LINE_COPY = {
   forkWork: { en: 'Work line is open', id: 'Jalur kerja sudah terbuka' },
   forkStudy: { en: 'Study in China line is open', id: 'Jalur kuliah di Tiongkok sudah terbuka' },
   campus: { en: 'Haichuan University · Hangzhou', id: 'Universitas Haichuan · Hangzhou' },
+  exploreTitle: { en: 'Express Line: 3–6 months of Chinese in China before your degree', id: 'Jalur Ekspres: 3–6 bulan belajar Mandarin di Tiongkok sebelum kuliah' },
+  exploreLink: { en: 'Open in', id: 'Buka di' },
   story: { en: "Rizky and Ayu's year", id: 'Setahun Rizky dan Ayu' },
   forkHint: { en: 'Put what you learned to use →', id: 'Pakai yang sudah kamu pelajari →' },
   company: { en: 'Haixing Tech · Jakarta office', id: 'Haixing Tech · Kantor Jakarta' },
@@ -85,14 +88,13 @@ export const startingLine = (goals: readonly LineId[], completed: readonly strin
 /**
  * LineSwitch sits at the top of the home screen and shows every learning line at once, so learners
  * see there is more than HSK without having to discover a menu. Lines the learner picked as goals
- * carry a small star; the link under it opens the line map for the bigger picture.
+ * carry a small star. The line map opens from MapButton in the top bar.
  */
 export function LineSwitch(props: {
   line: LineId;
   goals: readonly LineId[];
   locale: Locale;
   onSelect: (line: LineId) => void;
-  onMap: () => void;
 }) {
   const segments = [{ id: LineId.Hsk, name: 'HSK' }, ...LINES.map((l) => ({ id: l.id, name: (l.short ?? l.name)[props.locale] }))];
   return (
@@ -119,10 +121,27 @@ export function LineSwitch(props: {
           );
         })}
       </View>
-      <Pressable accessibilityRole="link" onPress={props.onMap} hitSlop={8} style={styles.mapLink}>
-        <Text style={styles.mapLinkText}>{LINE_COPY.mapLink[props.locale]}</Text>
-      </Pressable>
     </View>
+  );
+}
+
+/**
+ * MapButton sits in the home screen's top bar and opens the line map. Its icon is the brand's
+ * interchange glyph, itself a tiny map of the lines in their own colours.
+ */
+export function MapButton(props: { locale: Locale; onPress: () => void }) {
+  const label = LINE_COPY.mapButton[props.locale];
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={LINE_COPY.mapTitle[props.locale]}
+      onPress={props.onPress}
+      hitSlop={6}
+      style={({ pressed }) => [styles.mapButton, pressed && styles.pressed]}
+    >
+      <BrandGlyph size={16} />
+      <Text style={styles.mapButtonText}>{label}</Text>
+    </Pressable>
   );
 }
 
@@ -544,8 +563,8 @@ export function WorkTower(props: LineHomeProps) {
               onPress={() => setFloor(i)}
               style={[styles.floor, on && { backgroundColor: line.soft, borderColor: line.color }]}
             >
-              <View style={[styles.floorNo, { backgroundColor: on ? line.color : UI.locked }]}>
-                <Text style={[styles.floorNoText, !on && { color: UI.muted }]}>{s.icon}</Text>
+              <View style={[styles.floorNo, { backgroundColor: on ? line.color : built ? line.soft : UI.locked }]}>
+                <Text style={[styles.floorNoText, !on && { color: built ? line.edge : UI.muted }]}>{s.icon}</Text>
               </View>
               <View style={styles.flex}>
                 <Text style={styles.floorName}>{s.name[locale].replace(/^\dF /, '')}</Text>
@@ -595,7 +614,7 @@ const CAMPUS_SPOTS = [
  * a section of the line (applying at the gate, the first month in the residence, classes, academic
  * Chinese in the library, CSCA prep in the exam hall); the chosen place's units are listed below.
  */
-export function CampusMap(props: LineHomeProps) {
+export function CampusMap(props: LineHomeProps & { onExplore: () => void }) {
   const { line, completed, locale } = props;
   const firstOpen = line.sections.findIndex((s) => s.stops.some((st) => st.unit && !unitDone(st.unit, completed)));
   const [place, setPlace] = useState(Math.max(0, firstOpen));
@@ -649,13 +668,33 @@ export function CampusMap(props: LineHomeProps) {
         {LINE_COPY.story[locale]} · {section.name[locale]}
       </Text>
       <Stops section={section} {...props} />
-      <PartnerCard line={line} completed={completed} locale={locale} />
+      <ExploreLink line={line} locale={locale} onPress={props.onExplore} />
     </ScrollView>
+  );
+}
+
+/**
+ * ExploreLink is the campus home's one line pointing to Explore's Express Line, where pathway
+ * programmes and study advice live, so Learn stays about lessons.
+ */
+function ExploreLink(props: { line: Line; locale: Locale; onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="link"
+      onPress={props.onPress}
+      style={({ pressed }) => [styles.explore, { borderColor: props.line.color }, pressed && styles.pressed]}
+    >
+      <Text style={styles.exploreTitle}>{LINE_COPY.exploreTitle[props.locale]}</Text>
+      <Text style={[styles.exploreLink, { color: props.line.edge }]}>{LINE_COPY.exploreLink[props.locale]} {EXPLORE_LABEL[props.locale]} →</Text>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  explore: { marginTop: 18, borderRadius: 14, borderWidth: 1.5, borderStyle: 'dashed', padding: 12, gap: 2 },
+  exploreTitle: { fontSize: 14, fontWeight: '700', color: UI.ink },
+  exploreLink: { fontSize: 14, fontWeight: '800' },
   pressed: { opacity: 0.85 },
   switchWrap: { paddingHorizontal: 14, paddingTop: 10, paddingBottom: 4, backgroundColor: UI.bg },
   segments: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: 14, backgroundColor: UI.line },
@@ -672,8 +711,18 @@ const styles = StyleSheet.create({
   segmentOn: { backgroundColor: UI.surface, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 3, shadowOffset: { width: 0, height: 1 } },
   segmentDot: { width: 9, height: 9, borderRadius: 5 },
   segmentText: { fontSize: 13.5, fontWeight: '800', color: UI.muted, flexShrink: 1 },
-  mapLink: { alignSelf: 'flex-end', paddingVertical: 6, paddingHorizontal: 2 },
-  mapLinkText: { fontSize: 12.5, fontWeight: '700', color: COLORS.skyEdge },
+  mapButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: 1.5,
+    borderColor: UI.line,
+    borderRadius: 12,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    backgroundColor: UI.surface,
+  },
+  mapButtonText: { fontSize: 13, fontWeight: '800', color: UI.ink },
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 20 },
   dim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#1D1C2477' },
   sheet: {

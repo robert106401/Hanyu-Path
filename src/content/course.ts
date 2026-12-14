@@ -88,11 +88,97 @@ import { HSK4_UNIT38 } from './hsk4-unit38';
 import { HSK4_UNIT39 } from './hsk4-unit39';
 import { HSK4_UNIT40 } from './hsk4-unit40';
 import { HSK5_UNIT1 } from './hsk5-unit1';
+import { HSK5_UNIT2 } from './hsk5-unit2';
+import { HSK5_UNIT3 } from './hsk5-unit3';
+import { HSK5_UNIT4 } from './hsk5-unit4';
+import { HSK5_UNIT5 } from './hsk5-unit5';
+import { HSK5_UNIT6 } from './hsk5-unit6';
+import { HSK5_UNIT7 } from './hsk5-unit7';
+import { HSK5_UNIT8 } from './hsk5-unit8';
+import { HSK5_UNIT9 } from './hsk5-unit9';
+import { HSK5_UNIT10 } from './hsk5-unit10';
+import { HSK5_UNIT11 } from './hsk5-unit11';
+import { HSK6_UNIT33 } from './hsk6-unit33';
+import { HSK6_UNIT32 } from './hsk6-unit32';
+import { HSK6_UNIT31 } from './hsk6-unit31';
+import { HSK6_UNIT30 } from './hsk6-unit30';
+import { HSK6_UNIT29 } from './hsk6-unit29';
+import { HSK6_UNIT28 } from './hsk6-unit28';
+import { HSK6_UNIT27 } from './hsk6-unit27';
+import { HSK5_UNIT12 } from './hsk5-unit12';
+import { HSK5_UNIT13 } from './hsk5-unit13';
+import { HSK5_UNIT14 } from './hsk5-unit14';
+import { HSK5_UNIT15 } from './hsk5-unit15';
+import { HSK5_UNIT16 } from './hsk5-unit16';
+import { HSK5_UNIT17 } from './hsk5-unit17';
+import { HSK5_UNIT18 } from './hsk5-unit18';
+import { HSK5_UNIT19 } from './hsk5-unit19';
+import { HSK5_UNIT20 } from './hsk5-unit20';
+import { HSK5_UNIT21 } from './hsk5-unit21';
+import { HSK6_UNIT12 } from './hsk6-unit12';
+import { HSK6_UNIT13 } from './hsk6-unit13';
+import { HSK6_UNIT14 } from './hsk6-unit14';
+import { HSK6_UNIT15 } from './hsk6-unit15';
+import { HSK6_UNIT16 } from './hsk6-unit16';
+import { HSK6_UNIT17 } from './hsk6-unit17';
+import { HSK6_UNIT18 } from './hsk6-unit18';
+import { HSK6_UNIT19 } from './hsk6-unit19';
+import { HSK6_UNIT20 } from './hsk6-unit20';
+import { HSK6_UNIT21 } from './hsk6-unit21';
+import { HSK6_UNIT22 } from './hsk6-unit22';
+import { HSK5_UNIT22 } from './hsk5-unit22';
+import { HSK5_UNIT23 } from './hsk5-unit23';
+import { HSK5_UNIT24 } from './hsk5-unit24';
+import { HSK5_UNIT25 } from './hsk5-unit25';
+import { HSK5_UNIT26 } from './hsk5-unit26';
+import { HSK5_UNIT27 } from './hsk5-unit27';
+import { HSK5_UNIT28 } from './hsk5-unit28';
+import { HSK5_UNIT29 } from './hsk5-unit29';
+import { HSK5_UNIT30 } from './hsk5-unit30';
+import { HSK5_UNIT31 } from './hsk5-unit31';
+import { HSK6_UNIT23 } from './hsk6-unit23';
+import { HSK6_UNIT24 } from './hsk6-unit24';
+import { HSK6_UNIT25 } from './hsk6-unit25';
+import { HSK6_UNIT26 } from './hsk6-unit26';
+import { HSK5_UNIT40 } from './hsk5-unit40';
+import { HSK5_UNIT39 } from './hsk5-unit39';
+import { HSK5_UNIT38 } from './hsk5-unit38';
+import { HSK5_UNIT37 } from './hsk5-unit37';
+import { HSK5_UNIT36 } from './hsk5-unit36';
+import { HSK5_UNIT35 } from './hsk5-unit35';
+import { HSK5_UNIT34 } from './hsk5-unit34';
+import { HSK5_UNIT33 } from './hsk5-unit33';
+import { HSK5_UNIT32 } from './hsk5-unit32';
+import { HSK6_UNIT1 } from './hsk6-unit1';
+import { HSK6_UNIT2 } from './hsk6-unit2';
+import { HSK6_UNIT3 } from './hsk6-unit3';
+import { HSK6_UNIT4 } from './hsk6-unit4';
+import { HSK6_UNIT34 } from './hsk6-unit34';
+import { HSK6_UNIT35 } from './hsk6-unit35';
+import { HSK6_UNIT36 } from './hsk6-unit36';
+import { HSK6_UNIT37 } from './hsk6-unit37';
+import { HSK6_UNIT38 } from './hsk6-unit38';
+import { HSK6_UNIT39 } from './hsk6-unit39';
+import { HSK6_UNIT40 } from './hsk6-unit40';
+import { HSK6_UNIT41 } from './hsk6-unit41';
+import { HSK6_UNIT42 } from './hsk6-unit42';
+import { HSK6_UNIT43 } from './hsk6-unit43';
+import { HSK6_UNIT44 } from './hsk6-unit44';
+import { HSK6_UNIT45 } from './hsk6-unit45';
+import { HSK6_UNIT5 } from './hsk6-unit5';
+import { HSK6_UNIT6 } from './hsk6-unit6';
+import { HSK6_UNIT7 } from './hsk6-unit7';
+import { HSK6_UNIT8 } from './hsk6-unit8';
+import { HSK6_UNIT9 } from './hsk6-unit9';
+import { HSK6_UNIT10 } from './hsk6-unit10';
+import { HSK6_UNIT11 } from './hsk6-unit11';
 import type { Unit } from './types';
 
 /**
  * COURSE is the ordered list of units on the learning path: every HSK 1 unit
- * by number, then every HSK 2 unit by number (one line per unit).
+ * by number, then every HSK 2 unit by number, and so on up to HSK 6 (one line
+ * per unit). Each level starts after its "HSK N units go below" comment, so
+ * threads writing different units of a level can add lines without clashing.
  */
 export const COURSE: readonly Unit[] = [
   HSK1_UNIT1,
@@ -187,7 +273,93 @@ export const COURSE: readonly Unit[] = [
   HSK4_UNIT38,
   HSK4_UNIT39,
   HSK4_UNIT40,
+  // HSK 5 units go below, in unit order.
   HSK5_UNIT1,
+  HSK5_UNIT2,
+  HSK5_UNIT3,
+  HSK5_UNIT4,
+  HSK5_UNIT5,
+  HSK5_UNIT6,
+  HSK5_UNIT7,
+  HSK5_UNIT8,
+  HSK5_UNIT9,
+  HSK5_UNIT10,
+  HSK5_UNIT11,
+  HSK5_UNIT12,
+  HSK5_UNIT13,
+  HSK5_UNIT14,
+  HSK5_UNIT15,
+  HSK5_UNIT16,
+  HSK5_UNIT17,
+  HSK5_UNIT18,
+  HSK5_UNIT19,
+  HSK5_UNIT20,
+  HSK5_UNIT21,
+  HSK5_UNIT22,
+  HSK5_UNIT23,
+  HSK5_UNIT24,
+  HSK5_UNIT25,
+  HSK5_UNIT26,
+  HSK5_UNIT27,
+  HSK5_UNIT28,
+  HSK5_UNIT29,
+  HSK5_UNIT30,
+  HSK5_UNIT31,
+  HSK5_UNIT32,
+  HSK5_UNIT33,
+  HSK5_UNIT34,
+  HSK5_UNIT35,
+  HSK5_UNIT36,
+  HSK5_UNIT37,
+  HSK5_UNIT38,
+  HSK5_UNIT39,
+  HSK5_UNIT40,
+  // HSK 6 units go below, in unit order.
+  HSK6_UNIT1,
+  HSK6_UNIT2,
+  HSK6_UNIT3,
+  HSK6_UNIT4,
+  HSK6_UNIT5,
+  HSK6_UNIT6,
+  HSK6_UNIT7,
+  HSK6_UNIT8,
+  HSK6_UNIT9,
+  HSK6_UNIT10,
+  HSK6_UNIT11,
+  HSK6_UNIT12,
+  HSK6_UNIT13,
+  HSK6_UNIT14,
+  HSK6_UNIT15,
+  HSK6_UNIT16,
+  HSK6_UNIT17,
+  HSK6_UNIT18,
+  HSK6_UNIT19,
+  HSK6_UNIT20,
+  HSK6_UNIT21,
+  HSK6_UNIT22,
+  HSK6_UNIT23,
+  HSK6_UNIT24,
+  HSK6_UNIT25,
+  HSK6_UNIT26,
+  HSK6_UNIT27,
+  HSK6_UNIT28,
+  HSK6_UNIT29,
+  HSK6_UNIT30,
+  HSK6_UNIT31,
+  HSK6_UNIT32,
+  HSK6_UNIT33,
+  HSK6_UNIT34,
+  HSK6_UNIT35,
+  HSK6_UNIT36,
+  HSK6_UNIT37,
+  HSK6_UNIT38,
+  HSK6_UNIT39,
+  HSK6_UNIT40,
+  HSK6_UNIT41,
+  HSK6_UNIT42,
+  HSK6_UNIT43,
+  HSK6_UNIT44,
+  HSK6_UNIT45,
 ];
 
 /**

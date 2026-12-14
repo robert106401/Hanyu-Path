@@ -13,6 +13,7 @@ import { AccountScreen } from './src/screens/AccountScreen';
 import { CelebrationScreen, playMomentSound } from './src/screens/CelebrationScreen';
 import { ExamScreen } from './src/screens/ExamScreen';
 import { ExamsScreen } from './src/screens/ExamsScreen';
+import { ExploreScreen, ExploreSection } from './src/screens/ExploreScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
 import { FirstRun } from './src/screens/onboarding/FirstRun';
 import { PathScreen } from './src/screens/PathScreen';
@@ -47,7 +48,7 @@ const invite = takeInvite();
 
 /** Route is the screen currently shown; a session knows whether it is a lesson or a mistake review. */
 type Route =
-  | { screen: 'home'; tab: Tab }
+  | { screen: 'home'; tab: Tab; section?: ExploreSection }
   | { screen: 'lesson'; lesson: Lesson; attempt: number }
   | { screen: 'review'; items: readonly SessionItem[]; attempt: number }
   | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
@@ -135,6 +136,10 @@ function Main() {
     <OnboardingFlow
       progress={progress}
       onLocale={(locale) => apply({ type: 'localeChanged', locale })}
+      onStartAt={(units) => {
+        apply({ type: 'levelChosen', units });
+        next();
+      }}
       onPlaced={(choice) => {
         apply(placedAction(choice));
         next();
@@ -290,6 +295,7 @@ function Main() {
   }
 
   const tab = route.tab;
+  const section = route.section ?? ExploreSection.Courses;
   const due = dueWords(progress.deck, new Date()).length;
   return (
     <View style={styles.home}>
@@ -300,6 +306,7 @@ function Main() {
             onLocale={(locale) => apply({ type: 'localeChanged', locale })}
             onLine={(line) => apply({ type: 'lineChanged', line })}
             onStart={(lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() })}
+            onExplore={() => setRoute({ screen: 'home', tab: Tab.Explore, section: ExploreSection.Express })}
             onJumpTest={(stage) =>
               setRoute({ screen: 'test', spec: { kind: 'jump', target: stage, units: unitsToSkip(progress, stage) }, attempt: Date.now() })
             }
@@ -342,7 +349,19 @@ function Main() {
             onStart={(paper) => setRoute({ screen: 'exam', paper, attempt: Date.now() })}
           />
         )}
-        {tab === Tab.Me && <AccountScreen progress={progress} />}
+        {tab === Tab.Explore && (
+          <ExploreScreen key={section} section={section} locale={progress.locale} />
+        )}
+        {tab === Tab.Me && (
+          <AccountScreen
+            progress={progress}
+            onLine={(line) => {
+              apply({ type: 'lineChanged', line });
+              setRoute({ screen: 'home', tab: Tab.Learn });
+            }}
+            onGoals={(goals) => apply({ type: 'goalsChosen', goals, line: progress.line })}
+          />
+        )}
       </View>
       <TabBar
         tab={tab}

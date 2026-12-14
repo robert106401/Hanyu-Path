@@ -4,7 +4,7 @@ import { speakChinese } from '../audio';
 import { ExerciseLayout } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Button, Press3D } from '../components/ui';
-import { isWordToken, sentenceText, shuffled } from '../content/sentence';
+import { inOrder, isWordToken, rowsLineUp, sentenceText, shuffled, shuffledAvoiding } from '../content/sentence';
 import type { Gap, Gloss, Locale, Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
@@ -117,7 +117,11 @@ export function ClozeExercise(props: Graded & { lines: readonly Sentence[]; gaps
  * trains reading for the thread of a text (HSK 4 and HSK 6 reading).
  */
 export function InsertExercise(props: Graded & { lines: readonly Sentence[]; removed: readonly number[]; extra: readonly Sentence[] }) {
-  const [pool] = useState(() => shuffled([...props.removed.map((i) => props.lines[i]), ...props.extra]));
+  // The removed lines must not come back in their original order.
+  const [pool] = useState(() => {
+    const removed = props.removed.map((i) => props.lines[i]);
+    return shuffledAvoiding([...removed, ...props.extra], (o) => inOrder(o, removed));
+  });
   const [placed, setPlaced] = useState<Record<number, Sentence>>({});
   const [active, setActive] = useState(props.removed[0]);
   const used = new Set(Object.values(placed));
@@ -192,10 +196,8 @@ export function InsertExercise(props: Graded & { lines: readonly Sentence[]; rem
  * number them; tap a numbered card to take it back.
  */
 export function OrderExercise(props: Graded & { items: readonly Sentence[]; hint?: Gloss }) {
-  const [cards] = useState(() => {
-    const mixed = shuffled(props.items);
-    return mixed.every((s, i) => s === props.items[i]) ? [...mixed].reverse() : mixed;
-  });
+  // Not one card may already sit in its right place.
+  const [cards] = useState(() => shuffledAvoiding(props.items, (o) => rowsLineUp(o, props.items)));
   const [picked, setPicked] = useState<readonly Sentence[]>([]);
 
   const toggle = (s: Sentence) => setPicked(picked.includes(s) ? picked.filter((p) => p !== s) : [...picked, s]);
@@ -279,7 +281,12 @@ type CollocState = { pending: { side: 0 | 1; word: WordId } | null; matched: rea
  * is low pressure: wrong pairs flash but cost no heart.
  */
 export function CollocateExercise(props: { pairs: readonly (readonly [WordId, WordId])[]; locale: Locale; onGraded: (correct: boolean) => void }) {
-  const [columns] = useState(() => [shuffled(props.pairs.map((p) => p[0])), shuffled(props.pairs.map((p) => p[1]))] as const);
+  // No row may hold a word beside its own partner.
+  const [columns] = useState(() => {
+    const left = shuffled(props.pairs.map((p) => p[0]));
+    const partners = left.map((w) => props.pairs.find((p) => p[0] === w)![1]);
+    return [left, shuffledAvoiding(props.pairs.map((p) => p[1]), (o) => rowsLineUp(partners, o))] as const;
+  });
   const [state, setState] = useState<CollocState>({ pending: null, matched: [], wrong: [] });
   const partner = (w: WordId) => props.pairs.find((p) => p[0] === w || p[1] === w)!;
 

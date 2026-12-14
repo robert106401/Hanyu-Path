@@ -24,10 +24,10 @@ await sleep(1500);
 // A fresh start opens the first-run flow: pick the HSK goal and go straight to Learn.
 await p.evaluate(() => document.querySelector('[role=checkbox][aria-label="Pass HSK exams"]')?.click());
 await sleep(200);
-// Goals, then the level step ("I'm brand new" starts at once), then the line map.
-for (const label of ['Continue', "I'm brand new", 'Start learning', 'Start learning']) {
-  await p.evaluate((label) => [...document.querySelectorAll('[role=button],[role=radio]')].find((e) => e.innerText.trim() === label || e.innerText.trim().startsWith(label + '\n'))?.click(), label);
-  await sleep(400);
+// Goals, then the level step (HSK 1 "I'm new to Chinese" starts at once), then the line map.
+for (const label of ['Continue', "I'm new to Chinese", 'Start at HSK 1', 'Start learning']) {
+  await p.evaluate((label) => [...document.querySelectorAll('[role=button],[role=radio]')].find((e) => e.innerText.trim() === label || e.innerText.split('\n').includes(label))?.click(), label);
+  await sleep(500);
 }
 
 const visible = (txt) =>
@@ -60,7 +60,8 @@ const ctaCheck = async (where) => {
 // unfinished one; tap the section tabs until the unit's card shows.
 const openSectionOf = async (title) => {
   const tabs = await p.evaluate(() => [...document.querySelectorAll('[role=tab]')].map((e) => e.getAttribute('aria-label') ?? e.innerText.trim()));
-  for (const tab of tabs) {
+  // Skip the line switch at the top of Learn: tapping it would leave this line.
+  for (const tab of tabs.filter((t) => !['HSK', 'Daily life', 'Work', 'Study'].includes(t))) {
     await click(tab);
     await sleep(300);
     if (await visible(title)) return;
@@ -68,7 +69,7 @@ const openSectionOf = async (title) => {
 };
 
 // Switch to the line of the first unit with the switch at the top of Learn.
-await click(units[0].id.startsWith('life-') ? 'Daily life' : units[0].id.startsWith('study-') ? 'Study' : 'Work');
+await click(units[0].id.startsWith('life-') ? 'Life' : units[0].id.startsWith('study-') ? 'Study' : 'Work');
 await sleep(600);
 
 for (const unit of units) {
@@ -94,6 +95,7 @@ for (const unit of units) {
         if (hidden) offscreen.push(`${tag}:${hidden} tiles below the fold`);
       }
       if (s.kind === 'build') { for (const t of s.tiles) await click(t, true); await click('Check'); }
+      if (s.kind === 'order') { for (const t of s.items) await click(t); await click('Check'); }
       if (s.kind === 'match') for (const [h, g] of s.pairs) { await click(h); await click(g); }
       const txt = await p.evaluate(() => document.body.innerText);
       if (!['Great job!', 'Nice!', 'Excellent!'].some((w) => txt.includes(w))) {

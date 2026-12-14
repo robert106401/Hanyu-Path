@@ -1,0 +1,259 @@
+unit 6 14
+title A city's new economy | Ekonomi baru sebuah kota
+scene Rina writes a commentary on how a southern city found new industries | Rina menulis ulasan tentang bagaimana sebuah kota di selatan menemukan industri baru
+emblem 经济
+doc HSK6_UNIT14 is unit 14 of HSK 6: Rina visits a southern Chinese city whose old factories
+doc gave way to new industries and writes a commentary on what made the change work.
+doc Uses 2025 levels 1–5 plus this unit's level-6 words only.
+doc Grammar: 〔六级 454〕 虽……，但/可/却/也…… and 〔六级 458〕 就算……，也……. All text is original.
+
+const ESSAY | is Rina's commentary on the city's economy, the unit's main reading text.
+ptitle Where do new chances come from? | Dari mana datangnya peluang baru?
+= 二十年前，这座南方城市的人大多在工厂工作，经济发展得不快。 | Twenty years ago most people in this southern city worked in factories, and its economy grew slowly. | Dua puluh tahun lalu kebanyakan warga kota di selatan ini bekerja di pabrik, dan ekonominya tumbuh lambat.
+= 后来，工厂大幅减少，很多工人没有了工作，城市很快陷入了困难的局面。 | Then the factories shrank sharply, many workers lost their jobs, and the city fell into a difficult situation. | Lalu jumlah pabrik berkurang drastis, banyak pekerja kehilangan pekerjaan, dan kota itu terjerumus ke situasi sulit.
+= 这座城市虽没有大海和高山，却率先看好了互联网和新兴的科技公司。 | Although the city has no sea or mountains, it was the first to bet on the internet and emerging tech companies. | Meskipun kota itu tidak punya laut dan gunung, kota itu yang pertama optimis terhadap internet dan perusahaan teknologi yang baru berkembang.
+= 城市推出了一系列办法，把资本和技术这些要素吸引了过来，也吸引了很多劳动力。 | The city introduced a series of measures that drew in capital and technology, and plenty of labour too. | Kota itu meluncurkan serangkaian langkah dan menarik modal dan teknologi, juga banyak tenaga kerja.
+= 截至去年，新兴公司在全市经济中的比重已经超过了一半。 | As of last year, emerging companies made up more than half of the city's economy. | Hingga tahun lalu, porsi perusahaan baru dalam ekonomi kota itu sudah lebih dari separuh.
+= 历年的数字说明，人均收入差不多倍增，人们的生活日益富裕。 | Figures over the years show that income per person has nearly doubled, and people are increasingly well-off. | Angka dari tahun ke tahun menunjukkan pendapatan per kapita hampir berlipat dua, dan hidup warga makin makmur.
+= 很多年轻人从外地流入这座城市，进而带来了更多的新想法。 | Many young people have moved in from elsewhere, bringing still more new ideas. | Banyak anak muda dari daerah lain masuk ke kota ini, lalu membawa lebih banyak gagasan baru.
+= 当然，这里的发展也不是没有问题。 | Of course, development here is not without problems. | Tentu saja perkembangan di sini bukan tanpa masalah.
+= 房子的价格飞速增长，给年轻人带来了很大的压力。 | Housing prices have soared, putting great pressure on young people. | Harga rumah naik sangat cepat dan memberi tekanan besar kepada anak muda.
+= 有的公司上市以后亏损了，也有人在危机中失去了工作。 | Some companies lost money after going public, and some people lost their jobs in a crisis. | Ada perusahaan yang merugi setelah melantai di bursa, dan ada orang yang kehilangan pekerjaan saat krisis.
+= 我认为，就算有这些问题，这座城市的经验也值得别的地方好好想想。 | I believe that even with these problems, this city's experience deserves careful thought elsewhere. | Menurutku, sekalipun ada masalah-masalah ini, pengalaman kota ini tetap layak dipikirkan baik-baik oleh daerah lain.
+= 新的机会不会自己出现，需要好的机制和敢于改变的人。 | New chances don't appear by themselves; they depend on good mechanisms and people willing to change. | Peluang baru tidak muncul sendiri; semua itu bergantung pada mekanisme yang baik dan orang yang berani berubah.
+
+const DEBATE | is Rina and Li Ming discussing the city's growth, the unit's listening dialogue.
+ptitle Is fast growth always good? | Apakah pertumbuhan cepat selalu baik?
+= Li: 你去的那座城市，经济真的发展得那么快吗？ | Is the economy of the city you visited really growing that fast? | Apakah ekonomi kota yang kamu kunjungi benar-benar tumbuh secepat itu?
+= Rina: 是啊，去年的增长率比全国高三个百分点。 | Yes, last year's growth rate was three percentage points above the national rate. | Ya, tingkat pertumbuhan tahun lalu tiga poin persentase di atas angka nasional.
+= Li: 虽然增长快，但是房子也越来越贵了吧？ | Growth is fast, but housing must be getting dearer too? | Pertumbuhannya cepat, tapi harga rumah juga makin mahal, kan?
+= Rina: 对，这是最大的问题，很多年轻人买不起房子。 | Yes, that's the biggest problem. Many young people can't afford a flat. | Ya, itu masalah terbesar. Banyak anak muda tidak mampu membeli rumah.
+= Li: 那他们为什么还要去那里？ | Then why do they still go there? | Lalu kenapa mereka tetap pergi ke sana?
+= Rina: 因为机会多啊。就算租房子贵一点儿，他们也愿意去闯一闯。 | Because there are lots of chances. Even if renting is a bit pricey, they're still willing to try their luck. | Karena peluangnya banyak. Sekalipun sewa rumah agak mahal, mereka tetap mau mencoba peruntungan.
+= Li: 以往大家都想去北京和上海，现在想法不一样了。 | In the past everyone wanted to go to Beijing or Shanghai. Now people think differently. | Dulu semua orang ingin ke Beijing dan Shanghai. Sekarang pikirannya berbeda.
+= Rina: 是的，新兴城市日益吸引年轻人。 | Yes, emerging cities attract young people more every day. | Ya, kota-kota baru makin hari makin menarik anak muda.
+= Li: 你的文章写好了吗？我想当第一个读者。 | Is your article finished? I want to be its first reader. | Artikelmu sudah selesai? Aku mau jadi pembaca pertama.
+
+const CHANGE | is the short story learners retell aloud.
+ptitle A city changes course | Kota yang berganti arah
+= 以前，这座城市的人大多在工厂工作。 | In the past most people in this city worked in factories. | Dulu kebanyakan warga kota ini bekerja di pabrik.
+= 后来，工厂少了，城市陷入了危机。 | Later the factories dwindled and the city fell into crisis. | Kemudian pabrik berkurang dan kota itu terjerumus ke dalam krisis.
+= 城市率先看好新兴的科技公司。 | The city was first to bet on emerging tech companies. | Kota itu yang pertama optimis terhadap perusahaan teknologi baru.
+= 很多年轻人流入了这座城市。 | Many young people moved into the city. | Banyak anak muda masuk ke kota itu.
+= 现在，人们的生活日益富裕。 | Now people are increasingly well-off. | Sekarang hidup warganya makin makmur.
+
+lesson Economy: rising numbers | Ekonomi: angka yang naik
+teach 飞速 大幅 幅度 百分点 倍增 加倍 人均 富裕 率 总计 共计 截至
+new 飞速 | 这几年，城市飞速发展。 | In recent years the city has developed rapidly. | Beberapa tahun ini kota itu berkembang sangat cepat.
+new 大幅 | 今年的收入大幅增加了。 | This year's income has risen sharply. | Pendapatan tahun ini naik signifikan.
++ 大幅增加 | rise sharply | naik signifikan
+new 幅度 | 价格提高的幅度不大。 | Prices didn't rise by much. | Besaran kenaikan harga tidak besar.
+mean 幅度 | 幅度 富裕 人均
+new 百分点 | 增长率提高了两个百分点。 | The growth rate went up by two percentage points. | Tingkat pertumbuhan naik dua poin persentase.
+new 倍增 | 十年里，这里的人口倍增。 | In ten years the population here doubled. | Dalam sepuluh tahun penduduk di sini berlipat dua.
+listen 倍增 | 倍增 被动 北方
+new 加倍 | 工作忙的时候，他加倍努力。 | When work is busy, he works twice as hard. | Saat pekerjaan sibuk, dia berusaha dua kali lipat.
+new 人均 | 这座城市的人均收入很高。 | This city has a high income per person. | Pendapatan per kapita kota ini tinggi.
+new 富裕 | 他们的生活越来越富裕了。 | Their lives are getting more and more prosperous. | Hidup mereka makin makmur.
+listen 富裕 | 富裕 父母 服务
+new 率 | 今年的增长率比去年高。 | This year's growth rate is higher than last year's. | Tingkat pertumbuhan tahun ini lebih tinggi dari tahun lalu.
++ 增长率 | growth rate | tingkat pertumbuhan
+new 总计 | 这次活动总计花了十万块。 | This event cost a hundred thousand yuan in all. | Acara ini menghabiskan total seratus ribu yuan.
+new 共计 | 今年公司共计招了五十个人。 | This year the company recruited fifty people in all. | Tahun ini perusahaan merekrut lima puluh orang seluruhnya.
+new 截至 | 截至昨天，已经有三千人报名了。 | As of yesterday, three thousand people had signed up. | Hingga kemarin, sudah tiga ribu orang mendaftar.
+listen 截至 | 截至 节日 结束
+contrast 倍增 加倍 | 倍增 says a number grows to double or several times its size: 人口倍增. 加倍 means to double something or to do something twice as much: 加倍努力, 价格加倍. | 倍增 menyatakan suatu jumlah tumbuh menjadi dua kali lipat atau berkali lipat: 人口倍增. 加倍 berarti melipatgandakan sesuatu atau melakukan sesuatu dua kali lebih banyak: 加倍努力, 价格加倍.
+> 为了准备考试，她加倍努力地学习。 | To prepare for the exam she studied twice as hard. | Untuk persiapan ujian dia belajar dua kali lebih keras.
+build 这几年人均收入大幅增加。 | In recent years income per person has risen sharply. | Beberapa tahun ini pendapatan per kapita naik signifikan. | 截至 总计
+build 截至去年，总计有一万家新公司。 | As of last year there were ten thousand new companies in all. | Hingga tahun lalu, total ada sepuluh ribu perusahaan baru. | 富裕 飞速
+respond Colleague | 今年的增长率是多少？ | What's this year's growth rate? | Berapa tingkat pertumbuhan tahun ini?
+* 比去年高一个百分点。 | One percentage point higher than last year. | Satu poin persentase lebih tinggi dari tahun lalu.
+- 我今年二十五岁。 | I'm twenty-five this year. | Tahun ini aku dua puluh lima tahun.
+- 我家有三个人。 | There are three people in my family. | Keluargaku ada tiga orang.
+match 飞速 人均 富裕 共计
+
+lesson Economy: who drives growth | Ekonomi: siapa penggerak pertumbuhan
+teach 比重 占比 占据 主导 新兴 产出 劳动力 流动 流入 个体 资本 要素
+new 比重 | 科技公司在城市经济中的比重越来越大。 | Tech companies make up a growing share of the city's economy. | Porsi perusahaan teknologi dalam ekonomi kota makin besar.
+new 占比 | 年轻人的占比超过了一半。 | Young people make up more than half. | Persentase anak muda lebih dari separuh.
+new 占据 | 这家公司占据了很大的市场。 | This company holds a big share of the market. | Perusahaan ini menguasai pasar yang besar.
+mean 占据 | 占据 主导 流入
+new 主导 | 新兴公司已经成为城市经济的主导。 | Emerging companies now lead the city's economy. | Perusahaan baru sudah menjadi penggerak utama ekonomi kota.
+new 新兴 | 这是一个新兴的城市。 | This is a newly rising city. | Ini kota yang baru berkembang.
+listen 新兴 | 新兴 心情 信心
+new 产出 | 这家工厂的产出每年都在增长。 | This factory's output grows every year. | Hasil produksi pabrik ini naik setiap tahun.
+new 劳动力 | 城市需要更多年轻的劳动力。 | The city needs more young workers. | Kota itu butuh lebih banyak tenaga kerja muda.
+new 流动 | 河水不停地流动。 | The river keeps flowing. | Air sungai terus mengalir.
+new 流入 | 很多钱流入了科技公司。 | A lot of money has flowed into tech companies. | Banyak uang mengalir masuk ke perusahaan teknologi.
+listen 流入 | 流入 留下 收入
+new 个体 | 他开了一家个体小商店。 | He opened a small self-run shop. | Dia membuka toko kecil usaha perorangan.
+new 资本 | 开公司需要资本。 | You need capital to start a company. | Membuka perusahaan butuh modal.
+new 要素 | 技术和人才是发展的重要要素。 | Technology and talent are key elements of development. | Teknologi dan orang berbakat adalah unsur penting pembangunan.
+contrast 比重 占比 | Both mean a share of a whole. 比重 is the general word, often with 在……中的比重 and 大 or 小. 占比 is newer and common in reports with numbers: 占比百分之三十. | Keduanya berarti porsi dari keseluruhan. 比重 adalah kata umum, sering dengan 在……中的比重 dan 大 atau 小. 占比 lebih baru dan sering dipakai di laporan dengan angka: 占比百分之三十.
+> 新兴公司的比重越来越大。 | The share of emerging companies keeps growing. | Porsi perusahaan baru makin besar.
+build 很多年轻的劳动力流入了城市。 | Many young workers have moved into the city. | Banyak tenaga kerja muda masuk ke kota. | 资本 要素
+build 新兴公司占据了主导。 | Emerging companies have taken the lead. | Perusahaan baru telah memegang peran utama. | 个体 产出
+respond Wang | 这座城市为什么发展得这么快？ | Why has this city developed so fast? | Mengapa kota ini berkembang begitu cepat?
+- 因为我昨天去了公园。 | Because I went to the park yesterday. | Karena kemarin aku ke taman.
+* 因为资本和劳动力都流入了这里。 | Because capital and labour have both flowed in here. | Karena modal dan tenaga kerja mengalir masuk ke sini.
+- 因为这里的冬天很冷。 | Because winters here are cold. | Karena musim dingin di sini dingin.
+match 比重 新兴 劳动力 资本
+
+lesson Economy: markets and risks | Ekonomi: pasar dan risiko
+teach 金融 货币 流通 上市 看好 预期 跌 亏损 危机 陷入 冲击 局面 阻碍
+new 金融 | 她在一家金融公司工作。 | She works at a finance company. | Dia bekerja di perusahaan keuangan.
+new 货币 | 每个国家都有自己的货币。 | Every country has its own currency. | Setiap negara punya mata uangnya sendiri.
+new 流通 | 这种钱现在已经不流通了。 | This money is no longer in circulation. | Uang jenis ini sudah tidak beredar lagi.
+mean 流通 | 流通 货币 金融
+new 上市 | 新手机下个月上市。 | The new phone goes on the market next month. | Ponsel baru diluncurkan bulan depan.
+new 看好 | 很多人看好这家公司的前景。 | Many people are optimistic about this company's prospects. | Banyak orang optimis terhadap prospek perusahaan ini.
+listen 看好 | 看好 看重 好看
+new 预期 | 今年的收入比预期的高。 | This year's income is higher than expected. | Pendapatan tahun ini lebih tinggi dari perkiraan.
+new 跌 | 房子的价格跌了。 | Housing prices have dropped. | Harga rumah turun.
+new 亏损 | 公司今年亏损了很多钱。 | The company lost a lot of money this year. | Perusahaan merugi banyak tahun ini.
+listen 亏损 | 亏损 会议 规定
+new 危机 | 经济危机让很多人失去了工作。 | The economic crisis cost many people their jobs. | Krisis ekonomi membuat banyak orang kehilangan pekerjaan.
+new 陷入 | 公司陷入了很大的困难。 | The company fell into great difficulty. | Perusahaan terjerumus ke dalam kesulitan besar.
+new 冲击 | 网上商店给小商店带来了很大的冲击。 | Online shops have hit small shops hard. | Toko online memberi dampak besar bagi toko kecil.
+new 局面 | 大家一起努力，局面渐渐好了起来。 | Everyone worked together and the situation gradually improved. | Semua orang berusaha bersama, dan keadaan perlahan membaik.
+new 阻碍 | 交通问题阻碍了城市的发展。 | Traffic problems have held back the city's development. | Masalah lalu lintas menghambat perkembangan kota.
+colloc 经济 危机 | 陷入 困难 | 受到 冲击 | 金融 公司
+build 公司上市以后亏损了。 | The company lost money after going public. | Perusahaan merugi setelah melantai di bursa. | 货币 预期
+build 经济危机给城市带来了冲击。 | The economic crisis hit the city. | Krisis ekonomi memberi dampak bagi kota. | 跌 看好
+respond Li | 你看好这家公司吗？ | Are you optimistic about this company? | Kamu optimis terhadap perusahaan ini?
+- 我不看电视。 | I don't watch TV. | Aku tidak menonton televisi.
+- 看好了，很漂亮。 | I've had a look, it's very pretty. | Sudah kulihat, sangat cantik.
+* 不太看好，它今年亏损了很多。 | Not really, it lost a lot this year. | Kurang optimis, tahun ini perusahaan itu merugi banyak.
+match 金融 上市 跌 局面
+
+lesson Economy: looking at the big picture | Ekonomi: melihat gambaran besar
+teach 层面 方方面面 机制 过渡 进而 就算 历年 以往 日益 率先 数目 一系列 虽
+new 层面 | 我们要从经济和生活两个层面来看这个问题。 | We should look at this problem on two levels, economy and daily life. | Kita harus melihat masalah ini dari dua aspek, ekonomi dan kehidupan.
+new 方方面面 | 互联网改变了生活的方方面面。 | The internet has changed every aspect of life. | Internet telah mengubah segala aspek kehidupan.
+new 机制 | 公司有了新的工作机制。 | The company has a new working mechanism. | Perusahaan punya mekanisme kerja baru.
+mean 机制 | 机制 层面 数目
+new 过渡 | 从工厂到科技公司，城市经历了一个过渡的时期。 | Going from factories to tech companies, the city went through a period of transition. | Dari pabrik ke perusahaan teknologi, kota itu melewati masa transisi.
+new 进而 | 他先学好中文，进而了解了中国的文化。 | He first mastered Chinese and then came to understand Chinese culture. | Dia lebih dulu menguasai bahasa Mandarin, lalu memahami budaya Tiongkok.
+new 就算 | 就算明天下雨，我们也要去。 | Even if it rains tomorrow, we're still going. | Sekalipun besok hujan, kami tetap pergi.
+listen 就算 | 就算 酒店 准备
+new 历年 | 历年的数字都说明了这一点。 | The figures over the years all show this. | Angka dari tahun ke tahun semuanya menunjukkan hal ini.
+new 以往 | 今年的人比以往多。 | There are more people this year than before. | Tahun ini lebih banyak orang daripada sebelumnya.
+new 日益 | 城市的交通问题日益严重。 | The city's traffic problems are getting worse by the day. | Masalah lalu lintas kota makin hari makin parah.
+listen 日益 | 日益 意见 一起
+new 率先 | 这座城市率先使用了新的办法。 | This city was the first to use the new method. | Kota ini yang pertama memakai cara baru itu.
+new 数目 | 来这里工作的人数目不少。 | Quite a number of people come here to work. | Jumlah orang yang datang bekerja di sini tidak sedikit.
+new 一系列 | 公司做了一系列的改变。 | The company made a series of changes. | Perusahaan melakukan serangkaian perubahan.
+new 虽 | 这座城市虽小，但是很有名。 | Although the city is small, it is famous. | Meskipun kota itu kecil, kota itu terkenal.
+contrast 历年 以往 | 历年 means each year over a period, used when you look at a trend: 历年的数字. 以往 means in the past, before now, used to compare with today: 比以往多. | 历年 berarti setiap tahun selama suatu periode, dipakai saat melihat kecenderungan: 历年的数字. 以往 berarti di masa lalu, sebelum sekarang, dipakai untuk membandingkan dengan sekarang: 比以往多.
+> 今年的游客比以往都多。 | There are more visitors this year than ever before. | Tahun ini wisatawan lebih banyak dari sebelum-sebelumnya.
+build 就算工作很累，他也不想换。 | Even if the work is tiring, he doesn't want to change. | Sekalipun pekerjaannya melelahkan, dia tidak mau ganti. | 虽 率先
+build 城市的生活日益方便。 | City life is getting more convenient by the day. | Kehidupan kota makin hari makin praktis. | 历年 数目
+respond Rina | 你觉得城市的变化大吗？ | Do you think the city has changed a lot? | Menurutmu kota itu banyak berubah?
+* 很大，方方面面都和以往不一样了。 | A lot. Every aspect is different from before. | Sangat banyak. Segala aspek berbeda dari dulu.
+- 很大，我的房间很小。 | A lot, my room is small. | Sangat banyak, kamarku kecil.
+- 不大，我不会开车。 | Not much, I can't drive. | Tidak terlalu, aku tidak bisa menyetir.
+match 机制 过渡 进而 一系列
+
+lesson Reading: where do new chances come from? | Membaca: dari mana datangnya peluang baru?
+study ESSAY
+grammar 〔六级 454〕 虽……，但/可/却/也……: although | 〔六级 454〕 虽……，但/可/却/也……: meskipun | 主语 + 虽 + ……，但 / 可 / 却 / 也 + ……
+rule 虽 is the short, written form of 虽然. It must come after the subject, not before it: 城市虽小, not 虽城市小. The second clause turns with 但, 可, 却 or 也. 却 goes after the second subject, as in 他却. | 虽 adalah bentuk tertulis yang singkat dari 虽然. Kata ini harus diletakkan setelah subjek, bukan sebelumnya: 城市虽小, bukan 虽城市小. Klausa kedua berbalik dengan 但, 可, 却 atau 也. 却 diletakkan setelah subjek kedua, seperti 他却.
+> 这座城市虽没有大海和高山，却率先看好了互联网。 | Although the city has no sea or mountains, it was the first to bet on the internet. | Meskipun kota itu tidak punya laut dan gunung, kota itu yang pertama optimis terhadap internet.
+> 这个问题虽不大，可我们也要注意。 | Although this problem isn't big, we still need to watch it. | Meskipun masalah ini tidak besar, kita tetap harus memperhatikannya.
+> 他心里虽不愿意，也去参加了会议。 | Although he didn't want to, he still went to the meeting. | Meskipun hatinya enggan, dia tetap menghadiri rapat.
+grammar 〔六级 458〕 就算……，也……: even if | 〔六级 458〕 就算……，也……: sekalipun | 就算 + 情况，（主语）+ 也 + ……
+rule 就算 introduces a situation that may happen or is true, and 也 in the second clause says the result stays the same anyway. It is more spoken than 即使 and has the same meaning: even if. | 就算 memperkenalkan keadaan yang mungkin terjadi atau memang benar, dan 也 di klausa kedua menyatakan hasilnya tetap sama. Kata ini lebih lisan daripada 即使 dengan arti yang sama: sekalipun.
+> 就算有这些问题，这座城市的经验也值得别的地方好好想想。 | Even with these problems, this city's experience deserves careful thought elsewhere. | Sekalipun ada masalah-masalah ini, pengalaman kota ini tetap layak dipikirkan daerah lain.
+> 就算租房子贵一点儿，他们也愿意去闯一闯。 | Even if renting is a bit pricey, they're still willing to try their luck. | Sekalipun sewa rumah agak mahal, mereka tetap mau mencoba peruntungan.
+> 就算再累，我也要把文章写完。 | However tired I am, I'll finish the article. | Selelah apa pun, aku akan menyelesaikan artikel itu.
+read ESSAY 1/4 | 二十年前，这座城市的人大多在哪儿工作？ | Where did most people in the city work twenty years ago? | Dua puluh tahun lalu kebanyakan warga kota itu bekerja di mana?
+- 在饭店 | In restaurants | Di restoran
+* 在工厂 | In factories | Di pabrik
+- 在科技公司 | In tech companies | Di perusahaan teknologi
+- 在银行 | In banks | Di bank
+read ESSAY 2/4 | 截至去年，新兴公司在全市经济中的比重怎么样？ | As of last year, what share of the city's economy did emerging companies have? | Hingga tahun lalu, berapa porsi perusahaan baru dalam ekonomi kota?
+- 不到十分之一 | Less than a tenth | Kurang dari sepersepuluh
+- 跟以往一样 | The same as before | Sama seperti dulu
+* 超过了一半 | More than half | Lebih dari separuh
+- 日益减少 | Shrinking by the day | Makin hari makin berkurang
+read ESSAY 3/4 | 文章说城市发展有什么问题？ | What problems of the city's development does the text mention? | Masalah apa dari perkembangan kota yang disebutkan teks itu?
+- 年轻人都走了 | All the young people left | Semua anak muda pergi
+- 没有新兴公司 | There are no emerging companies | Tidak ada perusahaan baru
+- 人均收入跌了 | Income per person dropped | Pendapatan per kapita turun
+* 房子的价格飞速增长 | Housing prices soared | Harga rumah naik sangat cepat
+read ESSAY 4/4 | 作者认为新的机会需要什么？ | What does the writer think new chances need? | Menurut penulis, peluang baru membutuhkan apa?
+* 好的机制和敢于改变的人 | Good mechanisms and people willing to change | Mekanisme yang baik dan orang yang berani berubah
+- 大海和高山 | The sea and mountains | Laut dan gunung
+- 更多的工厂 | More factories | Lebih banyak pabrik
+- 便宜的房子 | Cheap housing | Rumah murah
+cloze
+> 历年的数字说明，人均收入差不多倍增，人们的生活日益富裕。 | Figures over the years show income per person has nearly doubled, and people are increasingly well-off. | Angka dari tahun ke tahun menunjukkan pendapatan per kapita hampir berlipat dua, dan hidup warga makin makmur.
+> 很多年轻人从外地流入这座城市，进而带来了更多的新想法。 | Many young people moved in from elsewhere, bringing still more new ideas. | Banyak anak muda dari daerah lain masuk ke kota ini, lalu membawa lebih banyak gagasan baru.
+gap 0 倍增 | 倍增 亏损 陷入 占据
+gap 0 日益 | 日益 以往 历年 截至
+gap 1 流入 | 流入 流通 上市 冲击
+gap 1 进而 | 进而 就算 虽 率先
+
+lesson Listening: is fast growth good? | Mendengar: baikkah pertumbuhan cepat?
+hear DEBATE 1/3 | 那座城市去年的增长率怎么样？ | What was the city's growth rate last year? | Bagaimana tingkat pertumbuhan kota itu tahun lalu?
+- 比全国低 | Below the national rate | Di bawah angka nasional
+* 比全国高三个百分点 | Three points above the national rate | Tiga poin di atas angka nasional
+- 跟以往一样 | The same as before | Sama seperti dulu
+- 倍增了 | It doubled | Berlipat dua
+hear DEBATE 2/3 | 年轻人 为什么还要去那里？ | Why do young people still go there? | Mengapa anak muda tetap pergi ke sana?
+- 房子很便宜 | Housing is cheap | Rumahnya murah
+- 那里的天气好 | The weather is good | Cuacanya bagus
+- 他们的父母在那里 | Their parents are there | Orang tua mereka di sana
+* 那里机会多 | There are lots of chances there | Di sana banyak peluang
+hear DEBATE 3/3 | 李明最后想做什么？ | What does Li Ming want to do at the end? | Apa yang ingin dilakukan Li Ming di akhir?
+- 去那座城市工作 | Go and work in that city | Bekerja di kota itu
+- 买房子 | Buy a flat | Membeli rumah
+* 第一个读丽娜的文章 | Be the first to read Rina's article | Menjadi orang pertama yang membaca artikel Rina
+- 去北京 | Go to Beijing | Pergi ke Beijing
+order Put the city's story in order. | Urutkan cerita kota itu.
+> 二十年前，这座城市的人大多在工厂工作。 | Twenty years ago most people in the city worked in factories. | Dua puluh tahun lalu kebanyakan warga kota itu bekerja di pabrik.
+> 工厂大幅减少，很多工人没有了工作。 | The factories shrank sharply, and many workers lost their jobs. | Pabrik berkurang drastis, banyak pekerja kehilangan pekerjaan.
+> 城市推出了一系列办法，吸引新兴公司。 | The city introduced a series of measures to attract emerging companies. | Kota itu meluncurkan serangkaian langkah untuk menarik perusahaan baru.
+> 很多年轻人从外地流入这座城市。 | Many young people moved in from elsewhere. | Banyak anak muda dari daerah lain masuk ke kota itu.
+> 现在，人们的生活日益富裕。 | Now people are increasingly well-off. | Sekarang hidup warganya makin makmur.
+speak 就算租房子贵一点儿，他们也愿意去闯一闯。 | Even if renting is a bit pricey, they're still willing to try their luck. | Sekalipun sewa rumah agak mahal, mereka tetap mau mencoba peruntungan.
+
+lesson Writing: how my city has changed | Menulis: bagaimana kotaku berubah
+insert 2 4
+> 我的家乡以前是一个小城市，经济发展得不快。 | My hometown used to be a small city with a slow-growing economy. | Kampung halamanku dulu kota kecil dengan ekonomi yang tumbuh lambat.
+> 年轻人都想去大城市工作，留下的大多是老人。 | Young people all wanted to work in big cities, and those left behind were mostly old. | Anak muda semua ingin bekerja di kota besar, dan yang tinggal kebanyakan orang tua.
+> 后来，城市推出了一系列办法，吸引了不少新兴公司。 | Later the city introduced a series of measures and attracted quite a few emerging companies. | Kemudian kota itu meluncurkan serangkaian langkah dan menarik cukup banyak perusahaan baru.
+> 很多人回到了家乡，有的人还开了自己的公司。 | Many people came back home, and some even started their own companies. | Banyak orang kembali ke kampung halaman, ada yang bahkan membuka perusahaan sendiri.
+> 现在，大家的收入比以往高了很多。 | Now everyone earns much more than before. | Sekarang pendapatan semua orang jauh lebih tinggi daripada dulu.
+> 虽然问题还有不少，但是我对家乡的未来很有信心。 | There are still quite a few problems, but I'm confident about my hometown's future. | Masih banyak masalah, tetapi aku yakin dengan masa depan kampung halamanku.
+x 我最喜欢吃妈妈做的饭。 | My favourite food is my mother's cooking. | Makanan favoritku masakan ibu.
+retell CHANGE | 工厂 危机 率先 流入 富裕
+compose 日益 8 | 这里的交通日益方便。 | Getting around here is more convenient by the day. | Transportasi di sini makin hari makin praktis.
+essay 150 | Write a short commentary on how a city you know has changed: what it was like before, what changed, and whether the change is good. Write at least 150 characters. | Tulis ulasan singkat tentang bagaimana sebuah kota yang kamu kenal berubah: seperti apa dulu, apa yang berubah, dan apakah perubahan itu baik. Tulis minimal 150 karakter. | 以往 日益 就算
+check I described what the city was like before. | Aku menggambarkan kota itu dulu.
+check I explained what changed and why. | Aku menjelaskan apa yang berubah dan mengapa.
+check I gave my own opinion of the change. | Aku memberikan pendapatku tentang perubahan itu.
+check I used 虽……却/但 or 就算……也. | Aku memakai 虽……却/但 atau 就算……也.
+> 我的家乡在印度尼西亚，以往是一个安静的小城市。 | My hometown is in Indonesia, and it used to be a quiet small city. | Kampung halamanku di Indonesia, dulu kota kecil yang tenang.
+> 那时候，大部分人在工厂工作，收入不高，年轻人都想去雅加达。 | Back then most people worked in factories, earnings were low, and young people all wanted to go to Jakarta. | Saat itu kebanyakan orang bekerja di pabrik, pendapatan rendah, dan anak muda semua ingin ke Jakarta.
+> 这几年，城市率先发展旅游和互联网，很多公司来这里开办公室。 | In recent years the city led the way in tourism and the internet, and many companies opened offices there. | Beberapa tahun ini kota itu memelopori pariwisata dan internet, dan banyak perusahaan membuka kantor di sana.
+> 现在，人们的生活日益富裕，回家乡工作的年轻人也越来越多。 | Now people are increasingly well-off, and more and more young people return to work there. | Sekarang hidup warga makin makmur, dan makin banyak anak muda pulang untuk bekerja.
+> 当然，城市虽发展得快，却也带来了一些问题，比如交通和房子的价格。 | Of course, although the city is growing fast, it has brought some problems, such as traffic and housing prices. | Tentu saja, meskipun kota itu berkembang cepat, muncul juga beberapa masalah, seperti lalu lintas dan harga rumah.
+> 我认为，就算有这些问题，这样的变化也是好的。 | I think that even with these problems, the change is a good one. | Menurutku, sekalipun ada masalah-masalah itu, perubahan ini tetap baik.
+> 因为它让更多的人在家乡就能找到自己的机会。 | Because it lets more people find their chances right at home. | Karena perubahan itu membuat lebih banyak orang bisa menemukan peluang di kampung halaman sendiri.
+
+lesson Review: a city's new economy | Ulasan: ekonomi baru sebuah kota
+mean 富裕 | 富裕 新兴 飞速
+listen 危机 | 危机 机制 金融
+colloc 经济 危机 | 大幅 增加 | 陷入 困难 | 增长 率
+contrast 倍增 加倍 | 倍增 says a number grows to double or several times its size: 人口倍增. 加倍 means to double something or to do something twice as much: 加倍努力, 价格加倍. | 倍增 menyatakan suatu jumlah tumbuh menjadi dua kali lipat atau berkali lipat: 人口倍增. 加倍 berarti melipatgandakan sesuatu atau melakukan sesuatu dua kali lebih banyak: 加倍努力, 价格加倍.
+> 十年里，城市的人口倍增。 | In ten years the city's population doubled. | Dalam sepuluh tahun penduduk kota berlipat dua.
+compose 就算 8 | 就算工作很忙，我也每天运动。 | Even when work is busy, I exercise every day. | Sekalipun pekerjaan sibuk, aku tetap berolahraga setiap hari.
+build 这座城市虽小，却很富裕。 | Although this city is small, it is prosperous. | Meskipun kota ini kecil, kota ini makmur. | 跌 资本
+respond Wang | 新兴公司给城市带来了什么？ | What have emerging companies brought the city? | Apa yang dibawa perusahaan baru bagi kota?
+- 带来了一场大雨。 | A heavy rain. | Hujan deras.
+* 带来了资本和技术，也带来了更多的机会。 | Capital, technology and more chances. | Modal, teknologi, dan lebih banyak peluang.
+- 带来了一本书。 | A book. | Sebuah buku.
+match 占据 主导 亏损 阻碍
+listen 率先 | 率先 首先 生活
+match 百分点 截至 层面 历年

@@ -1,0 +1,48 @@
+import type { WordEntry } from '../types';
+
+/**
+ * HSK5_U27_WORDS are the 40 level-5 words HSK 5 unit 27 teaches. Levels follow
+ * the 2025 syllabus as listed in data/hsk-levels-2025.json.
+ */
+export const HSK5_U27_WORDS = {
+  表面: { hanzi: '表面', pinyin: 'biǎomiàn', level: 5, gloss: { en: "surface", id: "permukaan" } },
+  测: { hanzi: '测', pinyin: 'cè', level: 5, gloss: { en: "to measure", id: "mengukur" } },
+  长度: { hanzi: '长度', pinyin: 'chángdù', level: 5, gloss: { en: "length", id: "panjang" } },
+  常识: { hanzi: '常识', pinyin: 'chángshí', level: 5, gloss: { en: "common knowledge", id: "pengetahuan umum" } },
+  成分: { hanzi: '成分', pinyin: 'chéngfèn', level: 5, gloss: { en: "ingredient; component", id: "kandungan; unsur" } },
+  大脑: { hanzi: '大脑', pinyin: 'dànǎo', level: 5, gloss: { en: "brain", id: "otak" } },
+  大于: { hanzi: '大于', pinyin: 'dàyú', level: 5, gloss: { en: "greater than", id: "lebih besar dari" } },
+  等于: { hanzi: '等于', pinyin: 'děngyú', level: 5, gloss: { en: "to equal", id: "sama dengan" } },
+  反应: { hanzi: '反应', pinyin: 'fǎnyìng', level: 5, gloss: { en: "reaction; to react", id: "reaksi; bereaksi" } },
+  概念: { hanzi: '概念', pinyin: 'gàiniàn', level: 5, gloss: { en: "concept", id: "konsep" } },
+  高度: { hanzi: '高度', pinyin: 'gāodù', level: 5, gloss: { en: "height", id: "tinggi; ketinggian" } },
+  构成: { hanzi: '构成', pinyin: 'gòuchéng', level: 5, gloss: { en: "to make up; to constitute", id: "membentuk; menyusun" } },
+  观察: { hanzi: '观察', pinyin: 'guānchá', level: 5, gloss: { en: "to observe", id: "mengamati" } },
+  含: { hanzi: '含', pinyin: 'hán', level: 5, gloss: { en: "to contain; to hold (in the mouth)", id: "mengandung; mengulum" } },
+  含有: { hanzi: '含有', pinyin: 'hányǒu', level: 5, gloss: { en: "to contain", id: "mengandung" } },
+  好奇: { hanzi: '好奇', pinyin: 'hàoqí', level: 5, gloss: { en: "curious", id: "ingin tahu" } },
+  厚度: { hanzi: '厚度', pinyin: 'hòudù', level: 5, gloss: { en: "thickness", id: "ketebalan" } },
+  呼吸: { hanzi: '呼吸', pinyin: 'hūxī', level: 5, gloss: { en: "to breathe", id: "bernapas" } },
+  计算: { hanzi: '计算', pinyin: 'jìsuàn', level: 5, gloss: { en: "to calculate", id: "menghitung" } },
+  结构: { hanzi: '结构', pinyin: 'jiégòu', level: 5, gloss: { en: "structure", id: "struktur" } },
+  宽度: { hanzi: '宽度', pinyin: 'kuāndù', level: 5, gloss: { en: "width", id: "lebar" } },
+  来源: { hanzi: '来源', pinyin: 'láiyuán', level: 5, gloss: { en: "source", id: "sumber" } },
+  类似: { hanzi: '类似', pinyin: 'lèisì', level: 5, gloss: { en: "similar", id: "mirip" } },
+  厘米: { hanzi: '厘米', pinyin: 'límǐ', level: 5, gloss: { en: "centimetre", id: "sentimeter" } },
+  其: { hanzi: '其', pinyin: 'qí', level: 5, gloss: { en: "its; their", id: "-nya; mereka" } },
+  燃烧: { hanzi: '燃烧', pinyin: 'ránshāo', level: 5, gloss: { en: "to burn", id: "membakar; terbakar" } },
+  热量: { hanzi: '热量', pinyin: 'rèliàng', level: 5, gloss: { en: "calories; heat", id: "kalori; panas" } },
+  人类: { hanzi: '人类', pinyin: 'rénlèi', level: 5, gloss: { en: "humankind", id: "umat manusia" } },
+  人体: { hanzi: '人体', pinyin: 'réntǐ', level: 5, gloss: { en: "the human body", id: "tubuh manusia" } },
+  烧: { hanzi: '烧', pinyin: 'shāo', level: 5, gloss: { en: "to burn; to cook", id: "membakar; memasak" } },
+  特征: { hanzi: '特征', pinyin: 'tèzhēng', level: 5, gloss: { en: "feature; characteristic", id: "ciri khas" } },
+  物质: { hanzi: '物质', pinyin: 'wùzhì', level: 5, gloss: { en: "substance; matter", id: "zat; materi" } },
+  吸收: { hanzi: '吸收', pinyin: 'xīshōu', level: 5, gloss: { en: "to absorb", id: "menyerap" } },
+  相对: { hanzi: '相对', pinyin: 'xiāngduì', level: 5, gloss: { en: "relatively", id: "relatif" } },
+  消化: { hanzi: '消化', pinyin: 'xiāohuà', level: 5, gloss: { en: "to digest", id: "mencerna" } },
+  小于: { hanzi: '小于', pinyin: 'xiǎoyú', level: 5, gloss: { en: "less than", id: "lebih kecil dari" } },
+  形状: { hanzi: '形状', pinyin: 'xíngzhuàng', level: 5, gloss: { en: "shape", id: "bentuk" } },
+  性质: { hanzi: '性质', pinyin: 'xìngzhì', level: 5, gloss: { en: "nature; property", id: "sifat" } },
+  圆: { hanzi: '圆', pinyin: 'yuán', level: 5, gloss: { en: "round; circle", id: "bulat; lingkaran" } },
+  重量: { hanzi: '重量', pinyin: 'zhòngliàng', level: 5, gloss: { en: "weight", id: "berat" } },
+} as const satisfies Record<string, WordEntry>;

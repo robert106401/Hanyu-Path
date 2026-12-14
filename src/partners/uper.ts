@@ -14,7 +14,11 @@ const UPER_WHATSAPP = '6281116612062';
  * for study-in-China advice and live online classes. Enrolment happens on UPER's own pages for
  * now; an API link-up can replace these later without touching the screens.
  */
-export const UperLink = { Advisor: 'advisor', Classes: 'classes', CourseAdvice: 'courseAdvice' } as const;
+export const UperLink = {
+  Advisor: 'advisor',
+  Classes: 'classes',
+  CourseAdvice: 'courseAdvice',
+} as const;
 export type UperLink = (typeof UperLink)[keyof typeof UperLink];
 
 /** WHATSAPP_GREETING is the message pre-filled when a learner opens a chat with UPER's advisors. */

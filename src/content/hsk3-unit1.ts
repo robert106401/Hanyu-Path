@@ -1,3 +1,4 @@
+import { HSK3_U1_TEXT } from './hsk3-text/u1';
 import {
   Character,
   ExerciseKind as K,
@@ -865,6 +866,7 @@ export const HSK3_UNIT1: Unit = {
         { kind: K.Match, words: ["聪明", "可爱", "认得", "脚", "身高"] },
       ],
     },
+    HSK3_U1_TEXT,
     {
       id: "hsk3-u1-review",
       title: { en: "Review: new faces", id: "Ulasan: wajah baru" },

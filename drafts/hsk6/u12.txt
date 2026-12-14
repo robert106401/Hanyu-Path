@@ -1,0 +1,265 @@
+unit 6 12
+title Finding your place at work | Menemukan posisimu di dunia kerja
+scene Rina asks fellow graduate students where they will go after graduation | Rina bertanya kepada sesama mahasiswa pascasarjana ke mana mereka setelah lulus
+emblem 定位
+doc HSK6_UNIT12 is unit 12 of HSK 6: Rina, now a graduate student in Beijing, talks with
+doc classmates about where to go after graduation and writes it up as an interview for her
+doc column. Uses 2025 levels 1–5 plus this unit's level-6 words only.
+doc Grammar: 〔六级 431〕 左A右B and 〔六级 433〕 那倒（也）是. All text is original.
+
+const TALKS | is Rina's interview with three graduate students, the unit's main reading text.
+ptitle Where will we go after graduation? | Ke mana kita setelah lulus?
+= 快要毕业了，我问了三位研究生同学，毕业以后想去哪儿。 | Graduation is near, so I asked three fellow graduate students where they want to go afterwards. | Kelulusan sudah dekat, jadi aku bertanya kepada tiga teman pascasarjana ke mana mereka ingin pergi setelah lulus.
+= 小张学的是会计，他已经被一家大公司录用了。 | Xiao Zhang studied accounting, and a big company has already hired him. | Xiao Zhang belajar akuntansi, dan sebuah perusahaan besar sudah menerimanya bekerja.
+= 他说，这个岗位薪水不错，前景也好，他想先踏实地做几年白领。 | He said the post pays well and has good prospects, so he wants to work steadily as a white-collar worker for a few years first. | Katanya posisi itu gajinya bagus dan prospeknya baik, jadi dia ingin bekerja dengan tekun sebagai pekerja kantoran beberapa tahun dulu.
+= 小王却左想右想，一直定不下来。 | Xiao Wang, however, has thought it over again and again and still can't decide. | Xiao Wang justru berpikir bolak-balik dan belum bisa memutuskan.
+= 她的特长是写文章，可是这一行的工作机会不多。 | Her strong point is writing, but there aren't many jobs in that line. | Keahliannya menulis, tetapi di bidang itu lowongan kerjanya tidak banyak.
+= 我说，现在很多公司也需要会写文章的人，她想了想说，那倒也是。 | I said many companies now need people who can write too. She thought for a moment and said, that's true. | Aku bilang sekarang banyak perusahaan juga butuh orang yang pandai menulis. Dia berpikir sebentar lalu berkata, benar juga.
+= 李明的想法跟他们都不一样，他想回老家去闯一闯。 | Li Ming's idea is different from theirs: he wants to go back to his hometown and try his luck. | Pemikiran Li Ming berbeda dari mereka: dia ingin pulang ke kampung halaman dan mencoba peruntungan.
+= 他说，大城市机会多，可是同行也多，小城市的机遇不一定少。 | He said big cities have more chances but also more competitors, and small cities don't necessarily have fewer opportunities. | Katanya kota besar banyak kesempatan tetapi pesaingnya juga banyak, dan kota kecil belum tentu sedikit peluang.
+= 他看重的不是薪水，而是自己的潜力能不能得到很好的发展。 | What he values is not the salary but whether his potential can be put to use. | Yang dia pentingkan bukan gaji, melainkan apakah potensinya bisa berkembang.
+= 三个人的选择不同，但是都认真想过_guo自己的定位。 | The three made different choices, but all of them thought seriously about where they fit. | Pilihan ketiganya berbeda, tetapi semuanya sudah memikirkan posisi diri mereka dengan serius.
+= 他们都知道自己的特长和弱点，也知道自己最看重什么。 | They all know their strengths and weaknesses, and they know what they value most. | Mereka semua tahu keahlian dan kelemahan masing-masing, dan tahu apa yang paling mereka pentingkan.
+= 我觉得，找工作不能太被动，要把握时机，也要用心准备。 | I think you can't be too passive when looking for work: seize the right moment and prepare with care. | Menurutku, mencari kerja tidak boleh terlalu pasif; raihlah saat yang tepat dan bersiaplah dengan sungguh-sungguh.
+
+const CHOICE | is Li Ming telling Rina about a job offer, the unit's listening dialogue.
+ptitle Should I take it? | Haruskah aku menerimanya?
+= Rina: 听说有一家公司要录用你？ | I heard a company wants to hire you? | Kudengar ada perusahaan yang mau menerimamu bekerja?
+= Li: 对，是一家大公司的人事部门，岗位是经理助理。 | Yes, it's the HR department of a big company. The post is assistant to the manager. | Ya, bagian personalia sebuah perusahaan besar. Posisinya asisten manajer.
+= Rina: 薪水怎么样？ | How's the salary? | Gajinya bagaimana?
+= Li: 薪水挺高的，可是我有点儿为难。 | It's quite high, but I'm a bit torn. | Gajinya cukup tinggi, tapi aku agak serba salah.
+= Rina: 为什么？这样的机会不多啊。 | Why? Chances like this don't come often. | Kenapa? Kesempatan seperti ini jarang, lho.
+= Li: 我更想回老家闯一闯，那里的发展前景其实也不错。 | I'd rather go back home and try my luck. The prospects there are actually good too. | Aku lebih ingin pulang kampung dan mencoba peruntungan. Prospek di sana sebenarnya juga bagus.
+= Rina: 那倒也是，你家乡这几年变化很大。 | That's true, your hometown has changed a lot in recent years. | Benar juga, kampung halamanmu banyak berubah beberapa tahun ini.
+= Li: 我已经答应他们下星期给回答，不能让人家等太久。 | I've promised them an answer next week. I can't keep them waiting too long. | Aku sudah berjanji memberi jawaban minggu depan. Aku tidak boleh membuat mereka menunggu terlalu lama.
+= Rina: 别着急，好好想想自己最看重什么。 | Don't rush. Think carefully about what you value most. | Jangan terburu-buru. Pikirkan baik-baik apa yang paling kamu pentingkan.
+
+const OFFER | is the short story learners retell aloud.
+ptitle Xiao Zhang's first job | Pekerjaan pertama Xiao Zhang
+= 小张是会计专业的研究生。 | Xiao Zhang is a graduate student in accounting. | Xiao Zhang adalah mahasiswa pascasarjana jurusan akuntansi.
+= 毕业前，他左看右看，找了很多岗位。 | Before graduating he looked here and there at many posts. | Sebelum lulus, dia melihat ke sana kemari mencari banyak posisi.
+= 最后，一家大公司录用了他。 | In the end a big company hired him. | Akhirnya sebuah perusahaan besar menerimanya.
+= 这个工作薪水不错，发展前景也很好。 | The job pays well and has very good prospects. | Pekerjaan itu gajinya bagus dan prospeknya sangat baik.
+= 他打算先踏实地干几年。 | He plans to work steadily for a few years first. | Dia berencana bekerja dengan tekun beberapa tahun dulu.
+
+lesson Looking for a job | Mencari pekerjaan
+teach 求职 岗位 职位 招 录用 人事 用人 薪水 兼职 白领 会计
+new 求职 | 快要毕业了，很多研究生都开始求职。 | Graduation is near, and many graduate students have started looking for jobs. | Kelulusan sudah dekat, dan banyak mahasiswa pascasarjana mulai mencari kerja.
+new 岗位 | 这家公司有十个新岗位。 | This company has ten new posts. | Perusahaan ini punya sepuluh posisi baru.
++ 工作岗位 | job post | posisi kerja
+new 职位 | 他申请了经理助理这个职位。 | He applied for the post of assistant to the manager. | Dia melamar posisi asisten manajer.
+mean 职位 | 职位 薪水 会计
+new 招 | 公司今年要招二十个人。 | The company is going to recruit twenty people this year. | Perusahaan akan merekrut dua puluh orang tahun ini.
++ 招人 | recruit staff | merekrut orang
+listen 招 | 招 找 照
+new 录用 | 他被一家大公司录用了。 | He was hired by a big company. | Dia diterima bekerja di sebuah perusahaan besar.
+new 人事 | 人事部门负责招人。 | The HR department is in charge of recruiting. | Bagian personalia bertugas merekrut orang.
++ 人事部门 | HR department | bagian personalia
+new 用人 | 每家公司用人的要求都不一样。 | Every company has different requirements when hiring. | Setiap perusahaan punya syarat berbeda dalam mempekerjakan orang.
+new 薪水 | 这个工作的薪水比较高。 | This job's salary is fairly high. | Gaji pekerjaan ini cukup tinggi.
+listen 薪水 | 薪水 新鲜 心里
+new 兼职 | 读研究生的时候，她做过_guo兼职。 | She did part-time jobs while she was a graduate student. | Dia pernah kerja sampingan waktu kuliah pascasarjana.
++ 做兼职 | do a part-time job | kerja sampingan
+new 白领 | 他毕业以后成为了一名白领。 | After graduating he became a white-collar worker. | Setelah lulus dia menjadi pekerja kantoran.
+new 会计 | 小张学的是会计。 | Xiao Zhang studied accounting. | Xiao Zhang belajar akuntansi.
+mean 会计 | 会计 白领 兼职
+listen 会计 | 会计 机会 快乐
+colloc 做 兼职 | 人事 部门 | 招 人 | 工作 岗位
+build 他被这家公司录用了。 | He was hired by this company. | Dia diterima bekerja di perusahaan ini. | 招 薪水
+build 公司今年要招很多人。 | The company is going to recruit a lot of people this year. | Perusahaan akan merekrut banyak orang tahun ini. | 职位 求职
+respond Friend | 你找到工作了吗？ | Have you found a job? | Kamu sudah dapat kerja?
+- 找到了，我很喜欢喝茶。 | Yes, I really like drinking tea. | Sudah, aku sangat suka minum teh.
+* 还没有，我还在求职。 | Not yet, I'm still looking. | Belum, aku masih mencari kerja.
+- 没有，我昨天去了商店。 | No, I went to the shop yesterday. | Belum, kemarin aku ke toko.
+match 求职 白领 薪水 兼职
+
+lesson Knowing yourself | Mengenal diri sendiri
+teach 定位 特长 才能 潜力 弱点 眼光 看重 上进 踏实 用心 认可
+new 定位 | 找工作以前，要先给自己一个定位。 | Before looking for work, first work out where you fit. | Sebelum mencari kerja, tentukan dulu posisi dirimu.
++ 自己的定位 | where you fit | posisi diri sendiri
+new 特长 | 她的特长是写文章。 | Her strong point is writing. | Keahliannya adalah menulis.
+new 才能 | 他很有才能，什么都学得很快。 | He is very talented and learns everything quickly. | Dia sangat berbakat dan cepat belajar apa saja.
+mean 才能 | 才能 特长 弱点
+new 潜力 | 经理觉得这个年轻人很有潜力。 | The manager thinks this young man has a lot of potential. | Manajer merasa anak muda ini sangat berpotensi.
++ 有潜力 | have potential | berpotensi
+listen 潜力 | 潜力 前面 千万
+new 弱点 | 每个人都有自己的弱点。 | Everyone has their weaknesses. | Setiap orang punya kelemahan masing-masing.
+new 眼光 | 李明看问题很有眼光。 | Li Ming has good judgement when he looks at problems. | Li Ming punya wawasan yang tajam dalam melihat masalah.
+new 看重 | 他最看重的是发展的机会。 | What he values most is the chance to develop. | Yang paling dia pentingkan adalah kesempatan untuk berkembang.
+mean 看重 | 看重 认可 定位
+new 上进 | 她是一个很上进的人，每天都学习新东西。 | She is very eager to improve and learns something new every day. | Dia orang yang sangat ingin maju, setiap hari belajar hal baru.
+new 踏实 | 他工作很踏实，经理很放心。 | He works steadily, so the manager feels at ease. | Dia bekerja dengan tekun, jadi manajer merasa tenang.
+listen 踏实 | 踏实 其实 实在
+new 用心 | 只要用心做，就能做好。 | As long as you do it with care, you can do it well. | Asal dikerjakan dengan sungguh-sungguh, pasti bisa bagus.
+new 认可 | 她的努力得到了大家的认可。 | Her hard work won everyone's recognition. | Kerja kerasnya mendapat pengakuan dari semua orang.
++ 得到认可 | win recognition | mendapat pengakuan
+contrast 特长 才能 | 特长 is a particular skill you are especially good at, such as writing or singing. 才能 is general ability or talent, as in 很有才能. | 特长 adalah keahlian khusus yang sangat kamu kuasai, misalnya menulis atau menyanyi. 才能 adalah bakat atau kemampuan secara umum, seperti dalam 很有才能.
+> 我的特长是画画。 | My strong point is drawing. | Keahlianku menggambar.
+build 你要知道自己的特长和弱点。 | You need to know your strengths and weaknesses. | Kamu harus tahu keahlian dan kelemahanmu sendiri. | 眼光 上进
+build 她的工作得到了经理的认可。 | Her work won the manager's recognition. | Pekerjaannya mendapat pengakuan dari manajer. | 看重 定位
+respond Wang | 你觉得自己有什么弱点？ | What do you think your weaknesses are? | Menurutmu apa kelemahanmu?
+* 我有时候太着急，做事不够踏实。 | Sometimes I'm too hasty and don't work steadily enough. | Kadang aku terlalu terburu-buru dan kurang tekun.
+- 我家离学校不太远。 | My home isn't far from school. | Rumahku tidak terlalu jauh dari sekolah.
+- 我昨天看了一个电影。 | I watched a film yesterday. | Kemarin aku menonton film.
+match 潜力 弱点 上进 用心
+
+lesson Life at the office | Kehidupan di kantor
+teach 职员 职务 职责 助理 助手 同行 从业 业 打交道 信赖 承诺 履行
+new 职员 | 这家公司有三百多名职员。 | This company has over three hundred staff. | Perusahaan ini punya lebih dari tiga ratus pegawai.
+new 职务 | 他在公司的职务是经理。 | He holds the post of manager in the company. | Dia menjabat sebagai manajer di perusahaan.
+new 职责 | 照顾好客人是我们的职责。 | Looking after guests well is our duty. | Melayani tamu dengan baik adalah tanggung jawab kami.
+mean 职责 | 职责 职务 职员
+new 助理 | 她现在是经理的助理。 | She is now the manager's assistant. | Sekarang dia asisten manajer.
+new 助手 | 李明是王老师的好助手。 | Li Ming is Teacher Wang's good helper. | Li Ming adalah pembantu yang baik bagi Guru Wang.
+listen 助手 | 助手 主要 祝贺
+new 同行 | 我们两家公司是同行。 | Our two companies are in the same trade. | Dua perusahaan kami bergerak di bidang yang sama.
+new 从业 | 他在这一行已经从业十年了。 | He has worked in this line for ten years. | Dia sudah bekerja di bidang ini sepuluh tahun.
+new 业 | 她大学学的是旅游业。 | At university she studied the tourism industry. | Di universitas dia belajar bidang pariwisata.
+new 打交道 | 做这个工作，每天都要跟客人打交道。 | In this job you deal with clients every day. | Di pekerjaan ini kamu berurusan dengan klien setiap hari.
++ 跟客人打交道 | deal with clients | berurusan dengan klien
+new 信赖 | 他做事认真，大家都很信赖他。 | He works conscientiously, and everyone trusts him. | Dia bekerja dengan serius, semua orang memercayainya.
+listen 信赖 | 信赖 信心 新年
+new 承诺 | 他承诺一个星期以后给我们回答。 | He promised to give us an answer in a week. | Dia berjanji memberi kami jawaban seminggu lagi.
+new 履行 | 公司要履行合同上的承诺。 | The company must fulfil the promises in the contract. | Perusahaan harus memenuhi janji di kontrak.
++ 履行承诺 | keep a promise | menepati janji
+colloc 履行 承诺 | 客人 打交道 | 人事 部门 | 做 兼职
+contrast 助理 助手 | 助理 is a job title, an assistant to someone in an office, as in 经理助理. 助手 is anyone who helps you get work done, a helper, and is not always a job title. | 助理 adalah jabatan, asisten seseorang di kantor, seperti 经理助理. 助手 adalah siapa saja yang membantumu menyelesaikan pekerjaan dan tidak selalu nama jabatan.
+> 他是我们公司的总经理助理。 | He is assistant to our general manager. | Dia asisten direktur utama perusahaan kami.
+build 我们要履行自己的承诺。 | We must keep our promises. | Kita harus menepati janji kita. | 信赖 职务
+build 他每天都跟很多人打交道。 | He deals with a lot of people every day. | Setiap hari dia berurusan dengan banyak orang. | 职责 同行
+respond Colleague | 你在这一行从业多久了？ | How long have you worked in this line? | Sudah berapa lama kamu bekerja di bidang ini?
+- 我住在三楼。 | I live on the third floor. | Aku tinggal di lantai tiga.
+- 我今天坐地铁来的。 | I came by subway today. | Hari ini aku naik kereta bawah tanah.
+* 快五年了。 | Almost five years. | Hampir lima tahun.
+match 职员 职责 信赖 承诺
+
+lesson Seizing the moment | Meraih saat yang tepat
+teach 机遇 时机 前景 闯 摆脱 被动 当面 尴尬 为难 颈椎
+new 机遇 | 年轻人要把握发展的机遇。 | Young people should seize the opportunity to develop. | Anak muda harus meraih peluang untuk berkembang.
++ 把握机遇 | seize an opportunity | meraih peluang
+new 时机 | 现在还不是换工作的好时机。 | Now isn't a good time to change jobs. | Sekarang belum saat yang tepat untuk ganti pekerjaan.
+listen 时机 | 时机 司机 实际
+new 前景 | 这个行业的发展前景很好。 | This industry has very good prospects. | Industri ini prospeknya sangat bagus.
+mean 前景 | 前景 机遇 时机
+new 闯 | 他想去大城市闯一闯。 | He wants to go and try his luck in a big city. | Dia ingin mencoba peruntungan di kota besar.
+new 摆脱 | 她想摆脱每天加班的生活。 | She wants to break free from working overtime every day. | Dia ingin lepas dari kehidupan lembur setiap hari.
+new 被动 | 找工作的时候不要太被动。 | Don't be too passive when you look for work. | Jangan terlalu pasif saat mencari kerja.
++ 很被动 | very passive | sangat pasif
+new 当面 | 这件事我想跟经理当面说清楚。 | I want to explain this to the manager face to face. | Aku ingin menjelaskan hal ini langsung kepada manajer.
+new 尴尬 | 面试的时候，他忘了公司的名字，非常尴尬。 | He forgot the company's name in the interview, which was very awkward. | Saat wawancara dia lupa nama perusahaannya, sangat canggung.
+listen 尴尬 | 尴尬 干净 感觉
+new 为难 | 两个工作都很好，她有点儿为难。 | Both jobs are good, so she is a bit torn. | Kedua pekerjaan itu bagus, jadi dia agak serba salah.
+new 颈椎 | 每天坐在电脑前，他的颈椎不太好。 | He sits at a computer every day, and his neck isn't in good shape. | Setiap hari duduk di depan komputer, tulang lehernya kurang sehat.
+contrast 机遇 时机 | 机遇 is a good opportunity that comes along, as in 把握机遇. 时机 is the right moment to do something, as in 好时机 or 时机不对. | 机遇 adalah peluang baik yang datang, seperti 把握机遇. 时机 adalah saat yang tepat untuk melakukan sesuatu, seperti 好时机 atau 时机不对.
+> 现在是买房子的好时机吗？ | Is now a good time to buy a flat? | Apakah sekarang saat yang tepat untuk membeli rumah?
+build 他想回老家闯一闯。 | He wants to go back home and try his luck. | Dia ingin pulang kampung dan mencoba peruntungan. | 被动 当面
+build 这件事让我很为难。 | This matter puts me in a difficult spot. | Hal ini membuatku serba salah. | 尴尬 摆脱
+respond Li | 我想当面跟经理说，你觉得怎么样？ | I want to tell the manager face to face. What do you think? | Aku ingin bicara langsung dengan manajer. Bagaimana menurutmu?
+* 好啊，当面说更清楚。 | Good idea, it's clearer face to face. | Bagus, bicara langsung lebih jelas.
+- 我不喜欢吃米饭。 | I don't like eating rice. | Aku tidak suka makan nasi.
+- 明天会下雨。 | It will rain tomorrow. | Besok akan hujan.
+match 机遇 闯 尴尬 颈椎
+
+lesson Reading: where will we go? | Membaca: ke mana kita pergi?
+study TALKS
+grammar 〔六级 431〕 左A右B: again and again | 〔六级 431〕 左A右B: berulang-ulang | 左 + 动词 + 右 + 动词（同一个或意思相近的动词）
+rule 左A右B puts the same verb, or two similar verbs, after 左 and 右. It means doing something over and over, usually because you cannot decide or are not satisfied: 左想右想 thinking it over again and again, 左看右看 looking this way and that, 左等右等 waiting and waiting. | 左A右B menaruh kata kerja yang sama, atau dua kata kerja yang mirip, setelah 左 dan 右. Artinya melakukan sesuatu berulang-ulang, biasanya karena belum bisa memutuskan atau belum puas: 左想右想 berpikir bolak-balik, 左看右看 melihat ke sana kemari, 左等右等 menunggu terus.
+> 小王左想右想，一直定不下来。 | Xiao Wang thought it over again and again and still couldn't decide. | Xiao Wang berpikir bolak-balik dan belum bisa memutuskan.
+> 他左看右看，还是不知道选哪个岗位。 | He looked at them again and again and still didn't know which post to choose. | Dia melihat berulang kali dan tetap tidak tahu harus memilih posisi yang mana.
+> 我们左等右等，经理还是没有来。 | We waited and waited, and the manager still didn't come. | Kami menunggu terus, tetapi manajer tetap tidak datang.
+grammar 〔六级 433〕 那倒（也）是: that's true | 〔六级 433〕 那倒（也）是: benar juga | A：……　B：那倒（也）是（，……）
+rule 那倒是 or 那倒也是 answers what someone has just said. It means "that's true, I hadn't thought of it that way": you accept their point, often after first holding a different view, and may add a thought of your own after it. | 那倒是 atau 那倒也是 menanggapi ucapan orang lain. Artinya "benar juga, aku belum berpikir begitu": kamu menerima pendapatnya, sering setelah sebelumnya berpendapat lain, lalu boleh menambahkan pendapatmu sendiri.
+> 她想了想说，那倒也是。 | She thought for a moment and said, that's true. | Dia berpikir sebentar lalu berkata, benar juga.
+> 那 倒 是，你家乡这几年变化很大。 | That's true, your hometown has changed a lot in recent years. | Benar juga, kampung halamanmu banyak berubah beberapa tahun ini.
+> 那倒也是，薪水高的工作不一定适合你。 | That's true, a well-paid job won't necessarily suit you. | Benar juga, pekerjaan bergaji tinggi belum tentu cocok untukmu.
+read TALKS 1/4 | 小张毕业以后要做什么？ | What will Xiao Zhang do after graduating? | Apa yang akan dilakukan Xiao Zhang setelah lulus?
+* 去大公司当白领 | Work in a big company as a white-collar worker | Bekerja sebagai pekerja kantoran di perusahaan besar
+- 回老家 | Go back to his hometown | Pulang ke kampung halaman
+- 做兼职 | Do part-time work | Kerja sampingan
+- 继续读书 | Keep studying | Lanjut sekolah
+read TALKS 2/4 | 小王为什么定不下来？ | Why can't Xiao Wang decide? | Mengapa Xiao Wang belum bisa memutuskan?
+- 她不喜欢写文章 | She doesn't like writing | Dia tidak suka menulis
+- 公司没有录用她 | No company hired her | Tidak ada perusahaan yang menerimanya
+* 她的特长这一行工作机会不多 | There aren't many jobs in the line that fits her strength | Lowongan di bidang keahliannya tidak banyak
+- 薪水太低 | The salary is too low | Gajinya terlalu rendah
+read TALKS 3/4 | 李明最看重什么？ | What does Li Ming value most? | Apa yang paling dipentingkan Li Ming?
+- 薪水高 | A high salary | Gaji tinggi
+- 在大城市生活 | Living in a big city | Tinggal di kota besar
+- 同行少 | Few competitors | Sedikit pesaing
+* 自己的潜力能不能得到很好的发展 | Whether his potential can be put to use | Apakah potensinya bisa berkembang
+read TALKS 4/4 | 根据文章，下面哪个是对的？ | According to the text, which is true? | Menurut teks itu, mana yang benar?
+- 三个人的选择都一样 | All three made the same choice | Pilihan ketiganya sama
+* 三个人都认真想过_guo自己的定位 | All three thought seriously about where they fit | Ketiganya sudah memikirkan posisi diri dengan serius
+- 作者觉得找工作要被动一点儿 | The writer thinks you should be a bit passive when job hunting | Penulis merasa mencari kerja harus sedikit pasif
+- 小城市没有机遇 | Small cities have no opportunities | Kota kecil tidak punya peluang
+cloze
+> 小张学的是会计，毕业以前就被一家大公司录用了。 | Xiao Zhang studied accounting and was hired by a big company before graduating. | Xiao Zhang belajar akuntansi dan sudah diterima di sebuah perusahaan besar sebelum lulus.
+> 这个岗位薪水不错，发展前景也很好。 | The post pays well and has very good prospects. | Posisi itu gajinya bagus dan prospeknya sangat baik.
+gap 0 会计 | 会计 白领 兼职 人事
+gap 0 录用 | 录用 认可 看重 承诺
+gap 1 岗位 | 岗位 时机 特长 弱点
+gap 1 前景 | 前景 潜力 眼光 机遇
+
+lesson Listening: a job offer | Mendengar: tawaran kerja
+hear CHOICE 1/3 | 公司给李明的是什么岗位？ | What post did the company offer Li Ming? | Posisi apa yang ditawarkan perusahaan kepada Li Ming?
+- 会计 | Accountant | Akuntan
+* 经理助理 | Assistant to the manager | Asisten manajer
+- 人事经理 | HR manager | Manajer personalia
+- 老师 | Teacher | Guru
+hear CHOICE 2/3 | 李明为什么为难？ | Why is Li Ming torn? | Mengapa Li Ming serba salah?
+- 薪水太低 | The salary is too low | Gajinya terlalu rendah
+- 他不喜欢那家公司 | He doesn't like that company | Dia tidak suka perusahaan itu
+* 他更想回老家闯一闯 | He'd rather go home and try his luck | Dia lebih ingin pulang kampung mencoba peruntungan
+- 他还没有毕业 | He hasn't graduated yet | Dia belum lulus
+hear CHOICE 3/3 | 李明什么时候给公司回答？ | When will Li Ming give the company an answer? | Kapan Li Ming memberi jawaban kepada perusahaan?
+- 今天 | Today | Hari ini
+- 明天 | Tomorrow | Besok
+- 下个月 | Next month | Bulan depan
+* 下星期 | Next week | Minggu depan
+order Put Li Ming's story in order. | Urutkan cerita Li Ming.
+> 李明快要研究生毕业了。 | Li Ming is about to finish graduate school. | Li Ming hampir lulus pascasarjana.
+> 一家大公司想录用他做经理助理。 | A big company wants to hire him as assistant to the manager. | Sebuah perusahaan besar ingin menerimanya sebagai asisten manajer.
+> 薪水很高，可是他有点儿为难。 | The pay is high, but he is a bit torn. | Gajinya tinggi, tetapi dia agak serba salah.
+> 他告诉丽娜，他更想回老家闯一闯。 | He tells Rina he'd rather go home and try his luck. | Dia memberi tahu Rina bahwa dia lebih ingin pulang kampung mencoba peruntungan.
+> 丽娜让他好好想想自己最看重什么。 | Rina tells him to think carefully about what he values most. | Rina menyuruhnya memikirkan baik-baik apa yang paling dia pentingkan.
+speak 别着急，好好想想自己最看重什么。 | Don't rush. Think carefully about what you value most. | Jangan terburu-buru. Pikirkan baik-baik apa yang paling kamu pentingkan.
+
+lesson Writing: my ideal job | Menulis: pekerjaan impianku
+insert 2 4
+> 小王是一名研究生，快要毕业了。 | Xiao Wang is a graduate student about to graduate. | Xiao Wang mahasiswi pascasarjana yang hampir lulus.
+> 她的特长是写文章，很想找一份跟写文章有关的工作。 | Her strong point is writing, and she wants a job related to it. | Keahliannya menulis, dan dia ingin pekerjaan yang berhubungan dengan menulis.
+> 可是这一行的岗位不多，她左想右想，一直定不下来。 | But there are few posts in that line, so she thinks it over and over and can't decide. | Tetapi posisi di bidang itu tidak banyak, jadi dia berpikir bolak-balik dan belum bisa memutuskan.
+> 丽娜告诉她，很多公司也需要会写文章的人。 | Rina tells her many companies also need people who can write. | Rina memberi tahu bahwa banyak perusahaan juga butuh orang yang pandai menulis.
+> 她想了想说，那倒也是。 | She thinks for a moment and says, that's true. | Dia berpikir sebentar lalu berkata, benar juga.
+> 第二天，她就开始给几家公司写信了。 | The next day she started writing to several companies. | Keesokan harinya dia mulai menulis surat ke beberapa perusahaan.
+x 北京的秋天天气很好，不冷也不热。 | Autumn in Beijing is lovely, neither cold nor hot. | Musim gugur di Beijing cuacanya bagus, tidak dingin dan tidak panas.
+retell OFFER | 会计 岗位 录用 薪水 前景
+compose 看重 8 | 找工作的时候，我最看重发展机会。 | When looking for a job, I value development chances most. | Saat mencari kerja, yang paling kupentingkan adalah kesempatan berkembang.
+essay 150 | Write about the job you would like after you finish your studies: what it is, why it suits you (your strengths and weaknesses), and what you value most in a job. Write at least 150 characters. | Tulis tentang pekerjaan yang kamu inginkan setelah selesai belajar: pekerjaan apa, mengapa cocok untukmu (keahlian dan kelemahanmu), dan apa yang paling kamu pentingkan dalam pekerjaan. Tulis minimal 150 karakter. | 特长 看重 前景
+check I said what job I would like. | Aku menyebutkan pekerjaan yang kuinginkan.
+check I explained my strengths and weaknesses. | Aku menjelaskan keahlian dan kelemahanku.
+check I said what I value most and why. | Aku menyebutkan apa yang paling kupentingkan dan alasannya.
+check I used 左A右B or 那倒也是. | Aku memakai 左A右B atau 那倒也是.
+> 再过_guo一年，我就要毕业了，最近我常常想毕业以后做什么。 | In another year I'll graduate, and lately I often think about what to do afterwards. | Setahun lagi aku akan lulus, dan akhir-akhir ini aku sering memikirkan apa yang akan kulakukan setelahnya.
+> 我左想右想，觉得自己最适合在旅游业工作。 | After thinking it over and over, I feel I'm best suited to working in tourism. | Setelah berpikir bolak-balik, aku merasa paling cocok bekerja di bidang pariwisata.
+> 我的特长是语言，会说好几种语言，也喜欢跟人打交道。 | My strength is languages: I speak Chinese, English and Indonesian, and I like dealing with people. | Keahlianku bahasa: aku bisa berbahasa Mandarin, Inggris, dan Indonesia, dan suka berurusan dengan orang.
+> 我的弱点是有时候不够踏实，做事太着急，以后我要更用心。 | My weakness is that sometimes I'm not steady enough and rush things; I'll work with more care from now on. | Kelemahanku kadang kurang tekun dan terlalu terburu-buru; ke depan aku harus lebih sungguh-sungguh.
+> 有人说旅游业的薪水不高，工作也很累，那倒也是。 | Some say tourism doesn't pay well and the work is tiring, and that's true. | Ada yang bilang gaji di bidang pariwisata tidak tinggi dan pekerjaannya melelahkan, dan itu benar juga.
+> 可是我更看重这一行的发展前景，现在来我们国家旅游的中国人越来越多了。 | But I value the industry's prospects more: more and more Chinese people travel to Indonesia now. | Tetapi aku lebih mementingkan prospek bidang ini: sekarang makin banyak orang Tiongkok berwisata ke Indonesia.
+> 我相信只要用心做，就一定能找到适合自己的工作。 | I believe that as long as I work with care, I will find my place. | Aku yakin asal bekerja dengan sungguh-sungguh, aku pasti bisa menemukan tempatku.
+
+lesson Review: finding your place | Ulasan: menemukan posisimu
+mean 职责 | 职责 职位 职员
+listen 前景 | 前景 潜力 薪水
+colloc 把握 机遇 | 履行 承诺 | 得到 认可 | 做 兼职
+contrast 机遇 时机 | 机遇 is a good opportunity that comes along, as in 把握机遇. 时机 is the right moment to do something, as in 好时机 or 时机不对. | 机遇 adalah peluang baik yang datang, seperti 把握机遇. 时机 adalah saat yang tepat untuk melakukan sesuatu, seperti 好时机 atau 时机不对.
+> 这是一个很好的发展机遇。 | This is a great opportunity to develop. | Ini peluang yang sangat baik untuk berkembang.
+compose 踏实 8 | 他工作很踏实，大家都很信赖他。 | He works steadily, and everyone trusts him. | Dia bekerja dengan tekun, semua orang memercayainya.
+build 每个人都要给自己一个定位。 | Everyone needs to work out where they fit. | Setiap orang harus menentukan posisi dirinya. | 特长 尴尬
+respond Rina | 你为什么想做这个工作？ | Why do you want to do this job? | Mengapa kamu ingin melakukan pekerjaan ini?
+- 因为今天天气很好。 | Because the weather is nice today. | Karena cuaca hari ini bagus.
+* 因为它的发展前景很好，我也有这方面的特长。 | Because it has good prospects, and I have strengths in this area. | Karena prospeknya bagus, dan aku juga punya keahlian di bidang ini.
+- 因为我昨天没有睡觉。 | Because I didn't sleep yesterday. | Karena kemarin aku tidak tidur.
+match 求职 录用 闯 为难
+listen 颈椎 | 颈椎 经济 尴尬
+match 白领 会计 助手 同行

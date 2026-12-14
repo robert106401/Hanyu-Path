@@ -56,6 +56,14 @@ export const Character = {
   Friend: 'friend',
   /** Client is the visiting Chinese client Dewi looks after at the end of the work line's first floor. */
   Client: 'client',
+  /** Recruiter is 周经理, who runs hiring at Dewi's company on the work line's second floor. */
+  Recruiter: 'recruiter',
+  /** Engineer is Wang Gong, the Chinese engineer at the factory on the work line's third floor. */
+  Engineer: 'engineer',
+  /** Customer is a car owner who calls with a complaint on the work line's third floor. */
+  Customer: 'customer',
+  /** Teammate is Budi, Dewi's Indonesian colleague on the work line's third floor. */
+  Teammate: 'teammate',
   /** Ayu is Rizky's classmate on the study line, from Medan, heading for an economics degree. */
   Ayu: 'ayu',
   /** Advisor is Ms Zhou, the admissions and international-student teacher of the study line's university. */
