@@ -102,6 +102,11 @@ function Main() {
     setAdopted(session.revision);
     const incoming = session.progress;
     const signedIn = session.account.status === AccountStatus.SignedIn;
+    // A returning learner who signs in at the first-run front door goes straight to their path.
+    if (incoming && signedIn && route.screen === 'firstRun' && incoming.placed) {
+      setFirstRunPending(false);
+      setRoute({ screen: 'home', tab: Tab.Learn });
+    }
     if (incoming)
       setProgress((p) => {
         const next = signedIn ? mergeProgress(p, incoming) : incoming;

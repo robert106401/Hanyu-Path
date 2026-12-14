@@ -172,3 +172,18 @@ export const accounts: AccountService = connect();
 
 /** useAccount re-renders whenever the learner signs in or out, or their cloud sync state changes. */
 export const useAccount = (): AccountSnapshot => useSyncExternalStore(accounts.subscribe, accounts.snapshot);
+
+/**
+ * continueWithEmail signs in or signs up with one form, so the learner never has to say which.
+ * It tries to sign in first; if that email and password do not match an account, it tries to
+ * create one. Creating fails with "email in use" only when the account exists, which means the
+ * password was wrong (or the account signs in with Google), so that is reported as a wrong password.
+ * Firebase hides which emails have accounts, so asking first is not possible.
+ */
+export async function continueWithEmail(email: string, password: string): Promise<AuthResult> {
+  const signedIn = await accounts.signIn(email, password);
+  if (signedIn.ok || signedIn.error !== AuthError.WrongPassword) return signedIn;
+  const created = await accounts.signUp(email, password);
+  if (!created.ok && created.error === AuthError.EmailInUse) return { ok: false, error: AuthError.WrongPassword };
+  return created;
+}
