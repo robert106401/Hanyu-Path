@@ -45,10 +45,7 @@ const LINE_COPY = {
   forkHint: { en: 'Put what you learned to use →', id: 'Pakai yang sudah kamu pelajari →' },
   company: { en: 'Haixing Tech · Jakarta office', id: 'Haixing Tech · Kantor Jakarta' },
   packs: { en: 'Role packs', id: 'Paket peran' },
-  packsHint: {
-    en: 'Office & interpreting · Industrial park · Hotel & retail · Store sales. Opens after floor 1.',
-    id: 'Kantor & penerjemah · Kawasan industri · Hotel & ritel · Penjualan toko. Terbuka setelah lantai 1.',
-  },
+  departments: { en: 'departments', id: 'departemen' },
   dewi: { en: "Dewi's story", id: 'Kisah Dewi' },
   lessons: { en: 'lessons', id: 'pelajaran' },
 } satisfies Record<string, Gloss>;
@@ -255,7 +252,7 @@ export function MetroMap(props: { hskLevel: HskLevel; line: LineId; locale: Loca
       <SvgText x={112} y={ys[2] - 16} fontSize={11.5} fill={WORK.edge} {...label}>
         {WORK.name[props.locale]}
       </SvgText>
-      {WORK.sections.map((s, i) => {
+      {WORK.sections.filter((s) => !s.pack).map((s, i) => {
         const x = 130 + i * 86;
         return (
           <G key={s.id}>
@@ -540,62 +537,93 @@ function StopCard(props: LineHomeProps & { stop: LineStop; state: StopState }) {
  */
 export function WorkTower(props: LineHomeProps) {
   const { line, completed, locale } = props;
-  const cardShape = useCardShape();
   const firstOpen = line.sections.findIndex((s) => s.stops.some((st) => st.unit && !unitDone(st.unit, completed)));
   const [floor, setFloor] = useState(Math.max(0, firstOpen));
   const section = line.sections[floor];
+  const floors = line.sections.filter((s) => !s.pack);
+  const packs = line.sections.filter((s) => s.pack);
+  const floorRow = (key: string, icon: string, name: string, detail: string, on: boolean, built: boolean, onPress: () => void) => (
+    <Pressable
+      key={key}
+      accessibilityRole="tab"
+      accessibilityState={{ selected: on }}
+      accessibilityLabel={name}
+      onPress={onPress}
+      style={[styles.floor, on && { backgroundColor: line.soft, borderColor: line.color }]}
+    >
+      <View style={[styles.floorNo, { backgroundColor: on ? line.color : built ? line.soft : UI.locked }]}>
+        <Text style={[styles.floorNoText, !on && { color: built ? line.edge : UI.muted }]}>{icon}</Text>
+      </View>
+      <View style={styles.flex}>
+        <Text style={styles.floorName}>{name}</Text>
+        <Text style={styles.floorDetail}>{detail}</Text>
+      </View>
+      <View style={styles.windows}>
+        {[0, 1, 2].map((w) => (
+          <View key={w} style={[styles.window, on && { backgroundColor: '#FFE7A3' }]} />
+        ))}
+      </View>
+    </Pressable>
+  );
   return (
     <ScrollView contentContainerStyle={styles.scroll}>
       <Text style={[styles.company, { color: line.edge }]}>{LINE_COPY.company[locale]}</Text>
       <View style={styles.tower}>
         <View style={[styles.roof, { backgroundColor: line.edge }]} />
-        {[...line.sections].reverse().map((s) => {
-          const i = line.sections.indexOf(s);
-          const on = i === floor;
+        {packs.length > 0 &&
+          floorRow(
+            'packs',
+            `${floors.length + 1}F`,
+            LINE_COPY.packs[locale],
+            `${packs.length} ${LINE_COPY.departments[locale]}`,
+            !!section.pack,
+            packs.some((s) => s.stops.some((st) => st.unit)),
+            () => setFloor(line.sections.indexOf(packs[Math.max(0, packs.findIndex((s) => s.stops.some((st) => st.unit && !unitDone(st.unit, completed))))])),
+          )}
+        {[...floors].reverse().map((s) => {
           const built = s.stops.filter((st) => st.unit).length;
           const finished = stopsDone({ ...line, sections: [s] }, completed);
-          return (
-            <Pressable
-              key={s.id}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: on }}
-              accessibilityLabel={s.name[locale]}
-              onPress={() => setFloor(i)}
-              style={[styles.floor, on && { backgroundColor: line.soft, borderColor: line.color }]}
-            >
-              <View style={[styles.floorNo, { backgroundColor: on ? line.color : built ? line.soft : UI.locked }]}>
-                <Text style={[styles.floorNoText, !on && { color: built ? line.edge : UI.muted }]}>{s.icon}</Text>
-              </View>
-              <View style={styles.flex}>
-                <Text style={styles.floorName}>{s.name[locale].replace(/^\dF /, '')}</Text>
-                <Text style={styles.floorDetail}>
-                  {finished}/{s.stops.length} {LINE_COPY.units[locale]}
-                  {built === 0 ? ` · ${LINE_COPY.soon[locale]}` : ''}
-                </Text>
-              </View>
-              <View style={styles.windows}>
-                {[0, 1, 2].map((w) => (
-                  <View key={w} style={[styles.window, on && { backgroundColor: '#FFE7A3' }]} />
-                ))}
-              </View>
-            </Pressable>
-          );
+          const detail = `${finished}/${s.stops.length} ${LINE_COPY.units[locale]}${built === 0 ? ` · ${LINE_COPY.soon[locale]}` : ''}`;
+          const i = line.sections.indexOf(s);
+          return floorRow(s.id, s.icon, s.name[locale].replace(/^\dF /, ''), detail, i === floor, built > 0, () => setFloor(i));
         })}
         <View style={[styles.lobby, { backgroundColor: line.edge }]}>
           <View style={styles.door} />
         </View>
       </View>
+      {section.pack && (
+        <View style={styles.packGrid}>
+          {packs.map((s) => {
+            const i = line.sections.indexOf(s);
+            const on = i === floor;
+            const built = s.stops.some((st) => st.unit);
+            const finished = stopsDone({ ...line, sections: [s] }, completed);
+            return (
+              <Pressable
+                key={s.id}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: on }}
+                accessibilityLabel={s.name[locale]}
+                onPress={() => setFloor(i)}
+                style={[styles.pack, on && { backgroundColor: line.soft, borderColor: line.color }]}
+              >
+                <View style={[styles.packBadge, { backgroundColor: on ? line.color : built ? line.soft : UI.locked }]}>
+                  <Text style={[styles.packBadgeText, !on && { color: built ? line.edge : UI.muted }]}>{s.icon}</Text>
+                </View>
+                <Text style={styles.packName} numberOfLines={2}>
+                  {s.name[locale]}
+                </Text>
+                <Text style={styles.packDetail}>{built ? `${finished}/${s.stops.length}` : LINE_COPY.soon[locale]}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      )}
       <EarlyNote line={line} completed={completed} locale={locale} />
       <Text style={styles.sectionLabel}>
-        {LINE_COPY.dewi[locale]} · {section.name[locale]}
+        {section.pack ? section.pack.hint[locale] : LINE_COPY.dewi[locale]} · {section.name[locale]}
       </Text>
       <Stops section={section} {...props} />
-      <View style={[styles.packs, cardShape]}>
-        <Text style={styles.packsTitle}>
-          {LINE_COPY.packs[locale]} · {LINE_COPY.soon[locale]}
-        </Text>
-        <Text style={styles.packsHint}>{LINE_COPY.packsHint[locale]}</Text>
-      </View>
     </ScrollView>
   );
 }
@@ -830,7 +858,10 @@ const styles = StyleSheet.create({
   campusTabs: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   campusTab: { borderWidth: 1.5, borderColor: UI.line, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 12, backgroundColor: UI.surface },
   sectionLabel: { fontSize: 13, fontWeight: '900', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 4 },
-  packs: { borderWidth: 1.5, borderColor: UI.line, borderStyle: 'dashed', borderRadius: 16, padding: 12, gap: 4 },
-  packsTitle: { fontSize: 15, fontWeight: '800', color: UI.muted },
-  packsHint: { fontSize: 13, color: UI.muted, lineHeight: 18 },
+  packGrid: { flexDirection: 'row', gap: 6 },
+  pack: { flex: 1, borderWidth: 1.5, borderColor: UI.line, borderRadius: 12, paddingVertical: 8, paddingHorizontal: 6, gap: 4, backgroundColor: UI.surface },
+  packBadge: { width: 26, height: 26, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
+  packBadgeText: { color: '#fff', fontWeight: '900', fontSize: 13 },
+  packName: { fontSize: 11.5, fontWeight: '800', lineHeight: 15, letterSpacing: -0.2 },
+  packDetail: { fontSize: 11.5, color: UI.muted },
 });

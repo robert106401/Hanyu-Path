@@ -63,6 +63,10 @@ import { STUDY_ARRIVE_HALAL } from './tracks/study-arrive-halal';
 import { STUDY_ARRIVE_PERMIT } from './tracks/study-arrive-permit';
 import { STUDY_ARRIVE_ROOM } from './tracks/study-arrive-room';
 import { STUDY_ARRIVE_WEEK } from './tracks/study-arrive-week';
+import { WORK_A_UNITS } from './tracks/work-a';
+import { WORK_B_UNITS } from './tracks/work-b';
+import { WORK_C_UNITS } from './tracks/work-c';
+import { WORK_D_UNITS } from './tracks/work-d';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
@@ -76,7 +80,14 @@ export type LineId = (typeof LineId)[keyof typeof LineId];
 export type LineStop = { id: string; title: Gloss; level: HskLevel; unit?: Unit };
 
 /** LineSection groups a branch line's stops: a district of the life town, a floor of the work tower. */
-export type LineSection = { id: string; name: Gloss; icon: string; stops: readonly LineStop[] };
+export type LineSection = {
+  id: string;
+  name: Gloss;
+  icon: string;
+  stops: readonly LineStop[];
+  /** pack marks an optional role pack (a department of the work tower) rather than a stage of the story. */
+  pack?: { hint: Gloss };
+};
 
 /** Line describes one branch line: its colour, the HSK level it branches off at, and its sections. */
 export type Line = {
@@ -180,6 +191,13 @@ export const LIFE: Line = {
   ],
 };
 
+/** packStops fills a role pack's planned stops with the units its own file has built so far. */
+const packStops = (planned: readonly LineStop[], built: readonly Unit[]): LineStop[] =>
+  planned.map((st) => {
+    const unit = built.find((u) => u.id === st.id);
+    return unit ? { ...st, title: unit.title, level: unit.level, unit } : st;
+  });
+
 /** WORK is the work line: Dewi's career in a Chinese company, one floor of an office tower per stage. */
 export const WORK: Line = {
   id: LineId.Work,
@@ -235,6 +253,66 @@ export const WORK: Line = {
         stop(WORK_3F_REVIEW.id, WORK_3F_REVIEW.title.en, WORK_3F_REVIEW.title.id, 4, WORK_3F_REVIEW),
         stop(WORK_3F_PROMOTION.id, WORK_3F_PROMOTION.title.en, WORK_3F_PROMOTION.title.id, 4, WORK_3F_PROMOTION),
       ],
+    },
+    {
+      id: 'pack-a',
+      name: { en: 'Office & interpreting', id: 'Kantor & penerjemah' },
+      icon: 'A',
+      pack: { hint: { en: 'Dewi · Jakarta office', id: 'Dewi · Kantor Jakarta' } },
+      stops: packStops(
+        [
+          stop('work-a-docs', 'Files and documents', 'Berkas dan dokumen', 4),
+          stop('work-a-minutes', 'Take meeting notes', 'Mencatat notulen rapat', 4),
+          stop('work-a-email', 'Write a work email', 'Menulis email kerja', 4),
+          stop('work-a-interpret', 'Challenge: interpret a meeting', 'Tantangan: menerjemahkan rapat', 4),
+        ],
+        WORK_A_UNITS,
+      ),
+    },
+    {
+      id: 'pack-b',
+      name: { en: 'Industrial park', id: 'Kawasan industri' },
+      icon: 'B',
+      pack: { hint: { en: 'Adi · Sulawesi factory', id: 'Adi · Pabrik Sulawesi' } },
+      stops: packStops(
+        [
+          stop('work-b-safety', 'Safety signs', 'Rambu keselamatan', 4),
+          stop('work-b-shift', 'Hand over a shift', 'Serah terima sif', 4),
+          stop('work-b-repair', 'Report a broken machine', 'Melaporkan mesin rusak', 4),
+          stop('work-b-life', 'Life in the park', 'Hidup di kawasan industri', 4),
+        ],
+        WORK_B_UNITS,
+      ),
+    },
+    {
+      id: 'pack-c',
+      name: { en: 'Hotel & retail', id: 'Hotel & ritel' },
+      icon: 'C',
+      pack: { hint: { en: 'Putu · Bali', id: 'Putu · Bali' } },
+      stops: packStops(
+        [
+          stop('work-c-checkin', 'Check in Chinese guests', 'Check-in tamu Tiongkok', 4),
+          stop('work-c-hotel', 'Show guests the hotel', 'Memperkenalkan hotel', 4),
+          stop('work-c-shop', 'Sell in a gift shop', 'Berjualan di toko suvenir', 4),
+          stop('work-c-complaint', 'Challenge: a guest complaint', 'Tantangan: keluhan tamu', 4),
+        ],
+        WORK_C_UNITS,
+      ),
+    },
+    {
+      id: 'pack-d',
+      name: { en: 'Store sales', id: 'Penjualan toko' },
+      icon: 'D',
+      pack: { hint: { en: 'Budi · Jakarta showroom', id: 'Budi · Showroom Jakarta' } },
+      stops: packStops(
+        [
+          stop('work-d-welcome', 'Welcome a customer', 'Menyambut pelanggan', 4),
+          stop('work-d-compare', 'Compare models and prices', 'Membandingkan model dan harga', 4),
+          stop('work-d-deal', 'Test drive and close the sale', 'Uji kemudi dan menutup penjualan', 4),
+          stop('work-d-service', 'Challenge: after-sales service', 'Tantangan: layanan purnajual', 4),
+        ],
+        WORK_D_UNITS,
+      ),
     },
   ],
 };

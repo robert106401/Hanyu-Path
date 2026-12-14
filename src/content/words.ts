@@ -15,6 +15,10 @@ import { LIFE_CARE_WORDS } from './vocab/life-care';
 import { WORK_WORDS } from './vocab/work';
 import { WORK_2F_WORDS } from './vocab/work-2f';
 import { WORK_3F_WORDS } from './vocab/work-3f';
+import { WORK_A_WORDS } from './vocab/work-a';
+import { WORK_B_WORDS } from './vocab/work-b';
+import { WORK_C_WORDS } from './vocab/work-c';
+import { WORK_D_WORDS } from './vocab/work-d';
 import { EXAM_NAMES } from './vocab/exam-names';
 import { STUDY_WORDS } from './vocab/study';
 import { HSK1_CORE_WORDS } from './vocab/hsk1-core';
@@ -196,6 +200,10 @@ export const WORDS = {
   ...WORK_WORDS,
   ...WORK_2F_WORDS,
   ...WORK_3F_WORDS,
+  ...WORK_A_WORDS,
+  ...WORK_B_WORDS,
+  ...WORK_C_WORDS,
+  ...WORK_D_WORDS,
   ...EXAM_NAMES,
   ...STUDY_WORDS,
   ...HSK1_CORE_WORDS,
