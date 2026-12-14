@@ -12,7 +12,7 @@ const GOAL_COPY = {
   cta: { en: 'Continue', id: 'Lanjut' },
 } satisfies Record<string, Gloss>;
 
-/** GOALS lists one choice per learning line: the exams first, then the lines that put Chinese to use. */
+/** GOALS lists one choice per learning line, in the order the lines appear on the home screen. */
 const GOALS: readonly { line: LineId; badge: string; soft: string; title: Gloss; detail: Gloss }[] = [
   {
     line: LineId.Hsk,
@@ -20,13 +20,6 @@ const GOALS: readonly { line: LineId; badge: string; soft: string; title: Gloss;
     soft: '#FDECEB',
     title: { en: 'Pass HSK exams', id: 'Lulus ujian HSK' },
     detail: { en: 'Words and grammar, level by level', id: 'Kosakata dan tata bahasa, level demi level' },
-  },
-  {
-    line: LineId.Csca,
-    badge: '测',
-    soft: CSCA.soft,
-    title: { en: 'Prepare for the CSCA', id: 'Persiapan CSCA' },
-    detail: { en: "China's entrance test for bachelor's degrees", id: 'Tes masuk kuliah S1 di Tiongkok' },
   },
   {
     line: LineId.Life,
@@ -48,6 +41,13 @@ const GOALS: readonly { line: LineId; badge: string; soft: string; title: Gloss;
     soft: STUDY.soft,
     title: { en: 'Study in China', id: 'Kuliah di Tiongkok' },
     detail: { en: 'Apply, settle in, degree classes in Chinese', id: 'Mendaftar, beradaptasi, kuliah dalam bahasa Mandarin' },
+  },
+  {
+    line: LineId.Csca,
+    badge: '测',
+    soft: CSCA.soft,
+    title: { en: 'Prepare for the CSCA', id: 'Persiapan CSCA' },
+    detail: { en: "China's entrance test for bachelor's degrees", id: 'Tes masuk kuliah S1 di Tiongkok' },
   },
 ];
 

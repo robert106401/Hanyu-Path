@@ -91,10 +91,10 @@ import type { Gloss, HskLevel, Unit } from './types';
 
 /**
  * LineId names each learning line on the home screen's line map. The HSK line is the trunk
- * that teaches the system; CSCA is an exam line beside it; the life, work and study lines branch off
- * it to put Chinese to use.
+ * that teaches the system; the life, work and study lines branch off it to put Chinese to use, and
+ * CSCA, last, prepares the entrance test for degrees in China.
  */
-export const LineId = { Hsk: 'hsk', Csca: 'csca', Life: 'life', Work: 'work', Study: 'study' } as const;
+export const LineId = { Hsk: 'hsk', Life: 'life', Work: 'work', Study: 'study', Csca: 'csca' } as const;
 export type LineId = (typeof LineId)[keyof typeof LineId];
 
 /** LineStop is one stop on a branch line: a scene or unit, built (unit) or still planned. */
@@ -122,14 +122,9 @@ export type Line = {
   soft: string;
   /** opensAfter is the HSK level whose completion the line recommends; the line stays open before it. */
   opensAfter: HskLevel;
-  /** kind tells an exam line, shown beside HSK, from a line that puts Chinese to use. */
-  kind: LineKind;
   sections: readonly LineSection[];
 };
 
-/** LineKind separates exam lines (HSK's peers, such as CSCA) from lines that put Chinese to use. */
-export const LineKind = { Exam: 'exam', Use: 'use' } as const;
-export type LineKind = (typeof LineKind)[keyof typeof LineKind];
 
 const stop = (id: string, en: string, idn: string, level: HskLevel, unit?: Unit): LineStop => ({
   id,
@@ -148,7 +143,6 @@ export const LIFE: Line = {
   edge: '#0E7F6C',
   soft: '#E1F4F0',
   opensAfter: 1,
-  kind: LineKind.Use,
   sections: [
     {
       id: 'eat',
@@ -235,7 +229,6 @@ export const WORK: Line = {
   edge: '#2C4476',
   soft: '#E8EDF7',
   opensAfter: 3,
-  kind: LineKind.Use,
   sections: [
     {
       id: '1f',
@@ -360,7 +353,6 @@ export const STUDY: Line = {
   edge: '#5C3A80',
   soft: '#F1EAF8',
   opensAfter: 4,
-  kind: LineKind.Use,
   sections: [
     {
       id: 'apply',
@@ -424,7 +416,7 @@ export const STUDY: Line = {
 };
 
 /**
- * CSCA is the exam line beside HSK: the China Scholastic Competency Assessment that international
+ * CSCA is the exam line, shown last: the China Scholastic Competency Assessment that international
  * applicants to Chinese bachelor's degrees sit. Its sections are the test's four subjects. Only
  * subject Chinese (专业中文) is built; maths, physics and chemistry are placeholders for now.
  */
@@ -436,7 +428,6 @@ export const CSCA: Line = {
   edge: '#86590F',
   soft: '#F7EEDC',
   opensAfter: 4,
-  kind: LineKind.Exam,
   sections: [
     {
       id: 'chinese',
@@ -458,9 +449,6 @@ export const CSCA: Line = {
 
 /** LINES lists the branch lines in the order they branch off the HSK trunk. */
 export const LINES: readonly Line[] = [LIFE, WORK, STUDY, CSCA];
-
-/** SHOWN_LINES lists the lines in the order learners see them after HSK: exam lines first, then the lines that put Chinese to use. */
-export const SHOWN_LINES: readonly Line[] = [...LINES.filter((l) => l.kind === LineKind.Exam), ...LINES.filter((l) => l.kind === LineKind.Use)];
 
 /** lineOf returns the branch line with the given id. */
 export const lineOf = (id: Exclude<LineId, typeof LineId.Hsk>): Line => LINES.find((l) => l.id === id) ?? STUDY;

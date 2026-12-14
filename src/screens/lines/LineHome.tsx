@@ -8,7 +8,7 @@ import { EXPLORE_LABEL } from '../../components/TabBar';
 import { SCENE_INK, SceneWordTag } from '../../components/SceneWordTag';
 import { getWord } from '../../content/words';
 import { COURSE } from '../../content/course';
-import { CSCA, LIFE, LineId, LINES, lineOf, SHOWN_LINES, STUDY, WORK, type Line, type LineSection, type LineStop } from '../../content/lines';
+import { CSCA, LIFE, LineId, LINES, lineOf, STUDY, WORK, type Line, type LineSection, type LineStop } from '../../content/lines';
 import type { Gloss, HskLevel, Lesson, Locale, Unit } from '../../content/types';
 import { COLORS, FONT, UI } from '../../theme';
 
@@ -100,7 +100,7 @@ export function LineSwitch(props: {
   locale: Locale;
   onSelect: (line: LineId) => void;
 }) {
-  const segments = [{ id: LineId.Hsk, name: 'HSK' }, ...SHOWN_LINES.map((l) => ({ id: l.id, name: (l.short ?? l.name)[props.locale] }))];
+  const segments = [{ id: LineId.Hsk, name: 'HSK' }, ...LINES.map((l) => ({ id: l.id, name: (l.short ?? l.name)[props.locale] }))];
   return (
     <View style={styles.switchWrap}>
       <View style={styles.segments} accessibilityRole="tablist">
@@ -174,7 +174,7 @@ export function LineMap(props: {
   const cardShape = useCardShape();
   const rows = [
     { id: LineId.Hsk, name: LINE_COPY.hsk[locale], tagline: LINE_COPY.hskTagline[locale], status: `HSK ${props.hskLevel}` },
-    ...SHOWN_LINES.map((l) => ({
+    ...LINES.map((l) => ({
       id: l.id,
       name: l.name[locale],
       tagline: l.tagline[locale],
