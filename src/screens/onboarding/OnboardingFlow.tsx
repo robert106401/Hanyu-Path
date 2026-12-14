@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../../components/Text';
 import { Button } from '../../components/ui';
-import { Locale, type HskLevel } from '../../content/types';
-import { LOCALE_LABELS } from '../../i18n';
+import type { HskLevel, Locale } from '../../content/types';
 import type { Progress } from '../../state/progress';
-import { COLORS, FONT, UI } from '../../theme';
+import { FONT, UI } from '../../theme';
 import { pt, type PlacementKey } from '../placement/copy';
 import { firstStageOfLevel } from '../../content/stages';
 import { unitsBeforeStage } from '../../state/course';
 import { PageFrame, PageHead, TextLink, Tick } from '../placement/parts';
+import { LocaleSwitch, QuestionTop, type StepCount } from './parts';
 import { TestScreen, type SkipChoice } from '../placement/TestScreen';
 
 /** Step is where a new learner is in the first-run flow: choosing their level, or taking the placement test. */
@@ -22,6 +22,9 @@ type Props = {
   onPlaced: (choice: SkipChoice) => void;
   /** onStartAt ends the flow at the level the learner chose, skipping the units before it without a test. */
   onStartAt: (units: readonly string[]) => void;
+  /** onBack returns to the first run's goal question; the landing page's route into placement has none. */
+  onBack?: () => void;
+  step?: StepCount;
 };
 
 /**
@@ -48,6 +51,8 @@ export function OnboardingFlow(props: Props) {
     <LevelStep
       locale={props.progress.locale}
       onLocale={props.onLocale}
+      onBack={props.onBack}
+      step={props.step}
       onBrandNew={() => props.onPlaced({ units: [], known: [] })}
       onStartAt={(level) => props.onStartAt(unitsBeforeStage(firstStageOfLevel(level)).map((u) => u.id))}
       onTest={(level) => setStep({ kind: 'test', level, attempt: Date.now() })}
@@ -82,6 +87,8 @@ function LevelBadge(props: { level: HskLevel; on: boolean }) {
 type LevelStepProps = {
   locale: Locale;
   onLocale: (l: Locale) => void;
+  onBack?: () => void;
+  step?: StepCount;
   onBrandNew: () => void;
   onStartAt: (level: HskLevel) => void;
   onTest: (level: HskLevel) => void;
@@ -98,17 +105,19 @@ function LevelStep(props: LevelStepProps) {
   const fresh = level === null || level === 1;
   return (
     <PageFrame
+      centered
       top={
-        <View style={styles.top}>
-          <TextLink label={pt(locale, 'skipStep')} onPress={props.onBrandNew} />
-          <View style={styles.switch}>
-            {Object.values(Locale).map((l) => (
-              <Pressable key={l} accessibilityRole="button" onPress={() => props.onLocale(l)} style={[styles.switchItem, l === locale && styles.switchOn]}>
-                <Text style={[styles.switchText, l === locale && { color: '#fff' }]}>{LOCALE_LABELS[l]}</Text>
-              </Pressable>
-            ))}
-          </View>
-        </View>
+        <QuestionTop
+          locale={locale}
+          onBack={props.onBack}
+          step={props.step}
+          right={
+            <>
+              <LocaleSwitch locale={locale} onLocale={props.onLocale} />
+              <TextLink label={pt(locale, 'skipStep')} onPress={props.onBrandNew} />
+            </>
+          }
+        />
       }
       footer={
         <>
@@ -156,17 +165,12 @@ function LevelStep(props: LevelStepProps) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 14 },
-  switch: { flexDirection: 'row', borderWidth: 1, borderColor: UI.line, borderRadius: 12, overflow: 'hidden' },
-  switchItem: { paddingHorizontal: 10, paddingVertical: 6, minWidth: 36, alignItems: 'center' },
-  switchOn: { backgroundColor: COLORS.sky },
-  switchText: { fontWeight: '700', color: UI.muted, fontSize: 13 },
   option: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 13,
+    paddingHorizontal: 16,
+    paddingVertical: 15,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: UI.line,

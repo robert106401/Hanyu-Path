@@ -1,10 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { BrandLockup } from '../../brand/Brand';
 import { LIFE, LineId, STUDY, WORK } from '../../content/lines';
 import type { Gloss, Locale } from '../../content/types';
 import { colorOf } from '../lines/LineHome';
-import { ChoiceCard, StepFrame } from './parts';
+import { ChoiceCard, StepFrame, type StepCount } from './parts';
 
 /** GOAL_COPY is the wording of the first-run goal question. */
 const GOAL_COPY = {
@@ -49,15 +48,24 @@ const GOALS: readonly { line: LineId; badge: string; soft: string; title: Gloss;
  * GoalStep is the first-run question about why the learner wants Chinese. Several lines can be
  * picked; the picks get a star on the home screen's line switch and decide which line opens first.
  */
-export function GoalStep(props: { step?: string; locale: Locale; top?: ReactNode; onPick: (lines: readonly LineId[]) => void }) {
-  const [picked, setPicked] = useState<readonly LineId[]>([]);
+export function GoalStep(props: {
+  step?: StepCount;
+  locale: Locale;
+  top?: ReactNode;
+  /** initial is what the learner picked before stepping back to this question. */
+  initial: readonly LineId[];
+  onBack?: () => void;
+  onPick: (lines: readonly LineId[]) => void;
+}) {
+  const [picked, setPicked] = useState<readonly LineId[]>(props.initial);
   const toggle = (line: LineId) => setPicked((p) => (p.includes(line) ? p.filter((l) => l !== line) : [...p, line]));
   const { locale } = props;
   return (
     <StepFrame
+      locale={locale}
       step={props.step}
+      onBack={props.onBack}
       top={props.top}
-      lead={<BrandLockup />}
       title={GOAL_COPY.title[locale]}
       hint={GOAL_COPY.hint[locale]}
       cta={GOAL_COPY.cta[locale]}
@@ -84,4 +92,4 @@ export function GoalStep(props: { step?: string; locale: Locale; top?: ReactNode
   );
 }
 
-const styles = StyleSheet.create({ list: { gap: 10 } });
+const styles = StyleSheet.create({ list: { gap: 12, marginTop: 4 } });
