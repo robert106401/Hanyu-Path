@@ -122,6 +122,7 @@ export const TOPICS: readonly Topic[] = [
       'hsk5-u13',
       'hsk5-u14',
       'hsk5-u15',
+      'hsk5-u11',
       'hsk5-u40',
       'hsk6-u1',
       'hsk6-u2',
