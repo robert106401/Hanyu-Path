@@ -56,32 +56,25 @@ export function OnboardingFlow(props: Props) {
 }
 
 /**
- * LevelChoice is one answer to "how much Chinese do you know?": what the learner can do, a
- * sentence from that level of the course to check against, and how many of the five meter
- * bars it fills. A null level means brand new.
+ * LevelChoice is one answer to "where should you start?": a level of the course, what a learner
+ * ready for it can already do, and a sentence from the level before it to check against. HSK 1
+ * has no sentence because it starts from nothing.
  */
-type LevelChoice = { title: PlacementKey; hint: PlacementKey; level: HskLevel | null; sample: string | null; bars: number };
+type LevelChoice = { level: HskLevel; title: PlacementKey; hint: PlacementKey; reads: string | null };
 
 const CHOICES: readonly LevelChoice[] = [
-  { title: 'brandNew', hint: 'brandNewHint', level: null, sample: null, bars: 0 },
-  { title: 'someWords', hint: 'someWordsHint', level: 1, sample: '你叫什么名字？', bars: 1 },
-  { title: 'dailyLife', hint: 'dailyLifeHint', level: 2, sample: '我一下课就回家。', bars: 2 },
-  { title: 'studied3', hint: 'studied3Hint', level: 3, sample: '我决定明年去中国留学。', bars: 3 },
-  { title: 'studied4', hint: 'studied4Hint', level: 4, sample: '我对北京的历史很感兴趣。', bars: 5 },
+  { level: 1, title: 'level1Title', hint: 'level1Hint', reads: null },
+  { level: 2, title: 'level2Title', hint: 'level2Hint', reads: '你叫什么名字？' },
+  { level: 3, title: 'level3Title', hint: 'level3Hint', reads: '我一下课就回家。' },
+  { level: 4, title: 'level4Title', hint: 'level4Hint', reads: '我决定明年去中国留学。' },
 ];
 
-const METER_BARS = 5;
-
-/** LevelMeter is a small signal-strength meter: the more bars filled, the more Chinese the answer stands for. */
-function LevelMeter(props: { bars: number; on: boolean }) {
+/** LevelBadge names the level an option starts at, so the option and the start button say the same thing. */
+function LevelBadge(props: { level: HskLevel; on: boolean }) {
   return (
-    <View style={[styles.meterTile, props.on && styles.meterTileOn]}>
-      {Array.from({ length: METER_BARS }, (_, i) => (
-        <View
-          key={i}
-          style={[styles.meterBar, { height: 6 + i * 4 }, i < props.bars && (props.on ? styles.meterBarOnSelected : styles.meterBarOn)]}
-        />
-      ))}
+    <View style={[styles.badge, props.on && styles.badgeOn]}>
+      <Text style={[styles.badgeHsk, props.on && { color: '#fff' }]}>HSK</Text>
+      <Text style={[styles.badgeNumber, props.on && { color: '#fff' }]}>{props.level}</Text>
     </View>
   );
 }
@@ -102,6 +95,7 @@ function LevelStep(props: LevelStepProps) {
   const { locale } = props;
   const [picked, setPicked] = useState<LevelChoice | null>(null);
   const level = picked?.level ?? null;
+  const fresh = level === null || level === 1;
   return (
     <PageFrame
       top={
@@ -121,11 +115,11 @@ function LevelStep(props: LevelStepProps) {
           <Button
             label={level === null ? pt(locale, 'startNow') : pt(locale, 'startAt', { n: level })}
             disabled={!picked}
-            onPress={() => (level === null ? props.onBrandNew() : props.onStartAt(level))}
+            onPress={() => (fresh ? props.onBrandNew() : props.onStartAt(level))}
           />
-          {level !== null && <TextLink label={pt(locale, 'testInstead')} onPress={() => props.onTest(level)} />}
+          {!fresh && <TextLink label={pt(locale, 'testInstead')} onPress={() => props.onTest(level)} />}
           <Text style={styles.note}>
-            {level !== null && level > 1 ? pt(locale, 'startAtNote', { from: level > 2 ? `1–${level - 1}` : '1' }) : pt(locale, 'welcomeNote')}
+            {fresh ? pt(locale, 'welcomeNote') : pt(locale, 'startAtNote', { from: level > 2 ? `1–${level - 1}` : '1' })}
           </Text>
         </>
       }
@@ -141,17 +135,21 @@ function LevelStep(props: LevelStepProps) {
             onPress={() => setPicked(c)}
             style={({ pressed }) => [styles.option, on && styles.optionOn, pressed && { opacity: 0.85 }]}
           >
-            <LevelMeter bars={c.bars} on={on} />
+            <LevelBadge level={c.level} on={on} />
             <View style={styles.flex}>
               <Text style={styles.optionTitle}>{pt(locale, c.title)}</Text>
               <Text style={styles.optionHint}>{pt(locale, c.hint)}</Text>
-              {c.sample && <Text style={[styles.sample, on && { color: UI.primaryEdge }]}>{c.sample}</Text>}
+              {c.reads && (
+                <View style={styles.reads}>
+                  <Text style={styles.readsLabel}>{pt(locale, 'canRead')}</Text>
+                  <Text style={[styles.sample, on && { color: UI.primaryEdge }]}>{c.reads}</Text>
+                </View>
+              )}
             </View>
             <View style={[styles.radio, on && styles.radioOn]}>{on && <Tick color="#fff" size={12} />}</View>
           </Pressable>
         );
       })}
-      <Text style={styles.tip}>{pt(locale, 'pickTip')}</Text>
     </PageFrame>
   );
 }
@@ -177,23 +175,13 @@ const styles = StyleSheet.create({
   optionOn: { borderWidth: 2, borderColor: UI.primary, backgroundColor: UI.primarySoft },
   radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: UI.lineEdge, alignItems: 'center', justifyContent: 'center' },
   radioOn: { borderColor: UI.primary, backgroundColor: UI.primary },
-  meterTile: {
-    width: 48,
-    height: 48,
-    borderRadius: 12,
-    backgroundColor: UI.locked,
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'center',
-    gap: 3,
-    paddingBottom: 12,
-  },
-  meterTileOn: { backgroundColor: UI.surface },
-  meterBar: { width: 5, borderRadius: 2, backgroundColor: UI.lineEdge },
-  meterBarOn: { backgroundColor: UI.ink },
-  meterBarOnSelected: { backgroundColor: UI.primary },
-  sample: { fontFamily: FONT.hanzi, fontSize: 15, color: UI.ink, marginTop: 6 },
-  tip: { fontSize: 13, color: UI.muted, textAlign: 'center', marginTop: 4 },
+  badge: { width: 52, height: 52, borderRadius: 12, backgroundColor: UI.locked, alignItems: 'center', justifyContent: 'center' },
+  badgeOn: { backgroundColor: UI.primary },
+  badgeHsk: { fontSize: 10, fontWeight: '800', letterSpacing: 0.5, color: UI.muted },
+  badgeNumber: { fontSize: 22, fontWeight: '800', color: UI.ink, lineHeight: 24 },
+  reads: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', columnGap: 8, marginTop: 6 },
+  readsLabel: { fontSize: 11, fontWeight: '700', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.4 },
+  sample: { fontFamily: FONT.hanzi, fontSize: 15, color: UI.ink },
   optionTitle: { fontSize: 16, fontWeight: '700', color: UI.ink },
   optionHint: { fontSize: 13, color: UI.muted, marginTop: 2 },
   note: { textAlign: 'center', fontSize: 12, color: UI.muted, marginTop: 6 },

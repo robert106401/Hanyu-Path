@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module'; const { chromium } = createRequire(process.env.PW_ROOT ?? '/usr/lib/node_modules/')('playwright');
 import { mkdirSync } from 'node:fs';
 // Usage: serve dist on :8088, then OUT=/tmp/e2e/placement [DPR=2] [WRONG=1] node e2e/placement.mjs [390x844]
-// A new learner says they studied HSK 3 and takes the placement test, answering right (WRONG=1: "I don't know" to all),
+// A new learner picks HSK 3 and takes the placement test, answering right (WRONG=1: "I don't know" to all),
 // then the home path, a skipped level, and the jump test offered on a locked level.
 const [vw, vh] = (process.argv[2] ?? '390x844').split('x').map(Number);
 const out = `${process.env.OUT ?? '/tmp/e2e/placement'}/${vw}x${vh}/`;
@@ -66,7 +66,7 @@ await click('Continue');
 await sleep(400);
 await shot('welcome');
 await offscreen('welcome');
-await click("I've studied HSK 3", { contains: true });
+await click('I can get by day to day', { contains: true });
 await shot('welcome-picked');
 await offscreen('welcome-picked');
 // DIRECT=1 starts at the chosen level without the test, and stops at home.
