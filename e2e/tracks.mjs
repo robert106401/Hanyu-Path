@@ -56,12 +56,25 @@ const ctaCheck = async (where) => {
   if (bad.length) offscreen.push(`${where}:${bad.join(',')}`);
 };
 
+// The line home shows one section (district, floor or campus spot) at a time and opens on the first
+// unfinished one; tap the section tabs until the unit's card shows.
+const openSectionOf = async (title) => {
+  const tabs = await p.evaluate(() => [...document.querySelectorAll('[role=tab]')].map((e) => e.getAttribute('aria-label') ?? e.innerText.trim()));
+  // Skip the line switch at the top of Learn: tapping it would leave this line.
+  for (const tab of tabs.filter((t) => !['HSK', 'Daily life', 'Work', 'Study'].includes(t))) {
+    await click(tab);
+    await sleep(300);
+    if (await visible(title)) return;
+  }
+};
+
 // Switch to the line of the first unit with the switch at the top of Learn.
-await click(units[0].id.startsWith('life-') ? 'Daily life' : 'Work');
+await click(units[0].id.startsWith('life-') ? 'Daily life' : units[0].id.startsWith('study-') ? 'Study' : 'Work');
 await sleep(600);
 
 for (const unit of units) {
   for (const [li, lesson] of unit.lessons.entries()) {
+    if (!(await visible(lesson.title)) && !(await visible(unit.title))) await openSectionOf(unit.title);
     if (!(await visible(lesson.title))) await click(unit.title);
     await click(lesson.title);
     for (const [si, s] of lesson.steps.entries()) {
@@ -82,6 +95,7 @@ for (const unit of units) {
         if (hidden) offscreen.push(`${tag}:${hidden} tiles below the fold`);
       }
       if (s.kind === 'build') { for (const t of s.tiles) await click(t, true); await click('Check'); }
+      if (s.kind === 'order') { for (const t of s.items) await click(t); await click('Check'); }
       if (s.kind === 'match') for (const [h, g] of s.pairs) { await click(h); await click(g); }
       const txt = await p.evaluate(() => document.body.innerText);
       if (!['Great job!', 'Nice!', 'Excellent!'].some((w) => txt.includes(w))) {

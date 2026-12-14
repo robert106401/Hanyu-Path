@@ -13,13 +13,46 @@ import { WORK_1F_LEAVE } from './tracks/work-1f-leave';
 import { WORK_1F_CHAT } from './tracks/work-1f-chat';
 import { WORK_1F_DINNER } from './tracks/work-1f-dinner';
 import { WORK_1F_CLIENT } from './tracks/work-1f-client';
+import { WORK_2F_AD } from './tracks/work-2f-ad';
+import { WORK_2F_CV } from './tracks/work-2f-cv';
+import { WORK_2F_INTRO } from './tracks/work-2f-intro';
+import { WORK_2F_QUESTIONS } from './tracks/work-2f-questions';
+import { WORK_2F_TEST } from './tracks/work-2f-test';
+import { WORK_2F_TERMS } from './tracks/work-2f-terms';
+import { WORK_2F_MOCK } from './tracks/work-2f-mock';
+import { WORK_2F_OFFER } from './tracks/work-2f-offer';
+import { WORK_3F_REPORT } from './tracks/work-3f-report';
+import { WORK_3F_PHONE } from './tracks/work-3f-phone';
+import { WORK_3F_TOUR } from './tracks/work-3f-tour';
+import { WORK_3F_TRIP } from './tracks/work-3f-trip';
+import { WORK_3F_FORMS } from './tracks/work-3f-forms';
+import { WORK_3F_TRAINING } from './tracks/work-3f-training';
+import { WORK_3F_COMPLAINT } from './tracks/work-3f-complaint';
+import { WORK_3F_CULTURE } from './tracks/work-3f-culture';
+import { WORK_3F_REVIEW } from './tracks/work-3f-review';
+import { WORK_3F_PROMOTION } from './tracks/work-3f-promotion';
+import { STUDY_APPLY_FAIR } from './tracks/study-apply-fair';
+import { STUDY_APPLY_PAPERS } from './tracks/study-apply-papers';
+import { STUDY_APPLY_PLAN } from './tracks/study-apply-plan';
+import { STUDY_APPLY_TEST } from './tracks/study-apply-test';
+import { STUDY_APPLY_INTERVIEW } from './tracks/study-apply-interview';
+import { STUDY_APPLY_VISA } from './tracks/study-apply-visa';
+import { STUDY_APPLY_GUIDE } from './tracks/study-apply-guide';
+import { STUDY_ARRIVE_AIRPORT } from './tracks/study-arrive-airport';
+import { STUDY_ARRIVE_CARDS } from './tracks/study-arrive-cards';
+import { STUDY_ARRIVE_COURSES } from './tracks/study-arrive-courses';
+import { STUDY_ARRIVE_ENROL } from './tracks/study-arrive-enrol';
+import { STUDY_ARRIVE_HALAL } from './tracks/study-arrive-halal';
+import { STUDY_ARRIVE_PERMIT } from './tracks/study-arrive-permit';
+import { STUDY_ARRIVE_ROOM } from './tracks/study-arrive-room';
+import { STUDY_ARRIVE_WEEK } from './tracks/study-arrive-week';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
  * LineId names each learning line on the home screen's line map. The HSK line is the trunk
  * that teaches the system; the life and work lines branch off it to put Chinese to use.
  */
-export const LineId = { Hsk: 'hsk', Life: 'life', Work: 'work' } as const;
+export const LineId = { Hsk: 'hsk', Life: 'life', Work: 'work', Study: 'study' } as const;
 export type LineId = (typeof LineId)[keyof typeof LineId];
 
 /** LineStop is one stop on a branch line: a scene or unit, built (unit) or still planned. */
@@ -32,6 +65,8 @@ export type LineSection = { id: string; name: Gloss; icon: string; stops: readon
 export type Line = {
   id: LineId;
   name: Gloss;
+  /** short is the name on the home screen's line switch when the full name would not fit. */
+  short?: Gloss;
   tagline: Gloss;
   color: string;
   edge: string;
@@ -156,14 +191,14 @@ export const WORK: Line = {
       name: { en: '2F Job hunt', id: '2F Cari kerja' },
       icon: '2F',
       stops: [
-        stop('work-2f-ad', 'Read a job ad', 'Membaca lowongan', 4),
-        stop('work-2f-cv', 'Write a Chinese CV', 'Menulis CV Mandarin', 4),
-        stop('work-2f-intro', 'One-minute introduction', 'Perkenalan satu menit', 4),
-        stop('work-2f-questions', 'Interview questions', 'Pertanyaan wawancara', 4),
-        stop('work-2f-test', 'On-the-spot tasks', 'Tugas di tempat', 4),
-        stop('work-2f-terms', 'Talk about pay and hours', 'Bicara gaji dan jam kerja', 4),
-        stop('work-2f-offer', 'Get the offer', 'Menerima tawaran', 4),
-        stop('work-2f-mock', 'Challenge: full interview', 'Tantangan: wawancara lengkap', 4),
+        stop(WORK_2F_AD.id, WORK_2F_AD.title.en, WORK_2F_AD.title.id, 4, WORK_2F_AD),
+        stop(WORK_2F_CV.id, WORK_2F_CV.title.en, WORK_2F_CV.title.id, 4, WORK_2F_CV),
+        stop(WORK_2F_INTRO.id, WORK_2F_INTRO.title.en, WORK_2F_INTRO.title.id, 4, WORK_2F_INTRO),
+        stop(WORK_2F_QUESTIONS.id, WORK_2F_QUESTIONS.title.en, WORK_2F_QUESTIONS.title.id, 4, WORK_2F_QUESTIONS),
+        stop(WORK_2F_TEST.id, WORK_2F_TEST.title.en, WORK_2F_TEST.title.id, 4, WORK_2F_TEST),
+        stop(WORK_2F_TERMS.id, WORK_2F_TERMS.title.en, WORK_2F_TERMS.title.id, 4, WORK_2F_TERMS),
+        stop(WORK_2F_MOCK.id, WORK_2F_MOCK.title.en, WORK_2F_MOCK.title.id, 4, WORK_2F_MOCK),
+        stop(WORK_2F_OFFER.id, WORK_2F_OFFER.title.en, WORK_2F_OFFER.title.id, 4, WORK_2F_OFFER),
       ],
     },
     {
@@ -171,28 +206,116 @@ export const WORK: Line = {
       name: { en: '3F On the job', id: '3F Di tempat kerja' },
       icon: '3F',
       stops: [
-        stop('work-3f-report', 'Report progress', 'Melaporkan kemajuan', 4),
-        stop('work-3f-phone', 'Work calls', 'Telepon kerja', 4),
-        stop('work-3f-tour', 'Show a client round', 'Mengantar klien berkeliling', 4),
-        stop('work-3f-trip', 'Business trip to Sulawesi', 'Dinas ke Sulawesi', 4),
-        stop('work-3f-forms', 'Expenses and forms', 'Klaim dan formulir', 4),
-        stop('work-3f-training', 'Interpret a training', 'Menerjemahkan pelatihan', 4),
-        stop('work-3f-complaint', 'Handle a complaint', 'Menangani keluhan', 4),
-        stop('work-3f-culture', 'Clear up a misunderstanding', 'Meluruskan salah paham', 4),
-        stop('work-3f-review', 'Year-end review', 'Evaluasi akhir tahun', 4),
-        stop('work-3f-promotion', 'Challenge: promotion talk', 'Tantangan: bicara promosi', 4),
+        stop(WORK_3F_REPORT.id, WORK_3F_REPORT.title.en, WORK_3F_REPORT.title.id, 4, WORK_3F_REPORT),
+        stop(WORK_3F_PHONE.id, WORK_3F_PHONE.title.en, WORK_3F_PHONE.title.id, 4, WORK_3F_PHONE),
+        stop(WORK_3F_TOUR.id, WORK_3F_TOUR.title.en, WORK_3F_TOUR.title.id, 4, WORK_3F_TOUR),
+        stop(WORK_3F_TRIP.id, WORK_3F_TRIP.title.en, WORK_3F_TRIP.title.id, 4, WORK_3F_TRIP),
+        stop(WORK_3F_FORMS.id, WORK_3F_FORMS.title.en, WORK_3F_FORMS.title.id, 4, WORK_3F_FORMS),
+        stop(WORK_3F_TRAINING.id, WORK_3F_TRAINING.title.en, WORK_3F_TRAINING.title.id, 4, WORK_3F_TRAINING),
+        stop(WORK_3F_COMPLAINT.id, WORK_3F_COMPLAINT.title.en, WORK_3F_COMPLAINT.title.id, 4, WORK_3F_COMPLAINT),
+        stop(WORK_3F_CULTURE.id, WORK_3F_CULTURE.title.en, WORK_3F_CULTURE.title.id, 4, WORK_3F_CULTURE),
+        stop(WORK_3F_REVIEW.id, WORK_3F_REVIEW.title.en, WORK_3F_REVIEW.title.id, 4, WORK_3F_REVIEW),
+        stop(WORK_3F_PROMOTION.id, WORK_3F_PROMOTION.title.en, WORK_3F_PROMOTION.title.id, 4, WORK_3F_PROMOTION),
+      ],
+    },
+  ],
+};
+
+/**
+ * STUDY is the study-in-China line: Rizky and Ayu apply to a (made-up) university in Hangzhou,
+ * settle in, take degree classes in Chinese and prepare for the CSCA. Each section is a place on
+ * the campus map: the gate, the residence, the teaching building, the library and the exam hall.
+ */
+export const STUDY: Line = {
+  id: LineId.Study,
+  name: { en: 'Study in China', id: 'Kuliah di Tiongkok' },
+  short: { en: 'Study', id: 'Kuliah' },
+  tagline: { en: 'Apply, settle in, study a degree in Chinese', id: 'Mendaftar, beradaptasi, kuliah dalam bahasa Mandarin' },
+  color: '#7B4FA6',
+  edge: '#5C3A80',
+  soft: '#F1EAF8',
+  opensAfter: 4,
+  sections: [
+    {
+      id: 'apply',
+      name: { en: 'Apply', id: 'Mendaftar' },
+      icon: '1',
+      stops: [
+        stop(STUDY_APPLY_FAIR.id, STUDY_APPLY_FAIR.title.en, STUDY_APPLY_FAIR.title.id, 4, STUDY_APPLY_FAIR),
+        stop(STUDY_APPLY_GUIDE.id, STUDY_APPLY_GUIDE.title.en, STUDY_APPLY_GUIDE.title.id, 4, STUDY_APPLY_GUIDE),
+        stop(STUDY_APPLY_PAPERS.id, STUDY_APPLY_PAPERS.title.en, STUDY_APPLY_PAPERS.title.id, 4, STUDY_APPLY_PAPERS),
+        stop(STUDY_APPLY_PLAN.id, STUDY_APPLY_PLAN.title.en, STUDY_APPLY_PLAN.title.id, 4, STUDY_APPLY_PLAN),
+        stop(STUDY_APPLY_TEST.id, STUDY_APPLY_TEST.title.en, STUDY_APPLY_TEST.title.id, 4, STUDY_APPLY_TEST),
+        stop(STUDY_APPLY_INTERVIEW.id, STUDY_APPLY_INTERVIEW.title.en, STUDY_APPLY_INTERVIEW.title.id, 4, STUDY_APPLY_INTERVIEW),
+        stop(STUDY_APPLY_VISA.id, STUDY_APPLY_VISA.title.en, STUDY_APPLY_VISA.title.id, 4, STUDY_APPLY_VISA),
+      ],
+    },
+    {
+      id: 'arrive',
+      name: { en: 'First month', id: 'Bulan pertama' },
+      icon: '2',
+      stops: [
+        stop(STUDY_ARRIVE_AIRPORT.id, STUDY_ARRIVE_AIRPORT.title.en, STUDY_ARRIVE_AIRPORT.title.id, 4, STUDY_ARRIVE_AIRPORT),
+        stop(STUDY_ARRIVE_ENROL.id, STUDY_ARRIVE_ENROL.title.en, STUDY_ARRIVE_ENROL.title.id, 4, STUDY_ARRIVE_ENROL),
+        stop(STUDY_ARRIVE_ROOM.id, STUDY_ARRIVE_ROOM.title.en, STUDY_ARRIVE_ROOM.title.id, 4, STUDY_ARRIVE_ROOM),
+        stop(STUDY_ARRIVE_PERMIT.id, STUDY_ARRIVE_PERMIT.title.en, STUDY_ARRIVE_PERMIT.title.id, 4, STUDY_ARRIVE_PERMIT),
+        stop(STUDY_ARRIVE_CARDS.id, STUDY_ARRIVE_CARDS.title.en, STUDY_ARRIVE_CARDS.title.id, 4, STUDY_ARRIVE_CARDS),
+        stop(STUDY_ARRIVE_HALAL.id, STUDY_ARRIVE_HALAL.title.en, STUDY_ARRIVE_HALAL.title.id, 4, STUDY_ARRIVE_HALAL),
+        stop(STUDY_ARRIVE_COURSES.id, STUDY_ARRIVE_COURSES.title.en, STUDY_ARRIVE_COURSES.title.id, 4, STUDY_ARRIVE_COURSES),
+        stop(STUDY_ARRIVE_WEEK.id, STUDY_ARRIVE_WEEK.title.en, STUDY_ARRIVE_WEEK.title.id, 4, STUDY_ARRIVE_WEEK),
+      ],
+    },
+    {
+      id: 'class',
+      name: { en: 'In class', id: 'Di kelas' },
+      icon: '3',
+      stops: [
+        stop('study-class-first', 'The first major class', 'Kuliah jurusan pertama', 4),
+        stop('study-class-ask', 'Ask the professor', 'Bertanya kepada dosen', 4),
+        stop('study-class-email', 'Email a professor', 'Mengirim email ke dosen', 4),
+        stop('study-class-group', 'Group work', 'Kerja kelompok', 4),
+        stop('study-class-library', 'Research in the library', 'Mencari bahan di perpustakaan', 4),
+        stop('study-class-exams', 'Midterms and finals', 'UTS dan UAS', 4),
+        stop('study-class-talk', 'Challenge: a group presentation', 'Tantangan: presentasi kelompok', 4),
+      ],
+    },
+    {
+      id: 'academic',
+      name: { en: 'Academic', id: 'Akademik' },
+      icon: '4',
+      stops: [
+        stop('study-academic-lecture', 'Take notes at a lecture', 'Mencatat kuliah umum', 5),
+        stop('study-academic-textbook', 'Read a textbook', 'Membaca buku teks', 5),
+        stop('study-academic-lab', 'Lab class (science)', 'Praktikum (sains)', 5),
+        stop('study-academic-article', 'Find the argument (humanities)', 'Menemukan argumen (humaniora)', 5),
+        stop('study-academic-discuss', 'Speak up in class', 'Berpendapat di kelas', 5),
+        stop('study-academic-paper', 'Write a short paper', 'Menulis makalah pendek', 5),
+        stop('study-academic-advisor', 'Talk with your supervisor', 'Berdiskusi dengan pembimbing', 5),
+        stop('study-academic-final', 'Challenge: final presentation', 'Tantangan: presentasi akhir', 5),
+      ],
+    },
+    {
+      id: 'csca',
+      name: { en: 'CSCA prep', id: 'Persiapan CSCA' },
+      icon: 'C',
+      stops: [
+        stop('study-csca-hanzi', 'Look-alike characters', 'Karakter yang mirip', 5),
+        stop('study-csca-words', 'Choosing the right word', 'Memilih kata yang tepat', 5),
+        stop('study-csca-logic', 'Following a paragraph', 'Memahami alur paragraf', 5),
+        stop('study-csca-reading', 'Subject reading', 'Bacaan bidang studi', 5),
+        stop('study-csca-timed', 'Timed practice', 'Latihan berwaktu', 5),
       ],
     },
   ],
 };
 
 /** LINES lists the branch lines in the order they branch off the HSK trunk. */
-export const LINES: readonly Line[] = [LIFE, WORK];
+export const LINES: readonly Line[] = [LIFE, WORK, STUDY];
 
 /** lineOf returns the branch line with the given id. */
-export const lineOf = (id: typeof LineId.Life | typeof LineId.Work): Line => (id === LineId.Life ? LIFE : WORK);
+export const lineOf = (id: Exclude<LineId, typeof LineId.Hsk>): Line => (id === LineId.Life ? LIFE : id === LineId.Work ? WORK : STUDY);
 
-/** TRACK_UNITS lists every built life and work unit. */
+/** TRACK_UNITS lists every built life, work and study unit. */
 export const TRACK_UNITS: readonly Unit[] = LINES.flatMap((l) => l.sections.flatMap((s) => s.stops.flatMap((st) => st.unit ?? [])));
 
 /** ALL_UNITS is the HSK course followed by every built life and work unit, for looking lessons up by id. */

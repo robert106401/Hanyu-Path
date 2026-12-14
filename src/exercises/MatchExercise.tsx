@@ -4,7 +4,7 @@ import { speakChinese } from '../audio';
 import { ExerciseLayout } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Press3D } from '../components/ui';
-import { shuffled } from '../content/sentence';
+import { rowsLineUp, shuffled, shuffledAvoiding } from '../content/sentence';
 import type { Locale } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
@@ -45,7 +45,11 @@ type Props = {
  * heart, as a low-pressure review; it grades itself once every pair is found.
  */
 export function MatchExercise(props: Props) {
-  const [columns] = useState(() => ({ hanzi: shuffled(props.words), meaning: shuffled(props.words) }));
+  // No row may hold a word beside its own meaning, or the pairs would match themselves.
+  const [columns] = useState(() => {
+    const hanzi = shuffled(props.words);
+    return { hanzi, meaning: shuffledAvoiding(props.words, (m) => rowsLineUp(hanzi, m)) };
+  });
   const [state, setState] = useState<MatchState>({ pending: null, matched: [], wrong: [] });
 
   const onPick = (side: Side, word: WordId) => {
