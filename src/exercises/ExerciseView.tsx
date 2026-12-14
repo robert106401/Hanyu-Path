@@ -16,6 +16,12 @@ import { MatchExercise } from './MatchExercise';
 import { ChatExercise, CultureNote, OverhearExercise, SpotExercise } from './SceneExercises';
 import { SpeakExercise } from './SpeakExercise';
 import { WriteExercise } from './WriteExercise';
+import { ListenPassageExercise, ReadPassageExercise, RetellExercise, StudyExercise } from './PassageExercises';
+import { ClozeExercise, CollocateExercise, ContrastExercise, InsertExercise, OrderExercise } from './TextExercises';
+import { ComposeExercise, EssayExercise } from './WritingExercises';
+import { PinyinMode, useReading } from '../components/reading';
+import { hasPicture } from '../components/pictures';
+import { useState } from 'react';
 
 type Props = {
   exercise: Exercise;
@@ -34,7 +40,15 @@ export function ExerciseView(props: Props) {
 
   switch (ex.kind) {
     case K.NewWord:
-      return <NewWordCard word={ex.word} example={ex.example} locale={locale} onAdvance={props.onAdvance} />;
+      return (
+        <NewWordCard
+          word={ex.word}
+          example={ex.example}
+          collocations={ex.collocations}
+          locale={locale}
+          onAdvance={props.onAdvance}
+        />
+      );
 
     case K.Grammar: {
       // Titles start with the syllabus reference, e.g. "〔一级 26、47〕 Is it…?"; show it as a quiet tag.
@@ -155,10 +169,7 @@ export function ExerciseView(props: Props) {
           title={t(locale, 'respond')}
           prompt={
             <Speaker who={<Avatar who={ex.speaker} size={face} />}>
-              <View style={styles.bubbleWord}>
-                <SpeakButton text={sentenceText(ex.prompt)} size={38} />
-                <HanziLine hanzi={sentenceText(ex.prompt)} pinyin={sentencePinyin(ex.prompt)} size={22} />
-              </View>
+              <RespondPrompt prompt={ex.prompt} locale={locale} graded={props.graded} />
             </Speaker>
           }
           layout={ChoiceLayout.List}
@@ -195,6 +206,60 @@ export function ExerciseView(props: Props) {
     case K.Match:
       return <MatchExercise words={ex.words} locale={locale} onGraded={props.onGraded} />;
 
+    case K.ListenPassage:
+      return (
+        <ListenPassageExercise {...shared} locale={locale} passage={ex.passage} question={ex.question} part={ex.part} />
+      );
+
+    case K.ReadPassage:
+      return (
+        <ReadPassageExercise {...shared} locale={locale} passage={ex.passage} question={ex.question} part={ex.part} />
+      );
+
+    case K.Study:
+      return <StudyExercise passage={ex.passage} locale={locale} onAdvance={props.onAdvance} />;
+
+    case K.Cloze:
+      return <ClozeExercise {...shared} locale={locale} lines={ex.lines} gaps={ex.gaps} />;
+
+    case K.Insert:
+      return <InsertExercise {...shared} locale={locale} lines={ex.lines} removed={ex.removed} extra={ex.extra} />;
+
+    case K.Order:
+      return <OrderExercise {...shared} locale={locale} items={ex.items} hint={ex.hint} />;
+
+    case K.Contrast:
+      return <ContrastExercise {...shared} locale={locale} words={ex.words} note={ex.note} sentence={ex.sentence} />;
+
+    case K.Collocate:
+      return <CollocateExercise pairs={ex.pairs} locale={locale} onGraded={props.onGraded} />;
+
+    case K.Compose:
+      return <ComposeExercise {...shared} locale={locale} word={ex.word} model={ex.model} minChars={ex.minChars} />;
+
+    case K.Essay:
+      return (
+        <EssayExercise
+          {...shared}
+          locale={locale}
+          prompt={ex.prompt}
+          minChars={ex.minChars}
+          targets={ex.targets}
+          checklist={ex.checklist}
+          model={ex.model}
+        />
+      );
+
+    case K.Retell:
+      return (
+        <RetellExercise
+          {...shared}
+          locale={locale}
+          passage={ex.passage}
+          keywords={ex.keywords}
+          onAdvance={props.onAdvance}
+        />
+      );
     case K.Chat:
       return (
         <ChatExercise
@@ -240,6 +305,30 @@ export function ExerciseView(props: Props) {
   }
 }
 
+/**
+ * RespondPrompt is what the other speaker says. From HSK 3 up it is heard
+ * first: the text stays hidden until the learner answers or asks to see it.
+ */
+function RespondPrompt(props: { prompt: Sentence; locale: Locale; graded: boolean }) {
+  const { level } = useReading();
+  const [shown, setShown] = useState(level < 3);
+  const text = sentenceText(props.prompt);
+  return (
+    <View style={styles.bubbleWord}>
+      <SpeakButton text={text} size={38} />
+      {shown || props.graded ? (
+        <View style={styles.flexShrink}>
+          <HanziLine hanzi={text} pinyin={sentencePinyin(props.prompt)} size={22} />
+        </View>
+      ) : (
+        <Text onPress={() => setShown(true)} style={styles.showText}>
+          {t(props.locale, 'showText')}
+        </Text>
+      )}
+    </View>
+  );
+}
+
 /** Speaker puts a character beside a speech bubble, Duolingo-style. */
 export function Speaker(props: { who: ReactNode; children: ReactNode }) {
   return (
@@ -251,9 +340,17 @@ export function Speaker(props: { who: ReactNode; children: ReactNode }) {
 }
 
 /** NewWordCard introduces a word with audio, pinyin, meaning and an optional example. */
-function NewWordCard(props: { word: WordId; example?: Sentence; locale: Locale; onAdvance: () => void }) {
+function NewWordCard(props: {
+  word: WordId;
+  example?: Sentence;
+  collocations?: readonly Sentence[];
+  locale: Locale;
+  onAdvance: () => void;
+}) {
   const w = getWord(props.word);
   const compact = useCompact();
+  // From HSK 5 most new words are abstract: only words with a real drawing get a picture.
+  const picture = w.level < 5 || hasPicture(props.word);
   const cardShape = useCardShape();
   return (
     <ExerciseLayout footer={<Button label={t(props.locale, 'continue')} onPress={props.onAdvance} />}>
@@ -263,9 +360,13 @@ function NewWordCard(props: { word: WordId; example?: Sentence; locale: Locale; 
           <Chip label={`HSK ${w.level}`} />
         </View>
         <View style={[styles.wordCard, cardShape]}>
-          <View style={styles.picture}>
-            <WordPicture word={props.word} width={compact ? 150 : 220} />
-          </View>
+          {picture ? (
+            <View style={styles.picture}>
+              <WordPicture word={props.word} width={compact ? 150 : 220} />
+            </View>
+          ) : (
+            <View style={styles.noPicture} />
+          )}
           <Text style={styles.cardPinyin}>{w.pinyin}</Text>
           <Text style={[styles.cardHanzi, compact && styles.cardHanziCompact]}>{w.hanzi}</Text>
           <Text style={styles.cardMeaning}>{w.gloss[props.locale]}</Text>
@@ -274,17 +375,52 @@ function NewWordCard(props: { word: WordId; example?: Sentence; locale: Locale; 
             <SpeakButton text={w.hanzi} size={compact ? 46 : 56} slow />
           </View>
         </View>
-        {props.example && (
-          <Speaker who={<Panda size={compact ? 64 : 84} />}>
-            <SentenceView sentence={props.example} locale={props.locale} size={20} />
-          </Speaker>
+        {props.collocations && props.collocations.length > 0 && (
+          <View style={styles.collocations}>
+            <Text style={styles.collocLabel}>{t(props.locale, 'collocations')}</Text>
+            <View style={styles.collocRow}>
+              {props.collocations.map((c) => (
+                <View key={sentenceText(c)} style={styles.collocChip}>
+                  <Text style={styles.collocHanzi}>{sentenceText(c)}</Text>
+                  <Text style={styles.collocGloss}>{c.gloss[props.locale]}</Text>
+                </View>
+              ))}
+            </View>
+          </View>
         )}
+        {props.example &&
+          (w.level >= 5 ? (
+            <View style={styles.exampleCard}>
+              <SentenceView sentence={props.example} locale={props.locale} size={19} />
+            </View>
+          ) : (
+            <Speaker who={<Panda size={compact ? 64 : 84} />}>
+              <SentenceView sentence={props.example} locale={props.locale} size={20} />
+            </Speaker>
+          ))}
       </View>
     </ExerciseLayout>
   );
 }
 
 const styles = StyleSheet.create({
+  flexShrink: { flexShrink: 1 },
+  showText: { fontSize: 15, fontWeight: '800', color: COLORS.sky, paddingVertical: 8 },
+  noPicture: { height: 18 },
+  collocations: { marginBottom: 14, gap: 8 },
+  collocLabel: { fontSize: 12, fontWeight: '900', color: UI.muted, letterSpacing: 0.5 },
+  collocRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  collocChip: {
+    backgroundColor: UI.surface,
+    borderWidth: 2,
+    borderColor: UI.line,
+    borderRadius: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+  },
+  collocHanzi: { fontFamily: FONT.hanzi, fontSize: 17, fontWeight: '700' },
+  collocGloss: { fontSize: 12, fontWeight: '600', color: UI.muted },
+  exampleCard: { backgroundColor: UI.surface, borderWidth: 2, borderColor: UI.line, borderRadius: 18, padding: 12 },
   speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
   bubbleWord: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   bubbleHanzi: { fontFamily: FONT.hanzi, fontSize: 30, fontWeight: '700' },

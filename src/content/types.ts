@@ -75,11 +75,44 @@ export const ExerciseKind = {
   Respond: 'respond',
   Write: 'write',
   Speak: 'speak',
+  ListenPassage: 'listen_passage',
+  ReadPassage: 'read_passage',
+  Study: 'study',
+  Cloze: 'cloze',
+  Insert: 'insert',
+  Order: 'order',
+  Contrast: 'contrast',
+  Collocate: 'collocate',
+  Compose: 'compose',
+  Essay: 'essay',
+  Retell: 'retell',
   Chat: 'chat',
   Spot: 'spot',
   Overhear: 'overhear',
   Culture: 'culture',
 } as const;
+
+/** Line is one sentence of a passage; dialogue lines name their speaker, narration has none. */
+export type Line = { speaker?: Character; sentence: Sentence };
+
+/**
+ * Passage is a dialogue or a short text (HSK 3 up). Every line stays
+ * pre-segmented, so the checker sees each word and readers can tap any word
+ * for its pinyin and meaning.
+ */
+export type Passage = { title?: Gloss; lines: readonly Line[] };
+
+/** Question is one multiple-choice question about a passage. */
+export type Question = { prompt: Sentence; options: readonly Sentence[]; answer: number };
+
+/**
+ * Part numbers a question within a set that shares one passage ("question 2 of 4"),
+ * so each question is graded, missed and reviewed on its own.
+ */
+export type Part = { index: number; of: number };
+
+/** Gap blanks out one word of a cloze text: the token at `index` of line `line` is the answer. */
+export type Gap = { line: number; index: number; options: readonly WordId[] };
 
 /**
  * Exercise is a discriminated union over every exercise type. Each variant
@@ -87,7 +120,7 @@ export const ExerciseKind = {
  * so grading never depends on UI state.
  */
 export type Exercise =
-  | { kind: typeof ExerciseKind.NewWord; word: WordId; example?: Sentence }
+  | { kind: typeof ExerciseKind.NewWord; word: WordId; example?: Sentence; collocations?: readonly Sentence[] }
   | { kind: typeof ExerciseKind.Grammar; card: GrammarCard }
   | { kind: typeof ExerciseKind.ChooseMeaning; word: WordId; options: readonly WordId[] }
   | { kind: typeof ExerciseKind.ChooseHanzi; word: WordId; options: readonly WordId[] }
@@ -104,6 +137,29 @@ export type Exercise =
       options: readonly Sentence[];
       answer: number;
     }
+  | { kind: typeof ExerciseKind.ListenPassage; passage: Passage; question: Question; part?: Part }
+  | { kind: typeof ExerciseKind.ReadPassage; passage: Passage; question: Question; part?: Part }
+  | { kind: typeof ExerciseKind.Study; passage: Passage }
+  | { kind: typeof ExerciseKind.Cloze; lines: readonly Sentence[]; gaps: readonly Gap[] }
+  | {
+      kind: typeof ExerciseKind.Insert;
+      lines: readonly Sentence[];
+      removed: readonly number[];
+      extra: readonly Sentence[];
+    }
+  | { kind: typeof ExerciseKind.Order; items: readonly Sentence[]; hint?: Gloss }
+  | { kind: typeof ExerciseKind.Contrast; words: readonly [WordId, WordId]; note: Gloss; sentence: Sentence }
+  | { kind: typeof ExerciseKind.Collocate; pairs: readonly (readonly [WordId, WordId])[] }
+  | { kind: typeof ExerciseKind.Compose; word: WordId; model: Sentence; minChars: number }
+  | {
+      kind: typeof ExerciseKind.Essay;
+      prompt: Gloss;
+      minChars: number;
+      targets: readonly WordId[];
+      checklist: readonly Gloss[];
+      model: readonly Sentence[];
+    }
+  | { kind: typeof ExerciseKind.Retell; passage: Passage; keywords: readonly WordId[] }
   | {
       /** Chat is one turn of a role-play: earlier lines stay on screen, and a wrong reply shows how the other person reacts. */
       kind: typeof ExerciseKind.Chat;
