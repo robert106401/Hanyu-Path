@@ -219,7 +219,7 @@ export const LIFE_FRIENDS_FESTIVAL: Unit = {
         },
         {
           kind: K.Build,
-          sentence: SORRY,
+          sentence: say(['大家', '互相', '说', '对不起', '，', '请', '对方', '原谅', '。'], 'People say sorry to each other and ask forgiveness.', 'Orang saling minta maaf dan memohon dimaafkan.'),
           distractors: ['春联', '红包'],
         },
         {
@@ -288,7 +288,7 @@ export const LIFE_FRIENDS_FESTIVAL: Unit = {
         {
           kind: K.Build,
           sentence: say(['谢谢', '你', '的', '红包', '，', '祝', '你', '万事如意', '！'], 'Thanks for the red packet, may everything go your way!', 'Terima kasih angpaonya, semoga semua lancar!'),
-          distractors: ['春联', '春节'],
+          distractors: [],
         },
         {
           kind: K.Speak,
