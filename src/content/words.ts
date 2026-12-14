@@ -125,6 +125,16 @@ import { HSK6_U19_WORDS } from './vocab/hsk6-u19';
 import { HSK6_U20_WORDS } from './vocab/hsk6-u20';
 import { HSK6_U21_WORDS } from './vocab/hsk6-u21';
 import { HSK6_U22_WORDS } from './vocab/hsk6-u22';
+import { HSK5_U22_WORDS } from './vocab/hsk5-u22';
+import { HSK5_U23_WORDS } from './vocab/hsk5-u23';
+import { HSK5_U24_WORDS } from './vocab/hsk5-u24';
+import { HSK5_U25_WORDS } from './vocab/hsk5-u25';
+import { HSK5_U26_WORDS } from './vocab/hsk5-u26';
+import { HSK5_U27_WORDS } from './vocab/hsk5-u27';
+import { HSK5_U28_WORDS } from './vocab/hsk5-u28';
+import { HSK5_U29_WORDS } from './vocab/hsk5-u29';
+import { HSK5_U30_WORDS } from './vocab/hsk5-u30';
+import { HSK5_U31_WORDS } from './vocab/hsk5-u31';
 import { HSK5_U39_WORDS } from './vocab/hsk5-u39';
 import { HSK5_U38_WORDS } from './vocab/hsk5-u38';
 import { HSK5_U37_WORDS } from './vocab/hsk5-u37';
@@ -137,16 +147,6 @@ import { HSK6_U1_WORDS } from './vocab/hsk6-u1';
 import { HSK6_U2_WORDS } from './vocab/hsk6-u2';
 import { HSK6_U3_WORDS } from './vocab/hsk6-u3';
 import { HSK6_U4_WORDS } from './vocab/hsk6-u4';
-import { HSK5_U22_WORDS } from './vocab/hsk5-u22';
-import { HSK5_U23_WORDS } from './vocab/hsk5-u23';
-import { HSK5_U24_WORDS } from './vocab/hsk5-u24';
-import { HSK5_U25_WORDS } from './vocab/hsk5-u25';
-import { HSK5_U26_WORDS } from './vocab/hsk5-u26';
-import { HSK5_U27_WORDS } from './vocab/hsk5-u27';
-import { HSK5_U28_WORDS } from './vocab/hsk5-u28';
-import { HSK5_U29_WORDS } from './vocab/hsk5-u29';
-import { HSK5_U30_WORDS } from './vocab/hsk5-u30';
-import { HSK5_U31_WORDS } from './vocab/hsk5-u31';
 
 import { HSK6_U5_WORDS } from './vocab/hsk6-u5';
 import { HSK6_U6_WORDS } from './vocab/hsk6-u6';
@@ -284,6 +284,16 @@ export const WORDS = {
   ...HSK6_U20_WORDS,
   ...HSK6_U21_WORDS,
   ...HSK6_U22_WORDS,
+  ...HSK5_U22_WORDS,
+  ...HSK5_U23_WORDS,
+  ...HSK5_U24_WORDS,
+  ...HSK5_U25_WORDS,
+  ...HSK5_U26_WORDS,
+  ...HSK5_U27_WORDS,
+  ...HSK5_U28_WORDS,
+  ...HSK5_U29_WORDS,
+  ...HSK5_U30_WORDS,
+  ...HSK5_U31_WORDS,
   ...HSK5_U39_WORDS,
   ...HSK5_U38_WORDS,
   ...HSK5_U37_WORDS,
@@ -300,16 +310,6 @@ export const WORDS = {
   ...HSK6_U6_WORDS,
   ...HSK6_U7_WORDS,
   ...HSK6_U8_WORDS,
-  ...HSK5_U22_WORDS,
-  ...HSK5_U23_WORDS,
-  ...HSK5_U24_WORDS,
-  ...HSK5_U25_WORDS,
-  ...HSK5_U26_WORDS,
-  ...HSK5_U27_WORDS,
-  ...HSK5_U28_WORDS,
-  ...HSK5_U29_WORDS,
-  ...HSK5_U30_WORDS,
-  ...HSK5_U31_WORDS,
 } as const satisfies Record<string, WordEntry>;
 
 /** WordId is any key of the vocabulary list, checked at compile time. */
