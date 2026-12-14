@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Svg, { Circle, G, Line as SvgLine, Path, Rect, Text as SvgText } from 'react-native-svg';
+import { BrandGlyph } from '../../brand/Brand';
 import { Text } from '../../components/Text';
 import { useCardShape } from '../../components/ui';
 import { SCENE_INK, SceneWordTag } from '../../components/SceneWordTag';
@@ -123,8 +124,8 @@ export function LineSwitch(props: {
 }
 
 /**
- * MapButton sits in the home screen's top bar and opens the line map. Its icon is a tiny map of
- * the lines in their own colours, so it reads as "the map of these lines" without explanation.
+ * MapButton sits in the home screen's top bar and opens the line map. Its icon is the brand's
+ * interchange glyph, itself a tiny map of the lines in their own colours.
  */
 export function MapButton(props: { locale: Locale; onPress: () => void }) {
   const label = LINE_COPY.mapButton[props.locale];
@@ -136,12 +137,7 @@ export function MapButton(props: { locale: Locale; onPress: () => void }) {
       hitSlop={6}
       style={({ pressed }) => [styles.mapButton, pressed && styles.pressed]}
     >
-      <Svg width={16} height={16} viewBox="0 0 24 24">
-        <Path d="M5 3v18" stroke={HSK_RED} strokeWidth={3} strokeLinecap="round" />
-        {LINES.map((l, i) => (
-          <Path key={l.id} d={`M5 ${6 + i * 6}h15`} stroke={l.color} strokeWidth={3} strokeLinecap="round" />
-        ))}
-      </Svg>
+      <BrandGlyph size={16} />
       <Text style={styles.mapButtonText}>{label}</Text>
     </Pressable>
   );
