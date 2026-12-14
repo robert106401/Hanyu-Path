@@ -109,6 +109,15 @@ import { HSK6_UNIT19 } from './hsk6-unit19';
 import { HSK6_UNIT20 } from './hsk6-unit20';
 import { HSK6_UNIT21 } from './hsk6-unit21';
 import { HSK6_UNIT22 } from './hsk6-unit22';
+import { HSK5_UNIT40 } from './hsk5-unit40';
+import { HSK5_UNIT39 } from './hsk5-unit39';
+import { HSK5_UNIT38 } from './hsk5-unit38';
+import { HSK5_UNIT37 } from './hsk5-unit37';
+import { HSK5_UNIT36 } from './hsk5-unit36';
+import { HSK5_UNIT35 } from './hsk5-unit35';
+import { HSK5_UNIT34 } from './hsk5-unit34';
+import { HSK5_UNIT33 } from './hsk5-unit33';
+import { HSK5_UNIT32 } from './hsk5-unit32';
 import type { Unit } from './types';
 
 /**
@@ -222,6 +231,15 @@ export const COURSE: readonly Unit[] = [
   HSK5_UNIT19,
   HSK5_UNIT20,
   HSK5_UNIT21,
+  HSK5_UNIT32,
+  HSK5_UNIT33,
+  HSK5_UNIT34,
+  HSK5_UNIT35,
+  HSK5_UNIT36,
+  HSK5_UNIT37,
+  HSK5_UNIT38,
+  HSK5_UNIT39,
+  HSK5_UNIT40,
   // HSK 6 units go below, in unit order.
   HSK6_UNIT12,
   HSK6_UNIT13,

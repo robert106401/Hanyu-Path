@@ -45,6 +45,7 @@ export const TOPICS: readonly Topic[] = [
       'hsk4-u13',
       'hsk5-u21',
       'hsk6-u22',
+      'hsk5-u32',
     ],
   },
   {
@@ -82,6 +83,7 @@ export const TOPICS: readonly Topic[] = [
       'hsk4-u37',
       'hsk4-u39',
       'hsk5-u12',
+      'hsk5-u39',
     ],
   },
   {
@@ -104,6 +106,7 @@ export const TOPICS: readonly Topic[] = [
       'hsk5-u13',
       'hsk5-u14',
       'hsk5-u15',
+      'hsk5-u40',
     ],
   },
   {
@@ -132,6 +135,7 @@ export const TOPICS: readonly Topic[] = [
       'hsk6-u13',
       'hsk6-u14',
       'hsk6-u15',
+      'hsk5-u38',
     ],
   },
   {
@@ -166,6 +170,11 @@ export const TOPICS: readonly Topic[] = [
       'hsk4-u17',
       'hsk4-u25',
       'hsk4-u26',
+      'hsk5-u33',
+      'hsk5-u34',
+      'hsk5-u35',
+      'hsk5-u36',
+      'hsk5-u37',
     ],
   },
 ];
