@@ -33,6 +33,8 @@ const MONOGRAMS: Record<Character, { glyph: string; color: string }> = {
   ayu: { glyph: '玉', color: '#B0517A' },
   advisor: { glyph: '周', color: '#5B4B8A' },
   roommate: { glyph: '努', color: '#2F7D5B' },
+  landlord: { glyph: '房', color: '#7A5C3E' },
+  neighbour: { glyph: '邻', color: '#4A7FA0' },
 };
 
 /** MONOGRAM_SCALE is how much of a portrait's box its monogram disc fills, so layouts keep their size. */

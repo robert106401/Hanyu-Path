@@ -2,6 +2,9 @@ import { COURSE } from './course';
 import { LIFE_EAT_MENU } from './tracks/life-eat-menu';
 import { LIFE_GO_METRO } from './tracks/life-go-metro';
 import { LIFE_STAY_HOTEL } from './tracks/life-stay-hotel';
+import { LIFE_STAY_REPAIR } from './tracks/life-stay-repair';
+import { LIFE_STAY_RENT } from './tracks/life-stay-rent';
+import { LIFE_STAY_NEIGHBOUR } from './tracks/life-stay-neighbour';
 import { LIFE_CARE_PHARMACY } from './tracks/life-care-pharmacy';
 import { LIFE_FRIENDS_ADD } from './tracks/life-friends-add';
 import { LIFE_SHOP_SCAN } from './tracks/life-shop-scan';
@@ -122,9 +125,9 @@ export const LIFE: Line = {
       icon: '🏨',
       stops: [
         stop(LIFE_STAY_HOTEL.id, LIFE_STAY_HOTEL.title.en, LIFE_STAY_HOTEL.title.id, 3, LIFE_STAY_HOTEL),
-        stop('life-stay-repair', 'Get something fixed', 'Minta perbaikan', 3),
-        stop('life-stay-rent', 'Rent a flat', 'Menyewa apartemen', 4),
-        stop('life-stay-neighbour', 'Get on with neighbours', 'Akrab dengan tetangga', 3),
+        stop(LIFE_STAY_REPAIR.id, LIFE_STAY_REPAIR.title.en, LIFE_STAY_REPAIR.title.id, LIFE_STAY_REPAIR.level, LIFE_STAY_REPAIR),
+        stop(LIFE_STAY_RENT.id, LIFE_STAY_RENT.title.en, LIFE_STAY_RENT.title.id, LIFE_STAY_RENT.level, LIFE_STAY_RENT),
+        stop(LIFE_STAY_NEIGHBOUR.id, LIFE_STAY_NEIGHBOUR.title.en, LIFE_STAY_NEIGHBOUR.title.id, LIFE_STAY_NEIGHBOUR.level, LIFE_STAY_NEIGHBOUR),
       ],
     },
     {
