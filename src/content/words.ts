@@ -138,6 +138,10 @@ import { HSK6_U2_WORDS } from './vocab/hsk6-u2';
 import { HSK6_U3_WORDS } from './vocab/hsk6-u3';
 import { HSK6_U4_WORDS } from './vocab/hsk6-u4';
 
+import { HSK6_U5_WORDS } from './vocab/hsk6-u5';
+import { HSK6_U6_WORDS } from './vocab/hsk6-u6';
+import { HSK6_U7_WORDS } from './vocab/hsk6-u7';
+import { HSK6_U8_WORDS } from './vocab/hsk6-u8';
 /**
  * WORDS is the vocabulary used by the prototype, keyed by the word itself.
  * Levels follow the HSK 3.0 syllabus (2025); a teaching researcher should
@@ -282,6 +286,10 @@ export const WORDS = {
   ...HSK6_U2_WORDS,
   ...HSK6_U3_WORDS,
   ...HSK6_U4_WORDS,
+  ...HSK6_U5_WORDS,
+  ...HSK6_U6_WORDS,
+  ...HSK6_U7_WORDS,
+  ...HSK6_U8_WORDS,
 } as const satisfies Record<string, WordEntry>;
 
 /** WordId is any key of the vocabulary list, checked at compile time. */
