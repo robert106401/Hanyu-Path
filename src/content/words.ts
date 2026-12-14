@@ -4,6 +4,7 @@ import { HSK3_ALL_WORDS } from './vocab/hsk3-all';
 import { HSK4_ALL_WORDS } from './vocab/hsk4-all';
 import { TRACK_WORDS } from './vocab/tracks';
 import { LIFE_WORDS } from './vocab/life';
+import { WORK_WORDS } from './vocab/work';
 import { HSK1_CORE_WORDS } from './vocab/hsk1-core';
 import { HSK1_U6_WORDS } from './vocab/hsk1-u6';
 import { HSK1_U7_WORDS } from './vocab/hsk1-u7';
@@ -89,6 +90,7 @@ export const WORDS = {
   ...HSK4_ALL_WORDS,
   ...TRACK_WORDS,
   ...LIFE_WORDS,
+  ...WORK_WORDS,
   ...HSK1_CORE_WORDS,
   ...HSK1_U6_WORDS,
   ...HSK1_U7_WORDS,

@@ -7,6 +7,12 @@ import { LIFE_FRIENDS_ADD } from './tracks/life-friends-add';
 import { LIFE_SHOP_SCAN } from './tracks/life-shop-scan';
 import { LIFE_EAT_HALAL } from './tracks/life-eat-halal';
 import { WORK_FIRST_DAY } from './tracks/work-first-day';
+import { WORK_1F_TASKS } from './tracks/work-1f-tasks';
+import { WORK_1F_MEETING } from './tracks/work-1f-meeting';
+import { WORK_1F_LEAVE } from './tracks/work-1f-leave';
+import { WORK_1F_CHAT } from './tracks/work-1f-chat';
+import { WORK_1F_DINNER } from './tracks/work-1f-dinner';
+import { WORK_1F_CLIENT } from './tracks/work-1f-client';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
@@ -137,12 +143,12 @@ export const WORK: Line = {
       icon: '1F',
       stops: [
         stop(WORK_FIRST_DAY.id, WORK_FIRST_DAY.title.en, WORK_FIRST_DAY.title.id, 3, WORK_FIRST_DAY),
-        stop('work-1f-tasks', 'Take on a task', 'Menerima tugas', 3),
-        stop('work-1f-meeting', 'In a meeting', 'Dalam rapat', 3),
-        stop('work-1f-leave', 'Ask for time off', 'Minta izin', 3),
-        stop('work-1f-chat', 'Work group messages', 'Pesan grup kerja', 3),
-        stop('work-1f-dinner', 'Team dinner', 'Makan malam tim', 3),
-        stop('work-1f-client', 'Challenge: a visiting client', 'Tantangan: tamu klien', 3),
+        stop(WORK_1F_TASKS.id, WORK_1F_TASKS.title.en, WORK_1F_TASKS.title.id, 3, WORK_1F_TASKS),
+        stop(WORK_1F_MEETING.id, WORK_1F_MEETING.title.en, WORK_1F_MEETING.title.id, 3, WORK_1F_MEETING),
+        stop(WORK_1F_LEAVE.id, WORK_1F_LEAVE.title.en, WORK_1F_LEAVE.title.id, 3, WORK_1F_LEAVE),
+        stop(WORK_1F_CHAT.id, WORK_1F_CHAT.title.en, WORK_1F_CHAT.title.id, 3, WORK_1F_CHAT),
+        stop(WORK_1F_DINNER.id, WORK_1F_DINNER.title.en, WORK_1F_DINNER.title.id, 3, WORK_1F_DINNER),
+        stop(WORK_1F_CLIENT.id, WORK_1F_CLIENT.title.en, WORK_1F_CLIENT.title.id, 3, WORK_1F_CLIENT),
       ],
     },
     {

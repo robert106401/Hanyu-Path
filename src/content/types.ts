@@ -54,6 +54,8 @@ export const Character = {
   Staff: 'staff',
   /** Friend is a Chinese friend the learner makes on the life line. */
   Friend: 'friend',
+  /** Client is the visiting Chinese client Dewi looks after at the end of the work line's first floor. */
+  Client: 'client',
 } as const;
 export type Character = (typeof Character)[keyof typeof Character];
 
@@ -94,6 +96,7 @@ export const ExerciseKind = {
   Spot: 'spot',
   Overhear: 'overhear',
   Culture: 'culture',
+  GroupReply: 'group_reply',
 } as const;
 
 /** Line is one sentence of a passage; dialogue lines name their speaker, narration has none. */
@@ -190,7 +193,18 @@ export type Exercise =
       options: readonly Gloss[];
       answer: number;
     }
-  | { kind: typeof ExerciseKind.Culture; card: CultureCard };
+  | { kind: typeof ExerciseKind.Culture; card: CultureCard }
+  | {
+      /** GroupReply shows a work group chat and asks the learner to build a fitting reply from word tiles. */
+      kind: typeof ExerciseKind.GroupReply;
+      group: Sentence;
+      messages: readonly GroupMessage[];
+      reply: Sentence;
+      distractors: readonly WordId[];
+    };
+
+/** GroupMessage is one message in a work group chat, from one of the story characters. */
+export type GroupMessage = { from: Character; sentence: Sentence };
 
 /** ChatLine is one earlier line of a role-play; mine marks the learner's own lines. */
 export type ChatLine = { mine: boolean; sentence: Sentence };

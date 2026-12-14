@@ -5,6 +5,7 @@ import { Avatar } from '../components/characters';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Button, HanziLine, Press3D, SentenceView, SpeakButton, useCardShape } from '../components/ui';
+import type { WordId } from '../content/words';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import {
   MaterialKind,
@@ -15,16 +16,20 @@ import {
   type Character,
   type CultureCard,
   type Gloss,
+  type GroupMessage,
   type Locale,
   type Material,
   type Sentence,
 } from '../content/types';
 import { COLORS, FONT, UI } from '../theme';
+import { BuildExercise } from './BuildExercise';
 import { ChoiceExercise, ChoiceLayout } from './ChoiceExercise';
 
 /** SCENE_COPY holds the instructions of the life and work lines' exercise types. */
 const SCENE_COPY = {
   chat: { en: 'Pick your reply', id: 'Pilih balasanmu' },
+  groupReply: { en: 'Reply in the work group', id: 'Balas di grup kerja' },
+  replyHint: { en: 'Say', id: 'Katakan' },
   overhear: { en: 'Listen to the voice message', id: 'Dengarkan pesan suara' },
   announce: { en: 'Listen to the announcement', id: 'Dengarkan pengumuman' },
   broadcast: { en: 'Announcement', id: 'Pengumuman' },
@@ -358,6 +363,78 @@ export function CultureNote(props: { card: CultureCard; locale: Locale; onAdvanc
   );
 }
 
+/** GROUP_NAMES are the name tags shown above messages in a work group chat (names the work line teaches). */
+const GROUP_NAMES: Partial<Record<Character, string>> = { manager: '张经理', colleague: '小陈', client: '林总' };
+
+/**
+ * GroupReplyExercise shows the last messages of a work group chat and asks the learner to
+ * build their reply from word tiles, as they would type it in the office's group.
+ */
+export function GroupReplyExercise(
+  props: Graded & {
+    locale: Locale;
+    group: Sentence;
+    messages: readonly GroupMessage[];
+    reply: Sentence;
+    distractors: readonly WordId[];
+  },
+) {
+  return (
+    <BuildExercise
+      sentence={props.reply}
+      distractors={props.distractors}
+      locale={props.locale}
+      graded={props.graded}
+      onGraded={props.onGraded}
+      title={SCENE_COPY.groupReply[props.locale]}
+      prompt={<GroupThread group={props.group} messages={props.messages} hint={props.reply.gloss[props.locale]} locale={props.locale} />}
+    />
+  );
+}
+
+/** GroupThread draws a phone-style group chat: the group name, the latest messages and what the learner wants to say. */
+function GroupThread(props: { group: Sentence; messages: readonly GroupMessage[]; hint: string; locale: Locale }) {
+  // On short screens earlier messages shrink to one line so the word tiles stay above the Check button.
+  const compact = useCompact();
+  return (
+    <View style={styles.group}>
+      <View style={styles.groupHead}>
+        <Text style={styles.groupName}>{sentenceText(props.group)}</Text>
+      </View>
+      <View style={styles.groupBody}>
+        {props.messages.map((m, i) => {
+          const text = sentenceText(m.sentence);
+          const last = i === props.messages.length - 1;
+          return (
+            <View key={i} style={[styles.theirsRow, !last && styles.faded]}>
+              <Avatar who={m.from} size={compact ? 30 : 36} />
+              <View style={styles.flexShrink}>
+                {GROUP_NAMES[m.from] && <Text style={styles.groupSender}>{GROUP_NAMES[m.from]}</Text>}
+                <View style={[styles.bubble, styles.theirs, compact && styles.groupBubbleCompact]}>
+                  {last && <SpeakButton text={text} size={compact ? 26 : 30} />}
+                  <View style={styles.flexShrink}>
+                    {last ? (
+                      <HanziLine hanzi={text} pinyin={sentencePinyin(m.sentence)} size={compact ? 16 : 17} />
+                    ) : (
+                      <Text style={styles.chatHanzi} numberOfLines={compact ? 1 : undefined}>
+                        {text}
+                      </Text>
+                    )}
+                  </View>
+                </View>
+              </View>
+            </View>
+          );
+        })}
+      </View>
+      <View style={[styles.groupHint, compact && styles.groupHintCompact]}>
+        <Text style={styles.groupHintLabel}>{SCENE_COPY.replyHint[props.locale]}</Text>
+        <Text style={[styles.groupHintText, compact && styles.groupHintTextCompact]}>{props.hint}</Text>
+      </View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   flexShrink: { flexShrink: 1 },
   flexGrow: { flex: 1 },
@@ -415,4 +492,15 @@ const styles = StyleSheet.create({
   cultureTitle: { color: '#fff', fontSize: 23, lineHeight: 30, fontWeight: '900' },
   cultureBody: { padding: 18, gap: 16 },
   cultureText: { fontSize: 16, lineHeight: 24 },
+  group: { borderRadius: 18, borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden', marginBottom: 10 },
+  groupHead: { backgroundColor: '#3D5A99', paddingVertical: 7, paddingHorizontal: 14 },
+  groupName: { color: '#fff', fontFamily: FONT.hanzi, fontSize: 15, fontWeight: '800' },
+  groupBody: { padding: 10, gap: 8 },
+  groupSender: { fontSize: 12, fontWeight: '800', color: UI.muted, marginLeft: 4, marginBottom: 2, fontFamily: FONT.hanzi },
+  groupHint: { flexDirection: 'row', alignItems: 'baseline', gap: 8, borderTopWidth: 1.5, borderColor: UI.line, padding: 10 },
+  groupHintLabel: { fontSize: 12, fontWeight: '900', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.6 },
+  groupHintText: { fontSize: 16, fontWeight: '700', flexShrink: 1 },
+  groupBubbleCompact: { paddingVertical: 5, paddingHorizontal: 10 },
+  groupHintCompact: { paddingVertical: 6 },
+  groupHintTextCompact: { fontSize: 14 },
 });

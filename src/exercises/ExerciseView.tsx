@@ -13,7 +13,7 @@ import { COLORS, UI, FONT } from '../theme';
 import { BuildExercise } from './BuildExercise';
 import { ChoiceExercise, ChoiceLayout } from './ChoiceExercise';
 import { MatchExercise } from './MatchExercise';
-import { ChatExercise, CultureNote, OverhearExercise, SpotExercise } from './SceneExercises';
+import { ChatExercise, CultureNote, GroupReplyExercise, OverhearExercise, SpotExercise } from './SceneExercises';
 import { SpeakExercise } from './SpeakExercise';
 import { WriteExercise } from './WriteExercise';
 import { ListenPassageExercise, ReadPassageExercise, RetellExercise, StudyExercise } from './PassageExercises';
@@ -303,6 +303,19 @@ export function ExerciseView(props: Props) {
 
     case K.Culture:
       return <CultureNote card={ex.card} locale={locale} onAdvance={props.onAdvance} />;
+
+    case K.GroupReply:
+      return (
+        <GroupReplyExercise
+          locale={locale}
+          graded={props.graded}
+          onGraded={props.onGraded}
+          group={ex.group}
+          messages={ex.messages}
+          reply={ex.reply}
+          distractors={ex.distractors}
+        />
+      );
   }
 }
 
