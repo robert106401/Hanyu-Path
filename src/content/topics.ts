@@ -34,7 +34,19 @@ export const TOPICS: readonly Topic[] = [
   {
     id: TopicId.Go,
     name: { en: 'Travel', id: 'Perjalanan' },
-    hskUnits: ['hsk1-u6', 'hsk2-u3', 'hsk2-u10', 'hsk3-u11', 'hsk3-u16', 'hsk4-u11', 'hsk4-u12', 'hsk4-u13'],
+    hskUnits: [
+      'hsk1-u6',
+      'hsk2-u3',
+      'hsk2-u10',
+      'hsk3-u11',
+      'hsk3-u16',
+      'hsk4-u11',
+      'hsk4-u12',
+      'hsk4-u13',
+      'hsk5-u21',
+      'hsk6-u22',
+      'hsk5-u32',
+    ],
   },
   {
     id: TopicId.Home,
@@ -55,6 +67,7 @@ export const TOPICS: readonly Topic[] = [
     id: TopicId.People,
     name: { en: 'People', id: 'Orang' },
     hskUnits: [
+      'hsk6-u16',
       'hsk1-u1',
       'hsk1-u2',
       'hsk1-u4',
@@ -69,6 +82,8 @@ export const TOPICS: readonly Topic[] = [
       'hsk4-u22',
       'hsk4-u37',
       'hsk4-u39',
+      'hsk5-u12',
+      'hsk5-u39',
     ],
   },
   {
@@ -88,6 +103,16 @@ export const TOPICS: readonly Topic[] = [
       'hsk4-u23',
       'hsk4-u24',
       'hsk4-u40',
+      'hsk5-u13',
+      'hsk5-u14',
+      'hsk5-u15',
+      'hsk5-u40',
+      'hsk6-u1',
+      'hsk6-u2',
+      'hsk6-u3',
+      'hsk6-u4',
+      'hsk6-u44',
+      'hsk6-u45',
     ],
   },
   {
@@ -107,17 +132,66 @@ export const TOPICS: readonly Topic[] = [
       'hsk4-u36',
       'hsk4-u38',
       'hsk5-u1',
+      'hsk5-u16',
+      'hsk5-u17',
+      'hsk5-u18',
+      'hsk5-u19',
+      'hsk5-u20',
+      'hsk6-u12',
+      'hsk6-u13',
+      'hsk6-u14',
+      'hsk6-u15',
+      'hsk5-u38',
     ],
   },
   {
     id: TopicId.Time,
     name: { en: 'Time & weather', id: 'Waktu & cuaca' },
-    hskUnits: ['hsk1-u3', 'hsk1-u8', 'hsk1-u9', 'hsk2-u11', 'hsk3-u10', 'hsk4-u14', 'hsk4-u15'],
+    hskUnits: [
+      'hsk1-u3',
+      'hsk1-u8',
+      'hsk1-u9',
+      'hsk2-u11',
+      'hsk3-u10',
+      'hsk4-u14',
+      'hsk4-u15',
+      'hsk6-u17',
+      'hsk6-u18',
+      'hsk6-u19',
+      'hsk6-u20',
+      'hsk6-u21',
+    ],
   },
   {
     id: TopicId.Culture,
     name: { en: 'Culture & fun', id: 'Budaya & hiburan' },
-    hskUnits: ['hsk1-u13', 'hsk2-u12', 'hsk3-u13', 'hsk3-u18', 'hsk3-u21', 'hsk4-u4', 'hsk4-u16', 'hsk4-u17', 'hsk4-u25', 'hsk4-u26'],
+    hskUnits: [
+      'hsk1-u13',
+      'hsk2-u12',
+      'hsk3-u13',
+      'hsk3-u18',
+      'hsk3-u21',
+      'hsk4-u4',
+      'hsk4-u16',
+      'hsk4-u17',
+      'hsk4-u25',
+      'hsk4-u26',
+      'hsk5-u33',
+      'hsk5-u34',
+      'hsk5-u35',
+      'hsk5-u36',
+      'hsk5-u37',
+      'hsk6-u34',
+      'hsk6-u35',
+      'hsk6-u36',
+      'hsk6-u37',
+      'hsk6-u38',
+      'hsk6-u39',
+      'hsk6-u40',
+      'hsk6-u41',
+      'hsk6-u42',
+      'hsk6-u43',
+    ],
   },
 ];
 
@@ -144,11 +218,15 @@ export function topicUnits(topic: TopicId): readonly TopicUnit[] {
   const hsk = COURSE.filter((u) => ids.has(u.id)).map((unit) => ({ unit, line: LineId.Hsk }));
   const lines = LINES.flatMap((line) =>
     line.sections.flatMap((s) => {
-      const home = line.id === LineId.Work ? TopicId.Work : line.id === LineId.Study ? TopicId.Study : LIFE_SECTION_TOPIC[s.id];
+      const home =
+        line.id === LineId.Work ? TopicId.Work : line.id === LineId.Study ? TopicId.Study : LIFE_SECTION_TOPIC[s.id];
       return home === topic ? s.stops.flatMap((st) => (st.unit ? [{ unit: st.unit, line: line.id }] : [])) : [];
     }),
   );
-  return [...hsk, ...lines].map((t, i) => ({ t, i })).sort((a, b) => a.t.unit.level - b.t.unit.level || a.i - b.i).map(({ t }) => t);
+  return [...hsk, ...lines]
+    .map((t, i) => ({ t, i }))
+    .sort((a, b) => a.t.unit.level - b.t.unit.level || a.i - b.i)
+    .map(({ t }) => t);
 }
 
 /** untopicedUnits lists HSK units filed under no topic, or under more than one; the content check wants none. */

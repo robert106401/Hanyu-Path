@@ -1,7 +1,36 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U29_TEXT is the short text of the unit's reading & writing lesson. */
+const U29_TEXT: Passage = {
+  title: { en: 'My first day', id: 'Hari pertamaku' },
+  lines: [
+    { sentence: say(['丽娜', '通过', '了', '面试', '，', '开始', '在', '海天', '公司', '打工', '。'], 'Rina passed the interview and started working part-time at Haitian.', 'Rina lulus wawancara dan mulai bekerja paruh waktu di Haitian.') },
+    { sentence: say(['海天', '公司', '是', '一', '家', '中国', '公司', '，', '专门', '卖', '东西', '给', '印度尼西亚', '的', '顾客', '。'], 'Haitian is a Chinese company that sells specially to customers in Indonesia.', 'Haitian adalah perusahaan Tiongkok yang khusus menjual barang kepada pelanggan di Indonesia.') },
+    { sentence: say(['第', '一', '天', '上午', '，', '经理', '先', '带', '她', '参观', '了', '办公室', '和', '工厂', '。'], 'On the first morning the manager showed her round the office and the factory.', 'Pagi hari pertama, manajer mengajaknya berkeliling kantor dan pabrik.') },
+    { sentence: say(['工厂', '在', '公司', '后面', '的', '一', '座', '楼', '里', '，', '有', '一', '百', '多', '个', '工人', '。'], 'The factory is in a building behind the offices and has over a hundred workers.', 'Pabriknya ada di gedung di belakang kantor, dengan lebih dari seratus pekerja.') },
+    { sentence: say(['接着', '，', '经理', '给', '她', '介绍', '了', '自己', '的', '组', '，', '组', '里', '有', '五', '个', '人', '，', '每', '个', '人', '负责', '一', '部分', '工作', '。'], 'Next the manager introduced her team: five people, each in charge of part of the work.', 'Lalu manajer memperkenalkan timnya: lima orang, masing-masing bertanggung jawab atas sebagian pekerjaan.') },
+    { sentence: say(['丽娜', '的', '任务', '是', '翻译', '印度尼西亚', '顾客', '发', '来', '的', '邮件', '。'], 'Rina\'s task is to translate emails from Indonesian customers.', 'Tugas Rina menerjemahkan surel dari pelanggan Indonesia.') },
+    { sentence: say(['经理', '提醒', '她', '，', '公司', '的', '事情', '都', '要', '按照', '规定', '办', '，', '上班', '不', '能', '迟到', '。'], 'The manager reminded her that everything at the company follows the rules and she must not be late.', 'Manajer mengingatkannya bahwa semua urusan di perusahaan harus sesuai aturan dan tidak boleh terlambat.') },
+    { sentence: say(['作为', '一', '个', '新', '人', '，', '丽娜', '开始', '的', '时候', '什么', '都', '不', '熟悉', '。'], 'As a newcomer, Rina was unfamiliar with everything at first.', 'Sebagai orang baru, awalnya Rina tidak terbiasa dengan apa pun.') },
+    { sentence: say(['可是', '周围', '的', '同事', '都', '很', '热情', '，', '有', '问题', '就', '帮', '她', '。'], 'But her colleagues around her were warm and helped whenever she had a question.', 'Tapi rekan-rekan di sekitarnya ramah dan membantu setiap kali dia punya pertanyaan.') },
+    { sentence: say(['一', '个', '星期', '之后', '，', '她', '已经', '慢', '慢', '适应', '了', '公司', '的', '工作', '。'], 'A week later she had gradually got used to the work.', 'Seminggu kemudian dia sudah perlahan terbiasa dengan pekerjaan di kantor.') },
+  ],
+};
+
+/** U29_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U29_TALK: Passage = {
+  title: { en: 'Who is in charge?', id: 'Siapa penanggung jawabnya?' },
+  lines: [
+    { speaker: Character.Rina, sentence: say(['经理', '，', '这些', '邮件', '翻译', '好', '了', '以后', '，', '我', '要', '发', '给', '谁', '？'], 'Manager, when these emails are translated, who do I send them to?', 'Pak, setelah surel-surel ini diterjemahkan, aku kirim ke siapa?') },
+    { speaker: Character.Manager, sentence: say(['发', '给', '小', '张', '，', '他', '是', '这个', '任务', '的', '负责人', '。'], 'Send them to Xiao Zhang; he\'s in charge of this task.', 'Kirim ke Xiao Zhang, dia penanggung jawab tugas ini.') },
+    { speaker: Character.Rina, sentence: say(['好', '的', '。', '要是', '有', '不', '懂', '的', '地方', '，', '我', '可以', '问', '谁', '？'], 'OK. If there\'s something I don\'t understand, whom can I ask?', 'Baik. Kalau ada yang tidak kumengerti, aku bisa tanya siapa?') },
+    { speaker: Character.Manager, sentence: say(['你', '可以', '问', '周围', '的', '同事', '，', '大家', '都', '很', '愿意', '帮忙', '。'], 'Ask the colleagues around you; everyone is happy to help.', 'Tanya rekan-rekan di sekitarmu, semua senang membantu.') },
+    { speaker: Character.Rina, sentence: say(['谢谢', '您', '，', '我', '会', '好', '好', '熟悉', '工作', '的', '。'], 'Thank you. I\'ll get familiar with the work properly.', 'Terima kasih, aku akan berusaha terbiasa dengan pekerjaan ini.') },
+    { speaker: Character.Manager, sentence: say(['不用', '着急', '，', '按', '你', '自己', '的', '速度', '来', '就', '好', '。'], 'No hurry. Just go at your own pace.', 'Tidak usah buru-buru, ikuti kecepatanmu sendiri saja.') },
+  ],
+};
 /**
  * HSK4_UNIT29 opens Rina's part-time job at Haitian (海天), a Chinese company
  * that does trade with Indonesia: the manager shows her round the office and
@@ -576,6 +605,45 @@ export const HSK4_UNIT29: Unit = {
         },
         { kind: K.Write, word: '之前', char: '之' },
         { kind: K.Match, words: ['熟悉', '适应', '之前', '之间', '之中'] },
+      ],
+    },
+    {
+      id: 'hsk4-u29-text',
+      title: { en: 'Reading & writing: first day at Haitian', id: 'Membaca & menulis: hari pertama di Haitian' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U29_TEXT },
+        { kind: K.ReadPassage, passage: U29_TEXT, question: { prompt: say(['经理', '第', '一', '天', '上午', '带', '丽娜', '做', '了', '什么', '？'], 'What did the manager do with Rina on the first morning?', 'Apa yang dilakukan manajer bersama Rina pada pagi pertama?'), options: [say(['参观', '办公室', '和', '工厂'], 'Showed her round the office and factory', 'Berkeliling kantor dan pabrik'),
+          say(['去', '银行', '办事'], 'Went to the bank', 'Ke bank'),
+          say(['见', '印度尼西亚', '的', '顾客'], 'Met Indonesian customers', 'Bertemu pelanggan Indonesia'),
+          say(['开会', '讨论', '任务'], 'Held a meeting', 'Rapat')], answer: 0 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U29_TEXT, question: { prompt: say(['丽娜', '的', '任务', '是', '什么', '？'], 'What is Rina\'s task?', 'Apa tugas Rina?'), options: [say(['管理', '工人'], 'Managing workers', 'Mengelola pekerja'),
+          say(['在', '工厂', '工作'], 'Working in the factory', 'Bekerja di pabrik'),
+          say(['翻译', '顾客', '发', '来', '的', '邮件'], 'Translating customers\' emails', 'Menerjemahkan surel pelanggan'),
+          say(['给', '经理', '开车'], 'Driving for the manager', 'Menyopir untuk manajer')], answer: 2 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U29_TEXT, question: { prompt: say(['经理', '提醒', '丽娜', '什么', '？'], 'What did the manager remind Rina of?', 'Apa yang diingatkan manajer kepada Rina?'), options: [say(['多', '跟', '同事', '聊', '天'], 'To chat more with colleagues', 'Lebih banyak mengobrol dengan rekan'),
+          say(['按照', '规定', '办事', '，', '不', '能', '迟到'], 'Follow the rules and don\'t be late', 'Ikuti aturan dan jangan terlambat'),
+          say(['每', '天', '加', '班'], 'To work late every day', 'Lembur setiap hari'),
+          say(['不要', '问', '问题'], 'Not to ask questions', 'Jangan bertanya')], answer: 1 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U29_TALK, question: { prompt: say(['翻译', '好', '的', '邮件', '要', '发', '给', '谁', '？'], 'Who should the translated emails go to?', 'Surel yang sudah diterjemahkan dikirim ke siapa?'), options: [say(['经理'], 'The manager', 'Manajer'),
+          say(['顾客'], 'The customer', 'Pelanggan'),
+          say(['小', '张'], 'Xiao Zhang', 'Xiao Zhang'),
+          say(['工人'], 'The workers', 'Para pekerja')], answer: 2 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U29_TALK, question: { prompt: say(['经理', '对', '丽娜', '说', '了', '什么', '？'], 'What did the manager tell Rina?', 'Apa kata manajer kepada Rina?'), options: [say(['不用', '着急', '，', '按', '自己', '的', '速度', '来'], 'No hurry, go at her own pace', 'Tidak usah buru-buru, ikuti kecepatan sendiri'),
+          say(['明天', '要', '翻译', '完'], 'Finish translating by tomorrow', 'Harus selesai besok'),
+          say(['不要', '问', '同事'], 'Don\'t ask colleagues', 'Jangan tanya rekan'),
+          say(['要', '多', '加', '班'], 'Work more overtime', 'Harus sering lembur')], answer: 0 }, part: { index: 2, of: 2 } },
+        { kind: K.Insert, lines: [say(['丽娜', '开始', '在', '海天', '公司', '打工', '。'], 'Rina started working part-time at Haitian.', 'Rina mulai bekerja paruh waktu di Haitian.'),
+          say(['经理', '先', '带', '她', '参观', '了', '办公室', '和', '工厂', '。'], 'First the manager showed her round the office and factory.', 'Pertama manajer mengajaknya berkeliling kantor dan pabrik.'),
+          say(['接着', '，', '经理', '给', '她', '介绍', '了', '自己', '的', '组', '。'], 'Next he introduced his team.', 'Lalu dia memperkenalkan timnya.'),
+          say(['丽娜', '的', '任务', '是', '翻译', '顾客', '发', '来', '的', '邮件', '。'], 'Rina\'s task is translating customers\' emails.', 'Tugas Rina menerjemahkan surel pelanggan.'),
+          say(['一', '个', '星期', '之后', '，', '她', '慢', '慢', '适应', '了', '公司', '的', '工作', '。'], 'A week later she had gradually got used to the work.', 'Seminggu kemudian dia perlahan terbiasa dengan pekerjaannya.')], removed: [1, 3], extra: [say(['雅加达', '的', '天气', '很', '热', '。'], 'Jakarta\'s weather is hot.', 'Cuaca Jakarta panas.')] },
+        { kind: K.Compose, word: '作为', model: say(['作为', '学生', '，', '我们', '应该', '按时', '完成', '作业', '。'], 'As students, we should finish our homework on time.', 'Sebagai siswa, kita harus menyelesaikan PR tepat waktu.'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Write about your first day at a new school, job or place: what did you see, who helped you, and how did you get used to it? Write at least 80 characters.', id: 'Tulis tentang hari pertamamu di sekolah, tempat kerja, atau tempat baru: apa yang kamu lihat, siapa yang membantumu, dan bagaimana kamu menyesuaikan diri? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['熟悉', '适应', '作为'], checklist: [{ en: 'I said where it was and what I saw.', id: 'Aku menyebutkan tempatnya dan apa yang kulihat.' }, { en: 'I said who helped me.', id: 'Aku menyebutkan siapa yang membantuku.' }, { en: 'I said how long it took to get used to it (……之后).', id: 'Aku menyebutkan berapa lama sampai terbiasa (……之后).' }], model: [say(['两', '年', '前', '，', '我', '第', '一', '次', '来', '到', '北京', '的', '大学', '。'], 'Two years ago I came to a university in Beijing for the first time.', 'Dua tahun lalu aku pertama kali datang ke universitas di Beijing.'),
+          say(['作为', '一', '个', '外国', '学生', '，', '我', '什么', '都', '不', '熟悉', '，', '也', '不', '知道', '去', '哪儿', '买', '东西', '。'], 'As a foreign student I was unfamiliar with everything and didn\'t even know where to shop.', 'Sebagai mahasiswa asing aku tidak terbiasa dengan apa pun, bahkan tidak tahu harus belanja di mana.'),
+          say(['第', '一', '天', '，', '一', '个', '中国', '同学', '带', '我', '参观', '了', '学校', '。'], 'On the first day a Chinese classmate showed me round the school.', 'Hari pertama, seorang teman Tiongkok mengajakku berkeliling kampus.'),
+          say(['他', '还', '提醒', '我', '，', '上课', '不', '能', '迟到', '。'], 'He also reminded me not to be late for class.', 'Dia juga mengingatkanku agar tidak terlambat masuk kelas.'),
+          say(['一', '个', '月', '之后', '，', '我', '已经', '适应', '了', '这里', '的', '生活', '，', '也', '有', '了', '很', '多', '朋友', '。'], 'A month later I had got used to life here and made many friends.', 'Sebulan kemudian aku sudah terbiasa dengan kehidupan di sini dan punya banyak teman.')] },
       ],
     },
     {
