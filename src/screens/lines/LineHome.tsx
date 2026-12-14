@@ -9,6 +9,7 @@ import { COURSE } from '../../content/course';
 import { LIFE, LineId, LINES, lineOf, STUDY, WORK, type Line, type LineSection, type LineStop } from '../../content/lines';
 import type { Gloss, HskLevel, Lesson, Locale, Unit } from '../../content/types';
 import { COLORS, FONT, UI } from '../../theme';
+import { PartnerCard } from './PartnerCard';
 
 /** LINE_COPY holds the wording of the line chip, the line map and the branch-line homes. */
 const LINE_COPY = {
@@ -648,6 +649,7 @@ export function CampusMap(props: LineHomeProps) {
         {LINE_COPY.story[locale]} · {section.name[locale]}
       </Text>
       <Stops section={section} {...props} />
+      <PartnerCard line={line} completed={completed} locale={locale} />
     </ScrollView>
   );
 }
