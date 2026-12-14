@@ -1,6 +1,37 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U17_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U17_TEXT: Passage = {
+  title: { en: 'The fifteenth night', id: 'Malam tanggal lima belas' },
+  lines: [
+    { sentence: say(['八', '月', '十', '五', '那', '天', '，', '李明', '邀请', '我', '去', '他', '的', '老家', '过节', '。'], 'On the fifteenth day of the eighth month, Li Ming invited me to his family home for the festival.', 'Pada tanggal lima belas bulan delapan, Li Ming mengundangku ke kampung halamannya untuk merayakan hari raya.') },
+    { sentence: say(['他', '的', '老家', '在', '北京', '附近', '的', '一', '个', '小', '城市', '，', '坐', '车', '两', '个', '多', '小时', '就', '到', '了', '。'], 'His family home is in a small town near Beijing, just over two hours away by car.', 'Kampungnya di kota kecil dekat Beijing, sekitar dua jam lebih naik kendaraan.') },
+    { sentence: say(['我们', '敲', '门', '的', '时候', '，', '李明', '的', '奶奶', '马上', '就', '开', '了', '门', '。'], 'When we knocked, Li Ming\'s grandma opened the door at once.', 'Saat kami mengetuk pintu, nenek Li Ming langsung membukanya.') },
+    { sentence: say(['那', '天', '来', '了', '很', '多', '亲戚', '，', '家', '里', '有', '老', '有', '小', '，', '非常', '热闹', '。'], 'Lots of relatives came that day, old and young, and the house was very lively.', 'Hari itu banyak kerabat datang, tua dan muda, rumah sangat ramai.') },
+    { sentence: say(['晚上', '，', '大家', '坐', '在', '院子', '里', '，', '一边', '吃', '月饼', '，', '一边', '看', '月亮', '。'], 'In the evening everyone sat in the yard, eating mooncakes and watching the moon.', 'Malam harinya semua duduk di halaman, makan kue bulan sambil melihat bulan.') },
+    { sentence: say(['那', '天', '的', '月亮', '又', '大', '又', '亮', '，', '好像', '就', '挂', '在', '树', '上', '。'], 'The moon that night was big and bright, as if hanging in the tree.', 'Bulan malam itu besar dan terang, seolah tergantung di pohon.') },
+    { sentence: say(['奶奶', '让', '孙子', '孙女', '们', '猜', '月饼', '里', '有', '什么', '，', '猜', '对', '的', '人', '可以', '得到', '一', '个', '小', '礼物', '。'], 'Grandma had the grandchildren guess what was inside the mooncakes; whoever guessed right got a little present.', 'Nenek menyuruh para cucu menebak isi kue bulan; yang benar dapat hadiah kecil.') },
+    { sentence: say(['我', '猜', '对', '了', '两', '次', '，', '大家', '都', '说', '我', '真', '棒', '。'], 'I guessed right twice, and everyone said I was brilliant.', 'Aku menebak benar dua kali, semua bilang aku hebat.') },
+    { sentence: say(['这', '让', '我', '想', '起', '了', '家乡', '，', '在', '印度尼西亚', '，', '节日', '的', '时候', '家人', '也', '会', '聚', '在', '一起', '庆祝', '。'], 'It reminded me of home: in Indonesia, families also get together to celebrate at festivals.', 'Ini mengingatkanku pada kampung halaman; di Indonesia keluarga juga berkumpul merayakan hari raya.') },
+    { sentence: say(['虽然', '离', '家', '很', '远', '，', '可是', '那', '天', '晚上', '我', '一点儿', '也', '不', '想', '家', '。'], 'Although I\'m far from home, that night I wasn\'t homesick at all.', 'Meskipun jauh dari rumah, malam itu aku sama sekali tidak rindu rumah.') },
+  ],
+};
+
+/** HSK4_U17_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U17_TALK: Passage = {
+  title: { en: 'Holidays at home', id: 'Hari libur di kampung' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '你们', '印度尼西亚', '有', '什么', '节假日', '？'], 'Rina, what holidays do you have in Indonesia?', 'Rina, di Indonesia ada hari libur apa saja?') },
+    { speaker: Character.Rina, sentence: say(['很', '多', '！', '我们', '是', '一', '个', '有', '很', '多', '民族', '的', '国家', '，', '节日', '也', '特别', '多', '。'], 'Lots! We\'re a country with many ethnic groups, so there are lots of festivals.', 'Banyak! Negara kami punya banyak suku, jadi hari rayanya juga banyak.') },
+    { speaker: Character.Li, sentence: say(['你', '最', '喜欢', '哪个', '节日', '？'], 'Which festival do you like best?', 'Hari raya mana yang paling kamu suka?') },
+    { speaker: Character.Rina, sentence: say(['我', '最', '喜欢', '一', '年', '里', '最', '大', '的', '那个', '节日', '，', '那', '时候', '大家', '不', '是', '去', '亲戚', '家', '，', '就', '是', '请', '亲戚', '来', '家', '里', '吃', '饭', '。'], 'I like the biggest festival of the year best. Then everyone either visits relatives or has relatives over for a meal.', 'Aku paling suka hari raya terbesar dalam setahun. Saat itu semua orang kalau tidak berkunjung ke kerabat, ya mengundang kerabat makan di rumah.') },
+    { speaker: Character.Li, sentence: say(['听', '起来', '跟', '中国', '的', '新年', '很', '像', '。'], 'That sounds a lot like Chinese New Year.', 'Kedengarannya mirip Tahun Baru Imlek.') },
+    { speaker: Character.Rina, sentence: say(['是', '啊', '，', '孩子', '们', '还', '能', '收到', '红包', '呢', '！'], 'Yes, and children get money envelopes too!', 'Iya, anak-anak juga dapat angpao!') },
+    { speaker: Character.Li, sentence: say(['中国', '也', '是', '，', '年底', '的', '时候', '，', '孩子', '们', '最', '高兴', '了', '。'], 'Same in China. At the end of the year, kids are happiest.', 'Di Tiongkok juga, akhir tahun anak-anak paling senang.') },
+  ],
+};
 
 /**
  * HSK4_UNIT17 is Mid-Autumn in Rina's second year in Beijing: lanterns and
@@ -408,6 +439,129 @@ export const HSK4_UNIT17: Unit = {
         },
         { kind: K.Write, word: '年底', char: '底' },
         { kind: K.Match, words: ['月份', '末', '年底', '红包', '到来'] },
+      ],
+    },
+    {
+      id: 'hsk4-u17-text',
+      title: { en: 'Reading & writing: a family festival', id: 'Membaca & menulis: perayaan keluarga' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U17_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U17_TEXT,
+          question: {
+            prompt: say(['李明', '的', '老家', '在', '哪儿', '？'], 'Where is Li Ming\'s family home?', 'Di mana kampung halaman Li Ming?'),
+            options: [
+              say(['在', '北京'], 'In Beijing', 'Di Beijing'),
+              say(['在', '北京', '附近', '的', '小', '城市'], 'In a small town near Beijing', 'Di kota kecil dekat Beijing'),
+              say(['在', '云南'], 'In Yunnan', 'Di Yunnan'),
+              say(['在', '雅加达'], 'In Jakarta', 'Di Jakarta'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U17_TEXT,
+          question: {
+            prompt: say(['晚上', '大家', '在', '院子', '里', '做', '什么', '？'], 'What did everyone do in the yard in the evening?', 'Apa yang dilakukan semua di halaman malam itu?'),
+            options: [
+              say(['吃', '月饼', '，', '看', '月亮'], 'Ate mooncakes and watched the moon', 'Makan kue bulan dan melihat bulan'),
+              say(['唱', '歌', '跳舞'], 'Sang and danced', 'Bernyanyi dan menari'),
+              say(['给', '奶奶', '送', '礼物'], 'Gave Grandma presents', 'Memberi hadiah kepada nenek'),
+              say(['打扫', '院子'], 'Cleaned the yard', 'Membersihkan halaman'),
+            ],
+            answer: 0,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U17_TEXT,
+          question: {
+            prompt: say(['那', '天', '晚上', '丽娜', '觉得', '怎么样', '？'], 'How did Rina feel that night?', 'Bagaimana perasaan Rina malam itu?'),
+            options: [
+              say(['很', '想', '家'], 'Homesick', 'Rindu rumah'),
+              say(['很', '累', '，', '想', '睡觉'], 'Tired and sleepy', 'Lelah dan mengantuk'),
+              say(['一点儿', '也', '不', '想', '家'], 'Not homesick at all', 'Sama sekali tidak rindu rumah'),
+              say(['有点儿', '生气'], 'A bit annoyed', 'Agak kesal'),
+            ],
+            answer: 2,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U17_TALK,
+          question: {
+            prompt: say(['丽娜', '最', '喜欢', '哪个', '节日', '？'], 'Which festival does Rina like best?', 'Hari raya mana yang paling disukai Rina?'),
+            options: [
+              say(['中国', '的', '新年'], 'Chinese New Year', 'Tahun Baru Imlek'),
+              say(['一', '年', '里', '最', '大', '的', '节日'], 'The biggest festival of the year', 'Hari raya terbesar dalam setahun'),
+              say(['她', '的', '生日'], 'Her birthday', 'Ulang tahunnya'),
+              say(['八', '月', '十', '五'], 'The fifteenth of the eighth month', 'Tanggal lima belas bulan delapan'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U17_TALK,
+          question: {
+            prompt: say(['那个', '节日', '的', '时候', '孩子', '们', '能', '收到', '什么', '？'], 'What do children get at that festival?', 'Apa yang didapat anak-anak saat hari raya itu?'),
+            options: [
+              say(['月饼'], 'Mooncakes', 'Kue bulan'),
+              say(['新', '衣服'], 'New clothes', 'Baju baru'),
+              say(['红包'], 'Money envelopes', 'Angpao'),
+              say(['书'], 'Books', 'Buku'),
+            ],
+            answer: 2,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Insert,
+          lines: [
+            say(['李明', '邀请', '丽娜', '去', '他', '的', '老家', '过节', '。'], 'Li Ming invited Rina to his family home for the festival.', 'Li Ming mengundang Rina ke kampungnya untuk merayakan hari raya.'),
+            say(['他们', '敲', '门', '的', '时候', '，', '奶奶', '马上', '就', '开', '了', '门', '。'], 'When they knocked, Grandma opened the door at once.', 'Saat mereka mengetuk, nenek langsung membuka pintu.'),
+            say(['那', '天', '来', '了', '很', '多', '亲戚', '，', '非常', '热闹', '。'], 'Lots of relatives came, and it was very lively.', 'Banyak kerabat datang, sangat ramai.'),
+            say(['晚上', '，', '大家', '一边', '吃', '月饼', '，', '一边', '看', '月亮', '。'], 'In the evening everyone ate mooncakes and watched the moon.', 'Malam harinya semua makan kue bulan sambil melihat bulan.'),
+            say(['奶奶', '让', '孩子', '们', '猜', '月饼', '里', '有', '什么', '。'], 'Grandma had the children guess what was in the mooncakes.', 'Nenek menyuruh anak-anak menebak isi kue bulan.'),
+          ],
+          removed: [2,4],
+          extra: [
+            say(['丽娜', '这个', '学期', '开始', '学', '钢琴', '了', '。'], 'Rina started piano lessons this term.', 'Rina mulai belajar piano semester ini.'),
+          ],
+        },
+        {
+          kind: K.Compose,
+          word: '庆祝',
+          model: say(['我们', '一起', '吃', '饭', '，', '庆祝', '她', '的', '生日', '。'], 'We had a meal together to celebrate her birthday.', 'Kami makan bersama merayakan ulang tahunnya.'),
+          minChars: 8,
+        },
+        {
+          kind: K.Essay,
+          prompt: { en: 'Describe a festival in your hometown: when it is, what people eat and do, and what you like about it. Write at least 80 characters.', id: 'Ceritakan hari raya di kampung halamanmu: kapan, apa yang dimakan dan dilakukan, dan apa yang kamu sukai. Tulis minimal 80 karakter.' },
+          minChars: 80,
+          targets: ['家乡', '庆祝', '亲戚'],
+          checklist: [
+            { en: 'I named the festival and said when it is.', id: 'Aku menyebutkan nama hari raya dan waktunya.' },
+            { en: 'I described what people eat or do.', id: 'Aku menggambarkan apa yang dimakan atau dilakukan orang.' },
+            { en: 'I said what I like most about it.', id: 'Aku menyebutkan apa yang paling kusukai.' },
+            { en: 'I used 有A有B or 不是……，就是…… at least once.', id: 'Aku memakai 有A有B atau 不是……，就是…… minimal sekali.' },
+          ],
+          model: [
+            say(['在', '我', '的', '家乡', '，', '最', '热闹', '的', '是', '一', '年', '里', '最', '大', '的', '那个', '节日', '。'], 'In my hometown, the liveliest time is the biggest festival of the year.', 'Di kampung halamanku, yang paling ramai adalah hari raya terbesar dalam setahun.'),
+            say(['节日', '的', '前', '几', '天', '，', '妈妈', '就', '开始', '准备', '很', '多', '好吃', '的', '东西', '。'], 'A few days before, Mum starts preparing lots of good food.', 'Beberapa hari sebelumnya, ibu mulai menyiapkan banyak makanan enak.'),
+            say(['那', '天', '早上', '，', '我们', '穿', '上', '新', '衣服', '，', '去', '看', '爷爷', '奶奶', '。'], 'That morning we put on new clothes and go to see our grandparents.', 'Pagi itu kami memakai baju baru dan mengunjungi kakek nenek.'),
+            say(['下午', '，', '我们', '不', '是', '去', '亲戚', '家', '，', '就', '是', '请', '亲戚', '来', '家', '里', '。'], 'In the afternoon we either visit relatives or have relatives over.', 'Sore harinya kami kalau tidak ke rumah kerabat, ya mengundang kerabat ke rumah.'),
+            say(['家', '里', '有', '说', '有', '笑', '，', '大家', '一起', '庆祝', '。'], 'The house is full of talk and laughter as everyone celebrates together.', 'Rumah penuh canda tawa, semua merayakan bersama.'),
+            say(['我', '最', '喜欢', '这个', '节日', '，', '因为', '它', '让', '一', '家人', '聚', '在', '一起', '。'], 'I like this festival best because it brings the family together.', 'Aku paling suka hari raya ini karena mempersatukan keluarga.'),
+          ],
+        },
       ],
     },
     {
