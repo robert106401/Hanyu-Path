@@ -454,7 +454,7 @@ export const HSK6_UNIT7: Unit = {
   lessons: [
     {
       id: 'hsk6-u7-l1',
-      title: { en: 'Planning a trip', id: 'Merencanakan perjalanan' },
+      title: { en: 'Getting away', id: 'Pergi berlibur' },
       teaches: ['出游', '观光', '旅程', '旅途', '路程', '全程', '周边', '郊外', '野外', '冒险', '预定', '查询', '趁'],
       exercises: [
         {
@@ -811,7 +811,7 @@ export const HSK6_UNIT7: Unit = {
     },
     {
       id: 'hsk6-u7-l3',
-      title: { en: 'On the road', id: 'Di perjalanan' },
+      title: { en: 'Behind the wheel', id: 'Di balik kemudi' },
       teaches: ['倒车', '拐', '拐弯', '穿过', '踩', '刹车', '招手', '回头', '晕车', '疲劳', '间隔', '凌晨', '抵达'],
       exercises: [
         {
