@@ -34,7 +34,7 @@ export const TOPICS: readonly Topic[] = [
   {
     id: TopicId.Go,
     name: { en: 'Travel', id: 'Perjalanan' },
-    hskUnits: ['hsk1-u6', 'hsk2-u3', 'hsk2-u10', 'hsk3-u11', 'hsk3-u16', 'hsk4-u11', 'hsk4-u12', 'hsk4-u13'],
+    hskUnits: ['hsk1-u6', 'hsk2-u3', 'hsk2-u10', 'hsk3-u11', 'hsk3-u16', 'hsk4-u11', 'hsk4-u12', 'hsk4-u13', 'hsk6-u22'],
   },
   {
     id: TopicId.Home,
@@ -55,6 +55,7 @@ export const TOPICS: readonly Topic[] = [
     id: TopicId.People,
     name: { en: 'People', id: 'Orang' },
     hskUnits: [
+      'hsk6-u16',
       'hsk1-u1',
       'hsk1-u2',
       'hsk1-u4',
@@ -107,12 +108,16 @@ export const TOPICS: readonly Topic[] = [
       'hsk4-u36',
       'hsk4-u38',
       'hsk5-u1',
+      'hsk6-u12',
+      'hsk6-u13',
+      'hsk6-u14',
+      'hsk6-u15',
     ],
   },
   {
     id: TopicId.Time,
     name: { en: 'Time & weather', id: 'Waktu & cuaca' },
-    hskUnits: ['hsk1-u3', 'hsk1-u8', 'hsk1-u9', 'hsk2-u11', 'hsk3-u10', 'hsk4-u14', 'hsk4-u15'],
+    hskUnits: ['hsk1-u3', 'hsk1-u8', 'hsk1-u9', 'hsk2-u11', 'hsk3-u10', 'hsk4-u14', 'hsk4-u15', 'hsk6-u17', 'hsk6-u18', 'hsk6-u19', 'hsk6-u20', 'hsk6-u21'],
   },
   {
     id: TopicId.Culture,

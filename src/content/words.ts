@@ -79,6 +79,17 @@ import { HSK4_U19_WORDS } from './vocab/hsk4-u19';
 import { HSK4_U18_WORDS } from './vocab/hsk4-u18';
 import { HSK4_U17_WORDS } from './vocab/hsk4-u17';
 import { HSK5_U1_WORDS } from './vocab/hsk5-u1';
+import { HSK6_U12_WORDS } from './vocab/hsk6-u12';
+import { HSK6_U13_WORDS } from './vocab/hsk6-u13';
+import { HSK6_U14_WORDS } from './vocab/hsk6-u14';
+import { HSK6_U15_WORDS } from './vocab/hsk6-u15';
+import { HSK6_U16_WORDS } from './vocab/hsk6-u16';
+import { HSK6_U17_WORDS } from './vocab/hsk6-u17';
+import { HSK6_U18_WORDS } from './vocab/hsk6-u18';
+import { HSK6_U19_WORDS } from './vocab/hsk6-u19';
+import { HSK6_U20_WORDS } from './vocab/hsk6-u20';
+import { HSK6_U21_WORDS } from './vocab/hsk6-u21';
+import { HSK6_U22_WORDS } from './vocab/hsk6-u22';
 
 /**
  * WORDS is the vocabulary used by the prototype, keyed by the word itself.
@@ -166,6 +177,17 @@ export const WORDS = {
   ...HSK4_U18_WORDS,
   ...HSK4_U17_WORDS,
   ...HSK5_U1_WORDS,
+  ...HSK6_U12_WORDS,
+  ...HSK6_U13_WORDS,
+  ...HSK6_U14_WORDS,
+  ...HSK6_U15_WORDS,
+  ...HSK6_U16_WORDS,
+  ...HSK6_U17_WORDS,
+  ...HSK6_U18_WORDS,
+  ...HSK6_U19_WORDS,
+  ...HSK6_U20_WORDS,
+  ...HSK6_U21_WORDS,
+  ...HSK6_U22_WORDS,
 } as const satisfies Record<string, WordEntry>;
 
 /** WordId is any key of the vocabulary list, checked at compile time. */

@@ -1,0 +1,47 @@
+import type { WordEntry } from '../types';
+
+/**
+ * HSK6_U22_WORDS are the level-6 words of HSK 6 unit 22 (big infrastructure projects).
+ * Levels follow the 2025 syllabus as listed in data/hsk-levels-2025.json.
+ */
+export const HSK6_U22_WORDS = {
+  拆除: { hanzi: '拆除', pinyin: 'chāichú', level: 6, gloss: { en: 'to demolish', id: 'membongkar' } },
+  场地: { hanzi: '场地', pinyin: 'chǎngdì', level: 6, gloss: { en: 'site; venue', id: 'lokasi; lapangan' } },
+  场馆: { hanzi: '场馆', pinyin: 'chǎngguǎn', level: 6, gloss: { en: 'venue; stadium', id: 'gedung olahraga; arena' } },
+  畅通: { hanzi: '畅通', pinyin: 'chàngtōng', level: 6, gloss: { en: 'unimpeded; flowing freely', id: 'lancar' } },
+  搭: { hanzi: '搭', pinyin: 'dā', level: 6, gloss: { en: 'to put up; to build', id: 'memasang; mendirikan' } },
+  打造: { hanzi: '打造', pinyin: 'dǎzào', level: 6, gloss: { en: 'to build; to create', id: 'membangun; menciptakan' } },
+  吊: { hanzi: '吊', pinyin: 'diào', level: 6, gloss: { en: 'to hang; to lift by crane', id: 'menggantung; mengangkat dengan derek' } },
+  对接: { hanzi: '对接', pinyin: 'duìjiē', level: 6, gloss: { en: 'to link up; to connect', id: 'menyambungkan' } },
+  繁忙: { hanzi: '繁忙', pinyin: 'fánmáng', level: 6, gloss: { en: 'busy', id: 'sibuk' } },
+  封闭: { hanzi: '封闭', pinyin: 'fēngbì', level: 6, gloss: { en: 'to close off', id: 'menutup' } },
+  改造: { hanzi: '改造', pinyin: 'gǎizào', level: 6, gloss: { en: 'to transform; to renovate', id: 'merombak; merenovasi' } },
+  工地: { hanzi: '工地', pinyin: 'gōngdì', level: 6, gloss: { en: 'construction site', id: 'lokasi proyek' } },
+  管道: { hanzi: '管道', pinyin: 'guǎndào', level: 6, gloss: { en: 'pipeline', id: 'pipa saluran' } },
+  规划: { hanzi: '规划', pinyin: 'guīhuà', level: 6, gloss: { en: 'plan; to plan', id: 'rencana; merencanakan' } },
+  轨道: { hanzi: '轨道', pinyin: 'guǐdào', level: 6, gloss: { en: 'track; rail', id: 'rel; lintasan' } },
+  航空: { hanzi: '航空', pinyin: 'hángkōng', level: 6, gloss: { en: 'aviation', id: 'penerbangan' } },
+  宏大: { hanzi: '宏大', pinyin: 'hóngdà', level: 6, gloss: { en: 'grand; vast', id: 'megah; besar' } },
+  建筑物: { hanzi: '建筑物', pinyin: 'jiànzhùwù', level: 6, gloss: { en: 'building', id: 'bangunan' } },
+  空地: { hanzi: '空地', pinyin: 'kòngdì', level: 6, gloss: { en: 'open space; vacant lot', id: 'lahan kosong' } },
+  路面: { hanzi: '路面', pinyin: 'lùmiàn', level: 6, gloss: { en: 'road surface', id: 'permukaan jalan' } },
+  落地: { hanzi: '落地', pinyin: 'luòdì', level: 6, gloss: { en: 'to land; to be put into practice', id: 'mendarat; terwujud' } },
+  木材: { hanzi: '木材', pinyin: 'mùcái', level: 6, gloss: { en: 'timber', id: 'kayu' } },
+  庞大: { hanzi: '庞大', pinyin: 'pángdà', level: 6, gloss: { en: 'huge', id: 'sangat besar' } },
+  配备: { hanzi: '配备', pinyin: 'pèibèi', level: 6, gloss: { en: 'to equip with', id: 'melengkapi dengan' } },
+  配套: { hanzi: '配套', pinyin: 'pèitào', level: 6, gloss: { en: 'supporting; to form a complete set', id: 'pelengkap; melengkapi' } },
+  桥梁: { hanzi: '桥梁', pinyin: 'qiáoliáng', level: 6, gloss: { en: 'bridge', id: 'jembatan' } },
+  时速: { hanzi: '时速', pinyin: 'shísù', level: 6, gloss: { en: 'speed per hour', id: 'kecepatan per jam' } },
+  水库: { hanzi: '水库', pinyin: 'shuǐkù', level: 6, gloss: { en: 'reservoir', id: 'waduk' } },
+  水泥: { hanzi: '水泥', pinyin: 'shuǐní', level: 6, gloss: { en: 'cement', id: 'semen' } },
+  通道: { hanzi: '通道', pinyin: 'tōngdào', level: 6, gloss: { en: 'passage; corridor', id: 'lorong; jalur' } },
+  线: { hanzi: '线', pinyin: 'xiàn', level: 6, gloss: { en: 'line (route)', id: 'jalur; trayek' } },
+  相连: { hanzi: '相连', pinyin: 'xiānglián', level: 6, gloss: { en: 'to be connected', id: 'terhubung' } },
+  一流: { hanzi: '一流', pinyin: 'yīliú', level: 6, gloss: { en: 'first-class', id: 'kelas satu' } },
+  运行: { hanzi: '运行', pinyin: 'yùnxíng', level: 6, gloss: { en: 'to run; to operate', id: 'beroperasi' } },
+  崭新: { hanzi: '崭新', pinyin: 'zhǎnxīn', level: 6, gloss: { en: 'brand-new', id: 'baru gres' } },
+  照明: { hanzi: '照明', pinyin: 'zhàomíng', level: 6, gloss: { en: 'lighting', id: 'penerangan' } },
+  支撑: { hanzi: '支撑', pinyin: 'zhīchēng', level: 6, gloss: { en: 'to support; to prop up', id: 'menopang' } },
+  中断: { hanzi: '中断', pinyin: 'zhōngduàn', level: 6, gloss: { en: 'to interrupt; to break off', id: 'terputus' } },
+  自来水: { hanzi: '自来水', pinyin: 'zìláishuǐ', level: 6, gloss: { en: 'tap water', id: 'air ledeng' } },
+} as const satisfies Record<string, WordEntry>;
