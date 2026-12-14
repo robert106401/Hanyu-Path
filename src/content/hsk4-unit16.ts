@@ -1,6 +1,37 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Passage, type Sentence, type Token, type Unit } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
+
+/** HSK4_U16_TEXT is the unit's reading text for the listen-read-write lesson. */
+const HSK4_U16_TEXT: Passage = {
+  title: { en: 'My first Peking opera', id: 'Opera Peking pertamaku' },
+  lines: [
+    { sentence: say(['从', '云南', '回', '到', '北京', '以后', '，', '王', '老师', '请', '我们', '去', '剧院', '看', '京剧', '。'], 'After we got back to Beijing from Yunnan, Teacher Wang took us to the theatre to see Peking opera.', 'Setelah kembali dari Yunnan ke Beijing, Guru Wang mengajak kami ke teater menonton opera Peking.') },
+    { sentence: say(['以前', '我', '只_zhi', '在', '电视', '上', '看', '过_guo', '，', '这', '是', '我', '第', '一', '次', '在', '剧院', '观看', '京剧', '演出', '。'], 'I\'d only seen it on TV before; this was my first time watching a live performance in a theatre.', 'Dulu aku hanya pernah melihatnya di TV; ini pertama kalinya aku menonton pertunjukan opera Peking di teater.') },
+    { sentence: say(['我们', '的', '座位', '在', '第', '三', '排', '，', '离', '演员', '很', '近', '。'], 'Our seats were in the third row, very close to the actors.', 'Kursi kami di baris ketiga, sangat dekat dengan para pemain.') },
+    { sentence: say(['演员', '的', '衣服', '非常', '漂亮', '，', '颜色', '非常', '多', '，', '好看', '极', '了', '。'], 'The actors\' costumes were beautiful, in so many colours, absolutely gorgeous.', 'Kostum para pemain sangat indah, warnanya banyak sekali, cantik sekali.') },
+    { sentence: say(['虽然', '我', '听', '不', '太', '懂', '他们', '唱', '的', '是', '什么', '，', '可是', '我', '觉得', '很', '精彩', '。'], 'Although I couldn\'t really understand what they were singing, I thought it was wonderful.', 'Meskipun aku kurang mengerti apa yang mereka nyanyikan, aku merasa pertunjukannya luar biasa.') },
+    { sentence: say(['王', '老师', '说', '，', '唱', '京剧', '要', '从小', '练习', '，', '这', '是', '真', '功夫', '。'], 'Teacher Wang said you have to practise Peking opera from childhood; it\'s real skill.', 'Guru Wang bilang menyanyi opera Peking harus berlatih sejak kecil; itu keterampilan sejati.') },
+    { sentence: say(['演出', '结束', '的', '时候', '，', '观众', '都', '站_stand', '起来', '了', '，', '我', '也', '非常', '激动', '。'], 'When the show ended, the audience all stood up, and I was very moved too.', 'Saat pertunjukan selesai, semua penonton berdiri, aku juga sangat terharu.') },
+    { sentence: say(['回', '家', '的', '路上', '，', '我', '一直', '在', '想', '，', '这么', '美', '的', '艺术', '，', '谁', '会', '不', '喜欢', '呢', '？'], 'On the way home I kept thinking: who wouldn\'t love such beautiful art?', 'Di jalan pulang aku terus berpikir: seni seindah ini, siapa yang tidak suka?') },
+    { sentence: say(['这个', '学期', '我', '开始', '学', '钢琴', '了', '，', '每', '个', '星期', '上', '两', '次', '课', '。'], 'This term I\'ve started piano lessons, twice a week.', 'Semester ini aku mulai belajar piano, dua kali seminggu.') },
+    { sentence: say(['我', '希望', '以后', '能', '弹', '中国', '的', '流行', '歌', '，', '给', '朋友', '们', '听', '。'], 'I hope one day I can play Chinese pop songs for my friends.', 'Aku berharap nanti bisa memainkan lagu-lagu pop Tiongkok untuk teman-teman.') },
+  ],
+};
+
+/** HSK4_U16_TALK is the unit's listening dialogue for the listen-read-write lesson. */
+const HSK4_U16_TALK: Passage = {
+  title: { en: 'On the radio', id: 'Di radio' },
+  lines: [
+    { speaker: Character.Li, sentence: say(['丽娜', '，', '快', '听', '，', '广播', '里', '在', '播放', '你', '喜欢', '的', '那个', '歌手', '的', '歌', '！'], 'Rina, listen! The radio is playing that singer you like!', 'Rina, cepat dengar, radio sedang memutar lagu penyanyi kesukaanmu!') },
+    { speaker: Character.Rina, sentence: say(['真', '的', '吗', '？', '她', '的', '歌声', '太', '好听', '了', '。'], 'Really? Her voice is so beautiful.', 'Benarkah? Suaranya merdu sekali.') },
+    { speaker: Character.Li, sentence: say(['下', '个', '月', '她', '在', '北京', '有', '演唱', '会', '，', '你', '想', '去', '吗', '？'], 'She\'s giving a concert in Beijing next month. Do you want to go?', 'Bulan depan dia konser di Beijing, kamu mau pergi?') },
+    { speaker: Character.Rina, sentence: say(['当然', '想', '去', '！', '票', '贵', '不', '贵', '？'], 'Of course! Are the tickets expensive?', 'Tentu mau! Tiketnya mahal tidak?') },
+    { speaker: Character.Li, sentence: say(['不', '便宜', '，', '不过', '我', '已经', '买', '了', '两', '张', '。'], 'Not cheap, but I\'ve already bought two.', 'Tidak murah, tapi aku sudah beli dua.') },
+    { speaker: Character.Rina, sentence: say(['太', '好', '了', '！', '我', '太', '兴奋', '了', '，', '怎么', '能', '不', '去', '呢', '？'], 'Fantastic! I\'m so excited. How could I not go?', 'Bagus sekali! Aku sangat senang, bagaimana mungkin tidak pergi?') },
+    { speaker: Character.Li, sentence: say(['那', '我们', '一起', '去', '吧', '。'], 'Then let\'s go together.', 'Kalau begitu kita pergi bersama.') },
+  ],
+};
 
 /**
  * HSK4_UNIT16 brings the friends back to Beijing for the new term: a night of
@@ -503,6 +534,125 @@ export const HSK4_UNIT16: Unit = {
         },
         { kind: K.Write, word: '感人', char: '感' },
         { kind: K.Match, words: ['兴奋', '激动', '感人', '播放', '收听'] },
+      ],
+    },
+    {
+      id: 'hsk4-u16-text',
+      title: { en: 'Reading & writing: a night of Peking opera', id: 'Membaca & menulis: malam opera Peking' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: HSK4_U16_TEXT },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U16_TEXT,
+          question: {
+            prompt: say(['丽娜', '以前', '在', '哪儿', '看', '过_guo', '京剧', '？'], 'Where had Rina seen Peking opera before?', 'Di mana Rina pernah menonton opera Peking sebelumnya?'),
+            options: [
+              say(['在', '剧院'], 'At a theatre', 'Di teater'),
+              say(['在', '电视', '上'], 'On TV', 'Di TV'),
+              say(['在', '学校'], 'At school', 'Di sekolah'),
+              say(['在', '王', '老师', '家'], 'At Teacher Wang\'s home', 'Di rumah Guru Wang'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U16_TEXT,
+          question: {
+            prompt: say(['王', '老师', '说', '唱', '京剧', '要', '怎么样', '？'], 'What did Teacher Wang say about singing Peking opera?', 'Apa kata Guru Wang tentang menyanyi opera Peking?'),
+            options: [
+              say(['要', '从小', '练习'], 'You must practise from childhood', 'Harus berlatih sejak kecil'),
+              say(['很', '容易', '学'], 'It\'s easy to learn', 'Mudah dipelajari'),
+              say(['要', '会', '弹', '钢琴'], 'You must be able to play piano', 'Harus bisa main piano'),
+              say(['衣服', '要', '漂亮'], 'The costumes must be pretty', 'Kostumnya harus cantik'),
+            ],
+            answer: 0,
+          },
+          part: { index: 2, of: 3 },
+        },
+        {
+          kind: K.ReadPassage,
+          passage: HSK4_U16_TEXT,
+          question: {
+            prompt: say(['丽娜', '这个', '学期', '开始', '学', '什么', '？'], 'What did Rina start learning this term?', 'Apa yang mulai dipelajari Rina semester ini?'),
+            options: [
+              say(['唱', '京剧'], 'Peking opera singing', 'Menyanyi opera Peking'),
+              say(['跳舞'], 'Dancing', 'Menari'),
+              say(['钢琴'], 'Piano', 'Piano'),
+              say(['画', '画'], 'Painting', 'Melukis'),
+            ],
+            answer: 2,
+          },
+          part: { index: 3, of: 3 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U16_TALK,
+          question: {
+            prompt: say(['广播', '里', '在', '播放', '什么', '？'], 'What is the radio playing?', 'Radio sedang memutar apa?'),
+            options: [
+              say(['京剧'], 'Peking opera', 'Opera Peking'),
+              say(['丽娜', '喜欢', '的', '歌手', '的', '歌'], 'A song by the singer Rina likes', 'Lagu penyanyi kesukaan Rina'),
+              say(['新闻'], 'The news', 'Berita'),
+              say(['钢琴', '课'], 'A piano lesson', 'Pelajaran piano'),
+            ],
+            answer: 1,
+          },
+          part: { index: 1, of: 2 },
+        },
+        {
+          kind: K.ListenPassage,
+          passage: HSK4_U16_TALK,
+          question: {
+            prompt: say(['李明', '买', '了', '几', '张', '票', '？'], 'How many tickets did Li Ming buy?', 'Li Ming membeli berapa tiket?'),
+            options: [
+              say(['一', '张'], 'One', 'Satu'),
+              say(['两', '张'], 'Two', 'Dua'),
+              say(['三', '张'], 'Three', 'Tiga'),
+              say(['没有', '买'], 'None', 'Tidak membeli'),
+            ],
+            answer: 1,
+          },
+          part: { index: 2, of: 2 },
+        },
+        {
+          kind: K.Order,
+          items: [
+            say(['王', '老师', '请', '他们', '去', '剧院', '看', '京剧', '。'], 'Teacher Wang took them to see Peking opera.', 'Guru Wang mengajak mereka menonton opera Peking.'),
+            say(['他们', '坐', '在', '第', '三', '排', '，', '离', '演员', '很', '近', '。'], 'They sat in the third row, close to the actors.', 'Mereka duduk di baris ketiga, dekat para pemain.'),
+            say(['演出', '非常', '精彩', '。'], 'The performance was wonderful.', 'Pertunjukannya luar biasa.'),
+            say(['演出', '结束', '的', '时候', '，', '观众', '都', '站_stand', '起来', '了', '。'], 'When it ended, the audience all stood up.', 'Saat selesai, semua penonton berdiri.'),
+          ],
+          hint: { en: 'Put Rina\'s night at the opera in order.', id: 'Urutkan malam Rina di opera.' },
+        },
+        {
+          kind: K.Compose,
+          word: '精彩',
+          model: say(['昨天', '的', '足球', '比赛', '非常', '精彩', '。'], 'Yesterday\'s football match was fantastic.', 'Pertandingan sepak bola kemarin sangat seru.'),
+          minChars: 8,
+        },
+        {
+          kind: K.Essay,
+          prompt: { en: 'Write about a show, concert or film that moved you. What was it, and why did you like it? Write at least 80 characters.', id: 'Tulis tentang pertunjukan, konser, atau film yang membuatmu terkesan. Apa itu, dan mengapa kamu menyukainya? Tulis minimal 80 karakter.' },
+          minChars: 80,
+          targets: ['演出', '精彩', '激动'],
+          checklist: [
+            { en: 'I said what I saw, when and with whom.', id: 'Aku menyebutkan apa yang kulihat, kapan, dan dengan siapa.' },
+            { en: 'I described one moment I remember.', id: 'Aku menggambarkan satu momen yang kuingat.' },
+            { en: 'I explained why I liked it.', id: 'Aku menjelaskan mengapa aku menyukainya.' },
+            { en: 'I used a rhetorical question (谁会不……呢？ / 怎么能不……呢？).', id: 'Aku memakai pertanyaan retoris (谁会不……呢？ / 怎么能不……呢？).' },
+          ],
+          model: [
+            say(['去年', '，', '我', '和', '妈妈', '一起', '去', '看', '了', '一', '场', '音乐', '演出', '。'], 'Last year Mum and I went to a music show together.', 'Tahun lalu aku dan ibu menonton sebuah pertunjukan musik.'),
+            say(['那', '天', '剧院', '里', '的', '观众', '特别', '多', '，', '大家', '都', '很', '兴奋', '。'], 'The theatre was packed that day, and everyone was excited.', 'Hari itu penonton di teater sangat banyak, semua bersemangat.'),
+            say(['歌手', '唱', '了', '很', '多', '流行', '歌', '，', '都', '很', '好听', '。'], 'The singer sang lots of pop songs, and they were all lovely.', 'Penyanyinya menyanyikan banyak lagu pop, semuanya enak didengar.'),
+            say(['最后', '的', '歌', '是', '唱', '给', '妈妈', '们', '的', '，', '我', '听', '了', '非常', '激动', '。'], 'The last song was for mothers, and it moved me deeply.', 'Lagu terakhir untuk para ibu, aku sangat terharu mendengarnya.'),
+            say(['我', '看', '到', '妈妈', '也', '哭', '了', '，', '就', '拉', '着', '她', '的', '手', '。'], 'I saw Mum was crying too, so I held her hand.', 'Aku melihat ibu juga menangis, jadi aku menggenggam tangannya .'),
+            say(['这么', '精彩', '的', '演出', '，', '谁', '会', '不', '喜欢', '呢', '？'], 'Who wouldn\'t love such a wonderful show?', 'Pertunjukan sebagus ini, siapa yang tidak suka?'),
+          ],
+        },
       ],
     },
     {

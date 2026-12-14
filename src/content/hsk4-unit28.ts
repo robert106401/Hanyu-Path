@@ -1,7 +1,36 @@
-import { Character, ExerciseKind as K, type Sentence, type Token, type Unit } from './types';
+import { Character, ExerciseKind as K, type Sentence, type Token, type Unit, type Passage } from './types';
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
+/** U28_TEXT is the short text of the unit's reading & writing lesson. */
+const U28_TEXT: Passage = {
+  title: { en: 'Rina\'s interview', id: 'Wawancara Rina' },
+  lines: [
+    { sentence: say(['三', '天', '以后', '，', '公司', '给', '丽娜', '打电话', '，', '请', '她', '星期', '一', '上午', '去', '面试', '。'], 'Three days later the company phoned Rina and invited her to an interview on Monday morning.', 'Tiga hari kemudian perusahaan menelepon Rina dan mengundangnya wawancara Senin pagi.') },
+    { sentence: say(['面试', '以前', '，', '丽娜', '十分', '紧张', '，', '晚上', '都', '没有', '睡', '好', '。'], 'Before the interview Rina was extremely nervous and didn\'t sleep well.', 'Sebelum wawancara Rina sangat gugup dan tidurnya tidak nyenyak.') },
+    { sentence: say(['李明', '说', '，', '有', '什么', '好', '紧张', '的', '，', '你', '的', '中文', '这么', '好', '。'], 'Li Ming said: what\'s there to be nervous about? Your Chinese is so good.', 'Li Ming bilang, apa yang perlu digugupkan? Bahasa Mandarinmu sangat bagus.') },
+    { sentence: say(['星期', '一', '她', '准时', '到', '了', '公司', '，', '经理', '请', '她', '坐', '下来', '慢', '慢', '谈', '。'], 'On Monday she arrived on time, and the manager asked her to sit down and talk at ease.', 'Senin dia tiba tepat waktu, dan manajer mempersilakannya duduk dan berbicara santai.') },
+    { sentence: say(['经理', '先', '问', '她', '为什么', '想', '来', '这', '家', '公司', '工作', '。'], 'First the manager asked why she wanted to work at this company.', 'Pertama manajer bertanya kenapa dia ingin bekerja di perusahaan itu.') },
+    { sentence: say(['丽娜', '说', '，', '她', '想', '真正', '了解', '中国', '公司', '，', '以后', '能', '帮', '两', '个', '国家', '的', '人', '做', '事', '。'], 'Rina said she wanted to really understand Chinese companies and later help people of both countries get things done.', 'Rina bilang dia ingin benar-benar memahami perusahaan Tiongkok dan nanti membantu orang dari dua negara.') },
+    { sentence: say(['经理', '又', '问', '她', '是否', '能够', '每', '个', '星期', '工作', '三', '天', '。'], 'The manager also asked whether she could work three days a week.', 'Manajer juga bertanya apakah dia bisa bekerja tiga hari seminggu.') },
+    { sentence: say(['丽娜', '仔细', '想', '了', '想', '，', '说', '周末', '和', '星期', '五', '肯定', '没有', '问题', '。'], 'Rina thought carefully and said Fridays and weekends were definitely no problem.', 'Rina berpikir sebentar dan bilang Jumat dan akhir pekan pasti tidak masalah.') },
+    { sentence: say(['最后', '，', '经理', '让', '她', '翻译', '了', '一', '篇', '短', '文章', '，', '她', '翻译', '得', '又', '快', '又', '准', '。'], 'Finally the manager had her translate a short article, and she did it fast and accurately.', 'Terakhir manajer memintanya menerjemahkan artikel pendek, dan dia menerjemahkannya cepat dan tepat.') },
+    { sentence: say(['经理', '对', '她', '的', '表现', '十分', '满意', '，', '说', '估计', '下', '个', '星期', '就', '能', '给', '她', '回答', '。'], 'The manager was very pleased with her and said they would probably give her an answer next week.', 'Manajer sangat puas dengan penampilannya dan bilang mungkin minggu depan sudah bisa memberi jawaban.') },
+  ],
+};
+
+/** U28_TALK is the dialogue learners only hear in the reading & writing lesson. */
+const U28_TALK: Passage = {
+  title: { en: 'Before the interview', id: 'Sebelum wawancara' },
+  lines: [
+    { speaker: Character.Rina, sentence: say(['李明', '，', '明天', '就', '要', '面试', '了', '，', '我', '实在', '太', '紧张', '了', '。'], 'Li Ming, the interview is tomorrow. I\'m really too nervous.', 'Li Ming, besok wawancara. Aku benar-benar gugup.') },
+    { speaker: Character.Li, sentence: say(['有', '什么', '好', '紧张', '的', '？', '你', '准备', '得', '很', '好', '。'], 'What\'s there to be nervous about? You\'re well prepared.', 'Apa yang perlu digugupkan? Persiapanmu bagus.') },
+    { speaker: Character.Rina, sentence: say(['我', '怕', '自己', '太', '粗心', '，', '回答', '错', '了', '。'], 'I\'m afraid I\'ll be careless and answer wrong.', 'Aku takut ceroboh dan salah menjawab.') },
+    { speaker: Character.Li, sentence: say(['回答', '以前', '稍微', '想', '一', '想', '，', '说', '慢', '一点儿', '就', '好', '了', '。'], 'Think a little before you answer and speak a bit slower; that\'s all.', 'Pikirkan sedikit sebelum menjawab dan bicara lebih pelan, itu saja.') },
+    { speaker: Character.Rina, sentence: say(['要是', '经理', '问', '我', '能否', '马上', '开始', '工作', '，', '我', '怎么', '说', '？'], 'If the manager asks whether I can start right away, what do I say?', 'Kalau manajer bertanya apakah aku bisa langsung mulai bekerja, aku jawab apa?') },
+    { speaker: Character.Li, sentence: say(['你', '就', '说', '可以', '，', '下', '个', '星期', '就', '能', '开始', '。'], 'Just say yes, you can start next week.', 'Bilang saja bisa, minggu depan sudah bisa mulai.') },
+  ],
+};
 /**
  * HSK4_UNIT28 is the interview unit: Rina goes to her interview at the Chinese
  * company, calms her nerves, answers carefully and the manager is very
@@ -467,6 +496,45 @@ export const HSK4_UNIT28: Unit = {
         },
         { kind: K.Write, word: '拒绝', char: '拒' },
         { kind: K.Match, words: ['是否', '能否', '答应', '拒绝'] },
+      ],
+    },
+    {
+      id: 'hsk4-u28-text',
+      title: { en: 'Reading & writing: the interview', id: 'Membaca & menulis: wawancara kerja' },
+      teaches: [],
+      exercises: [
+        { kind: K.Study, passage: U28_TEXT },
+        { kind: K.ReadPassage, passage: U28_TEXT, question: { prompt: say(['面试', '以前', '，', '丽娜', '怎么样', '？'], 'How was Rina before the interview?', 'Bagaimana Rina sebelum wawancara?'), options: [say(['十分', '紧张', '，', '没有', '睡', '好'], 'Extremely nervous and slept badly', 'Sangat gugup dan tidur tidak nyenyak'),
+          say(['一点儿', '都', '不', '紧张'], 'Not nervous at all', 'Sama sekali tidak gugup'),
+          say(['生病', '了'], 'She was ill', 'Dia sakit'),
+          say(['很', '晚', '才', '到', '公司'], 'She arrived late', 'Dia datang terlambat')], answer: 0 }, part: { index: 1, of: 3 } },
+        { kind: K.ReadPassage, passage: U28_TEXT, question: { prompt: say(['丽娜', '为什么', '想', '来', '这', '家', '公司', '？'], 'Why does Rina want to join this company?', 'Kenapa Rina ingin bekerja di perusahaan ini?'), options: [say(['工资', '很', '高'], 'The pay is high', 'Gajinya tinggi'),
+          say(['公司', '离', '学校', '很', '近'], 'It\'s close to school', 'Dekat dari kampus'),
+          say(['想', '真正', '了解', '中国', '公司'], 'She wants to really understand Chinese companies', 'Dia ingin benar-benar memahami perusahaan Tiongkok'),
+          say(['李明', '在', '这里', '工作'], 'Li Ming works there', 'Li Ming bekerja di sana')], answer: 2 }, part: { index: 2, of: 3 } },
+        { kind: K.ReadPassage, passage: U28_TEXT, question: { prompt: say(['经理', '觉得', '丽娜', '的', '表现', '怎么样', '？'], 'What did the manager think of Rina?', 'Apa pendapat manajer tentang Rina?'), options: [say(['太', '粗心', '了'], 'Too careless', 'Terlalu ceroboh'),
+          say(['一般'], 'So-so', 'Biasa saja'),
+          say(['翻译', '得', '不', '准'], 'Her translation wasn\'t accurate', 'Terjemahannya tidak tepat'),
+          say(['十分', '满意'], 'Very pleased', 'Sangat puas')], answer: 3 }, part: { index: 3, of: 3 } },
+        { kind: K.ListenPassage, passage: U28_TALK, question: { prompt: say(['丽娜', '怕', '什么', '？'], 'What is Rina afraid of?', 'Rina takut apa?'), options: [say(['找', '不', '到', '公司'], 'Not finding the company', 'Tidak menemukan kantornya'),
+          say(['太', '粗心', '，', '回答', '错', '了'], 'Being careless and answering wrong', 'Ceroboh dan salah menjawab'),
+          say(['经理', '不', '喜欢', '她'], 'The manager not liking her', 'Manajer tidak menyukainya'),
+          say(['工资', '太', '少'], 'The pay being too low', 'Gajinya terlalu kecil')], answer: 1 }, part: { index: 1, of: 2 } },
+        { kind: K.ListenPassage, passage: U28_TALK, question: { prompt: say(['李明', '让', '丽娜', '怎么', '做', '？'], 'What does Li Ming tell Rina to do?', 'Apa saran Li Ming kepada Rina?'), options: [say(['不要', '去', '面试'], 'Not to go', 'Tidak usah datang'),
+          say(['说', '得', '快', '一点儿'], 'Speak faster', 'Bicara lebih cepat'),
+          say(['回答', '以前', '稍微', '想', '一', '想', '，', '说', '慢', '一点儿'], 'Think a little first and speak slower', 'Pikir sedikit dulu dan bicara lebih pelan'),
+          say(['请', '经理', '再', '问', '一', '次'], 'Ask the manager to repeat', 'Minta manajer mengulang')], answer: 2 }, part: { index: 2, of: 2 } },
+        { kind: K.Order, items: [say(['公司', '请', '丽娜', '去', '面试', '。'], 'The company invited Rina to an interview.', 'Perusahaan mengundang Rina wawancara.'),
+          say(['她', '准时', '到', '了', '公司', '。'], 'She arrived on time.', 'Dia tiba tepat waktu.'),
+          say(['经理', '问', '她', '为什么', '想', '来', '这', '家', '公司', '。'], 'The manager asked why she wanted to join.', 'Manajer bertanya kenapa dia ingin bergabung.'),
+          say(['经理', '让', '她', '翻译', '了', '一', '篇', '短', '文章', '。'], 'The manager had her translate a short article.', 'Manajer memintanya menerjemahkan artikel pendek.'),
+          say(['经理', '说', '估计', '下', '个', '星期', '给', '她', '回答', '。'], 'The manager said they\'d probably answer next week.', 'Manajer bilang mungkin minggu depan memberi jawaban.')], hint: { en: 'Put Rina\'s interview in order.', id: 'Urutkan wawancara Rina.' } },
+        { kind: K.Compose, word: '稍微', model: say(['这', '件', '衣服', '稍微', '有点儿', '大', '，', '有', '小', '一点儿', '的', '吗', '？'], 'This is a bit big. Do you have a smaller one?', 'Baju ini agak besar. Ada yang lebih kecil?'), minChars: 8 },
+        { kind: K.Essay, prompt: { en: 'Write about an interview, exam or other important conversation: how did you prepare, what were you asked, and how did it go? Write at least 80 characters.', id: 'Tulis tentang wawancara, ujian, atau percakapan penting: bagaimana persiapanmu, apa yang ditanyakan, dan bagaimana hasilnya? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['面试', '仔细', '肯定'], checklist: [{ en: 'I said how I felt before it.', id: 'Aku menyebutkan perasaanku sebelumnya.' }, { en: 'I said one question and my answer.', id: 'Aku menyebutkan satu pertanyaan dan jawabanku.' }, { en: 'I said how it ended.', id: 'Aku menyebutkan hasilnya.' }], model: [say(['去年', '我', '去', '一', '家', '饭馆', '面试', '，', '面试', '以前', '我', '十分', '紧张', '。'], 'Last year I had an interview at a restaurant, and I was extremely nervous beforehand.', 'Tahun lalu aku wawancara di sebuah restoran, dan sebelumnya aku sangat gugup.'),
+          say(['我', '仔细', '准备', '了', '自己', '的', '材料', '，', '还', '练习', '了', '怎么', '回答', '问题', '。'], 'I carefully prepared my papers and practised answering questions.', 'Aku menyiapkan berkas dengan teliti dan berlatih menjawab pertanyaan.'),
+          say(['经理', '问', '我', '能否', '在', '周末', '工作', '，', '我', '说', '肯定', '没有', '问题', '。'], 'The manager asked if I could work weekends, and I said definitely.', 'Manajer bertanya apakah aku bisa bekerja akhir pekan, dan aku bilang pasti bisa.'),
+          say(['他', '还', '问', '我', '为什么', '想', '来', '这里', '，', '我', '说', '我', '喜欢', '跟', '客人', '聊', '天', '。'], 'He also asked why I wanted to work there; I said I like chatting with customers.', 'Dia juga bertanya kenapa aku ingin bekerja di sana; aku bilang aku suka mengobrol dengan tamu.'),
+          say(['第', '二', '天', '，', '经理', '就', '给', '我', '打电话', '，', '说', '我', '可以', '去', '上班', '了', '。'], 'The next day the manager phoned to say I could start work.', 'Keesokan harinya manajer menelepon dan bilang aku sudah bisa mulai bekerja.')] },
       ],
     },
     {
