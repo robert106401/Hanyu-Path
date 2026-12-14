@@ -33,6 +33,17 @@ export function addWords(deck: Deck, words: readonly WordId[], now: Date): Deck 
   return { ...deck, ...Object.fromEntries(fresh) };
 }
 
+/**
+ * addKnownWords starts tracking words the learner showed they already know in a placement or
+ * jump test: the first review counts as easy, so they come back later than freshly taught words.
+ */
+export function addKnownWords(deck: Deck, words: readonly WordId[], now: Date): Deck {
+  const fresh = words
+    .filter((w) => !(w in deck))
+    .map((w) => [w, store(scheduler.next(createEmptyCard(now), now, Rating.Easy).card)]);
+  return { ...deck, ...Object.fromEntries(fresh) };
+}
+
 /** reviewWord reschedules one word after a review: remembered words move further out, forgotten ones come back soon. */
 export function reviewWord(deck: Deck, word: string, remembered: boolean, now: Date): Deck {
   const card = deck[word];

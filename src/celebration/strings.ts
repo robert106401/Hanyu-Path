@@ -7,6 +7,11 @@ const STRINGS = {
     en: 'You have learned every word of HSK {n}. That is a real milestone.',
     id: 'Kamu sudah mempelajari semua kosakata HSK {n}. Ini pencapaian besar!',
   },
+  hskPassed: { en: 'HSK {n} passed by test', id: 'HSK {n} lulus lewat tes' },
+  hskPassedHint: {
+    en: 'You tested out of HSK {n}. Its lessons stay open whenever you want to practise.',
+    id: 'Kamu lulus tes HSK {n}. Pelajarannya tetap terbuka kapan pun kamu ingin berlatih.',
+  },
   nextLevel: { en: 'HSK {n} is now open', id: 'HSK {n} sekarang terbuka' },
   levelUp: { en: 'Level up!', id: 'Naik level!' },
   levelUpHint: { en: 'You reached level {n}. Keep going!', id: 'Kamu mencapai level {n}. Terus semangat!' },

@@ -1,0 +1,92 @@
+import type { Gloss, Locale } from '../../content/types';
+
+/** PLACEMENT_COPY holds the wording of the welcome question, placement and jump tests and their results. */
+const PLACEMENT_COPY = {
+  step: { en: 'Step {n} of {total}', id: 'Langkah {n} dari {total}' },
+  welcomeTitle: { en: 'How much Chinese do you know?', id: 'Seberapa banyak bahasa Mandarin yang kamu tahu?' },
+  welcomeHint: { en: "We'll find the right place to start.", id: 'Kami akan mencari titik mulai yang tepat.' },
+  brandNew: { en: "I'm brand new", id: 'Saya benar-benar pemula' },
+  brandNewHint: { en: 'Sounds, tones and first words', id: 'Bunyi, nada, dan kata pertama' },
+  someWords: { en: 'I know some words', id: 'Saya tahu beberapa kata' },
+  someWordsHint: { en: 'Greet people, give my name, count', id: 'Menyapa, menyebut nama, berhitung' },
+  dailyLife: { en: 'I can get by day to day', id: 'Saya bisa bertahan sehari-hari' },
+  dailyLifeHint: { en: 'Shop, order food, talk about my day', id: 'Belanja, pesan makanan, cerita hariku' },
+  studied3: { en: "I've studied HSK 3", id: 'Saya pernah belajar HSK 3' },
+  studied3Hint: { en: 'Talk about plans, habits and feelings', id: 'Bicara soal rencana, kebiasaan, perasaan' },
+  studied4: { en: 'HSK 4 or above', id: 'HSK 4 atau lebih' },
+  studied4Hint: { en: 'Handle work, travel and the news', id: 'Urusan kerja, perjalanan, dan berita' },
+  pickTip: { en: 'Not sure? Pick the last sentence you can read without help.', id: 'Ragu? Pilih kalimat terakhir yang bisa kamu baca sendiri.' },
+  startNow: { en: 'Start learning', id: 'Mulai belajar' },
+  findLevel: { en: 'Find my level · about 10 min', id: 'Cari levelku · sekitar 10 menit' },
+  welcomeNote: { en: 'You can stop any time. No sign-in needed.', id: 'Kamu bisa berhenti kapan saja. Tidak perlu masuk akun.' },
+  findingLevel: { en: 'Finding your level', id: 'Mencari levelmu' },
+  stage: { en: 'Stage {n}', id: 'Tahap {n}' },
+  jumpTest: { en: 'Jump test', id: 'Tes lompat' },
+  dontKnow: { en: "I don't know", id: 'Saya tidak tahu' },
+  right: { en: 'Right', id: 'Benar' },
+  notQuite: { en: 'Not quite', id: 'Kurang tepat' },
+  answerShown: { en: 'The answer is marked above', id: 'Jawabannya ditandai di atas' },
+  yourResult: { en: 'Your result', id: 'Hasilmu' },
+  startAt: { en: 'Start at HSK {n}', id: 'Mulai di HSK {n}' },
+  unitN: { en: 'Unit {n}', id: 'Unit {n}' },
+  units: { en: 'units', id: 'unit' },
+  passedByTest: { en: 'Passed by test', id: 'Lulus lewat tes' },
+  skippedTag: { en: 'Skipped', id: 'Dilewati' },
+  startHere: { en: 'Start here', id: 'Mulai di sini' },
+  jumpAnyTime: { en: 'Jump test any time', id: 'Tes lompat kapan saja' },
+  wordsNote: {
+    en: '{all} words come from the skipped units. {known} you got right in the test count as learned; the other {rest} are marked To confirm and come up, 10 a day, in Daily review.',
+    id: '{all} kata berasal dari unit yang dilewati. {known} yang kamu jawab benar dihitung sudah dipelajari; {rest} lainnya ditandai Perlu dicek dan muncul 10 per hari di Ulasan harian.',
+  },
+  startLevel: { en: 'Start HSK {n}', id: 'Mulai HSK {n}' },
+  startFromScratch: { en: 'Start from HSK 1 instead', id: 'Mulai dari HSK 1 saja' },
+  fromStart: { en: 'Start at the beginning', id: 'Mulai dari awal' },
+  fromStartHint: {
+    en: 'HSK 1 · Unit 1 is the right place for you. The first lessons go quickly if you know some of it.',
+    id: 'HSK 1 · Unit 1 cocok untukmu. Pelajaran awal akan cepat jika kamu sudah tahu sebagian.',
+  },
+  alreadyPast: { en: "You're already past this point", id: 'Kamu sudah melewati titik ini' },
+  alreadyPastHint: { en: 'Keep going from where you are.', id: 'Lanjutkan dari posisimu sekarang.' },
+  jumpTitle: { en: 'Already know {what}?', id: 'Sudah menguasai {what}?' },
+  jumpHint: { en: 'Pass this test to skip ahead and start at {target}.', id: 'Lulus tes ini untuk melompat dan mulai di {target}.' },
+  covers: { en: 'Covers', id: 'Mencakup' },
+  questions: { en: 'Questions', id: 'Soal' },
+  questionsValue: { en: '{n} · about {min} min', id: '{n} · sekitar {min} menit' },
+  toPass: { en: 'To pass', id: 'Untuk lulus' },
+  toPassValue: { en: '{n} right (80%)', id: '{n} benar (80%)' },
+  skills: { en: 'Skills', id: 'Keterampilan' },
+  skillsValue: { en: 'Words · listening · grammar', id: 'Kosakata · menyimak · tata bahasa' },
+  jumpNote: {
+    en: "If you don't pass, nothing is lost. We'll show where to start. Skipped units stay open to practise.",
+    id: 'Jika tidak lulus, tidak ada yang hilang. Kami tunjukkan harus mulai dari mana. Unit yang dilewati tetap bisa dipelajari.',
+  },
+  startJump: { en: 'Start jump test', id: 'Mulai tes lompat' },
+  notNow: { en: 'Not now', id: 'Nanti saja' },
+  jumpHere: { en: 'Jump here', id: 'Lompat ke sini' },
+  jumpLevelCard: { en: 'Start at HSK {n}?', id: 'Mulai di HSK {n}?' },
+  jumpLevelHint: { en: 'Pass a short test on what comes before.', id: 'Lulus tes singkat tentang materi sebelumnya.' },
+  passedTitle: { en: 'You passed!', id: 'Kamu lulus!' },
+  score: { en: '{n} of {total} right', id: '{n} dari {total} benar' },
+  passedHint: { en: '{skipped} marked Skipped. {target} is open.', id: '{skipped} ditandai Dilewati. {target} sudah terbuka.' },
+  almostTitle: { en: 'Almost there', id: 'Hampir berhasil' },
+  almostHint: {
+    en: 'You needed {need}. You did well up to {target}, so you can start there.',
+    id: 'Kamu perlu {need}. Kamu bagus sampai {target}, jadi kamu bisa mulai dari sana.',
+  },
+  skipTo: { en: 'Start at {target}', id: 'Mulai di {target}' },
+  notYetTitle: { en: 'Not this time', id: 'Belum kali ini' },
+  notYetHint: {
+    en: 'You needed {need}. Nothing is lost: keep going from {where}, and try again whenever you like.',
+    id: 'Kamu perlu {need}. Tidak ada yang hilang: lanjutkan dari {where}, dan coba lagi kapan saja.',
+  },
+  keepStudying: { en: 'Keep studying', id: 'Lanjut belajar' },
+  tryAgain: { en: 'Try again', id: 'Coba lagi' },
+  theEnd: { en: 'the end of the course', id: 'akhir kursus' },
+} satisfies Record<string, Gloss>;
+
+export type PlacementKey = keyof typeof PLACEMENT_COPY;
+
+/** pt reads a placement string in the learner's language and fills its {placeholders}. */
+export function pt(locale: Locale, key: PlacementKey, vars: Record<string, string | number> = {}): string {
+  return PLACEMENT_COPY[key][locale].replace(/\{(\w+)\}/g, (_, name: string) => String(vars[name] ?? ''));
+}

@@ -16,6 +16,10 @@ import { MistakesScreen } from './src/screens/MistakesScreen';
 import { PathScreen } from './src/screens/PathScreen';
 import { SessionMode, SessionScreen, type SessionResult } from './src/screens/SessionScreen';
 import { WordsScreen } from './src/screens/WordsScreen';
+import { OnboardingFlow } from './src/screens/onboarding/OnboardingFlow';
+import { TestScreen, type SkipChoice } from './src/screens/placement/TestScreen';
+import { unitsToSkip } from './src/state/course';
+import type { TestSpec } from './src/state/testRun';
 import {
   loadProgress,
   localDay,
@@ -40,7 +44,8 @@ type Route =
   | { screen: 'review'; items: readonly SessionItem[]; attempt: number }
   | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
   | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab }
-  | { screen: 'exam'; paper: ExamPaper; attempt: number };
+  | { screen: 'exam'; paper: ExamPaper; attempt: number }
+  | { screen: 'test'; spec: TestSpec; attempt: number };
 
 export default function App() {
   return (
@@ -100,6 +105,39 @@ function Main() {
     playMomentSound(moments[0]);
     setRoute({ screen: 'celebrate', moments, tab });
   };
+
+  // A placed learner's result: tested-out units are saved with the words they showed they know.
+  const placedAction = (choice: SkipChoice): ProgressAction =>
+    choice.units.length === 0 ? { type: 'startChosen' } : { type: 'testPassed', units: choice.units, known: choice.known, now: new Date() };
+
+  if (!progress.placed) {
+    return (
+      <OnboardingFlow
+        progress={progress}
+        onLocale={(locale) => apply({ type: 'localeChanged', locale })}
+        onPlaced={(choice) => apply(placedAction(choice))}
+      />
+    );
+  }
+
+  if (route.screen === 'test') {
+    const { spec } = route;
+    return (
+      <TestScreen
+        key={route.attempt}
+        spec={spec}
+        progress={progress}
+        locale={progress.locale}
+        onLeave={() => setRoute({ screen: 'home', tab: Tab.Learn })}
+        onRetry={() =>
+          setRoute({ screen: 'test', spec: spec.kind === 'jump' ? { ...spec, units: unitsToSkip(progress, spec.target) } : spec, attempt: Date.now() })
+        }
+        onAccept={(choice) =>
+          choice.units.length === 0 ? setRoute({ screen: 'home', tab: Tab.Learn }) : finishSession(placedAction(choice), Tab.Learn)
+        }
+      />
+    );
+  }
 
   if (route.screen === 'celebrate') {
     const tab = route.tab;
@@ -195,6 +233,9 @@ function Main() {
             onLocale={(locale) => apply({ type: 'localeChanged', locale })}
             onLine={(line) => apply({ type: 'lineChanged', line })}
             onStart={(lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() })}
+            onJumpTest={(stage) =>
+              setRoute({ screen: 'test', spec: { kind: 'jump', target: stage, units: unitsToSkip(progress, stage) }, attempt: Date.now() })
+            }
           />
         )}
         {(tab === Tab.Words || tab === Tab.Mistakes) && (
