@@ -8,8 +8,8 @@ const [size = '390x844', shots = '/tmp/talk-shots', locale = 'en'] = process.arg
 const [width, height] = size.split('x').map(Number);
 mkdirSync(shots, { recursive: true });
 const L = {
-  en: { skip: 'Skip', steps: ['Continue', 'Start learning'], tab: 'Talk' },
-  id: { skip: 'Lewati', steps: ['Lanjut', 'Mulai belajar'], tab: 'Bicara' },
+  en: { skip: 'Skip', steps: ['Continue', 'Start learning', 'Continue as guest'], tab: 'Talk' },
+  id: { skip: 'Lewati', steps: ['Lanjut', 'Mulai belajar', 'Lanjut sebagai tamu'], tab: 'Bicara' },
 }[locale];
 const browser = await chromium.launch();
 const p = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: Number(process.env.DPR ?? 2) });
@@ -22,8 +22,10 @@ const click = (label) =>
     const el = [...document.querySelectorAll('[role=button],[role=radio],[role=tab],[role=checkbox]')].find(
       (e) => e.innerText.trim() === label || e.innerText.trim().startsWith(label + '\n') || e.getAttribute('aria-label') === label,
     );
-    el?.click();
-    return Boolean(el);
+    // Links such as "Continue as guest" are not buttons; fall back to the innermost element with that text.
+    const any = el ?? [...document.querySelectorAll('div,a,span')].reverse().find((e) => e.innerText?.trim().startsWith(label));
+    any?.click();
+    return Boolean(any);
   }, label);
 await p.goto('http://localhost:8088/');
 await sleep(1800);
