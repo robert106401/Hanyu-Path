@@ -89,7 +89,9 @@ for (const unit of COURSE) {
   for (const id of taught) {
     const { level, proper } = getWord(id);
     if (level > unit.level) fail(`${unit.id}: teaches ${id} (HSK ${level}) in an HSK ${unit.level} unit`);
-    if (!proper && level < unit.level)
+    // A scene word the life or work line taught early is still a syllabus word of this level: the plan may hand it out here.
+    const planned = plans.get(unit.level)?.units[String(number)]?.includes(getWord(id).hanzi);
+    if (!proper && level < unit.level && !('scene' in getWord(id) && planned))
       fail(`${unit.id}: teaches ${id} (HSK ${level}) again; lower-level words are not new words here`);
     if (unit.level <= 4 && !pictured.has(id)) fail(`${unit.id}: ${id} has no picture in src/components/scenes/`);
   }

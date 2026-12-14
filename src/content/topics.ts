@@ -39,7 +39,7 @@ export const TOPICS: readonly Topic[] = [
   {
     id: TopicId.Home,
     name: { en: 'Home', id: 'Rumah' },
-    hskUnits: ['hsk1-u7', 'hsk2-u4', 'hsk3-u5', 'hsk3-u6', 'hsk4-u10', 'hsk4-u21'],
+    hskUnits: ['hsk5-u2', 'hsk1-u7', 'hsk2-u4', 'hsk3-u5', 'hsk3-u6', 'hsk4-u10', 'hsk4-u21'],
   },
   {
     id: TopicId.Shop,
@@ -117,7 +117,18 @@ export const TOPICS: readonly Topic[] = [
   {
     id: TopicId.Culture,
     name: { en: 'Culture & fun', id: 'Budaya & hiburan' },
-    hskUnits: ['hsk1-u13', 'hsk2-u12', 'hsk3-u13', 'hsk3-u18', 'hsk3-u21', 'hsk4-u4', 'hsk4-u16', 'hsk4-u17', 'hsk4-u25', 'hsk4-u26'],
+    hskUnits: [
+      'hsk1-u13',
+      'hsk2-u12',
+      'hsk3-u13',
+      'hsk3-u18',
+      'hsk3-u21',
+      'hsk4-u4',
+      'hsk4-u16',
+      'hsk4-u17',
+      'hsk4-u25',
+      'hsk4-u26',
+    ],
   },
 ];
 
@@ -148,7 +159,10 @@ export function topicUnits(topic: TopicId): readonly TopicUnit[] {
       return home === topic ? s.stops.flatMap((st) => (st.unit ? [{ unit: st.unit, line: line.id }] : [])) : [];
     }),
   );
-  return [...hsk, ...lines].map((t, i) => ({ t, i })).sort((a, b) => a.t.unit.level - b.t.unit.level || a.i - b.i).map(({ t }) => t);
+  return [...hsk, ...lines]
+    .map((t, i) => ({ t, i }))
+    .sort((a, b) => a.t.unit.level - b.t.unit.level || a.i - b.i)
+    .map(({ t }) => t);
 }
 
 /** untopicedUnits lists HSK units filed under no topic, or under more than one; the content check wants none. */

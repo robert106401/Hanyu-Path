@@ -67,7 +67,9 @@ for (const u of COURSE)
     for (const w of l.teaches) {
       const e = getWord(w);
       if (e.proper) continue;
-      if (e.level !== u.level) say(`- ${u.id}: teaches ${w} (HSK ${e.level})`);
+      // A scene word (tagged with the line level that first taught it) counts at its syllabus level here.
+      const level = 'scene' in e ? (syllabusLevel(e.hanzi)?.level ?? e.level) : e.level;
+      if (level !== u.level) say(`- ${u.id}: teaches ${w} (HSK ${level})`);
     }
 
 say('## Words used above unit level');
