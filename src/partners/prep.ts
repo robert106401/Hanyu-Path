@@ -1,5 +1,4 @@
 import type { Gloss, Locale } from '../content/types';
-import { UperLink, uperUrl } from './uper';
 
 /**
  * PrepFormat says where a Chinese foundation programme happens: at a school in China, live
@@ -7,6 +6,13 @@ import { UperLink, uperUrl } from './uper';
  */
 export const PrepFormat = { InChina: 'inChina', Online: 'online', Hybrid: 'hybrid' } as const;
 export type PrepFormat = (typeof PrepFormat)[keyof typeof PrepFormat];
+
+/**
+ * PrepKind says who runs a programme: a Chinese university's own foundation year (预科班), or an
+ * education company's pathway programme (留学直通车) that bundles Chinese study with applying.
+ */
+export const PrepKind = { University: 'university', Pathway: 'pathway' } as const;
+export type PrepKind = (typeof PrepKind)[keyof typeof PrepKind];
 
 /** PrepFocus is the kind of degree a programme prepares for, matching CSCA's two Chinese papers. */
 export const PrepFocus = { Any: 'any', Humanities: 'humanities', Stem: 'stem' } as const;
@@ -30,6 +36,7 @@ export type PrepProvider = {
 export type PrepProgram = {
   id: string;
   provider: string;
+  kind: PrepKind;
   title: Gloss;
   summary: Gloss;
   format: PrepFormat;
@@ -45,47 +52,16 @@ export type PrepProgram = {
   checked: string;
 };
 
-/** PREP_PROVIDERS lists the providers with programmes on the list. UPER Education is the first. */
-export const PREP_PROVIDERS: readonly PrepProvider[] = [
-  { id: 'uper', name: 'UPER Education', partner: true, advisorUrl: (locale) => uperUrl(UperLink.Advisor, locale) },
-];
+/** PREP_PROVIDERS lists the providers with programmes on the list. */
+export const PREP_PROVIDERS: readonly PrepProvider[] = [];
 
 /**
- * PREP_PROGRAMS lists every programme, partner programmes first. The two UPER courses are as its
- * homepage described them on 2026-12-14; programmes from other providers join here.
+ * PREP_PROGRAMS lists every programme, partner programmes first. It is empty until providers'
+ * foundation programmes are confirmed: UPER Education's online courses are language classes,
+ * not foundation programmes, so they stay on its partner card instead.
  */
-export const PREP_PROGRAMS: readonly PrepProgram[] = [
-  {
-    id: 'uper-academic-social',
-    provider: 'uper',
-    title: { en: 'Academic Chinese for Social Sciences', id: 'Bahasa Mandarin Akademik untuk Ilmu Sosial' },
-    summary: {
-      en: 'Prepares you to study social-science subjects at a Chinese university, in Chinese.',
-      id: 'Menyiapkanmu kuliah jurusan ilmu sosial di universitas Tiongkok, dalam bahasa Mandarin.',
-    },
-    format: PrepFormat.Online,
-    focus: PrepFocus.Humanities,
-    weeks: 12.5,
-    starts: ['2026-07-01'],
-    enrolUrl: (locale) => uperUrl(UperLink.Academic, locale),
-    checked: '2026-12-14',
-  },
-  {
-    id: 'uper-academic-stem',
-    provider: 'uper',
-    title: { en: 'Academic Chinese for STEM Studies', id: 'Bahasa Mandarin Akademik untuk STEM' },
-    summary: {
-      en: 'Prepares you to study science, engineering and technology at a Chinese university, in Chinese.',
-      id: 'Menyiapkanmu kuliah sains, teknik, dan teknologi di universitas Tiongkok, dalam bahasa Mandarin.',
-    },
-    format: PrepFormat.Online,
-    focus: PrepFocus.Stem,
-    weeks: 12.5,
-    starts: ['2026-07-01'],
-    enrolUrl: (locale) => uperUrl(UperLink.Academic, locale),
-    checked: '2026-12-14',
-  },
-];
+export const PREP_PROGRAMS: readonly PrepProgram[] = [];
 
-/** providerOf finds a programme's provider; every programme names one that is listed. */
-export const providerOf = (program: PrepProgram): PrepProvider => PREP_PROVIDERS.find((p) => p.id === program.provider) ?? PREP_PROVIDERS[0];
+/** providerOf finds a programme's provider, falling back to its id as a name if it is not listed yet. */
+export const providerOf = (program: PrepProgram): PrepProvider =>
+  PREP_PROVIDERS.find((p) => p.id === program.provider) ?? { id: program.provider, name: program.provider, partner: false };

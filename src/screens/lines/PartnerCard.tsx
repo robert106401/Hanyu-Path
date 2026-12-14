@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Linking, Modal, Pressable, StyleSheet, View } from 'react-native';
+import { ActionCard } from '../../components/ActionCard';
 import { Text } from '../../components/Text';
 import { Button, ButtonTone } from '../../components/ui';
 import type { Line } from '../../content/lines';
@@ -54,21 +55,14 @@ export function PartnerCard(props: { line: Line; completed: readonly string[]; l
   const applied = line.sections[0].stops.every((st) => !st.unit || props.completed.includes(st.unit.id));
   return (
     <>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${COPY.name[locale]} · ${COPY.open[locale]}`}
+      <ActionCard
+        tag={COPY.partner[locale]}
+        title={COPY.name[locale]}
+        body={(applied ? COPY.pitchReady : COPY.pitchStart)[locale]}
+        action={COPY.open[locale]}
+        tone={{ ink: line.edge, soft: line.soft }}
         onPress={() => setOpen(true)}
-        style={({ pressed }) => [styles.card, { borderColor: line.color }, pressed && styles.pressed]}
-      >
-        <View style={styles.head}>
-          <View style={[styles.badge, { backgroundColor: line.soft }]}>
-            <Text style={[styles.badgeText, { color: line.edge }]}>{COPY.partner[locale]}</Text>
-          </View>
-          <Text style={styles.name}>{COPY.name[locale]}</Text>
-        </View>
-        <Text style={styles.pitch}>{(applied ? COPY.pitchReady : COPY.pitchStart)[locale]}</Text>
-        <Text style={[styles.more, { color: line.edge }]}>{COPY.open[locale]} →</Text>
-      </Pressable>
+      />
       <Modal transparent animationType="slide" visible={open} onRequestClose={() => setOpen(false)}>
         <View style={styles.overlay}>
           <Pressable accessibilityRole="button" accessibilityLabel={COPY.close[locale]} style={styles.dim} onPress={() => setOpen(false)} />
@@ -112,14 +106,8 @@ function Offer(props: { title: string; body: string; cta: string; tone?: ButtonT
 }
 
 const styles = StyleSheet.create({
-  card: { marginTop: 18, borderRadius: 16, borderWidth: 1.5, backgroundColor: UI.surface, padding: 14, gap: 8 },
-  pressed: { opacity: 0.85 },
-  head: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
   badge: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 },
   badgeText: { fontSize: 12, fontWeight: '700' },
-  name: { fontSize: 16, fontWeight: '800', color: UI.ink },
-  pitch: { fontSize: 14, lineHeight: 20, color: UI.muted },
-  more: { fontSize: 14, fontWeight: '700' },
   overlay: { flex: 1, justifyContent: 'flex-end' },
   dim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(34,33,42,0.42)' },
   sheet: {

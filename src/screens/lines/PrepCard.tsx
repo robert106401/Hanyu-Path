@@ -1,27 +1,32 @@
 import { useState } from 'react';
 import { Linking, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActionCard } from '../../components/ActionCard';
 import { Text } from '../../components/Text';
 import { Button, ButtonTone } from '../../components/ui';
 import type { Line } from '../../content/lines';
 import type { Gloss, Locale } from '../../content/types';
-import { PREP_PROGRAMS, PrepFocus, PrepFormat, providerOf, type PrepProgram } from '../../partners/prep';
+import { PREP_PROGRAMS, PrepFocus, PrepFormat, PrepKind, providerOf, type PrepProgram } from '../../partners/prep';
 import { UI } from '../../theme';
 
 const COPY = {
-  tag: { en: 'Foundation programmes · 预科', id: 'Program persiapan · 预科' },
+  tag: { en: 'Foundation & pathway · 预科 · 直通车', id: 'Persiapan & jalur · 预科 · 直通车' },
   title: { en: 'Intensive Chinese before you go', id: 'Mandarin intensif sebelum berangkat' },
   pitch: {
-    en: 'Compare Chinese foundation programmes from different schools: a few focused months to reach university level.',
-    id: 'Bandingkan program persiapan bahasa Mandarin dari berbagai lembaga: beberapa bulan fokus untuk siap kuliah.',
+    en: 'Compare university foundation years and pathway programmes: a few focused months of Chinese before your degree.',
+    id: 'Bandingkan program persiapan universitas dan program jalur kuliah: beberapa bulan fokus belajar Mandarin sebelum kuliah.',
   },
   count: { en: '{n} programmes · {p} providers', id: '{n} program · {p} lembaga' },
   countOne: { en: '{n} programmes · 1 provider', id: '{n} program · 1 lembaga' },
+  soon: { en: 'Programmes joining soon', id: 'Program segera hadir' },
   browse: { en: 'Browse programmes', id: 'Lihat program' },
   heading: { en: 'Chinese foundation programmes', id: 'Program persiapan bahasa Mandarin' },
   intro: {
-    en: 'Programmes that get you to university-level Chinese before your degree starts. Details come from each provider; check their page for current dates and fees.',
-    id: 'Program untuk mencapai bahasa Mandarin tingkat kuliah sebelum studimu dimulai. Rinciannya dari tiap lembaga; cek halaman mereka untuk jadwal dan biaya terbaru.',
+    en: "Foundation years run by Chinese universities, and pathway programmes run by education companies, that get your Chinese to degree level before you start. Details come from each provider; check their page for current dates and fees.",
+    id: 'Program persiapan dari universitas di Tiongkok dan program jalur kuliah dari lembaga pendidikan, untuk menyiapkan bahasa Mandarinmu sebelum kuliah dimulai. Rinciannya dari tiap lembaga; cek halaman mereka untuk jadwal dan biaya terbaru.',
   },
+  type: { en: 'Type', id: 'Jenis' },
+  university: { en: 'University foundation year', id: 'Program persiapan universitas' },
+  pathway: { en: 'Pathway programme', id: 'Program jalur kuliah' },
   where: { en: 'Where', id: 'Tempat' },
   goal: { en: 'Degree', id: 'Jurusan' },
   all: { en: 'All', id: 'Semua' },
@@ -37,8 +42,8 @@ const COPY = {
   enrol: { en: 'Enrol on their site', id: 'Daftar di situs mereka' },
   advisor: { en: 'Ask an advisor', id: 'Tanya konsultan' },
   none: {
-    en: 'No programmes here yet. Programmes at Chinese universities and other schools are joining soon.',
-    id: 'Belum ada program di sini. Program dari universitas di Tiongkok dan lembaga lain segera bergabung.',
+    en: 'No programmes here yet. University foundation years and pathway programmes are joining soon.',
+    id: 'Belum ada program di sini. Program persiapan universitas dan program jalur kuliah segera bergabung.',
   },
   footer: {
     en: 'Hanyu Path lists programmes to help you compare. Enrolment, fees and visas are handled by each provider.',
@@ -55,21 +60,25 @@ const ALL = 'all';
 type FormatFilter = PrepFormat | typeof ALL;
 type FocusFilter = Exclude<PrepFocus, typeof PrepFocus.Any> | typeof ALL;
 
-/** Filters is what the list is narrowed to: where the programme runs and which degree it suits. */
-type Filters = { format: FormatFilter; focus: FocusFilter };
+/** Filters is what the list is narrowed to: who runs the programme, where, and which degree it suits. */
+type KindFilter = PrepKind | typeof ALL;
+type Filters = { kind: KindFilter; format: FormatFilter; focus: FocusFilter };
 
 const FORMAT_LABEL: Record<PrepFormat, Gloss> = { inChina: COPY.inChina, online: COPY.online, hybrid: COPY.hybrid };
+const KIND_LABEL: Record<PrepKind, Gloss> = { university: COPY.university, pathway: COPY.pathway };
 const FOCUS_LABEL: Record<PrepFocus, Gloss> = { any: COPY.anyFocus, humanities: COPY.humanities, stem: COPY.stem };
 
 const matches = (p: PrepProgram, f: Filters) =>
+  (f.kind === ALL || p.kind === f.kind) &&
   (f.format === ALL || p.format === f.format) && (f.focus === ALL || p.focus === f.focus || p.focus === PrepFocus.Any);
 
 const dayLabel = (iso: string, locale: Locale) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString(locale === 'id' ? 'id-ID' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 /**
- * PrepCard is the study line's entry to Chinese foundation programmes (预科): intensive courses
- * learners take in the months before a degree in China. It opens a list that gathers programmes
+ * PrepCard is the entry to Chinese foundation programmes: universities' own foundation years
+ * (预科班) and education companies' pathway programmes (留学直通车), taken in the months before a
+ * degree in China. It opens a list that gathers programmes
  * from several providers, filtered by where they run and which degree they suit, and each links
  * to the provider's own page to enrol. Providers and programmes live in partners/prep.ts.
  */
@@ -79,20 +88,19 @@ export function PrepCard(props: { line: Line; locale: Locale }) {
   const providers = new Set(PREP_PROGRAMS.map((p) => p.provider)).size;
   return (
     <>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${COPY.title[locale]} · ${COPY.browse[locale]}`}
+      <ActionCard
+        tag={COPY.tag[locale]}
+        title={COPY.title[locale]}
+        body={COPY.pitch[locale]}
+        note={
+          PREP_PROGRAMS.length === 0
+            ? COPY.soon[locale]
+            : fill((providers === 1 ? COPY.countOne : COPY.count)[locale], { n: PREP_PROGRAMS.length, p: providers })
+        }
+        action={COPY.browse[locale]}
+        tone={{ ink: line.edge, soft: line.soft }}
         onPress={() => setOpen(true)}
-        style={({ pressed }) => [styles.card, { backgroundColor: line.soft }, pressed && styles.pressed]}
-      >
-        <Text style={[styles.tag, { color: line.edge }]}>{COPY.tag[locale]}</Text>
-        <Text style={styles.cardTitle}>{COPY.title[locale]}</Text>
-        <Text style={styles.body}>{COPY.pitch[locale]}</Text>
-        <View style={styles.cardFoot}>
-          <Text style={styles.meta}>{fill((providers === 1 ? COPY.countOne : COPY.count)[locale], { n: PREP_PROGRAMS.length, p: providers })}</Text>
-          <Text style={[styles.more, { color: line.edge }]}>{COPY.browse[locale]} →</Text>
-        </View>
-      </Pressable>
+      />
       <Modal animationType="slide" visible={open} onRequestClose={() => setOpen(false)}>
         <PrepList line={line} locale={locale} onClose={() => setOpen(false)} />
       </Modal>
@@ -103,8 +111,9 @@ export function PrepCard(props: { line: Line; locale: Locale }) {
 /** PrepList is the full-screen list of programmes with its two filter rows. */
 function PrepList(props: { line: Line; locale: Locale; onClose: () => void }) {
   const { line, locale } = props;
-  const [filters, setFilters] = useState<Filters>({ format: ALL, focus: ALL });
+  const [filters, setFilters] = useState<Filters>({ kind: ALL, format: ALL, focus: ALL });
   const shown = PREP_PROGRAMS.filter((p) => matches(p, filters));
+  const kinds: readonly KindFilter[] = [ALL, PrepKind.University, PrepKind.Pathway];
   const formats: readonly FormatFilter[] = [ALL, PrepFormat.InChina, PrepFormat.Online];
   const focuses: readonly FocusFilter[] = [ALL, PrepFocus.Humanities, PrepFocus.Stem];
   return (
@@ -120,6 +129,14 @@ function PrepList(props: { line: Line; locale: Locale; onClose: () => void }) {
           {COPY.heading[locale]}
         </Text>
         <Text style={styles.body}>{COPY.intro[locale]}</Text>
+        <ChipRow
+          label={COPY.type[locale]}
+          values={kinds}
+          selected={filters.kind}
+          name={(v) => (v === ALL ? COPY.all : KIND_LABEL[v])[locale]}
+          line={line}
+          onSelect={(kind) => setFilters({ ...filters, kind })}
+        />
         <ChipRow
           label={COPY.where[locale]}
           values={formats}
@@ -183,6 +200,7 @@ function ProgramCard(props: { program: PrepProgram; line: Line; locale: Locale }
   const { program: p, line, locale } = props;
   const provider = providerOf(p);
   const facts = [
+    KIND_LABEL[p.kind][locale],
     FORMAT_LABEL[p.format][locale],
     p.city?.[locale],
     fill(COPY.weeks[locale], { n: p.weeks.toLocaleString(locale) }),
@@ -219,14 +237,9 @@ function ProgramCard(props: { program: PrepProgram; line: Line; locale: Locale }
 }
 
 const styles = StyleSheet.create({
-  card: { marginTop: 18, borderRadius: 16, padding: 14, gap: 6 },
-  pressed: { opacity: 0.85 },
   tag: { fontSize: 12, fontWeight: '800', letterSpacing: 0.3 },
-  cardTitle: { fontSize: 17, fontWeight: '800', color: UI.ink },
   body: { fontSize: 14, lineHeight: 20, color: UI.muted },
-  cardFoot: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 2 },
   meta: { fontSize: 12, color: UI.muted },
-  more: { fontSize: 14, fontWeight: '700' },
   screen: { flex: 1, backgroundColor: UI.bg },
   top: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: 12, paddingTop: 10 },
   close: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: UI.surface },
