@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from 'react';
-import { cssVar, UiToken, type UiPalette } from '../theme';
-import { ThemeId, THEMES, type Theme } from './themes';
+import { cssVar, ThemeStyle, UiToken, type UiPalette } from '../theme';
+import { DEFAULT_THEME, HomeLayout, ThemeId, THEMES, type Theme } from './themes';
 
 const KEY = 'hanyu.theme';
+const LAYOUT_KEY = 'hanyu.homeLayout';
 const STYLE_ID = 'hanyu-theme';
 
 /** THEMES_SUPPORTED says whether this build can switch themes (the web paints them through CSS variables). */
@@ -14,9 +15,9 @@ const isThemeId = (value: string | null): value is ThemeId =>
 const readSaved = (): ThemeId => {
   try {
     const saved = localStorage.getItem(KEY);
-    return isThemeId(saved) ? saved : ThemeId.Classic;
+    return isThemeId(saved) ? saved : DEFAULT_THEME;
   } catch {
-    return ThemeId.Classic;
+    return DEFAULT_THEME;
   }
 };
 
@@ -41,13 +42,27 @@ const css = (id: ThemeId): string => {
   const tints = (theme.levelTints ?? []).map((tint, i) => `--hp-level-tint-${i + 1}:${tint};`).join('');
   const vars = Object.values(UiToken).map((token) => `${cssVar(token)}:${palette[token]};`).join('') + tints;
   return (
-    `:root{${vars}--hp-blur:${blur};color-scheme:${theme.dark ? 'dark' : 'light'};}` +
+    `:root{${vars}--hp-blur:${blur};--hp-font:${theme.font};color-scheme:${theme.dark ? 'dark' : 'light'};}` +
     `html,body{background:${theme.backdrop};}` +
     `#root{background:transparent;}`
   );
 };
 
+const isLayout = (value: string | null): value is HomeLayout =>
+  value !== null && (Object.values(HomeLayout) as readonly string[]).includes(value);
+
+const readLayout = (): HomeLayout | null => {
+  try {
+    const saved = localStorage.getItem(LAYOUT_KEY);
+    return isLayout(saved) ? saved : null;
+  } catch {
+    return null;
+  }
+};
+
 let current = readSaved();
+/** chosenLayout is the learner's own home layout pick, or null to follow the theme. */
+let chosenLayout = readLayout();
 const listeners = new Set<() => void>();
 
 const paint = (id: ThemeId) => {
@@ -72,6 +87,17 @@ export function setTheme(id: ThemeId): void {
   listeners.forEach((notify) => notify());
 }
 
+/** setHomeLayout picks the home screen's lesson layout and remembers it on this device. */
+export function setHomeLayout(layout: HomeLayout): void {
+  chosenLayout = layout;
+  try {
+    localStorage.setItem(LAYOUT_KEY, layout);
+  } catch {
+    // Private modes may block storage; the layout still applies for this visit.
+  }
+  listeners.forEach((notify) => notify());
+}
+
 const subscribe = (notify: () => void) => {
   listeners.add(notify);
   return () => listeners.delete(notify);
@@ -88,4 +114,19 @@ export function useThemeId(): ThemeId {
  */
 export function useUiPalette(): UiPalette {
   return THEMES[useThemeId()].palette;
+}
+
+/** useThemeStyle returns how the current look draws shapes, type and the mascot. */
+export function useThemeStyle(): ThemeStyle {
+  return THEMES[useThemeId()].style;
+}
+
+/**
+ * useHomeLayout returns the home screen's lesson layout: the learner's own pick, or
+ * until they make one, the map for playful themes and the outline for refined ones.
+ */
+export function useHomeLayout(): HomeLayout {
+  const style = useThemeStyle();
+  const chosen = useSyncExternalStore(subscribe, () => chosenLayout);
+  return chosen ?? (style === ThemeStyle.Refined ? HomeLayout.List : HomeLayout.Map);
 }

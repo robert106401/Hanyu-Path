@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { COURSE } from '../content/course';
+import { LineId } from '../content/lines';
 import { Locale, type Lesson } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { awardBadges } from './achievements';
@@ -8,6 +9,8 @@ import { addWords, reviewWord, type Deck } from './srs';
 /** Progress is everything the learner keeps between visits. */
 export type Progress = {
   locale: Locale;
+  /** line is the learning line the home screen shows: the HSK trunk or a life or work branch. */
+  line: LineId;
   xp: number;
   completed: readonly string[];
   streak: { days: number; lastDay: string | null };
@@ -57,6 +60,7 @@ export type ProgressAction =
   | { type: 'reviewFinished'; mastered: readonly string[]; xp: number; today: string; now: Date }
   | { type: 'mistakeRecorded'; key: string; today: string }
   | { type: 'localeChanged'; locale: Locale }
+  | { type: 'lineChanged'; line: LineId }
   | { type: 'examFinished'; paperId: string; attempt: ExamAttempt };
 
 const STORAGE_KEY = 'hanyu.progress.v1';
@@ -65,6 +69,7 @@ const NO_FEATS: Feats = { badges: [], bestStreak: 0, perfect: 0, lessonMs: {} };
 
 const INITIAL: Progress = {
   locale: Locale.En,
+  line: LineId.Hsk,
   xp: 0,
   completed: [],
   streak: { days: 0, lastDay: null },
@@ -98,6 +103,8 @@ function applyAction(state: Progress, action: ProgressAction): Progress {
   switch (action.type) {
     case 'localeChanged':
       return { ...state, locale: action.locale };
+    case 'lineChanged':
+      return { ...state, line: action.line };
     case 'examFinished': {
       const attempts = [...(state.exams[action.paperId] ?? []), action.attempt].slice(-EXAM_HISTORY);
       return { ...state, exams: { ...state.exams, [action.paperId]: attempts } };
@@ -134,6 +141,8 @@ function applyAction(state: Progress, action: ProgressAction): Progress {
 }
 
 const isLocale = (v: unknown): v is Locale => v === Locale.En || v === Locale.Id;
+
+const isLine = (v: unknown): v is LineId => Object.values(LineId).some((l) => l === v);
 
 const numberOr = (v: unknown, fallback: number): number => (typeof v === 'number' && Number.isFinite(v) ? v : fallback);
 
@@ -179,6 +188,7 @@ export function parseProgress(raw: string | null): Progress {
     const data: Partial<Progress> = JSON.parse(raw);
     const base: Progress = {
       locale: isLocale(data.locale) ? data.locale : INITIAL.locale,
+      line: isLine(data.line) ? data.line : INITIAL.line,
       xp: typeof data.xp === 'number' ? data.xp : 0,
       completed: Array.isArray(data.completed) ? data.completed.filter((c) => typeof c === 'string') : [],
       streak: data.streak ?? INITIAL.streak,
@@ -270,6 +280,7 @@ export function mergeProgress(device: Progress, cloud: Progress): Progress {
 
   return {
     locale: device.locale,
+    line: device.line,
     xp: Math.max(device.xp, cloud.xp),
     completed: [...new Set([...cloud.completed, ...device.completed])],
     streak,

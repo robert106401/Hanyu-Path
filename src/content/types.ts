@@ -21,7 +21,16 @@ export type WordEntry = {
   gloss: Gloss;
   level: HskLevel;
   proper?: true;
+  /**
+   * scene marks a word the 2025 syllabus does not list but a real-life scene cannot do without
+   * (清真 halal, 助理 assistant). Only the life and work lines may teach scene words, at most
+   * SCENE_WORDS_PER_UNIT per unit; they never count toward HSK progress. level is the level of the unit that teaches it.
+   */
+  scene?: true;
 };
+
+/** SCENE_WORDS_PER_UNIT caps how many scene words one life or work unit may teach (Hui, 2026-12-13). */
+export const SCENE_WORDS_PER_UNIT = 6;
 
 /** Punct lists the punctuation tokens allowed inside a sentence. */
 export const Punct = ['，', '。', '？', '！'] as const;
@@ -31,7 +40,17 @@ export type Punct = (typeof Punct)[number];
 export type Token = WordId | Punct;
 
 /** Character lists the recurring story characters who speak in exercises. */
-export const Character = { Rina: 'rina', Wang: 'wang', Li: 'li' } as const;
+export const Character = {
+  Rina: 'rina',
+  Wang: 'wang',
+  Li: 'li',
+  /** Waiter is the restaurant server of the life line's eating scenes. */
+  Waiter: 'waiter',
+  /** Manager is Dewi's Chinese manager on the work line. */
+  Manager: 'manager',
+  /** Colleague is Dewi's Chinese colleague on the work line. */
+  Colleague: 'colleague',
+} as const;
 export type Character = (typeof Character)[keyof typeof Character];
 
 /**
@@ -67,6 +86,10 @@ export const ExerciseKind = {
   Compose: 'compose',
   Essay: 'essay',
   Retell: 'retell',
+  Chat: 'chat',
+  Spot: 'spot',
+  Overhear: 'overhear',
+  Culture: 'culture',
 } as const;
 
 /** Line is one sentence of a passage; dialogue lines name their speaker, narration has none. */
@@ -118,7 +141,12 @@ export type Exercise =
   | { kind: typeof ExerciseKind.ReadPassage; passage: Passage; question: Question; part?: Part }
   | { kind: typeof ExerciseKind.Study; passage: Passage }
   | { kind: typeof ExerciseKind.Cloze; lines: readonly Sentence[]; gaps: readonly Gap[] }
-  | { kind: typeof ExerciseKind.Insert; lines: readonly Sentence[]; removed: readonly number[]; extra: readonly Sentence[] }
+  | {
+      kind: typeof ExerciseKind.Insert;
+      lines: readonly Sentence[];
+      removed: readonly number[];
+      extra: readonly Sentence[];
+    }
   | { kind: typeof ExerciseKind.Order; items: readonly Sentence[]; hint?: Gloss }
   | { kind: typeof ExerciseKind.Contrast; words: readonly [WordId, WordId]; note: Gloss; sentence: Sentence }
   | { kind: typeof ExerciseKind.Collocate; pairs: readonly (readonly [WordId, WordId])[] }
@@ -131,7 +159,61 @@ export type Exercise =
       checklist: readonly Gloss[];
       model: readonly Sentence[];
     }
-  | { kind: typeof ExerciseKind.Retell; passage: Passage; keywords: readonly WordId[] };
+  | { kind: typeof ExerciseKind.Retell; passage: Passage; keywords: readonly WordId[] }
+  | {
+      /** Chat is one turn of a role-play: earlier lines stay on screen, and a wrong reply shows how the other person reacts. */
+      kind: typeof ExerciseKind.Chat;
+      speaker: Character;
+      history: readonly ChatLine[];
+      prompt: Sentence;
+      options: readonly ChatOption[];
+      answer: number;
+    }
+  | {
+      /** Spot asks the learner to find the answer on a piece of real-life material such as a menu or a sign. */
+      kind: typeof ExerciseKind.Spot;
+      material: Material;
+      question: Sentence;
+      answer: number;
+    }
+  | {
+      /** Overhear plays a voice message or announcement without its text and asks what it said, in the learner's language. */
+      kind: typeof ExerciseKind.Overhear;
+      setting: OverhearSetting;
+      speaker: Character;
+      audio: Sentence;
+      question: Gloss;
+      options: readonly Gloss[];
+      answer: number;
+    }
+  | { kind: typeof ExerciseKind.Culture; card: CultureCard };
+
+/** ChatLine is one earlier line of a role-play; mine marks the learner's own lines. */
+export type ChatLine = { mine: boolean; sentence: Sentence };
+
+/** ChatOption is a reply the learner may pick; reaction is what the other person says back when it is the wrong one. */
+export type ChatOption = { reply: Sentence; reaction?: Sentence };
+
+/** OverhearSetting is where a listening clip comes from, which decides how it is drawn. */
+export const OverhearSetting = { VoiceMessage: 'voice_message', Announcement: 'announcement' } as const;
+export type OverhearSetting = (typeof OverhearSetting)[keyof typeof OverhearSetting];
+
+/** MaterialRow is one line of a menu or sign: the words, plus a price or tag drawn beside them. */
+export type MaterialRow = { words: Sentence; side?: string; tag?: MaterialTag };
+
+/** MaterialTag is a badge drawn on a material row. */
+export const MaterialTag = { Halal: 'halal', Pork: 'pork' } as const;
+export type MaterialTag = (typeof MaterialTag)[keyof typeof MaterialTag];
+
+/** MaterialKind decides how a piece of material is drawn. */
+export const MaterialKind = { Menu: 'menu', Directory: 'directory' } as const;
+export type MaterialKind = (typeof MaterialKind)[keyof typeof MaterialKind];
+
+/** Material is a drawn piece of real-life text, made up for the course (never copied from a real business). */
+export type Material = { kind: MaterialKind; title: Sentence; rows: readonly MaterialRow[] };
+
+/** CultureCard is a short note on how things are done, shown once in a lesson. */
+export type CultureCard = { title: Gloss; body: Gloss; example?: Sentence };
 
 /** GrammarCard explains one grammar point with a rule and example sentences. */
 export type GrammarCard = {
@@ -159,4 +241,6 @@ export type Unit = {
   /** Large decorative hanzi shown on the unit banner. */
   emblem: string;
   lessons: readonly Lesson[];
+  /** goal is the can-do line of a life or work unit: what the learner can do once it is finished. */
+  goal?: Gloss;
 };

@@ -54,14 +54,14 @@ await p.evaluate(() => { const s=[...document.querySelectorAll('div')].find(d=>g
 await shot('results-scrolled');
 await click('Continue');
 await shot('path');
-await click('Mistake book');
+await click('Review'); await click('Mistake book');
 await shot('book');
 await click('Practice mistakes');
 await doStep(L.steps[2]);
 await shot('review-results');
 await click('Continue');
 await shot('book-empty');
-await click('Words');
+await click('Review'); await click('Words');
 await shot('words');
 await click('Learn');
 await shot('learn');

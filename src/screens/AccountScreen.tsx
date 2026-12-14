@@ -8,10 +8,11 @@ import { Panda } from '../components/characters';
 import { Text } from '../components/Text';
 import { StatsRow, TrophyRoom } from '../celebration/AchievementsPanel';
 import { LevelBar } from '../celebration/LevelBar';
-import { Button, ButtonTone, Press3D } from '../components/ui';
+import { Button, ButtonTone, Press3D, useCardShape } from '../components/ui';
+import { useThemeStyle } from '../appearance/store';
 import type { Locale } from '../content/types';
 import type { Progress } from '../state/progress';
-import { COLORS, UI } from '../theme';
+import { COLORS, ThemeStyle, UI } from '../theme';
 
 /**
  * AccountScreen is the Me tab. Signed-in learners see their profile and sync state on top;
@@ -86,8 +87,9 @@ function AuthForm(props: { locale: Locale }) {
   const switchTo = (mode: FormMode) => setForm({ mode, busy: false, notice: null });
   const ready = email.includes('@') && (form.mode === FormMode.Reset || password.length > 0);
 
+  const cardShape = useCardShape();
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, cardShape]}>
       <View style={styles.heroText}>
         <Text style={styles.title}>{at(locale, heading.title)}</Text>
         <Text style={styles.hint}>{at(locale, heading.hint)}</Text>
@@ -182,16 +184,26 @@ function ProfileHero(props: { user: AccountUser | null; sync: SyncState | null; 
   const { locale, user, sync } = props;
   const name = user?.name ?? user?.email?.split('@')[0] ?? at(locale, 'learner');
   const look = sync ? SYNC_LOOK[sync] : null;
+  // The refined look keeps the banner as a plain tint: no bubbles, no watermark, no gold coin avatar.
+  const refined = useThemeStyle() === ThemeStyle.Refined;
   return (
-    <View style={styles.hero}>
-      <View style={styles.banner}>
-        <View style={[styles.bubble, styles.bubbleBig]} />
-        <View style={[styles.bubble, styles.bubbleSmall]} />
-        <Text style={styles.bannerGlyph}>学</Text>
-      </View>
+    <View style={[styles.hero, useCardShape()]}>
+      {refined ? (
+        <View style={[styles.banner, styles.bannerQuiet]} />
+      ) : (
+        <View style={styles.banner}>
+          <View style={[styles.bubble, styles.bubbleBig]} />
+          <View style={[styles.bubble, styles.bubbleSmall]} />
+          <Text style={styles.bannerGlyph}>学</Text>
+        </View>
+      )}
       <View style={styles.heroBody}>
-        <View style={styles.avatar}>
-          {user ? <Text style={styles.avatarText}>{name.slice(0, 1).toUpperCase()}</Text> : <Panda size={62} mood="happy" />}
+        <View style={[styles.avatar, refined && styles.avatarQuiet]}>
+          {user ? (
+            <Text style={[styles.avatarText, refined && { color: UI.primaryEdge }]}>{name.slice(0, 1).toUpperCase()}</Text>
+          ) : (
+            <Panda size={62} mood="happy" />
+          )}
         </View>
         <View style={[styles.heroText, styles.heroNames]}>
           <Text style={styles.title} numberOfLines={1}>
@@ -231,8 +243,9 @@ function ProfileActions(props: { locale: Locale }) {
     if (!result.ok) setConfirmDelete({ busy: false, error: result.error });
   };
 
+  const cardShape = useCardShape();
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, cardShape]}>
       <Button label={at(locale, 'signOut')} tone={ButtonTone.Quiet} onPress={() => void accounts.signOut(locale)} />
 
       {confirmDelete ? (
@@ -287,6 +300,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   banner: { height: 76, backgroundColor: UI.primary, overflow: 'hidden' },
+  bannerQuiet: { height: 64, backgroundColor: UI.primarySoft },
   bubble: { position: 'absolute', borderRadius: 999, backgroundColor: 'rgba(255,255,255,.14)' },
   bubbleBig: { width: 150, height: 150, right: -30, top: -70 },
   bubbleSmall: { width: 70, height: 70, left: 40, top: 30 },
@@ -330,6 +344,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  avatarQuiet: { backgroundColor: UI.primarySoft },
   avatarText: { fontSize: 34, fontWeight: '900', color: '#6B4300' },
   sync: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, marginTop: 2 },
   syncText: { fontSize: 12, fontWeight: '800' },

@@ -26,6 +26,8 @@ type Props = {
   checkLabel: string;
   graded: boolean;
   onGraded: (correct: boolean) => void;
+  /** onChecked hears which choice was checked, for exercises that react to a wrong pick. */
+  onChecked?: (key: string) => void;
 };
 
 /**
@@ -44,6 +46,7 @@ export function ChoiceExercise(props: Props) {
 
   const check = () => {
     const correct = picked === props.answerKey;
+    if (picked !== null) props.onChecked?.(picked);
     if (!correct) shake.value = withSequence(...[-10, 10, -8, 8, -4, 0].map((x) => withTiming(x, { duration: 55 })));
     props.onGraded(correct);
   };

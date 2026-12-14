@@ -1,12 +1,53 @@
+import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
+import { useThemeStyle } from '../appearance/store';
 import { Character } from '../content/types';
-import { COLORS } from '../theme';
+import { COLORS, FONT, ThemeStyle, UI } from '../theme';
+import { Text } from './Text';
 
 const SKIN = { rina: '#E9B48C', wang: '#F1C9A5', li: '#F3CFAE' } as const;
 
-/** Avatar draws one of the story characters as a bust portrait. */
+/** PORTRAITED lists the characters drawn as cartoon busts in the playful look; the rest always wear a monogram. */
+type Portraited = typeof Character.Rina | typeof Character.Wang | typeof Character.Li;
+const isPortraited = (who: Character): who is Portraited =>
+  who === Character.Rina || who === Character.Wang || who === Character.Li;
+
+/**
+ * MONOGRAMS are the refined look's stand-ins for the cartoon portraits: one hanzi
+ * of the character's name on a solid disc, as name badges in a textbook dialogue.
+ */
+const MONOGRAMS: Record<Character, { glyph: string; color: string }> = {
+  rina: { glyph: '丽', color: '#E5534B' },
+  wang: { glyph: '王', color: '#2F9E6A' },
+  li: { glyph: '明', color: '#2E86DE' },
+  waiter: { glyph: '服', color: '#D9822B' },
+  manager: { glyph: '经', color: '#3C4A6B' },
+  colleague: { glyph: '同', color: '#7A5AC8' },
+};
+
+/** MONOGRAM_SCALE is how much of a portrait's box its monogram disc fills, so layouts keep their size. */
+const MONOGRAM_SCALE = 0.62;
+
+/** Monogram is a round badge carrying one hanzi, centred in a box the size of the portrait it replaces. */
+function Monogram(props: { glyph: string; size: number; bg: string; ink: string }) {
+  const d = Math.round(props.size * MONOGRAM_SCALE);
+  return (
+    <View style={[styles.box, { width: props.size, height: props.size }]}>
+      <View style={[styles.disc, { width: d, height: d, borderRadius: d / 2, backgroundColor: props.bg }]}>
+        <Text style={[styles.glyph, { color: props.ink, fontSize: d * 0.46, lineHeight: d * 0.6 }]}>{props.glyph}</Text>
+      </View>
+    </View>
+  );
+}
+
+/** Avatar draws one of the story characters: a cartoon bust when playful, a name monogram when refined. */
 export function Avatar(props: { who: Character; size?: number }) {
   const size = props.size ?? 88;
+  const refined = useThemeStyle() === ThemeStyle.Refined;
+  if (refined || !isPortraited(props.who)) {
+    const m = MONOGRAMS[props.who];
+    return <Monogram glyph={m.glyph} size={size} bg={m.color} ink="#fff" />;
+  }
   return (
     <Svg width={size} height={size} viewBox="0 0 100 100">
       {props.who === Character.Rina && <RinaArt />}
@@ -77,9 +118,17 @@ export function LiArt() {
   );
 }
 
-/** Panda is An'an, the course mascot, sitting and waving. Mood changes the face. */
-export function Panda(props: { size?: number; mood?: 'happy' | 'sad' | 'cheer' }) {
+/**
+ * Panda is An'an, the course mascot, sitting and waving; mood changes the face.
+ * The refined look has no mascot: where the panda only decorates (decorative) it is
+ * left out, and elsewhere the same slot shows a quiet 学 badge instead.
+ */
+export function Panda(props: { size?: number; mood?: 'happy' | 'sad' | 'cheer'; decorative?: boolean }) {
   const size = props.size ?? 120;
+  if (useThemeStyle() === ThemeStyle.Refined) {
+    if (props.decorative) return null;
+    return <Monogram glyph="学" size={size} bg={UI.primarySoft} ink={UI.primaryEdge} />;
+  }
   const mood = props.mood ?? 'happy';
   const ink = COLORS.ink;
   return (
@@ -199,3 +248,9 @@ export function FamilyArt(props: { member: FamilyMember }) {
       );
   }
 }
+
+const styles = StyleSheet.create({
+  box: { alignItems: 'center', justifyContent: 'center' },
+  disc: { alignItems: 'center', justifyContent: 'center' },
+  glyph: { fontFamily: FONT.hanzi, fontWeight: '700' },
+});

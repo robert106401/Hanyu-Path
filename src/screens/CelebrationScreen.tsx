@@ -5,7 +5,7 @@ import Svg, { Path } from 'react-native-svg';
 import { Panda } from '../components/characters';
 import { useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
-import { Button, ButtonTone, Chip, Flame } from '../components/ui';
+import { Button, ButtonTone, Chip, Flame, useCardShape } from '../components/ui';
 import { BadgeSeal, BADGE_TONES, levelTone, Medal, Trophy } from '../celebration/art';
 import { Burst, Confetti, Odometer, Pulse, Rays } from '../celebration/effects';
 import { ct, formatMinutes, weekday } from '../celebration/strings';
@@ -114,13 +114,14 @@ function ShareFooter(props: { locale: Locale; message: string; onContinue: () =>
 
 /** StatRow lays out a celebration's numbers as small cards that drop in one after another. */
 function StatRow(props: { stats: readonly { label: string; value: string }[]; light?: boolean }) {
+  const cardShape = useCardShape();
   return (
     <View style={styles.statRow}>
       {props.stats.map((s, i) => (
         <Animated.View
           key={s.label}
           entering={FadeInDown.delay(700 + i * 120).springify()}
-          style={[styles.stat, props.light && styles.statLight]}
+          style={[styles.stat, cardShape, props.light && styles.statLight]}
         >
           <Text style={[styles.statValue, props.light && { color: '#fff' }]}>{s.value}</Text>
           <Text style={[styles.statLabel, props.light && { color: '#FFE3DC' }]} numberOfLines={1}>
@@ -163,7 +164,7 @@ function UnitMoment(props: { unit: Unit; progress: Progress; onContinue: () => v
           <Medal emblem={unit.emblem} tone={tone} size={compact ? 130 : 168} />
         </Animated.View>
         <Animated.View entering={BounceIn.delay(700)} style={styles.sidePanda}>
-          <Panda size={compact ? 70 : 92} mood="cheer" />
+          <Panda size={compact ? 70 : 92} mood="cheer" decorative />
         </Animated.View>
       </Hero>
       <Animated.View entering={FadeInDown.delay(300)} style={styles.words}>
@@ -262,7 +263,7 @@ function LevelUpMoment(props: { level: number; locale: Locale; onContinue: () =>
         <Text style={styles.hint}>{ct(locale, 'levelUpHint', { n: level })}</Text>
       </Animated.View>
       <Animated.View entering={BounceIn.delay(600)}>
-        <Panda size={compact ? 80 : 110} mood="cheer" />
+        <Panda size={compact ? 80 : 110} mood="cheer" decorative />
       </Animated.View>
     </Stage>
   );

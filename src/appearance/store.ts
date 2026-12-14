@@ -1,5 +1,5 @@
-import { CLASSIC_UI, type UiPalette } from '../theme';
-import { ThemeId } from './themes';
+import { CLASSIC_UI, ThemeStyle, type UiPalette } from '../theme';
+import { HomeLayout, ThemeId } from './themes';
 
 /** THEMES_SUPPORTED is false on native builds, which keep the classic look until they get theme support. */
 export const THEMES_SUPPORTED = false;
@@ -15,4 +15,17 @@ export function useThemeId(): ThemeId {
 /** useUiPalette returns the classic colours on native builds. */
 export function useUiPalette(): UiPalette {
   return CLASSIC_UI;
+}
+
+/** useThemeStyle is always the playful classic style on native builds. */
+export function useThemeStyle(): ThemeStyle {
+  return ThemeStyle.Playful;
+}
+
+/** setHomeLayout does nothing on native builds. */
+export function setHomeLayout(_layout: HomeLayout): void {}
+
+/** useHomeLayout is always the trail map on native builds, matching their classic look. */
+export function useHomeLayout(): HomeLayout {
+  return HomeLayout.Map;
 }

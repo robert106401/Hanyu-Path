@@ -12,6 +12,16 @@ import { Text } from './Text';
 export const Tab = { Learn: 'learn', Words: 'words', Mistakes: 'mistakes', Exams: 'exams', Me: 'me' } as const;
 export type Tab = (typeof Tab)[keyof typeof Tab];
 
+/** REVIEW_LABEL names the one bottom-bar button that holds both word review and the mistake book. */
+const REVIEW_LABEL: Record<Locale, string> = { en: 'Review', id: 'Ulang' };
+
+/** BarItem is one bottom-bar button; Review stands for the words and mistakes tabs together. */
+const BarItem = { Learn: Tab.Learn, Review: 'review', Exams: Tab.Exams, Me: Tab.Me } as const;
+type BarItem = (typeof BarItem)[keyof typeof BarItem];
+
+/** isReviewTab reports whether a tab lives under the Review button (word review or the mistake book). */
+export const isReviewTab = (tab: Tab): boolean => tab === Tab.Words || tab === Tab.Mistakes;
+
 const label = (locale: Locale, tab: Tab): string => {
   if (tab === Tab.Me) return at(locale, 'tabMe');
   if (tab === Tab.Exams) return et(locale, 'tabExams');
@@ -20,8 +30,8 @@ const label = (locale: Locale, tab: Tab): string => {
 };
 
 /**
- * TabBar is the bottom navigation between learning, words, the mistake book, mock exams and the learner's account;
- * badges show pending reviews. The Me tab only appears when accounts are switched on.
+ * TabBar is the bottom navigation between learning, review (words and the mistake book), mock exams and the
+ * learner's account; badges show pending reviews. The Me tab only appears when accounts are switched on.
  */
 export function TabBar(props: {
   tab: Tab;
@@ -31,30 +41,37 @@ export function TabBar(props: {
   showMe: boolean;
   onChange: (tab: Tab) => void;
 }) {
-  const counts: Record<Tab, number> = { learn: 0, words: props.due, mistakes: props.mistakes, exams: 0, me: 0 };
-  const tabs = Object.values(Tab).filter((tab) => tab !== Tab.Me || props.showMe);
+  // Word review and the mistake book share one Review button, which leaves room for a future video tab.
+  const counts: Record<BarItem, number> = { learn: 0, review: props.due + props.mistakes, exams: 0, me: 0 };
+  const items = Object.values(BarItem).filter((item) => item !== BarItem.Me || props.showMe);
+  const itemOf = (tab: Tab): BarItem => {
+    if (tab === Tab.Words || tab === Tab.Mistakes) return BarItem.Review;
+    return tab;
+  };
+  const tabOf = (item: BarItem): Tab => (item === BarItem.Review ? (props.due > 0 || props.mistakes === 0 ? Tab.Words : Tab.Mistakes) : item);
   return (
     <View style={styles.bar}>
-      {tabs.map((tab) => {
-        const on = tab === props.tab;
+      {items.map((item) => {
+        const on = item === itemOf(props.tab);
+        const name = item === BarItem.Review ? REVIEW_LABEL[props.locale] : label(props.locale, item);
         return (
           <Pressable
-            key={tab}
+            key={item}
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
-            accessibilityLabel={label(props.locale, tab)}
-            onPress={() => props.onChange(tab)}
+            accessibilityLabel={name}
+            onPress={() => props.onChange(on && item === BarItem.Review ? props.tab : tabOf(item))}
             style={({ pressed }) => [styles.item, pressed && styles.pressed]}
           >
             <View style={[styles.iconWrap, on && styles.iconOn]}>
-              <TabIcon tab={tab} on={on} />
-              {counts[tab] > 0 && (
+              <TabIcon tab={item === BarItem.Review ? Tab.Words : item} on={on} />
+              {counts[item] > 0 && (
                 <View style={styles.badge}>
-                  <Text style={styles.badgeText}>{counts[tab] > 99 ? '99+' : counts[tab]}</Text>
+                  <Text style={styles.badgeText}>{counts[item] > 99 ? '99+' : counts[item]}</Text>
                 </View>
               )}
             </View>
-            <Text numberOfLines={1} style={[styles.label, on && styles.labelOn]}>{label(props.locale, tab)}</Text>
+            <Text numberOfLines={1} style={[styles.label, on && styles.labelOn]}>{name}</Text>
           </Pressable>
         );
       })}

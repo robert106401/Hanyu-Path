@@ -4,7 +4,7 @@ import { Avatar, Panda } from '../components/characters';
 import { WordPicture } from '../components/pictures';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
-import { Button, Chip, HanziLine, SentenceView, SpeakButton, SpeechBubble } from '../components/ui';
+import { Button, Chip, HanziLine, SentenceView, SpeakButton, SpeechBubble, useCardShape } from '../components/ui';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import { Character, ExerciseKind as K, type Exercise, type Locale, type Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
@@ -13,6 +13,7 @@ import { COLORS, UI, FONT } from '../theme';
 import { BuildExercise } from './BuildExercise';
 import { ChoiceExercise, ChoiceLayout } from './ChoiceExercise';
 import { MatchExercise } from './MatchExercise';
+import { ChatExercise, CultureNote, OverhearExercise, SpotExercise } from './SceneExercises';
 import { SpeakExercise } from './SpeakExercise';
 import { WriteExercise } from './WriteExercise';
 import { ListenPassageExercise, ReadPassageExercise, RetellExercise, StudyExercise } from './PassageExercises';
@@ -40,7 +41,13 @@ export function ExerciseView(props: Props) {
   switch (ex.kind) {
     case K.NewWord:
       return (
-        <NewWordCard word={ex.word} example={ex.example} collocations={ex.collocations} locale={locale} onAdvance={props.onAdvance} />
+        <NewWordCard
+          word={ex.word}
+          example={ex.example}
+          collocations={ex.collocations}
+          locale={locale}
+          onAdvance={props.onAdvance}
+        />
       );
 
     case K.Grammar: {
@@ -200,10 +207,14 @@ export function ExerciseView(props: Props) {
       return <MatchExercise words={ex.words} locale={locale} onGraded={props.onGraded} />;
 
     case K.ListenPassage:
-      return <ListenPassageExercise {...shared} locale={locale} passage={ex.passage} question={ex.question} part={ex.part} />;
+      return (
+        <ListenPassageExercise {...shared} locale={locale} passage={ex.passage} question={ex.question} part={ex.part} />
+      );
 
     case K.ReadPassage:
-      return <ReadPassageExercise {...shared} locale={locale} passage={ex.passage} question={ex.question} part={ex.part} />;
+      return (
+        <ReadPassageExercise {...shared} locale={locale} passage={ex.passage} question={ex.question} part={ex.part} />
+      );
 
     case K.Study:
       return <StudyExercise passage={ex.passage} locale={locale} onAdvance={props.onAdvance} />;
@@ -240,7 +251,57 @@ export function ExerciseView(props: Props) {
       );
 
     case K.Retell:
-      return <RetellExercise {...shared} locale={locale} passage={ex.passage} keywords={ex.keywords} onAdvance={props.onAdvance} />;
+      return (
+        <RetellExercise
+          {...shared}
+          locale={locale}
+          passage={ex.passage}
+          keywords={ex.keywords}
+          onAdvance={props.onAdvance}
+        />
+      );
+    case K.Chat:
+      return (
+        <ChatExercise
+          locale={locale}
+          graded={props.graded}
+          onGraded={props.onGraded}
+          speaker={ex.speaker}
+          history={ex.history}
+          prompt={ex.prompt}
+          options={ex.options}
+          answer={ex.answer}
+        />
+      );
+
+    case K.Spot:
+      return (
+        <SpotExercise
+          locale={locale}
+          graded={props.graded}
+          onGraded={props.onGraded}
+          material={ex.material}
+          question={ex.question}
+          answer={ex.answer}
+        />
+      );
+
+    case K.Overhear:
+      return (
+        <OverhearExercise
+          locale={locale}
+          graded={props.graded}
+          onGraded={props.onGraded}
+          speaker={ex.speaker}
+          audio={ex.audio}
+          question={ex.question}
+          options={ex.options}
+          answer={ex.answer}
+        />
+      );
+
+    case K.Culture:
+      return <CultureNote card={ex.card} locale={locale} onAdvance={props.onAdvance} />;
   }
 }
 
@@ -290,6 +351,7 @@ function NewWordCard(props: {
   const compact = useCompact();
   // From HSK 5 most new words are abstract: only words with a real drawing get a picture.
   const picture = w.level < 5 || hasPicture(props.word);
+  const cardShape = useCardShape();
   return (
     <ExerciseLayout footer={<Button label={t(props.locale, 'continue')} onPress={props.onAdvance} />}>
       <View>
@@ -297,7 +359,7 @@ function NewWordCard(props: {
           <Chip label={t(props.locale, 'newWord')} bg={UI.primarySoft} ink={UI.primaryEdge} />
           <Chip label={`HSK ${w.level}`} />
         </View>
-        <View style={styles.wordCard}>
+        <View style={[styles.wordCard, cardShape]}>
           {picture ? (
             <View style={styles.picture}>
               <WordPicture word={props.word} width={compact ? 150 : 220} />
@@ -348,7 +410,14 @@ const styles = StyleSheet.create({
   collocations: { marginBottom: 14, gap: 8 },
   collocLabel: { fontSize: 12, fontWeight: '900', color: UI.muted, letterSpacing: 0.5 },
   collocRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  collocChip: { backgroundColor: UI.surface, borderWidth: 2, borderColor: UI.line, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 6 },
+  collocChip: {
+    backgroundColor: UI.surface,
+    borderWidth: 2,
+    borderColor: UI.line,
+    borderRadius: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+  },
   collocHanzi: { fontFamily: FONT.hanzi, fontSize: 17, fontWeight: '700' },
   collocGloss: { fontSize: 12, fontWeight: '600', color: UI.muted },
   exampleCard: { backgroundColor: UI.surface, borderWidth: 2, borderColor: UI.line, borderRadius: 18, padding: 12 },

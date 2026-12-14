@@ -1,4 +1,13 @@
-import { ExerciseKind as K, Punct, type Exercise, type Passage, type Question, type Sentence, type Token, type Unit } from './types';
+import {
+  ExerciseKind as K,
+  Punct,
+  type Exercise,
+  type Passage,
+  type Question,
+  type Sentence,
+  type Token,
+  type Unit,
+} from './types';
 import { STROKES } from './strokes';
 import { getWord, type WordId } from './words';
 
@@ -54,6 +63,18 @@ export function wordsUsed(ex: Exercise): WordId[] {
       return [...ex.targets, ...ex.model.flatMap(sentenceWords)];
     case K.Retell:
       return [...passageWords(ex.passage), ...ex.keywords];
+    case K.Chat:
+      return [
+        ...ex.history.map((l) => l.sentence),
+        ex.prompt,
+        ...ex.options.flatMap((o) => (o.reaction ? [o.reply, o.reaction] : [o.reply])),
+      ].flatMap(sentenceWords);
+    case K.Spot:
+      return [ex.material.title, ex.question, ...ex.material.rows.map((r) => r.words)].flatMap(sentenceWords);
+    case K.Overhear:
+      return sentenceWords(ex.audio);
+    case K.Culture:
+      return ex.card.example ? sentenceWords(ex.card.example) : [];
   }
 }
 
@@ -78,9 +99,11 @@ function shapeIssues(ex: Exercise): string[] {
       if (!ex.options.includes(ex.word)) issues.push(`options do not include the answer ${ex.word}`);
       if (new Set(ex.options).size !== ex.options.length) issues.push('duplicate options');
       const sounds = ex.options.map((o) => getWord(o).pinyin);
-      if (ex.kind === K.Listen && new Set(sounds).size !== sounds.length) issues.push('listening options sound the same');
+      if (ex.kind === K.Listen && new Set(sounds).size !== sounds.length)
+        issues.push('listening options sound the same');
       const glosses = ex.options.map((o) => getWord(o).gloss.en);
-      if (ex.kind === K.ChooseMeaning && new Set(glosses).size !== glosses.length) issues.push('options share an English gloss');
+      if (ex.kind === K.ChooseMeaning && new Set(glosses).size !== glosses.length)
+        issues.push('options share an English gloss');
       return issues;
     }
     case K.Tone: {
@@ -93,11 +116,23 @@ function shapeIssues(ex: Exercise): string[] {
     }
     case K.Match: {
       if (ex.words.length < 3 || ex.words.length > 5) return ['match needs 3–5 words'];
-      if (new Set(ex.words.map((w) => getWord(w).gloss.en)).size !== ex.words.length) return ['match words share an English gloss'];
+      if (new Set(ex.words.map((w) => getWord(w).gloss.en)).size !== ex.words.length)
+        return ['match words share an English gloss'];
       return new Set(ex.words).size === ex.words.length ? [] : ['duplicate match words'];
     }
     case K.Respond:
+    case K.Overhear:
       return ex.answer >= 0 && ex.answer < ex.options.length ? [] : ['answer index out of range'];
+    case K.Chat: {
+      const issues = ex.answer >= 0 && ex.answer < ex.options.length ? [] : ['answer index out of range'];
+      if (ex.options[ex.answer]?.reaction) issues.push('the right reply must not carry a reaction');
+      ex.options.forEach((o, i) => {
+        if (i !== ex.answer && !o.reaction) issues.push(`wrong reply ${i} has no reaction`);
+      });
+      return issues;
+    }
+    case K.Spot:
+      return ex.answer >= 0 && ex.answer < ex.material.rows.length ? [] : ['answer row out of range'];
     case K.Write: {
       if (!getWord(ex.word).hanzi.includes(ex.char)) return [`${ex.char} is not part of ${ex.word}`];
       return STROKES[ex.char] ? [] : [`no stroke data for ${ex.char}; run scripts/gen-strokes.ts`];
@@ -137,14 +172,18 @@ function shapeIssues(ex: Exercise): string[] {
     case K.Essay: {
       const issues: string[] = [];
       if (textLength(ex.model) < ex.minChars) issues.push(`model essay is shorter than ${ex.minChars} characters`);
-      for (const w of ex.targets) if (!ex.model.some((s) => s.tokens.includes(w))) issues.push(`model essay does not use ${w}`);
+      for (const w of ex.targets)
+        if (!ex.model.some((s) => s.tokens.includes(w))) issues.push(`model essay does not use ${w}`);
       return issues;
     }
     case K.Retell:
-      return ex.keywords.filter((w) => !passageWords(ex.passage).includes(w)).map((w) => `keyword ${w} is not in the passage`);
+      return ex.keywords
+        .filter((w) => !passageWords(ex.passage).includes(w))
+        .map((w) => `keyword ${w} is not in the passage`);
     case K.NewWord:
     case K.Grammar:
     case K.Speak:
+    case K.Culture:
       return [];
   }
 }
@@ -175,7 +214,8 @@ export function checkUnit(unit: Unit, known: Set<WordId> = new Set()): ContentIs
     });
 
     for (const id of lesson.teaches) {
-      if (!practised.has(id)) issues.push({ lesson: lesson.id, exercise: -1, message: `${id} is taught but never practised` });
+      if (!practised.has(id))
+        issues.push({ lesson: lesson.id, exercise: -1, message: `${id} is taught but never practised` });
     }
   }
   return issues;

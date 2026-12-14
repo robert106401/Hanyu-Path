@@ -1,4 +1,4 @@
-import { COURSE } from './course';
+import { ALL_UNITS } from './lines';
 import { sentencePinyin, sentenceText } from './sentence';
 import { ExerciseKind as K, type Exercise, type Gloss, type Lesson, type Sentence } from './types';
 import { getWord, type WordId } from './words';
@@ -19,7 +19,7 @@ export const lessonItems = (lesson: Lesson): SessionItem[] =>
 /** findItem looks an exercise key up in the course; it returns null when content has since changed. */
 export function findItem(key: string): { lesson: Lesson; item: SessionItem } | null {
   const [lessonId, index] = key.split('#');
-  const lesson = COURSE.flatMap((u) => u.lessons).find((l) => l.id === lessonId);
+  const lesson = ALL_UNITS.flatMap((u) => u.lessons).find((l) => l.id === lessonId);
   const exercise = lesson?.exercises[Number(index)];
   if (!lesson || !exercise) return null;
   return { lesson, item: { key, exercise } };
@@ -53,9 +53,16 @@ export function answerOf(ex: Exercise): Answer | null {
       return fromSentence(ex.sentence);
     case K.Compose:
       return fromSentence(ex.model);
+    case K.Chat:
+      return fromSentence(ex.options[ex.answer].reply);
+    case K.Spot:
+      return fromSentence(ex.material.rows[ex.answer].words);
+    case K.Overhear:
+      return fromSentence(ex.audio);
     case K.NewWord:
     case K.Grammar:
     case K.Match:
+    case K.Culture:
     case K.Study:
     case K.Cloze:
     case K.Insert:
@@ -94,7 +101,12 @@ export function skillOf(ex: Exercise): Skill | null {
     case K.Build:
       return Skill.Sentences;
     case K.Respond:
+    case K.Chat:
       return Skill.Dialogue;
+    case K.Spot:
+      return Skill.Meaning;
+    case K.Overhear:
+      return Skill.Listening;
     case K.Write:
       return Skill.Writing;
     case K.Speak:
@@ -117,6 +129,7 @@ export function skillOf(ex: Exercise): Skill | null {
     case K.Collocate:
     case K.Essay:
     case K.Retell:
+    case K.Culture:
       return null;
   }
 }
