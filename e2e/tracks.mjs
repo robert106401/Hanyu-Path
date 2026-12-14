@@ -62,6 +62,7 @@ await sleep(600);
 
 for (const unit of units) {
   for (const [li, lesson] of unit.lessons.entries()) {
+    if (!(await visible(lesson.title)) && !(await visible(unit.title)) && unit.section) await click(unit.section);
     if (!(await visible(lesson.title))) await click(unit.title);
     await click(lesson.title);
     for (const [si, s] of lesson.steps.entries()) {

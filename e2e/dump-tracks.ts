@@ -1,4 +1,4 @@
-import { TRACK_UNITS } from '../src/content/lines';
+import { LINES, TRACK_UNITS } from '../src/content/lines';
 import { sentenceText } from '../src/content/sentence';
 import type { Exercise } from '../src/content/types';
 import { getWord, type WordId } from '../src/content/words';
@@ -24,8 +24,12 @@ function step(e: Exercise) {
   }
 }
 const prefix = process.argv[2] ?? '';
+// section is the district or floor tab that lists the unit, which the player taps when the unit is not on screen.
+const sectionOf = (id: string) =>
+  LINES.flatMap((l) => l.sections).find((s) => s.stops.some((st) => st.id === id))?.name.en;
 const units = TRACK_UNITS.filter((u) => u.id.startsWith(prefix)).map((u) => ({
   id: u.id,
+  section: sectionOf(u.id),
   title: u.title.en,
   lessons: u.lessons.map((l) => ({ title: l.title.en, steps: l.exercises.map((e) => ({ ex: e.kind, ...step(e) })) })),
 }));

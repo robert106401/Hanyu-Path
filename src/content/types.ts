@@ -56,6 +56,8 @@ export const Character = {
   Friend: 'friend',
   /** Client is the visiting Chinese client Dewi looks after at the end of the work line's first floor. */
   Client: 'client',
+  /** Recruiter is 周经理, who runs hiring at Dewi's company on the work line's second floor. */
+  Recruiter: 'recruiter',
 } as const;
 export type Character = (typeof Character)[keyof typeof Character];
 

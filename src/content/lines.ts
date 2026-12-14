@@ -13,6 +13,14 @@ import { WORK_1F_LEAVE } from './tracks/work-1f-leave';
 import { WORK_1F_CHAT } from './tracks/work-1f-chat';
 import { WORK_1F_DINNER } from './tracks/work-1f-dinner';
 import { WORK_1F_CLIENT } from './tracks/work-1f-client';
+import { WORK_2F_AD } from './tracks/work-2f-ad';
+import { WORK_2F_CV } from './tracks/work-2f-cv';
+import { WORK_2F_INTRO } from './tracks/work-2f-intro';
+import { WORK_2F_QUESTIONS } from './tracks/work-2f-questions';
+import { WORK_2F_TEST } from './tracks/work-2f-test';
+import { WORK_2F_TERMS } from './tracks/work-2f-terms';
+import { WORK_2F_MOCK } from './tracks/work-2f-mock';
+import { WORK_2F_OFFER } from './tracks/work-2f-offer';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
@@ -156,14 +164,14 @@ export const WORK: Line = {
       name: { en: '2F Job hunt', id: '2F Cari kerja' },
       icon: '2F',
       stops: [
-        stop('work-2f-ad', 'Read a job ad', 'Membaca lowongan', 4),
-        stop('work-2f-cv', 'Write a Chinese CV', 'Menulis CV Mandarin', 4),
-        stop('work-2f-intro', 'One-minute introduction', 'Perkenalan satu menit', 4),
-        stop('work-2f-questions', 'Interview questions', 'Pertanyaan wawancara', 4),
-        stop('work-2f-test', 'On-the-spot tasks', 'Tugas di tempat', 4),
-        stop('work-2f-terms', 'Talk about pay and hours', 'Bicara gaji dan jam kerja', 4),
-        stop('work-2f-offer', 'Get the offer', 'Menerima tawaran', 4),
-        stop('work-2f-mock', 'Challenge: full interview', 'Tantangan: wawancara lengkap', 4),
+        stop(WORK_2F_AD.id, WORK_2F_AD.title.en, WORK_2F_AD.title.id, 4, WORK_2F_AD),
+        stop(WORK_2F_CV.id, WORK_2F_CV.title.en, WORK_2F_CV.title.id, 4, WORK_2F_CV),
+        stop(WORK_2F_INTRO.id, WORK_2F_INTRO.title.en, WORK_2F_INTRO.title.id, 4, WORK_2F_INTRO),
+        stop(WORK_2F_QUESTIONS.id, WORK_2F_QUESTIONS.title.en, WORK_2F_QUESTIONS.title.id, 4, WORK_2F_QUESTIONS),
+        stop(WORK_2F_TEST.id, WORK_2F_TEST.title.en, WORK_2F_TEST.title.id, 4, WORK_2F_TEST),
+        stop(WORK_2F_TERMS.id, WORK_2F_TERMS.title.en, WORK_2F_TERMS.title.id, 4, WORK_2F_TERMS),
+        stop(WORK_2F_MOCK.id, WORK_2F_MOCK.title.en, WORK_2F_MOCK.title.id, 4, WORK_2F_MOCK),
+        stop(WORK_2F_OFFER.id, WORK_2F_OFFER.title.en, WORK_2F_OFFER.title.id, 4, WORK_2F_OFFER),
       ],
     },
     {
