@@ -47,6 +47,10 @@ import { STUDY_ARRIVE_PERMIT } from './tracks/study-arrive-permit';
 import { STUDY_ARRIVE_ROOM } from './tracks/study-arrive-room';
 import { STUDY_ARRIVE_WEEK } from './tracks/study-arrive-week';
 import { STUDY_CLASS_FIRST } from './tracks/study-class-first';
+import { STUDY_ACADEMIC_DISCUSS } from './tracks/study-academic-discuss';
+import { STUDY_ACADEMIC_PAPER } from './tracks/study-academic-paper';
+import { STUDY_ACADEMIC_ADVISOR } from './tracks/study-academic-advisor';
+import { STUDY_ACADEMIC_FINAL } from './tracks/study-academic-final';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
@@ -290,10 +294,10 @@ export const STUDY: Line = {
         stop('study-academic-textbook', 'Read a textbook', 'Membaca buku teks', 5),
         stop('study-academic-lab', 'Lab class (science)', 'Praktikum (sains)', 5),
         stop('study-academic-article', 'Find the argument (humanities)', 'Menemukan argumen (humaniora)', 5),
-        stop('study-academic-discuss', 'Speak up in class', 'Berpendapat di kelas', 5),
-        stop('study-academic-paper', 'Write a short paper', 'Menulis makalah pendek', 5),
-        stop('study-academic-advisor', 'Talk with your supervisor', 'Berdiskusi dengan pembimbing', 5),
-        stop('study-academic-final', 'Challenge: final presentation', 'Tantangan: presentasi akhir', 5),
+        stop('study-academic-discuss', 'Speak up in class', 'Berpendapat di kelas', 5, STUDY_ACADEMIC_DISCUSS),
+        stop('study-academic-paper', 'Write a short paper', 'Menulis makalah pendek', 5, STUDY_ACADEMIC_PAPER),
+        stop('study-academic-advisor', 'Talk with your supervisor', 'Berdiskusi dengan pembimbing', 5, STUDY_ACADEMIC_ADVISOR),
+        stop('study-academic-final', 'Challenge: final presentation', 'Tantangan: presentasi akhir', 5, STUDY_ACADEMIC_FINAL),
       ],
     },
     {
