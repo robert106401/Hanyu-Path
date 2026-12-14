@@ -14,6 +14,7 @@ import { AccountScreen } from './src/screens/AccountScreen';
 import { CelebrationScreen, playMomentSound } from './src/screens/CelebrationScreen';
 import { ExamScreen } from './src/screens/ExamScreen';
 import { ExamsScreen, type ExamShelf } from './src/screens/ExamsScreen';
+import { reportHandIn } from './src/exam/stats';
 import { ExploreScreen, ExploreSection } from './src/screens/ExploreScreen';
 import { VideosScreen } from './src/screens/VideosScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
@@ -282,7 +283,10 @@ function Main() {
           locale={progress.locale}
           onExit={() => setRoute({ screen: 'home', tab: Tab.Exams, shelf: route.paper.level })}
           onRetry={() => setRoute({ screen: 'exam', paper: route.paper, attempt: Date.now() })}
-          onHandedIn={(attempt) => apply({ type: 'examFinished', paperId: route.paper.id, attempt })}
+          onHandedIn={(attempt) => {
+            apply({ type: 'examFinished', paperId: route.paper.id, attempt });
+            reportHandIn(route.paper.id, attempt.total);
+          }}
         />
       );
     }

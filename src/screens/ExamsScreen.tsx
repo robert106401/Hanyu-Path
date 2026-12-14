@@ -10,7 +10,8 @@ import { CSCA } from '../content/lines';
 import { Locale, type Gloss, type HskLevel } from '../content/types';
 import { hasExams, papersOf } from '../exam/papers';
 import { EXAM_SPECS } from '../exam/spec';
-import { et, sectionName } from '../exam/strings';
+import { MIN_SHOWN, useExamStats } from '../exam/stats';
+import { et, PART_LABELS, sectionName } from '../exam/strings';
 import type { ExamPaper } from '../exam/types';
 import { unitPassed, type CourseProgress } from '../state/course';
 import type { ExamAttempt, Progress } from '../state/progress';
@@ -86,7 +87,10 @@ function ShelfTabs(props: { selected: ExamShelf; exams: Progress['exams']; local
             onPress={() => props.onSelect(s)}
             style={[
               styles.tab,
-              { borderColor: on ? colors.edge : UI.line, backgroundColor: filled ? colors.bg : UI.surface },
+              {
+                borderColor: on ? colors.edge : UI.line,
+                backgroundColor: filled ? colors.bg : UI.surface,
+              },
               !solid && styles.tabFlat,
               on && !solid && { backgroundColor: colors.soft },
             ]}
@@ -107,7 +111,6 @@ function ShelfTabs(props: { selected: ExamShelf; exams: Progress['exams']; local
 /** LevelExams is one level's shelf: how far the learner is in that level's course, then a card per paper. */
 function LevelExams(props: { level: HskLevel; locale: Locale; course: CourseProgress; exams: Progress['exams']; onStart: (paper: ExamPaper) => void }) {
   if (!hasExams(props.level)) return <Text style={styles.soonLine}>{et(props.locale, 'comingSoon')}</Text>;
-  const spec = EXAM_SPECS[props.level];
   const units = COURSE.filter((u) => u.level === props.level);
   const passed = units.filter((u) => unitPassed(props.course, u)).length;
   const papers = papersOf(props.level);
@@ -116,43 +119,46 @@ function LevelExams(props: { level: HskLevel; locale: Locale; course: CourseProg
   return (
     <View style={styles.shelf}>
       <Text style={styles.levelLine}>
-        {et(props.locale, 'levelPaper', { q: spec.questions, m: spec.totalMinutes })} · {et(props.locale, 'courseUnits', { done: passed, total: units.length })}
+        {et(props.locale, 'courseUnits', { done: passed, total: units.length })}
       </Text>
       {papers.map((paper) => (
-        <PaperCard key={paper.id} paper={paper} locale={props.locale} attempts={props.exams[paper.id] ?? []} next={paper.id === next?.id} onStart={props.onStart} />
+        <PaperCard
+          key={paper.id}
+          paper={paper}
+          locale={props.locale}
+          attempts={props.exams[paper.id] ?? []}
+          next={paper.id === next?.id}
+          onStart={props.onStart}
+        />
       ))}
     </View>
   );
 }
 
-/** CSCA_PAPERS lists the CSCA subjects and their published format; practice papers come later. */
-const CSCA_PAPERS: readonly { glyph: string; name: Gloss; format: Gloss }[] = [
-  {
-    glyph: '中',
-    name: { en: 'Subject Chinese', id: 'Bahasa Mandarin akademik' },
-    format: { en: '80 questions · 90 minutes · Chinese only', id: '80 soal · 90 menit · hanya bahasa Mandarin' },
-  },
-  ...[
-    { glyph: '数', name: { en: 'Maths', id: 'Matematika' } },
-    { glyph: '物', name: { en: 'Physics', id: 'Fisika' } },
-    { glyph: '化', name: { en: 'Chemistry', id: 'Kimia' } },
-  ].map((p) => ({ ...p, format: { en: '48 questions · 60 minutes · Chinese or English', id: '48 soal · 60 menit · Mandarin atau Inggris' } })),
+/** CSCA_SUBJECTS lists the four CSCA subjects; practice papers for them come later. */
+const CSCA_SUBJECTS: readonly { glyph: string; name: Gloss }[] = [
+  { glyph: '中', name: { en: 'Chinese', id: 'Mandarin' } },
+  { glyph: '数', name: { en: 'Maths', id: 'Matematika' } },
+  { glyph: '物', name: { en: 'Physics', id: 'Fisika' } },
+  { glyph: '化', name: { en: 'Chemistry', id: 'Kimia' } },
 ];
 
-/** CscaExams is the CSCA shelf: each subject's format, with practice papers coming soon. */
+/** CscaExams is the CSCA shelf until its papers exist: one quiet coming-soon card naming the four subjects. */
 function CscaExams(props: { locale: Locale }) {
   return (
-    <View style={styles.shelf}>
-      <Text style={styles.soonLine}>{et(props.locale, 'comingSoon')}</Text>
-      {CSCA_PAPERS.map((p) => (
-        <View key={p.glyph} style={styles.row}>
-          <Text style={[styles.cscaGlyph, { color: CSCA.edge }]}>{p.glyph}</Text>
-          <View style={styles.flex}>
-            <Text style={styles.paperName}>{p.name[props.locale]}</Text>
-            <Text style={styles.meta}>{p.format[props.locale]}</Text>
+    <View style={[styles.csca, { backgroundColor: CSCA.soft, borderColor: CSCA.color }]}>
+      <Text style={[styles.cscaTitle, { color: CSCA.edge }]}>{et(props.locale, 'cscaSoon')}</Text>
+      <Text style={styles.meta}>{et(props.locale, 'cscaHint')}</Text>
+      <View style={styles.cscaRow}>
+        {CSCA_SUBJECTS.map((p) => (
+          <View key={p.glyph} style={styles.cscaSubject}>
+            <Text style={[styles.cscaGlyph, { color: CSCA.edge }]}>{p.glyph}</Text>
+            <Text numberOfLines={1} style={styles.cscaName}>
+              {p.name[props.locale]}
+            </Text>
           </View>
-        </View>
-      ))}
+        ))}
+      </View>
     </View>
   );
 }
@@ -167,7 +173,7 @@ function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly
   const theme = themeOf(paper.level);
   const refined = useThemeStyle() === ThemeStyle.Refined;
   const best = attempts.reduce<ExamAttempt | null>((b, a) => (!b || a.total > b.total ? a : b), null);
-  const last = attempts[attempts.length - 1];
+  const crowd = useExamStats()[paper.id];
   return (
     <View style={[styles.paper, props.next && { borderColor: theme.bg }]}>
       <View style={styles.row}>
@@ -182,48 +188,103 @@ function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly
               </View>
             )}
           </View>
-          {best ? (
-            <>
-              <View style={styles.best}>
-                <Trophy />
-                <Text style={styles.bestText}>
-                  {et(locale, 'best')} {best.total}/{best.max}
-                </Text>
-              </View>
-              <Text style={styles.meta}>{et(locale, 'attemptsLast', { n: attempts.length, date: shortDate(last.at, locale) })}</Text>
-            </>
-          ) : (
-            <Text style={styles.meta}>{et(locale, 'notTaken')}</Text>
+          <Text style={styles.meta}>
+            {et(locale, 'paperSize', {
+              q: spec.questions,
+              m: spec.totalMinutes,
+            })}
+          </Text>
+          {crowd && crowd.n >= MIN_SHOWN && (
+            <Text style={styles.crowd}>
+              {et(locale, 'practised', {
+                n: crowd.n.toLocaleString(locale === Locale.Id ? 'id-ID' : 'en-US'),
+                avg: crowd.avg,
+              })}
+            </Text>
           )}
         </View>
-        <Press3D label={`${et(locale, 'startPaper')} ${et(locale, 'set')} ${paper.set}`} onPress={() => props.onStart(paper)} bg={refined ? UI.primary : theme.bg} edge={refined ? UI.primaryEdge : theme.edge} radius={refined ? undefined : 14}>
+        <Press3D
+          label={`${et(locale, 'startPaper')} ${et(locale, 'set')} ${paper.set}`}
+          onPress={() => props.onStart(paper)}
+          bg={refined ? UI.primary : theme.bg}
+          edge={refined ? UI.primaryEdge : theme.edge}
+          radius={refined ? undefined : 14}
+        >
           <Text style={styles.start}>{best ? et(locale, 'retake') : et(locale, 'startPaper')}</Text>
         </Press3D>
       </View>
       <View style={styles.sections}>
-        {spec.sections.map((s, i) => {
+        {spec.sections.map((s) => {
           const name = sectionName(s.kind, paper.level);
           const count = s.parts.reduce((n, p) => n + p.count, 0);
-          const score = best?.points[i];
           return (
             <View key={s.kind} style={styles.section}>
-              <View style={[styles.sectionTrack, { backgroundColor: levelTint(paper.level) }]}>
-                {score !== undefined && <View style={[styles.sectionFill, { width: `${score}%`, backgroundColor: theme.bg }]} />}
-              </View>
               <Text numberOfLines={1} style={styles.sectionName}>
                 {name.zh} <Text style={styles.sectionGloss}>{name.gloss[locale]}</Text>
               </Text>
               <Text numberOfLines={1} style={styles.sectionMeta}>
-                {score === undefined ? et(locale, 'sectionSize', { q: count, m: s.minutes }) : et(locale, 'sectionScore', { score, q: count })}
+                {et(locale, 'sectionSize', { q: count, m: s.minutes })}
               </Text>
             </View>
           );
         })}
       </View>
-      {attempts.length > 1 && (
+      <QuestionTypes paper={paper} locale={locale} />
+      {best && <BestRecord paper={paper} best={best} attempts={attempts} locale={locale} />}
+    </View>
+  );
+}
+
+/** QuestionTypes folds out the paper's parts: each section's question types and how many of each. */
+function QuestionTypes(props: { paper: ExamPaper; locale: Locale }) {
+  const [open, setOpen] = useState(false);
+  const { paper, locale } = props;
+  return (
+    <View style={styles.types}>
+      <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={() => setOpen(!open)} style={styles.typesToggle}>
+        <Text style={styles.typesToggleText}>{et(locale, 'questionTypes')}</Text>
+        <Text style={styles.typesToggleText}>{open ? '▴' : '▾'}</Text>
+      </Pressable>
+      {open &&
+        EXAM_SPECS[paper.level].sections.map((s) => (
+          <View key={s.kind} style={styles.typeSection}>
+            <Text style={styles.sectionName}>{sectionName(s.kind, paper.level).zh}</Text>
+            {s.parts.map((p, i) => (
+              <View key={p.kind + i} style={styles.typeRow}>
+                <Text style={styles.typeNum}>{i + 1}</Text>
+                <Text style={[styles.typeName, styles.flex]}>{PART_LABELS[p.kind][locale]}</Text>
+                <Text style={styles.typeNum}>{et(locale, 'partCount', { n: p.count })}</Text>
+              </View>
+            ))}
+          </View>
+        ))}
+    </View>
+  );
+}
+
+/** BestRecord closes a taken paper's card below a dashed rule: the best total, each section's best score as a bar, and recent totals. */
+function BestRecord(props: { paper: ExamPaper; best: ExamAttempt; attempts: readonly ExamAttempt[]; locale: Locale }) {
+  const { paper, best, locale } = props;
+  const theme = themeOf(paper.level);
+  return (
+    <View style={styles.record}>
+      <View style={styles.recordHead}>
+        <View style={styles.best}>
+          <Trophy />
+          <Text style={styles.bestText}>
+            {et(locale, 'best')} {best.total}/{best.max}
+          </Text>
+        </View>
+        <Text style={styles.meta}>
+          {et(locale, 'attemptsLast', {
+            n: props.attempts.length,
+            date: shortDate(props.attempts[props.attempts.length - 1].at, locale),
+          })}
+        </Text>
+      </View>
+      {props.attempts.length > 1 && (
         <View style={styles.recent}>
-          <Text style={styles.meta}>{et(locale, 'recent')}</Text>
-          {attempts
+          {props.attempts
             .slice(-RECENT)
             .reverse()
             .map((a) => (
@@ -234,13 +295,37 @@ function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly
             ))}
         </View>
       )}
+      <View style={[styles.sections, styles.scores]}>
+        {EXAM_SPECS[paper.level].sections.map((s, i) => (
+          <View key={s.kind} style={styles.section}>
+            <View style={styles.scoreLine}>
+              <Text style={styles.sectionName}>{sectionName(s.kind, paper.level).zh}</Text>
+              <Text style={styles.scoreText}>{best.points[i]}</Text>
+            </View>
+            <View style={[styles.sectionTrack, { backgroundColor: levelTint(paper.level) }]}>
+              <View
+                style={[
+                  styles.sectionFill,
+                  {
+                    width: `${best.points[i] ?? 0}%`,
+                    backgroundColor: theme.bg,
+                  },
+                ]}
+              />
+            </View>
+          </View>
+        ))}
+      </View>
     </View>
   );
 }
 
 /** shortDate formats an attempt time as day and month in the learner's language. */
 const shortDate = (iso: string, locale: Locale): string =>
-  new Date(iso).toLocaleDateString(locale === Locale.Id ? 'id-ID' : 'en-GB', { day: 'numeric', month: 'short' });
+  new Date(iso).toLocaleDateString(locale === Locale.Id ? 'id-ID' : 'en-GB', {
+    day: 'numeric',
+    month: 'short',
+  });
 
 function Trophy() {
   return (
@@ -252,36 +337,140 @@ function Trophy() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  tabs: { flexDirection: 'row', gap: 6, paddingHorizontal: 16, paddingTop: 4, paddingBottom: 10 },
-  tab: { flex: 1, alignItems: 'center', gap: 1, paddingVertical: 6, paddingHorizontal: 1, borderRadius: 12, borderWidth: 2, borderBottomWidth: 4 },
+  tabs: {
+    flexDirection: 'row',
+    gap: 6,
+    paddingHorizontal: 16,
+    paddingTop: 4,
+    paddingBottom: 10,
+  },
+  tab: {
+    flex: 1,
+    alignItems: 'center',
+    gap: 1,
+    paddingVertical: 6,
+    paddingHorizontal: 1,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderBottomWidth: 4,
+  },
   tabFlat: { borderWidth: 1.5, borderBottomWidth: 1.5 },
   tabText: { fontSize: 12.5, fontWeight: '900', letterSpacing: -0.3 },
   tabCount: { fontSize: 10, fontWeight: '800' },
   body: { padding: 16, paddingTop: 2, paddingBottom: 40 },
   shelf: { gap: 10 },
-  levelLine: { fontSize: 13, color: UI.muted, fontWeight: '700', paddingHorizontal: 2 },
+  levelLine: {
+    fontSize: 13,
+    color: UI.muted,
+    fontWeight: '700',
+    paddingHorizontal: 2,
+  },
   sections: { flexDirection: 'row', gap: 8 },
   section: { flex: 1, gap: 3, minWidth: 0 },
   sectionTrack: { height: 6, borderRadius: 3, overflow: 'hidden' },
   sectionFill: { height: '100%', borderRadius: 3 },
-  sectionName: { fontSize: 13, fontWeight: '900', color: UI.ink, fontFamily: FONT.hanzi },
-  sectionGloss: { fontSize: 11, fontWeight: '700', color: UI.muted, fontFamily: FONT.ui },
+  sectionName: {
+    fontSize: 13,
+    fontWeight: '900',
+    color: UI.ink,
+    fontFamily: FONT.hanzi,
+  },
+  sectionGloss: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: UI.muted,
+    fontFamily: FONT.ui,
+  },
   sectionMeta: { fontSize: 11.5, color: UI.muted, fontWeight: '700' },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   tag: { borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2 },
   tagText: { fontSize: 11, fontWeight: '900' },
-  soonLine: { fontSize: 14, fontWeight: '700', color: UI.muted, paddingVertical: 4 },
-  paper: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1.5, borderColor: UI.line, paddingHorizontal: 14, paddingVertical: 12, gap: 10 },
+  soonLine: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: UI.muted,
+    paddingVertical: 4,
+  },
+  paper: {
+    backgroundColor: UI.surface,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: UI.line,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    gap: 10,
+  },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   flex: { flex: 1 },
   paperName: { fontSize: 17, fontWeight: '900', color: UI.ink },
   meta: { fontSize: 13, color: UI.muted, fontWeight: '700' },
-  start: { color: '#fff', fontWeight: '900', fontSize: 15, paddingHorizontal: 18, paddingVertical: 9 },
+  start: {
+    color: '#fff',
+    fontWeight: '900',
+    fontSize: 15,
+    paddingHorizontal: 18,
+    paddingVertical: 9,
+  },
   best: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   bestText: { fontSize: 14, fontWeight: '900', color: UI.goldInk },
-  recent: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  chip: { backgroundColor: UI.goldSoft, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 3, alignItems: 'center' },
-  chipScore: { fontSize: 14, fontWeight: '900', color: UI.ink, fontFamily: FONT.ui },
+  recent: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  crowd: { fontSize: 12.5, color: UI.goldInk, fontWeight: '800' },
+  types: { gap: 6 },
+  typesToggle: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 2,
+  },
+  typesToggleText: { fontSize: 13, fontWeight: '800', color: UI.muted },
+  typeSection: { gap: 3 },
+  typeRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  typeNum: { fontSize: 12, fontWeight: '800', color: UI.muted, minWidth: 12 },
+  typeName: { fontSize: 13, fontWeight: '700', color: UI.ink },
+  scores: { gap: 18 },
+  record: {
+    borderTopWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: UI.line,
+    paddingTop: 10,
+    gap: 10,
+  },
+  recordHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  scoreLine: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+  },
+  scoreText: { fontSize: 13, fontWeight: '900', color: UI.ink },
+  chip: {
+    backgroundColor: UI.goldSoft,
+    borderRadius: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    alignItems: 'center',
+  },
+  chipScore: {
+    fontSize: 14,
+    fontWeight: '900',
+    color: UI.ink,
+    fontFamily: FONT.ui,
+  },
   chipDate: { fontSize: 11, color: UI.muted, fontWeight: '700' },
-  cscaGlyph: { fontSize: 24, fontWeight: '900', fontFamily: FONT.hanzi, width: 32, textAlign: 'center' },
+  csca: { borderRadius: 16, borderWidth: 1.5, padding: 16, gap: 6, alignItems: 'center' },
+  cscaTitle: { fontSize: 17, fontWeight: '900' },
+  cscaRow: { flexDirection: 'row', gap: 8, marginTop: 6, alignSelf: 'stretch' },
+  cscaSubject: { flex: 1, alignItems: 'center', gap: 2, backgroundColor: UI.surface, borderRadius: 12, paddingVertical: 8 },
+  cscaName: { fontSize: 11.5, fontWeight: '800', color: UI.muted },
+  cscaGlyph: {
+    fontSize: 24,
+    fontWeight: '900',
+    fontFamily: FONT.hanzi,
+    width: 32,
+    textAlign: 'center',
+  },
 });

@@ -6,17 +6,19 @@ const STRINGS = {
   tabExams: { en: 'Exams', id: 'Ujian' },
   best: { en: 'Best', id: 'Terbaik' },
   attempts: { en: 'attempts', id: 'kali' },
-  notTaken: { en: 'Not taken yet', id: 'Belum dicoba' },
   startPaper: { en: 'Start', id: 'Mulai' },
   soon: { en: 'Soon', id: 'Segera' },
+  cscaSoon: { en: 'CSCA practice papers coming soon', id: 'Simulasi CSCA segera hadir' },
+  cscaHint: { en: 'Four subjects, in the official format.', id: 'Empat mata uji, format resmi.' },
+  questionTypes: { en: 'Question types', id: 'Jenis soal' },
+  practised: { en: '{n} hand-ins · average {avg}', id: '{n} kali dikerjakan · rata-rata {avg}' },
+  paperSize: { en: '{q} questions · ≈{m} min', id: '{q} soal · ≈{m} mnt' },
+  partCount: { en: '{n} Q', id: '{n} soal' },
   upNext: { en: 'Up next', id: 'Berikutnya' },
   retake: { en: 'Retake', id: 'Ulangi' },
-  recent: { en: 'Recent', id: 'Terakhir' },
   attemptsLast: { en: '{n} attempts · last {date}', id: '{n} kali · terakhir {date}' },
-  levelPaper: { en: '{q} questions · ≈{m} min per paper', id: '{q} soal · ≈{m} mnt per paket' },
-  courseUnits: { en: 'course {done}/{total} units', id: 'kursus {done}/{total} unit' },
+  courseUnits: { en: 'Your course: {done}/{total} units of this level', id: 'Kursusmu: {done}/{total} unit di level ini' },
   sectionSize: { en: '{q} Q · {m} min', id: '{q} soal · {m} mnt' },
-  sectionScore: { en: '{score}/100 · {q} Q', id: '{score}/100 · {q} soal' },
   comingSoon: { en: 'Mock papers coming soon', id: 'Simulasi segera hadir' },
   mockExamsHint: {
     en: 'Full papers in the new HSK format (2026): same parts, question counts and times as the real test.',
@@ -113,6 +115,27 @@ export const PART_HINTS: Record<PartKind, Gloss> = {
   [PartKind.WriteEssay]: { en: 'Write a short essay on the topic.', id: 'Tulis karangan pendek sesuai topik.' },
   [PartKind.ClozePick]: { en: 'Choose the word or sentence that fills each numbered gap.', id: 'Pilih kata atau kalimat untuk mengisi tiap titik-titik bernomor.' },
   [PartKind.Order]: { en: 'Put the paragraphs in order: choose the one that comes at each number.', id: 'Urutkan paragraf: pilih paragraf yang tepat untuk tiap nomor.' },
+};
+
+/** PART_LABELS names each question type in a few words, for the paper cards' breakdown. */
+export const PART_LABELS: Record<PartKind, Gloss> = {
+  [PartKind.ListenPicture]: { en: 'Pick the picture', id: 'Pilih gambar' },
+  [PartKind.ListenReply]: { en: 'Pick the reply', id: 'Pilih jawaban' },
+  [PartKind.ListenMatch]: { en: 'Match dialogues to pictures', id: 'Cocokkan dialog dengan gambar' },
+  [PartKind.ListenQuestion]: { en: 'Answer the question', id: 'Jawab pertanyaan' },
+  [PartKind.ReadMatchPicture]: { en: 'Match sentences to pictures', id: 'Cocokkan kalimat dengan gambar' },
+  [PartKind.ReadMatchReply]: { en: 'Match the replies', id: 'Cocokkan jawaban' },
+  [PartKind.FillBlank]: { en: 'Fill the gap with a word', id: 'Isi kata yang hilang' },
+  [PartKind.ReadQuestion]: { en: 'Read and answer ★', id: 'Baca dan jawab ★' },
+  [PartKind.Component]: { en: 'Complete the character', id: 'Lengkapi karakter' },
+  [PartKind.WriteHanzi]: { en: 'Write the character', id: 'Tulis karakter' },
+  [PartKind.ListenPassage]: { en: 'Passages and questions', id: 'Bacaan dan pertanyaan' },
+  [PartKind.ReadPassage]: { en: 'Passages and ★ questions', id: 'Bacaan dan pertanyaan ★' },
+  [PartKind.WriteSentence]: { en: 'Write a sentence for the picture', id: 'Tulis kalimat untuk gambar' },
+  [PartKind.Cloze]: { en: 'Fill gaps with sentences', id: 'Isi dengan kalimat' },
+  [PartKind.WriteEssay]: { en: 'Write an essay', id: 'Tulis karangan' },
+  [PartKind.ClozePick]: { en: 'Fill each gap (4 options)', id: 'Isi tiap titik (4 pilihan)' },
+  [PartKind.Order]: { en: 'Put paragraphs in order', id: 'Urutkan paragraf' },
 };
 
 /** LEVEL_NAMES gives each HSK level's name as printed on the paper: 一级, 二级 … */
