@@ -54,6 +54,11 @@ const MONTH: Passage = {
           '很',
           '多',
           '衣服',
+          '，',
+          '现在',
+          '后悔',
+          '透',
+          '了',
           '。',
         ],
         'Last week the shops had a sale, and on impulse I bought lots of clothes.',
@@ -474,7 +479,7 @@ export const HSK6_UNIT11: Unit = {
     {
       id: 'hsk6-u11-l2',
       title: { en: 'Watching the balance', id: 'Memantau saldo' },
-      teaches: ['冲动', '只顾', '支出', '剩余', '余额', '扣', '款', '分期', '金额', '小气', '白白', '算了'],
+      teaches: ['冲动', '只顾', '支出', '剩余', '余额', '扣', '款', '分期', '金额', '小气', '白白', '算了', '透'],
       exercises: [
         {
           kind: K.NewWord,
@@ -601,6 +606,43 @@ export const HSK6_UNIT11: Unit = {
             'The money left over can be saved.',
             'Sisa uangnya bisa ditabung.',
           ),
+        },
+        {
+          kind: K.NewWord,
+          word: '透',
+          example: say(
+            [
+              '一',
+              '冲动',
+              '买',
+              '了',
+              '那么',
+              '多',
+              '用',
+              '不',
+              '上',
+              '的',
+              '东西',
+              '，',
+              '她',
+              '后悔',
+              '透',
+              '了',
+              '。',
+            ],
+            'She bought so much useless stuff on impulse that she bitterly regrets it.',
+            'Dia membeli begitu banyak barang tak berguna karena impulsif, dan sangat menyesal.',
+          ),
+          collocations: [say(['后悔', '透', '了'], 'regret bitterly', 'sangat menyesal')],
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['这个', '月', '的', '账单', '太', '多', '了', '，', '他', '烦', '透', '了', '。'],
+            'There were so many bills this month that he was fed up.',
+            'Tagihan bulan ini terlalu banyak, dia benar-benar kesal.',
+          ),
+          distractors: ['小气', '剩余'],
         },
         {
           kind: K.Build,
@@ -1036,6 +1078,37 @@ export const HSK6_UNIT11: Unit = {
                 ['需要', '的', '东西', '就', '买', '，', '不', '需要', '的', '就', '算了', '。'],
                 'Buy what you need, and forget what you don’t.',
                 'Yang perlu ya beli, yang tidak perlu ya sudahlah.',
+              ),
+            ],
+          },
+        },
+        {
+          kind: K.Grammar,
+          card: {
+            title: {
+              en: '〔六级 449〕 V/Adj + 透 + 了: utterly, through and through',
+              id: '〔六级 449〕 V/Adj + 透 + 了: benar-benar, sepenuhnya',
+            },
+            pattern: '动词 / 形容词 + 透 + 了',
+            rule: {
+              en: '透了 after a verb or adjective means “completely, to the core”. With feelings it is strong and usually negative: 后悔透了, 烦透了, 讨厌透了. With things it means soaked or ripe right through: 衣服湿透了.',
+              id: '透了 setelah kata kerja atau kata sifat berarti “sepenuhnya, sampai ke dalam”. Untuk perasaan maknanya kuat dan biasanya negatif: 后悔透了, 烦透了, 讨厌透了. Untuk benda berarti basah atau matang sampai ke dalam: 衣服湿透了.',
+            },
+            examples: [
+              say(
+                ['我', '一', '冲动', '就', '买', '了', '很', '多', '衣服', '，', '现在', '后悔', '透', '了', '。'],
+                'I bought lots of clothes on impulse and now I bitterly regret it.',
+                'Aku membeli banyak baju karena impulsif, sekarang sangat menyesal.',
+              ),
+              say(
+                ['这个', '月', '的', '账单', '太', '多', '了', '，', '他', '烦', '透', '了', '。'],
+                'There were so many bills this month that he was fed up.',
+                'Tagihan bulan ini terlalu banyak, dia benar-benar kesal.',
+              ),
+              say(
+                ['下', '了', '一', '场', '大', '雨', '，', '我', '的', '衣服', '都', '湿', '透', '了', '。'],
+                'It poured, and my clothes got soaked through.',
+                'Hujan deras turun, bajuku basah kuyup.',
               ),
             ],
           },

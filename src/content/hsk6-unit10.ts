@@ -204,8 +204,27 @@ const ARTICLE: Passage = {
     },
     {
       sentence: say(
-        ['我', '觉得', '，', '父母', '心疼', '孩子', '，', '这', '一', '点', '不', '会', '错', '。'],
-        'I believe parents love their children dearly; that much is certain.',
+        [
+          '我',
+          '觉得',
+          '，',
+          '争吵',
+          '归',
+          '争吵',
+          '，',
+          '父母',
+          '心疼',
+          '孩子',
+          '，',
+          '这',
+          '一',
+          '点',
+          '不',
+          '会',
+          '错',
+          '。',
+        ],
+        'I believe that, arguments aside, parents love their children dearly; that much is certain.',
         'Menurutku, orang tua sayang pada anaknya, itu pasti.',
       ),
     },
@@ -775,7 +794,7 @@ export const HSK6_UNIT10: Unit = {
     {
       id: 'hsk6-u10-l3',
       title: { en: 'When generations disagree', id: 'Saat generasi berbeda pendapat' },
-      teaches: ['婚姻', '法定', '酒水', '逼', '强迫', '嫌', '在意', '吵架', '争吵', '认错', '委屈'],
+      teaches: ['婚姻', '法定', '酒水', '逼', '强迫', '嫌', '在意', '吵架', '争吵', '认错', '委屈', '归'],
       exercises: [
         {
           kind: K.NewWord,
@@ -880,6 +899,25 @@ export const HSK6_UNIT10: Unit = {
           ),
         },
         { kind: K.Listen, word: '委屈', options: ['委屈', '危险', '位置'] },
+        {
+          kind: K.NewWord,
+          word: '归',
+          example: say(
+            ['吵架', '归', '吵架', '，', '他们', '还是', '很', '关心', '对方', '。'],
+            'Rows are rows, but they still care about each other.',
+            'Bertengkar ya bertengkar, tapi mereka tetap saling peduli.',
+          ),
+          collocations: [say(['吵架', '归', '吵架'], 'a row is just a row', 'bertengkar ya bertengkar')],
+        },
+        {
+          kind: K.Build,
+          sentence: say(
+            ['争吵', '归', '争吵', '，', '一', '家人', '还是', '一', '家人', '。'],
+            'Arguments aside, family is still family.',
+            'Berselisih ya berselisih, keluarga tetap keluarga.',
+          ),
+          distractors: ['嫌', '逼'],
+        },
         {
           kind: K.Contrast,
           words: ['逼', '劝'],
@@ -1108,6 +1146,56 @@ export const HSK6_UNIT10: Unit = {
                 ['他', '这', '也', '不', '吃', '，', '那', '也', '不', '喝', '，', '妈妈', '很', '着急', '。'],
                 'He won’t eat this or drink that, and his mum is worried.',
                 'Dia ini tidak mau makan, itu tidak mau minum, ibunya cemas.',
+              ),
+            ],
+          },
+        },
+        {
+          kind: K.Grammar,
+          card: {
+            title: {
+              en: '〔六级 447〕 X归X，Y归Y: X is one thing, Y is another',
+              id: '〔六级 447〕 X归X，Y归Y: X ya X, Y ya Y',
+            },
+            pattern: 'X + 归 + X，Y……',
+            rule: {
+              en: 'Repeating a word around 归 grants that something is so, then says it does not change what follows: 吵架归吵架 “a row is just a row (but…)”. The second part often has 还是 or 也. With two different words, X归X，Y归Y keeps two things apart.',
+              id: 'Mengulang kata di sekitar 归 mengakui sesuatu memang begitu, lalu menyatakan hal itu tidak mengubah kalimat berikutnya: 吵架归吵架 “bertengkar ya bertengkar (tapi…)”. Bagian kedua sering memakai 还是 atau 也. Dengan dua kata berbeda, X归X，Y归Y memisahkan dua hal.',
+            },
+            examples: [
+              say(
+                [
+                  '我',
+                  '觉得',
+                  '，',
+                  '争吵',
+                  '归',
+                  '争吵',
+                  '，',
+                  '父母',
+                  '心疼',
+                  '孩子',
+                  '，',
+                  '这',
+                  '一',
+                  '点',
+                  '不',
+                  '会',
+                  '错',
+                  '。',
+                ],
+                'Arguments aside, parents love their children dearly; that much is certain.',
+                'Berselisih ya berselisih, orang tua sangat menyayangi anaknya, itu pasti.',
+              ),
+              say(
+                ['吵架', '归', '吵架', '，', '他们', '还是', '很', '关心', '对方', '。'],
+                'Rows are rows, but they still care about each other.',
+                'Bertengkar ya bertengkar, tapi mereka tetap saling peduli.',
+              ),
+              say(
+                ['工作', '归', '工作', '，', '生活', '归', '生活', '，', '周末', '我', '不', '看', '邮件', '。'],
+                'Work is work and life is life; I don’t read email at weekends.',
+                'Kerja ya kerja, hidup ya hidup; akhir pekan aku tidak membaca email.',
               ),
             ],
           },
