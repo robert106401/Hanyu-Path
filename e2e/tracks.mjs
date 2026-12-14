@@ -64,7 +64,7 @@ const ctaCheck = async (where) => {
 const openSectionOf = async (title) => {
   const tabs = await p.evaluate(() => [...document.querySelectorAll('[role=tab]')].map((e) => e.getAttribute('aria-label') ?? e.innerText.trim()));
   // Skip the line switch at the top of Learn: tapping it would leave this line.
-  for (const tab of tabs.filter((t) => !['HSK', 'Daily life', 'Work', 'Study'].includes(t))) {
+  for (const tab of tabs.filter((t) => !['HSK', 'Life', 'Daily life', 'Work', 'Study'].includes(t))) {
     await click(tab);
     await sleep(300);
     if (await visible(title)) return;

@@ -46,6 +46,9 @@ import { STUDY_ARRIVE_HALAL } from './tracks/study-arrive-halal';
 import { STUDY_ARRIVE_PERMIT } from './tracks/study-arrive-permit';
 import { STUDY_ARRIVE_ROOM } from './tracks/study-arrive-room';
 import { STUDY_ARRIVE_WEEK } from './tracks/study-arrive-week';
+import { STUDY_CLASS_LIBRARY } from './tracks/study-class-library';
+import { STUDY_CLASS_EXAMS } from './tracks/study-class-exams';
+import { STUDY_CLASS_TALK } from './tracks/study-class-talk';
 import { STUDY_CLASS_FIRST } from './tracks/study-class-first';
 import { STUDY_CLASS_ASK } from './tracks/study-class-ask';
 import { STUDY_CLASS_EMAIL } from './tracks/study-class-email';
@@ -279,9 +282,9 @@ export const STUDY: Line = {
         stop(STUDY_CLASS_ASK.id, STUDY_CLASS_ASK.title.en, STUDY_CLASS_ASK.title.id, 4, STUDY_CLASS_ASK),
         stop(STUDY_CLASS_EMAIL.id, STUDY_CLASS_EMAIL.title.en, STUDY_CLASS_EMAIL.title.id, 4, STUDY_CLASS_EMAIL),
         stop(STUDY_CLASS_GROUP.id, STUDY_CLASS_GROUP.title.en, STUDY_CLASS_GROUP.title.id, 4, STUDY_CLASS_GROUP),
-        stop('study-class-library', 'Research in the library', 'Mencari bahan di perpustakaan', 4),
-        stop('study-class-exams', 'Midterms and finals', 'UTS dan UAS', 4),
-        stop('study-class-talk', 'Challenge: a group presentation', 'Tantangan: presentasi kelompok', 4),
+        stop('study-class-library', 'Research in the library', 'Mencari bahan di perpustakaan', 4, STUDY_CLASS_LIBRARY),
+        stop('study-class-exams', 'Midterms and finals', 'UTS dan UAS', 4, STUDY_CLASS_EXAMS),
+        stop('study-class-talk', 'Challenge: a group presentation', 'Tantangan: presentasi kelompok', 4, STUDY_CLASS_TALK),
       ],
     },
     {
