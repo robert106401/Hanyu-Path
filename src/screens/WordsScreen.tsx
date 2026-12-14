@@ -73,7 +73,7 @@ export function WordsScreen(props: { completed: readonly string[]; line: LineId;
     return true;
   };
   const pool: readonly { id: string; tag: string; title: string; words: readonly WordId[] }[] = searching
-    ? searchAll(view.query, locale).map((m) => ({ id: m.key, tag: '', title: shelfName(m.shelf, locale), words: m.words }))
+    ? searchAll(view.query).map((m) => ({ id: m.key, tag: '', title: shelfName(m.shelf, locale), words: m.words }))
     : shelf.units.map((u: UnitWords) => ({ id: u.unit.id, tag: u.label[locale], title: u.unit.title[locale], words: u.words }));
   const poolWords = pool.flatMap((b) => b.words);
   const counts: Record<WordFilter, number> = {

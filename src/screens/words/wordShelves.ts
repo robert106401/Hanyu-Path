@@ -110,18 +110,22 @@ const fold = (s: string): string =>
     .replace(/ü/g, 'v')
     .toLowerCase();
 
-/** matchesQuery reports whether a word's hanzi, pinyin (with or without tones) or meaning contains the query. */
-export function matchesQuery(word: WordId, query: string, locale: Locale): boolean {
+/**
+ * matchesQuery reports whether a word's hanzi, pinyin (with or without tones) or meaning contains
+ * the query. Meanings are searched in English and Indonesian whatever the interface language,
+ * since learners often think of a word in either.
+ */
+export function matchesQuery(word: WordId, query: string): boolean {
   const q = fold(query);
   if (q === '') return true;
   const w = getWord(word);
-  return w.hanzi.includes(query.trim()) || fold(w.pinyin).includes(q) || fold(w.gloss[locale]).includes(q);
+  return w.hanzi.includes(query.trim()) || fold(w.pinyin).includes(q) || Object.values(w.gloss).some((g) => fold(g).includes(q));
 }
 
 /** searchAll finds matching words on every shelf, keeping them in course order and grouped by shelf. */
-export function searchAll(query: string, locale: Locale): readonly { shelf: WordShelf; key: string; words: readonly WordId[] }[] {
+export function searchAll(query: string): readonly { shelf: WordShelf; key: string; words: readonly WordId[] }[] {
   return SHELVES.flatMap((s) => {
-    const words = [...new Set(s.units.flatMap((u) => u.words))].filter((w) => matchesQuery(w, query, locale));
+    const words = [...new Set(s.units.flatMap((u) => u.words))].filter((w) => matchesQuery(w, query));
     return words.length > 0 ? [{ shelf: s.shelf, key: s.key, words }] : [];
   });
 }

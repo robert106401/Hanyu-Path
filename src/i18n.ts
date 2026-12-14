@@ -79,7 +79,7 @@ const STRINGS = {
   startReview: { en: 'Review now', id: 'Ulas sekarang' },
   dueNow: { en: 'review', id: 'ulang' },
   dayShort: { en: 'd', id: 'hr' },
-  searchWords: { en: 'Search hanzi, pinyin or meaning', id: 'Cari hanzi, pinyin atau arti' },
+  searchWords: { en: 'Search hanzi, pinyin, English or Indonesian', id: 'Cari hanzi, pinyin, Indonesia atau Inggris' },
   filterAll: { en: 'All', id: 'Semua' },
   filterLearned: { en: 'Learned', id: 'Dipelajari' },
   filterDue: { en: 'Due', id: 'Perlu diulang' },
