@@ -171,3 +171,6 @@ export type WordId = keyof typeof WORDS;
 
 /** getWord returns a word entry widened to the shared WordEntry shape. */
 export const getWord = (id: WordId): WordEntry => WORDS[id];
+
+/** isWordId tells a word token from punctuation, so a sentence can be drawn word by word. */
+export const isWordId = (token: string): token is WordId => token in WORDS;

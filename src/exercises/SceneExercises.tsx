@@ -4,7 +4,7 @@ import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { Avatar } from '../components/characters';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
-import { Button, HanziLine, Press3D, SentenceView, SpeakButton, useCardShape } from '../components/ui';
+import { Button, HanziLine, Press3D, SceneHanzi, SentenceView, SpeakButton, useCardShape } from '../components/ui';
 import type { WordId } from '../content/words';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import {
@@ -87,7 +87,9 @@ function ChatBubble(props: { line: ChatLine; speaker: Character; faded?: boolean
     return (
       <View style={[styles.mineRow, props.faded && styles.faded]}>
         <View style={[styles.bubble, styles.mine]}>
-          <Text style={styles.chatHanzi}>{text}</Text>
+          <Text style={styles.chatHanzi}>
+            <SceneHanzi sentence={props.line.sentence} />
+          </Text>
         </View>
       </View>
     );
@@ -100,7 +102,7 @@ function ChatBubble(props: { line: ChatLine; speaker: Character; faded?: boolean
           {props.faded ? (
             <Text style={styles.chatHanzi}>{text}</Text>
           ) : (
-            <HanziLine hanzi={text} pinyin={sentencePinyin(props.line.sentence)} size={19} />
+            <HanziLine hanzi={text} pinyin={sentencePinyin(props.line.sentence)} size={19} sentence={props.line.sentence} />
           )}
         </View>
       </View>
@@ -181,7 +183,7 @@ export function SpotExercise(props: Graded & { locale: Locale; material: Materia
       <View style={styles.question}>
         <SpeakButton text={question} size={40} />
         <View style={styles.flexShrink}>
-          <HanziLine hanzi={question} pinyin={sentencePinyin(props.question)} size={21} />
+          <HanziLine hanzi={question} pinyin={sentencePinyin(props.question)} size={21} sentence={props.question} />
         </View>
       </View>
       <View style={[styles.material, skin.frame]}>
@@ -209,7 +211,9 @@ export function SpotExercise(props: Graded & { locale: Locale; material: Materia
                   )}
                   <View style={styles.flexGrow}>
                     <Text style={[styles.rowPinyin, light && styles.signPinyin]}>{sentencePinyin(row.words)}</Text>
-                    <Text style={[styles.rowHanzi, light && styles.signHanzi]}>{sentenceText(row.words)}</Text>
+                    <Text style={[styles.rowHanzi, light && styles.signHanzi]}>
+                      <SceneHanzi sentence={row.words} />
+                    </Text>
                   </View>
                   {row.tag && <Tag tag={row.tag} />}
                   {!skin.badge && row.side && <Text style={styles.price}>{row.side}</Text>}
@@ -414,7 +418,7 @@ function GroupThread(props: { group: Sentence; messages: readonly GroupMessage[]
                   {last && <SpeakButton text={text} size={compact ? 26 : 30} />}
                   <View style={styles.flexShrink}>
                     {last ? (
-                      <HanziLine hanzi={text} pinyin={sentencePinyin(m.sentence)} size={compact ? 16 : 17} />
+                      <HanziLine hanzi={text} pinyin={sentencePinyin(m.sentence)} size={compact ? 16 : 17} sentence={m.sentence} />
                     ) : (
                       <Text style={styles.chatHanzi} numberOfLines={compact ? 1 : undefined}>
                         {text}

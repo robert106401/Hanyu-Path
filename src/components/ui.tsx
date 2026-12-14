@@ -8,6 +8,8 @@ import { useThemeStyle } from '../appearance/store';
 import { COLORS, UI, FONT, ThemeStyle } from '../theme';
 import { PinyinMode, useReading } from './readingMode';
 import { Text } from './Text';
+import { SCENE_INK } from './SceneWordTag';
+import { getWord, isWordId } from '../content/words';
 
 /** ButtonTone selects the colour scheme of a Button. */
 export const ButtonTone = { Primary: 'primary', Good: 'good', Bad: 'bad', Quiet: 'quiet', Reward: 'reward' } as const;
@@ -153,8 +155,24 @@ export function SpeakButton(props: { text: string; size?: number; slow?: boolean
   );
 }
 
-/** HanziLine shows hanzi with pinyin above; used inside bubbles and cards. */
-export function HanziLine(props: { hanzi: string; pinyin: string; size?: number }) {
+/**
+ * SceneHanzi writes a sentence's hanzi with every scene word (outside the HSK syllabus) under
+ * an amber dotted line, so a learner can always tell scene words from HSK words.
+ */
+export function SceneHanzi(props: { sentence: Sentence }) {
+  return props.sentence.tokens.map((t, i) => {
+    const w = isWordId(t) ? getWord(t) : null;
+    if (!w?.scene) return t === '，' || t === '。' || t === '？' || t === '！' ? t : (w?.hanzi ?? t);
+    return (
+      <Text key={i} style={styles.sceneWord}>
+        {w.hanzi}
+      </Text>
+    );
+  });
+}
+
+/** HanziLine shows hanzi with pinyin above; used inside bubbles and cards. Given the sentence, it marks scene words. */
+export function HanziLine(props: { hanzi: string; pinyin: string; size?: number; sentence?: Sentence }) {
   const size = props.size ?? 26;
   const hidden = useReading().pinyin === PinyinMode.Tap;
   const [revealed, setRevealed] = useState(false);
@@ -162,7 +180,7 @@ export function HanziLine(props: { hanzi: string; pinyin: string; size?: number 
     <Pressable disabled={!hidden} onPress={() => setRevealed(!revealed)} accessibilityLabel={props.pinyin}>
       {(!hidden || revealed) && <Text style={styles.pinyin}>{props.pinyin}</Text>}
       <Text style={[styles.hanzi, { fontSize: size, lineHeight: size * 1.35 }, hidden && styles.tapHanzi]}>
-        {props.hanzi}
+        {props.sentence ? <SceneHanzi sentence={props.sentence} /> : props.hanzi}
       </Text>
     </Pressable>
   );
@@ -175,7 +193,7 @@ export function SentenceView(props: { sentence: Sentence; locale?: Locale; size?
     <View style={styles.sentence}>
       <SpeakButton text={text} size={40} />
       <View style={styles.flexShrink}>
-        <HanziLine hanzi={text} pinyin={sentencePinyin(props.sentence)} size={props.size ?? 22} />
+        <HanziLine hanzi={text} pinyin={sentencePinyin(props.sentence)} size={props.size ?? 22} sentence={props.sentence} />
         {props.locale && <Text style={styles.gloss}>{props.sentence.gloss[props.locale]}</Text>}
       </View>
     </View>
@@ -265,6 +283,12 @@ export function Coin(props: { size?: number }) {
 }
 
 const styles = StyleSheet.create({
+  sceneWord: {
+    color: SCENE_INK.ink,
+    textDecorationLine: 'underline',
+    textDecorationStyle: 'dotted',
+    textDecorationColor: SCENE_INK.underline,
+  },
   tapHanzi: { textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: UI.lineEdge },
   buttonSlot: { alignSelf: 'stretch' },
   button: { height: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },

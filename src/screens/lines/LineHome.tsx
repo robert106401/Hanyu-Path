@@ -3,6 +3,8 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Svg, { Circle, G, Line as SvgLine, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { Text } from '../../components/Text';
 import { useCardShape } from '../../components/ui';
+import { SCENE_INK, SceneWordTag } from '../../components/SceneWordTag';
+import { getWord } from '../../content/words';
 import { COURSE } from '../../content/course';
 import { LIFE, LineId, LINES, WORK, type Line, type LineSection, type LineStop } from '../../content/lines';
 import type { Gloss, HskLevel, Lesson, Locale, Unit } from '../../content/types';
@@ -373,6 +375,18 @@ function Stops(props: LineHomeProps & { section: LineSection }) {
   );
 }
 
+/** SceneWordsRow lists the scene words a unit teaches under the amber tag, so learners see up front which words are outside HSK. */
+function SceneWordsRow(props: { unit: Unit; locale: Locale }) {
+  const words = props.unit.lessons.flatMap((l) => l.teaches).filter((w) => getWord(w).scene);
+  if (words.length === 0) return null;
+  return (
+    <View style={styles.sceneRow}>
+      <SceneWordTag locale={props.locale} compact />
+      <Text style={styles.sceneWords}>{words.map((w) => getWord(w).hanzi).join(' · ')}</Text>
+    </View>
+  );
+}
+
 /** StopCard is one scene or unit: its title and level, and for built ones the goal and lesson list. */
 function StopCard(props: LineHomeProps & { stop: LineStop; state: StopState }) {
   const { stop, state, locale, line, completed } = props;
@@ -417,6 +431,7 @@ function StopCard(props: LineHomeProps & { stop: LineStop; state: StopState }) {
               <Text style={styles.goalText}>{unit.goal[locale]}</Text>
             </View>
           )}
+          <SceneWordsRow unit={unit} locale={locale} />
           {unit.lessons.map((lesson, i) => {
             const finished = completed.includes(lesson.id);
             const current = !finished && unit.lessons.slice(0, i).every((l) => completed.includes(l.id));
@@ -607,6 +622,8 @@ const styles = StyleSheet.create({
   pillText: { color: '#fff', fontSize: 13.5, fontWeight: '800' },
   stopBody: { paddingHorizontal: 12, paddingBottom: 12, gap: 8 },
   goal: { borderRadius: 12, padding: 10, gap: 2 },
+  sceneRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8, paddingHorizontal: 2 },
+  sceneWords: { fontFamily: FONT.hanzi, fontSize: 15, fontWeight: '800', color: SCENE_INK.ink },
   goalLabel: { fontSize: 11.5, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 0.5 },
   goalText: { fontSize: 14, fontWeight: '700', lineHeight: 20 },
   lesson: {
