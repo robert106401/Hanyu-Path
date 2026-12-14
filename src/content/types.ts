@@ -56,6 +56,12 @@ export const Character = {
   Friend: 'friend',
   /** Client is the visiting Chinese client Dewi looks after at the end of the work line's first floor. */
   Client: 'client',
+  /** Engineer is Wang Gong, the Chinese engineer at the factory on the work line's third floor. */
+  Engineer: 'engineer',
+  /** Customer is a car owner who calls with a complaint on the work line's third floor. */
+  Customer: 'customer',
+  /** Teammate is Budi, Dewi's Indonesian colleague on the work line's third floor. */
+  Teammate: 'teammate',
 } as const;
 export type Character = (typeof Character)[keyof typeof Character];
 

@@ -13,6 +13,16 @@ import { WORK_1F_LEAVE } from './tracks/work-1f-leave';
 import { WORK_1F_CHAT } from './tracks/work-1f-chat';
 import { WORK_1F_DINNER } from './tracks/work-1f-dinner';
 import { WORK_1F_CLIENT } from './tracks/work-1f-client';
+import { WORK_3F_REPORT } from './tracks/work-3f-report';
+import { WORK_3F_PHONE } from './tracks/work-3f-phone';
+import { WORK_3F_TOUR } from './tracks/work-3f-tour';
+import { WORK_3F_TRIP } from './tracks/work-3f-trip';
+import { WORK_3F_FORMS } from './tracks/work-3f-forms';
+import { WORK_3F_TRAINING } from './tracks/work-3f-training';
+import { WORK_3F_COMPLAINT } from './tracks/work-3f-complaint';
+import { WORK_3F_CULTURE } from './tracks/work-3f-culture';
+import { WORK_3F_REVIEW } from './tracks/work-3f-review';
+import { WORK_3F_PROMOTION } from './tracks/work-3f-promotion';
 import type { Gloss, HskLevel, Unit } from './types';
 
 /**
@@ -171,16 +181,16 @@ export const WORK: Line = {
       name: { en: '3F On the job', id: '3F Di tempat kerja' },
       icon: '3F',
       stops: [
-        stop('work-3f-report', 'Report progress', 'Melaporkan kemajuan', 4),
-        stop('work-3f-phone', 'Work calls', 'Telepon kerja', 4),
-        stop('work-3f-tour', 'Show a client round', 'Mengantar klien berkeliling', 4),
-        stop('work-3f-trip', 'Business trip to Sulawesi', 'Dinas ke Sulawesi', 4),
-        stop('work-3f-forms', 'Expenses and forms', 'Klaim dan formulir', 4),
-        stop('work-3f-training', 'Interpret a training', 'Menerjemahkan pelatihan', 4),
-        stop('work-3f-complaint', 'Handle a complaint', 'Menangani keluhan', 4),
-        stop('work-3f-culture', 'Clear up a misunderstanding', 'Meluruskan salah paham', 4),
-        stop('work-3f-review', 'Year-end review', 'Evaluasi akhir tahun', 4),
-        stop('work-3f-promotion', 'Challenge: promotion talk', 'Tantangan: bicara promosi', 4),
+        stop(WORK_3F_REPORT.id, WORK_3F_REPORT.title.en, WORK_3F_REPORT.title.id, 4, WORK_3F_REPORT),
+        stop(WORK_3F_PHONE.id, WORK_3F_PHONE.title.en, WORK_3F_PHONE.title.id, 4, WORK_3F_PHONE),
+        stop(WORK_3F_TOUR.id, WORK_3F_TOUR.title.en, WORK_3F_TOUR.title.id, 4, WORK_3F_TOUR),
+        stop(WORK_3F_TRIP.id, WORK_3F_TRIP.title.en, WORK_3F_TRIP.title.id, 4, WORK_3F_TRIP),
+        stop(WORK_3F_FORMS.id, WORK_3F_FORMS.title.en, WORK_3F_FORMS.title.id, 4, WORK_3F_FORMS),
+        stop(WORK_3F_TRAINING.id, WORK_3F_TRAINING.title.en, WORK_3F_TRAINING.title.id, 4, WORK_3F_TRAINING),
+        stop(WORK_3F_COMPLAINT.id, WORK_3F_COMPLAINT.title.en, WORK_3F_COMPLAINT.title.id, 4, WORK_3F_COMPLAINT),
+        stop(WORK_3F_CULTURE.id, WORK_3F_CULTURE.title.en, WORK_3F_CULTURE.title.id, 4, WORK_3F_CULTURE),
+        stop(WORK_3F_REVIEW.id, WORK_3F_REVIEW.title.en, WORK_3F_REVIEW.title.id, 4, WORK_3F_REVIEW),
+        stop(WORK_3F_PROMOTION.id, WORK_3F_PROMOTION.title.en, WORK_3F_PROMOTION.title.id, 4, WORK_3F_PROMOTION),
       ],
     },
   ],

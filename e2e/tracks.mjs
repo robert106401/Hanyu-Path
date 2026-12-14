@@ -60,8 +60,17 @@ const ctaCheck = async (where) => {
 await click(units[0].id.startsWith('life-') ? 'Daily life' : 'Work');
 await sleep(600);
 
+// Work units live on floors (1F, 2F, 3F): open the unit's floor before looking for its lessons.
+const openFloor = (id) =>
+  p.evaluate((floor) => {
+    const tab = [...document.querySelectorAll('[role=tab]')].find((e) => (e.getAttribute('aria-label') ?? '').startsWith(floor + ' '));
+    tab?.click();
+  }, (/^work-(\d)f-/.exec(id)?.[1] ?? '1') + 'F');
+
 for (const unit of units) {
   for (const [li, lesson] of unit.lessons.entries()) {
+    // Back on Learn the tower reopens the first unfinished floor, so pick the unit's floor each time.
+    if (unit.id.startsWith('work-') && !(await visible(unit.title))) { await openFloor(unit.id); await sleep(500); }
     if (!(await visible(lesson.title))) await click(unit.title);
     await click(lesson.title);
     for (const [si, s] of lesson.steps.entries()) {
@@ -82,6 +91,7 @@ for (const unit of units) {
         if (hidden) offscreen.push(`${tag}:${hidden} tiles below the fold`);
       }
       if (s.kind === 'build') { for (const t of s.tiles) await click(t, true); await click('Check'); }
+      if (s.kind === 'order') { for (const t of s.items) await click(t); await click('Check'); }
       if (s.kind === 'match') for (const [h, g] of s.pairs) { await click(h); await click(g); }
       const txt = await p.evaluate(() => document.body.innerText);
       if (!['Great job!', 'Nice!', 'Excellent!'].some((w) => txt.includes(w))) {
