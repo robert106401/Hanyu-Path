@@ -13,6 +13,7 @@ import { CelebrationScreen, playMomentSound } from './src/screens/CelebrationScr
 import { ExamScreen } from './src/screens/ExamScreen';
 import { ExamsScreen } from './src/screens/ExamsScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
+import { FirstRun } from './src/screens/onboarding/FirstRun';
 import { PathScreen } from './src/screens/PathScreen';
 import { SessionMode, SessionScreen, type SessionResult } from './src/screens/SessionScreen';
 import { WordsScreen } from './src/screens/WordsScreen';
@@ -40,7 +41,8 @@ type Route =
   | { screen: 'review'; items: readonly SessionItem[]; attempt: number }
   | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
   | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab }
-  | { screen: 'exam'; paper: ExamPaper; attempt: number };
+  | { screen: 'exam'; paper: ExamPaper; attempt: number }
+  | { screen: 'firstRun' };
 
 export default function App() {
   return (
@@ -63,7 +65,10 @@ function Loading() {
 
 function Main() {
   const [progress, setProgress] = useState<Progress>(use(savedProgress));
-  const [route, setRoute] = useState<Route>({ screen: 'home', tab: Tab.Learn });
+  // A brand-new learner (no goals asked yet, nothing learned) starts with the first-run flow.
+  const [route, setRoute] = useState<Route>(
+    progress.goals.length === 0 && progress.completed.length === 0 ? { screen: 'firstRun' } : { screen: 'home', tab: Tab.Learn },
+  );
   const today = () => localDay(new Date());
 
   // Signing in merges cloud progress and signing out clears it; adopt each new revision once, during render.
@@ -100,6 +105,17 @@ function Main() {
     playMomentSound(moments[0]);
     setRoute({ screen: 'celebrate', moments, tab });
   };
+
+  if (route.screen === 'firstRun')
+    return (
+      <FirstRun
+        locale={progress.locale}
+        completed={progress.completed}
+        onLocale={(locale) => apply({ type: 'localeChanged', locale })}
+        onGoals={(goals, line) => apply({ type: 'goalsChosen', goals, line })}
+        onDone={() => setRoute({ screen: 'home', tab: Tab.Learn })}
+      />
+    );
 
   if (route.screen === 'celebrate') {
     const tab = route.tab;
