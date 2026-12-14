@@ -399,7 +399,7 @@ export const HSK4_UNIT23: Unit = {
           say(['还', '没有', '报名'], 'Not yet', 'Belum'),
           say(['王', '老师', '不', '让', '报名'], 'Teacher Wang won\'t let them', 'Bu Wang tidak mengizinkan'),
           say(['同学', '们', '不', '想', '参加'], 'The class doesn\'t want to', 'Teman-teman tidak mau ikut')], answer: 0 }, part: { index: 1, of: 2 } },
-        { kind: K.ListenPassage, passage: U23_TALK, question: { prompt: say(['王', '老师', '对', '丽娜', '说', '了', '什么', '？'], 'What did Teacher Wang tell Rina?', 'Apa kata Bu Wang kepada Rina?'), options: [say(['一定', '要', '得', '第', '一', '名'], 'You must win first place', 'Harus juara satu'),
+        { kind: K.ListenPassage, passage: U23_TALK, question: { prompt: say(['王', '老师', '对', '丽娜', '说', '了', '什么', '？'], 'What did Teacher Wang tell Rina?', 'Apa kata Bu Wang kepada Rina?'), options: [say(['一定', '要', '得_get', '第', '一', '名'], 'You must win first place', 'Harus juara satu'),
           say(['每', '天', '要', '练习', '三', '个', '小时'], 'Practise three hours a day', 'Berlatih tiga jam sehari'),
           say(['不管', '结果', '怎么样', '，', '参加', '就', '很', '好'], 'Whatever the result, taking part is great', 'Apa pun hasilnya, ikut saja sudah bagus'),
           say(['她', '不', '应该', '做', '队长'], 'She shouldn\'t be captain', 'Dia tidak seharusnya jadi kapten')], answer: 2 }, part: { index: 2, of: 2 } },
