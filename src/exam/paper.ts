@@ -13,7 +13,7 @@ export const BLANK = '（）';
 export const WRITE_MARK = '_';
 
 /** PUNCT lists the punctuation a mock-exam line may contain; A：/B： name the speakers of a written dialogue. */
-export const PUNCT = ['，', '。', '？', '！', '：', '、', '“', '”', 'A：', 'B：'] as const;
+export const PUNCT = ['，', '。', '？', '！', '：', '、', '；', '“', '”', '《', '》', '……', '——', 'A：', 'B：'] as const;
 
 /** TURN separates the turns of a written dialogue (A：… | B：…), printed on separate lines. */
 export const TURN = '|';
@@ -142,6 +142,10 @@ export function partQuestions(part: Part, section: number, index: number, first:
       );
     case PartKind.Cloze:
       return part.items.flatMap((text, item) => text.answers.map((a, sub) => make(item, choice(a), { sub })));
+    case PartKind.ClozePick:
+      return part.items.flatMap((text, item) => text.gaps.map((g, sub) => make(item, choice(g.answer), { sub })));
+    case PartKind.Order:
+      return part.items.flatMap((story, item) => story.order.map((a, sub) => make(item, choice(a), { sub })));
     case PartKind.WriteEssay:
       return part.items.map((e, i) => make(i, { kind: 'essay', minChars: e.minChars, reference: textOf(e.reference) }));
     case PartKind.ListenPassage:

@@ -16,7 +16,7 @@ export type Line = string;
 export type Talk = string;
 
 /** ExamLevel lists the HSK levels that have mock exams. */
-export type ExamLevel = 1 | 2 | 3 | 4;
+export type ExamLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
 /** PartKind names every question type of the new HSK levels 1–2 papers. */
 export const PartKind = {
@@ -48,8 +48,12 @@ export const PartKind = {
   WriteSentence: 'write_sentence',
   /** Fill each gap of a passage with one of its sentence options (四级阅读第三部分). */
   Cloze: 'cloze',
-  /** Write a short essay of at least the given number of characters (四级写作第二部分). */
+  /** Write a short essay of at least the given number of characters (四级写作第二部分、五六级写作). */
   WriteEssay: 'write_essay',
+  /** Fill each gap of a passage, every gap with its own four options: words or a sentence (五级、六级阅读第一部分). */
+  ClozePick: 'cloze_pick',
+  /** Put five lettered paragraphs in their story order (五级阅读第二部分). */
+  Order: 'order',
 } as const;
 export type PartKind = (typeof PartKind)[keyof typeof PartKind];
 
@@ -73,13 +77,30 @@ export type Passage<Body> = { body: Body; asks: readonly Ask[] };
 export type Prompted = { word: WordId; picture: WordId; reference: Line };
 
 /**
- * Gapped is a passage with numbered （） gaps and one sentence option per gap;
- * `answers[i]` is the option that fills gap i, so every option is used once.
+ * Gapped is a passage with numbered （） gaps and a shared list of sentence
+ * options; `answers[i]` is the option that fills gap i. Every option is used
+ * once, except the spec's distractors (六级阅读二：五空六句).
  */
 export type Gapped = { body: Line; options: readonly Line[]; answers: readonly number[] };
 
-/** Essay is a writing task: its topic, the least number of characters, and a model answer (参考答案). */
-export type Essay = { topic: Line; minChars: number; reference: Line };
+/**
+ * Essay is a writing task: its topic, the least number of characters, and a
+ * model answer (参考答案). `pictures` are the panels of a picture story
+ * (五级写作一：根据四张图写故事), shown in order above the topic.
+ */
+export type Essay = { topic: Line; minChars: number; reference: Line; pictures?: readonly WordId[] };
+
+/** Gap is one numbered gap of a ClozePick passage: its four options and the right one. */
+export type Gap = { options: readonly Line[]; answer: number };
+
+/** Blanks is a passage with numbered （） gaps, each answered from its own options. */
+export type Blanks = { body: Line; gaps: readonly Gap[] };
+
+/**
+ * Shuffled is a story cut into lettered paragraphs (A–E) printed out of order;
+ * `order[i]` is the paragraph that comes i-th, and each position is one question.
+ */
+export type Shuffled = { paragraphs: readonly Line[]; order: readonly number[] };
 
 /** Matched is one question answered with the index of an option on its group's board. */
 type Matched<Prompt> = { prompt: Prompt; answer: number };
@@ -144,7 +165,9 @@ export type Part =
   | { kind: typeof PartKind.ReadPassage; example?: Passage<Line>; items: readonly Passage<Line>[] }
   | { kind: typeof PartKind.WriteSentence; example?: Prompted; items: readonly Prompted[] }
   | { kind: typeof PartKind.Cloze; items: readonly Gapped[] }
-  | { kind: typeof PartKind.WriteEssay; items: readonly Essay[] };
+  | { kind: typeof PartKind.WriteEssay; items: readonly Essay[] }
+  | { kind: typeof PartKind.ClozePick; items: readonly Blanks[] }
+  | { kind: typeof PartKind.Order; items: readonly Shuffled[] };
 
 /** Section is one timed section of a paper. */
 export type Section = { kind: SectionKind; parts: readonly Part[] };

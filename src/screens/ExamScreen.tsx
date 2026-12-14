@@ -208,6 +208,7 @@ export function ExamScreen(props: Props) {
               onAnswer={answer}
               locale={locale}
               ruby={paper.level <= 2}
+              level={paper.level}
             />
           ) : (
             <View style={styles.waiting}>
@@ -227,6 +228,7 @@ export function ExamScreen(props: Props) {
             onAnswer={answer}
             locale={locale}
             ruby={paper.level <= 2}
+            level={paper.level}
           />
         )}
       </ScrollView>
@@ -345,6 +347,7 @@ function Report(props: {
                 onAnswer={() => undefined}
                 locale={locale}
                 ruby={paper.level <= 2}
+                level={paper.level}
               />
             ))}
           </View>
