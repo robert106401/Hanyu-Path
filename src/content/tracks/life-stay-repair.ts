@@ -354,11 +354,11 @@ export const LIFE_STAY_REPAIR: Unit = {
         {
           kind: K.Build,
           sentence: say(
-            ['洗手间', '的', '灯', '坏', '了', '，', '请', '明天', '来', '看', '一下', '。'],
-            'The bathroom light is broken; please come and look at it tomorrow.',
-            'Lampu kamar mandi rusak, tolong besok datang untuk mengecek.',
+            ['灯', '坏', '了', '，', '请', '明天', '来', '看', '一下', '。'],
+            'The light is broken; please come and look at it tomorrow.',
+            'Lampunya rusak, tolong besok datang untuk mengecek.',
           ),
-          distractors: ['报修', '热'],
+          distractors: ['热'],
         },
         {
           kind: K.Speak,

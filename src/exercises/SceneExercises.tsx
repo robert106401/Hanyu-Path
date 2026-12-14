@@ -495,7 +495,7 @@ const styles = StyleSheet.create({
   rowHanzi: { fontFamily: FONT.hanzi, fontSize: 20, lineHeight: 28, fontWeight: '800', color: UI.ink },
   signPinyin: { color: '#B9C3D6' },
   signHanzi: { color: '#fff' },
-  price: { fontSize: 17, fontWeight: '900', color: '#8A5A1F', minWidth: 44, textAlign: 'right' },
+  price: { fontSize: 17, fontWeight: '900', color: UI.muted, minWidth: 44, textAlign: 'right' },
   floor: { backgroundColor: COLORS.gold, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
   floorBlank: { backgroundColor: 'transparent' },
   floorText: { fontSize: 15, fontWeight: '900', color: COLORS.ink },
