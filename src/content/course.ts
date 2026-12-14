@@ -88,6 +88,7 @@ import { HSK4_UNIT38 } from './hsk4-unit38';
 import { HSK4_UNIT39 } from './hsk4-unit39';
 import { HSK4_UNIT40 } from './hsk4-unit40';
 import { HSK5_UNIT1 } from './hsk5-unit1';
+import { HSK5_UNIT32 } from './hsk5-unit32';
 import type { Unit } from './types';
 
 /**
@@ -191,6 +192,7 @@ export const COURSE: readonly Unit[] = [
   HSK4_UNIT40,
   // HSK 5 units go below, in unit order.
   HSK5_UNIT1,
+  HSK5_UNIT32,
   // HSK 6 units go below, in unit order.
 ];
 

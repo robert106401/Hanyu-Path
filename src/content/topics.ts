@@ -34,7 +34,7 @@ export const TOPICS: readonly Topic[] = [
   {
     id: TopicId.Go,
     name: { en: 'Travel', id: 'Perjalanan' },
-    hskUnits: ['hsk1-u6', 'hsk2-u3', 'hsk2-u10', 'hsk3-u11', 'hsk3-u16', 'hsk4-u11', 'hsk4-u12', 'hsk4-u13'],
+    hskUnits: ['hsk1-u6', 'hsk2-u3', 'hsk2-u10', 'hsk3-u11', 'hsk3-u16', 'hsk4-u11', 'hsk4-u12', 'hsk4-u13', 'hsk5-u32'],
   },
   {
     id: TopicId.Home,
