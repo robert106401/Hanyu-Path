@@ -58,13 +58,13 @@ const NOTEBOOK: Material = {
 };
 
 /**
- * STUDY_CSCA_HANZI is unit 1 of the study line's CSCA prep pack. Rizky and Ayu join Ms Zhou's online
+ * CSCA_CHINESE_HANZI is unit 1 of the study line's CSCA prep pack. Rizky and Ayu join Ms Zhou's online
  * prep class for applicants and practise the kind of skill the outline's first question type
  * (识解汉字) checks: telling look-alike characters apart and reading characters with two sounds.
  * It teaches no new words; every item is original practice, not an official question.
  */
-export const STUDY_CSCA_HANZI: Unit = {
-  id: "study-csca-hanzi",
+export const CSCA_CHINESE_HANZI: Unit = {
+  id: "csca-chinese-hanzi",
   level: 5,
   title: { en: "Look-alike characters", id: "Karakter yang mirip" },
   scene: {
@@ -78,7 +78,7 @@ export const STUDY_CSCA_HANZI: Unit = {
   emblem: "字",
   lessons: [
     {
-      id: "study-csca-hanzi-l1",
+      id: "csca-chinese-hanzi-l1",
       title: { en: "Look-alike pairs", id: "Pasangan karakter mirip" },
       teaches: [],
       exercises: [
@@ -118,7 +118,7 @@ export const STUDY_CSCA_HANZI: Unit = {
       ],
     },
     {
-      id: "study-csca-hanzi-l2",
+      id: "csca-chinese-hanzi-l2",
       title: {
         en: "My list of misread characters",
         id: "Daftar karakter yang salah kubaca",
@@ -255,7 +255,7 @@ export const STUDY_CSCA_HANZI: Unit = {
       ],
     },
     {
-      id: "study-csca-hanzi-l3",
+      id: "csca-chinese-hanzi-l3",
       title: {
         en: "Checking characters with Ayu",
         id: "Memeriksa karakter bersama Ayu",
@@ -514,7 +514,7 @@ export const STUDY_CSCA_HANZI: Unit = {
       ],
     },
     {
-      id: "study-csca-hanzi-l4",
+      id: "csca-chinese-hanzi-l4",
       title: {
         en: "Challenge: read every stroke",
         id: "Tantangan: baca setiap goresan",

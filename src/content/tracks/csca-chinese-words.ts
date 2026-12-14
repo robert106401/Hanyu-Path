@@ -117,13 +117,13 @@ const gap = (
 });
 
 /**
- * STUDY_CSCA_WORDS is unit 2 of the study line's CSCA prep pack. In Ms Zhou's online class Rizky
+ * CSCA_CHINESE_WORDS is unit 2 of the study line's CSCA prep pack. In Ms Zhou's online class Rizky
  * learns to choose between words with close meanings by the words around them, the skill behind the
  * outline's gap-filling and word-choice question types (选词填空, 辨析词语); Ayu quizzes him with pairs.
  * It teaches no new words; every item is original practice, not an official question.
  */
-export const STUDY_CSCA_WORDS: Unit = {
-  id: "study-csca-words",
+export const CSCA_CHINESE_WORDS: Unit = {
+  id: "csca-chinese-words",
   level: 5,
   title: { en: "Choosing the right word", id: "Memilih kata yang tepat" },
   scene: {
@@ -137,7 +137,7 @@ export const STUDY_CSCA_WORDS: Unit = {
   emblem: "词",
   lessons: [
     {
-      id: "study-csca-words-l1",
+      id: "csca-chinese-words-l1",
       title: { en: "Close word pairs", id: "Pasangan kata yang mirip arti" },
       teaches: [],
       exercises: [
@@ -180,7 +180,7 @@ export const STUDY_CSCA_WORDS: Unit = {
       ],
     },
     {
-      id: "study-csca-words-l2",
+      id: "csca-chinese-words-l2",
       title: { en: "Ms Zhou's word pairs", id: "Pasangan kata dari Bu Zhou" },
       teaches: [],
       exercises: [
@@ -329,7 +329,7 @@ export const STUDY_CSCA_WORDS: Unit = {
       ],
     },
     {
-      id: "study-csca-words-l3",
+      id: "csca-chinese-words-l3",
       title: { en: "Ayu quizzes Rizky", id: "Ayu menguji Rizky" },
       teaches: [],
       exercises: [
@@ -584,7 +584,7 @@ export const STUDY_CSCA_WORDS: Unit = {
       ],
     },
     {
-      id: "study-csca-words-l4",
+      id: "csca-chinese-words-l4",
       title: { en: "Challenge: pick the word", id: "Tantangan: pilih katanya" },
       teaches: [],
       exercises: [

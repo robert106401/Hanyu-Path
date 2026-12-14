@@ -73,15 +73,15 @@ const COMPUTER: Passage = {
 };
 
 /**
- * STUDY_CSCA_TIMED is the last unit of the study line's CSCA prep pack. With a clock on the desk,
+ * CSCA_CHINESE_TIMED is the last unit of the study line's CSCA prep pack. With a clock on the desk,
  * Rizky and Ayu work through short mixed sets in the style of the CSCA Chinese test's six question
  * types (characters, word choice, word contrast, building a paragraph, completing sentences,
  * reading) and talk about pacing. It uses only the verified test facts (90 minutes, 80 questions)
  * and makes no claim about how many questions each type has or how answers are scored. It teaches
  * no new words; every item is original.
  */
-export const STUDY_CSCA_TIMED: Unit = {
-  id: 'study-csca-timed',
+export const CSCA_CHINESE_TIMED: Unit = {
+  id: 'csca-chinese-timed',
   level: 5,
   title: { en: 'Timed practice', id: 'Latihan berwaktu' },
   scene: {
@@ -95,7 +95,7 @@ export const STUDY_CSCA_TIMED: Unit = {
   emblem: '时',
   lessons: [
     {
-      id: 'study-csca-timed-l1',
+      id: 'csca-chinese-timed-l1',
       title: {
         en: 'CSCA set: characters and words',
         id: 'Set CSCA: karakter dan kata',
@@ -138,7 +138,7 @@ export const STUDY_CSCA_TIMED: Unit = {
       ],
     },
     {
-      id: 'study-csca-timed-l2',
+      id: 'csca-chinese-timed-l2',
       title: {
         en: 'CSCA set: building a paragraph',
         id: 'Set CSCA: menyusun paragraf',
@@ -267,7 +267,7 @@ export const STUDY_CSCA_TIMED: Unit = {
       ],
     },
     {
-      id: 'study-csca-timed-l3',
+      id: 'csca-chinese-timed-l3',
       title: { en: 'Keeping pace with Ayu', id: 'Menjaga tempo bersama Ayu' },
       teaches: [],
       exercises: [
@@ -415,7 +415,7 @@ export const STUDY_CSCA_TIMED: Unit = {
       ],
     },
     {
-      id: 'study-csca-timed-l4',
+      id: 'csca-chinese-timed-l4',
       title: {
         en: 'Challenge: CSCA mini test',
         id: 'Tantangan: tes mini CSCA',

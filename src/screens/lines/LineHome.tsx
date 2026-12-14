@@ -8,7 +8,7 @@ import { EXPLORE_LABEL } from '../../components/TabBar';
 import { SCENE_INK, SceneWordTag } from '../../components/SceneWordTag';
 import { getWord } from '../../content/words';
 import { COURSE } from '../../content/course';
-import { LIFE, LineId, LINES, lineOf, STUDY, WORK, type Line, type LineSection, type LineStop } from '../../content/lines';
+import { CSCA, LIFE, LineId, LINES, lineOf, SHOWN_LINES, STUDY, WORK, type Line, type LineSection, type LineStop } from '../../content/lines';
 import type { Gloss, HskLevel, Lesson, Locale, Unit } from '../../content/types';
 import { COLORS, FONT, UI } from '../../theme';
 
@@ -42,6 +42,13 @@ const LINE_COPY = {
   exploreTitle: { en: 'Express Line: 3–6 months of Chinese in China before your degree', id: 'Jalur Ekspres: 3–6 bulan belajar Mandarin di Tiongkok sebelum kuliah' },
   exploreLink: { en: 'Open in', id: 'Buka di' },
   story: { en: "Rizky and Ayu's year", id: 'Setahun Rizky dan Ayu' },
+  cscaTitle: { en: 'CSCA · China Scholastic Competency Assessment', id: 'CSCA · Tes Kompetensi Akademik Tiongkok' },
+  cscaFormatChinese: { en: '90 minutes · 80 multiple-choice questions · in Chinese only', id: '90 menit · 80 soal pilihan ganda · hanya dalam bahasa Mandarin' },
+  cscaFormatScience: { en: '60 minutes · 48 single-choice questions · in Chinese or English', id: '60 menit · 48 soal pilihan tunggal · dalam bahasa Mandarin atau Inggris' },
+  cscaSoon: { en: 'Practice for this subject is coming soon.', id: 'Latihan untuk mata uji ini segera hadir.' },
+  cscaNote: { en: 'Unofficial practice with original questions. Check the official CSCA notice for current rules.', id: 'Latihan tidak resmi dengan soal orisinal. Cek pengumuman resmi CSCA untuk aturan terbaru.' },
+  cscaLink: { en: 'Applying to a degree? CSCA prep is its own line', id: 'Mau daftar S1? Persiapan CSCA ada di jalurnya sendiri' },
+  cscaOpen: { en: 'Open CSCA', id: 'Buka CSCA' },
   forkHint: { en: 'Put what you learned to use →', id: 'Pakai yang sudah kamu pelajari →' },
   company: { en: 'Haixing Tech · Jakarta office', id: 'Haixing Tech · Kantor Jakarta' },
   packs: { en: 'Role packs', id: 'Paket peran' },
@@ -93,7 +100,7 @@ export function LineSwitch(props: {
   locale: Locale;
   onSelect: (line: LineId) => void;
 }) {
-  const segments = [{ id: LineId.Hsk, name: 'HSK' }, ...LINES.map((l) => ({ id: l.id, name: (l.short ?? l.name)[props.locale] }))];
+  const segments = [{ id: LineId.Hsk, name: 'HSK' }, ...SHOWN_LINES.map((l) => ({ id: l.id, name: (l.short ?? l.name)[props.locale] }))];
   return (
     <View style={styles.switchWrap}>
       <View style={styles.segments} accessibilityRole="tablist">
@@ -167,7 +174,7 @@ export function LineMap(props: {
   const cardShape = useCardShape();
   const rows = [
     { id: LineId.Hsk, name: LINE_COPY.hsk[locale], tagline: LINE_COPY.hskTagline[locale], status: `HSK ${props.hskLevel}` },
-    ...LINES.map((l) => ({
+    ...SHOWN_LINES.map((l) => ({
       id: l.id,
       name: l.name[locale],
       tagline: l.tagline[locale],
@@ -228,9 +235,9 @@ export function MetroMap(props: { hskLevel: HskLevel; line: LineId; locale: Loca
   const life = LIFE.sections.map((s) => s.name[props.locale]);
   const label = { fontFamily: FONT.ui, fontWeight: '800' as const };
   return (
-    <Svg width="100%" height={300} viewBox="0 0 340 300" accessibilityLabel={LINE_COPY.mapTitle[props.locale]}>
+    <Svg width="100%" height={340} viewBox="0 0 340 340" accessibilityLabel={LINE_COPY.mapTitle[props.locale]}>
       <SvgLine x1={x0} y1={ys[0]} x2={x0} y2={ys[3]} stroke={HSK_RED} strokeWidth={9} strokeLinecap="round" />
-      <SvgLine x1={x0} y1={ys[3]} x2={x0} y2={290} stroke={HSK_RED} strokeWidth={9} strokeDasharray="2 12" strokeLinecap="round" opacity={0.45} />
+      <SvgLine x1={x0} y1={ys[3]} x2={x0} y2={330} stroke={HSK_RED} strokeWidth={9} strokeDasharray="2 12" strokeLinecap="round" opacity={0.45} />
       {/* Daily life branches off at HSK 1. */}
       <Path d={`M${x0} ${ys[0]} H322`} stroke={LIFE.color} strokeWidth={9} strokeLinecap="round" />
       <SvgText x={112} y={18} fontSize={11.5} fill={LIFE.edge} {...label}>
@@ -279,6 +286,22 @@ export function MetroMap(props: { hskLevel: HskLevel; line: LineId; locale: Loca
           </G>
         );
       })}
+      {/* CSCA, the entrance exam beside HSK, leaves the trunk at HSK 4 and runs below it. */}
+      <Path d={`M${x0} ${ys[3]} C${x0} 284 ${x0 + 20} 300 ${x0 + 60} 300 H322`} stroke={CSCA.color} strokeWidth={9} fill="none" strokeLinecap="round" />
+      <SvgText x={112} y={284} fontSize={11.5} fill={CSCA.edge} {...label}>
+        {CSCA.name[props.locale]}
+      </SvgText>
+      {CSCA.sections.map((s, i) => {
+        const x = 150 + i * 46;
+        return (
+          <G key={s.id}>
+            <Circle cx={x} cy={300} r={7} fill="#fff" stroke={CSCA.color} strokeWidth={3.5} opacity={s.stops.length ? 1 : 0.55} />
+            <SvgText x={x} y={324} fontSize={10.5} fill={UI.muted} textAnchor="middle" fontFamily={FONT.hanzi} fontWeight="800">
+              {s.icon}
+            </SvgText>
+          </G>
+        );
+      })}
       {ys.map((y, i) => {
         const level = i + 1;
         const here = level === props.hskLevel;
@@ -292,7 +315,7 @@ export function MetroMap(props: { hskLevel: HskLevel; line: LineId; locale: Loca
           </G>
         );
       })}
-      <SvgText x={x0 + 22} y={292} fontSize={11} fill={UI.muted} {...label}>
+      <SvgText x={x0 + 14} y={338} fontSize={11} fill={UI.muted} {...label}>
         HSK 5+
       </SvgText>
     </Svg>
@@ -642,7 +665,7 @@ const CAMPUS_SPOTS = [
  * a section of the line (applying at the gate, the first month in the residence, classes, academic
  * Chinese in the library, CSCA prep in the exam hall); the chosen place's units are listed below.
  */
-export function CampusMap(props: LineHomeProps & { onExplore: () => void }) {
+export function CampusMap(props: LineHomeProps & { onExplore: () => void; onCsca: () => void }) {
   const { line, completed, locale } = props;
   const firstOpen = line.sections.findIndex((s) => s.stops.some((st) => st.unit && !unitDone(st.unit, completed)));
   const [place, setPlace] = useState(Math.max(0, firstOpen));
@@ -660,7 +683,7 @@ export function CampusMap(props: LineHomeProps & { onExplore: () => void }) {
             const on = i === place;
             const built = line.sections[i]?.stops.some((st) => st.unit);
             return (
-              <G key={p.label} opacity={built || on ? 1 : 0.6} onPress={() => setPlace(i)}>
+              <G key={p.label} opacity={built || on || i >= line.sections.length ? 1 : 0.6} onPress={() => (i < line.sections.length ? setPlace(i) : props.onCsca())}>
                 <Rect x={p.x + 4} y={p.y + 4} width={p.w} height={p.h} rx={6} fill={line.edge} opacity={0.18} />
                 <Rect x={p.x} y={p.y} width={p.w} height={p.h} rx={6} fill={on ? line.color : '#fff'} stroke={line.color} strokeWidth={1.5} />
                 <Rect x={p.x} y={p.y} width={p.w} height={6} rx={3} fill={on ? line.edge : line.color} opacity={on ? 1 : 0.5} />
@@ -696,7 +719,74 @@ export function CampusMap(props: LineHomeProps & { onExplore: () => void }) {
         {LINE_COPY.story[locale]} · {section.name[locale]}
       </Text>
       <Stops section={section} {...props} />
+      <CscaLink locale={locale} onPress={props.onCsca} />
       <ExploreLink line={line} locale={locale} onPress={props.onExplore} />
+    </ScrollView>
+  );
+}
+
+/** CscaLink points the campus home to the CSCA line, where the entrance test is prepared. */
+function CscaLink(props: { locale: Locale; onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="link"
+      onPress={props.onPress}
+      style={({ pressed }) => [styles.explore, { borderColor: CSCA.color }, pressed && styles.pressed]}
+    >
+      <Text style={styles.exploreTitle}>{LINE_COPY.cscaLink[props.locale]}</Text>
+      <Text style={[styles.exploreLink, { color: CSCA.edge }]}>{LINE_COPY.cscaOpen[props.locale]} →</Text>
+    </Pressable>
+  );
+}
+
+/**
+ * ExamHall is the CSCA line's home: the test's four subjects as tabs. A built subject shows its
+ * units; the others say what the paper looks like and that practice is on its way.
+ */
+export function ExamHall(props: LineHomeProps) {
+  const { line, completed, locale } = props;
+  const [subject, setSubject] = useState(0);
+  const section = line.sections[subject];
+  const built = section.stops.length > 0;
+  return (
+    <ScrollView contentContainerStyle={styles.scroll}>
+      <Text style={[styles.company, { color: line.edge }]}>{LINE_COPY.cscaTitle[locale]}</Text>
+      <View style={styles.subjects} accessibilityRole="tablist">
+        {line.sections.map((s, i) => {
+          const on = i === subject;
+          return (
+            <Pressable
+              key={s.id}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={s.name[locale]}
+              onPress={() => setSubject(i)}
+              style={({ pressed }) => [styles.subject, { borderColor: on ? line.color : UI.line }, on && { backgroundColor: line.soft }, pressed && styles.pressed]}
+            >
+              <Text style={[styles.subjectGlyph, { color: on ? line.edge : UI.muted }]}>{s.icon}</Text>
+              <Text numberOfLines={1} style={[styles.tabText, on && { color: line.edge }]}>
+                {s.name[locale]}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      <View style={[styles.examFormat, { backgroundColor: line.soft }]}>
+        <Text style={[styles.examFormatText, { color: line.edge }]}>
+          {(section.id === 'chinese' ? LINE_COPY.cscaFormatChinese : LINE_COPY.cscaFormatScience)[locale]}
+        </Text>
+        <Text style={styles.examNote}>{LINE_COPY.cscaNote[locale]}</Text>
+      </View>
+      <EarlyNote line={line} completed={completed} locale={locale} />
+      {built ? (
+        <Stops section={section} {...props} />
+      ) : (
+        <View style={[styles.examSoon, { borderColor: line.color }]}>
+          <Text style={[styles.examSoonGlyph, { color: line.color }]}>{section.icon}</Text>
+          <Text style={styles.exploreTitle}>{LINE_COPY.soon[locale]}</Text>
+          <Text style={styles.examNote}>{LINE_COPY.cscaSoon[locale]}</Text>
+        </View>
+      )}
     </ScrollView>
   );
 }
@@ -725,20 +815,23 @@ const styles = StyleSheet.create({
   exploreLink: { fontSize: 14, fontWeight: '800' },
   pressed: { opacity: 0.85 },
   switchWrap: { paddingHorizontal: 14, paddingTop: 10, paddingBottom: 4, backgroundColor: UI.bg },
-  segments: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: 14, backgroundColor: UI.line },
+  segments: { flexDirection: 'row', gap: 2, padding: 4, borderRadius: 14, backgroundColor: UI.line },
   segment: {
-    flex: 1,
+    // Segments size to their names, so five lines fit a phone without cutting a short name like CSCA.
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 'auto',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
+    gap: 4,
     paddingVertical: 8,
-    paddingHorizontal: 4,
+    paddingHorizontal: 3,
     borderRadius: 10,
   },
   segmentOn: { backgroundColor: UI.surface, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 3, shadowOffset: { width: 0, height: 1 } },
   segmentDot: { width: 9, height: 9, borderRadius: 5 },
-  segmentText: { fontSize: 13.5, fontWeight: '800', color: UI.muted, flexShrink: 1 },
+  segmentText: { fontSize: 13, fontWeight: '800', color: UI.muted, flexShrink: 1 },
   mapButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -856,6 +949,14 @@ const styles = StyleSheet.create({
   lobby: { height: 18, alignItems: 'center', justifyContent: 'flex-end', borderBottomLeftRadius: 6, borderBottomRightRadius: 6 },
   door: { width: 26, height: 12, backgroundColor: '#FFE7A3', borderTopLeftRadius: 4, borderTopRightRadius: 4 },
   campusTabs: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  subjects: { flexDirection: 'row', gap: 8 },
+  subject: { flex: 1, alignItems: 'center', gap: 2, borderWidth: 1.5, borderRadius: 14, paddingVertical: 10, backgroundColor: UI.surface },
+  subjectGlyph: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
+  examFormat: { borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, gap: 4 },
+  examFormatText: { fontSize: 14, fontWeight: '800' },
+  examNote: { fontSize: 12.5, color: UI.muted, lineHeight: 17 },
+  examSoon: { alignItems: 'center', gap: 6, borderWidth: 1.5, borderStyle: 'dashed', borderRadius: 16, padding: 24 },
+  examSoonGlyph: { fontSize: 44, fontWeight: '900', fontFamily: FONT.hanzi },
   campusTab: { borderWidth: 1.5, borderColor: UI.line, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 12, backgroundColor: UI.surface },
   sectionLabel: { fontSize: 13, fontWeight: '900', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 4 },
   packGrid: { flexDirection: 'row', gap: 6 },

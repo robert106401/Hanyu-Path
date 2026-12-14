@@ -63,9 +63,9 @@ import { STUDY_ARRIVE_HALAL } from './tracks/study-arrive-halal';
 import { STUDY_ARRIVE_PERMIT } from './tracks/study-arrive-permit';
 import { STUDY_ARRIVE_ROOM } from './tracks/study-arrive-room';
 import { STUDY_ARRIVE_WEEK } from './tracks/study-arrive-week';
-import { STUDY_CSCA_HANZI } from './tracks/study-csca-hanzi';
-import { STUDY_CSCA_LOGIC } from './tracks/study-csca-logic';
-import { STUDY_CSCA_WORDS } from './tracks/study-csca-words';
+import { CSCA_CHINESE_HANZI } from './tracks/csca-chinese-hanzi';
+import { CSCA_CHINESE_LOGIC } from './tracks/csca-chinese-logic';
+import { CSCA_CHINESE_WORDS } from './tracks/csca-chinese-words';
 import { STUDY_CLASS_LIBRARY } from './tracks/study-class-library';
 import { STUDY_CLASS_EXAMS } from './tracks/study-class-exams';
 import { STUDY_CLASS_TALK } from './tracks/study-class-talk';
@@ -73,8 +73,8 @@ import { STUDY_CLASS_FIRST } from './tracks/study-class-first';
 import { STUDY_CLASS_ASK } from './tracks/study-class-ask';
 import { STUDY_CLASS_EMAIL } from './tracks/study-class-email';
 import { STUDY_CLASS_GROUP } from './tracks/study-class-group';
-import { STUDY_CSCA_READING } from './tracks/study-csca-reading';
-import { STUDY_CSCA_TIMED } from './tracks/study-csca-timed';
+import { CSCA_CHINESE_READING } from './tracks/csca-chinese-reading';
+import { CSCA_CHINESE_TIMED } from './tracks/csca-chinese-timed';
 import { STUDY_ACADEMIC_LECTURE } from './tracks/study-academic-lecture';
 import { STUDY_ACADEMIC_TEXTBOOK } from './tracks/study-academic-textbook';
 import { STUDY_ACADEMIC_LAB } from './tracks/study-academic-lab';
@@ -91,9 +91,10 @@ import type { Gloss, HskLevel, Unit } from './types';
 
 /**
  * LineId names each learning line on the home screen's line map. The HSK line is the trunk
- * that teaches the system; the life and work lines branch off it to put Chinese to use.
+ * that teaches the system; CSCA is an exam line beside it; the life, work and study lines branch off
+ * it to put Chinese to use.
  */
-export const LineId = { Hsk: 'hsk', Life: 'life', Work: 'work', Study: 'study' } as const;
+export const LineId = { Hsk: 'hsk', Csca: 'csca', Life: 'life', Work: 'work', Study: 'study' } as const;
 export type LineId = (typeof LineId)[keyof typeof LineId];
 
 /** LineStop is one stop on a branch line: a scene or unit, built (unit) or still planned. */
@@ -121,8 +122,14 @@ export type Line = {
   soft: string;
   /** opensAfter is the HSK level whose completion the line recommends; the line stays open before it. */
   opensAfter: HskLevel;
+  /** kind tells an exam line, shown beside HSK, from a line that puts Chinese to use. */
+  kind: LineKind;
   sections: readonly LineSection[];
 };
+
+/** LineKind separates exam lines (HSK's peers, such as CSCA) from lines that put Chinese to use. */
+export const LineKind = { Exam: 'exam', Use: 'use' } as const;
+export type LineKind = (typeof LineKind)[keyof typeof LineKind];
 
 const stop = (id: string, en: string, idn: string, level: HskLevel, unit?: Unit): LineStop => ({
   id,
@@ -141,6 +148,7 @@ export const LIFE: Line = {
   edge: '#0E7F6C',
   soft: '#E1F4F0',
   opensAfter: 1,
+  kind: LineKind.Use,
   sections: [
     {
       id: 'eat',
@@ -227,6 +235,7 @@ export const WORK: Line = {
   edge: '#2C4476',
   soft: '#E8EDF7',
   opensAfter: 3,
+  kind: LineKind.Use,
   sections: [
     {
       id: '1f',
@@ -351,6 +360,7 @@ export const STUDY: Line = {
   edge: '#5C3A80',
   soft: '#F1EAF8',
   opensAfter: 4,
+  kind: LineKind.Use,
   sections: [
     {
       id: 'apply',
@@ -410,26 +420,50 @@ export const STUDY: Line = {
         stop('study-academic-final', 'Challenge: final presentation', 'Tantangan: presentasi akhir', 5, STUDY_ACADEMIC_FINAL),
       ],
     },
+  ],
+};
+
+/**
+ * CSCA is the exam line beside HSK: the China Scholastic Competency Assessment that international
+ * applicants to Chinese bachelor's degrees sit. Its sections are the test's four subjects. Only
+ * subject Chinese (专业中文) is built; maths, physics and chemistry are placeholders for now.
+ */
+export const CSCA: Line = {
+  id: LineId.Csca,
+  name: { en: 'CSCA', id: 'CSCA' },
+  tagline: { en: "The entrance test for bachelor's degrees in China", id: 'Tes masuk untuk kuliah S1 di Tiongkok' },
+  color: '#B07A1E',
+  edge: '#86590F',
+  soft: '#F7EEDC',
+  opensAfter: 4,
+  kind: LineKind.Exam,
+  sections: [
     {
-      id: 'csca',
-      name: { en: 'CSCA prep', id: 'Persiapan CSCA' },
-      icon: 'C',
+      id: 'chinese',
+      name: { en: 'Chinese', id: 'Bahasa Mandarin' },
+      icon: '中',
       stops: [
-        stop(STUDY_CSCA_HANZI.id, STUDY_CSCA_HANZI.title.en, STUDY_CSCA_HANZI.title.id, 5, STUDY_CSCA_HANZI),
-        stop(STUDY_CSCA_WORDS.id, STUDY_CSCA_WORDS.title.en, STUDY_CSCA_WORDS.title.id, 5, STUDY_CSCA_WORDS),
-        stop(STUDY_CSCA_LOGIC.id, STUDY_CSCA_LOGIC.title.en, STUDY_CSCA_LOGIC.title.id, 5, STUDY_CSCA_LOGIC),
-        stop(STUDY_CSCA_READING.id, STUDY_CSCA_READING.title.en, STUDY_CSCA_READING.title.id, 5, STUDY_CSCA_READING),
-        stop(STUDY_CSCA_TIMED.id, STUDY_CSCA_TIMED.title.en, STUDY_CSCA_TIMED.title.id, 5, STUDY_CSCA_TIMED),
+        stop(CSCA_CHINESE_HANZI.id, CSCA_CHINESE_HANZI.title.en, CSCA_CHINESE_HANZI.title.id, 5, CSCA_CHINESE_HANZI),
+        stop(CSCA_CHINESE_WORDS.id, CSCA_CHINESE_WORDS.title.en, CSCA_CHINESE_WORDS.title.id, 5, CSCA_CHINESE_WORDS),
+        stop(CSCA_CHINESE_LOGIC.id, CSCA_CHINESE_LOGIC.title.en, CSCA_CHINESE_LOGIC.title.id, 5, CSCA_CHINESE_LOGIC),
+        stop(CSCA_CHINESE_READING.id, CSCA_CHINESE_READING.title.en, CSCA_CHINESE_READING.title.id, 5, CSCA_CHINESE_READING),
+        stop(CSCA_CHINESE_TIMED.id, CSCA_CHINESE_TIMED.title.en, CSCA_CHINESE_TIMED.title.id, 5, CSCA_CHINESE_TIMED),
       ],
     },
+    { id: 'maths', name: { en: 'Maths', id: 'Matematika' }, icon: '数', stops: [] },
+    { id: 'physics', name: { en: 'Physics', id: 'Fisika' }, icon: '物', stops: [] },
+    { id: 'chemistry', name: { en: 'Chemistry', id: 'Kimia' }, icon: '化', stops: [] },
   ],
 };
 
 /** LINES lists the branch lines in the order they branch off the HSK trunk. */
-export const LINES: readonly Line[] = [LIFE, WORK, STUDY];
+export const LINES: readonly Line[] = [LIFE, WORK, STUDY, CSCA];
+
+/** SHOWN_LINES lists the lines in the order learners see them after HSK: exam lines first, then the lines that put Chinese to use. */
+export const SHOWN_LINES: readonly Line[] = [...LINES.filter((l) => l.kind === LineKind.Exam), ...LINES.filter((l) => l.kind === LineKind.Use)];
 
 /** lineOf returns the branch line with the given id. */
-export const lineOf = (id: Exclude<LineId, typeof LineId.Hsk>): Line => (id === LineId.Life ? LIFE : id === LineId.Work ? WORK : STUDY);
+export const lineOf = (id: Exclude<LineId, typeof LineId.Hsk>): Line => LINES.find((l) => l.id === id) ?? STUDY;
 
 /** TRACK_UNITS lists every built life, work and study unit. */
 export const TRACK_UNITS: readonly Unit[] = LINES.flatMap((l) => l.sections.flatMap((s) => s.stops.flatMap((st) => st.unit ?? [])));

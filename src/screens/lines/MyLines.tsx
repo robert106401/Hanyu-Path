@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { Text } from '../../components/Text';
 import { useCardShape } from '../../components/ui';
-import { LineId, LINES } from '../../content/lines';
+import { LineId, SHOWN_LINES } from '../../content/lines';
 import type { Gloss, Locale } from '../../content/types';
 import { COLORS, UI } from '../../theme';
 import { colorOf, MapButton } from './LineHome';
@@ -30,7 +30,7 @@ export function MyLines(props: {
 }) {
   const { locale } = props;
   const cardShape = useCardShape();
-  const rows = [{ id: LineId.Hsk, name: MY_LINES_COPY.hsk[locale] }, ...LINES.map((l) => ({ id: l.id, name: l.name[locale] }))];
+  const rows = [{ id: LineId.Hsk, name: MY_LINES_COPY.hsk[locale] }, ...SHOWN_LINES.map((l) => ({ id: l.id, name: l.name[locale] }))];
   // At least one goal stays starred, so the home switch always shows what the learner is here for.
   const toggle = (id: LineId) => {
     const next = props.goals.includes(id) ? props.goals.filter((g) => g !== id) : [...props.goals, id];

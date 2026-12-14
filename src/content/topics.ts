@@ -262,7 +262,7 @@ export function topicUnits(topic: TopicId): readonly TopicUnit[] {
   const lines = LINES.flatMap((line) =>
     line.sections.flatMap((s) => {
       const home =
-        line.id === LineId.Work ? TopicId.Work : line.id === LineId.Study ? TopicId.Study : LIFE_SECTION_TOPIC[s.id];
+        line.id === LineId.Work ? TopicId.Work : line.id === LineId.Study || line.id === LineId.Csca ? TopicId.Study : LIFE_SECTION_TOPIC[s.id];
       return home === topic ? s.stops.flatMap((st) => (st.unit ? [{ unit: st.unit, line: line.id }] : [])) : [];
     }),
   );
