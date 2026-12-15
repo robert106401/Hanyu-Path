@@ -458,4 +458,10 @@ export const WORD_IMAGES: Partial<Record<WordId, ImageSourcePropType>> = {
   '等': require('../../assets/art/words/deng-wait.webp'),
   '帮': require('../../assets/art/words/bang-help.webp'),
   '帮忙': require('../../assets/art/words/bang-mang-help.webp'),
+  '生日': require('../../assets/art/words/shengri-birthday.webp'),
+  '告诉': require('../../assets/art/words/gaosu-tell.webp'),
+  '手表': require('../../assets/art/words/shoubiao-wristwatch.webp'),
+  '快乐': require('../../assets/art/words/kuaile-happy.webp'),
+  '笑': require('../../assets/art/words/xiao-laugh.webp'),
+  '不好意思': require('../../assets/art/words/bu-haoyisi-sorry.webp'),
 };

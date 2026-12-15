@@ -498,12 +498,12 @@ jiudian-hotel.webp,酒店,jiǔdiàn,hotel,2,hsk2-u12,core,svg,src/components/sce
 dong-move.webp,动,dòng,to move,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:273,Backdrop
 xiwang-hope.webp,希望,xīwàng,to hope; hope,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:293,Backdrop Place RinaArt Plane Sparkle
 chuguo-go.webp,出国,chūguó,to go abroad,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:307,Backdrop Plane
-shengri-birthday.webp,生日,shēngrì,birthday,2,hsk2-u13,core,svg,src/components/scenes/hsk2-u13.tsx:90,Backdrop Balloon Cake
-gaosu-tell.webp,告诉,gàosu,to tell,2,hsk2-u13,core,svg,src/components/scenes/hsk2-u13.tsx:99,Backdrop Place LiArt RinaArt
-shoubiao-wristwatch.webp,手表,shǒubiǎo,wristwatch,2,hsk2-u13,core,svg,src/components/scenes/hsk2-u13.tsx:116,Backdrop Watch Sparkle
-kuaile-happy.webp,快乐,kuàilè,happy,2,hsk2-u13,core,svg,src/components/scenes/hsk2-u13.tsx:123,Backdrop Confetti BigFace Sparkle
-xiao-laugh.webp,笑,xiào,to laugh; to smile,2,hsk2-u13,core,svg,src/components/scenes/hsk2-u13.tsx:132,Backdrop BigFace
-bu-haoyisi-sorry.webp,不好意思,bù hǎoyìsi,sorry; excuse me,2,hsk2-u13,core,svg,src/components/scenes/hsk2-u13.tsx:139,Backdrop Place RinaArt
+shengri-birthday.webp,生日,shēngrì,birthday,2,hsk2-u13,core,image,src/components/scenes/hsk2-u13.tsx:90,Backdrop Balloon Cake
+gaosu-tell.webp,告诉,gàosu,to tell,2,hsk2-u13,core,image,src/components/scenes/hsk2-u13.tsx:99,Backdrop Place LiArt RinaArt
+shoubiao-wristwatch.webp,手表,shǒubiǎo,wristwatch,2,hsk2-u13,core,image,src/components/scenes/hsk2-u13.tsx:116,Backdrop Watch Sparkle
+kuaile-happy.webp,快乐,kuàilè,happy,2,hsk2-u13,core,image,src/components/scenes/hsk2-u13.tsx:123,Backdrop Confetti BigFace Sparkle
+xiao-laugh.webp,笑,xiào,to laugh; to smile,2,hsk2-u13,core,image,src/components/scenes/hsk2-u13.tsx:132,Backdrop BigFace
+bu-haoyisi-sorry.webp,不好意思,bù hǎoyìsi,sorry; excuse me,2,hsk2-u13,core,image,src/components/scenes/hsk2-u13.tsx:139,Backdrop Place RinaArt
 xueqi-school.webp,学期,xuéqī,school term,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:257,
 nianji-year.webp,年级,niánjí,"year (of school), grade",3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:300,Label Person
 banji-class.webp,班级,bānjí,class (group of students),3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:327,Label Person
