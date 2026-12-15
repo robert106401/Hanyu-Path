@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withSequence, withTiming, type AnimatedStyle } from 'react-native-reanimated';
+import Svg, { Path } from 'react-native-svg';
+import { popIn, SETTLE } from '../components/motion';
 import { ExerciseLayout } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Button, Press3D, RubyLine } from '../components/ui';
@@ -52,15 +54,15 @@ export function ChoiceExercise(props: Props) {
   const check = () => {
     const correct = picked === props.answerKey;
     if (picked !== null) props.onChecked?.(picked);
-    if (!correct) shake.value = withSequence(...[-10, 10, -8, 8, -4, 0].map((x) => withTiming(x, { duration: 55 })));
+    // Only the wrong card shakes, twice and small, then settles: a "no", not an alarm.
+    if (!correct) shake.value = withSequence(...SHAKE.map((x) => withTiming(x, { duration: 50 })));
     props.onGraded(correct);
   };
 
-  const toneOf = (key: string) => {
-    if (props.graded && key === props.answerKey) return { bg: UI.goodSoft, edge: COLORS.jade, ink: COLORS.jadeEdge };
-    if (props.graded && key === picked) return { bg: UI.badSoft, edge: COLORS.bad, ink: COLORS.badEdge };
-    if (key === picked) return { bg: UI.skySoft, edge: COLORS.sky, ink: COLORS.skyEdge };
-    return { bg: UI.surface, edge: UI.line, ink: UI.ink };
+  const markOf = (key: string): Mark => {
+    if (!props.graded) return key === picked ? Mark.Picked : Mark.None;
+    if (key === props.answerKey) return Mark.Right;
+    return key === picked ? Mark.Wrong : Mark.Faded;
   };
 
   return (
@@ -69,56 +71,112 @@ export function ChoiceExercise(props: Props) {
       footer={<Button label={props.checkLabel} disabled={picked === null || props.graded} onPress={check} />}
     >
       {props.prompt && <View style={styles.prompt}>{props.prompt}</View>}
-      <Animated.View style={[hanzi ? styles.grid : compact ? styles.compactList : styles.list, shakeStyle]}>
+      <View style={hanzi ? styles.grid : compact ? styles.compactList : styles.list}>
         {order.map((c, i) => {
-          const tone = toneOf(c.key);
+          const mark = markOf(c.key);
+          const tone = TONES[mark];
           return (
-            <Press3D
-              key={c.key}
-              label={c.main}
-              disabled={props.graded}
-              onPress={() => setPicked(c.key)}
-              bg={tone.bg}
-              edge={tone.edge}
-              style={hanzi ? styles.gridCell : undefined}
-            >
-              <View style={hanzi ? styles.hanziCard : [styles.listCard, compact && styles.compactCard]}>
-                {!hanzi && (
-                  <View style={[styles.index, { borderColor: tone.edge }]}>
-                    <Text style={[styles.indexText, { color: tone.ink }]}>{i + 1}</Text>
+            <ChoiceCard key={c.key} mark={mark} shake={c.key === picked ? shakeStyle : undefined} style={hanzi ? styles.gridCell : undefined}>
+              <Press3D label={c.main} disabled={props.graded} onPress={() => setPicked(c.key)} bg={tone.bg} edge={tone.edge}>
+                <View style={hanzi ? styles.hanziCard : [styles.listCard, compact && styles.compactCard]}>
+                  {!hanzi && <IndexMark mark={mark} number={i + 1} />}
+                  {hanzi && c.picture}
+                  <View style={styles.flexShrink}>
+                    {!hanzi && c.sub && c.sentence ? (
+                      <RubyLine sentence={c.sentence} size={compact ? 16 : 18} color={tone.ink} />
+                    ) : (
+                      <>
+                        {c.sub && <Text style={[styles.sub, hanzi && styles.center]}>{c.sub}</Text>}
+                        <Text
+                          style={[
+                            hanzi ? styles.hanzi : styles.main,
+                            compact && styles.compactMain,
+                            { color: tone.ink },
+                            isChinese(c.main) && styles.cjk,
+                          ]}
+                        >
+                          {c.main}
+                        </Text>
+                      </>
+                    )}
+                    {!hanzi && props.graded && c.meaning && <Text style={styles.sub}>{c.meaning}</Text>}
                   </View>
-                )}
-                {hanzi && c.picture}
-                <View style={styles.flexShrink}>
-                  {!hanzi && c.sub && c.sentence ? (
-                    <RubyLine sentence={c.sentence} size={compact ? 16 : 18} color={tone.ink} />
-                  ) : (
-                    <>
-                      {c.sub && <Text style={[styles.sub, hanzi && styles.center]}>{c.sub}</Text>}
-                      <Text
-                        style={[
-                          hanzi ? styles.hanzi : styles.main,
-                          compact && styles.compactMain,
-                          { color: tone.ink },
-                          isChinese(c.main) && styles.cjk,
-                        ]}
-                      >
-                        {c.main}
-                      </Text>
-                    </>
-                  )}
-                  {!hanzi && props.graded && c.meaning && <Text style={styles.sub}>{c.meaning}</Text>}
                 </View>
-              </View>
-            </Press3D>
+              </Press3D>
+              {hanzi && <CornerMark mark={mark} />}
+            </ChoiceCard>
           );
         })}
-      </Animated.View>
+      </View>
     </ExerciseLayout>
   );
 }
 
 const isChinese = (s: string) => /[一-鿿]/.test(s);
+
+/** SHAKE is the wrong card's sideways path in px: two small swings that die out, about a quarter second. */
+const SHAKE = [-6, 6, -4, 4, 0];
+
+/**
+ * Mark is the state one choice reports: untouched, picked before checking, then after checking
+ * the right answer, the learner's wrong pick, or a bystander that fades back.
+ */
+const Mark = { None: 'none', Picked: 'picked', Right: 'right', Wrong: 'wrong', Faded: 'faded' } as const;
+type Mark = (typeof Mark)[keyof typeof Mark];
+
+const TONES: Record<Mark, { bg: string; edge: string; ink: string }> = {
+  [Mark.None]: { bg: UI.surface, edge: UI.line, ink: UI.ink },
+  [Mark.Faded]: { bg: UI.surface, edge: UI.line, ink: UI.ink },
+  [Mark.Picked]: { bg: UI.skySoft, edge: COLORS.sky, ink: COLORS.skyEdge },
+  [Mark.Right]: { bg: UI.goodSoft, edge: COLORS.jade, ink: COLORS.jadeEdge },
+  [Mark.Wrong]: { bg: UI.badSoft, edge: COLORS.bad, ink: COLORS.badEdge },
+};
+
+/** TICK and CROSS are the verdict glyphs drawn on a graded choice. */
+const TICK = 'M5 12.5l4.5 4.5L19 7.5';
+const CROSS = 'M7 7l10 10M17 7L7 17';
+
+/** ChoiceCard holds one choice: it fades back when it is neither the answer nor the pick, and carries the shake of a wrong pick. */
+function ChoiceCard(props: { mark: Mark; shake?: AnimatedStyle<ViewStyle>; style?: ViewStyle; children: ReactNode }) {
+  const faded = props.mark === Mark.Faded;
+  const fade = useAnimatedStyle(() => ({ opacity: withTiming(faded ? 0.45 : 1, SETTLE) }), [faded]);
+  return <Animated.View style={[props.style, fade, props.shake]}>{props.children}</Animated.View>;
+}
+
+/** IndexMark is a list choice's number, which turns into a filled tick or cross once the answer is checked. */
+function IndexMark(props: { mark: Mark; number: number }) {
+  const tone = TONES[props.mark];
+  if (props.mark !== Mark.Right && props.mark !== Mark.Wrong) {
+    return (
+      <View style={[styles.index, { borderColor: tone.edge }]}>
+        <Text style={[styles.indexText, { color: tone.ink }]}>{props.number}</Text>
+      </View>
+    );
+  }
+  return (
+    <Animated.View entering={popIn()} style={[styles.index, { borderColor: tone.edge, backgroundColor: tone.edge }]}>
+      <Verdict right={props.mark === Mark.Right} size={18} />
+    </Animated.View>
+  );
+}
+
+/** CornerMark pins a small tick or cross to a big hanzi tile's corner once the answer is checked. */
+function CornerMark(props: { mark: Mark }) {
+  if (props.mark !== Mark.Right && props.mark !== Mark.Wrong) return null;
+  return (
+    <Animated.View entering={popIn()} style={[styles.corner, { backgroundColor: TONES[props.mark].edge }]}>
+      <Verdict right={props.mark === Mark.Right} size={16} />
+    </Animated.View>
+  );
+}
+
+function Verdict(props: { right: boolean; size: number }) {
+  return (
+    <Svg width={props.size} height={props.size} viewBox="0 0 24 24">
+      <Path d={props.right ? TICK : CROSS} stroke="#fff" strokeWidth={3.4} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </Svg>
+  );
+}
 
 const styles = StyleSheet.create({
   prompt: { marginBottom: 18 },
@@ -138,4 +196,5 @@ const styles = StyleSheet.create({
   hanzi: { fontSize: 36, fontWeight: '700', textAlign: 'center' },
   sub: { fontSize: 14, color: UI.muted, marginTop: 2, fontWeight: '600' },
   center: { textAlign: 'center' },
+  corner: { position: 'absolute', top: -7, right: -7, width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
 });

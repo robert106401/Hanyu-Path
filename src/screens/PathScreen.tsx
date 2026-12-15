@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import Animated, { Easing, FadeIn, FadeInDown, Keyframe } from 'react-native-reanimated';
 import { levelTone, Medal } from '../celebration/art';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { Lantern } from '../components/characters';
@@ -24,7 +24,7 @@ import { pt } from './placement/copy';
 import { at } from '../account/strings';
 import { AccountAvatar } from './account/AccountAvatar';
 import { CampusMap, ExamHall, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
-import { fadeIn, popIn } from '../components/motion';
+import { EASE_OUT, fadeIn, popIn } from '../components/motion';
 
 /** NodeState is a lesson stop's look; it is the lesson's place in the course (done, tested out, next, locked). */
 const NodeState = LessonState;
@@ -140,6 +140,8 @@ type CurrentStopLayout = { key?: string; viewport?: number; unitY?: number; path
 
 type Props = {
   progress: Progress;
+  /** arrived is a lesson the learner has just finished for the first time; the path shows the move from its stop to the next. */
+  arrived?: string;
   onLocale: (locale: Locale) => void;
   onLine: (line: LineId) => void;
   onStart: (lesson: Lesson) => void;
@@ -184,6 +186,13 @@ export function PathScreen(props: Props) {
   const currentRow = currentUnit < 0 ? -1 : COURSE[currentUnit].lessons.findIndex((l) => l.id === currentId);
   const currentLevel = COURSE[currentUnit]?.level ?? LEVELS[LEVELS.length - 1];
   const [level, setLevel] = useState<HskLevel>(currentLevel);
+  // The arrival plays once: switching level and back shows the path as it now stands.
+  const [arrived, setArrived] = useState(props.arrived && completed.includes(props.arrived) ? props.arrived : undefined);
+  const arrivalOf = (lesson: Lesson): Arrival | undefined => {
+    if (!arrived) return undefined;
+    if (lesson.id === arrived) return Arrival.Left;
+    return lesson.id === currentId ? Arrival.Reached : undefined;
+  };
   const viewKey = `${level}-${currentId}-${homeLayout}`;
   const centreCurrentStop = (patch: Partial<CurrentStopLayout>) => {
     if (layout.current.key !== viewKey) layout.current = { key: viewKey, done: false };
@@ -257,7 +266,10 @@ export function PathScreen(props: Props) {
         unitsSkipped={(lv) => COURSE.filter((u) => u.level === lv && !unitFinished(props.progress, u) && unitPassed(props.progress, u)).length}
         testedOut={(lv) => levelPassed(props.progress, lv)}
         locale={locale}
-        onSelect={setLevel}
+        onSelect={(next) => {
+          setArrived(undefined);
+          setLevel(next);
+        }}
       />
 
       <ScrollView
@@ -340,6 +352,7 @@ export function PathScreen(props: Props) {
                       last={i === unit.lessons.length - 1}
                       locale={locale}
                       state={stateOf(lesson)}
+                      arrival={arrivalOf(lesson)}
                       onPress={pressOf(lesson)}
                     />
                   ))}
@@ -611,12 +624,17 @@ function LessonStep(props: {
   last: boolean;
   locale: Locale;
   state: NodeState;
+  /** arrival marks the stop just left or just reached, when the learner comes back from finishing a lesson. */
+  arrival?: Arrival;
   /** onPress starts the lesson, or offers a jump test past a locked one; without it the step does nothing. */
   onPress?: () => void;
 }) {
   const { lesson, locale, state } = props;
   const done = state === NodeState.Done;
-  const current = state === NodeState.Current;
+  const leaving = done && props.arrival === Arrival.Left;
+  const reaching = state === NodeState.Current && props.arrival === Arrival.Reached;
+  // A stop being reached starts plain and lights up as the dot arrives.
+  const current = state === NodeState.Current && !reaching;
   const locked = state === NodeState.Locked;
   const skipped = state === NodeState.Skipped;
   const words = lesson.teaches.map((id) => getWord(id).hanzi);
@@ -627,21 +645,37 @@ function LessonStep(props: {
   return (
     <View style={styles.step}>
       <View style={styles.rail}>
-        {!props.last && <View style={[styles.railLine, done && { backgroundColor: UI.primary }]} />}
+        {!props.last && <View style={[styles.railLine, done && !leaving && { backgroundColor: UI.primary }]} />}
+        {!props.last && leaving && (
+          <View style={[styles.railLine, styles.railClip]}>
+            <Animated.View entering={RAIL_FILL} style={styles.railFill} />
+          </View>
+        )}
+        {!props.last && leaving && <Animated.View entering={RIDER} style={styles.rider} />}
         <View
           style={[
             styles.stop,
-            done && { backgroundColor: UI.primary, borderColor: UI.primary },
-            current && { borderColor: UI.primary, backgroundColor: UI.surface },
+            done && !leaving && { backgroundColor: UI.primary, borderColor: UI.primary },
+            (current || leaving) && { borderColor: UI.primary, backgroundColor: UI.surface },
             skipped && styles.stopSkipped,
           ]}
         >
           {skipped ? (
             <CheckIcon color={UI.primary} />
-          ) : done ? (
+          ) : done && !leaving ? (
             <CheckIcon color="#fff" />
           ) : (
             <Text style={[styles.stopText, current && { color: UI.primary }]}>{props.number}</Text>
+          )}
+          {leaving && (
+            <Animated.View entering={popIn(ARRIVAL.start)} style={[styles.stopCover, { backgroundColor: UI.primary }]}>
+              <CheckIcon color="#fff" />
+            </Animated.View>
+          )}
+          {reaching && (
+            <Animated.View entering={LIGHT_UP} style={[styles.stopCover, styles.stopCoverRing]}>
+              <Text style={[styles.stopText, { color: UI.primary }]}>{props.number}</Text>
+            </Animated.View>
           )}
         </View>
       </View>
@@ -657,6 +691,8 @@ function LessonStep(props: {
           pressed && { opacity: 0.85 },
         ]}
       >
+        {leaving && <Animated.View entering={GLOW_OFF} pointerEvents="none" style={[styles.stepGlow, styles.stepCardOn, styles.gone]} />}
+        {reaching && <Animated.View entering={LIGHT_UP} pointerEvents="none" style={[styles.stepGlow, styles.stepCardOn]} />}
         <View style={styles.stepText}>
           <Text numberOfLines={1} style={[styles.stepTitle, locked && { color: UI.muted }]}>
             {lesson.title[locale]}
@@ -665,16 +701,59 @@ function LessonStep(props: {
             {detail}
           </Text>
         </View>
-        {current && (
-          <View style={styles.stepStart}>
+        {(current || reaching) && (
+          <Animated.View entering={reaching ? LIGHT_UP : undefined} style={styles.stepStart}>
             <Text style={styles.stepStartText}>{t(locale, 'start')}</Text>
-          </View>
+          </Animated.View>
         )}
         {locked && <LockIcon color={UI.lockedEdge} />}
       </Pressable>
     </View>
   );
 }
+
+/**
+ * Arrival is a stop's part in the move after a first-time finish: the stop just left fills and ticks,
+ * a dot runs down the rail to the next stop, and that stop and its card light up as the dot arrives.
+ */
+const Arrival = { Left: 'left', Reached: 'reached' } as const;
+type Arrival = (typeof Arrival)[keyof typeof Arrival];
+
+/**
+ * ARRIVAL is the move's timing in ms: a pause for the screen to settle, the tick, the run down the rail and
+ * the light-up. It all eases to a stop with no overshoot, in about a second and a half.
+ */
+const ARRIVAL = { start: 250, tick: 240, run: 640, light: 320 };
+const RUN_AT = ARRIVAL.start + ARRIVAL.tick;
+const REACH_AT = RUN_AT + ARRIVAL.run;
+/** RUN eases in and out, like a train leaving one station and pulling into the next. */
+const RUN = Easing.inOut(Easing.cubic);
+
+/** RAIL_FILL draws the line between the two stops, top to bottom, behind the running dot. */
+const RAIL_FILL = new Keyframe({
+  0: { transform: [{ translateY: -STEP }] },
+  100: { transform: [{ translateY: 0 }], easing: RUN },
+})
+  .delay(RUN_AT)
+  .duration(ARRIVAL.run);
+
+/** RIDER is the dot that runs from the stop just left to the next one, then fades into it. */
+const RIDER = new Keyframe({
+  0: { opacity: 0, transform: [{ translateY: 0 }] },
+  8: { opacity: 1, transform: [{ translateY: STEP * 0.04 }] },
+  80: { opacity: 1, transform: [{ translateY: STEP }], easing: RUN },
+  100: { opacity: 0, transform: [{ translateY: STEP }] },
+})
+  .delay(RUN_AT)
+  .duration(ARRIVAL.run * 1.25);
+
+/** LIGHT_UP fades in the reached stop's ring, card outline and Start button as the dot arrives. */
+const LIGHT_UP = FadeIn.delay(REACH_AT).duration(ARRIVAL.light).easing(EASE_OUT);
+
+/** GLOW_OFF lets the outline leave the card just finished as its stop ticks; the glow's own style keeps it gone afterwards. */
+const GLOW_OFF = new Keyframe({ 0: { opacity: 1 }, 100: { opacity: 0, easing: EASE_OUT } })
+  .delay(ARRIVAL.start)
+  .duration(ARRIVAL.tick + ARRIVAL.run / 2);
 
 /** Trail draws the winding dotted road that links the lesson stops; the walked part is gold. */
 function Trail(props: { offsets: readonly number[]; doneCount: number }) {
@@ -911,6 +990,23 @@ const styles = StyleSheet.create({
   step: { flexDirection: 'row', height: STEP },
   rail: { width: 40, alignItems: 'center' },
   railLine: { position: 'absolute', top: STEP_CARD / 2, bottom: -STEP_CARD / 2, width: 2, backgroundColor: UI.line },
+  railClip: { backgroundColor: 'transparent', overflow: 'hidden' },
+  railFill: { position: 'absolute', top: 0, left: 0, right: 0, height: STEP, backgroundColor: UI.primary },
+  // The running dot starts on the stop just left: its centre on the rail, level with the stop's centre.
+  rider: {
+    position: 'absolute',
+    top: STEP_CARD / 2 - 5,
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: UI.primary,
+    borderWidth: 2,
+    borderColor: UI.surface,
+  },
+  stopCover: { position: 'absolute', top: -2, left: -2, right: -2, bottom: -2, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  stopCoverRing: { borderWidth: 2, borderColor: UI.primary, backgroundColor: UI.surface },
+  gone: { opacity: 0 },
+  stepGlow: { position: 'absolute', top: -1.5, left: -1.5, right: -1.5, bottom: -1.5, borderRadius: 14 },
   stop: {
     marginTop: STEP_CARD / 2 - 14,
     width: 28,

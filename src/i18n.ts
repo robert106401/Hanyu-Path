@@ -60,7 +60,7 @@ const STRINGS = {
   skillTones: { en: 'Tones', id: 'Nada' },
   skillSentences: { en: 'Sentences', id: 'Kalimat' },
   skillDialogue: { en: 'Dialogue', id: 'Dialog' },
-  combo: { en: 'in a row!', id: 'berturut-turut!' },
+  combo: { en: 'in a row', id: 'beruntun' },
   yourMistakes: { en: 'Review your mistakes', id: 'Ulas kesalahanmu' },
   savedToBook: { en: 'Saved to your mistake book', id: 'Disimpan ke buku kesalahan' },
   perfect: { en: 'Perfect lesson, no mistakes!', id: 'Sempurna, tanpa kesalahan!' },
