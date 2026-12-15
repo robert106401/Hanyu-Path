@@ -305,60 +305,60 @@ naxie-which.webp,哪些,nǎxiē,which ones,1,hsk1-u15,core,svg,src/components/sc
 xie-few.webp,些,xiē,some; a few,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:411,Backdrop Cup
 youde-them.webp,有的,yǒude,some (of them),1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:420,Backdrop Ring Figure Cup
 youxie-certain.webp,有些,yǒuxiē,some; certain,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:433,Backdrop Figure Ring
-kaixue-term.webp,开学,kāixué,term starts; to start school,2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:96,School Figure Sparkle
-jiaoshi-classroom.webp,教室,jiàoshì,classroom,2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:116,Blackboard Desk
-ban-class.webp,班,bān,class (group of students),2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:123,Figure
-jian-measure-2.webp,间,jiān,(measure word for rooms),2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:147,
-wei-polite.webp,位,wèi,(polite measure word for people),2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:160,Place WangArt RinaArt Pointer Sparkle
-gao-tall.webp,高,gāo,tall; high (also a surname),2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:185,Figure
-xing-surname.webp,姓,xìng,surname; to be surnamed,2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:174,NameCard Place LiArt
-wang-wang.webp,王,Wáng,Wang (surname),1,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:201,Place WangArt
-xingming-full.webp,姓名,xìngmíng,full name (on forms),2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:213,
-ming-measure.webp,名,míng,"(measure word for students, members)",2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:227,Figure
-jieshao-introduce.webp,介绍,jièshào,to introduce,2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:248,Place RinaArt LiArt WangArt Hand
-gezi-height.webp,个子,gèzi,height; build,2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:264,Figure
-yanjing-eye.webp,眼睛,yǎnjing,eye,2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:289,
-tou-head.webp,头,tóu,head,2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:304,
-chang-long.webp,长,cháng,long,2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:275,
-yeye-grandpa.webp,爷爷,yéye,grandpa,2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:316,Figure
-nainai-grandma.webp,奶奶,nǎinai,grandma,2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:323,Figure
-nanhair-boy.webp,男孩儿,nánháir,boy,2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:331,Figure
-nvhair-girl.webp,女孩儿,nǚháir,girl,2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:339,Figure
-xiaohair-child.webp,小孩儿,xiǎoháir,child; kid,2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:346,Figure
-kaoshi-exam.webp,考试,kǎoshì,exam; to take an exam,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:66,TestPaper Pencil
-zhunbei-prepare.webp,准备,zhǔnbèi,to prepare,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:93,Place RinaArt
-kao-test.webp,考,kǎo,to test; to sit (an exam),2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:79,Place WangArt TestPaper Hand
-ti-question.webp,题,tí,question (in a test); exercise,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:111,
-bi-pen.webp,笔,bǐ,pen; pencil,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:134,
-ci-word.webp,词,cí,word,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:145,
-yisi-meaning.webp,意思,yìsi,meaning,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:159,
-dong-understand.webp,懂,dǒng,to understand,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:183,HeadThinking
-cuo-wrong.webp,错,cuò,wrong; mistaken,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:190,TestPaper Pencil
-benzi-notebook.webp,本子,běnzi,notebook,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:198,
-bie-don.webp,别,bié,don't,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:208,
-wang-forget.webp,忘,wàng,to forget,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:217,HeadThinking
-jide-remember.webp,记得,jìde,to remember,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:227,HeadThinking
-shubao-school.webp,书包,shūbāo,school bag,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:236,Backpack
-gaozhong-senior.webp,高中,gāozhōng,senior high school,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:244,Place LiArt Backpack
-jiao-teach.webp,教,jiāo,to teach,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:269,Place WangArt Hand
-you-yisi-interesting.webp,有意思,yǒu yìsi,interesting; fun,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:283,Place LiArt Sparkle
-mei-yisi-boring.webp,没意思,méi yìsi,boring,2,hsk2-u2,core,svg,src/components/scenes/hsk2-u2.tsx:296,Place RinaArt
-chu-men-go.webp,出门,chū mén,to go out; to leave home,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:135,Backdrop House Walker Arrow
-zou-walk.webp,走,zǒu,to walk; to go,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:143,Backdrop Walker Arrow
-zou-lu-walk.webp,走路,zǒu lù,to walk; on foot,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:151,Backdrop Road Walker Place School
-yuan-far.webp,远,yuǎn,far,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:162,Backdrop Walker Place School
-jin-near.webp,近,jìn,near; close,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:172,Backdrop Walker Place School
-li-away.webp,离,lí,away from (distance),2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:182,Backdrop House Place School
-ditie-subway.webp,地铁,dìtiě,subway; metro,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:197,Backdrop Train
-gongjiaoche-city.webp,公交车,gōngjiāochē,city bus,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:206,Backdrop Road Bus
-chezhan-station.webp,车站,chēzhàn,station; bus stop,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:213,Backdrop Walker Sign
-zhan-station.webp,站,zhàn,station; stop,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:223,Backdrop Sign
-da-che-take.webp,打车,dǎ chē,to take a taxi,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:232,Backdrop Road Taxi Walker Sparkle
-lu-road.webp,路,lù,road; way,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:242,Backdrop
-wang-towards.webp,往,wǎng,towards,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:253,Backdrop Place LiArt Pointer Arrow
-cong-from.webp,从,cóng,from,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:263,Backdrop MapBackdrop MapPin
-jichang-airport.webp,机场,jīchǎng,airport,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:273,Backdrop Plane
-lu-shang-way.webp,路上,lù shang,on the way; on the road,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:285,Backdrop Road Taxi Bus Place RinaArt
+kaixue-term.webp,开学,kāixué,term starts; to start school,2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:96,School Figure Sparkle
+jiaoshi-classroom.webp,教室,jiàoshì,classroom,2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:116,Blackboard Desk
+ban-class.webp,班,bān,class (group of students),2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:123,Figure
+jian-measure-2.webp,间,jiān,(measure word for rooms),2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:147,
+wei-polite.webp,位,wèi,(polite measure word for people),2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:160,Place WangArt RinaArt Pointer Sparkle
+gao-tall.webp,高,gāo,tall; high (also a surname),2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:185,Figure
+xing-surname.webp,姓,xìng,surname; to be surnamed,2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:174,NameCard Place LiArt
+wang-wang.webp,王,Wáng,Wang (surname),1,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:201,Place WangArt
+xingming-full.webp,姓名,xìngmíng,full name (on forms),2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:213,
+ming-measure.webp,名,míng,"(measure word for students, members)",2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:227,Figure
+jieshao-introduce.webp,介绍,jièshào,to introduce,2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:248,Place RinaArt LiArt WangArt Hand
+gezi-height.webp,个子,gèzi,height; build,2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:264,Figure
+yanjing-eye.webp,眼睛,yǎnjing,eye,2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:289,
+tou-head.webp,头,tóu,head,2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:304,
+chang-long.webp,长,cháng,long,2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:275,
+yeye-grandpa.webp,爷爷,yéye,grandpa,2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:316,Figure
+nainai-grandma.webp,奶奶,nǎinai,grandma,2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:323,Figure
+nanhair-boy.webp,男孩儿,nánháir,boy,2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:331,Figure
+nvhair-girl.webp,女孩儿,nǚháir,girl,2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:339,Figure
+xiaohair-child.webp,小孩儿,xiǎoháir,child; kid,2,hsk2-u1,core,image,src/components/scenes/hsk2-u1.tsx:346,Figure
+kaoshi-exam.webp,考试,kǎoshì,exam; to take an exam,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:66,TestPaper Pencil
+zhunbei-prepare.webp,准备,zhǔnbèi,to prepare,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:93,Place RinaArt
+kao-test.webp,考,kǎo,to test; to sit (an exam),2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:79,Place WangArt TestPaper Hand
+ti-question.webp,题,tí,question (in a test); exercise,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:111,
+bi-pen.webp,笔,bǐ,pen; pencil,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:134,
+ci-word.webp,词,cí,word,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:145,
+yisi-meaning.webp,意思,yìsi,meaning,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:159,
+dong-understand.webp,懂,dǒng,to understand,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:183,HeadThinking
+cuo-wrong.webp,错,cuò,wrong; mistaken,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:190,TestPaper Pencil
+benzi-notebook.webp,本子,běnzi,notebook,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:198,
+bie-don.webp,别,bié,don't,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:208,
+wang-forget.webp,忘,wàng,to forget,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:217,HeadThinking
+jide-remember.webp,记得,jìde,to remember,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:227,HeadThinking
+shubao-school.webp,书包,shūbāo,school bag,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:236,Backpack
+gaozhong-senior.webp,高中,gāozhōng,senior high school,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:244,Place LiArt Backpack
+jiao-teach.webp,教,jiāo,to teach,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:269,Place WangArt Hand
+you-yisi-interesting.webp,有意思,yǒu yìsi,interesting; fun,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:283,Place LiArt Sparkle
+mei-yisi-boring.webp,没意思,méi yìsi,boring,2,hsk2-u2,core,image,src/components/scenes/hsk2-u2.tsx:296,Place RinaArt
+chu-men-go.webp,出门,chū mén,to go out; to leave home,2,hsk2-u3,core,image,src/components/scenes/hsk2-u3.tsx:135,Backdrop House Walker Arrow
+zou-walk.webp,走,zǒu,to walk; to go,2,hsk2-u3,core,image,src/components/scenes/hsk2-u3.tsx:143,Backdrop Walker Arrow
+zou-lu-walk.webp,走路,zǒu lù,to walk; on foot,2,hsk2-u3,core,image,src/components/scenes/hsk2-u3.tsx:151,Backdrop Road Walker Place School
+yuan-far.webp,远,yuǎn,far,2,hsk2-u3,core,image,src/components/scenes/hsk2-u3.tsx:162,Backdrop Walker Place School
+jin-near.webp,近,jìn,near; close,2,hsk2-u3,core,image,src/components/scenes/hsk2-u3.tsx:172,Backdrop Walker Place School
+li-away.webp,离,lí,away from (distance),2,hsk2-u3,core,image,src/components/scenes/hsk2-u3.tsx:182,Backdrop House Place School
+ditie-subway.webp,地铁,dìtiě,subway; metro,2,hsk2-u3,core,image,src/components/scenes/hsk2-u3.tsx:197,Backdrop Train
+gongjiaoche-city.webp,公交车,gōngjiāochē,city bus,2,hsk2-u3,core,image,src/components/scenes/hsk2-u3.tsx:206,Backdrop Road Bus
+chezhan-station.webp,车站,chēzhàn,station; bus stop,2,hsk2-u3,core,image,src/components/scenes/hsk2-u3.tsx:213,Backdrop Walker Sign
+zhan-station.webp,站,zhàn,station; stop,2,hsk2-u3,core,image,src/components/scenes/hsk2-u3.tsx:223,Backdrop Sign
+da-che-take.webp,打车,dǎ chē,to take a taxi,2,hsk2-u3,core,image,src/components/scenes/hsk2-u3.tsx:232,Backdrop Road Taxi Walker Sparkle
+lu-road.webp,路,lù,road; way,2,hsk2-u3,core,image,src/components/scenes/hsk2-u3.tsx:242,Backdrop
+wang-towards.webp,往,wǎng,towards,2,hsk2-u3,core,image,src/components/scenes/hsk2-u3.tsx:253,Backdrop Place LiArt Pointer Arrow
+cong-from.webp,从,cóng,from,2,hsk2-u3,core,image,src/components/scenes/hsk2-u3.tsx:263,Backdrop MapBackdrop MapPin
+jichang-airport.webp,机场,jīchǎng,airport,2,hsk2-u3,core,image,src/components/scenes/hsk2-u3.tsx:273,Backdrop Plane
+lu-shang-way.webp,路上,lù shang,on the way; on the road,2,hsk2-u3,core,image,src/components/scenes/hsk2-u3.tsx:285,Backdrop Road Taxi Bus Place RinaArt
 chuang-bed.webp,床,chuáng,bed,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:184,Room Bed
 men-door.webp,门,mén,door,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:190,Room Door
 dakai-open.webp,打开,dǎkāi,to open,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:196,Room Door Place RinaArt Hand Sparkle
