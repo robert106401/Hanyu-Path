@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withSequence, withTiming, type SharedValue } from 'react-native-reanimated';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { Avatar } from '../components/characters';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
@@ -12,6 +13,7 @@ import { t } from '../i18n';
 import { inAppBrowserName } from '../inAppBrowser';
 import { getRecognizer } from '../speech';
 import { COLORS, UI, FONT } from '../theme';
+import { EASE_OUT } from '../components/motion';
 
 /** Created once per page; null where the device has no speech recognition at all. */
 const recognizer = getRecognizer();
@@ -25,7 +27,7 @@ const MAX_TRIES = 3;
 /** SpeakState is the phase of one speaking exercise. */
 type SpeakState =
   | { kind: 'idle'; tries: number; last: { heard: string; score: number } | null }
-  | { kind: 'listening'; tries: number; partial: string }
+  | { kind: 'listening'; tries: number; partial: string; hearing: boolean }
   | { kind: 'failed'; tries: number };
 
 type Props = {
@@ -46,13 +48,23 @@ export function SpeakExercise(props: Props) {
   const { locale } = props;
   const target = sentenceText(props.sentence);
   const [state, setState] = useState<SpeakState>({ kind: 'idle', tries: 0, last: null });
+  // swell is how far the ring round the microphone reaches out; each word that comes through pushes it out a little.
+  const swell = useSharedValue(0);
 
   const listen = () => {
     if (!recognizer) return;
     const tries = state.tries + 1;
-    setState({ kind: 'listening', tries, partial: '' });
+    swell.value = 0;
+    setState({ kind: 'listening', tries, partial: '', hearing: false });
     recognizer.start({
-      onPartial: (partial) => setState({ kind: 'listening', tries, partial }),
+      onPartial: (partial) => {
+        swell.value = withSequence(withTiming(1, { duration: 160, easing: EASE_OUT }), withTiming(0.35, { duration: 520, easing: EASE_OUT }));
+        setState({ kind: 'listening', tries, partial, hearing: true });
+      },
+      onHearing: (hearing) => {
+        swell.value = withTiming(hearing ? 0.35 : 0, { duration: 240, easing: EASE_OUT });
+        setState((s) => (s.kind === 'listening' ? { ...s, hearing } : s));
+      },
       onError: () => setState({ kind: 'failed', tries }),
       onFinal: (heard) => {
         const score = pronunciationScore(target, heard);
@@ -89,6 +101,8 @@ export function SpeakExercise(props: Props) {
 
       <View style={styles.center}>
         {!props.graded && !unavailable && !outOfTries && (
+          <View>
+          {listening && <MicRing swell={swell} hearing={state.hearing} />}
           <Press3D
             label={t(locale, listening ? 'listening' : 'tapToSpeak')}
             onPress={listening ? () => recognizer.stop() : listen}
@@ -110,6 +124,7 @@ export function SpeakExercise(props: Props) {
               <Text style={styles.micText}>{t(locale, listening ? 'listening' : 'tapToSpeak')}</Text>
             </View>
           </Press3D>
+          </View>
         )}
         {listening && <Text style={styles.heard}>{state.partial || '…'}</Text>}
         {last && (
@@ -134,7 +149,33 @@ export function SpeakExercise(props: Props) {
   );
 }
 
+/** BREATHE is the ring's slow pulse while the microphone is open but no voice has come through yet. */
+const BREATHE = { '0%': { opacity: 0.35, transform: [{ scale: 1 }] }, '50%': { opacity: 0.6, transform: [{ scale: 1.04 }] }, '100%': { opacity: 0.35, transform: [{ scale: 1 }] } };
+
+/**
+ * MicRing is the soft ring round the microphone button while it listens: it breathes slowly while waiting,
+ * and once a voice comes through it reaches out with each word heard and settles back, so the learner sees
+ * that they are being heard. It follows the recogniser's own events rather than a meter, which could take the
+ * microphone from the recogniser on some phones.
+ */
+function MicRing(props: { swell: SharedValue<number>; hearing: boolean }) {
+  const reach = useAnimatedStyle(() => ({
+    opacity: 0.25 + props.swell.value * 0.35,
+    transform: [{ scaleX: 1 + props.swell.value * 0.08 }, { scaleY: 1 + props.swell.value * 0.18 }],
+  }));
+  if (!props.hearing) {
+    return (
+      <Animated.View
+        pointerEvents="none"
+        style={[styles.ring, { animationName: BREATHE, animationDuration: '1800ms', animationIterationCount: 'infinite', animationTimingFunction: 'ease-in-out' }]}
+      />
+    );
+  }
+  return <Animated.View pointerEvents="none" style={[styles.ring, reach]} />;
+}
+
 const styles = StyleSheet.create({
+  ring: { position: 'absolute', top: -6, left: -8, right: -8, bottom: -6, borderRadius: 32, backgroundColor: UI.primarySoft, borderWidth: 1.5, borderColor: UI.primary },
   speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: 4, marginBottom: 24 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   flexShrink: { flexShrink: 1 },
