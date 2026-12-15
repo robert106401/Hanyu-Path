@@ -27,67 +27,67 @@ ye-also.webp,也,yě,also; too,1,hsk1-u1,core,image,src/components/scenes/hsk1-c
 hen-very.webp,很,hěn,very,1,hsk1-u1,core,image,src/components/scenes/hsk1-core.tsx:511,Sparkle
 gaoxing-glad.webp,高兴,gāoxìng,glad; happy,1,hsk1-u1,core,image,src/components/scenes/hsk1-core.tsx:520,Sparkle
 renshi-get.webp,认识,rènshi,to get to know,1,hsk1-u1,core,image,src/components/scenes/hsk1-core.tsx:532,Place RinaArt LiArt Sparkle
-yi.webp,一,yī,one,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:307,NumberScene
-er-two.webp,二,èr,two,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:308,NumberScene
-san-three.webp,三,sān,three,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:309,NumberScene
-si-four.webp,四,sì,four,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:310,NumberScene
-wu-five.webp,五,wǔ,five,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:311,NumberScene
-liu-six.webp,六,liù,six,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:312,NumberScene
-qi-seven.webp,七,qī,seven,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:313,NumberScene
-ba-eight.webp,八,bā,eight,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:314,NumberScene
-jiu-nine.webp,九,jiǔ,nine,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:315,NumberScene
-shi-ten.webp,十,shí,ten,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:316,NumberScene
-ji-how.webp,几,jǐ,how many (small number),1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:317,
-sui-years.webp,岁,suì,years old,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:329,Cake Sparkle
-jinnian-year.webp,今年,jīnnián,this year,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:337,
-duo-da-how.webp,多大,duō dà,how old,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:349,Place LiArt Cake
-ta-he.webp,他,tā,he; him,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:360,Place LiArt
-ta-she.webp,她,tā,she; her,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:376,Place RinaArt
-you-have.webp,有,yǒu,to have,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:392,Place RinaArt
-meiyou-not.webp,没有,méiyǒu,to not have,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:403,Place LiArt
-ge-measure.webp,个,gè,(measure word),1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:413,
-liang-two.webp,两,liǎng,two (before a measure word),1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:427,
-gege-older.webp,哥哥,gēge,older brother,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:441,Place LiArt RinaArt
-meimei-younger.webp,妹妹,mèimei,younger sister,1,hsk1-u2,core,svg,src/components/scenes/hsk1-core.tsx:459,Place LiArt RinaArt
-yue-month.webp,月,yuè,month,1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:545,CalendarPage
-hao-day.webp,号,hào,day of the month,1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:546,CalendarPage
-jintian-today.webp,今天,jīntiān,today,1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:547,DayStrip
-mingtian-tomorrow.webp,明天,míngtiān,tomorrow,1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:548,DayStrip
-zuotian-yesterday.webp,昨天,zuótiān,yesterday,1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:549,DayStrip
-xingqi-week.webp,星期,xīngqī,week,1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:550,DayStrip
-xingqitian-sunday.webp,星期天,xīngqītiān,Sunday,1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:551,DayStrip
-de-belonging.webp,的,de,'s (belonging to),1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:552,Place RinaArt
-nian-year.webp,年,nián,year,1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:563,
-ri-day.webp,日,rì,"day (of the month, written)",1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:584,CalendarPage
-dian-o.webp,点,diǎn,o'clock,1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:593,Clock
-xianzai-now.webp,现在,xiànzài,now,1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:585,Clock Sparkle
-ban-half.webp,半,bàn,half,1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:594,Clock
-fen-minute.webp,分,fēn,minute,1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:595,Clock
-shangwu-morning.webp,上午,shàngwǔ,morning (a.m.),1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:596,SkyScene
-xiawu-afternoon.webp,下午,xiàwǔ,afternoon,1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:597,SkyScene
-qu-go.webp,去,qù,to go,1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:598,Place RinaArt School
-xuexiao-school.webp,学校,xuéxiào,school,1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:616,School
-shang-ke-have.webp,上课,shàng kè,to have class,1,hsk1-u3,core,svg,src/components/scenes/hsk1-core.tsx:623,Place WangArt
-jia-home.webp,家,jiā,home; family,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:634,House
-baba-dad.webp,爸爸,bàba,dad,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:640,Place FamilyArt
-mama-mum.webp,妈妈,māma,mum,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:648,Place FamilyArt
-he.webp,和,hé,and,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:656,Place FamilyArt
-kou-measure.webp,口,kǒu,(measure word for family members),1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:668,FamilyArt RinaArt Place
-jiejie-older.webp,姐姐,jiějie,older sister,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:690,Place FamilyArt
-didi-younger.webp,弟弟,dìdi,younger brother,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:698,Place FamilyArt
-dou-all.webp,都,dōu,all; both,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:706,Place FamilyArt RinaArt LiArt
-da-big.webp,大,dà,big; older,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:719,SizePair
-xiao-small.webp,小,xiǎo,small; young,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:720,SizePair
-yajiada-jakarta.webp,雅加达,Yǎjiādá,Jakarta,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:839,
-zhu-live.webp,住,zhù,to live (somewhere),1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:721,House Place RinaArt
-zai.webp,在,zài,in; at,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:731,MapBackdrop MapPin
-nar-where.webp,哪儿,nǎr,where,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:738,MapBackdrop MapPin
-zhe.webp,这,zhè,this,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:744,Place RinaArt Pointer
-na.webp,那,nà,that,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:754,Place RinaArt Pointer House
-gongzuo-job.webp,工作,gōngzuò,job; to work,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:765,
-zuo-do.webp,做,zuò,to do,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:774,Sparkle
-yisheng-doctor.webp,医生,yīshēng,doctor,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:810,Place FamilyArt
-pengyou-friend.webp,朋友,péngyou,friend,1,hsk1-u4,core,svg,src/components/scenes/hsk1-core.tsx:823,Place RinaArt LiArt
+yi.webp,一,yī,one,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:307,NumberScene
+er-two.webp,二,èr,two,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:308,NumberScene
+san-three.webp,三,sān,three,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:309,NumberScene
+si-four.webp,四,sì,four,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:310,NumberScene
+wu-five.webp,五,wǔ,five,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:311,NumberScene
+liu-six.webp,六,liù,six,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:312,NumberScene
+qi-seven.webp,七,qī,seven,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:313,NumberScene
+ba-eight.webp,八,bā,eight,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:314,NumberScene
+jiu-nine.webp,九,jiǔ,nine,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:315,NumberScene
+shi-ten.webp,十,shí,ten,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:316,NumberScene
+ji-how.webp,几,jǐ,how many (small number),1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:317,
+sui-years.webp,岁,suì,years old,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:329,Cake Sparkle
+jinnian-year.webp,今年,jīnnián,this year,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:337,
+duo-da-how.webp,多大,duō dà,how old,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:349,Place LiArt Cake
+ta-he.webp,他,tā,he; him,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:360,Place LiArt
+ta-she.webp,她,tā,she; her,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:376,Place RinaArt
+you-have.webp,有,yǒu,to have,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:392,Place RinaArt
+meiyou-not.webp,没有,méiyǒu,to not have,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:403,Place LiArt
+ge-measure.webp,个,gè,(measure word),1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:413,
+liang-two.webp,两,liǎng,two (before a measure word),1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:427,
+gege-older.webp,哥哥,gēge,older brother,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:441,Place LiArt RinaArt
+meimei-younger.webp,妹妹,mèimei,younger sister,1,hsk1-u2,core,image,src/components/scenes/hsk1-core.tsx:459,Place LiArt RinaArt
+yue-month.webp,月,yuè,month,1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:545,CalendarPage
+hao-day.webp,号,hào,day of the month,1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:546,CalendarPage
+jintian-today.webp,今天,jīntiān,today,1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:547,DayStrip
+mingtian-tomorrow.webp,明天,míngtiān,tomorrow,1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:548,DayStrip
+zuotian-yesterday.webp,昨天,zuótiān,yesterday,1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:549,DayStrip
+xingqi-week.webp,星期,xīngqī,week,1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:550,DayStrip
+xingqitian-sunday.webp,星期天,xīngqītiān,Sunday,1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:551,DayStrip
+de-belonging.webp,的,de,'s (belonging to),1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:552,Place RinaArt
+nian-year.webp,年,nián,year,1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:563,
+ri-day.webp,日,rì,"day (of the month, written)",1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:584,CalendarPage
+dian-o.webp,点,diǎn,o'clock,1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:593,Clock
+xianzai-now.webp,现在,xiànzài,now,1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:585,Clock Sparkle
+ban-half.webp,半,bàn,half,1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:594,Clock
+fen-minute.webp,分,fēn,minute,1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:595,Clock
+shangwu-morning.webp,上午,shàngwǔ,morning (a.m.),1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:596,SkyScene
+xiawu-afternoon.webp,下午,xiàwǔ,afternoon,1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:597,SkyScene
+qu-go.webp,去,qù,to go,1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:598,Place RinaArt School
+xuexiao-school.webp,学校,xuéxiào,school,1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:616,School
+shang-ke-have.webp,上课,shàng kè,to have class,1,hsk1-u3,core,image,src/components/scenes/hsk1-core.tsx:623,Place WangArt
+jia-home.webp,家,jiā,home; family,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:634,House
+baba-dad.webp,爸爸,bàba,dad,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:640,Place FamilyArt
+mama-mum.webp,妈妈,māma,mum,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:648,Place FamilyArt
+he.webp,和,hé,and,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:656,Place FamilyArt
+kou-measure.webp,口,kǒu,(measure word for family members),1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:668,FamilyArt RinaArt Place
+jiejie-older.webp,姐姐,jiějie,older sister,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:690,Place FamilyArt
+didi-younger.webp,弟弟,dìdi,younger brother,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:698,Place FamilyArt
+dou-all.webp,都,dōu,all; both,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:706,Place FamilyArt RinaArt LiArt
+da-big.webp,大,dà,big; older,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:719,SizePair
+xiao-small.webp,小,xiǎo,small; young,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:720,SizePair
+yajiada-jakarta.webp,雅加达,Yǎjiādá,Jakarta,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:839,
+zhu-live.webp,住,zhù,to live (somewhere),1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:721,House Place RinaArt
+zai.webp,在,zài,in; at,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:731,MapBackdrop MapPin
+nar-where.webp,哪儿,nǎr,where,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:738,MapBackdrop MapPin
+zhe.webp,这,zhè,this,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:744,Place RinaArt Pointer
+na.webp,那,nà,that,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:754,Place RinaArt Pointer House
+gongzuo-job.webp,工作,gōngzuò,job; to work,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:765,
+zuo-do.webp,做,zuò,to do,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:774,Sparkle
+yisheng-doctor.webp,医生,yīshēng,doctor,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:810,Place FamilyArt
+pengyou-friend.webp,朋友,péngyou,friend,1,hsk1-u4,core,image,src/components/scenes/hsk1-core.tsx:823,Place RinaArt LiArt
 chi-eat.webp,吃,chī,to eat,1,hsk1-u5,core,svg,src/components/scenes/hsk1-core.tsx:850,Place LiArt Bowl
 he-drink.webp,喝,hē,to drink,1,hsk1-u5,core,svg,src/components/scenes/hsk1-core.tsx:859,Place RinaArt Cup
 shui-water.webp,水,shuǐ,water,1,hsk1-u5,core,svg,src/components/scenes/hsk1-core.tsx:868,Cup
