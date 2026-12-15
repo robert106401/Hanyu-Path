@@ -504,85 +504,85 @@ shoubiao-wristwatch.webp,手表,shǒubiǎo,wristwatch,2,hsk2-u13,core,image,src/
 kuaile-happy.webp,快乐,kuàilè,happy,2,hsk2-u13,core,image,src/components/scenes/hsk2-u13.tsx:123,Backdrop Confetti BigFace Sparkle
 xiao-laugh.webp,笑,xiào,to laugh; to smile,2,hsk2-u13,core,image,src/components/scenes/hsk2-u13.tsx:132,Backdrop BigFace
 bu-haoyisi-sorry.webp,不好意思,bù hǎoyìsi,sorry; excuse me,2,hsk2-u13,core,image,src/components/scenes/hsk2-u13.tsx:139,Backdrop Place RinaArt
-xueqi-school.webp,学期,xuéqī,school term,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:257,
-nianji-year.webp,年级,niánjí,"year (of school), grade",3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:300,Label Person
-banji-class.webp,班级,bānjí,class (group of students),3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:327,Label Person
-nansheng-male.webp,男生,nánshēng,male student,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:370,School Person
-nvsheng-female.webp,女生,nǚshēng,female student,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:395,School Person
-laizi-come.webp,来自,láizì,to come from,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:420,Person
-zhang-grow.webp,长,zhǎng,to grow; to look (长得…),3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:458,Person
-xiang-look.webp,像,xiàng,to look like,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:487,BigFace Label
-toufa-hair.webp,头发,tóufa,hair,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:495,BigFace
-lian-face.webp,脸,liǎn,face,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:508,BigFace
-erduo-ear.webp,耳朵,ěrduo,ear,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:521,BigFace
-zui-mouth.webp,嘴,zuǐ,mouth,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:534,BigFace
-shengao-height.webp,身高,shēngāo,height (of a person),3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:540,Person
-ai-short.webp,矮,ǎi,short (not tall),3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:580,Person
-pang-chubby.webp,胖,pàng,"chubby, fat",3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:602,Person
-shou-thin.webp,瘦,shòu,thin,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:616,Person
-you-both.webp,又,yòu,both… and… (又…又…),3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:630,Person Label
-nianqing-young.webp,年轻,niánqīng,young,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:713,Person Sparkle
-lao-old.webp,老,lǎo,old,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:667,Person
-laoren-old.webp,老人,lǎorén,old person,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:682,Person
-chusheng-born.webp,出生,chūshēng,to be born,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:730,Heart
-nanren-man.webp,男人,nánrén,man,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:771,Person
-nvren-woman.webp,女人,nǚrén,woman,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:786,Person
-congming-clever.webp,聪明,cōngming,clever,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:793,BigFace
-ke-ai-cute.webp,可爱,kě'ài,cute,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:830,Kitten Heart
-rende-recognise.webp,认得,rènde,to recognise,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:839,Person
-jiao-foot.webp,脚,jiǎo,foot,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:876,
-keben-textbook.webp,课本,kèběn,textbook,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:255,Book
-kewen-text.webp,课文,kèwén,text (of a lesson),3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:262,OpenBook
-ye-page.webp,页,yè,page,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:269,OpenBook
-jie-measure.webp,节,jié,(measure word for classes); festival,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:275,Han
-bian-measure.webp,遍,biàn,"(measure word: times, from start to end)",3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:300,OpenBook
-juzi-sentence.webp,句子,jùzi,sentence,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:317,Han
-ju-measure.webp,句,jù,(measure word for sentences),3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:325,Student Speech Han
-heiban-blackboard.webp,黑板,hēibǎn,blackboard,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:345,Board
-zhan-stand.webp,站,zhàn,to stand,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:353,Student
-huida-answer.webp,回答,huídá,to answer; answer,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:361,Student Speech
-biji-notes.webp,笔记,bǐjì,notes,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:370,Sheet Han Pencil
-bijiben-notebook.webp,笔记本,bǐjìběn,notebook (for notes),3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:379,
-ji-remember.webp,记,jì,to remember; to note down,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:389,Speech Sheet Pencil
-qianbi-pencil.webp,铅笔,qiānbǐ,pencil,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:404,Pencil
-qingchu-clear.webp,清楚,qīngchu,clear,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:410,Han
-cidian-dictionary.webp,词典,cídiǎn,dictionary,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:421,Book
-zidian-character.webp,字典,zìdiǎn,character dictionary,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:428,Book Han
-cha-check.webp,查,chá,to check; to look up,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:435,OpenBook Han
-zenyang-how.webp,怎样,zěnyàng,how,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:444,Han
-mingbai-understand.webp,明白,míngbai,to understand; clear,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:457,Student Bulb Sparkle
-zuoye-homework.webp,作业,zuòyè,homework,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:465,Sheet Pencil
-lianxi-practise.webp,练习,liànxí,to practise; exercise,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:472,Han
-nanti-difficult.webp,难题,nántí,difficult problem,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:498,Sheet
-duihua-dialogue.webp,对话,duìhuà,dialogue,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:511,Student Speech Han
-zhi-paper.webp,纸,zhǐ,paper,3,hsk3-u2,core,svg,src/components/scenes/hsk3-u2.tsx:524,Sheet
-chengji-grades.webp,成绩,chéngjì,grades; results,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:148,ScoreCard Sparkle
-shuxue-maths.webp,数学,shùxué,maths,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:156,Txt
-cha-lack.webp,差,chà,to lack; poor (quality),3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:165,ScoreCard Kid Arrow
-nan-difficult.webp,难,nán,difficult,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:173,
-rongyi-easy.webp,容易,róngyì,easy,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:183,Txt Kid
-zhi-only.webp,只,zhǐ,only,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:192,Txt
-fuxi-review.webp,复习,fùxí,to review (lessons),3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:213,
-renzhen-serious.webp,认真,rènzhēn,serious; conscientious,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:228,Kid
-nuli-work.webp,努力,nǔlì,to work hard,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:237,Kid Sparkle
-jiandan-simple.webp,简单,jiǎndān,simple,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:254,
-bixu-must.webp,必须,bìxū,must,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:262,Txt
-yiding-surely.webp,一定,yídìng,surely; certain,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:269,Txt
-waiyu-foreign.webp,外语,wàiyǔ,foreign language,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:277,Kid Txt
-yuyan-language.webp,语言,yǔyán,language,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:286,Txt
-fangfa-method.webp,方法,fāngfǎ,method,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:302,Txt
-cai-just.webp,才,cái,just (now); only then,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:323,Kid
-zhiyou-only.webp,只有,zhǐyǒu,only if,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:332,
-shuiping-level.webp,水平,shuǐpíng,level; standard,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:342,
-tigao-raise.webp,提高,tígāo,to raise; to improve,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:353,Bars Arrow
-yue-more.webp,越,yuè,the more …,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:360,
-zhiyao-long.webp,只要,zhǐyào,as long as,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:377,Arrow
-changyong-common.webp,常用,chángyòng,in common use,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:392,Txt
-chuzhong-junior.webp,初中,chūzhōng,junior high school,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:412,School Kid
-chidao-late.webp,迟到,chídào,to be late,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:422,Clock
-tushuguan-library.webp,图书馆,túshūguǎn,library,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:437,Shelf
-yong-use.webp,用,yòng,to use,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:444,
-youyong-useful.webp,有用,yǒuyòng,useful,3,hsk3-u3,core,svg,src/components/scenes/hsk3-u3.tsx:456,
+xueqi-school.webp,学期,xuéqī,school term,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:257,
+nianji-year.webp,年级,niánjí,"year (of school), grade",3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:300,Label Person
+banji-class.webp,班级,bānjí,class (group of students),3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:327,Label Person
+nansheng-male.webp,男生,nánshēng,male student,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:370,School Person
+nvsheng-female.webp,女生,nǚshēng,female student,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:395,School Person
+laizi-come.webp,来自,láizì,to come from,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:420,Person
+zhang-grow.webp,长,zhǎng,to grow; to look (长得…),3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:458,Person
+xiang-look.webp,像,xiàng,to look like,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:487,BigFace Label
+toufa-hair.webp,头发,tóufa,hair,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:495,BigFace
+lian-face.webp,脸,liǎn,face,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:508,BigFace
+erduo-ear.webp,耳朵,ěrduo,ear,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:521,BigFace
+zui-mouth.webp,嘴,zuǐ,mouth,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:534,BigFace
+shengao-height.webp,身高,shēngāo,height (of a person),3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:540,Person
+ai-short.webp,矮,ǎi,short (not tall),3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:580,Person
+pang-chubby.webp,胖,pàng,"chubby, fat",3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:602,Person
+shou-thin.webp,瘦,shòu,thin,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:616,Person
+you-both.webp,又,yòu,both… and… (又…又…),3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:630,Person Label
+nianqing-young.webp,年轻,niánqīng,young,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:713,Person Sparkle
+lao-old.webp,老,lǎo,old,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:667,Person
+laoren-old.webp,老人,lǎorén,old person,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:682,Person
+chusheng-born.webp,出生,chūshēng,to be born,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:730,Heart
+nanren-man.webp,男人,nánrén,man,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:771,Person
+nvren-woman.webp,女人,nǚrén,woman,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:786,Person
+congming-clever.webp,聪明,cōngming,clever,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:793,BigFace
+ke-ai-cute.webp,可爱,kě'ài,cute,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:830,Kitten Heart
+rende-recognise.webp,认得,rènde,to recognise,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:839,Person
+jiao-foot.webp,脚,jiǎo,foot,3,hsk3-u1,core,image,src/components/scenes/hsk3-u1.tsx:876,
+keben-textbook.webp,课本,kèběn,textbook,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:255,Book
+kewen-text.webp,课文,kèwén,text (of a lesson),3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:262,OpenBook
+ye-page.webp,页,yè,page,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:269,OpenBook
+jie-measure.webp,节,jié,(measure word for classes); festival,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:275,Han
+bian-measure.webp,遍,biàn,"(measure word: times, from start to end)",3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:300,OpenBook
+juzi-sentence.webp,句子,jùzi,sentence,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:317,Han
+ju-measure.webp,句,jù,(measure word for sentences),3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:325,Student Speech Han
+heiban-blackboard.webp,黑板,hēibǎn,blackboard,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:345,Board
+zhan-stand.webp,站,zhàn,to stand,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:353,Student
+huida-answer.webp,回答,huídá,to answer; answer,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:361,Student Speech
+biji-notes.webp,笔记,bǐjì,notes,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:370,Sheet Han Pencil
+bijiben-notebook.webp,笔记本,bǐjìběn,notebook (for notes),3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:379,
+ji-remember.webp,记,jì,to remember; to note down,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:389,Speech Sheet Pencil
+qianbi-pencil.webp,铅笔,qiānbǐ,pencil,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:404,Pencil
+qingchu-clear.webp,清楚,qīngchu,clear,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:410,Han
+cidian-dictionary.webp,词典,cídiǎn,dictionary,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:421,Book
+zidian-character.webp,字典,zìdiǎn,character dictionary,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:428,Book Han
+cha-check.webp,查,chá,to check; to look up,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:435,OpenBook Han
+zenyang-how.webp,怎样,zěnyàng,how,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:444,Han
+mingbai-understand.webp,明白,míngbai,to understand; clear,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:457,Student Bulb Sparkle
+zuoye-homework.webp,作业,zuòyè,homework,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:465,Sheet Pencil
+lianxi-practise.webp,练习,liànxí,to practise; exercise,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:472,Han
+nanti-difficult.webp,难题,nántí,difficult problem,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:498,Sheet
+duihua-dialogue.webp,对话,duìhuà,dialogue,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:511,Student Speech Han
+zhi-paper.webp,纸,zhǐ,paper,3,hsk3-u2,core,image,src/components/scenes/hsk3-u2.tsx:524,Sheet
+chengji-grades.webp,成绩,chéngjì,grades; results,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:148,ScoreCard Sparkle
+shuxue-maths.webp,数学,shùxué,maths,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:156,Txt
+cha-lack.webp,差,chà,to lack; poor (quality),3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:165,ScoreCard Kid Arrow
+nan-difficult.webp,难,nán,difficult,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:173,
+rongyi-easy.webp,容易,róngyì,easy,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:183,Txt Kid
+zhi-only.webp,只,zhǐ,only,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:192,Txt
+fuxi-review.webp,复习,fùxí,to review (lessons),3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:213,
+renzhen-serious.webp,认真,rènzhēn,serious; conscientious,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:228,Kid
+nuli-work.webp,努力,nǔlì,to work hard,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:237,Kid Sparkle
+jiandan-simple.webp,简单,jiǎndān,simple,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:254,
+bixu-must.webp,必须,bìxū,must,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:262,Txt
+yiding-surely.webp,一定,yídìng,surely; certain,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:269,Txt
+waiyu-foreign.webp,外语,wàiyǔ,foreign language,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:277,Kid Txt
+yuyan-language.webp,语言,yǔyán,language,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:286,Txt
+fangfa-method.webp,方法,fāngfǎ,method,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:302,Txt
+cai-just.webp,才,cái,just (now); only then,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:323,Kid
+zhiyou-only.webp,只有,zhǐyǒu,only if,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:332,
+shuiping-level.webp,水平,shuǐpíng,level; standard,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:342,
+tigao-raise.webp,提高,tígāo,to raise; to improve,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:353,Bars Arrow
+yue-more.webp,越,yuè,the more …,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:360,
+zhiyao-long.webp,只要,zhǐyào,as long as,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:377,Arrow
+changyong-common.webp,常用,chángyòng,in common use,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:392,Txt
+chuzhong-junior.webp,初中,chūzhōng,junior high school,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:412,School Kid
+chidao-late.webp,迟到,chídào,to be late,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:422,Clock
+tushuguan-library.webp,图书馆,túshūguǎn,library,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:437,Shelf
+yong-use.webp,用,yòng,to use,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:444,
+youyong-useful.webp,有用,yǒuyòng,useful,3,hsk3-u3,core,image,src/components/scenes/hsk3-u3.tsx:456,
 yundonghui-sports.webp,运动会,yùndònghuì,sports day; sports meet,3,hsk3-u4,core,svg,src/components/scenes/hsk3-u4.tsx:216,Backdrop Bunting Track Runner Motion
 tiyu-sports.webp,体育,tǐyù,sports; PE,3,hsk3-u4,core,svg,src/components/scenes/hsk3-u4.tsx:228,Backdrop Racket TennisBall
 canjia-take.webp,参加,cānjiā,to take part in,3,hsk3-u4,core,svg,src/components/scenes/hsk3-u4.tsx:239,Backdrop Clipboard Place RinaArt
