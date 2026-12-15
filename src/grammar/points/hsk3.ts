@@ -18,11 +18,11 @@ export const HSK3_POINTS: readonly PointText[] = [
     '需要 is "need to", 应该 and 该 "should", 愿意 "be willing to", and 得 (děi) "have to".',
     '需要 berarti "perlu", 应该 dan 该 "seharusnya", 愿意 "bersedia", dan 得 (děi) "harus".',
   ], m('你不得去。', '你不用去。', 'The negative of 得 (děi) is 不用.', 'Negatif dari 得 (děi) adalah 不用.')),
-  p(153, ['Split verbs: 见面, 结婚', 'Kata kerja terpisah: 见面, 结婚'], 'A + 跟 + B + 见面 / 结婚 · 放了假', [
+  p(153, ['Split verbs: 见面, 结婚, 放假, 洗澡', 'Kata kerja terpisah: 见面, 结婚, 放假, 洗澡'], 'A + 跟 + B + 见面 / 结婚 · 放了假', [
     '见面, 结婚, 放假 and 洗澡 already have an object inside, so the other person comes before with 跟.',
     '见面, 结婚, 放假 dan 洗澡 sudah berisi objek, jadi orang lainnya ditaruh di depan dengan 跟.',
   ], m('我明天见面他。', '我明天跟他见面。', '见面 cannot take a person after it.', '见面 tidak bisa diikuti orang.')),
-  p(154, ['Split verbs: 打开, 看见', 'Kata kerja terpisah: 打开, 看见'], '打 + 得 / 不 + 开 · 看 + 不 + 见', [
+  p(154, ['Split verbs: 打开, 看见, 离开, 完成, 分开', 'Kata kerja terpisah: 打开, 看见, 离开, 完成, 分开'], '打 + 得 / 不 + 开 · 看 + 不 + 见', [
     'In verbs like 打开 and 看见, 得 or 不 can go in the middle to say "can" or "can\'t".',
     'Dalam kata kerja seperti 打开 dan 看见, 得 atau 不 bisa masuk di tengah untuk "bisa" atau "tidak bisa".',
   ]),

@@ -10,7 +10,7 @@ export const HSK5_POINTS: readonly PointText[] = [
     '彼此 means "each other", 如此 "so / like this", and 本 a formal "this (one of ours)".',
     '彼此 berarti "satu sama lain", 如此 "begitu", dan 本 "ini" yang formal.',
   ]),
-  p(342, ['More measure words: 根, 颗, 束, 批', 'Kata penggolong lain: 根, 颗, 束, 批'], 'number + 根 / 颗 / 束 / 批 / 群 + noun', [
+  p(342, ['More measure words: 根, 颗, 束, 批…', 'Kata penggolong lain: 根, 颗, 束, 批…'], 'number + 根 / 颗 / 束 / 批 / 群 + noun', [
     '根 is for thin long things, 颗 for small round ones, 束 for bunches, 批 for batches and 群 for groups.',
     '根 untuk benda panjang tipis, 颗 benda kecil bulat, 束 ikatan, 批 gelombang/kelompok barang dan 群 kerumunan.',
   ]),

@@ -26,6 +26,9 @@ for (const p of GRAMMAR_BOOK) {
       if (!w) issues.push(`${p.id}: unknown word ${t} in ${sentenceText(s)}`);
       else if ((LEVEL_OF[t] ?? w.level) > p.level && !ALLOWED[p.id]?.includes(t)) issues.push(`${p.id}: ${t} is HSK ${w.level} in ${sentenceText(s)}`);
     }
+  const items = syllabusItems(p);
+  const named = items.filter((item) => item.split(/[…/]/).every((part) => p.title.en.includes(part)));
+  if (named.length && named.length < items.length && !p.title.en.endsWith('…')) issues.push(`${p.id} ${p.title.en}: the title names only some items; name them all or end it with …`);
   const missing = syllabusItems(p).filter((item) => !p.examples.some((s) => showsItem(sentenceText(s), item, splitsVerbs(p))) && !UNCOVERED_OK[p.id]?.includes(item));
   if (missing.length) issues.push(`${p.id} ${p.title.en}: no example shows ${missing.join('、')}`);
 }

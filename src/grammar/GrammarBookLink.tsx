@@ -16,7 +16,7 @@ import { gt } from './strings';
  * The book itself does not link back to units: a point is often taught over several lessons, and any course can map onto it.
  */
 export function GrammarBookLink(props: { card: GrammarCard; locale: Locale }) {
-  const text = `${props.card.title.en} ${props.card.pattern}`;
+  const text = `${props.card.title.en} ${props.card.pattern} ${props.card.rule.en}`;
   const points = cardPoints(props.card.title.en).flatMap((id) => grammarPoint(id) ?? []);
   return points.map((point) => (
     <PointLink key={point.id} point={point} focus={cardFocus(point, text)} named={points.length > 1} locale={props.locale} />

@@ -26,7 +26,7 @@ export const HSK1_POINTS: readonly PointText[] = [
     '可以 asks for or gives permission; say 不可以 for "not allowed".',
     '可以 dipakai untuk meminta atau memberi izin; katakan 不可以 untuk "tidak boleh".',
   ]),
-  p(7, ['Verbs that split: 睡觉, 上课', 'Kata kerja yang bisa dipisah: 睡觉, 上课'], 'verb part + (了 / 一) + object part', [
+  p(7, ['Verbs that split: 睡觉, 上课…', 'Kata kerja yang bisa dipisah: 睡觉, 上课…'], 'verb part + (了 / 一) + object part', [
     'Words like 睡觉 and 上课 are a verb plus its object, so 了 or other words can go between the two parts.',
     'Kata seperti 睡觉 dan 上课 terdiri dari kata kerja dan objeknya, jadi 了 atau kata lain bisa masuk di tengahnya.',
   ]),
@@ -54,7 +54,7 @@ export const HSK1_POINTS: readonly PointText[] = [
     '杯 is a cup used as a measure word, so 一杯茶 is "a cup of tea".',
     '杯 adalah cangkir yang dipakai sebagai kata penggolong, jadi 一杯茶 berarti "secangkir teh".',
   ]),
-  p(14, ['Time words: 年, 天, 点, 岁', 'Kata waktu: 年, 天, 点, 岁'], 'number + 年 / 天 / 点 / 分 / 岁', [
+  p(14, ['Time words: 年, 日, 号, 天, 点, 分, 岁', 'Kata waktu: 年, 日, 号, 天, 点, 分, 岁'], 'number + 年 / 日 / 号 / 天 / 点 / 分 / 岁', [
     'These words count time directly after a number, with no 个: 三天, 八点, 二十岁.',
     'Kata-kata ini langsung menghitung waktu setelah angka, tanpa 个: 三天, 八点, 二十岁.',
   ], m('我学了三个天。', '我学了三天。', '天 and 年 count directly, without 个.', '天 dan 年 langsung dihitung, tanpa 个.')),

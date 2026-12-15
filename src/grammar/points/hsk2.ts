@@ -18,7 +18,7 @@ export const HSK2_POINTS: readonly PointText[] = [
     '可能 before a verb says something is possible or likely.',
     '可能 sebelum kata kerja menyatakan sesuatu mungkin terjadi.',
   ]),
-  p(75, ['More split verbs: 帮忙, 游泳', 'Kata kerja terpisah lagi: 帮忙, 游泳'], '帮 + person + 的 + 忙 · 游游泳', [
+  p(75, ['More split verbs: 帮忙, 游泳, 跳舞, 跑步', 'Kata kerja terpisah lagi: 帮忙, 游泳, 跳舞, 跑步'], '帮 + person + 的 + 忙 · 游游泳', [
     '帮忙, 游泳, 跳舞 and 跑步 are verb + object, so the person goes in the middle and doubling repeats only the first part.',
     '帮忙, 游泳, 跳舞 dan 跑步 terdiri dari kata kerja + objek, jadi orangnya masuk di tengah dan pengulangan hanya bagian pertama.',
   ], m('你能帮忙我吗？', '你能帮我一个忙吗？', '帮忙 cannot take a person after it; use 帮 + person.', '帮忙 tidak bisa diikuti orang; pakai 帮 + orang.')),
