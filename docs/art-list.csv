@@ -1520,92 +1520,92 @@ guli-encourage.webp,鼓励,gǔlì,to encourage,4,hsk4-u18,core,svg,src/component
 huxiang-each.webp,互相,hùxiāng,each other,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:324,Backdrop Person Arrow
 xianghu-mutual.webp,相互,xiānghù,mutual; mutually (formal),4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:333,Backdrop Arrow
 xiangfa-idea.webp,想法,xiǎngfǎ,idea; opinion,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:346,Backdrop Person Bulb
-jiating-family.webp,家庭,jiātíng,family; household,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:74,Backdrop HouseFront Person Heart
-fumu-parents.webp,父母,fùmǔ,parents,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:86,Backdrop Person Heart
-fuqin-father.webp,父亲,fùqīn,father,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:94,Backdrop Person
-muqin-mother.webp,母亲,mǔqīn,mother,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:102,Backdrop Person Heart
-jiazhang-parent.webp,家长,jiāzhǎng,parent (of a pupil),4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:110,Backdrop School Person Arm
-lia-two.webp,俩,liǎ,the two (of them),4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:119,Backdrop Person Label
-funv-father.webp,父女,fùnǚ,father and daughter,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:128,Backdrop Person Arm
-fuzi-father.webp,父子,fùzǐ,father and son,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:136,Backdrop Person Ball
-munv-mother.webp,母女,mǔnǚ,mother and daughter,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:144,Backdrop Person Arm
-muzi-mother.webp,母子,mǔzǐ,mother and son,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:152,Backdrop Person Arm
-sheng-born.webp,生,shēng,to be born; raw,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:160,Backdrop Sparkle
-ertong-children.webp,儿童,értóng,children,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:174,Backdrop Person Sparkle
-tongnian-childhood.webp,童年,tóngnián,childhood,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:185,Backdrop Frame Person Ball
-meng-dream.webp,梦,mèng,dream,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:195,Backdrop ThoughtBubble Sparkle SleepyHead
-zuomeng-dream.webp,做梦,zuòmèng,to dream,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:206,Backdrop Bed SleepyHead Label ThoughtBubble Sparkle Heart
-dangshi-time.webp,当时,dāngshí,at that time,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:219,Backdrop Frame Person
-congci-from.webp,从此,cóngcǐ,from then on,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:231,Backdrop Arrow Sparkle Heart
-wu-without.webp,无,wú,without; to have no,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:242,Backdrop
-nianling-age.webp,年龄,niánlíng,age,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:285,Backdrop Person Label
-shaonian-teenager.webp,少年,shàonián,teenager,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:251,Backdrop Person Label
-qingnian-young.webp,青年,qīngnián,young adult,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:259,Backdrop Person Label
-zhongnian-middle.webp,中年,zhōngnián,middle age,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:268,Backdrop Person Label
-laonian-old.webp,老年,lǎonián,old age,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:275,Backdrop Person Label
-rizi-days.webp,日子,rìzi,days; life (time lived),4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:298,Backdrop Calendar Sparkle
-linghuaqian-pocket.webp,零花钱,línghuāqián,pocket money,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:309,Backdrop Person MoneyCoin
-gan-huor-do.webp,干活儿,gàn huór,to do chores; to work,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:320,Backdrop Person Broom
-lan-lazy.webp,懒,lǎn,lazy,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:328,Backdrop SleepyHead Label
-ben-clumsy.webp,笨,bèn,clumsy; slow-witted,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:340,Backdrop Person Mark Arm
-piping-criticise.webp,批评,pīpíng,to criticise; to scold,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:349,Backdrop Person Arm
-biaoyang-praise.webp,表扬,biǎoyáng,to praise,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:358,Backdrop Person Arm Sparkle
-jiaoyu-educate.webp,教育,jiàoyù,to educate; education,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:65,Backdrop Board Person Arm
-yange-strict.webp,严格,yángé,strict,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:75,Backdrop Person Arm
-yunxu-allow.webp,允许,yǔnxǔ,to allow,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:86,Backdrop Person Mark
-guiding-stipulate.webp,规定,guīdìng,to stipulate; rule,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:96,Backdrop Phone
-naixin-patient.webp,耐心,nàixīn,patient; patience,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:112,Backdrop Person Heart
-taidu-attitude.webp,态度,tàidu,attitude,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:124,Backdrop Person Mark
-haochu-benefit.webp,好处,hǎochu,benefit; advantage,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:137,Backdrop Arrow Heart Sparkle
-huaichu-harm.webp,坏处,huàichu,harm; disadvantage,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:148,Backdrop Person Phone Arrow Label
-youdian-strong.webp,优点,yōudiǎn,strong point; merit,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:157,Backdrop Badge Sparkle
-quedian-weak.webp,缺点,quēdiǎn,weak point; shortcoming,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:167,Backdrop Badge
-xingge-personality.webp,性格,xìnggé,personality,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:176,Backdrop Person ThoughtBubble Heart
-fangmian-aspect.webp,方面,fāngmiàn,aspect; side,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:191,Backdrop Sparkle
-chengshi-honest.webp,诚实,chéngshí,honest,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:201,Backdrop Person Heart Arm Mark
-yonggan-brave.webp,勇敢,yǒnggǎn,brave,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:210,Backdrop Person Sparkle
-limao-polite.webp,礼貌,lǐmào,polite; manners,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:220,Backdrop Person Sparkle
-zunzhong-respect.webp,尊重,zūnzhòng,to respect,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:230,Backdrop Person Arm Heart
-zeren-responsibility.webp,责任,zérèn,responsibility,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:240,Backdrop Person Arm
-lijie-understand.webp,理解,lǐjiě,to understand (someone),4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:250,Backdrop Person ThoughtBubble Heart Mark
-kanfa-view.webp,看法,kànfǎ,view; opinion,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:265,Backdrop Speech
-yijian-suggestion.webp,意见,yìjiàn,suggestion; objection,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:276,Backdrop Person Arm Speech
-jiaoliu-communicate.webp,交流,jiāoliú,to communicate; to exchange,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:287,Backdrop Person Speech
-fandui-oppose.webp,反对,fǎnduì,to oppose,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:300,Backdrop Person Arm Mark
-xiangfan-opposite.webp,相反,xiāngfǎn,opposite; on the contrary,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:309,Backdrop Arrow
-duiyu-regarding.webp,对于,duìyú,regarding; as for,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:318,Backdrop Label Person Arrow
-yu-formal.webp,与,yǔ,with (formal),4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:327,Backdrop Person Arm
-tongyang-likewise.webp,同样,tóngyàng,likewise; equally,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:337,Backdrop Person Heart
-xiangtong-identical.webp,相同,xiāngtóng,identical; the same,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:347,Backdrop Mark
-piqi-temper.webp,脾气,píqi,temper,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:356,Backdrop Person
-banshi-run.webp,办事,bànshì,to run an errand; to get things done,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:213,Backdrop Counter Place RinaArt Form
-paidui-queue.webp,排队,páiduì,to queue; to line up,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:223,Backdrop Counter Head
-cun-deposit.webp,存,cún,to deposit; to save; to store,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:233,Backdrop Banknote Arrow Piggy Label
-qu-take.webp,取,qǔ,to take out; to withdraw; to collect,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:242,Backdrop Banknote Place LiArt
-banli-handle.webp,办理,bànlǐ,"to handle; to apply for (a card, a service)",4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:254,Backdrop Counter BankCard Sparkle
-shunxu-order.webp,顺序,shùnxù,order; sequence,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:263,Backdrop Label Arrow
-biaoge-form.webp,表格,biǎogé,form (to fill in); table,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:276,Backdrop Form
-biao-form.webp,表,biǎo,form; table; watch; meter,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:283,Backdrop Form
-zhengming-prove.webp,证明,zhèngmíng,to prove; proof; certificate,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:293,Backdrop
-huiyuan-member.webp,会员,huìyuán,member,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:305,Backdrop BankCard Place RinaArt Sparkle
-fei-fee.webp,费,fèi,fee; charge (电费 electricity bill),4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:316,Backdrop MoneyCoin
-feiyong-cost.webp,费用,fèiyòng,cost; expenses,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:325,Backdrop Label MoneyCoin
-ji-send.webp,寄,jì,to send by post,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:341,Backdrop Parcel Arrow House
-shu-count.webp,数,shǔ,to count,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:349,Backdrop Label Place LiArt
-shuliang-quantity.webp,数量,shùliàng,quantity; amount,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:363,Backdrop Parcel Bubble
-suan-calculate.webp,算,suàn,to calculate; to work out,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:371,Backdrop Label
-shuoming-explain.webp,说明,shuōmíng,to explain; explanation,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:384,Backdrop Place WangArt Parcel Bubble
-shuomingshu-instruction.webp,说明书,shuōmíngshū,instruction manual,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:394,Backdrop Phone
-tongzhi-notice.webp,通知,tōngzhī,notice; to notify,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:403,Backdrop Label AirCon
-shifu-repairman.webp,师傅,shīfu,repairman; (polite address for a worker or driver),4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:415,Backdrop Place WorkerArt Wrench
-shangmen-come.webp,上门,shàngmén,to come to the door; home visit,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:424,Backdrop Door Place WorkerArt Arrow
-mafan-trouble.webp,麻烦,máfan,to trouble (someone); troublesome,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:434,Backdrop Place RinaArt AirCon WorkerArt Bubble
-darao-disturb.webp,打扰,dǎrǎo,to disturb; excuse me (for interrupting),4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:447,Backdrop Place WangArt RinaArt Bubble
-bubi-need.webp,不必,búbì,need not; no need to,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:460,Backdrop Place LiArt Bubble
-shouru-income.webp,收入,shōurù,income,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:471,Backdrop Place FamilyArt Banknote Arrow
-sheng-save.webp,省,shěng,"to save (money, time); province",4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:482,Backdrop Piggy MoneyCoin Bowl Sparkle
-sheng-left.webp,剩,shèng,to be left over; to remain,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:491,Backdrop Banknote Bubble
-huixin-write.webp,回信,huíxìn,to write back; reply letter,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:500,Backdrop Envelope Arrow
+jiating-family.webp,家庭,jiātíng,family; household,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:74,Backdrop HouseFront Person Heart
+fumu-parents.webp,父母,fùmǔ,parents,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:86,Backdrop Person Heart
+fuqin-father.webp,父亲,fùqīn,father,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:94,Backdrop Person
+muqin-mother.webp,母亲,mǔqīn,mother,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:102,Backdrop Person Heart
+jiazhang-parent.webp,家长,jiāzhǎng,parent (of a pupil),4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:110,Backdrop School Person Arm
+lia-two.webp,俩,liǎ,the two (of them),4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:119,Backdrop Person Label
+funv-father.webp,父女,fùnǚ,father and daughter,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:128,Backdrop Person Arm
+fuzi-father.webp,父子,fùzǐ,father and son,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:136,Backdrop Person Ball
+munv-mother.webp,母女,mǔnǚ,mother and daughter,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:144,Backdrop Person Arm
+muzi-mother.webp,母子,mǔzǐ,mother and son,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:152,Backdrop Person Arm
+sheng-born.webp,生,shēng,to be born; raw,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:160,Backdrop Sparkle
+ertong-children.webp,儿童,értóng,children,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:174,Backdrop Person Sparkle
+tongnian-childhood.webp,童年,tóngnián,childhood,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:185,Backdrop Frame Person Ball
+meng-dream.webp,梦,mèng,dream,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:195,Backdrop ThoughtBubble Sparkle SleepyHead
+zuomeng-dream.webp,做梦,zuòmèng,to dream,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:206,Backdrop Bed SleepyHead Label ThoughtBubble Sparkle Heart
+dangshi-time.webp,当时,dāngshí,at that time,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:219,Backdrop Frame Person
+congci-from.webp,从此,cóngcǐ,from then on,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:231,Backdrop Arrow Sparkle Heart
+wu-without.webp,无,wú,without; to have no,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:242,Backdrop
+nianling-age.webp,年龄,niánlíng,age,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:285,Backdrop Person Label
+shaonian-teenager.webp,少年,shàonián,teenager,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:251,Backdrop Person Label
+qingnian-young.webp,青年,qīngnián,young adult,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:259,Backdrop Person Label
+zhongnian-middle.webp,中年,zhōngnián,middle age,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:268,Backdrop Person Label
+laonian-old.webp,老年,lǎonián,old age,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:275,Backdrop Person Label
+rizi-days.webp,日子,rìzi,days; life (time lived),4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:298,Backdrop Calendar Sparkle
+linghuaqian-pocket.webp,零花钱,línghuāqián,pocket money,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:309,Backdrop Person MoneyCoin
+gan-huor-do.webp,干活儿,gàn huór,to do chores; to work,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:320,Backdrop Person Broom
+lan-lazy.webp,懒,lǎn,lazy,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:328,Backdrop SleepyHead Label
+ben-clumsy.webp,笨,bèn,clumsy; slow-witted,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:340,Backdrop Person Mark Arm
+piping-criticise.webp,批评,pīpíng,to criticise; to scold,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:349,Backdrop Person Arm
+biaoyang-praise.webp,表扬,biǎoyáng,to praise,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:358,Backdrop Person Arm Sparkle
+jiaoyu-educate.webp,教育,jiàoyù,to educate; education,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:65,Backdrop Board Person Arm
+yange-strict.webp,严格,yángé,strict,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:75,Backdrop Person Arm
+yunxu-allow.webp,允许,yǔnxǔ,to allow,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:86,Backdrop Person Mark
+guiding-stipulate.webp,规定,guīdìng,to stipulate; rule,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:96,Backdrop Phone
+naixin-patient.webp,耐心,nàixīn,patient; patience,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:112,Backdrop Person Heart
+taidu-attitude.webp,态度,tàidu,attitude,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:124,Backdrop Person Mark
+haochu-benefit.webp,好处,hǎochu,benefit; advantage,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:137,Backdrop Arrow Heart Sparkle
+huaichu-harm.webp,坏处,huàichu,harm; disadvantage,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:148,Backdrop Person Phone Arrow Label
+youdian-strong.webp,优点,yōudiǎn,strong point; merit,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:157,Backdrop Badge Sparkle
+quedian-weak.webp,缺点,quēdiǎn,weak point; shortcoming,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:167,Backdrop Badge
+xingge-personality.webp,性格,xìnggé,personality,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:176,Backdrop Person ThoughtBubble Heart
+fangmian-aspect.webp,方面,fāngmiàn,aspect; side,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:191,Backdrop Sparkle
+chengshi-honest.webp,诚实,chéngshí,honest,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:201,Backdrop Person Heart Arm Mark
+yonggan-brave.webp,勇敢,yǒnggǎn,brave,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:210,Backdrop Person Sparkle
+limao-polite.webp,礼貌,lǐmào,polite; manners,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:220,Backdrop Person Sparkle
+zunzhong-respect.webp,尊重,zūnzhòng,to respect,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:230,Backdrop Person Arm Heart
+zeren-responsibility.webp,责任,zérèn,responsibility,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:240,Backdrop Person Arm
+lijie-understand.webp,理解,lǐjiě,to understand (someone),4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:250,Backdrop Person ThoughtBubble Heart Mark
+kanfa-view.webp,看法,kànfǎ,view; opinion,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:265,Backdrop Speech
+yijian-suggestion.webp,意见,yìjiàn,suggestion; objection,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:276,Backdrop Person Arm Speech
+jiaoliu-communicate.webp,交流,jiāoliú,to communicate; to exchange,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:287,Backdrop Person Speech
+fandui-oppose.webp,反对,fǎnduì,to oppose,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:300,Backdrop Person Arm Mark
+xiangfan-opposite.webp,相反,xiāngfǎn,opposite; on the contrary,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:309,Backdrop Arrow
+duiyu-regarding.webp,对于,duìyú,regarding; as for,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:318,Backdrop Label Person Arrow
+yu-formal.webp,与,yǔ,with (formal),4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:327,Backdrop Person Arm
+tongyang-likewise.webp,同样,tóngyàng,likewise; equally,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:337,Backdrop Person Heart
+xiangtong-identical.webp,相同,xiāngtóng,identical; the same,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:347,Backdrop Mark
+piqi-temper.webp,脾气,píqi,temper,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:356,Backdrop Person
+banshi-run.webp,办事,bànshì,to run an errand; to get things done,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:213,Backdrop Counter Place RinaArt Form
+paidui-queue.webp,排队,páiduì,to queue; to line up,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:223,Backdrop Counter Head
+cun-deposit.webp,存,cún,to deposit; to save; to store,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:233,Backdrop Banknote Arrow Piggy Label
+qu-take.webp,取,qǔ,to take out; to withdraw; to collect,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:242,Backdrop Banknote Place LiArt
+banli-handle.webp,办理,bànlǐ,"to handle; to apply for (a card, a service)",4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:254,Backdrop Counter BankCard Sparkle
+shunxu-order.webp,顺序,shùnxù,order; sequence,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:263,Backdrop Label Arrow
+biaoge-form.webp,表格,biǎogé,form (to fill in); table,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:276,Backdrop Form
+biao-form.webp,表,biǎo,form; table; watch; meter,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:283,Backdrop Form
+zhengming-prove.webp,证明,zhèngmíng,to prove; proof; certificate,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:293,Backdrop
+huiyuan-member.webp,会员,huìyuán,member,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:305,Backdrop BankCard Place RinaArt Sparkle
+fei-fee.webp,费,fèi,fee; charge (电费 electricity bill),4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:316,Backdrop MoneyCoin
+feiyong-cost.webp,费用,fèiyòng,cost; expenses,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:325,Backdrop Label MoneyCoin
+ji-send.webp,寄,jì,to send by post,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:341,Backdrop Parcel Arrow House
+shu-count.webp,数,shǔ,to count,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:349,Backdrop Label Place LiArt
+shuliang-quantity.webp,数量,shùliàng,quantity; amount,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:363,Backdrop Parcel Bubble
+suan-calculate.webp,算,suàn,to calculate; to work out,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:371,Backdrop Label
+shuoming-explain.webp,说明,shuōmíng,to explain; explanation,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:384,Backdrop Place WangArt Parcel Bubble
+shuomingshu-instruction.webp,说明书,shuōmíngshū,instruction manual,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:394,Backdrop Phone
+tongzhi-notice.webp,通知,tōngzhī,notice; to notify,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:403,Backdrop Label AirCon
+shifu-repairman.webp,师傅,shīfu,repairman; (polite address for a worker or driver),4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:415,Backdrop Place WorkerArt Wrench
+shangmen-come.webp,上门,shàngmén,to come to the door; home visit,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:424,Backdrop Door Place WorkerArt Arrow
+mafan-trouble.webp,麻烦,máfan,to trouble (someone); troublesome,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:434,Backdrop Place RinaArt AirCon WorkerArt Bubble
+darao-disturb.webp,打扰,dǎrǎo,to disturb; excuse me (for interrupting),4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:447,Backdrop Place WangArt RinaArt Bubble
+bubi-need.webp,不必,búbì,need not; no need to,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:460,Backdrop Place LiArt Bubble
+shouru-income.webp,收入,shōurù,income,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:471,Backdrop Place FamilyArt Banknote Arrow
+sheng-save.webp,省,shěng,"to save (money, time); province",4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:482,Backdrop Piggy MoneyCoin Bowl Sparkle
+sheng-left.webp,剩,shèng,to be left over; to remain,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:491,Backdrop Banknote Bubble
+huixin-write.webp,回信,huíxìn,to write back; reply letter,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:500,Backdrop Envelope Arrow
 diao-drop.webp,掉,diào,to drop; to fall; to lose,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:129,Backdrop
 nong-do.webp,弄,nòng,to do; to make; to handle (弄丢 to lose),4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:138,Backdrop Place RinaArt Label Purse
 huran-suddenly.webp,忽然,hūrán,suddenly,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:149,Backdrop Place RinaArt Label
