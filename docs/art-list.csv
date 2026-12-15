@@ -453,57 +453,57 @@ rang-let.webp,让,ràng,to let; to ask (sb to do),2,hsk2-u9,core,image,src/compo
 deng-wait.webp,等,děng,to wait,2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:207,Place LiArt Clock
 bang-help.webp,帮,bāng,to help,2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:219,Place FamilyArt Box Heart
 bang-mang-help.webp,帮忙,bāng máng,to help out; to do a favour,2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:232,Place RinaArt LiArt Box Sparkle
-lvyou-travel.webp,旅游,lǚyóu,to travel; tourism,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:144,Plane Suitcase Place RinaArt
-piao-ticket.webp,票,piào,ticket,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:155,Ticket
-menpiao-admission.webp,门票,ménpiào,admission ticket,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:166,Ticket Sparkle
-jinqu-go.webp,进去,jìnqu,to go in,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:189,DoorScene
-chuqu-go.webp,出去,chūqu,to go out,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:188,DoorScene
-jin-enter.webp,进,jìn,to enter,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:190,DoorScene
-chu-go.webp,出,chū,to go out; to exit,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:191,DoorScene
-jinlai-come.webp,进来,jìnlai,to come in,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:192,DoorScene
-chulai-come.webp,出来,chūlai,to come out,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:193,DoorScene
-huilai-come.webp,回来,huílai,to come back,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:194,DoorScene
-shangqu-go.webp,上去,shàngqu,to go up,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:197,StairScene
-shanglai-come.webp,上来,shànglai,to come up,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:196,StairScene
-xialai-come.webp,下来,xiàlai,to come down,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:198,StairScene
-xiaqu-go.webp,下去,xiàqu,to go down,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:199,StairScene
-huiqu-go.webp,回去,huíqu,to go back,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:195,DoorScene
-guolai-come.webp,过来,guòlai,to come over,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:200,RoadScene
-guoqu-go.webp,过去,guòqu,to go over,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:201,RoadScene
-qilai-get.webp,起来,qǐlai,to get up; to stand up,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:202,Place FamilyArt Arrow
-guo-nian-celebrate.webp,过年,guò nián,to celebrate the New Year,2,hsk2-u11,core,svg,src/components/scenes/hsk2-u11.tsx:56,RedLantern Bowl Dumpling Sparkle
-guo-spend.webp,过,guò,to spend (time); to celebrate,2,hsk2-u11,core,svg,src/components/scenes/hsk2-u11.tsx:69,DayStrip Place RinaArt
-shi-when.webp,时,shí,when; time,2,hsk2-u11,core,svg,src/components/scenes/hsk2-u11.tsx:86,School Clock
-zhou-week.webp,周,zhōu,week,2,hsk2-u11,core,svg,src/components/scenes/hsk2-u11.tsx:93,DayStrip
-kaishi-begin.webp,开始,kāishǐ,to begin; to start,2,hsk2-u11,core,svg,src/components/scenes/hsk2-u11.tsx:98,Place LiArt
-guo-particle.webp,过,guo,(particle: have done before),2,hsk2-u11,core,svg,src/components/scenes/hsk2-u11.tsx:118,MapBackdrop MapPin Place RinaArt
-ci-time.webp,次,cì,time (occurrence),2,hsk2-u11,core,svg,src/components/scenes/hsk2-u11.tsx:131,
-zheng-right.webp,正,zhèng,right now (in the middle of),2,hsk2-u11,core,svg,src/components/scenes/hsk2-u11.tsx:163,Place FamilyArt Bowl
-jiu-then.webp,就,jiù,then; right away; just,2,hsk2-u11,core,svg,src/components/scenes/hsk2-u11.tsx:182,School House Sparkle
-danshi-but.webp,但是,dànshì,but,2,hsk2-u11,core,svg,src/components/scenes/hsk2-u11.tsx:202,Contrast
-dan-but.webp,但,dàn,but (short form),2,hsk2-u11,core,svg,src/components/scenes/hsk2-u11.tsx:203,Contrast
-suiran-although.webp,虽然,suīrán,although,2,hsk2-u11,core,svg,src/components/scenes/hsk2-u11.tsx:218,Place RinaArt Sparkle
-lou-building.webp,楼,lóu,building; floor,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:150,Backdrop Tower
-hua-flower.webp,花,huā,flower; to spend,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:158,Backdrop Flower
-zheme-so.webp,这么,zhème,so (this much); like this,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:167,Backdrop Place RinaArt Pointer Tower Sparkle
-name-so.webp,那么,nàme,so (that much); like that,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:178,Backdrop Place LiArt Pointer Tower
-shangwang-go.webp,上网,shàngwǎng,to go online,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:191,Backdrop Laptop Wifi
-wangshang-online.webp,网上,wǎngshang,online; on the internet,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:200,Backdrop Laptop Wifi
-waiguo-foreign.webp,外国,wàiguó,foreign country,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:210,Backdrop Globe Plane
-zheyang-like.webp,这样,zhèyàng,like this; this way,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:221,Backdrop Place RinaArt
-nayang-like.webp,那样,nàyàng,like that; that way,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:234,Backdrop Place RinaArt Pointer Shirt
-fei-fly.webp,飞,fēi,to fly,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:246,Backdrop Plane
-jipiao-plane.webp,机票,jīpiào,plane ticket,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:255,Backdrop Ticket
-jiudian-hotel.webp,酒店,jiǔdiàn,hotel,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:263,Backdrop Tower
-dong-move.webp,动,dòng,to move,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:273,Backdrop
-xiwang-hope.webp,希望,xīwàng,to hope; hope,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:293,Backdrop Place RinaArt Plane Sparkle
-chuguo-go.webp,出国,chūguó,to go abroad,2,hsk2-u12,core,svg,src/components/scenes/hsk2-u12.tsx:307,Backdrop Plane
-shengri-birthday.webp,生日,shēngrì,birthday,2,hsk2-u13,core,svg,src/components/scenes/hsk2-u13.tsx:90,Backdrop Balloon Cake
-gaosu-tell.webp,告诉,gàosu,to tell,2,hsk2-u13,core,svg,src/components/scenes/hsk2-u13.tsx:99,Backdrop Place LiArt RinaArt
-shoubiao-wristwatch.webp,手表,shǒubiǎo,wristwatch,2,hsk2-u13,core,svg,src/components/scenes/hsk2-u13.tsx:116,Backdrop Watch Sparkle
-kuaile-happy.webp,快乐,kuàilè,happy,2,hsk2-u13,core,svg,src/components/scenes/hsk2-u13.tsx:123,Backdrop Confetti BigFace Sparkle
-xiao-laugh.webp,笑,xiào,to laugh; to smile,2,hsk2-u13,core,svg,src/components/scenes/hsk2-u13.tsx:132,Backdrop BigFace
-bu-haoyisi-sorry.webp,不好意思,bù hǎoyìsi,sorry; excuse me,2,hsk2-u13,core,svg,src/components/scenes/hsk2-u13.tsx:139,Backdrop Place RinaArt
+lvyou-travel.webp,旅游,lǚyóu,to travel; tourism,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:144,Plane Suitcase Place RinaArt
+piao-ticket.webp,票,piào,ticket,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:155,Ticket
+menpiao-admission.webp,门票,ménpiào,admission ticket,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:166,Ticket Sparkle
+jinqu-go.webp,进去,jìnqu,to go in,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:189,DoorScene
+chuqu-go.webp,出去,chūqu,to go out,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:188,DoorScene
+jin-enter.webp,进,jìn,to enter,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:190,DoorScene
+chu-go.webp,出,chū,to go out; to exit,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:191,DoorScene
+jinlai-come.webp,进来,jìnlai,to come in,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:192,DoorScene
+chulai-come.webp,出来,chūlai,to come out,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:193,DoorScene
+huilai-come.webp,回来,huílai,to come back,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:194,DoorScene
+shangqu-go.webp,上去,shàngqu,to go up,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:197,StairScene
+shanglai-come.webp,上来,shànglai,to come up,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:196,StairScene
+xialai-come.webp,下来,xiàlai,to come down,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:198,StairScene
+xiaqu-go.webp,下去,xiàqu,to go down,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:199,StairScene
+huiqu-go.webp,回去,huíqu,to go back,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:195,DoorScene
+guolai-come.webp,过来,guòlai,to come over,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:200,RoadScene
+guoqu-go.webp,过去,guòqu,to go over,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:201,RoadScene
+qilai-get.webp,起来,qǐlai,to get up; to stand up,2,hsk2-u10,core,image,src/components/scenes/hsk2-u10.tsx:202,Place FamilyArt Arrow
+guo-nian-celebrate.webp,过年,guò nián,to celebrate the New Year,2,hsk2-u11,core,image,src/components/scenes/hsk2-u11.tsx:56,RedLantern Bowl Dumpling Sparkle
+guo-spend.webp,过,guò,to spend (time); to celebrate,2,hsk2-u11,core,image,src/components/scenes/hsk2-u11.tsx:69,DayStrip Place RinaArt
+shi-when.webp,时,shí,when; time,2,hsk2-u11,core,image,src/components/scenes/hsk2-u11.tsx:86,School Clock
+zhou-week.webp,周,zhōu,week,2,hsk2-u11,core,image,src/components/scenes/hsk2-u11.tsx:93,DayStrip
+kaishi-begin.webp,开始,kāishǐ,to begin; to start,2,hsk2-u11,core,image,src/components/scenes/hsk2-u11.tsx:98,Place LiArt
+guo-particle.webp,过,guo,(particle: have done before),2,hsk2-u11,core,image,src/components/scenes/hsk2-u11.tsx:118,MapBackdrop MapPin Place RinaArt
+ci-time.webp,次,cì,time (occurrence),2,hsk2-u11,core,image,src/components/scenes/hsk2-u11.tsx:131,
+zheng-right.webp,正,zhèng,right now (in the middle of),2,hsk2-u11,core,image,src/components/scenes/hsk2-u11.tsx:163,Place FamilyArt Bowl
+jiu-then.webp,就,jiù,then; right away; just,2,hsk2-u11,core,image,src/components/scenes/hsk2-u11.tsx:182,School House Sparkle
+danshi-but.webp,但是,dànshì,but,2,hsk2-u11,core,image,src/components/scenes/hsk2-u11.tsx:202,Contrast
+dan-but.webp,但,dàn,but (short form),2,hsk2-u11,core,image,src/components/scenes/hsk2-u11.tsx:203,Contrast
+suiran-although.webp,虽然,suīrán,although,2,hsk2-u11,core,image,src/components/scenes/hsk2-u11.tsx:218,Place RinaArt Sparkle
+lou-building.webp,楼,lóu,building; floor,2,hsk2-u12,core,image,src/components/scenes/hsk2-u12.tsx:150,Backdrop Tower
+hua-flower.webp,花,huā,flower; to spend,2,hsk2-u12,core,image,src/components/scenes/hsk2-u12.tsx:158,Backdrop Flower
+zheme-so.webp,这么,zhème,so (this much); like this,2,hsk2-u12,core,image,src/components/scenes/hsk2-u12.tsx:167,Backdrop Place RinaArt Pointer Tower Sparkle
+name-so.webp,那么,nàme,so (that much); like that,2,hsk2-u12,core,image,src/components/scenes/hsk2-u12.tsx:178,Backdrop Place LiArt Pointer Tower
+shangwang-go.webp,上网,shàngwǎng,to go online,2,hsk2-u12,core,image,src/components/scenes/hsk2-u12.tsx:191,Backdrop Laptop Wifi
+wangshang-online.webp,网上,wǎngshang,online; on the internet,2,hsk2-u12,core,image,src/components/scenes/hsk2-u12.tsx:200,Backdrop Laptop Wifi
+waiguo-foreign.webp,外国,wàiguó,foreign country,2,hsk2-u12,core,image,src/components/scenes/hsk2-u12.tsx:210,Backdrop Globe Plane
+zheyang-like.webp,这样,zhèyàng,like this; this way,2,hsk2-u12,core,image,src/components/scenes/hsk2-u12.tsx:221,Backdrop Place RinaArt
+nayang-like.webp,那样,nàyàng,like that; that way,2,hsk2-u12,core,image,src/components/scenes/hsk2-u12.tsx:234,Backdrop Place RinaArt Pointer Shirt
+fei-fly.webp,飞,fēi,to fly,2,hsk2-u12,core,image,src/components/scenes/hsk2-u12.tsx:246,Backdrop Plane
+jipiao-plane.webp,机票,jīpiào,plane ticket,2,hsk2-u12,core,image,src/components/scenes/hsk2-u12.tsx:255,Backdrop Ticket
+jiudian-hotel.webp,酒店,jiǔdiàn,hotel,2,hsk2-u12,core,image,src/components/scenes/hsk2-u12.tsx:263,Backdrop Tower
+dong-move.webp,动,dòng,to move,2,hsk2-u12,core,image,src/components/scenes/hsk2-u12.tsx:273,Backdrop
+xiwang-hope.webp,希望,xīwàng,to hope; hope,2,hsk2-u12,core,image,src/components/scenes/hsk2-u12.tsx:293,Backdrop Place RinaArt Plane Sparkle
+chuguo-go.webp,出国,chūguó,to go abroad,2,hsk2-u12,core,image,src/components/scenes/hsk2-u12.tsx:307,Backdrop Plane
+shengri-birthday.webp,生日,shēngrì,birthday,2,hsk2-u13,core,image,src/components/scenes/hsk2-u13.tsx:90,Backdrop Balloon Cake
+gaosu-tell.webp,告诉,gàosu,to tell,2,hsk2-u13,core,image,src/components/scenes/hsk2-u13.tsx:99,Backdrop Place LiArt RinaArt
+shoubiao-wristwatch.webp,手表,shǒubiǎo,wristwatch,2,hsk2-u13,core,image,src/components/scenes/hsk2-u13.tsx:116,Backdrop Watch Sparkle
+kuaile-happy.webp,快乐,kuàilè,happy,2,hsk2-u13,core,image,src/components/scenes/hsk2-u13.tsx:123,Backdrop Confetti BigFace Sparkle
+xiao-laugh.webp,笑,xiào,to laugh; to smile,2,hsk2-u13,core,image,src/components/scenes/hsk2-u13.tsx:132,Backdrop BigFace
+bu-haoyisi-sorry.webp,不好意思,bù hǎoyìsi,sorry; excuse me,2,hsk2-u13,core,image,src/components/scenes/hsk2-u13.tsx:139,Backdrop Place RinaArt
 xueqi-school.webp,学期,xuéqī,school term,3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:257,
 nianji-year.webp,年级,niánjí,"year (of school), grade",3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:300,Label Person
 banji-class.webp,班级,bānjí,class (group of students),3,hsk3-u1,core,svg,src/components/scenes/hsk3-u1.tsx:327,Label Person
