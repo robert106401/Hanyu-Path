@@ -255,56 +255,56 @@ wan-play.webp,玩,wán,to play; to have fun,1,hsk1-u13,core,svg,src/components/s
 neng-can.webp,能,néng,can (be able to),1,hsk1-u13,core,svg,src/components/scenes/hsk1-u13.tsx:289,Place RinaArt
 kanjian-see.webp,看见,kànjiàn,to see,1,hsk1-u13,core,svg,src/components/scenes/hsk1-u13.tsx:303,Eye Place LiArt
 tingjian-hear.webp,听见,tīngjiàn,to hear,1,hsk1-u13,core,svg,src/components/scenes/hsk1-u13.tsx:313,Ear Waves
-dianhua-telephone.webp,电话,diànhuà,telephone; phone call,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:134,Phone
-da-dianhua-make.webp,打电话,dǎ diànhuà,to make a phone call,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:141,Place RinaArt Handset Waves Phone
-wei-hello.webp,喂,wéi,hello? (on the phone),1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:123,Place LiArt Handset Bubble Waves
-zher-here.webp,这儿,zhèr,here,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:152,MapPin Place RinaArt
-nar-there.webp,那儿,nàr,there,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:163,MapPin Place RinaArt Pointer
-nali-where.webp,哪里,nǎlǐ,where (formal),1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:186,MapBackdrop MapPin Sparkle
-zheli-here.webp,这里,zhèlǐ,here (formal),1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:194,House Place LiArt MapPin
-nali-there.webp,那里,nàlǐ,there (formal),1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:207,Place LiArt Pointer House MapPin
-jian-see.webp,见,jiàn,to see; to meet,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:221,Place RinaArt LiArt Sparkle
-hui-go.webp,回,huí,to go back; to return,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:235,House Place RinaArt
-juede-feel.webp,觉得,juéde,to feel; to think,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:248,Place RinaArt
-bing-illness.webp,病,bìng,illness,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:265,Thermometer
-sheng-bing-ill.webp,生病,shēng bìng,to be ill,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:276,Place LiArt SickFace Thermometer
-meishi-nothing.webp,没事,méishì,it's nothing; I'm fine,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:289,Place LiArt
-shi-matter.webp,事,shì,matter; thing to do,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:299,
-yiyuan-hospital.webp,医院,yīyuàn,hospital,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:314,Hospital
-kan-bing-see.webp,看病,kàn bìng,to see a doctor,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:321,Place FamilyArt LiArt SickFace Cross
-zai-again.webp,再,zài,again,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:336,
-hai-also.webp,还,hái,also; in addition,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:362,Cup Apple
-shei-who.webp,谁,shéi,who,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:235,Backdrop Mark
-women-we.webp,我们,wǒmen,we; us,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:244,Backdrop Ring Figure Sparkle
-nimen-you.webp,你们,nǐmen,you (plural),1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:255,Backdrop Ring Figure Pointer
-tamen-they-2.webp,他们,tāmen,they (men or mixed),1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:264,Backdrop Ring Figure
-tamen-they-3.webp,她们,tāmen,they (women),1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:273,Backdrop Ring Figure
-jiaren-family.webp,家人,jiārén,family members,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:283,Backdrop Place FamilyArt RinaArt Heart
-haizi-child.webp,孩子,háizi,child; children,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:457,Backdrop Place KidBoy KidGirl Sparkle
-erzi-son.webp,儿子,érzi,son,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:304,ParentsWith FamilyArt
-nv-er-daughter.webp,女儿,nǚ'ér,daughter,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:305,ParentsWith FamilyArt
-nan-male.webp,男,nán,male,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:445,Figure
-nv-female.webp,女,nǚ,female,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:451,Figure
-xiaoxue-primary.webp,小学,xiǎoxué,primary school,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:316,Backdrop School Place FamilyArt
-xiaoxuesheng-primary.webp,小学生,xiǎoxuéshēng,primary school pupil,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:306,Place FamilyArt
-zhongxue-secondary.webp,中学,zhōngxué,secondary school,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:326,Backdrop
-zhongxuesheng-secondary.webp,中学生,zhōngxuéshēng,secondary school student,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:354,Place Bust Book
-daxue-university.webp,大学,dàxué,university,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:340,Backdrop
-daxuesheng-university.webp,大学生,dàxuéshēng,university student,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:363,Place RinaArt Book
-gongsi-company.webp,公司,gōngsī,company,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:372,Backdrop
-na-which.webp,哪,nǎ,which,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:520,Backdrop Cup Mark Ring
-guo-country.webp,国,guó,country,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:387,Backdrop
-xiansheng-mr.webp,先生,xiānsheng,Mr.; sir,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:488,Place Bust Sparkle
-nvshi-ms.webp,女士,nǚshì,Ms.; madam,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:402,Place Bust Sparkle
-xiaopengyou-kid.webp,小朋友,xiǎopéngyou,kid (friendly way to say),1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:470,Backdrop Place KidBoy FamilyArt KidGirl Hand Sparkle
-nan-pengyou-boyfriend.webp,男朋友,nán péngyou,boyfriend,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:497,Couple
-nv-pengyou-girlfriend.webp,女朋友,nǚ péngyou,girlfriend,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:498,Couple
-zhexie-these.webp,这些,zhèxiē,these,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:500,Backdrop CupRow Pointer
-naxie-those.webp,那些,nàxiē,those,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:508,Backdrop CupRow Pointer Place RinaArt
-naxie-which.webp,哪些,nǎxiē,which ones,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:530,Backdrop CupRow Ring Mark
-xie-few.webp,些,xiē,some; a few,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:411,Backdrop Cup
-youde-them.webp,有的,yǒude,some (of them),1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:420,Backdrop Ring Figure Cup
-youxie-certain.webp,有些,yǒuxiē,some; certain,1,hsk1-u15,core,svg,src/components/scenes/hsk1-u15.tsx:433,Backdrop Figure Ring
+dianhua-telephone.webp,电话,diànhuà,telephone; phone call,1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:134,Phone
+da-dianhua-make.webp,打电话,dǎ diànhuà,to make a phone call,1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:141,Place RinaArt Handset Waves Phone
+wei-hello.webp,喂,wéi,hello? (on the phone),1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:123,Place LiArt Handset Bubble Waves
+zher-here.webp,这儿,zhèr,here,1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:152,MapPin Place RinaArt
+nar-there.webp,那儿,nàr,there,1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:163,MapPin Place RinaArt Pointer
+nali-where.webp,哪里,nǎlǐ,where (formal),1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:186,MapBackdrop MapPin Sparkle
+zheli-here.webp,这里,zhèlǐ,here (formal),1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:194,House Place LiArt MapPin
+nali-there.webp,那里,nàlǐ,there (formal),1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:207,Place LiArt Pointer House MapPin
+jian-see.webp,见,jiàn,to see; to meet,1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:221,Place RinaArt LiArt Sparkle
+hui-go.webp,回,huí,to go back; to return,1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:235,House Place RinaArt
+juede-feel.webp,觉得,juéde,to feel; to think,1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:248,Place RinaArt
+bing-illness.webp,病,bìng,illness,1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:265,Thermometer
+sheng-bing-ill.webp,生病,shēng bìng,to be ill,1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:276,Place LiArt SickFace Thermometer
+meishi-nothing.webp,没事,méishì,it's nothing; I'm fine,1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:289,Place LiArt
+shi-matter.webp,事,shì,matter; thing to do,1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:299,
+yiyuan-hospital.webp,医院,yīyuàn,hospital,1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:314,Hospital
+kan-bing-see.webp,看病,kàn bìng,to see a doctor,1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:321,Place FamilyArt LiArt SickFace Cross
+zai-again.webp,再,zài,again,1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:336,
+hai-also.webp,还,hái,also; in addition,1,hsk1-u14,core,image,src/components/scenes/hsk1-u14.tsx:362,Cup Apple
+shei-who.webp,谁,shéi,who,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:235,Backdrop Mark
+women-we.webp,我们,wǒmen,we; us,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:244,Backdrop Ring Figure Sparkle
+nimen-you.webp,你们,nǐmen,you (plural),1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:255,Backdrop Ring Figure Pointer
+tamen-they-2.webp,他们,tāmen,they (men or mixed),1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:264,Backdrop Ring Figure
+tamen-they-3.webp,她们,tāmen,they (women),1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:273,Backdrop Ring Figure
+jiaren-family.webp,家人,jiārén,family members,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:283,Backdrop Place FamilyArt RinaArt Heart
+haizi-child.webp,孩子,háizi,child; children,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:457,Backdrop Place KidBoy KidGirl Sparkle
+erzi-son.webp,儿子,érzi,son,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:304,ParentsWith FamilyArt
+nv-er-daughter.webp,女儿,nǚ'ér,daughter,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:305,ParentsWith FamilyArt
+nan-male.webp,男,nán,male,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:445,Figure
+nv-female.webp,女,nǚ,female,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:451,Figure
+xiaoxue-primary.webp,小学,xiǎoxué,primary school,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:316,Backdrop School Place FamilyArt
+xiaoxuesheng-primary.webp,小学生,xiǎoxuéshēng,primary school pupil,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:306,Place FamilyArt
+zhongxue-secondary.webp,中学,zhōngxué,secondary school,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:326,Backdrop
+zhongxuesheng-secondary.webp,中学生,zhōngxuéshēng,secondary school student,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:354,Place Bust Book
+daxue-university.webp,大学,dàxué,university,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:340,Backdrop
+daxuesheng-university.webp,大学生,dàxuéshēng,university student,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:363,Place RinaArt Book
+gongsi-company.webp,公司,gōngsī,company,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:372,Backdrop
+na-which.webp,哪,nǎ,which,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:520,Backdrop Cup Mark Ring
+guo-country.webp,国,guó,country,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:387,Backdrop
+xiansheng-mr.webp,先生,xiānsheng,Mr.; sir,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:488,Place Bust Sparkle
+nvshi-ms.webp,女士,nǚshì,Ms.; madam,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:402,Place Bust Sparkle
+xiaopengyou-kid.webp,小朋友,xiǎopéngyou,kid (friendly way to say),1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:470,Backdrop Place KidBoy FamilyArt KidGirl Hand Sparkle
+nan-pengyou-boyfriend.webp,男朋友,nán péngyou,boyfriend,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:497,Couple
+nv-pengyou-girlfriend.webp,女朋友,nǚ péngyou,girlfriend,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:498,Couple
+zhexie-these.webp,这些,zhèxiē,these,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:500,Backdrop CupRow Pointer
+naxie-those.webp,那些,nàxiē,those,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:508,Backdrop CupRow Pointer Place RinaArt
+naxie-which.webp,哪些,nǎxiē,which ones,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:530,Backdrop CupRow Ring Mark
+xie-few.webp,些,xiē,some; a few,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:411,Backdrop Cup
+youde-them.webp,有的,yǒude,some (of them),1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:420,Backdrop Ring Figure Cup
+youxie-certain.webp,有些,yǒuxiē,some; certain,1,hsk1-u15,core,image,src/components/scenes/hsk1-u15.tsx:433,Backdrop Figure Ring
 kaixue-term.webp,开学,kāixué,term starts; to start school,2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:96,School Figure Sparkle
 jiaoshi-classroom.webp,教室,jiàoshì,classroom,2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:116,Blackboard Desk
 ban-class.webp,班,bān,class (group of students),2,hsk2-u1,core,svg,src/components/scenes/hsk2-u1.tsx:123,Figure
