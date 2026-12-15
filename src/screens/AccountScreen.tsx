@@ -4,6 +4,8 @@ import Svg, { Path } from 'react-native-svg';
 import { accounts, AccountStatus, SyncState, useAccount, type AccountUser, type AuthError } from '../account/account';
 import { at, errorText, type AccountStringKey } from '../account/strings';
 import { AuthSheet, BottomSheet, Link } from './account/AuthPanel';
+import { GuestMark } from './account/AccountAvatar';
+import { QuestionTop } from './onboarding/parts';
 import { BrandSignature } from '../brand/Brand';
 import { ThemePicker } from '../appearance/ThemePicker';
 import { Panda } from '../components/characters';
@@ -25,8 +27,8 @@ const MeSheet = { Auth: 'auth', Settings: 'settings' } as const;
 type MeSheet = (typeof MeSheet)[keyof typeof MeSheet];
 
 /**
- * AccountScreen is the Me tab. The account sits in the profile card on top: guests sign up or in
- * from there, signed-in learners see their sync state and open settings from the gear. Below it
+ * AccountScreen is the Me page, opened from the avatar and stats at the head of the home screen,
+ * with a back arrow home. The account sits in the profile card on top: guests sign up or in from there, signed-in learners see their sync state and open settings from the gear. Below it
  * everyone sees their numbers, learning lines, appearance and achievements.
  */
 export function AccountScreen(props: {
@@ -34,6 +36,8 @@ export function AccountScreen(props: {
   /** onLine switches the home screen to a line and goes there. */
   onLine: (line: LineId) => void;
   onGoals: (goals: readonly LineId[]) => void;
+  /** onBack returns to the home screen, whose avatar and stats opened Me. */
+  onBack: () => void;
 }) {
   const { account } = useAccount();
   const [mapOpen, setMapOpen] = useState(false);
@@ -43,6 +47,7 @@ export function AccountScreen(props: {
   const [sheet, setSheet] = useState<MeSheet | null>(null);
   return (
     <View style={styles.flex}>
+      <QuestionTop locale={locale} onBack={props.onBack} />
       <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
         {account.status === AccountStatus.Loading ? (
           <View style={styles.center}>
@@ -134,7 +139,7 @@ function ProfileHero(props: {
               {displayName(user, locale).slice(0, 1).toUpperCase()}
             </Text>
           ) : refined ? (
-            <GuestMark />
+            <GuestMark size={34} />
           ) : (
             <Panda size={56} mood="happy" />
           )}
@@ -231,20 +236,6 @@ function AccountSheet(props: { locale: Locale; user: AccountUser; onClose: () =>
   );
 }
 
-/** GuestMark is the blank head-and-shoulders a guest's avatar shows until they have an account. */
-function GuestMark() {
-  return (
-    <Svg width={34} height={34} viewBox="0 0 24 24">
-      <Path
-        d="M12 12.5a4 4 0 100-8 4 4 0 000 8zM4.5 20.5c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5"
-        stroke={UI.muted}
-        strokeWidth={1.7}
-        fill="none"
-        strokeLinecap="round"
-      />
-    </Svg>
-  );
-}
 
 function ChevronMark() {
   return (
