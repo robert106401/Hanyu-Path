@@ -739,81 +739,81 @@ jiankang-healthy.webp,健康,jiànkāng,healthy; health,3,hsk3-u9,core,svg,src/c
 zhuyi-pay.webp,注意,zhùyì,to pay attention to,3,hsk3-u9,core,svg,src/components/scenes/hsk3-u9.tsx:305,Backdrop
 xiaoxin-careful.webp,小心,xiǎoxīn,careful; be careful,3,hsk3-u9,core,svg,src/components/scenes/hsk3-u9.tsx:313,Backdrop Place RinaArt
 anquan-safe.webp,安全,ānquán,safe; safety,3,hsk3-u9,core,svg,src/components/scenes/hsk3-u9.tsx:330,Backdrop
-siji-four.webp,四季,sìjì,the four seasons,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:226,Sky SeasonQuarter
-jijie-season.webp,季节,jìjié,season,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:235,Sky
-chuntian-spring.webp,春天,chūntiān,spring,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:247,Sky Ground Tree Flower
-xiatian-summer.webp,夏天,xiàtiān,summer,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:258,Sky Sun Waves Umbrella
-qiutian-autumn.webp,秋天,qiūtiān,autumn,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:267,Sky Ground Tree
-dongtian-winter.webp,冬天,dōngtiān,winter,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:283,Sky Ground Tree Snow
-feng-wind.webp,风,fēng,wind,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:297,Sky Ground
-gua-wind.webp,刮,guā,(of wind) to blow,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:308,Sky Ground
-liangkuai-pleasantly.webp,凉快,liángkuai,pleasantly cool,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:321,Sky Ground Place RinaArt Sparkle
-bing-ice.webp,冰,bīng,ice,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:333,Sky Sparkle
-san-umbrella.webp,伞,sǎn,umbrella,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:350,Sky Cloud Drops Umbrella
-yuyi-raincoat.webp,雨衣,yǔyī,raincoat,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:359,Sky Cloud Drops Ground Raincoat
-taiyang-sun.webp,太阳,tàiyáng,sun,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:368,Sky Sun
-yueliang-moon.webp,月亮,yuèliang,moon,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:374,Sky Moon Sparkle
-hai-sea.webp,海,hǎi,sea,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:384,Sky Waves
-he-river.webp,河,hé,river,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:395,Sky Tree Grass
-shu-tree.webp,树,shù,tree,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:405,Sky Ground Tree
-cao-grass.webp,草,cǎo,grass,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:412,Sky Grass
-huayuan-garden.webp,花园,huāyuán,garden,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:420,Sky Ground Flower Tree
-kaihua-bloom.webp,开花,kāihuā,to bloom,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:436,Sky Ground Flower Sparkle
-caodi-lawn.webp,草地,cǎodì,lawn; meadow,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:448,Sky Grass Sun
-huangse-yellow.webp,黄色,huángsè,yellow,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:458,Sky Tree
-lan-blue.webp,蓝,lán,blue,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:465,Sky Cloud
-ji-season.webp,季,jì,season (in compounds: rainy season),3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:473,Sky Cloud Drops
-ruguo-if.webp,如果,rúguǒ,if,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:487,Sky Cloud Drops Umbrella
-dehua-end.webp,的话,dehuà,(at the end of an if-clause) if so,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:500,Sky Snow Place RinaArt
-kanlai-seems.webp,看来,kànlái,it seems; looks like,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:513,Sky Cloud Place LiArt
-bian-change.webp,变,biàn,to change,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:528,Sky Tree
-biancheng-turn.webp,变成,biànchéng,to turn into,3,hsk3-u10,core,svg,src/components/scenes/hsk3-u10.tsx:537,Sky Snow
-qi-ride.webp,骑,qí,to ride (a bike),3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:130,Box Road Bike Place RinaArt
-zixingche-bicycle.webp,自行车,zìxíngchē,bicycle,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:141,Box Bike
-liang-measure.webp,辆,liàng,(measure word for vehicles),3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:147,Box Car Bike
-qiche-car.webp,汽车,qìchē,car,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:156,Box Road Car
-siji-driver.webp,司机,sījī,driver,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:163,Box Road Car
-chufa-set.webp,出发,chūfā,to set off,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:173,Box Road Bike
-ditu-map.webp,地图,dìtú,map,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:184,Box MapPin
-dong-east.webp,东,dōng,east,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:194,Box Compass
-xi-west.webp,西,xī,west,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:200,Box Compass
-nan-south.webp,南,nán,south,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:206,Box Compass
-bei-north.webp,北,běi,north,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:212,Box Compass
-fangxiang-direction.webp,方向,fāngxiàng,direction,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:218,Box
-jie-street.webp,街,jiē,street,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:227,Box Road
-malu-road.webp,马路,mǎlù,road (for traffic),3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:241,Box Car
-lukou-crossroads.webp,路口,lùkǒu,crossroads; junction,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:249,Box Junction
-honglvdeng-traffic.webp,红绿灯,hónglǜdēng,traffic lights,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:256,Box TrafficLight
-lubian-roadside.webp,路边,lùbiān,roadside,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:263,Box Road Bike
-zhongjian-middle.webp,中间,zhōngjiān,middle; between,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:272,Box
-xiang-towards.webp,向,xiàng,towards (a direction),3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:282,Box Road Arrow Place LiArt
-jingguo-pass.webp,经过,jīngguò,to pass by; to go through,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:293,Box Road Bike
-dagai-probably.webp,大概,dàgài,probably; about,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:304,Box
-didian-place.webp,地点,dìdiǎn,place; meeting point,3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:315,Box MapPin Sparkle
-beifang-north.webp,北方,běifāng,the north (region),3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:324,Box ChinaShape
-nanfang-south.webp,南方,nánfāng,the south (region),3,hsk3-u11,core,svg,src/components/scenes/hsk3-u11.tsx:331,Box ChinaShape
-bangongshi-office.webp,办公室,bàngōngshì,office,3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:96,Box Desk
-jingli-manager.webp,经理,jīnglǐ,manager,3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:108,Box Person
-tongshi-colleague.webp,同事,tóngshì,colleague,3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:116,Box Person
-yuan-member.webp,员,yuán,member (of a team or staff),3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:125,Box Person Sparkle
-gongzuori-working.webp,工作日,gōngzuòrì,working day,3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:139,Box Label
-gan-do.webp,干,gàn,to do (work),3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:151,Box Desk Place RinaArt
-huiyi-meeting.webp,会议,huìyì,meeting (formal),3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:161,Box MeetingTable
-kaihui-have.webp,开会,kāihuì,to have a meeting,3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:169,Box MeetingTable
-hui-meeting.webp,会,huì,meeting; gathering,3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:179,Box
-ke-quarter.webp,刻,kè,quarter (of an hour),3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:189,Box Clock
-yaoqiu-require.webp,要求,yāoqiú,to require; to ask,3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:196,Box Person Label
-yishang-more.webp,以上,yǐshàng,more than; above,3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:206,Box
-youjian-email.webp,邮件,yóujiàn,email; mail,3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:226,Box Envelope Label
-youxiang-mailbox.webp,邮箱,yóuxiāng,mailbox; email address,3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:234,Box Envelope
-fa-send.webp,发,fā,to send,3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:247,Box Envelope
-haoma-number.webp,号码,hàomǎ,"number (phone, room)",3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:255,Box Phone Label
-kaiji-switch.webp,开机,kāijī,to switch on (a device),3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:267,Box Desk PowerIcon Sparkle
-guanji-switch.webp,关机,guānjī,to switch off (a device),3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:275,Box Phone PowerIcon
-wancheng-complete.webp,完成,wánchéng,to complete,3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:283,Box
-xing-ok.webp,行,xíng,OK; all right,3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:298,Box Place LiArt Label
-xiujia-leave.webp,休假,xiūjià,to be on leave,3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:308,Box
-yixia-less.webp,以下,yǐxià,less than; below,3,hsk3-u12,core,svg,src/components/scenes/hsk3-u12.tsx:216,Box
+siji-four.webp,四季,sìjì,the four seasons,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:226,Sky SeasonQuarter
+jijie-season.webp,季节,jìjié,season,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:235,Sky
+chuntian-spring.webp,春天,chūntiān,spring,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:247,Sky Ground Tree Flower
+xiatian-summer.webp,夏天,xiàtiān,summer,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:258,Sky Sun Waves Umbrella
+qiutian-autumn.webp,秋天,qiūtiān,autumn,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:267,Sky Ground Tree
+dongtian-winter.webp,冬天,dōngtiān,winter,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:283,Sky Ground Tree Snow
+feng-wind.webp,风,fēng,wind,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:297,Sky Ground
+gua-wind.webp,刮,guā,(of wind) to blow,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:308,Sky Ground
+liangkuai-pleasantly.webp,凉快,liángkuai,pleasantly cool,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:321,Sky Ground Place RinaArt Sparkle
+bing-ice.webp,冰,bīng,ice,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:333,Sky Sparkle
+san-umbrella.webp,伞,sǎn,umbrella,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:350,Sky Cloud Drops Umbrella
+yuyi-raincoat.webp,雨衣,yǔyī,raincoat,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:359,Sky Cloud Drops Ground Raincoat
+taiyang-sun.webp,太阳,tàiyáng,sun,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:368,Sky Sun
+yueliang-moon.webp,月亮,yuèliang,moon,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:374,Sky Moon Sparkle
+hai-sea.webp,海,hǎi,sea,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:384,Sky Waves
+he-river.webp,河,hé,river,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:395,Sky Tree Grass
+shu-tree.webp,树,shù,tree,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:405,Sky Ground Tree
+cao-grass.webp,草,cǎo,grass,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:412,Sky Grass
+huayuan-garden.webp,花园,huāyuán,garden,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:420,Sky Ground Flower Tree
+kaihua-bloom.webp,开花,kāihuā,to bloom,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:436,Sky Ground Flower Sparkle
+caodi-lawn.webp,草地,cǎodì,lawn; meadow,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:448,Sky Grass Sun
+huangse-yellow.webp,黄色,huángsè,yellow,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:458,Sky Tree
+lan-blue.webp,蓝,lán,blue,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:465,Sky Cloud
+ji-season.webp,季,jì,season (in compounds: rainy season),3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:473,Sky Cloud Drops
+ruguo-if.webp,如果,rúguǒ,if,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:487,Sky Cloud Drops Umbrella
+dehua-end.webp,的话,dehuà,(at the end of an if-clause) if so,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:500,Sky Snow Place RinaArt
+kanlai-seems.webp,看来,kànlái,it seems; looks like,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:513,Sky Cloud Place LiArt
+bian-change.webp,变,biàn,to change,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:528,Sky Tree
+biancheng-turn.webp,变成,biànchéng,to turn into,3,hsk3-u10,core,image,src/components/scenes/hsk3-u10.tsx:537,Sky Snow
+qi-ride.webp,骑,qí,to ride (a bike),3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:130,Box Road Bike Place RinaArt
+zixingche-bicycle.webp,自行车,zìxíngchē,bicycle,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:141,Box Bike
+liang-measure.webp,辆,liàng,(measure word for vehicles),3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:147,Box Car Bike
+qiche-car.webp,汽车,qìchē,car,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:156,Box Road Car
+siji-driver.webp,司机,sījī,driver,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:163,Box Road Car
+chufa-set.webp,出发,chūfā,to set off,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:173,Box Road Bike
+ditu-map.webp,地图,dìtú,map,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:184,Box MapPin
+dong-east.webp,东,dōng,east,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:194,Box Compass
+xi-west.webp,西,xī,west,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:200,Box Compass
+nan-south.webp,南,nán,south,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:206,Box Compass
+bei-north.webp,北,běi,north,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:212,Box Compass
+fangxiang-direction.webp,方向,fāngxiàng,direction,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:218,Box
+jie-street.webp,街,jiē,street,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:227,Box Road
+malu-road.webp,马路,mǎlù,road (for traffic),3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:241,Box Car
+lukou-crossroads.webp,路口,lùkǒu,crossroads; junction,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:249,Box Junction
+honglvdeng-traffic.webp,红绿灯,hónglǜdēng,traffic lights,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:256,Box TrafficLight
+lubian-roadside.webp,路边,lùbiān,roadside,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:263,Box Road Bike
+zhongjian-middle.webp,中间,zhōngjiān,middle; between,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:272,Box
+xiang-towards.webp,向,xiàng,towards (a direction),3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:282,Box Road Arrow Place LiArt
+jingguo-pass.webp,经过,jīngguò,to pass by; to go through,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:293,Box Road Bike
+dagai-probably.webp,大概,dàgài,probably; about,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:304,Box
+didian-place.webp,地点,dìdiǎn,place; meeting point,3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:315,Box MapPin Sparkle
+beifang-north.webp,北方,běifāng,the north (region),3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:324,Box ChinaShape
+nanfang-south.webp,南方,nánfāng,the south (region),3,hsk3-u11,core,image,src/components/scenes/hsk3-u11.tsx:331,Box ChinaShape
+bangongshi-office.webp,办公室,bàngōngshì,office,3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:96,Box Desk
+jingli-manager.webp,经理,jīnglǐ,manager,3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:108,Box Person
+tongshi-colleague.webp,同事,tóngshì,colleague,3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:116,Box Person
+yuan-member.webp,员,yuán,member (of a team or staff),3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:125,Box Person Sparkle
+gongzuori-working.webp,工作日,gōngzuòrì,working day,3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:139,Box Label
+gan-do.webp,干,gàn,to do (work),3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:151,Box Desk Place RinaArt
+huiyi-meeting.webp,会议,huìyì,meeting (formal),3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:161,Box MeetingTable
+kaihui-have.webp,开会,kāihuì,to have a meeting,3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:169,Box MeetingTable
+hui-meeting.webp,会,huì,meeting; gathering,3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:179,Box
+ke-quarter.webp,刻,kè,quarter (of an hour),3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:189,Box Clock
+yaoqiu-require.webp,要求,yāoqiú,to require; to ask,3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:196,Box Person Label
+yishang-more.webp,以上,yǐshàng,more than; above,3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:206,Box
+youjian-email.webp,邮件,yóujiàn,email; mail,3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:226,Box Envelope Label
+youxiang-mailbox.webp,邮箱,yóuxiāng,mailbox; email address,3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:234,Box Envelope
+fa-send.webp,发,fā,to send,3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:247,Box Envelope
+haoma-number.webp,号码,hàomǎ,"number (phone, room)",3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:255,Box Phone Label
+kaiji-switch.webp,开机,kāijī,to switch on (a device),3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:267,Box Desk PowerIcon Sparkle
+guanji-switch.webp,关机,guānjī,to switch off (a device),3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:275,Box Phone PowerIcon
+wancheng-complete.webp,完成,wánchéng,to complete,3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:283,Box
+xing-ok.webp,行,xíng,OK; all right,3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:298,Box Place LiArt Label
+xiujia-leave.webp,休假,xiūjià,to be on leave,3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:308,Box
+yixia-less.webp,以下,yǐxià,less than; below,3,hsk3-u12,core,image,src/components/scenes/hsk3-u12.tsx:216,Box
 xingqu-interest.webp,兴趣,xìngqù,interest,3,hsk3-u13,core,svg,src/components/scenes/hsk3-u13.tsx:102,Backdrop Place RinaArt Note Gamepad Easel
 gan-xingqu-interested.webp,感兴趣,gǎn xìngqù,to be interested,3,hsk3-u13,core,svg,src/components/scenes/hsk3-u13.tsx:115,Backdrop Place RinaArt Easel Sparkle
 yinyue-music.webp,音乐,yīnyuè,music,3,hsk3-u13,core,svg,src/components/scenes/hsk3-u13.tsx:127,Backdrop Note
