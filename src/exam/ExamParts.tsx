@@ -60,6 +60,8 @@ type PartProps = {
    * board), so the question slides in and its number pops: otherwise only the number would change.
    */
   turn?: boolean;
+  /** Shown at the top right of the question card while the recording plays: which play is on, or the seconds left to answer. */
+  corner?: ReactNode;
 };
 
 /** CLOSING marks punctuation that must not begin a printed line. */
@@ -237,6 +239,7 @@ function QuestionRow(props: PartProps & { q: Question }) {
           <Text style={styles.markText}>{mark === 'good' ? '✓' : '✗'}</Text>
         </View>
       )}
+      {!example && props.corner && <View style={styles.qCorner}>{props.corner}</View>}
     </View>
   );
 
@@ -715,6 +718,7 @@ const styles = StyleSheet.create({
   exampleBox: { backgroundColor: UI.goldSoft, borderColor: COLORS.gold },
   wrongBox: { borderColor: COLORS.bad, backgroundColor: UI.badSoft },
   qHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  qCorner: { marginLeft: 'auto' },
   qBadge: { minWidth: 30, height: 30, borderRadius: 15, backgroundColor: UI.ink, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
   qNo: { fontWeight: '900', fontSize: 14, color: '#fff' },
   rightBox: { borderColor: COLORS.jade },

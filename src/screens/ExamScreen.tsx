@@ -232,7 +232,6 @@ export function ExamScreen(props: Props) {
           <Text style={styles.progress}>
             {answered} / {asked}
             {listeningOver ? ` · ${et(locale, 'recordingEnded')}` : ''}
-            {cue?.focus && cue.focus.no > 0 && <ListenStatus phase={stage.phase} now={state.now} answered={heardAnswered} locale={locale} />}
           </Text>
         </View>
         <Text style={[styles.timer, left < 60_000 && { color: COLORS.bad }]}>{clockText(left)}</Text>
@@ -260,6 +259,7 @@ export function ExamScreen(props: Props) {
               ruby={paper.level <= 2}
               level={paper.level}
               turn={stage.turn}
+              corner={<ListenStatus phase={stage.phase} now={state.now} answered={heardAnswered} locale={locale} />}
             />
           ) : (
             <View style={styles.waiting}>
@@ -506,20 +506,20 @@ function LostMost(props: { sections: readonly { kind: SectionKind; points: numbe
 }
 
 /**
- * ListenStatus adds to the header line what the recording is doing: which play is on
- * (1 of 2), then the seconds left to answer, red in the last ones if nothing is picked.
+ * ListenStatus sits at the top right of the question card while the recording plays:
+ * which play is on (1 of 2), then the seconds left to answer, red in the last ones if nothing is picked.
  */
 function ListenStatus(props: { phase: Phase | null; now: number; answered: boolean; locale: Locale }) {
   const { phase, locale } = props;
   if (!phase) return null;
-  if (phase.kind === 'play') return <Text>{' · '}{phase.of > 1 ? et(locale, 'playingOf', { n: phase.n, of: phase.of }) : et(locale, 'playing')}</Text>;
+  if (phase.kind === 'play')
+    return <Text style={styles.cornerText}>{phase.of > 1 ? et(locale, 'playingOf', { n: phase.n, of: phase.of }) : et(locale, 'playing')}</Text>;
   const left = Math.max(0, phase.endsAt - props.now);
   const urgent = !props.answered && left <= URGENT_MS;
   return (
-    <Text style={urgent && styles.urgentText}>
-      {' · '}
-      {et(locale, 'nextIn', { s: Math.ceil(left / 1000) })}
-    </Text>
+    <View style={[styles.clock, urgent && styles.clockUrgent]}>
+      <Text style={[styles.clockText, urgent && styles.urgentText]}>{et(locale, 'nextIn', { s: Math.ceil(left / 1000) })}</Text>
+    </View>
   );
 }
 
@@ -566,7 +566,11 @@ const styles = StyleSheet.create({
   segmentMissed: { backgroundColor: COLORS.bad, opacity: 0.55 },
   drain: { height: '100%', borderRadius: 3, backgroundColor: UI.ink },
   drainUrgent: { backgroundColor: COLORS.bad },
-  urgentText: { color: COLORS.bad, fontWeight: '800' },
+  urgentText: { color: COLORS.badEdge },
+  cornerText: { fontSize: 13, fontWeight: '700', color: UI.muted },
+  clock: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, backgroundColor: UI.locked },
+  clockUrgent: { backgroundColor: UI.badSoft },
+  clockText: { fontSize: 14, fontWeight: '800', color: UI.ink, fontVariant: ['tabular-nums'] },
   footer: { padding: 16, gap: 10, maxWidth: 640, width: '100%', alignSelf: 'center' },
   footerRow: { flexDirection: 'row', gap: 10, padding: 12, borderTopWidth: 1, borderColor: UI.line, backgroundColor: UI.bg },
   flex: { flex: 1 },
