@@ -1,18 +1,6 @@
 import { useReducer, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, {
-  Easing,
-  FadeIn,
-  FadeInDown,
-  FadeInRight,
-  SlideInDown,
-  useAnimatedStyle,
-  useSharedValue,
-  withSequence,
-  withSpring,
-  withTiming,
-  ZoomIn,
-} from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown, FadeInRight, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { speakChinese } from '../audio';
 import { AnswerCard } from '../components/AnswerCard';
@@ -36,6 +24,7 @@ import { tagsOf, type Tag } from '../content/grammarTags';
 import { isUmbrellaTag, type WeakRoundStart } from '../state/weakSpots';
 import { tagName, wt } from './mistakes/strings';
 import { WeakResults } from './mistakes/WeakResults';
+import { popIn, SETTLE, SHEET_IN } from '../components/motion';
 
 /**
  * SessionMode tells a normal lesson apart from a mistake-book review, a spaced (FSRS) word review and a
@@ -128,7 +117,7 @@ export function SessionScreen(props: Props) {
   if (phase.kind === 'failed') {
     return (
       <View style={[styles.screen, styles.end]}>
-        <Animated.View entering={ZoomIn.springify()}>
+        <Animated.View entering={popIn()}>
           <Panda size={170} mood="sad" decorative />
         </Animated.View>
         <Text style={styles.endTitle}>{t(locale, 'outOfHearts')}</Text>
@@ -148,7 +137,7 @@ export function SessionScreen(props: Props) {
     playSound(correct ? SoundEffect.Correct : SoundEffect.Wrong);
     const answer = answerOf(item.exercise);
     if (answer) speakChinese(answer.hanzi);
-    if (!correct) heartScale.value = withSequence(withTiming(1.5, { duration: 120 }), withSpring(1));
+    if (!correct) heartScale.value = withSequence(withTiming(1.3, { duration: 120 }), withTiming(1, SETTLE));
     props.onAnswer?.(item.key, correct);
     dispatch({ type: 'graded', correct });
   };
@@ -203,8 +192,6 @@ export function SessionScreen(props: Props) {
   );
 }
 
-/** SHEET_IN is the feedback sheet's entrance: a short, eased rise with no overshoot, calm enough to see after every answer. */
-const SHEET_IN = SlideInDown.duration(200).easing(Easing.out(Easing.cubic));
 
 /** MARK_IN fades the verdict mark and mascot in just behind the sheet. */
 const MARK_IN = FadeIn.delay(80).duration(160);
@@ -271,7 +258,7 @@ function Feedback(props: { correct: boolean; combo: number; praise: StringKey; l
 
 /** ProgressBar animates toward the share of the session already done. */
 function ProgressBar(props: { value: number }) {
-  const fill = useAnimatedStyle(() => ({ width: withSpring(`${props.value * 100}%`, { damping: 18 }) }), [props.value]);
+  const fill = useAnimatedStyle(() => ({ width: withTiming(`${props.value * 100}%`, SETTLE) }), [props.value]);
   // The refined look uses a slim bar without the glossy highlight.
   const refined = useThemeStyle() === ThemeStyle.Refined;
   return (
@@ -332,9 +319,7 @@ function Results(props: {
           {([1, 2, 3] as const).map((n) => (
             <Animated.View
               key={n}
-              entering={ZoomIn.delay(150 + n * 220)
-                .springify()
-                .damping(7)}
+              entering={popIn(150 + n * 220)}
               style={n === 2 ? styles.starMiddle : undefined}
             >
               {n <= stars && <Burst x="50%" y="50%" color={COLORS.gold} delay={250 + n * 220} radius={46} sparks={10} />}
@@ -342,7 +327,7 @@ function Results(props: {
             </Animated.View>
           ))}
         </View>
-        <Animated.View entering={ZoomIn.springify().damping(10)}>
+        <Animated.View entering={popIn()}>
           <Panda size={compact ? 110 : 150} mood="cheer" decorative />
         </Animated.View>
         <Animated.View entering={FadeIn.delay(250)}>
@@ -350,7 +335,7 @@ function Results(props: {
           <Text style={styles.endHint}>太棒了！</Text>
         </Animated.View>
         {session.bestCombo >= 3 && (
-          <Animated.View entering={ZoomIn.delay(420).springify()} style={styles.bestRun}>
+          <Animated.View entering={popIn(420)} style={styles.bestRun}>
             <Flame lit size={18} />
             <Text style={styles.bestRunText}>{ct(locale, 'bestRun', { n: session.bestCombo })}</Text>
           </Animated.View>
@@ -442,7 +427,7 @@ function StatTile(props: { label: string; value: ReactNode; color: string; edge:
   const refined = useThemeStyle() === ThemeStyle.Refined;
   return (
     <Animated.View
-      entering={ZoomIn.delay(props.delay).springify()}
+      entering={popIn(props.delay)}
       style={[styles.stat, refined ? styles.statQuiet : { backgroundColor: props.color, borderColor: props.edge }]}
     >
       <Text style={[styles.statLabel, refined && { color: props.edge }]}>{props.label}</Text>

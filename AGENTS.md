@@ -43,3 +43,7 @@ Docs: https://docs.expo.dev/eas/index.md
 ## Word pictures (images)
 
 Word pictures can be image files instead of the SVG scenes. Follow `docs/art-guide.md`: put 480×360 WebP files (≤ 24 KB) named as in `docs/art-list.csv` into `assets/art/words/`, then run `npm run art:sync` and `npm run check:content`. Never edit `data/art-ids.json` or `src/art/wordImages.ts` by hand.
+
+## Design rules
+
+Before changing any screen, read `docs/design-system.md` (in Chinese): when to use a bottom sheet (`src/components/Sheet.tsx`) or a full-screen page (`src/components/NavButton.tsx`), the motion rules (`src/components/motion.ts`: no springs or bounces), and the visual rules Hui has already set. When Hui sets a new design rule, add it there in the same change.

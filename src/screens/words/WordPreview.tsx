@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, SlideInDown } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { WordPicture } from '../../components/pictures';
 import { SceneWordTag } from '../../components/SceneWordTag';
 import { Text } from '../../components/Text';
@@ -10,6 +10,7 @@ import { getWord, type WordId } from '../../content/words';
 import { UI } from '../../theme';
 import { pt } from '../placement/copy';
 import { exampleOf, wordHome } from './wordShelves';
+import { SHEET_IN } from '../../components/motion';
 
 /** unitPlace names a unit for the preview: "HSK 3 · Unit 4" in the main course, the scene title on a line. */
 function unitPlace(locale: Locale, unit: Unit): string {
@@ -31,7 +32,7 @@ export function WordPreview(props: { word: WordId; locale: Locale; onClose: () =
       <Animated.View entering={FadeIn} style={styles.fill}>
         <Pressable accessibilityRole="button" accessibilityLabel={pt(locale, 'close')} style={styles.dim} onPress={props.onClose} />
       </Animated.View>
-      <Animated.View entering={SlideInDown.springify().damping(20)} style={styles.sheet}>
+      <Animated.View entering={SHEET_IN} style={styles.sheet}>
         <View style={styles.grab} />
         <View style={styles.tag}>
           <Text style={styles.tagText}>{pt(locale, 'notLearnedYet')}</Text>

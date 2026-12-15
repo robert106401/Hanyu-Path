@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, SlideInDown } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { Text } from '../../components/Text';
 import { Button } from '../../components/ui';
 import type { Locale, Unit } from '../../content/types';
@@ -7,6 +7,7 @@ import { jumpQuestionCount, passMark } from '../../state/levelTest';
 import { UI } from '../../theme';
 import { pt } from './copy';
 import { levelSpan, stageName, TextLink, unitRange } from './parts';
+import { SHEET_IN } from '../../components/motion';
 
 /** SECONDS_PER_QUESTION estimates how long a jump test takes, for the time shown before it starts. */
 const SECONDS_PER_QUESTION = 24;
@@ -29,7 +30,7 @@ export function JumpSheet(props: { target: number; units: readonly Unit[]; local
       <Animated.View entering={FadeIn} style={StyleSheet.absoluteFill}>
         <Pressable accessibilityRole="button" accessibilityLabel={pt(locale, 'notNow')} style={styles.dim} onPress={props.onClose} />
       </Animated.View>
-      <Animated.View entering={SlideInDown.springify().damping(20)} style={styles.sheet}>
+      <Animated.View entering={SHEET_IN} style={styles.sheet}>
         <View style={styles.grab} />
         <View style={styles.tag}>
           <Text style={styles.tagText}>{pt(locale, 'jumpTest')}</Text>
