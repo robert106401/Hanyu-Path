@@ -8,6 +8,7 @@ import { IllustrationHint } from '../appearance/IllustrationHint';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Button, Chip, HanziLine, SentenceView, SpeakButton, SpeechBubble, useCardShape } from '../components/ui';
+import { cardHeading } from '../content/grammarTags';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import { Character, ExerciseKind as K, type Exercise, type Locale, type Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
@@ -59,21 +60,12 @@ export function ExerciseView(props: Props) {
       );
 
     case K.Grammar: {
-      // Titles start with the syllabus reference, e.g. "〔一级 26、47〕 Is it…?"; show it as a quiet tag.
-      const [, ref, heading] = /^(?:〔([^〕]+)〕)?\s*(.*)$/s.exec(ex.card.title[locale]) ?? [];
       return (
         <ExerciseLayout footer={<Button label={t(locale, 'gotIt')} onPress={props.onAdvance} />}>
           <View style={styles.grammar}>
             <View style={styles.grammarHead}>
-              <View style={styles.grammarKickerRow}>
-                <Text style={styles.grammarKicker}>{t(locale, 'grammar')}</Text>
-                {ref && (
-                  <View style={styles.grammarRef}>
-                    <Text style={styles.grammarRefText}>{ref}</Text>
-                  </View>
-                )}
-              </View>
-              <Text style={styles.grammarTitle}>{heading}</Text>
+              <Text style={styles.grammarKicker}>{t(locale, 'grammar')}</Text>
+              <Text style={styles.grammarTitle}>{cardHeading(ex.card.title, locale)}</Text>
             </View>
             <View style={styles.grammarBody}>
               <View style={styles.pattern}>
@@ -86,7 +78,7 @@ export function ExerciseView(props: Props) {
                 ))}
               </View>
             </View>
-            <GrammarBookLink cardTitle={ex.card.title.en} locale={locale} />
+            <GrammarBookLink card={ex.card} locale={locale} />
           </View>
         </ExerciseLayout>
       );
@@ -505,10 +497,7 @@ const styles = StyleSheet.create({
   cardExample: { alignSelf: 'stretch', borderTopWidth: 1.5, borderTopColor: UI.line, paddingHorizontal: 16, paddingVertical: 12 },
   grammar: { borderRadius: 24, borderWidth: 2, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
   grammarHead: { backgroundColor: COLORS.sky, padding: 18, gap: 4 },
-  grammarKickerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   grammarKicker: { color: '#DDF0FF', fontSize: 13, fontWeight: '900', letterSpacing: 1, textTransform: 'uppercase' },
-  grammarRef: { backgroundColor: '#ffffff2e', borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
-  grammarRefText: { color: '#fff', fontFamily: FONT.hanzi, fontSize: 12, fontWeight: '700' },
   grammarTitle: { color: '#fff', fontSize: 23, lineHeight: 30, fontWeight: '900' },
   grammarBody: { padding: 18, gap: 16 },
   pattern: { backgroundColor: UI.skySoft, borderRadius: 14, paddingVertical: 12, alignItems: 'center' },

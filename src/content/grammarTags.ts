@@ -49,10 +49,10 @@ export function cardPoints(card: GrammarCard): number[] {
 }
 
 /** HANZI_GROUP finds a run of hanzi, with slash-separated alternatives ("吃/喝", "还是 / 或者"). */
-const HANZI_GROUP = /[\u4e00-\u9fff]+(?:\s*\/\s*[\u4e00-\u9fff]+)*/g;
+export const HANZI_GROUP = /[\u4e00-\u9fff]+(?:\s*\/\s*[\u4e00-\u9fff]+)*/g;
 
 /** PLACEHOLDERS are Chinese grammar terms some patterns use as slots (主语 + 动词); they are not anchors. */
-const PLACEHOLDERS = new Set(['主语', '谓语', '宾语', '动词', '名词', '形容词', '数词', '量词', '副词', '代词', '方位', '读轻声', '动词短语', '名词短语', '句子', '数量', '时间', '处所']);
+export const PLACEHOLDERS = new Set(['主语', '谓语', '宾语', '动词', '名词', '形容词', '数词', '量词', '副词', '代词', '方位', '读轻声', '动词短语', '名词短语', '句子', '数量', '时间', '处所']);
 
 /** VARIANT_BREAK splits a pattern into the variants it lists: "A · B", "A；B", "A ｜ B", "A → B", "A = B", "A  /  B". */
 const VARIANT_BREAK = /\s+·\s+|[；;｜|→=]|\s{2,}\/\s{2,}|　·　/;
@@ -239,7 +239,7 @@ export const isUmbrella = (point: number): boolean => index().umbrellas.has(poin
 export const pointCard = (point: number): GrammarCard | null => index().cards.get(point) ?? null;
 
 /** cardHeading strips the syllabus reference from a card title, leaving the learner-facing name. */
-const cardHeading = (title: Gloss, locale: Locale): string => title[locale].replace(/^〔[^〕]*〕\s*/, '');
+export const cardHeading = (title: Gloss, locale: Locale): string => title[locale].replace(/^〔[^〕]*〕\s*/, '');
 
 /**
  * pointName names a grammar point for weak spots and the mistake book: the heading and pattern of the

@@ -51,4 +51,6 @@ All project rules start at `docs/RULES.md` (in Chinese). They come in two parts:
 - **Design rules** — `docs/design-system.md`: how screens look and behave. When to use a bottom sheet (`src/components/Sheet.tsx`) or a full-screen page (`src/components/NavButton.tsx`), the motion rules (`src/components/motion.ts`: no springs or bounces), and the visual rules Hui has set.
 - **Content rules** — `docs/content-rules/`: what is taught and how it is written. The 2025 HSK syllabus with no out-of-level words, grammar, lesson and exercise structure, scene words on the life/work/study lines, plus the linked guides for tests, mock exams, word pictures and the story bible.
 
+Before changing the grammar book, grammar cards or their examples, read `docs/content-rules/grammar.md` and run `npm run check:grammar` (must report 0 issues).
+
 Hui's standing rule: whenever a change or a problem Hui raises about a page is not covered by these rules, add the new rule to the right file in the same change. When Hui sets a new rule, add it the same day.
