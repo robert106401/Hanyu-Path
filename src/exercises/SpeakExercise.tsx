@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSequence, withTiming, type SharedValue } from 'react-native-reanimated';
 import Svg, { Path, Rect } from 'react-native-svg';
-import { Avatar } from '../components/characters';
+import { Speaker } from '../components/characters';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
-import { Button, ButtonTone, HanziLine, Press3D, SpeakButton, SpeechBubble } from '../components/ui';
+import { Button, ButtonTone, HanziLine, Press3D, SpeakButton } from '../components/ui';
 import { PASS_SCORE, pronunciationScore } from '../content/pronunciation';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import { Character, type Locale, type Sentence } from '../content/types';
@@ -87,8 +87,7 @@ export function SpeakExercise(props: Props) {
       }
     >
       <View style={styles.speaker}>
-        <Avatar who={Character.Wang} size={compact ? 72 : 96} />
-        <SpeechBubble>
+        <Speaker who={Character.Wang} size={compact ? 72 : 96}>
           <View style={styles.row}>
             <SpeakButton text={target} size={38} />
             <View style={styles.flexShrink}>
@@ -96,7 +95,7 @@ export function SpeakExercise(props: Props) {
               <Text style={styles.gloss}>{props.sentence.gloss[locale]}</Text>
             </View>
           </View>
-        </SpeechBubble>
+        </Speaker>
       </View>
 
       <View style={styles.center}>
@@ -176,7 +175,7 @@ function MicRing(props: { swell: SharedValue<number>; hearing: boolean }) {
 
 const styles = StyleSheet.create({
   ring: { position: 'absolute', top: -6, left: -8, right: -8, bottom: -6, borderRadius: 32, backgroundColor: UI.primarySoft, borderWidth: 1.5, borderColor: UI.primary },
-  speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: 4, marginBottom: 24 },
+  speaker: { marginBottom: 24 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   flexShrink: { flexShrink: 1 },
   gloss: { fontSize: 14, fontWeight: '700', color: UI.muted, marginTop: 2 },

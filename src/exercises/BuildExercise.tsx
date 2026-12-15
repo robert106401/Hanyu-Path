@@ -1,12 +1,12 @@
 import { useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { Easing, Animated as RNAnimated, PanResponder, StyleSheet, View, type LayoutRectangle } from 'react-native';
 import Animated, { LinearTransition, ZoomIn } from 'react-native-reanimated';
-import { Avatar } from '../components/characters';
+import { Speaker } from '../components/characters';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { EASE_OUT, GLIDE_MS } from '../components/motion';
 import { Text } from '../components/Text';
 import { PinyinMode, useReading } from '../components/readingMode';
-import { Button, Press3D, SpeechBubble } from '../components/ui';
+import { Button, Press3D } from '../components/ui';
 import { inOrder, isWordToken, shuffledAvoiding } from '../content/sentence';
 import { Character, type Locale, type Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
@@ -360,10 +360,9 @@ function TranslatePrompt(props: { text: string }) {
   if (useReading().test) return <Text style={[styles.prompt, styles.testPrompt]}>{props.text}</Text>;
   return (
     <View style={styles.speaker}>
-      <Avatar who={Character.Rina} size={compact ? 72 : 92} />
-      <SpeechBubble>
+      <Speaker who={Character.Rina} size={compact ? 72 : 92}>
         <Text style={styles.prompt}>{props.text}</Text>
-      </SpeechBubble>
+      </Speaker>
     </View>
   );
 }
@@ -403,7 +402,7 @@ function Tile(props: { word: WordId; onPress: () => void; disabled: boolean; ton
 }
 
 const styles = StyleSheet.create({
-  speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: 4, marginBottom: 16 },
+  speaker: { marginBottom: 16 },
   prompt: { fontSize: 19, fontWeight: '700' },
   testPrompt: { marginBottom: 16 },
   answerArea: { minHeight: 140, marginBottom: 24, zIndex: 1 },

@@ -326,11 +326,11 @@ export function SentenceView(props: { sentence: Sentence; locale?: Locale; size?
   );
 }
 
-/** SpeechBubble is the rounded bubble a character speaks from, with a tail pointing left. */
-export function SpeechBubble(props: { children: ReactNode }) {
+/** SpeechBubble is the rounded bubble a character speaks from, with a tail pointing left unless tail is false. */
+export function SpeechBubble(props: { children: ReactNode; tail?: boolean }) {
   return (
     <View style={styles.bubbleRow}>
-      <View style={styles.tail} />
+      {props.tail !== false && <View style={styles.tail} />}
       <View style={styles.bubble}>{props.children}</View>
     </View>
   );

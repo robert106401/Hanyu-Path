@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { fadeIn, riseIn } from '../components/motion';
-import { Avatar, Panda } from '../components/characters';
+import { Mascot, Speaker } from '../components/characters';
 import { WordPicture } from '../components/pictures';
 import { IllustrationHint } from '../appearance/IllustrationHint';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
@@ -104,7 +104,7 @@ export function ExerciseView(props: Props) {
                 <HanziLine hanzi={w.hanzi} pinyin={w.pinyin} size={40} />
               </View>
             ) : (
-              <Speaker who={<Panda size={face} />}>
+              <Speaker who={Mascot} size={face}>
                 <View style={styles.bubbleWord}>
                   <SpeakButton text={w.hanzi} size={38} />
                   <View style={styles.wordWithTag}>
@@ -163,7 +163,7 @@ export function ExerciseView(props: Props) {
           {...shared}
           title={t(locale, 'tone')}
           prompt={
-            <Speaker who={<Avatar who={Character.Wang} size={face} />}>
+            <Speaker who={Character.Wang} size={face}>
               <View style={styles.bubbleWord}>
                 <SpeakButton text={w.hanzi} size={38} />
                 <View>
@@ -191,7 +191,7 @@ export function ExerciseView(props: Props) {
                 <RespondPrompt prompt={ex.prompt} locale={locale} graded={props.graded} />
               </View>
             ) : (
-              <Speaker who={<Avatar who={ex.speaker} size={face} />}>
+              <Speaker who={ex.speaker} size={face}>
                 <RespondPrompt prompt={ex.prompt} locale={locale} graded={props.graded} />
               </Speaker>
             )
@@ -369,16 +369,6 @@ function RespondPrompt(props: { prompt: Sentence; locale: Locale; graded: boolea
   );
 }
 
-/** Speaker puts a character beside a speech bubble, Duolingo-style. */
-export function Speaker(props: { who: ReactNode; children: ReactNode }) {
-  return (
-    <View style={styles.speaker}>
-      {props.who}
-      <SpeechBubble>{props.children}</SpeechBubble>
-    </View>
-  );
-}
-
 /**
  * pictureWidth sizes a new word's drawing to the screen height, so the whole card, the
  * example and the Continue button fit on one screen from an iPhone SE upwards.
@@ -487,7 +477,6 @@ const styles = StyleSheet.create({
   },
   collocHanzi: { fontFamily: FONT.hanzi, fontSize: 17, fontWeight: '700' },
   collocGloss: { fontSize: 12, fontWeight: '600', color: UI.muted },
-  speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
   bubbleWord: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   testWord: { alignItems: 'center', paddingVertical: 12 },
   bubbleHanzi: { fontFamily: FONT.hanzi, fontSize: 30, fontWeight: '700' },
