@@ -18,6 +18,9 @@ import { reportHandIn } from './src/exam/stats';
 import { ExploreScreen, ExploreSection } from './src/screens/ExploreScreen';
 import { TalkScreen } from './src/screens/TalkScreen';
 import { VideosScreen } from './src/screens/VideosScreen';
+import { grammarPoint, practiceItems } from './src/grammar/book';
+import { GrammarDetail } from './src/grammar/GrammarDetail';
+import { GrammarScreen } from './src/grammar/GrammarScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
 import { FirstRun, type LevelSlot } from './src/screens/onboarding/FirstRun';
 import { PathScreen } from './src/screens/PathScreen';
@@ -52,9 +55,11 @@ const invite = takeInvite();
 
 /** Route is the screen currently shown; a session knows whether it is a lesson or a mistake review. */
 type Route =
-  | { screen: 'home'; tab: Tab; section?: ExploreSection; shelf?: ExamShelf }
+  | { screen: 'home'; tab: Tab; section?: ExploreSection; shelf?: ExamShelf; point?: number }
   | { screen: 'lesson'; lesson: Lesson; attempt: number }
   | { screen: 'review'; items: readonly SessionItem[]; attempt: number }
+  /** grammarPractice drills one grammar book point and comes back to its page. */
+  | { screen: 'grammarPractice'; point: number; items: readonly SessionItem[]; attempt: number }
   | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
   | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab }
   | { screen: 'exam'; paper: ExamPaper; attempt: number }
@@ -286,6 +291,25 @@ function Main() {
       );
     }
 
+    if (route.screen === 'grammarPractice') {
+      const point = route.point;
+      return (
+        <SessionScreen
+          key={`grammar-${route.attempt}`}
+          items={route.items}
+          mode={SessionMode.Review}
+          locale={progress.locale}
+          totalXp={progress.xp}
+          onExit={() => setRoute({ screen: 'home', tab: Tab.Grammar, point })}
+          onMistake={onMistake}
+          onComplete={(r: SessionResult) => {
+            const mastered = r.keys.filter((k) => !r.missed.includes(k));
+            finishSession({ type: 'reviewFinished', mastered, xp: r.xp, today: today(), now: new Date() }, Tab.Grammar);
+          }}
+        />
+      );
+    }
+
     if (route.screen === 'exam') {
       return (
         <ExamScreen
@@ -323,6 +347,8 @@ function Main() {
     const tab = route.tab;
     const section = route.section ?? ExploreSection.Courses;
     const due = dueWords(progress.deck, new Date()).length;
+    // A grammar book page covers the Review page (and the bar) while the list keeps its place underneath.
+    const openPoint = tab === Tab.Grammar && route.point ? grammarPoint(route.point) : undefined;
     return (
       <View style={styles.home}>
         <View style={styles.home}>
@@ -365,6 +391,14 @@ function Main() {
               locale={progress.locale}
               onReview={() => setRoute({ screen: 'srs', items: buildReview(progress.deck, new Date(), wordsToConfirm(progress)), attempt: Date.now() })}
               onConfirm={(words) => setRoute({ screen: 'srs', items: buildConfirm(progress.deck, words), attempt: Date.now() })}
+            />
+          )}
+          {tab === Tab.Grammar && (
+            <GrammarScreen
+              record={progress}
+              locale={progress.locale}
+              startLevel={route.point ? (grammarPoint(route.point)?.level ?? currentLevel(progress)) : currentLevel(progress)}
+              onOpen={(point) => setRoute({ screen: 'home', tab: Tab.Grammar, point })}
             />
           )}
           {tab === Tab.Talk && <TalkScreen locale={progress.locale} />}
@@ -413,6 +447,21 @@ function Main() {
           due={due}
           onChange={(next) => setRoute({ screen: 'home', tab: next })}
         />
+        {openPoint && (
+          <View style={StyleSheet.absoluteFill}>
+            <GrammarDetail
+              point={openPoint}
+              locale={progress.locale}
+              record={progress}
+              onBack={() => setRoute({ screen: 'home', tab: Tab.Grammar })}
+              onPractise={() => {
+                const missed = new Set(Object.keys(progress.mistakes));
+                const items = practiceItems(openPoint, missed, (k) => findItem(k)?.item ?? null);
+                setRoute({ screen: 'grammarPractice', point: openPoint.id, items, attempt: Date.now() });
+              }}
+            />
+          </View>
+        )}
       </View>
     );
   })();
