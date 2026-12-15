@@ -17,7 +17,6 @@ const STRINGS = {
   practised: { en: '{n} hand-ins · average {avg}', id: '{n} kali dikerjakan · rata-rata {avg}' },
   paperSize: { en: '{q} questions · {m} min', id: '{q} soal · {m} mnt' },
   partCount: { en: '{n} Q', id: '{n} soal' },
-  upNext: { en: 'Up next', id: 'Berikutnya' },
   retake: { en: 'Retake', id: 'Ulangi' },
   courseUnits: { en: 'Your course: {done}/{total} units of this level', id: 'Kursusmu: {done}/{total} unit di level ini' },
   sectionSize: { en: '{q} Q · {m} min', id: '{q} soal · {m} mnt' },
