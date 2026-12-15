@@ -11,6 +11,8 @@ type WebSpeech = {
   onresult: ((e: { results: ArrayLike<SpeechResult> }) => void) | null;
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
+  onspeechstart: (() => void) | null;
+  onspeechend: (() => void) | null;
   start: () => void;
   stop: () => void;
 };
@@ -40,6 +42,7 @@ function once(listener: Listener): Listener {
   };
   return {
     onPartial: (text) => settled || listener.onPartial(text),
+    onHearing: (hearing) => settled || listener.onHearing?.(hearing),
     onFinal: (text) => settle(() => listener.onFinal(text)),
     onError: () => settle(listener.onError),
   };
@@ -63,6 +66,9 @@ function fromBrowser(Ctor: new () => WebSpeech): Recognizer {
       };
       rec.onerror = (e) => (SILENCE_ERRORS.includes(e.error) ? guarded.onFinal('') : guarded.onError());
       rec.onend = () => guarded.onFinal('');
+      // The recogniser's own speech events, not a second microphone stream: on Android a second stream can starve it.
+      rec.onspeechstart = () => guarded.onHearing?.(true);
+      rec.onspeechend = () => guarded.onHearing?.(false);
       active = rec;
       try {
         rec.start();
@@ -86,7 +92,10 @@ function fromHost(d: Dictation): Recognizer {
     current?.onFinal(heard.trim());
     current = null;
   };
-  d.onPartial(({ text }) => current?.onPartial(heard + text));
+  d.onPartial(({ text }) => {
+    current?.onHearing?.(true);
+    current?.onPartial(heard + text);
+  });
   d.onFinal(({ text }) => {
     heard += text;
     d.stop().then(finish, finish);

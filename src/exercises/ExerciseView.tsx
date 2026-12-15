@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { fadeIn, riseIn } from '../components/motion';
 import { Avatar, Panda } from '../components/characters';
 import { WordPicture } from '../components/pictures';
 import { IllustrationHint } from '../appearance/IllustrationHint';
@@ -422,27 +424,32 @@ function NewWordCard(props: {
               </View>
             )}
             <View style={[styles.wordText, side && picture && styles.wordTextSide]}>
-              <Text style={styles.cardPinyin}>{w.pinyin}</Text>
+              {/* The word arrives in reading order: the hanzi with the card, then its sound, its meaning and the buttons. */}
+              <Animated.View entering={fadeIn(REVEAL.pinyin)}>
+                <Text style={styles.cardPinyin}>{w.pinyin}</Text>
+              </Animated.View>
               <Text style={styles.cardHanzi}>{w.hanzi}</Text>
-              <Text style={[styles.cardMeaning, side && picture && styles.cardMeaningSide]}>{w.gloss[props.locale]}</Text>
-              {w.scene && (
-                <Text style={styles.sceneExplain}>{SCENE_WORD_COPY.explain[props.locale]}</Text>
-              )}
-              <View style={styles.cardButtons}>
+              <Animated.View entering={fadeIn(REVEAL.meaning)}>
+                <Text style={[styles.cardMeaning, side && picture && styles.cardMeaningSide]}>{w.gloss[props.locale]}</Text>
+                {w.scene && (
+                  <Text style={styles.sceneExplain}>{SCENE_WORD_COPY.explain[props.locale]}</Text>
+                )}
+              </Animated.View>
+              <Animated.View entering={fadeIn(REVEAL.meaning)} style={styles.cardButtons}>
                 <SpeakButton text={w.hanzi} size={42} />
                 <SpeakButton text={w.hanzi} size={42} slow />
-              </View>
+              </Animated.View>
             </View>
           </View>
           {props.example && (
-            <View style={styles.cardExample}>
+            <Animated.View entering={riseIn(REVEAL.example)} style={styles.cardExample}>
               <SentenceView sentence={props.example} locale={props.locale} size={18} focus={props.word} />
-            </View>
+            </Animated.View>
           )}
         </View>
         {picture && !side && <IllustrationHint word={props.word} locale={props.locale} />}
         {props.collocations && props.collocations.length > 0 && (
-          <View style={styles.collocations}>
+          <Animated.View entering={riseIn(REVEAL.more)} style={styles.collocations}>
             <Text style={styles.collocLabel}>{t(props.locale, 'collocations')}</Text>
             <View style={styles.collocRow}>
               {props.collocations.map((c) => (
@@ -452,12 +459,15 @@ function NewWordCard(props: {
                 </View>
               ))}
             </View>
-          </View>
+          </Animated.View>
         )}
       </View>
     </ExerciseLayout>
   );
 }
+
+/** REVEAL is when, in ms after the card arrives, each layer of a new word shows: unhurried, but done in half a second. */
+const REVEAL = { pinyin: 140, meaning: 240, example: 360, more: 440 };
 
 const styles = StyleSheet.create({
   wordWithTag: { alignItems: 'flex-start', gap: 4 },
