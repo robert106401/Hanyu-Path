@@ -144,67 +144,67 @@ zhao-look.webp,找,zhǎo,to look for,1,hsk1-u7,core,svg,src/components/scenes/hs
 waibian-outside.webp,外边,wàibian,outside,1,hsk1-u7,core,svg,src/components/scenes/hsk1-u7.tsx:378,House Place LiArt
 shudian-bookstore.webp,书店,shūdiàn,bookstore,1,hsk1-u7,core,svg,src/components/scenes/hsk1-u7.tsx:509,Book
 du-shu-read.webp,读书,dú shū,to read (books),1,hsk1-u7,core,svg,src/components/scenes/hsk1-u7.tsx:527,Place RinaArt Sparkle
-zaoshang-early.webp,早上,zǎoshang,early morning,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:205,Sky House Clock
-qi-chuang-get.webp,起床,qǐ chuáng,to get up (out of bed),1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:212,Room Window Bed Place RinaArt Sparkle
-zaofan-breakfast.webp,早饭,zǎofàn,breakfast,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:233,Room Window Breakfast Cup
-zao-early.webp,早,zǎo,early; good morning!,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:224,Sky Place RinaArt Hand
-le-particle.webp,了,le,(particle: change; completion),1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:376,Arrow
-shang-xue-go.webp,上学,shàng xué,to go to school,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:243,Sky School Backpack Place FamilyArt Arrow
-shang-ban-go.webp,上班,shàng bān,to go to work,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:257,Sky Hospital Place FamilyArt Arrow
-xia-ban-finish.webp,下班,xià bān,to finish work,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:267,Hospital House Place FamilyArt Arrow
-shihou-point.webp,时候,shíhou,(point in) time; when,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:280,Clock
-zhongwu-noon.webp,中午,zhōngwǔ,noon; midday,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:291,Sky House Clock
-wufan-lunch.webp,午饭,wǔfàn,lunch,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:299,Sky Bowl Cup
-xiaoshi-hour.webp,小时,xiǎoshí,hour,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:308,Clock
-fenzhong-minute.webp,分钟,fēnzhōng,minute (length of time),1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:320,Clock
-shijian-free.webp,时间,shíjiān,(free) time,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:331,Hourglass Sparkle
-xiuxi-rest.webp,休息,xiūxi,to rest; to have a break,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:339,Room Place RinaArt Cup
-mang-busy.webp,忙,máng,busy,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:352,Place FamilyArt Clock
-tai-too.webp,太,tài,too; so (very),1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:365,Cup
-zhengzai-middle.webp,正在,zhèngzài,in the middle of (doing),1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:385,Room Place RinaArt Bowl
-shui-sleep.webp,睡,shuì,to sleep,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:398,Room Place RinaArt Zzz
-wanshang-evening.webp,晚上,wǎnshang,evening; night,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:412,Sky House
-wanfan-dinner.webp,晚饭,wǎnfàn,dinner,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:419,Room Window Bowl
-wan-late.webp,晚,wǎn,late,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:428,Sky Place LiArt Clock Zzz
-shui-jiao-sleep.webp,睡觉,shuì jiào,to sleep; to go to bed,1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:444,Room Window Bed Place RinaArt Blanket Zzz
-xingqiri-sunday.webp,星期日,xīngqīrì,Sunday (formal),1,hsk1-u8,core,svg,src/components/scenes/hsk1-u8.tsx:438,DayStrip
-tianqi-weather.webp,天气,tiānqì,weather,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:212,Backdrop Sun Cloud Drop Snowflake
-re-hot.webp,热,rè,hot,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:223,Backdrop Sun Thermometer
-leng-cold.webp,冷,lěng,cold,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:237,Backdrop Snowflake Thermometer
-yu-rain.webp,雨,yǔ,rain,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:252,Backdrop Cloud Drop
-xia-yu-rain.webp,下雨,xià yǔ,to rain,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:261,Backdrop Drop Place RinaArt Umbrella
-beijing-beijing.webp,北京,Běijīng,Beijing,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:300,Backdrop Snowflake
-xue-snow.webp,雪,xuě,snow,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:326,Backdrop Snowflake
-qunian-last.webp,去年,qùnián,last year,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:347,YearStrip
-mingnian-next.webp,明年,míngnián,next year,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:348,YearStrip
-tian-day.webp,天,tiān,day; sky,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:274,Backdrop Sun Sparkle
-baitian-daytime.webp,白天,báitiān,daytime,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:285,Backdrop Sun
-zenmeyang-how.webp,怎么样,zěnmeyàng,how is it?,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:420,Backdrop Place RinaArt Bubble Sun Cloud Drop
-feichang-extremely.webp,非常,fēicháng,extremely,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:435,Backdrop Gauge Mark Sparkle
-youdianr-bit.webp,有点儿,yǒudiǎnr,a bit (too),1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:444,Backdrop Gauge
-zhen-so.webp,真,zhēn,so (exclaiming),1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:450,Place LiArt Hand Bubble
-yifu-clothes.webp,衣服,yīfu,clothes,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:350,Backdrop Shirt
-jian-measure.webp,件,jiàn,(measure word for clothes),1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:399,Backdrop Shirt
-xin-new.webp,新,xīn,new,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:359,Backdrop Shirt Sparkle
-chuan-wear.webp,穿,chuān,to wear; put on,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:377,Backdrop Place LiArt Shirt
-haokan-good.webp,好看,hǎokàn,good-looking; nice,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:388,Place RinaArt Sparkle
-piaoliang-beautiful.webp,漂亮,piàoliang,beautiful; pretty,1,hsk1-u9,core,svg,src/components/scenes/hsk1-u9.tsx:409,Dress Sparkle
-shangdian-shop.webp,商店,shāngdiàn,shop,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:45,Apple
-chaoshi-supermarket.webp,超市,chāoshì,supermarket,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:63,ShoppingBag
-dian-shop.webp,店,diàn,shop; store,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:80,
-mai-sell.webp,卖,mài,to sell,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:91,Place FamilyArt Apple PriceTag
-duo-many.webp,多,duō,many; much,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:103,
-gui-expensive.webp,贵,guì,expensive,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:122,Handbag PriceTag
-pianyi-cheap.webp,便宜,piányi,cheap,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:137,Apple PriceTag
-shao-few.webp,少,shǎo,few; little,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:152,
-yidianr-little.webp,一点儿,yìdiǎnr,a little,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:229,
-bai-hundred.webp,百,bǎi,hundred,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:171,
-qian-thousand.webp,千,qiān,thousand,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:192,Banknote
-ling-zero.webp,零,líng,zero,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:202,Sparkle
-yuan-yuan.webp,元,yuán,yuan (written),1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:209,Banknote
-yiban-half.webp,一半,yíbàn,half,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:218,
-gei-give.webp,给,gěi,to give,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:246,Place FamilyArt RinaArt Banknote Hand
-yixie.webp,一些,yìxiē,some,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:237,FruitBasket Apple
+zaoshang-early.webp,早上,zǎoshang,early morning,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:205,Sky House Clock
+qi-chuang-get.webp,起床,qǐ chuáng,to get up (out of bed),1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:212,Room Window Bed Place RinaArt Sparkle
+zaofan-breakfast.webp,早饭,zǎofàn,breakfast,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:233,Room Window Breakfast Cup
+zao-early.webp,早,zǎo,early; good morning!,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:224,Sky Place RinaArt Hand
+le-particle.webp,了,le,(particle: change; completion),1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:376,Arrow
+shang-xue-go.webp,上学,shàng xué,to go to school,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:243,Sky School Backpack Place FamilyArt Arrow
+shang-ban-go.webp,上班,shàng bān,to go to work,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:257,Sky Hospital Place FamilyArt Arrow
+xia-ban-finish.webp,下班,xià bān,to finish work,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:267,Hospital House Place FamilyArt Arrow
+shihou-point.webp,时候,shíhou,(point in) time; when,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:280,Clock
+zhongwu-noon.webp,中午,zhōngwǔ,noon; midday,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:291,Sky House Clock
+wufan-lunch.webp,午饭,wǔfàn,lunch,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:299,Sky Bowl Cup
+xiaoshi-hour.webp,小时,xiǎoshí,hour,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:308,Clock
+fenzhong-minute.webp,分钟,fēnzhōng,minute (length of time),1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:320,Clock
+shijian-free.webp,时间,shíjiān,(free) time,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:331,Hourglass Sparkle
+xiuxi-rest.webp,休息,xiūxi,to rest; to have a break,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:339,Room Place RinaArt Cup
+mang-busy.webp,忙,máng,busy,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:352,Place FamilyArt Clock
+tai-too.webp,太,tài,too; so (very),1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:365,Cup
+zhengzai-middle.webp,正在,zhèngzài,in the middle of (doing),1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:385,Room Place RinaArt Bowl
+shui-sleep.webp,睡,shuì,to sleep,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:398,Room Place RinaArt Zzz
+wanshang-evening.webp,晚上,wǎnshang,evening; night,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:412,Sky House
+wanfan-dinner.webp,晚饭,wǎnfàn,dinner,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:419,Room Window Bowl
+wan-late.webp,晚,wǎn,late,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:428,Sky Place LiArt Clock Zzz
+shui-jiao-sleep.webp,睡觉,shuì jiào,to sleep; to go to bed,1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:444,Room Window Bed Place RinaArt Blanket Zzz
+xingqiri-sunday.webp,星期日,xīngqīrì,Sunday (formal),1,hsk1-u8,core,image,src/components/scenes/hsk1-u8.tsx:438,DayStrip
+tianqi-weather.webp,天气,tiānqì,weather,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:212,Backdrop Sun Cloud Drop Snowflake
+re-hot.webp,热,rè,hot,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:223,Backdrop Sun Thermometer
+leng-cold.webp,冷,lěng,cold,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:237,Backdrop Snowflake Thermometer
+yu-rain.webp,雨,yǔ,rain,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:252,Backdrop Cloud Drop
+xia-yu-rain.webp,下雨,xià yǔ,to rain,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:261,Backdrop Drop Place RinaArt Umbrella
+beijing-beijing.webp,北京,Běijīng,Beijing,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:300,Backdrop Snowflake
+xue-snow.webp,雪,xuě,snow,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:326,Backdrop Snowflake
+qunian-last.webp,去年,qùnián,last year,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:347,YearStrip
+mingnian-next.webp,明年,míngnián,next year,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:348,YearStrip
+tian-day.webp,天,tiān,day; sky,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:274,Backdrop Sun Sparkle
+baitian-daytime.webp,白天,báitiān,daytime,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:285,Backdrop Sun
+zenmeyang-how.webp,怎么样,zěnmeyàng,how is it?,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:420,Backdrop Place RinaArt Bubble Sun Cloud Drop
+feichang-extremely.webp,非常,fēicháng,extremely,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:435,Backdrop Gauge Mark Sparkle
+youdianr-bit.webp,有点儿,yǒudiǎnr,a bit (too),1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:444,Backdrop Gauge
+zhen-so.webp,真,zhēn,so (exclaiming),1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:450,Place LiArt Hand Bubble
+yifu-clothes.webp,衣服,yīfu,clothes,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:350,Backdrop Shirt
+jian-measure.webp,件,jiàn,(measure word for clothes),1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:399,Backdrop Shirt
+xin-new.webp,新,xīn,new,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:359,Backdrop Shirt Sparkle
+chuan-wear.webp,穿,chuān,to wear; put on,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:377,Backdrop Place LiArt Shirt
+haokan-good.webp,好看,hǎokàn,good-looking; nice,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:388,Place RinaArt Sparkle
+piaoliang-beautiful.webp,漂亮,piàoliang,beautiful; pretty,1,hsk1-u9,core,image,src/components/scenes/hsk1-u9.tsx:409,Dress Sparkle
+shangdian-shop.webp,商店,shāngdiàn,shop,1,hsk1-u10,core,image,src/components/scenes/hsk1-u10.tsx:45,Apple
+chaoshi-supermarket.webp,超市,chāoshì,supermarket,1,hsk1-u10,core,image,src/components/scenes/hsk1-u10.tsx:63,ShoppingBag
+dian-shop.webp,店,diàn,shop; store,1,hsk1-u10,core,image,src/components/scenes/hsk1-u10.tsx:80,
+mai-sell.webp,卖,mài,to sell,1,hsk1-u10,core,image,src/components/scenes/hsk1-u10.tsx:91,Place FamilyArt Apple PriceTag
+duo-many.webp,多,duō,many; much,1,hsk1-u10,core,image,src/components/scenes/hsk1-u10.tsx:103,
+gui-expensive.webp,贵,guì,expensive,1,hsk1-u10,core,image,src/components/scenes/hsk1-u10.tsx:122,Handbag PriceTag
+pianyi-cheap.webp,便宜,piányi,cheap,1,hsk1-u10,core,image,src/components/scenes/hsk1-u10.tsx:137,Apple PriceTag
+shao-few.webp,少,shǎo,few; little,1,hsk1-u10,core,image,src/components/scenes/hsk1-u10.tsx:152,
+yidianr-little.webp,一点儿,yìdiǎnr,a little,1,hsk1-u10,core,image,src/components/scenes/hsk1-u10.tsx:229,
+bai-hundred.webp,百,bǎi,hundred,1,hsk1-u10,core,image,src/components/scenes/hsk1-u10.tsx:171,
+qian-thousand.webp,千,qiān,thousand,1,hsk1-u10,core,image,src/components/scenes/hsk1-u10.tsx:192,Banknote
+ling-zero.webp,零,líng,zero,1,hsk1-u10,core,image,src/components/scenes/hsk1-u10.tsx:202,Sparkle
+yuan-yuan.webp,元,yuán,yuan (written),1,hsk1-u10,core,image,src/components/scenes/hsk1-u10.tsx:209,Banknote
+yiban-half.webp,一半,yíbàn,half,1,hsk1-u10,core,image,src/components/scenes/hsk1-u10.tsx:218,
+gei-give.webp,给,gěi,to give,1,hsk1-u10,core,image,src/components/scenes/hsk1-u10.tsx:246,Place FamilyArt RinaArt Banknote Hand
+yixie.webp,一些,yìxiē,some,1,hsk1-u10,core,image,src/components/scenes/hsk1-u10.tsx:237,FruitBasket Apple
 qingwen-excuse.webp,请问,qǐngwèn,"excuse me, may I ask …",1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:68,Place WangArt Bubble Hand
 qing-please.webp,请,qǐng,please (invite),1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:80,Place RinaArt Cup Sparkle
 ba-let.webp,吧,ba,let's …; … OK? (suggestion),1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:92,Place RinaArt Bubble Pointer Sparkle
