@@ -24,6 +24,16 @@
       "name": "Mandarin Lines",
       "themeColor": "#E0402F",
       "backgroundColor": "#FFF9F2"
+    },
+    "owner": "robert106401",
+    "extra": {
+      "eas": {
+        "projectId": "3fd0a2c4-bda6-4623-8066-e13452522510"
+      }
+    },
+    "runtimeVersion": "exposdk:58.0.0",
+    "updates": {
+      "url": "https://u.expo.dev/3fd0a2c4-bda6-4623-8066-e13452522510"
     }
   }
 }
