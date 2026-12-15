@@ -28,12 +28,15 @@ const PROOF: Record<ShareCard['kind'], Palette> = {
   unit: { bg: '#FBFAF7', band: HSK_RED, ink: '#22212A', muted: '#6C6875', accent: HSK_RED, onBand: '#FFFFFF', tile: '#FFFFFF', line: '#E8E4DC' },
   hsk: { bg: '#FBFAF7', band: '#1D2130', ink: '#22212A', muted: '#6C6875', accent: '#C9962B', onBand: '#FFFFFF', tile: '#FFFFFF', line: '#E8E4DC' },
   streak: { bg: '#FBFAF7', band: '#E58A1F', ink: '#22212A', muted: '#6C6875', accent: '#E58A1F', onBand: '#FFFFFF', tile: '#FFFFFF', line: '#E8E4DC' },
+  // Invitations are always drawn as a route; this entry only keeps the table complete.
+  invite: { bg: '#FBFAF7', band: '#1D2130', ink: '#22212A', muted: '#6C6875', accent: '#25A866', onBand: '#FFFFFF', tile: '#FFFFFF', line: '#E8E4DC' },
 };
 
 const ROUTE: Record<ShareCard['kind'], Palette> = {
   unit: { bg: '#14161F', band: '#14161F', ink: '#F3F1EC', muted: 'rgba(243,241,236,0.62)', accent: '#FF6B5E', onBand: '#F3F1EC', tile: 'rgba(255,255,255,0.07)', line: 'rgba(255,255,255,0.12)' },
   hsk: { bg: '#0F1118', band: '#0F1118', ink: '#F3F1EC', muted: 'rgba(243,241,236,0.62)', accent: '#E8C478', onBand: '#F3F1EC', tile: 'rgba(255,255,255,0.07)', line: 'rgba(255,255,255,0.12)' },
   streak: { bg: '#14161F', band: '#14161F', ink: '#F3F1EC', muted: 'rgba(243,241,236,0.62)', accent: '#F2A541', onBand: '#F3F1EC', tile: 'rgba(255,255,255,0.07)', line: 'rgba(255,255,255,0.12)' },
+  invite: { bg: '#14161F', band: '#14161F', ink: '#F3F1EC', muted: 'rgba(243,241,236,0.62)', accent: '#5FD19A', onBand: '#F3F1EC', tile: 'rgba(255,255,255,0.07)', line: 'rgba(255,255,255,0.12)' },
 };
 
 /** Pen wraps a canvas context with the few drawing moves a card needs, all in grid units. */
@@ -292,6 +295,7 @@ function strip(pen: Pen, locale: Locale, at: number, of: number, level: number, 
 type UnitCard = Extract<ShareCard, { kind: 'unit' }>;
 type LevelCard = Extract<ShareCard, { kind: 'hsk' }>;
 type StreakCard = Extract<ShareCard, { kind: 'streak' }>;
+type InviteCard = Extract<ShareCard, { kind: 'invite' }>;
 
 /** goalOf is a unit's can-do phrase in the card's language, or its title when it has none. */
 const goalOf = (id: string, locale: Locale) => UNIT_GOALS[id]?.[locale];
@@ -606,6 +610,37 @@ function routeStreak(pen: Pen, card: StreakCard, story: boolean, locale: Locale,
   if (goal) pen.text(goal, PAD + 12, (by += 16), { size: 11, weight: 700, color });
 }
 
+/**
+ * routeInvite asks a friend along: what the app gives them as the headline, then the learner's
+ * own stretch of the HSK line with "I'm here", the other lines branching off, and the daily cost.
+ */
+function routeInvite(pen: Pen, card: InviteCard, story: boolean, locale: Locale, name: string) {
+  kicker(pen, st(locale, 'routeKicker'), pen.ink.accent, name, locale);
+  let y = routeHeadline(pen, st(locale, 'inviteHead'), st(locale, 'inviteValue'), 50, story ? 27 : 19, story ? 6 : 3);
+  const behind = card.done.slice(story ? -2 : -1);
+  const done = behind.map((u) => ({ title: u.title[locale], sub: capital(goalOf(u.id, locale) ?? ''), state: 'done' as const }));
+  const list: RouteStop[] = card.current
+    ? [...done, { title: card.current.title[locale], sub: `HSK ${card.current.level}`, state: 'now' }]
+    : done;
+  if (list.length > 0) y = stops(pen, locale, list, y + (story ? 44 : 22), story ? 50 : 28, null);
+  if (!story) return;
+  // The other lines branch off below the learner when there is room; the daily-cost box always follows.
+  const origin = Math.min(y + 130, pen.height - 200);
+  const rise = Math.min(96, origin - y - 40);
+  const branches = rise >= 24;
+  if (branches) {
+    pen.path('rgba(229,72,59,0.6)', 5, (c) => {
+      c.moveTo(PAD + 8, y + 26);
+      c.lineTo(PAD + 8, origin);
+    }, true);
+    fork(pen, locale, PAD + 8, origin, rise);
+  }
+  const boxTop = Math.min(branches ? origin + 36 : y + 48, pen.height - 120);
+  pen.box(PAD, boxTop, INNER, 54, 12, pen.ink.tile);
+  pen.text(st(locale, 'inviteDaily'), PAD + 14, boxTop + 23, { size: 14, weight: 800 });
+  pen.text(st(locale, 'free'), PAD + 14, boxTop + 41, { size: 11.5, color: pen.ink.muted });
+}
+
 /** capital starts a can-do phrase with a capital letter for use as a list item. */
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -635,7 +670,7 @@ export async function drawCard(card: ShareCard, format: CardFormat, style: CardS
   const scale = size.w / GRID;
   ctx.scale(scale, scale);
   const route = style === CardStyle.Route;
-  const palette = (route ? ROUTE : PROOF)[card.kind];
+  const palette = (route || card.kind === ShareKind.Invite ? ROUTE : PROOF)[card.kind];
   const height = size.h / scale;
   ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, GRID, height);
@@ -645,6 +680,7 @@ export async function drawCard(card: ShareCard, format: CardFormat, style: CardS
   if (card.kind === ShareKind.Unit) (route ? routeUnit : proofUnit)(pen, card, story, locale, nick);
   if (card.kind === ShareKind.Level) (route ? routeLevel : proofLevel)(pen, card, story, locale, nick);
   if (card.kind === ShareKind.Streak) (route ? routeStreak : proofStreak)(pen, card, story, locale, nick);
-  footer(pen, locale, ctaOf(card, locale), route);
+  if (card.kind === ShareKind.Invite) routeInvite(pen, card, story, locale, nick);
+  footer(pen, locale, ctaOf(card, locale), route || card.kind === ShareKind.Invite);
   return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
 }

@@ -3,7 +3,8 @@ import { sentencePinyin, sentenceText } from '../content/sentence';
 import { ExerciseKind, type Gloss, type HskLevel, type Locale, type Sentence, type Unit } from '../content/types';
 import { SHARE_URL } from '../share.shared';
 import { LEVEL_UNITS, levelUnits, unitStudyMs, unitWords } from '../state/achievements';
-import type { Progress } from '../state/progress';
+import { unitPassed } from '../state/course';
+import { INVITE_CODE, type Progress } from '../state/progress';
 import { LEVEL_GOALS, UNIT_GOALS } from './goals';
 
 /** ShareKind names each moment a learner can share; it is also the path of its link (/s/<kind>/). */
@@ -68,7 +69,14 @@ export type ShareCard =
       /** minutes is the lesson time the whole road to this level took, or 0 when part of it was skipped. */
       minutes: number;
     }
-  | { kind: typeof ShareKind.Streak; days: number; stats: readonly CardStat[]; goal: Gloss | null; units: number };
+  | { kind: typeof ShareKind.Streak; days: number; stats: readonly CardStat[]; goal: Gloss | null; units: number }
+  | {
+      kind: typeof ShareKind.Invite;
+      /** done is up to three HSK units finished just before the current one, drawn as the stops behind the learner. */
+      done: readonly Unit[];
+      /** current is the HSK unit the learner is on, or null once the whole course is finished. */
+      current: Unit | null;
+    };
 
 /**
  * ZH holds the fixed Chinese a card prints, split into syllabus words so
@@ -185,6 +193,15 @@ export function streakCard(days: number, p: Progress): ShareCard {
   };
 }
 
+/** inviteCard builds the card for inviting friends: where the learner is on the HSK line and the stops just behind. */
+export function inviteCard(p: Progress): ShareCard {
+  const index = COURSE.findIndex((u) => !unitPassed(p, u));
+  const current = index < 0 ? null : COURSE[index];
+  const behind = index < 0 ? COURSE : COURSE.slice(0, index);
+  const done = behind.filter((u) => u.level === (current?.level ?? u.level)).slice(-3);
+  return { kind: ShareKind.Invite, done, current };
+}
+
 /** cardLevel is the HSK level whose words a card may use: its unit's or level's, or HSK 1 for a streak. */
 export function cardLevel(card: ShareCard): HskLevel {
   if (card.kind === ShareKind.Unit) return card.unit.level;
@@ -197,8 +214,9 @@ export function cardLevel(card: ShareCard): HskLevel {
  * path, so the free site analytics show which moments bring people in, and its
  * own preview picture. The name rides along only when the learner added it.
  */
-export function shareLink(card: ShareCard | null, name: string): string {
+export function shareLink(card: ShareCard | null, name: string, ref: string | null = null): string {
   const query = new URLSearchParams();
+  if (ref && INVITE_CODE.test(ref)) query.set('r', ref);
   if (card?.kind === ShareKind.Unit) query.set('u', card.unit.id);
   if (card?.kind === ShareKind.Level) query.set('l', String(card.level));
   if (card?.kind === ShareKind.Streak) query.set('d', String(card.days));
@@ -216,11 +234,15 @@ export const MAX_NAME = 24;
  * was shared and, if given, who shared it. Unknown or tampered values fall
  * back to a plain invitation rather than an error.
  */
-export type Invite =
+export type Invite = (
   | { kind: typeof ShareKind.Unit; unit: Unit; name: string }
   | { kind: typeof ShareKind.Level; level: HskLevel; name: string }
   | { kind: typeof ShareKind.Streak; days: number; name: string }
-  | { kind: typeof ShareKind.Invite; name: string };
+  | { kind: typeof ShareKind.Invite; name: string }
+) & {
+  /** ref is the inviter's code when a signed-in learner shared the link, so the friend can be counted once they learn. */
+  ref: string | null;
+};
 
 /** parseInvite reads an invite from a landing URL's query (?s=unit&u=hsk1-u6&n=Rina), or null when there is none. */
 export function parseInvite(search: string): Invite | null {
@@ -231,8 +253,10 @@ export function parseInvite(search: string): Invite | null {
   const unit = COURSE.find((u) => u.id === q.get('u'));
   const level = Number(q.get('l'));
   const days = Number(q.get('d'));
-  if (kind === ShareKind.Unit && unit) return { kind, unit, name };
-  if (kind === ShareKind.Level && levelUnits(level).length > 0) return { kind, level: level as HskLevel, name };
-  if (kind === ShareKind.Streak && Number.isInteger(days) && days > 0 && days < 10_000) return { kind, days, name };
-  return { kind: ShareKind.Invite, name };
+  const r = q.get('r') ?? '';
+  const ref = INVITE_CODE.test(r) ? r : null;
+  if (kind === ShareKind.Unit && unit) return { kind, unit, name, ref };
+  if (kind === ShareKind.Level && levelUnits(level).length > 0) return { kind, level: level as HskLevel, name, ref };
+  if (kind === ShareKind.Streak && Number.isInteger(days) && days > 0 && days < 10_000) return { kind, days, name, ref };
+  return { kind: ShareKind.Invite, name, ref };
 }

@@ -88,7 +88,12 @@ function Main() {
   // or, when a friend's link brought them, with the landing page in their browser's language.
   const fresh = !saved.placed && saved.goals.length === 0;
   const landing = fresh ? invite : null;
-  const [progress, setProgress] = useState<Progress>(landing ? { ...saved, locale: browserLocale() } : saved);
+  // The inviter's code from the link is kept, so the friend is counted once they have learned something.
+  const [progress, setProgress] = useState<Progress>(
+    landing
+      ? { ...saved, locale: browserLocale(), referral: landing.ref ? { code: landing.ref, hidden: false } : saved.referral }
+      : saved,
+  );
   const [route, setRoute] = useState<Route>(
     landing ? { screen: 'landing', invite: landing } : fresh ? { screen: 'firstRun' } : { screen: 'home', tab: Tab.Learn },
   );
@@ -395,6 +400,9 @@ function Main() {
               }}
               onGoals={(goals) => apply({ type: 'goalsChosen', goals, line: progress.line })}
               onBack={() => setRoute({ screen: 'home', tab: Tab.Learn })}
+              onShared={() => apply({ type: 'shared' })}
+              onFriends={(count) => apply({ type: 'friendsCounted', count, now: new Date() })}
+              onHideProgress={(hidden) => apply({ type: 'referralHidden', hidden })}
             />
           )}
         </View>
