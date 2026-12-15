@@ -1,6 +1,7 @@
 import { useReducer, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
+import { CountUp } from '../components/CountUp';
 import { Text } from '../components/Text';
 import { Button, ButtonTone } from '../components/ui';
 import type { Locale } from '../content/types';
@@ -338,7 +339,7 @@ function Report(props: {
           {scores.map((s, i) => (
             <View key={s.section.kind} style={styles.scoreCard}>
               <Text style={styles.scoreName}>{sectionName(s.section.kind, paper.level).zh}</Text>
-              <Text style={styles.scoreValue}>{points[i]}</Text>
+              <CountUp to={points[i]} delay={i * 120} style={styles.scoreValue} />
               <Text style={styles.scoreSub}>
                 {s.correct}/{s.total} {et(locale, 'correctCount')}
               </Text>
@@ -346,7 +347,7 @@ function Report(props: {
           ))}
           <View style={[styles.scoreCard, styles.totalCard]}>
             <Text style={[styles.scoreName, { color: '#fff' }]}>总分</Text>
-            <Text style={[styles.scoreValue, { color: '#fff' }]}>{points.reduce((a, b) => a + b, 0)}</Text>
+            <CountUp to={points.reduce((a, b) => a + b, 0)} delay={scores.length * 120} style={[styles.scoreValue, { color: '#fff' }]} />
             <Text style={[styles.scoreSub, { color: '#fff' }]}>/ {scores.length * 100}</Text>
           </View>
         </View>

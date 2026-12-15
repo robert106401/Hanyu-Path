@@ -1,5 +1,5 @@
 import { noteSpeakerTap, reportSilentSpeech } from './audioHelp';
-import { markAllStopped, markPlaying, markStopped, playbackKey } from './playback';
+import { beatSyllables, markAllStopped, markPlaying, markStopped, playbackKey, SYLLABLE_MS } from './playback';
 
 /** Speaking rates; slow is far below normal because some voices compress the range. */
 const RATE = { normal: 0.9, slow: 0.4 } as const;
@@ -134,6 +134,7 @@ export function speakChinese(text: string, slow = false): void {
     if (index >= queue.length) return finish();
     const utterance = utteranceFor(queue[index], slow ? RATE.slow : RATE.normal);
     if (index === 0) watchStart(utterance, id);
+    utterance.addEventListener('start', () => beatSyllables(key, queue[index], slow ? SYLLABLE_MS.slow : SYLLABLE_MS.normal));
     utterance.onend = () => setTimeout(() => speakFrom(index + 1), slow ? SLOW_GAP_MS : 0);
     utterance.onerror = finish;
     synth.speak(utterance);

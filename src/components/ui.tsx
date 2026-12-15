@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
-import Animated from 'react-native-reanimated';
+import Animated, { type CSSAnimationProperties } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { speakChinese } from '../audio';
-import { playbackKey, useIsPlaying } from '../playback';
+import { playbackKey, useBeat, useIsPlaying } from '../playback';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import type { Locale, Sentence } from '../content/types';
 import { useThemeStyle } from '../appearance/store';
@@ -122,6 +122,15 @@ const SNAIL = 'M3 18h13a4 4 0 0 0 4-4V8.5a1.2 1.2 0 0 1 2.4 0M7.5 18a5 5 0 1 1 8
 /** WAVE_PULSE fades a sound wave in and out; the far wave runs a beat later, so sound seems to travel out. */
 const WAVE_PULSE = { '0%': { opacity: 0.15 }, '50%': { opacity: 1 }, '100%': { opacity: 0.15 } };
 
+/** WAVE_BEAT lights a sound wave on one syllable and lets it settle back, once per syllable read. */
+const WAVE_BEAT = { from: { opacity: 1 }, to: { opacity: 0.3 } };
+
+/** waveMotion is how one wave moves: a single beat per syllable once the voice reports its pace, else a steady loop. */
+const waveMotion = (beat: number, delay: number): CSSAnimationProperties =>
+  beat > 0
+    ? { animationName: WAVE_BEAT, animationDuration: '420ms', animationDelay: `${delay * 0.35}ms`, animationTimingFunction: 'ease-out', animationFillMode: 'both' }
+    : { animationName: WAVE_PULSE, animationDuration: '900ms', animationDelay: `${delay}ms`, animationIterationCount: 'infinite' };
+
 /** HALO_PULSE grows a soft ring out of the button while it plays. */
 const HALO_PULSE = { from: { opacity: 0.55, transform: [{ scale: 1 }] }, to: { opacity: 0, transform: [{ scale: 1.45 }] } };
 
@@ -153,6 +162,7 @@ export function SpeakButton(props: { text: string; size?: number; slow?: boolean
   const size = props.size ?? 44;
   const slow = props.slow ?? false;
   const playing = useIsPlaying(playbackKey(props.text, slow));
+  const beat = useBeat(playbackKey(props.text, slow));
   // The refined look draws an outlined button with a blue glyph; playing fills it in like the playful one.
   const refined = useThemeStyle() === ThemeStyle.Refined;
   const filled = playing || !refined;
@@ -191,10 +201,11 @@ export function SpeakButton(props: { text: string; size?: number; slow?: boolean
           ) : (
             <View style={{ width: icon, height: icon }}>
               <Glyph size={icon} d={SPEAKER} color={glyph} fill />
-              <Animated.View style={[StyleSheet.absoluteFill, playing && { animationName: WAVE_PULSE, animationDuration: '900ms', animationDelay: '0ms', animationIterationCount: 'infinite' }]}>
+              {/* Keyed by the syllable count, so each syllable restarts the waves' beat: they follow the reading. */}
+              <Animated.View key={`near-${beat}`} style={[StyleSheet.absoluteFill, playing && waveMotion(beat, 0)]}>
                 <Glyph size={icon} d={WAVE_NEAR} color={glyph} />
               </Animated.View>
-              <Animated.View style={[StyleSheet.absoluteFill, playing && { animationName: WAVE_PULSE, animationDuration: '900ms', animationDelay: '250ms', animationIterationCount: 'infinite' }]}>
+              <Animated.View key={`far-${beat}`} style={[StyleSheet.absoluteFill, playing && waveMotion(beat, 250)]}>
                 <Glyph size={icon} d={WAVE_FAR} color={glyph} />
               </Animated.View>
             </View>

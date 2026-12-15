@@ -1,7 +1,7 @@
 import { setAudioModeAsync } from 'expo-audio';
 import * as Speech from 'expo-speech';
 import { noteSpeakerTap } from './audioHelp';
-import { markAllStopped, markPlaying, markStopped, playbackKey } from './playback';
+import { beatSyllables, markAllStopped, markPlaying, markStopped, playbackKey, SYLLABLE_MS } from './playback';
 
 // Read aloud even with the iPhone's silent switch on, as a language app's audio is the lesson itself.
 void setAudioModeAsync({ playsInSilentMode: true }).catch(() => undefined);
@@ -23,7 +23,14 @@ export function speakChinese(text: string, slow = false): void {
   const done = () => {
     if (id === playback) markStopped(key);
   };
-  Speech.speak(text, { language: 'zh-CN', rate: slow ? 0.5 : 0.85, onDone: done, onStopped: done, onError: done });
+  Speech.speak(text, {
+    language: 'zh-CN',
+    rate: slow ? 0.5 : 0.85,
+    onStart: () => beatSyllables(key, text, slow ? SYLLABLE_MS.slow : SYLLABLE_MS.normal),
+    onDone: done,
+    onStopped: done,
+    onError: done,
+  });
 }
 
 /** Read is how one exam line is voiced: speaking rate and voice pitch (1 is normal). */
