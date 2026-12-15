@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { Easing, FadeIn, FadeInDown, SlideInDown, ZoomIn } from 'react-native-reanimated';
+import { Easing, FadeIn, FadeInDown, FadeInRight, SlideInDown, ZoomIn } from 'react-native-reanimated';
 
 /**
  * motion.ts holds the app's few entrance motions, so every screen moves the same calm way.
@@ -21,6 +21,9 @@ export const popIn = (delay = 0) => ZoomIn.delay(delay).duration(240).easing(EAS
 
 /** fadeIn shows a hint or label after delay ms. */
 export const fadeIn = (delay = 0) => FadeIn.delay(delay).duration(200);
+
+/** turnIn brings in the next page of a paper when the recording moves on: a short slide from the right, so the turn is noticed. */
+export const turnIn = FadeInRight.duration(260).easing(EASE_OUT);
 
 /** riseIn fades a row in while it rises a little, for lists that arrive in turn. */
 export const riseIn = (delay = 0) => FadeInDown.delay(delay).duration(240).easing(EASE_OUT);
