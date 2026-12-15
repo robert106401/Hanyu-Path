@@ -1009,86 +1009,86 @@ gushi-story.webp,故事,gùshi,story,3,hsk3-u21,core,svg,src/components/scenes/h
 jiang-tell.webp,讲,jiǎng,to tell; to explain,3,hsk3-u21,core,svg,src/components/scenes/hsk3-u21.tsx:166,Backdrop Place LiArt
 liwu-gift.webp,礼物,lǐwù,gift; present,3,hsk3-u21,core,svg,src/components/scenes/hsk3-u21.tsx:177,Backdrop Gift Sparkle
 wei.webp,为,wèi,for (someone),3,hsk3-u21,core,svg,src/components/scenes/hsk3-u21.tsx:185,Backdrop Place RinaArt Gift WangArt
-hanjia-winter.webp,寒假,hánjià,winter vacation,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:99,Backdrop Snowflake Person
-riji-diary.webp,日记,rìjì,diary,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:119,Backdrop Moon Sparkle Sheet Pencil
-jixu-continue.webp,继续,jìxù,to continue,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:130,Backdrop Person Arrow
-chongxin-again.webp,重新,chóngxīn,again; anew; from the start,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:140,Backdrop Sheet Label Cross Tick
-zaici-once.webp,再次,zàicì,once again; a second time,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:160,Backdrop Person Label Sparkle
-jihua-plan.webp,计划,jìhuà,plan; to plan,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:171,Backdrop Tick
-jiangyao-going.webp,将要,jiāngyào,to be going to; will soon,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:186,Backdrop Label Arrow Sparkle
-jiang-will.webp,将,jiāng,will; shall (formal),4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:198,Backdrop Person Arrow Star
-gaibian-change.webp,改变,gǎibiàn,to change,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:209,Backdrop Arrow Star Sparkle
-yangcheng-form.webp,养成,yǎngchéng,to form (a habit),4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:219,DayStrip Tick Label Star
-xinxin-confidence.webp,信心,xìnxīn,confidence; faith,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:229,Backdrop Person Star Sparkle
-shouxian-first.webp,首先,shǒuxiān,first (of all),4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:243,Backdrop ListCard
-qici-next.webp,其次,qícì,next; secondly,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:249,Backdrop ListCard
-jilei-build.webp,积累,jīlěi,to build up; to accumulate,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:255,Backdrop Arrow
-jichu-foundation.webp,基础,jīchǔ,foundation; basis,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:279,Backdrop
-jiben-basic.webp,基本,jīběn,basic,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:290,Backdrop Block
-jibenshang-basically.webp,基本上,jīběnshàng,basically; mostly,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:300,Backdrop Label Tick
-lizi-example.webp,例子,lìzi,example,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:309,Backdrop Board Label Arrow
-juli-give.webp,举例,jǔlì,to give an example,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:320,Backdrop Board Person
-liru-example.webp,例如,lìrú,for example; such as,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:330,Backdrop
-zhishi-knowledge.webp,知识,zhīshi,knowledge,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:343,Backdrop Bulb
-zuofa-way.webp,做法,zuòfǎ,way of doing; method; recipe,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:352,Backdrop Label
-putonghua-mandarin.webp,普通话,pǔtōnghuà,Mandarin (standard Chinese),4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:379,Backdrop Person Bubble
-liuli-fluent.webp,流利,liúlì,fluent,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:393,Backdrop Person Arrow
-zixin-self.webp,自信,zìxìn,self-confident; confidence,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:409,Backdrop Person Sparkle
-jiayou-come.webp,加油,jiāyóu,come on!; keep going!,4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:419,Backdrop Person
-kecheng-course.webp,课程,kèchéng,course; curriculum,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:67,Backdrop
-kouyu-spoken.webp,口语,kǒuyǔ,spoken language; speaking,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:90,Backdrop Person Bubble
-tingli-listening.webp,听力,tīnglì,listening (skill),4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:104,Backdrop Ear
-yuedu-read.webp,阅读,yuèdú,to read; reading,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:119,Backdrop OpenBook
-yufa-grammar.webp,语法,yǔfǎ,grammar,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:129,Backdrop Label
-yuxi-prepare.webp,预习,yùxí,to prepare a lesson before class,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:148,Backdrop Person Book Label Arrow
-zixi-study.webp,自习,zìxí,to study by yourself (self-study time),4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:159,Backdrop Person OpenBook
-zixue-teach.webp,自学,zìxué,to teach yourself,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:181,Backdrop Person Monitor Label Bulb
-gongke-schoolwork.webp,功课,gōngkè,schoolwork; homework,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:191,Backdrop Sheet Pencil
-ciyu-words.webp,词语,cíyǔ,words and expressions,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:200,Backdrop Label
-zuowen-composition.webp,作文,zuòwén,composition; essay,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:215,Backdrop Label Pencil
-ketang-classroom.webp,课堂,kètáng,classroom; class,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:239,Backdrop Board Desk
-jiaoxue-teaching.webp,教学,jiàoxué,teaching,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:251,Backdrop Board Person
-jiaoshi-teacher.webp,教师,jiàoshī,teacher,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:260,Backdrop Person Book Sparkle
-shisheng-teachers.webp,师生,shīshēng,teachers and students,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:268,Backdrop Person
-dianming-take.webp,点名,diǎnmíng,to take attendance; to call the roll,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:276,Backdrop Person
-xiaozu-small.webp,小组,xiǎozǔ,small group,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:289,Backdrop Person
-jiaoshou-professor.webp,教授,jiàoshòu,professor,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:299,Backdrop Person Cap Book
-xueyuan-college.webp,学院,xuéyuàn,college; school (of a university),4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:307,Backdrop
-yuanzhang-dean.webp,院长,yuànzhǎng,dean; head of a college,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:318,Backdrop Person
-zhuanye-major.webp,专业,zhuānyè,major; professional,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:327,Backdrop Book Star
-taolun-discuss.webp,讨论,tǎolùn,to discuss,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:342,Backdrop Person Bubble
-fenwei-divide.webp,分为,fēnwéi,to divide into,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:359,Backdrop
-benke-undergraduate.webp,本科,běnkē,undergraduate (course),4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:379,Degree
-shuoshi-master.webp,硕士,shuòshì,master's degree,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:380,Degree
-boshi-doctorate.webp,博士,bóshì,doctorate; PhD,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:381,Degree
-yanjiusheng-graduate.webp,研究生,yánjiūshēng,graduate student,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:382,Backdrop Person Book
-xuefei-tuition.webp,学费,xuéfèi,tuition fees,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:398,Backdrop School Banknote Arrow
-jiangxuejin-scholarship.webp,奖学金,jiǎngxuéjīn,scholarship,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:406,Backdrop Star Banknote Sparkle
-ruxue-start.webp,入学,rùxué,to start school; to enrol,4,hsk4-u2,core,svg,src/components/scenes/hsk4-u2.tsx:416,Backdrop Person Arrow
-qizhong-midterm.webp,期中,qīzhōng,midterm,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:49,TermBar
-qimo-end.webp,期末,qīmò,end of term,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:50,TermBar
-bishi-written.webp,笔试,bǐshì,written exam,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:51,Backdrop Tick Pencil
-jinzhang-nervous.webp,紧张,jǐnzhāng,nervous; tense,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:65,Backdrop Person Drop
-fangsong-relax.webp,放松,fàngsōng,to relax,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:81,Backdrop Person Label
-bei-carry.webp,背,bēi,to carry on the back,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:97,Backdrop Person Arrow
-shiti-exam.webp,试题,shìtí,exam question,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:107,Backdrop Sheet Label
-da-answer.webp,答,dá,to answer,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:121,Backdrop Person Bubble
-da-an-answer.webp,答案,dá'àn,answer (to a question),4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:130,Backdrop Sheet Label Arrow Tick
-lian-even.webp,连,lián,even (连……都/也),4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:141,Backdrop Person Star Label Sheet
-qingsong-relaxed.webp,轻松,qīngsōng,relaxed; easy,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:152,Backdrop
-zhengque-correct.webp,正确,zhèngquè,correct; right,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:171,BigMark
-cuowu-mistake.webp,错误,cuòwù,mistake; wrong,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:172,BigMark
-panduan-judge.webp,判断,pànduàn,to judge; to decide,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:173,Backdrop Tick Cross
-zhunque-accurate.webp,准确,zhǔnquè,accurate; exact,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:185,Backdrop
-biaozhun-standard.webp,标准,biāozhǔn,standard,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:202,Backdrop Tick
-fenshu-score.webp,分数,fēnshù,score; mark,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:214,Backdrop Sheet Label
-hege-up.webp,合格,hégé,up to standard; passing,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:223,Backdrop Sheet Label
-jieguo-result.webp,结果,jiéguǒ,result,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:234,Backdrop Star
-tongguo-pass.webp,通过,tōngguò,to pass; to get through,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:244,Backdrop Person Arrow Sparkle
-shiwang-disappointed.webp,失望,shīwàng,disappointed,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:260,Backdrop Person Arrow
-gaokao-national.webp,高考,gāokǎo,national university entrance exam,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:274,Backdrop Clock
-kaosheng-exam.webp,考生,kǎoshēng,exam candidate,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:299,Backdrop Person Pencil
-baokao-apply.webp,报考,bàokǎo,to apply to sit an exam (for a school),4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:310,Backdrop Sheet Pencil School Arrow
+hanjia-winter.webp,寒假,hánjià,winter vacation,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:99,Backdrop Snowflake Person
+riji-diary.webp,日记,rìjì,diary,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:119,Backdrop Moon Sparkle Sheet Pencil
+jixu-continue.webp,继续,jìxù,to continue,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:130,Backdrop Person Arrow
+chongxin-again.webp,重新,chóngxīn,again; anew; from the start,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:140,Backdrop Sheet Label Cross Tick
+zaici-once.webp,再次,zàicì,once again; a second time,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:160,Backdrop Person Label Sparkle
+jihua-plan.webp,计划,jìhuà,plan; to plan,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:171,Backdrop Tick
+jiangyao-going.webp,将要,jiāngyào,to be going to; will soon,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:186,Backdrop Label Arrow Sparkle
+jiang-will.webp,将,jiāng,will; shall (formal),4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:198,Backdrop Person Arrow Star
+gaibian-change.webp,改变,gǎibiàn,to change,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:209,Backdrop Arrow Star Sparkle
+yangcheng-form.webp,养成,yǎngchéng,to form (a habit),4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:219,DayStrip Tick Label Star
+xinxin-confidence.webp,信心,xìnxīn,confidence; faith,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:229,Backdrop Person Star Sparkle
+shouxian-first.webp,首先,shǒuxiān,first (of all),4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:243,Backdrop ListCard
+qici-next.webp,其次,qícì,next; secondly,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:249,Backdrop ListCard
+jilei-build.webp,积累,jīlěi,to build up; to accumulate,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:255,Backdrop Arrow
+jichu-foundation.webp,基础,jīchǔ,foundation; basis,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:279,Backdrop
+jiben-basic.webp,基本,jīběn,basic,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:290,Backdrop Block
+jibenshang-basically.webp,基本上,jīběnshàng,basically; mostly,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:300,Backdrop Label Tick
+lizi-example.webp,例子,lìzi,example,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:309,Backdrop Board Label Arrow
+juli-give.webp,举例,jǔlì,to give an example,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:320,Backdrop Board Person
+liru-example.webp,例如,lìrú,for example; such as,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:330,Backdrop
+zhishi-knowledge.webp,知识,zhīshi,knowledge,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:343,Backdrop Bulb
+zuofa-way.webp,做法,zuòfǎ,way of doing; method; recipe,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:352,Backdrop Label
+putonghua-mandarin.webp,普通话,pǔtōnghuà,Mandarin (standard Chinese),4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:379,Backdrop Person Bubble
+liuli-fluent.webp,流利,liúlì,fluent,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:393,Backdrop Person Arrow
+zixin-self.webp,自信,zìxìn,self-confident; confidence,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:409,Backdrop Person Sparkle
+jiayou-come.webp,加油,jiāyóu,come on!; keep going!,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:419,Backdrop Person
+kecheng-course.webp,课程,kèchéng,course; curriculum,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:67,Backdrop
+kouyu-spoken.webp,口语,kǒuyǔ,spoken language; speaking,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:90,Backdrop Person Bubble
+tingli-listening.webp,听力,tīnglì,listening (skill),4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:104,Backdrop Ear
+yuedu-read.webp,阅读,yuèdú,to read; reading,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:119,Backdrop OpenBook
+yufa-grammar.webp,语法,yǔfǎ,grammar,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:129,Backdrop Label
+yuxi-prepare.webp,预习,yùxí,to prepare a lesson before class,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:148,Backdrop Person Book Label Arrow
+zixi-study.webp,自习,zìxí,to study by yourself (self-study time),4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:159,Backdrop Person OpenBook
+zixue-teach.webp,自学,zìxué,to teach yourself,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:181,Backdrop Person Monitor Label Bulb
+gongke-schoolwork.webp,功课,gōngkè,schoolwork; homework,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:191,Backdrop Sheet Pencil
+ciyu-words.webp,词语,cíyǔ,words and expressions,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:200,Backdrop Label
+zuowen-composition.webp,作文,zuòwén,composition; essay,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:215,Backdrop Label Pencil
+ketang-classroom.webp,课堂,kètáng,classroom; class,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:239,Backdrop Board Desk
+jiaoxue-teaching.webp,教学,jiàoxué,teaching,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:251,Backdrop Board Person
+jiaoshi-teacher.webp,教师,jiàoshī,teacher,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:260,Backdrop Person Book Sparkle
+shisheng-teachers.webp,师生,shīshēng,teachers and students,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:268,Backdrop Person
+dianming-take.webp,点名,diǎnmíng,to take attendance; to call the roll,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:276,Backdrop Person
+xiaozu-small.webp,小组,xiǎozǔ,small group,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:289,Backdrop Person
+jiaoshou-professor.webp,教授,jiàoshòu,professor,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:299,Backdrop Person Cap Book
+xueyuan-college.webp,学院,xuéyuàn,college; school (of a university),4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:307,Backdrop
+yuanzhang-dean.webp,院长,yuànzhǎng,dean; head of a college,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:318,Backdrop Person
+zhuanye-major.webp,专业,zhuānyè,major; professional,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:327,Backdrop Book Star
+taolun-discuss.webp,讨论,tǎolùn,to discuss,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:342,Backdrop Person Bubble
+fenwei-divide.webp,分为,fēnwéi,to divide into,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:359,Backdrop
+benke-undergraduate.webp,本科,běnkē,undergraduate (course),4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:379,Degree
+shuoshi-master.webp,硕士,shuòshì,master's degree,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:380,Degree
+boshi-doctorate.webp,博士,bóshì,doctorate; PhD,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:381,Degree
+yanjiusheng-graduate.webp,研究生,yánjiūshēng,graduate student,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:382,Backdrop Person Book
+xuefei-tuition.webp,学费,xuéfèi,tuition fees,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:398,Backdrop School Banknote Arrow
+jiangxuejin-scholarship.webp,奖学金,jiǎngxuéjīn,scholarship,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:406,Backdrop Star Banknote Sparkle
+ruxue-start.webp,入学,rùxué,to start school; to enrol,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:416,Backdrop Person Arrow
+qizhong-midterm.webp,期中,qīzhōng,midterm,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:49,TermBar
+qimo-end.webp,期末,qīmò,end of term,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:50,TermBar
+bishi-written.webp,笔试,bǐshì,written exam,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:51,Backdrop Tick Pencil
+jinzhang-nervous.webp,紧张,jǐnzhāng,nervous; tense,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:65,Backdrop Person Drop
+fangsong-relax.webp,放松,fàngsōng,to relax,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:81,Backdrop Person Label
+bei-carry.webp,背,bēi,to carry on the back,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:97,Backdrop Person Arrow
+shiti-exam.webp,试题,shìtí,exam question,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:107,Backdrop Sheet Label
+da-answer.webp,答,dá,to answer,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:121,Backdrop Person Bubble
+da-an-answer.webp,答案,dá'àn,answer (to a question),4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:130,Backdrop Sheet Label Arrow Tick
+lian-even.webp,连,lián,even (连……都/也),4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:141,Backdrop Person Star Label Sheet
+qingsong-relaxed.webp,轻松,qīngsōng,relaxed; easy,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:152,Backdrop
+zhengque-correct.webp,正确,zhèngquè,correct; right,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:171,BigMark
+cuowu-mistake.webp,错误,cuòwù,mistake; wrong,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:172,BigMark
+panduan-judge.webp,判断,pànduàn,to judge; to decide,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:173,Backdrop Tick Cross
+zhunque-accurate.webp,准确,zhǔnquè,accurate; exact,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:185,Backdrop
+biaozhun-standard.webp,标准,biāozhǔn,standard,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:202,Backdrop Tick
+fenshu-score.webp,分数,fēnshù,score; mark,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:214,Backdrop Sheet Label
+hege-up.webp,合格,hégé,up to standard; passing,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:223,Backdrop Sheet Label
+jieguo-result.webp,结果,jiéguǒ,result,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:234,Backdrop Star
+tongguo-pass.webp,通过,tōngguò,to pass; to get through,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:244,Backdrop Person Arrow Sparkle
+shiwang-disappointed.webp,失望,shīwàng,disappointed,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:260,Backdrop Person Arrow
+gaokao-national.webp,高考,gāokǎo,national university entrance exam,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:274,Backdrop Clock
+kaosheng-exam.webp,考生,kǎoshēng,exam candidate,4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:299,Backdrop Person Pencil
+baokao-apply.webp,报考,bàokǎo,to apply to sit an exam (for a school),4,hsk4-u3,core,image,src/components/scenes/hsk4-u3.tsx:310,Backdrop Sheet Pencil School Arrow
 shipin-video.webp,视频,shìpín,video,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:151,Backdrop Phone Sparkle
 xinhao-signal.webp,信号,xìnhào,signal,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:162,Backdrop Phone Bars
 tong-get.webp,通,tōng,to get through (on the phone),4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:177,Backdrop Phone Tick
