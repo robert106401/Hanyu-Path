@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { Sheet } from '../components/Sheet';
 import { Text } from '../components/Text';
+import { isUmbrella } from '../content/grammarTags';
 import type { Locale } from '../content/types';
 import { COLORS, UI } from '../theme';
 import { cardPoints, grammarPoint } from './book';
@@ -12,12 +13,16 @@ import { gt } from './strings';
 /**
  * GrammarBookLink is the "In your grammar book" line at the foot of a lesson's grammar card. It opens the
  * point's grammar book page in a sheet over the lesson, so the learner sees the general rule and comes straight back.
- * Cards whose title names no syllabus point show nothing.
+ * A card citing several points shows them all, the narrow ones first and broad ones such as "end words" after, so the
+ * point the card is really about leads. Cards whose title names no syllabus point show nothing.
  */
 export function GrammarBookLink(props: { cardTitle: string; locale: Locale }) {
   const [open, setOpen] = useState(false);
-  const point = grammarPoint(cardPoints(props.cardTitle)[0] ?? 0);
-  if (!point) return null;
+  const points = cardPoints(props.cardTitle)
+    .sort((a, b) => Number(isUmbrella(a)) - Number(isUmbrella(b)))
+    .flatMap((id) => grammarPoint(id) ?? []);
+  const [first, ...rest] = points;
+  if (!first) return null;
   return (
     <>
       <Pressable
@@ -35,8 +40,13 @@ export function GrammarBookLink(props: { cardTitle: string; locale: Locale }) {
         </Svg>
       </Pressable>
       {open && (
-        <Sheet locale={props.locale} title={point.title[props.locale]} onClose={() => setOpen(false)}>
-          <GrammarPointBody point={point} locale={props.locale} untitled />
+        <Sheet locale={props.locale} title={first.title[props.locale]} onClose={() => setOpen(false)}>
+          <GrammarPointBody point={first} locale={props.locale} untitled />
+          {rest.map((p) => (
+            <View key={p.id} style={styles.next}>
+              <GrammarPointBody point={p} locale={props.locale} />
+            </View>
+          ))}
         </Sheet>
       )}
     </>
@@ -46,5 +56,6 @@ export function GrammarBookLink(props: { cardTitle: string; locale: Locale }) {
 const styles = StyleSheet.create({
   link: { flexDirection: 'row', alignItems: 'center', gap: 8, borderTopWidth: 1, borderTopColor: UI.line, paddingHorizontal: 18, paddingVertical: 12 },
   pressed: { backgroundColor: UI.goodSoft },
+  next: { borderTopWidth: 1, borderTopColor: UI.line, marginTop: 24, paddingTop: 24 },
   label: { flex: 1, fontSize: 15, fontWeight: '800', color: COLORS.jadeEdge },
 });

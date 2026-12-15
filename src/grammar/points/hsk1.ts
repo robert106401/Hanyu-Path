@@ -74,7 +74,7 @@ export const HSK1_POINTS: readonly PointText[] = [
     '再 before a verb means doing something again, or one more time, in the future.',
     '再 sebelum kata kerja berarti melakukan sesuatu lagi atau sekali lagi di masa depan.',
   ]),
-  p(19, ['Also: 也 and 还', 'Juga: 也 dan 还'], 'A + verb …，B + 也 + verb … · … 还 + verb …', [
+  p(19, ['Also: 也 and 还', 'Juga: 也 dan 还'], 'A + verb，B + 也 + verb · …，还 + verb', [
     '也 says another person or thing is the same, and 还 adds one more action or fact; both go before the verb.',
     '也 menyatakan orang atau hal lain juga sama, dan 还 menambah satu tindakan atau fakta lagi; keduanya sebelum kata kerja.',
   ], m('我是学生，也我弟弟是学生。', '我是学生，我弟弟也是学生。', '也 must go after the subject, before the verb.', '也 harus setelah subjek, sebelum kata kerja.')),

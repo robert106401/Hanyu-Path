@@ -11,6 +11,7 @@ const STRINGS = {
   noMatch: { en: 'No grammar point matches.', id: 'Tidak ada tata bahasa yang cocok.' },
   nothingHere: { en: 'Nothing here yet. Keep going on your path.', id: 'Belum ada. Lanjutkan jalurmu.' },
   unitTag: { en: 'Unit {n}', id: 'Unit {n}' },
+  unitsTag: { en: 'Units {n}', id: 'Unit {n}' },
   watchOut: { en: 'Watch out', id: 'Hati-hati' },
   learnedIn: { en: 'Learned in', id: 'Dipelajari di' },
   comesIn: { en: 'Comes in', id: 'Ada di' },

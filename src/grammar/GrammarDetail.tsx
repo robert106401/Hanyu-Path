@@ -4,10 +4,13 @@ import { Text } from '../components/Text';
 import { Button, SentenceView, useCardShape } from '../components/ui';
 import { unitNumber } from '../content/course';
 import { sentenceText } from '../content/sentence';
-import type { Locale } from '../content/types';
+import type { HskLevel, Locale, Unit } from '../content/types';
 import { COLORS, FONT, UI } from '../theme';
 import { missedCount, pointStatus, PointStatus, PRACTICE_SIZE, type GrammarPoint, type LearnerRecord } from './book';
 import { CATEGORY_NAMES, gt, localPattern } from './strings';
+
+/** CLAUSE_BREAK splits a pattern into its clauses at a comma, so "A，也 + B" shows A and 也 as separate blocks. */
+const CLAUSE_BREAK = /\s*，\s*/;
 
 /** HAS_HANZI tells a pattern block that carries Chinese (highlighted) from a slot name. */
 const HAS_HANZI = /[㐀-鿿]/;
@@ -18,6 +21,22 @@ const homeLabel = (point: GrammarPoint, locale: Locale): string | null => {
   if (!home) return null;
   const n = unitNumber(home.unit);
   return [`HSK ${home.unit.level}`, n ? gt(locale, 'unitTag', { n }) : null, home.unit.title[locale]].filter(Boolean).join(' · ');
+};
+
+/**
+ * taughtLabel names every unit that teaches a point, by level: "HSK 1 · Units 1, 8, 11", or
+ * "HSK 4 · Unit 33 / HSK 6 · Unit 34". A point taught in one unit gets homeLabel, with the unit's name.
+ */
+const taughtLabel = (point: GrammarPoint, locale: Locale): string | null => {
+  if (point.units.length < 2) return homeLabel(point, locale);
+  const byLevel = new Map<HskLevel, Unit[]>();
+  for (const u of point.units) byLevel.set(u.level, [...(byLevel.get(u.level) ?? []), u]);
+  return [...byLevel]
+    .map(([level, units]) => {
+      const names = units.map((u) => unitNumber(u) ?? u.title[locale]).join(', ');
+      return `HSK ${level} · ${gt(locale, units.length > 1 ? 'unitsTag' : 'unitTag', { n: names })}`;
+    })
+    .join(' / ');
 };
 
 /**
@@ -57,13 +76,13 @@ export function GrammarPointBody(props: { point: GrammarPoint; locale: Locale; r
   const { point, locale } = props;
   const status = props.record ? pointStatus(point, props.record) : PointStatus.Learned;
   const missed = props.record ? missedCount(point, props.record) : 0;
-  const home = homeLabel(point, locale);
+  const home = taughtLabel(point, locale);
   const card = useCardShape();
   const category = CATEGORY_NAMES[point.category];
   return (
     <View style={styles.pointBody}>
       <Text style={styles.kicker}>
-        HSK {point.level} · {point.id} · {category.gloss[locale]}
+        HSK {point.level} · {category.gloss[locale]}
       </Text>
       {!props.untitled && (
         <Text style={styles.title} accessibilityRole="header">
@@ -139,14 +158,20 @@ export function PatternBlocks(props: { pattern: string; locale: Locale; compact?
     <View style={styles.pattern}>
       {props.pattern.split(' · ').map((alt) => (
         <View key={alt} style={styles.patternRow}>
-          {alt.split(' + ').map((block, i) => (
-            <View key={`${i}-${block}`} style={styles.patternPiece}>
-              {i > 0 && <Text style={styles.plus}>+</Text>}
-              <View style={[styles.block, HAS_HANZI.test(block) && styles.blockHanzi, props.compact && styles.blockCompact]}>
-                <Text style={[styles.blockText, HAS_HANZI.test(block) && styles.blockTextHanzi]}>{localPattern(block, props.locale)}</Text>
-              </View>
-            </View>
-          ))}
+          {alt.split(CLAUSE_BREAK).flatMap((clause, c) =>
+            clause
+              .replace(/^\+\s*/, '')
+              .split(' + ')
+              .map((block, i) => (
+                <View key={`${c}-${i}-${block}`} style={styles.patternPiece}>
+                  {i > 0 && <Text style={styles.plus}>+</Text>}
+                  {i === 0 && c > 0 && <Text style={styles.comma}>，</Text>}
+                  <View style={[styles.block, HAS_HANZI.test(block) && styles.blockHanzi, props.compact && styles.blockCompact]}>
+                    <Text style={[styles.blockText, HAS_HANZI.test(block) && styles.blockTextHanzi]}>{localPattern(block, props.locale)}</Text>
+                  </View>
+                </View>
+              )),
+          )}
         </View>
       ))}
     </View>
@@ -164,6 +189,7 @@ const styles = StyleSheet.create({
   pattern: { gap: 8 },
   patternRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 8 },
   patternPiece: { flexDirection: 'row', alignItems: 'center' },
+  comma: { color: UI.muted, fontSize: 17, fontWeight: '800', marginRight: 2, fontFamily: FONT.hanzi },
   plus: { color: UI.muted, fontSize: 15, fontWeight: '700', marginHorizontal: 6 },
   block: { borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6 },
   blockCompact: { paddingHorizontal: 8, paddingVertical: 4 },

@@ -144,7 +144,7 @@ function lockLabel(point: GrammarPoint, locale: Locale): string {
   return home.unit.level === point.level ? unit : `HSK ${home.unit.level} · ${unit}`;
 }
 
-/** PointRow is one point in the list: number, title, its pattern on one line and the learner's status. */
+/** PointRow is one point in the list: title, its pattern on one line and the learner's status. */
 function PointRow(props: { row: Row; first: boolean; locale: Locale; onPress: () => void }) {
   const { point, status } = props.row;
   const locked = status === PointStatus.Locked;
@@ -155,7 +155,6 @@ function PointRow(props: { row: Row; first: boolean; locale: Locale; onPress: ()
       onPress={props.onPress}
       style={({ pressed }) => [styles.row, !props.first && styles.rowDivider, pressed && styles.rowPressed]}
     >
-      <Text style={[styles.number, locked && styles.dim]}>{point.id}</Text>
       <View style={styles.rowText}>
         <Text style={[styles.rowTitle, locked && styles.dim]} numberOfLines={2}>
           {point.title[props.locale]}
@@ -214,7 +213,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 11 },
   rowDivider: { borderTopWidth: 1, borderTopColor: UI.line },
   rowPressed: { backgroundColor: UI.locked },
-  number: { width: 30, fontSize: 12.5, fontWeight: '700', color: UI.muted },
   rowText: { flex: 1, gap: 2 },
   rowTitle: { fontSize: 15.5, fontWeight: '800', color: UI.ink },
   rowPattern: { fontFamily: FONT.hanzi, fontSize: 13.5, color: UI.muted },

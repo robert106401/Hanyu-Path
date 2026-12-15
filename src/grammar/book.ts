@@ -1,5 +1,6 @@
 import { COURSE } from '../content/course';
-import { keysOfPoint, readTag } from '../content/grammarTags';
+import { HANZI_GROUP, keysOfPoint, PLACEHOLDERS, readTag } from '../content/grammarTags';
+import { sentenceText } from '../content/sentence';
 import { localDay, type Progress } from '../state/progress';
 import { WEAK_ROUND, weakTags } from '../state/weakSpots';
 import { ExerciseKind, type Gloss, type HskLevel, type Lesson, type Locale, type Sentence, type Token, type Unit } from '../content/types';
@@ -36,6 +37,11 @@ export type GrammarPoint = {
   examples: readonly Sentence[];
   /** home is the first lesson whose grammar card teaches the point; null for the few points no unit teaches yet. */
   home: Home | null;
+  /**
+   * units lists every unit with a card on the point, in course order. A point covering several words is often
+   * taught bit by bit (吗 and 呢 in HSK 1 Unit 1, 了 in Unit 8, 吧 in Unit 11), so naming only the first would mislead.
+   */
+  units: readonly Unit[];
   /** practice lists the graded exercises that follow the point's grammar cards in their lessons. */
   practice: readonly string[];
 };
@@ -153,6 +159,86 @@ const CARDS: readonly CardUse[] = COURSE.flatMap((unit) =>
 const TEXTS = [...HSK1_POINTS, ...HSK2_POINTS, ...HSK3_POINTS, ...HSK4_POINTS, ...HSK5_POINTS, ...HSK6_POINTS];
 const TEXT_BY_ID = new Map(TEXTS.map((p) => [p.id, p]));
 
+/**
+ * OWN_EXAMPLES replaces the card examples for points whose cards teach them through sentences that do not
+ * show the point itself: a split verb never split, 从 only as "from" for "by way of". Original, using
+ * only words of the point's level or below.
+ */
+const OWN_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = {
+  3: [
+    say(['书', '在', '桌子', '上', '。'], 'The book is on the table.', 'Bukunya di atas meja.'),
+    say(['猫', '在', '椅子', '下', '。'], 'The cat is under the chair.', 'Kucingnya di bawah kursi.'),
+  ],
+  7: [
+    say(['我们', '上', '了', '两', '个', '小时', '的', '课', '。'], 'We had two hours of class.', 'Kami belajar di kelas selama dua jam.'),
+    say(['下', '了', '课', '，', '你', '去', '哪儿', '？'], 'Where are you going after class?', 'Setelah kelas, kamu mau ke mana?'),
+  ],
+  75: [
+    say(['你', '能', '帮', '我', '一', '个', '忙', '吗', '？'], 'Can you do me a favour?', 'Bisa bantu aku?'),
+    say(['他', '帮', '了', '我', '很', '多', '忙', '。'], 'He has helped me a lot.', 'Dia sudah banyak membantuku.'),
+  ],
+  89: [
+    say(['你', '休息', '一下', '再', '学习', '吧', '。'], 'Have a rest, then study.', 'Istirahat dulu, baru belajar.'),
+    say(['我', '下', '了', '课', '就', '去', '你', '家', '。'], "I'll come to your place right after class.", 'Selesai kelas aku langsung ke rumahmu.'),
+  ],
+  93: [
+    say(['我们', '从', '这边', '走', '吧', '。'], "Let's go this way.", 'Ayo lewat sini.'),
+    say(['你', '从', '这', '个', '门', '进去', '。'], 'Go in through this door.', 'Masuklah lewat pintu ini.'),
+  ],
+  96: [
+    say(['李明', '跟', '丽娜', '说', '中文', '。'], 'Li Ming speaks Chinese with Rina.', 'Li Ming berbicara bahasa Mandarin dengan Rina.'),
+    say(['我', '想', '跟', '你', '一起', '去', '。'], 'I want to go with you.', 'Aku mau pergi bersamamu.'),
+  ],
+  99: [
+    say(['虽然', '很', '忙', '，', '但是', '我', '很', '高兴', '。'], "I'm busy, but I'm happy.", 'Meskipun sibuk, aku senang.'),
+    say(['因为', '下雨', '了', '，', '所以', '我们', '在', '家', '。'], "It's raining, so we're at home.", 'Karena hujan, jadi kami di rumah.'),
+  ],
+  104: [
+    say(['你', '听', '懂', '了', '吗', '？'], 'Did you understand?', 'Kamu paham?'),
+    say(['这', '个', '字', '我', '写', '完', '了', '。'], "I've finished writing this character.", 'Aku sudah selesai menulis karakter ini.'),
+    say(['李明', '出去', '了', '。'], 'Li Ming has gone out.', 'Li Ming sudah keluar.'),
+  ],
+  120: [
+    say(['大家', '坐', '下', '吧', '。'], 'Sit down, everyone.', 'Silakan duduk, semuanya.'),
+    say(['李明', '走', '进', '教室', '。'], 'Li Ming walks into the classroom.', 'Li Ming masuk ke kelas.'),
+  ],
+  153: [
+    say(['我们', '见', '过', '面', '。'], 'We have met before.', 'Kami pernah bertemu.'),
+    say(['我', '跟', '他', '见', '过', '一', '次', '面', '。'], 'I have met him once.', 'Aku pernah bertemu dengannya sekali.'),
+  ],
+};
+
+/**
+ * anchorsOf lists the Chinese a pattern variant needs, each as its alternatives: "…，还 + verb" gives [["还"]].
+ * Optional parts in brackets, such as the 以 of "除 + noun + (以)外", are left out.
+ */
+const anchorsOf = (variant: string): string[][] =>
+  (variant.replace(/\([^)]*\)/g, ' ').match(HANZI_GROUP) ?? []).map((g) => g.split('/').map((h) => h.trim())).filter((g) => !g.every((h) => PLACEHOLDERS.has(h)));
+
+/**
+ * examplesOf picks a point's examples from the cards that teach it: one for each variant of its pattern first
+ * (也 and then 还), then any other that shows the point. A card often teaches two points at once, so its
+ * examples are only used when they show this point's Chinese; a pattern with no Chinese takes them as they are.
+ */
+function examplesOf(pattern: string, cards: readonly CardUse[]): Sentence[] {
+  const all = cards.flatMap((c) => c.examples);
+  const variants = pattern.split(' · ').map(anchorsOf);
+  // A variant with no Chinese ("A + B") can be shown by any sentence, so every example fits.
+  if (variants.some((v) => v.length === 0)) return all.slice(0, 2);
+  const shows = (s: Sentence, anchors: string[][]) => anchors.every((g) => g.some((h) => sentenceText(s).includes(h)));
+  const picked: Sentence[] = [];
+  for (const v of variants) {
+    const s = all.find((e) => !picked.includes(e) && shows(e, v));
+    if (s) picked.push(s);
+  }
+  const most = Math.min(3, Math.max(2, variants.length));
+  const more = all.filter((e) => !picked.includes(e) && variants.some((v) => shows(e, v)));
+  if (picked.length > 0) return [...picked, ...more].slice(0, most);
+  // The book's pattern can be fuller than a card's (真 + adjective + 啊), so settle for a sentence with some of its Chinese.
+  const near = all.filter((e) => variants.some((v) => v.some((g) => g.some((h) => sentenceText(e).includes(h)))));
+  return (near.length > 0 ? near : all).slice(0, 2);
+}
+
 const homeOf = (id: number, cards: readonly CardUse[]): Home | null => {
   if (cards.length > 0) return { unit: cards[0].unit, lesson: cards[0].lesson };
   const unit = COURSE.find((u) => u.id === UNTAUGHT[id]?.unit);
@@ -164,7 +250,7 @@ export const GRAMMAR_BOOK: readonly GrammarPoint[] = SYLLABUS.map(([id, category
   const text = TEXT_BY_ID.get(id);
   if (!text) throw new Error(`grammar book: no text for syllabus point ${id}`);
   const cards = CARDS.filter((c) => c.points.includes(id));
-  const examples = cards.flatMap((c) => c.examples).slice(0, 2);
+  const examples = OWN_EXAMPLES[id] ?? examplesOf(text.pattern, cards);
   return {
     id,
     level: syllabusLevel(id),
@@ -177,6 +263,7 @@ export const GRAMMAR_BOOK: readonly GrammarPoint[] = SYLLABUS.map(([id, category
     watch: text.watch,
     examples: examples.length > 0 ? examples : (UNTAUGHT[id]?.examples ?? []),
     home: homeOf(id, cards),
+    units: [...new Set(cards.map((c) => c.unit))],
     practice: keysOfPoint(id),
   };
 });
