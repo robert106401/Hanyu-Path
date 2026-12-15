@@ -76,3 +76,11 @@ magick 原图.png -resize 480x360^ -gravity center -extent 480x360 -quality 80 a
 - `WORD_IMAGES`（`src/art/wordImages.ts`）由 `scripts/art.ts` 生成，用静态 `require` 引用图片，Metro 打包时会把图片带进网页和 App。不要手改。
 - 新课加了新词时，`check:content` 只会提示 `data/art-ids.json`、`docs/art-list.csv` 过时，不报错；谁先跑 `npm run art:sync` 都行。
 - 以后若要给徽章、庆祝画面、人物头像也换图片，可以照同样的方式加一个文件夹和注册表。
+
+## 6. 徽章图片
+
+Me 页的成就徽章也可以用图片（12-15 Hui 认可了 PR #200 的样张方向）。徽章图片没有两套可选：有图就用图，没图照旧画代码版印章。
+
+- 放在 `assets/art/badges/`，每个徽章两张：`<id>.webp`（已获得）和 `<id>-locked.webp`（未获得，灰暗加锁）。`id` 见 `src/state/achievements.ts` 的 `BADGES`。
+- 规格：**256 × 256**，WebP，背景透明，每张 **≤ 12 KB**。
+- 两张都在才会生效；跑 `npm run art:sync` 生成 `src/art/badgeImages.ts`，再跑 `npm run check:content`。

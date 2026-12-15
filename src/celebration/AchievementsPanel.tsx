@@ -55,7 +55,7 @@ export function TrophyRoom(props: { progress: Progress }) {
             const goal = has ? null : badgeProgress(progress, b);
             return (
               <View key={b.id} style={styles.badge}>
-                <BadgeSeal glyph={b.glyph} tone={b.tone} size={64} locked={!has} />
+                <BadgeSeal id={b.id} glyph={b.glyph} tone={b.tone} size={64} locked={!has} />
                 <Text style={[styles.badgeName, has && { color: BADGE_TONES[b.tone].edge }]} numberOfLines={1}>
                   {b.title[locale]}
                 </Text>
