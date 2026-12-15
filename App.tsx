@@ -8,6 +8,7 @@ import type { Lesson } from './src/content/types';
 import { accounts, AccountStatus, useAccount } from './src/account/account';
 import { AudioHelpSheet, VolumeHint } from './src/components/AudioHelpSheet';
 import { ReviewSwitch } from './src/components/ReviewSwitch';
+import { TabIntro } from './src/components/TabIntro';
 import { isReviewTab, Tab, TabBar } from './src/components/TabBar';
 import type { ExamPaper } from './src/exam/types';
 import { AccountScreen } from './src/screens/AccountScreen';
@@ -18,14 +19,17 @@ import { reportHandIn } from './src/exam/stats';
 import { ExploreScreen, ExploreSection } from './src/screens/ExploreScreen';
 import { TalkScreen } from './src/screens/TalkScreen';
 import { VideosScreen } from './src/screens/VideosScreen';
+import { grammarPoint } from './src/grammar/book';
+import { GrammarDetail } from './src/grammar/GrammarDetail';
+import { GrammarScreen } from './src/grammar/GrammarScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
 import { FirstRun, type LevelSlot } from './src/screens/onboarding/FirstRun';
 import { PathScreen } from './src/screens/PathScreen';
-import { SessionMode, SessionScreen, type SessionResult } from './src/screens/SessionScreen';
+import { AfterSession, SessionMode, SessionScreen, type SessionResult } from './src/screens/SessionScreen';
 import { WordsScreen } from './src/screens/WordsScreen';
 import { OnboardingFlow } from './src/screens/onboarding/OnboardingFlow';
 import { TestScreen, type SkipChoice } from './src/screens/placement/TestScreen';
-import { currentLevel, passedLessons, unitsToSkip, wordsToConfirm } from './src/state/course';
+import { currentLevel, nextLessonAfter, passedLessons, unitsToSkip, wordsToConfirm } from './src/state/course';
 import type { TestSpec } from './src/state/testRun';
 import type { Invite } from './src/sharing/card';
 import { browserLocale, takeInvite } from './src/sharing/invite';
@@ -42,6 +46,8 @@ import {
 } from './src/state/progress';
 import { momentsBetween, type Moment } from './src/state/achievements';
 import { buildConfirm, buildReview, dueWords, wordOfSrsKey } from './src/state/srs';
+import { startWeakRound, weakRound, weakSpots, type WeakRoundStart } from './src/state/weakSpots';
+import { grammarTag, typeTag, type Tag } from './src/content/grammarTags';
 import { COLORS, UI } from './src/theme';
 
 /** Started once at module load so the first render can suspend on it instead of using an effect. */
@@ -52,11 +58,15 @@ const invite = takeInvite();
 
 /** Route is the screen currently shown; a session knows whether it is a lesson or a mistake review. */
 type Route =
-  | { screen: 'home'; tab: Tab; section?: ExploreSection; shelf?: ExamShelf }
+  | { screen: 'home'; tab: Tab; section?: ExploreSection; shelf?: ExamShelf; point?: number }
   | { screen: 'lesson'; lesson: Lesson; attempt: number }
   | { screen: 'review'; items: readonly SessionItem[]; attempt: number }
+  /** grammarPractice drills one grammar book point and comes back to its page. */
+  | { screen: 'grammarPractice'; point: number; items: readonly SessionItem[]; attempt: number }
   | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
-  | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab }
+  | { screen: 'weak'; round: WeakRoundStart; attempt: number }
+  /** celebrate plays what a session earned, then goes on to the next lesson when the learner chose it, or home. */
+  | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab; next?: Lesson }
   | { screen: 'exam'; paper: ExamPaper; attempt: number }
   | { screen: 'test'; spec: TestSpec; attempt: number }
   | { screen: 'placement' }
@@ -88,7 +98,12 @@ function Main() {
   // or, when a friend's link brought them, with the landing page in their browser's language.
   const fresh = !saved.placed && saved.goals.length === 0;
   const landing = fresh ? invite : null;
-  const [progress, setProgress] = useState<Progress>(landing ? { ...saved, locale: browserLocale() } : saved);
+  // The inviter's code from the link is kept, so the friend is counted once they have learned something.
+  const [progress, setProgress] = useState<Progress>(
+    landing
+      ? { ...saved, locale: browserLocale(), referral: landing.ref ? { code: landing.ref, hidden: false } : saved.referral }
+      : saved,
+  );
   const [route, setRoute] = useState<Route>(
     landing ? { screen: 'landing', invite: landing } : fresh ? { screen: 'firstRun' } : { screen: 'home', tab: Tab.Learn },
   );
@@ -126,15 +141,26 @@ function Main() {
       return next;
     });
 
-  const onMistake = (key: string) => apply({ type: 'mistakeRecorded', key, today: today() });
+  const onAnswer = (key: string, correct: boolean) => apply({ type: 'answered', key, correct, today: today() });
 
-  // Finishing a session saves it, then plays whatever it earned (a unit, a level, badges, the streak) before going home.
-  const finishSession = (action: ProgressAction, tab: Tab) => {
-    const moments = momentsBetween(progress, progressReducer(progress, action));
+  /**
+   * Finishing a session saves it, then plays whatever it earned (a unit, a level, badges, the streak) before going
+   * home; then, when given, replaces going home when nothing was earned (another weak-spot round).
+   */
+  const finishSession = (action: ProgressAction, tab: Tab, then?: (next: Progress) => void, nextLesson?: Lesson) => {
+    const next = progressReducer(progress, action);
+    const moments = momentsBetween(progress, next);
     apply(action);
-    if (moments.length === 0) return goHome(tab);
+    if (moments.length === 0) return then ? then(next) : goHome(tab);
     playMomentSound(moments[0]);
-    setRoute({ screen: 'celebrate', moments, tab });
+    setRoute({ screen: 'celebrate', moments, tab, next: nextLesson });
+  };
+  const startLesson = (lesson: Lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() });
+
+  // A weak-spot round is built from the progress it starts from; with no questions to ask it stays on the mistakes page.
+  const startWeak = (from: Progress, tags: readonly Tag[]) => {
+    const round = startWeakRound(from, tags, today());
+    setRoute(round.items.length === 0 ? { screen: 'home', tab: Tab.Mistakes } : { screen: 'weak', round, attempt: Date.now() });
   };
 
   // A placed learner's result: tested-out units are saved with the words they showed they know.
@@ -229,12 +255,13 @@ function Main() {
           moments={route.moments}
           progress={progress}
           onShared={() => apply({ type: 'shared' })}
-          onDone={() => goHome(tab)}
+          onDone={() => (route.next && !firstRunPending ? startLesson(route.next) : goHome(tab))}
         />
       );
     }
 
     if (route.screen === 'lesson') {
+      const next = nextLessonAfter({ ...progress, completed: [...progress.completed, route.lesson.id] }, route.lesson);
       return (
         <SessionScreen
           key={`${route.lesson.id}-${route.attempt}`}
@@ -242,9 +269,12 @@ function Main() {
           mode={SessionMode.Lesson}
           locale={progress.locale}
           totalXp={progress.xp}
+          weakTags={weakSpots(progress, today()).map((s) => s.tag)}
+          next={firstRunPending ? null : next}
           onExit={() => goHome(Tab.Learn)}
-          onMistake={onMistake}
-          onComplete={(r: SessionResult) =>
+          onAnswer={onAnswer}
+          onComplete={(r: SessionResult) => {
+            const goNext = r.after === AfterSession.Next && next ? next : undefined;
             finishSession(
               {
                 type: 'lessonFinished',
@@ -256,9 +286,11 @@ function Main() {
                 today: today(),
                 now: new Date(),
               },
-              Tab.Learn,
-            )
-          }
+              r.after === AfterSession.WeakSpots ? Tab.Mistakes : Tab.Learn,
+              goNext && (() => startLesson(goNext)),
+              goNext,
+            );
+          }}
         />
       );
     }
@@ -272,10 +304,50 @@ function Main() {
           locale={progress.locale}
           totalXp={progress.xp}
           onExit={() => setRoute({ screen: 'home', tab: Tab.Mistakes })}
-          onMistake={onMistake}
+          onAnswer={onAnswer}
           onComplete={(r: SessionResult) => {
             const mastered = r.keys.filter((k) => !r.missed.includes(k));
             finishSession({ type: 'reviewFinished', mastered, xp: r.xp, today: today(), now: new Date() }, Tab.Mistakes);
+          }}
+        />
+      );
+    }
+
+    if (route.screen === 'weak') {
+      const { round } = route;
+      return (
+        <SessionScreen
+          key={`weak-${route.attempt}`}
+          items={round.items}
+          mode={SessionMode.Weak}
+          weak={round}
+          locale={progress.locale}
+          totalXp={progress.xp}
+          onExit={() => setRoute({ screen: 'home', tab: Tab.Mistakes })}
+          onAnswer={onAnswer}
+          onComplete={(r: SessionResult) => {
+            const mastered = r.keys.filter((k) => !r.missed.includes(k));
+            const again = r.after === AfterSession.Again ? (next: Progress) => startWeak(next, round.focus.map((f) => f.tag)) : undefined;
+            finishSession({ type: 'reviewFinished', mastered, xp: r.xp, today: today(), now: new Date() }, Tab.Mistakes, again);
+            }}
+          />
+        );
+      }
+
+    if (route.screen === 'grammarPractice') {
+      const point = route.point;
+      return (
+        <SessionScreen
+          key={`grammar-${route.attempt}`}
+          items={route.items}
+          mode={SessionMode.Review}
+          locale={progress.locale}
+          totalXp={progress.xp}
+          onExit={() => setRoute({ screen: 'home', tab: Tab.Grammar, point })}
+          onAnswer={onAnswer}
+          onComplete={(r: SessionResult) => {
+            const mastered = r.keys.filter((k) => !r.missed.includes(k));
+            finishSession({ type: 'reviewFinished', mastered, xp: r.xp, today: today(), now: new Date() }, Tab.Grammar);
           }}
         />
       );
@@ -293,6 +365,8 @@ function Main() {
             apply({ type: 'examFinished', paperId: route.paper.id, attempt });
             reportHandIn(route.paper.id, attempt.total);
           }}
+          practisable={(skill) => weakRound(progress, [typeTag(skill)]).length > 0}
+          onPractise={(skill) => startWeak(progress, [typeTag(skill)])}
         />
       );
     }
@@ -306,7 +380,6 @@ function Main() {
           locale={progress.locale}
           totalXp={progress.xp}
           onExit={() => setRoute({ screen: 'home', tab: Tab.Words })}
-          onMistake={() => undefined}
           onComplete={(r: SessionResult) => {
             const results = r.keys.map((k) => ({ word: wordOfSrsKey(k), remembered: !r.missed.includes(k) }));
             finishSession({ type: 'wordsReviewed', results, xp: r.xp, today: today(), now: new Date() }, Tab.Words);
@@ -318,6 +391,8 @@ function Main() {
     const tab = route.tab;
     const section = route.section ?? ExploreSection.Courses;
     const due = dueWords(progress.deck, new Date()).length;
+    // A grammar book page covers the Review page (and the bar) while the list keeps its place underneath.
+    const openPoint = tab === Tab.Grammar && route.point ? grammarPoint(route.point) : undefined;
     return (
       <View style={styles.home}>
         <View style={styles.home}>
@@ -326,7 +401,7 @@ function Main() {
               progress={progress}
               onLocale={(locale) => apply({ type: 'localeChanged', locale })}
               onLine={(line) => apply({ type: 'lineChanged', line })}
-              onStart={(lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() })}
+              onStart={(lesson) => startLesson(lesson)}
               onExplore={() => setRoute({ screen: 'home', tab: Tab.Explore, section: ExploreSection.Express })}
               onMe={
                 session.account.status === AccountStatus.Off
@@ -362,13 +437,31 @@ function Main() {
               onConfirm={(words) => setRoute({ screen: 'srs', items: buildConfirm(progress.deck, words), attempt: Date.now() })}
             />
           )}
-          {tab === Tab.Talk && <TalkScreen locale={progress.locale} />}
+          {tab === Tab.Grammar && (
+            <GrammarScreen
+              record={progress}
+              locale={progress.locale}
+              startLevel={route.point ? (grammarPoint(route.point)?.level ?? currentLevel(progress)) : currentLevel(progress)}
+              onOpen={(point) => setRoute({ screen: 'home', tab: Tab.Grammar, point })}
+            />
+          )}
+          {tab === Tab.Talk && (
+            <TalkScreen
+              locale={progress.locale}
+              waiting={progress.talkWaitlist}
+              signedIn={session.account.status === AccountStatus.SignedIn}
+              onNotify={() => apply({ type: 'talkWaitlistJoined' })}
+              onPractise={() => setRoute({ screen: 'home', tab: Tab.Learn })}
+            />
+          )}
           {tab === Tab.Videos && <VideosScreen locale={progress.locale} />}
           {tab === Tab.Mistakes && (
             <MistakesScreen
-              mistakes={progress.mistakes}
+              progress={progress}
               locale={progress.locale}
-              onPractice={(keys) => {
+              today={today()}
+              onPractiseWeak={(tags) => startWeak(progress, tags)}
+              onPractiseMistakes={(keys) => {
                 const items = keys.flatMap((k) => findItem(k)?.item ?? []);
                 setRoute({ screen: 'review', items, attempt: Date.now() });
               }}
@@ -395,8 +488,12 @@ function Main() {
               }}
               onGoals={(goals) => apply({ type: 'goalsChosen', goals, line: progress.line })}
               onBack={() => setRoute({ screen: 'home', tab: Tab.Learn })}
+              onShared={() => apply({ type: 'shared' })}
+              onFriends={(count) => apply({ type: 'friendsCounted', count, now: new Date() })}
+              onHideProgress={(hidden) => apply({ type: 'referralHidden', hidden })}
             />
           )}
+          <TabIntro tab={tab} locale={progress.locale} />
         </View>
         <TabBar
           tab={tab}
@@ -405,6 +502,20 @@ function Main() {
           due={due}
           onChange={(next) => setRoute({ screen: 'home', tab: next })}
         />
+        {openPoint && (
+          <View style={StyleSheet.absoluteFill}>
+            <GrammarDetail
+              point={openPoint}
+              locale={progress.locale}
+              record={progress}
+              onBack={() => setRoute({ screen: 'home', tab: Tab.Grammar })}
+              onPractise={() => {
+                const items = weakRound(progress, [grammarTag(openPoint.id)]);
+                setRoute({ screen: 'grammarPractice', point: openPoint.id, items, attempt: Date.now() });
+              }}
+            />
+          </View>
+        )}
       </View>
     );
   })();

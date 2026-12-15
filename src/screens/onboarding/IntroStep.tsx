@@ -5,15 +5,16 @@ import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type Scro
 import Svg, { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { useUiPalette } from '../../appearance/store';
 import { BrandLockup } from '../../brand/Brand';
-import { BRAND_COLORS, markParts } from '../../brand/mark';
 import { themeOf } from '../../components/levelTheme';
 import { Text } from '../../components/Text';
 import { Button } from '../../components/ui';
 import { COURSE } from '../../content/course';
+import { EXAM_PAPERS } from '../../exam/papers';
+import { GRAMMAR_BOOK } from '../../grammar/book';
 import { LIFE, LineId, STUDY, WORK, type Line } from '../../content/lines';
 import { Locale, type Gloss, type HskLevel } from '../../content/types';
 import { FONT, UI, UI_FONT, type UiPalette } from '../../theme';
-import { colorOf, SLOGAN } from '../lines/LineHome';
+import { colorOf, MetroMap, SLOGAN } from '../lines/LineHome';
 
 /** FRAME_WIDTH matches StepFrame, so the intro and the questions after it share one column. */
 const FRAME_WIDTH = 560;
@@ -24,9 +25,6 @@ const INTRO_COPY = {
   next: { en: 'Next', id: 'Lanjut' },
   start: { en: 'Choose my line', id: 'Pilih jalurku' },
   units: { en: 'units', id: 'unit' },
-  skipped: { en: 'Skipped', id: 'Dilewati' },
-  startHere: { en: 'Start here', id: 'Mulai di sini' },
-  test: { en: 'Not sure? A 10-minute test is optional', id: 'Belum yakin? Tes 10 menit, opsional' },
 } satisfies Record<string, Gloss>;
 
 /** builtUnits counts the units a branch line has ready to play. */
@@ -55,7 +53,15 @@ const VALUE: Gloss = {
   id: 'Belajar Mandarin yang benar-benar kamu butuhkan, lewat jalur yang membawamu ke sana.',
 };
 
-/** SLIDES are the stops after the brand page, each one thing the learner gets. */
+/** count writes a number with the thousands mark of the learner's language: 5,334 in English, 5.334 in Indonesian. */
+const count = (n: number, locale: Locale) => n.toLocaleString(locale === Locale.Id ? 'id-ID' : 'en-US');
+
+/**
+ * SLIDES are the stops after the brand page, told in order: what you learn (the HSK standard, then real
+ * scenes), how you learn, how it sticks, where to look things up, the AI talk to come,
+ * and where it leads.
+ */
+/** SLIDES after the brand page, each one thing the learner gets. */
 const SLIDES: readonly Slide[] = [
   {
     id: 'hsk',
@@ -63,8 +69,8 @@ const SLIDES: readonly Slide[] = [
     kicker: { en: 'Syllabus-aligned', id: 'Sesuai silabus' },
     title: { en: '100% on the 2025 HSK syllabus', id: '100% sesuai silabus HSK 2025' },
     body: {
-      en: 'HSK 1–6 teach every word of the syllabus released in November 2025, each at its own level and never above yours. Mock papers follow the new exam format.',
-      id: 'HSK 1–6 mengajarkan semua kata dari silabus yang terbit November 2025, masing-masing di levelnya dan tak pernah di atas levelmu. Soal simulasi mengikuti format ujian baru.',
+      en: `HSK 1–6 teach every word of the syllabus released in November 2025, each at its own level and never above yours. ${EXAM_PAPERS.length} mock papers follow the new exam format.`,
+      id: `HSK 1–6 mengajarkan semua kata dari silabus yang terbit November 2025, masing-masing di levelnya dan tak pernah di atas levelmu. ${EXAM_PAPERS.length} soal simulasi mengikuti format ujian baru.`,
     },
     art: (locale, ui) => <SyllabusArt locale={locale} ui={ui} />,
   },
@@ -77,18 +83,51 @@ const SLIDES: readonly Slide[] = [
       en: 'Order food and ride the metro, get hired at a Chinese company, settle in at a Chinese university. Words beyond HSK are clearly marked.',
       id: 'Pesan makanan dan naik MRT, diterima kerja di perusahaan Tiongkok, menetap di kampus Tiongkok. Kata di luar HSK diberi tanda jelas.',
     },
-    art: (locale, ui) => <LinesArt locale={locale} ui={ui} />,
+    art: (locale, ui) => <CardListArt cards={LINE_CARDS} locale={locale} ui={ui} />,
   },
   {
-    id: 'time',
+    id: 'skills',
     color: WORK.color,
-    kicker: { en: 'Your time counts', id: 'Waktumu berharga' },
-    title: { en: 'No minute wasted', id: 'Tak ada waktu terbuang' },
+    kicker: { en: 'All four skills', id: 'Empat keterampilan' },
+    title: { en: 'Listen, speak, read, write', id: 'Dengar, bicara, baca, tulis' },
     body: {
-      en: 'Start at the level you already have instead of from zero. Each day, review brings back the words you are about to forget.',
-      id: 'Mulai dari level yang sudah kamu kuasai, bukan dari nol. Setiap hari, ulasan memunculkan kata yang hampir kamu lupa.',
+      en: 'Match pairs, drag words into sentences, trace each character stroke by stroke, say it aloud and get checked, read stories with pinyin a tap away.',
+      id: 'Cocokkan pasangan, seret kata jadi kalimat, tulis tiap karakter goresan demi goresan, ucapkan dan langsung dicek, baca cerita dengan pinyin sekali ketuk.',
     },
-    art: (locale, ui) => <StartArt locale={locale} ui={ui} />,
+    art: (locale, ui) => <SkillsArt locale={locale} ui={ui} />,
+  },
+  {
+    id: 'review',
+    color: colorOf(LineId.Hsk),
+    kicker: { en: 'Smart review', id: 'Ulasan pintar' },
+    title: { en: 'Remember what you learn', id: 'Ingat yang kamu pelajari' },
+    body: {
+      en: 'Words come back right before you would forget them. Every wrong answer goes into your mistake book, and the grammar you keep missing becomes short drills.',
+      id: 'Kata muncul lagi tepat sebelum kamu lupa. Setiap jawaban salah masuk buku kesalahan, dan tata bahasa yang sering salah jadi latihan singkat.',
+    },
+    art: (locale, ui) => <CardListArt cards={REVIEW_CARDS} locale={locale} ui={ui} />,
+  },
+  {
+    id: 'library',
+    color: LIFE.color,
+    kicker: { en: 'Your library', id: 'Perpustakaanmu' },
+    title: { en: 'Look it up any time', id: 'Cari kapan saja' },
+    body: {
+      en: `Every word you have met, by level and unit. All ${count(GRAMMAR_BOOK.length, Locale.En)} grammar points with examples. Short videos to watch again what you learned.`,
+      id: `Semua kata yang pernah kamu temui, per level dan unit. Seluruh ${count(GRAMMAR_BOOK.length, Locale.Id)} poin tata bahasa dengan contoh. Video pendek untuk mengulang materi.`,
+    },
+    art: (locale, ui) => <CardListArt cards={LIBRARY_CARDS} locale={locale} ui={ui} />,
+  },
+  {
+    id: 'talk',
+    color: WORK.color,
+    kicker: { en: 'Coming soon · AI Talk', id: 'Segera hadir · Bicara dengan AI' },
+    title: { en: 'Talk it through with AI', id: 'Ngobrol langsung dengan AI' },
+    body: {
+      en: 'Role-play real scenes out loud. The AI answers at your level and checks every tone. Stuck? Ask “how do I say…” in English or Bahasa Indonesia, mid-conversation.',
+      id: 'Main peran dalam situasi nyata dengan suara. AI menjawab sesuai levelmu dan mengecek setiap nada. Bingung? Tanya “bagaimana bilang…” dalam bahasa Indonesia atau Inggris, di tengah obrolan.',
+    },
+    art: (locale, ui) => <TalkArt locale={locale} ui={ui} />,
   },
   {
     id: 'china',
@@ -132,10 +171,7 @@ export function IntroStep(props: {
   return (
     <View style={styles.frame}>
       <View style={styles.top}>
-        {/* The brand page carries the mark large, so the small lockup joins from the first stop on. */}
-        <View style={page === 0 && styles.hidden}>
-          <BrandLockup />
-        </View>
+        <BrandLockup />
         <View style={styles.topRight}>
           {props.top}
           <Pressable accessibilityRole="button" onPress={props.onDone} hitSlop={8}>
@@ -155,7 +191,7 @@ export function IntroStep(props: {
       >
         <View style={[styles.slide, { width, height }]}>
           <View style={styles.hero}>
-            <HeroMark ui={ui} />
+            <MetroMap locale={locale} height="100%" />
           </View>
           <Text style={styles.slogan} accessibilityRole="header">
             {SLOGAN.hanzi}
@@ -185,34 +221,6 @@ export function IntroStep(props: {
         )}
       </View>
     </View>
-  );
-}
-
-/**
- * HERO_LINES are the mark's lines carried far past its frame, so on the brand page they run in from
- * the screen's edges: the branches from the left and out in three directions, the HSK trunk from
- * top to bottom. The station box sits on top of them, as in the icon.
- */
-const HERO_LINES: readonly { d: string; color: number; width: number }[] = [
-  { d: 'M-600 42 L68 42 Q76 42 81.66 36.34 L700 -582', color: 1, width: 5.5 },
-  { d: 'M-600 50 L700 50', color: 2, width: 5.5 },
-  { d: 'M-600 58 L68 58 Q76 58 81.66 63.66 L700 682', color: 3, width: 5.5 },
-];
-const HERO_TRUNK = { d: 'M50 -600 V700', color: 0, width: 7 } as const;
-
-/** HeroMark is the 中 interchange drawn large, its four lines running in from the page's edges. */
-function HeroMark({ ui }: { ui: UiPalette }) {
-  const station = markParts(true).find((p) => p.kind === 'station');
-  return (
-    <Svg width="100%" height="100%" viewBox="-40 -5 180 110">
-      {HERO_LINES.map((l) => (
-        <Path key={l.d} d={l.d} fill="none" stroke={BRAND_COLORS.lines[l.color]} strokeWidth={l.width} strokeLinecap="round" strokeLinejoin="round" />
-      ))}
-      {station?.kind === 'station' && (
-        <Rect x={station.x} y={station.y} width={station.w} height={station.h} rx={station.r} fill={ui.bg} stroke={ui.ink} strokeWidth={station.width} />
-      )}
-      <Path d={HERO_TRUNK.d} stroke={BRAND_COLORS.lines[HERO_TRUNK.color]} strokeWidth={HERO_TRUNK.width} strokeLinecap="round" />
-    </Svg>
   );
 }
 
@@ -266,53 +274,6 @@ function Station(props: { x: number; y: number; color: string; ui: UiPalette }) 
   return <Circle cx={props.x} cy={props.y} r={6.5} fill={props.ui.surface} stroke={props.color} strokeWidth={3.5} />;
 }
 
-/** NetworkArt is the whole network: the HSK trunk with its six levels and the three branch lines. */
-function NetworkArt({ locale, ui }: ArtProps) {
-  const x0 = 64;
-  const ys = [26, 66, 106, 146, 186, 226];
-  const red = colorOf(LineId.Hsk);
-  // Each branch leaves the trunk at the level it suits, turns down 45 degrees, then runs right.
-  const branches = [
-    { line: LIFE, from: 0, y: 56 },
-    { line: WORK, from: 2, y: 136 },
-    { line: STUDY, from: 3, y: 206 },
-  ];
-  return (
-    <Svg width="100%" height="100%" viewBox="0 0 320 250">
-      {branches.map(({ line, from, y }) => {
-        const y0 = ys[from];
-        return (
-          <G key={line.id}>
-            <Path d={`M${x0} ${y0} H${x0 + 40} L${x0 + 40 + (y - y0)} ${y} H306`} stroke={line.color} strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <SvgText x={x0 + 50 + (y - y0)} y={y - 14} fontSize={12} fill={line.edge} {...artText}>
-              {line.name[locale]}
-            </SvgText>
-            {[196, 246, 296].map((x) => (
-              <Station key={x} x={x} y={y} color={line.color} ui={ui} />
-            ))}
-          </G>
-        );
-      })}
-      <Path d={`M${x0} ${ys[0]} V${ys[5]}`} stroke={red} strokeWidth={8} strokeLinecap="round" />
-      {ys.map((y, i) => {
-        const interchange = branches.some((b) => b.from === i);
-        return (
-          <G key={y}>
-            {interchange ? (
-              <Rect x={x0 - 10} y={y - 10} width={20} height={20} rx={6} fill={ui.surface} stroke={ui.ink} strokeWidth={3} />
-            ) : (
-              <Station x={x0} y={y} color={red} ui={ui} />
-            )}
-            <SvgText x={x0 - 18} y={y + 4.5} fontSize={12} fill={ui.ink} textAnchor="end" {...artText}>
-              {`HSK ${i + 1}`}
-            </SvgText>
-          </G>
-        );
-      })}
-    </Svg>
-  );
-}
-
 /**
  * SYLLABUS_WORDS counts the new words of each level in the 2025 HSK syllabus (data/hsk-levels-2025.json).
  * The content check makes the course teach every one of them at its level, so the intro can say 100%.
@@ -322,8 +283,8 @@ const SYLLABUS_WORDS: Readonly<Partial<Record<HskLevel, number>>> = { 1: 300, 2:
 /** wordsAt is a level's new-word count, zero for the levels above 6 the course does not teach. */
 const wordsAt = (level: HskLevel) => SYLLABUS_WORDS[level] ?? 0;
 
-/** SYLLABUS_GRAMMAR is how many grammar points the 2025 syllabus lists for HSK 1–6 (points 1–459, data/hsk-grammar-2025*.md). */
-const SYLLABUS_GRAMMAR = 459;
+/** SYLLABUS_GRAMMAR is how many grammar points the 2025 syllabus lists for HSK 1–6: the grammar book holds every one. */
+const SYLLABUS_GRAMMAR = GRAMMAR_BOOK.length;
 
 /** HSK_UNITS and HSK_EXERCISES count what the course holds for HSK 1–6, so the page grows with it. */
 const HSK_UNITS = COURSE.length;
@@ -336,7 +297,7 @@ const SYLLABUS_COPY = {
   words: { en: 'words', id: 'kata' },
   grammar: { en: 'grammar', id: 'tata bahasa' },
   units: { en: 'units', id: 'unit' },
-  exercises: { en: 'exercises', id: 'latihan' },
+  mocks: { en: 'mock papers', id: 'soal simulasi' },
   perLevel: { en: 'New words per level', id: 'Kata baru per level' },
 } satisfies Record<string, Gloss>;
 
@@ -364,10 +325,7 @@ function SyllabusSeal(props: { x: number; y: number }) {
   );
 }
 
-/** count writes a number with the thousands mark of the learner's language: 5,334 in English, 5.334 in Indonesian. */
-const count = (n: number, locale: Locale) => n.toLocaleString(locale === Locale.Id ? 'id-ID' : 'en-US');
-
-/** SyllabusArt is the syllabus page: the edition with a seal, four counts of what is covered, and the new words level by level. */
+/** SyllabusArt is the syllabus page: the edition with a seal, four counts of what is covered (words, grammar, units, mock papers), and the new words level by level. */
 function SyllabusArt({ locale, ui }: ArtProps) {
   const red = colorOf(LineId.Hsk);
   const most = Math.max(...HSK_LEVELS.map(wordsAt));
@@ -376,7 +334,7 @@ function SyllabusArt({ locale, ui }: ArtProps) {
     { big: count(total, locale), small: SYLLABUS_COPY.words[locale] },
     { big: count(SYLLABUS_GRAMMAR, locale), small: SYLLABUS_COPY.grammar[locale] },
     { big: count(HSK_UNITS, locale), small: SYLLABUS_COPY.units[locale] },
-    { big: count(HSK_EXERCISES, locale), small: SYLLABUS_COPY.exercises[locale] },
+    { big: count(EXAM_PAPERS.length, locale), small: SYLLABUS_COPY.mocks[locale] },
   ];
   return (
     <Svg width="100%" height="100%" viewBox="0 0 320 250">
@@ -425,12 +383,8 @@ function SyllabusArt({ locale, ui }: ArtProps) {
   );
 }
 
-/** LINE_BADGES is the hanzi on each branch line's card, as on the goal question. */
-const LINE_BADGES: readonly { line: Line; badge: string }[] = [
-  { line: LIFE, badge: '生' },
-  { line: WORK, badge: '职' },
-  { line: STUDY, badge: '留' },
-];
+/** Card is one row of a card-list illustration: a hanzi badge in the row's colour, a name, a detail line and an optional note on the right. */
+type Card = { key: string; badge: string; color: string; edge?: string; title: (locale: Locale) => string; detail: (locale: Locale) => string; note?: (locale: Locale) => string };
 
 /** SECTION_CHARS is how much of a card's second line the section names may fill before it runs off the card. */
 const SECTION_CHARS = 32;
@@ -442,29 +396,68 @@ const sectionNames = (line: Line, locale: Locale) =>
     .map((s) => s.name[locale].replace(/^\dF /, ''))
     .reduce((shown, name) => (shown === '' ? name : `${shown} · ${name}`.length <= SECTION_CHARS ? `${shown} · ${name}` : shown), '');
 
-/** LinesArt shows the three branch lines as cards: badge, name, where they go and how many units are ready. */
-function LinesArt({ locale, ui }: ArtProps) {
+/** lineCard is a branch line's card, with the same hanzi badge as on the goal question. */
+const lineCard = (line: Line, badge: string): Card => ({
+  key: line.id,
+  badge,
+  color: line.color,
+  edge: line.edge,
+  title: (locale) => line.name[locale],
+  detail: (locale) => sectionNames(line, locale),
+  note: (locale) => `${builtUnits(line)} ${INTRO_COPY.units[locale]}`,
+});
+
+/** LINE_CARDS are the three branch lines: where they go and how many units are ready. */
+const LINE_CARDS: readonly Card[] = [lineCard(LIFE, '生'), lineCard(WORK, '职'), lineCard(STUDY, '留')];
+
+/** glossCard is a card whose name and detail are fixed wording. */
+const glossCard = (key: string, badge: string, color: string, title: Gloss, detail: Gloss): Card => ({
+  key,
+  badge,
+  color,
+  title: (locale) => title[locale],
+  detail: (locale) => detail[locale],
+});
+
+/** REVIEW_CARDS are the three ways the Review tab keeps what was learned: spaced word review, the mistake book and weak-spot drills. */
+const REVIEW_CARDS: readonly Card[] = [
+  glossCard('words', '记', colorOf(LineId.Hsk), { en: 'Daily word review', id: 'Ulasan kata harian' }, { en: 'Back just before you would forget', id: 'Muncul tepat sebelum kamu lupa' }),
+  glossCard('mistakes', '错', WORK.color, { en: 'Mistake book', id: 'Buku kesalahan' }, { en: 'Every wrong answer, ready to retry', id: 'Semua jawaban salah, siap diulang' }),
+  glossCard('weak', '练', STUDY.color, { en: 'Weak spots', id: 'Titik lemah' }, { en: 'Drills on the grammar you keep missing', id: 'Latihan tata bahasa yang sering salah' }),
+];
+
+/** LIBRARY_CARDS are what a learner can look up at any time: the words, the grammar book and the videos. */
+const LIBRARY_CARDS: readonly Card[] = [
+  glossCard('words', '词', LIFE.color, { en: 'Words', id: 'Kata' }, { en: 'By level and unit, with search', id: 'Per level dan unit, bisa dicari' }),
+  glossCard('grammar', '语', colorOf(LineId.Hsk), { en: 'Grammar book', id: 'Buku tata bahasa' }, { en: `All ${GRAMMAR_BOOK.length} points, with examples`, id: `Semua ${GRAMMAR_BOOK.length} poin, dengan contoh` }),
+  glossCard('videos', '视', STUDY.color, { en: 'Videos', id: 'Video' }, { en: 'Short dramas and explainers', id: 'Drama pendek dan video penjelasan' }),
+];
+
+/** CardListArt draws up to three cards stacked: badge, name, detail and the note on the right. */
+function CardListArt({ cards, locale, ui }: ArtProps & { cards: readonly Card[] }) {
   return (
     <Svg width="100%" height="100%" viewBox="0 0 320 250">
-      {LINE_BADGES.map(({ line, badge }, i) => {
+      {cards.map((c, i) => {
         const y = 10 + i * 80;
         return (
-          <G key={line.id}>
+          <G key={c.key}>
             <Rect x={8} y={y} width={304} height={68} rx={14} fill={ui.surface} stroke={ui.line} strokeWidth={1.5} />
-            <Rect x={8} y={y} width={6} height={68} rx={3} fill={line.color} />
-            <Rect x={28} y={y + 12} width={44} height={44} rx={11} fill={line.color} />
+            <Rect x={8} y={y} width={6} height={68} rx={3} fill={c.color} />
+            <Rect x={28} y={y + 12} width={44} height={44} rx={11} fill={c.color} />
             <SvgText x={50} y={y + 42} fontSize={22} fill="#fff" textAnchor="middle" fontFamily={FONT.hanzi} fontWeight="700">
-              {badge}
+              {c.badge}
             </SvgText>
             <SvgText x={86} y={y + 30} fontSize={14.5} fill={ui.ink} {...artText}>
-              {line.name[locale]}
+              {c.title(locale)}
             </SvgText>
             <SvgText x={86} y={y + 49} fontSize={11.5} fill={ui.muted} {...artText} fontWeight="500">
-              {sectionNames(line, locale)}
+              {c.detail(locale)}
             </SvgText>
-            <SvgText x={298} y={y + 30} fontSize={12} fill={line.edge} textAnchor="end" {...artText}>
-              {`${builtUnits(line)} ${INTRO_COPY.units[locale]}`}
-            </SvgText>
+            {c.note && (
+              <SvgText x={298} y={y + 30} fontSize={12} fill={c.edge ?? c.color} textAnchor="end" {...artText}>
+                {c.note(locale)}
+              </SvgText>
+            )}
           </G>
         );
       })}
@@ -472,45 +465,110 @@ function LinesArt({ locale, ui }: ArtProps) {
   );
 }
 
-/** StartArt is the level picker in miniature: two levels skipped, the third chosen, the test offered below. */
-function StartArt({ locale, ui }: ArtProps) {
-  const chosen = 3;
+/** SKILLS are the four skills page's tiles: the hanzi for each skill, its name and what the learner does. */
+const SKILLS: readonly { badge: string; color: string; title: Gloss; detail: Gloss }[] = [
+  { badge: '听', color: LIFE.color, title: { en: 'Listen', id: 'Dengar' }, detail: { en: 'Dialogues, stories', id: 'Dialog, cerita' } },
+  { badge: '说', color: colorOf(LineId.Hsk), title: { en: 'Speak', id: 'Bicara' }, detail: { en: 'Say it, get checked', id: 'Ucapkan, lalu dicek' } },
+  { badge: '读', color: STUDY.color, title: { en: 'Read', id: 'Baca' }, detail: { en: 'Pinyin a tap away', id: 'Pinyin sekali ketuk' } },
+  { badge: '写', color: WORK.color, title: { en: 'Write', id: 'Tulis' }, detail: { en: 'Stroke by stroke', id: 'Goresan demi goresan' } },
+];
+
+/** EXERCISE_KINDS counts the kinds of exercise the HSK course uses. */
+const EXERCISE_KINDS = new Set(COURSE.flatMap((u) => u.lessons.flatMap((l) => l.exercises.map((e) => e.kind)))).size;
+
+/** SKILLS_COPY is the line under the four skills. */
+const SKILLS_COPY = {
+  kinds: { en: 'kinds of exercise', id: 'jenis latihan' },
+  exercises: { en: 'exercises', id: 'latihan' },
+} satisfies Record<string, Gloss>;
+
+/** SkillsArt is the four skills as a two-by-two grid, with how many kinds of exercise and exercises train them. */
+function SkillsArt({ locale, ui }: ArtProps) {
   return (
     <Svg width="100%" height="100%" viewBox="0 0 320 250">
-      {([1, 2, 3, 4] as const).map((level, i) => {
-        const y = 8 + i * 52;
-        const on = level === chosen;
-        const done = level < chosen;
-        const theme = themeOf(level);
+      {SKILLS.map((s, i) => {
+        const x = 8 + (i % 2) * 156;
+        const y = 6 + Math.floor(i / 2) * 104;
         return (
-          <G key={level} opacity={level > chosen ? 0.55 : 1}>
-            <Rect x={8} y={y} width={304} height={44} rx={12} fill={on ? theme.soft : ui.surface} stroke={on ? theme.bg : ui.line} strokeWidth={on ? 2.5 : 1.5} />
-            <Rect x={20} y={y + 8} width={52} height={28} rx={8} fill={on ? theme.bg : ui.line} />
-            <SvgText x={46} y={y + 27} fontSize={13} fill={on ? '#fff' : ui.ink} textAnchor="middle" {...artText}>
-              {`HSK ${level}`}
+          <G key={s.badge}>
+            <Rect x={x} y={y} width={148} height={96} rx={14} fill={ui.surface} stroke={ui.line} strokeWidth={1.5} />
+            <Rect x={x + 14} y={y + 14} width={40} height={40} rx={10} fill={s.color} />
+            <SvgText x={x + 34} y={y + 42} fontSize={21} fill="#fff" textAnchor="middle" fontFamily={FONT.hanzi} fontWeight="700">
+              {s.badge}
             </SvgText>
-            {done && (
-              <G>
-                <Path d={`M88 ${y + 22} l5 5 l10 -11`} stroke={ui.muted} strokeWidth={2.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                <SvgText x={112} y={y + 27} fontSize={12.5} fill={ui.muted} {...artText}>
-                  {INTRO_COPY.skipped[locale]}
-                </SvgText>
-              </G>
-            )}
-            {on && (
-              <G>
-                <SvgText x={88} y={y + 27} fontSize={13.5} fill={theme.edge} {...artText}>
-                  {INTRO_COPY.startHere[locale]}
-                </SvgText>
-                <Circle cx={290} cy={y + 22} r={10} fill={theme.bg} />
-                <Path d={`M285 ${y + 22} l3.5 3.5 l6.5 -7`} stroke="#fff" strokeWidth={2.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-              </G>
-            )}
+            <SvgText x={x + 64} y={y + 40} fontSize={15} fill={ui.ink} {...artText}>
+              {s.title[locale]}
+            </SvgText>
+            <SvgText x={x + 14} y={y + 78} fontSize={11.5} fill={ui.muted} {...artText} fontWeight="500">
+              {s.detail[locale]}
+            </SvgText>
           </G>
         );
       })}
       <SvgText x={160} y={238} fontSize={12} fill={ui.muted} textAnchor="middle" {...artText} fontWeight="500">
-        {INTRO_COPY.test[locale]}
+        {`${EXERCISE_KINDS} ${SKILLS_COPY.kinds[locale]} · ${count(HSK_EXERCISES, locale)} ${SKILLS_COPY.exercises[locale]}`}
+      </SvgText>
+    </Svg>
+  );
+}
+
+/** TALK_ART_COPY is the wording of the AI talk page's illustration. */
+const TALK_ART_COPY = {
+  scene: { en: 'Pharmacy · HSK 3', id: 'Apotek · HSK 3' },
+  soon: { en: 'Coming soon', id: 'Segera hadir' },
+  ask: { en: 'How do I say “cough”?', id: 'Bagaimana bilang “batuk”?' },
+  tones: { en: 'Tones', id: 'Nada' },
+} satisfies Record<string, Gloss>;
+
+/**
+ * TalkArt is a role-play in miniature: the pharmacist asks, the learner answers with each tone
+ * checked, then asks for a word mid-conversation and gets it with its pinyin.
+ */
+function TalkArt({ locale, ui }: ArtProps) {
+  const ai = WORK.color;
+  const me = LIFE.color;
+  const hanzi = { fontFamily: FONT.hanzi, fontWeight: '700' as const };
+  return (
+    <Svg width="100%" height="100%" viewBox="0 0 320 250">
+      <SvgText x={8} y={16} fontSize={11.5} fill={ui.muted} {...artText}>
+        {TALK_ART_COPY.scene[locale]}
+      </SvgText>
+      <Rect x={222} y={3} width={90} height={20} rx={10} fill={ui.surface} stroke={ai} strokeWidth={1.5} />
+      <SvgText x={267} y={17} fontSize={10.5} fill={ai} textAnchor="middle" {...artText}>
+        {TALK_ART_COPY.soon[locale]}
+      </SvgText>
+      <Circle cx={22} cy={52} r={14} fill={ai} />
+      <SvgText x={22} y={57} fontSize={13} fill="#fff" textAnchor="middle" {...artText}>
+        AI
+      </SvgText>
+      <Rect x={44} y={32} width={180} height={42} rx={14} fill={ui.surface} stroke={ui.line} strokeWidth={1.5} />
+      <SvgText x={58} y={59} fontSize={17} fill={ui.ink} {...hanzi}>
+        你哪儿不舒服？
+      </SvgText>
+      <Rect x={92} y={86} width={220} height={58} rx={14} fill={me} />
+      <SvgText x={108} y={112} fontSize={17} fill="#fff" {...hanzi}>
+        我头疼，有点儿发烧。
+      </SvgText>
+      <SvgText x={108} y={133} fontSize={10.5} fill="#fff" {...artText} fontWeight="500">
+        {TALK_ART_COPY.tones[locale]}
+      </SvgText>
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+        <Circle key={i} cx={150 + i * 16} cy={129} r={4.5} fill="#fff" opacity={i === 5 ? 0.45 : 1} />
+      ))}
+      <Rect x={92} y={156} width={220} height={30} rx={15} fill={ui.surface} stroke={me} strokeWidth={1.5} strokeDasharray="4 3" />
+      <SvgText x={202} y={176} fontSize={12} fill={ui.ink} textAnchor="middle" {...artText}>
+        {TALK_ART_COPY.ask[locale]}
+      </SvgText>
+      <Rect x={44} y={198} width={150} height={46} rx={14} fill={ui.surface} stroke={ui.line} strokeWidth={1.5} />
+      <SvgText x={58} y={218} fontSize={11} fill={ui.muted} {...artText} fontWeight="500">
+        késou
+      </SvgText>
+      <SvgText x={58} y={237} fontSize={17} fill={ui.ink} {...hanzi}>
+        咳嗽
+      </SvgText>
+      <Circle cx={22} cy={221} r={14} fill={ai} />
+      <SvgText x={22} y={226} fontSize={13} fill="#fff" textAnchor="middle" {...artText}>
+        AI
       </SvgText>
     </Svg>
   );
@@ -592,10 +650,9 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 18, minHeight: 50 },
   topRight: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   skip: { fontSize: 15, fontWeight: '700', color: UI.muted },
-  hidden: { opacity: 0 },
   pager: { flex: 1 },
-  // The brand page's mark runs edge to edge, past the page's side padding.
-  hero: { flex: 1, minHeight: 160, marginHorizontal: -20, marginBottom: 22, overflow: 'hidden' },
+  // The brand page's network map takes the height left above the slogan and scales to fit it.
+  hero: { flex: 1, minHeight: 150, maxHeight: 340, marginBottom: 40, justifyContent: 'center' },
   slogan: { fontFamily: FONT.hanzi, fontSize: 34, lineHeight: 44, fontWeight: '700', color: UI.ink, paddingHorizontal: 4 },
   sloganGloss: { fontSize: 20, lineHeight: 26, fontWeight: '700', color: UI.ink, marginTop: 2, paddingHorizontal: 4 },
   value: { fontSize: 15.5, lineHeight: 23, color: UI.muted, marginTop: 10, paddingHorizontal: 4, minHeight: 88 },

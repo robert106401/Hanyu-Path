@@ -8,7 +8,8 @@ import { Press3D, SpeakButton } from '../components/ui';
 import { STROKES } from '../content/strokes';
 import type { Locale } from '../content/types';
 import { getWord, type WordId } from '../content/words';
-import { t } from '../i18n';
+import { t, type StringKey } from '../i18n';
+import { tracesWithFinger } from '../pointer';
 import { playSound, SoundEffect } from '../sfx';
 import { COLORS, UI, FONT } from '../theme';
 
@@ -41,17 +42,42 @@ function resample(points: readonly Point[], n: number): Point[] {
   return out;
 }
 
-/** matchesStroke accepts a trace that runs the same way as the stroke's centre line and stays close to it. */
-function matchesStroke(trace: readonly Point[], median: readonly Point[]): boolean {
-  if (trace.length < 2) return false;
+/** StrokeMiss says why a trace was not accepted, so the learner knows what to fix. */
+const StrokeMiss = { Reversed: 'reversed', Off: 'off', Short: 'short' } as const;
+type StrokeMiss = (typeof StrokeMiss)[keyof typeof StrokeMiss];
+
+const MISS_HINT = { reversed: 'strokeReversed', off: 'strokeOff', short: 'strokeShort' } as const satisfies Record<StrokeMiss, StringKey>;
+/** MISS_SHOWN_MS is how long a rejected trace stays on the canvas in red. */
+const MISS_SHOWN_MS = 700;
+
+const pathLength = (points: readonly Point[]) => points.slice(1).reduce((sum, p, i) => sum + dist(points[i], p), 0);
+
+/**
+ * strokeMiss checks a trace against the stroke's centre line: it must run the
+ * same way and stay close. It returns null for an accepted trace, otherwise why it missed.
+ */
+function strokeMiss(trace: readonly Point[], median: readonly Point[]): StrokeMiss | null {
+  if (trace.length < 2) return StrokeMiss.Short;
   const a = resample(trace, 12);
   const b = resample(median, 12);
   const avg = a.reduce((sum, p, i) => sum + dist(p, b[i]), 0) / a.length;
-  return avg < MAX_DISTANCE && dist(a[0], b[0]) < dist(a[0], b[b.length - 1]) + 40;
+  const sameWay = dist(a[0], b[0]) < dist(a[0], b[b.length - 1]) + 40;
+  if (avg < MAX_DISTANCE && sameWay) return null;
+  if (!sameWay) return StrokeMiss.Reversed;
+  return pathLength(trace) < pathLength(median) * 0.5 ? StrokeMiss.Short : StrokeMiss.Off;
 }
 
-/** WriteState is the tracing progress: strokes done, misses so far, and the stroke shown by the demo. */
-type WriteState = { done: number; misses: number; strokeMisses: number; demo: number | null };
+/**
+ * WriteState is the tracing progress: strokes done, misses so far, the stroke shown by the demo,
+ * and the last rejected trace with why it missed, shown in red until the next try.
+ */
+type WriteState = {
+  done: number;
+  misses: number;
+  strokeMisses: number;
+  demo: number | null;
+  missed: { trace: readonly Point[]; why: StrokeMiss } | null;
+};
 
 type Props = { word: WordId; char: string; locale: Locale; onGraded: (correct: boolean) => void };
 
@@ -64,7 +90,7 @@ export function WriteExercise(props: Props) {
   const data = STROKES[props.char];
   const w = getWord(props.word);
   const size = useCompact() ? 230 : 290;
-  const [state, setState] = useState<WriteState>({ done: 0, misses: 0, strokeMisses: 0, demo: null });
+  const [state, setState] = useState<WriteState>({ done: 0, misses: 0, strokeMisses: 0, demo: null, missed: null });
   const [trace, setTrace] = useState<readonly Point[]>([]);
   const canvas = useRef<ComponentRef<typeof View>>(null);
   const origin = useRef<Point>([0, 0]);
@@ -82,11 +108,13 @@ export function WriteExercise(props: Props) {
     raw.current = [];
     setTrace([]);
     if (finished || points.length < 2) return;
-    if (!matchesStroke(points, data.medians[state.done])) {
-      setState((s) => ({ ...s, misses: s.misses + 1, strokeMisses: s.strokeMisses + 1 }));
+    const why = strokeMiss(points, data.medians[state.done]);
+    if (why) {
+      setState((s) => ({ ...s, misses: s.misses + 1, strokeMisses: s.strokeMisses + 1, missed: { trace: points, why } }));
+      setTimeout(() => setState((s) => (s.missed?.trace === points ? { ...s, missed: { ...s.missed, trace: [] } } : s)), MISS_SHOWN_MS);
       return;
     }
-    const next = { ...state, done: state.done + 1, strokeMisses: 0 };
+    const next = { ...state, done: state.done + 1, strokeMisses: 0, missed: null };
     setState(next);
     if (next.done < data.strokes.length) return;
     playSound(next.misses <= MAX_MISSES ? SoundEffect.Correct : SoundEffect.Wrong);
@@ -104,6 +132,7 @@ export function WriteExercise(props: Props) {
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: (e) => {
         raw.current = [pagePoint(e)];
+        setState((s) => (s.missed?.trace.length ? { ...s, missed: { ...s.missed, trace: [] } } : s));
         canvas.current?.measureInWindow((x, y) => {
           origin.current = [x, y];
         });
@@ -129,6 +158,7 @@ export function WriteExercise(props: Props) {
     return ui.line;
   };
   const current = data.medians[state.done];
+  const hintKey: StringKey = state.missed ? MISS_HINT[state.missed.why] : tracesWithFinger() ? 'traceHint' : 'traceHintMouse';
 
   return (
     <ExerciseLayout title={t(props.locale, 'write')} scrollEnabled={false}>
@@ -168,6 +198,17 @@ export function WriteExercise(props: Props) {
               {!finished && state.demo === null && current && (
                 <Circle cx={current[0][0]} cy={current[0][1]} r={34} fill={COLORS.sky} opacity={0.85} />
               )}
+              {state.missed && state.missed.trace.length > 1 && (
+                <Polyline
+                  points={state.missed.trace.map((p) => p.join(',')).join(' ')}
+                  stroke={COLORS.red}
+                  strokeWidth={46}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                  opacity={0.6}
+                />
+              )}
               {trace.length > 1 && (
                 <Polyline
                   points={trace.map((p) => p.join(',')).join(' ')}
@@ -182,13 +223,8 @@ export function WriteExercise(props: Props) {
             </G>
           </Svg>
         </View>
-        <Text style={styles.hint}>
-          {finished
-            ? ''
-            : `${t(props.locale, 'strokeOf')} ${state.done + 1} / ${data.strokes.length} · ${t(
-                props.locale,
-                state.strokeMisses > 0 ? 'tryStroke' : 'traceHint',
-              )}`}
+        <Text style={[styles.hint, state.missed && styles.missHint]}>
+          {finished ? '' : `${t(props.locale, 'strokeOf')} ${state.done + 1} / ${data.strokes.length} · ${t(props.locale, hintKey)}`}
         </Text>
         <Press3D label={t(props.locale, 'watchStrokes')} onPress={playDemo} bg={UI.surface} edge={UI.line} radius={14}>
           <Text style={styles.demo}>{t(props.locale, 'watchStrokes')}</Text>
@@ -222,5 +258,6 @@ const styles = StyleSheet.create({
   center: { alignItems: 'center', gap: 12 },
   canvas: { backgroundColor: UI.surface, borderRadius: 20, borderWidth: 3, borderColor: UI.primary, overflow: 'hidden' },
   hint: { fontSize: 14, fontWeight: '700', color: UI.muted, textAlign: 'center', minHeight: 20 },
+  missHint: { color: COLORS.red },
   demo: { fontSize: 15, fontWeight: '900', color: COLORS.sky, paddingHorizontal: 18, paddingVertical: 10 },
 });

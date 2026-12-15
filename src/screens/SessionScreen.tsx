@@ -21,7 +21,7 @@ import { useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Button, ButtonTone, Chip, Coin, Flame, Heart, Star } from '../components/ui';
 import { answerOf, levelOfItem, skillOf, type SessionItem } from '../content/lookup';
-import type { HskLevel, Locale } from '../content/types';
+import type { HskLevel, Lesson, Locale } from '../content/types';
 import { pinyinModeFor, ReadingProvider, type ReadingSettings } from '../components/readingMode';
 import { Burst, Confetti, Odometer } from '../celebration/effects';
 import { LevelBar } from '../celebration/LevelBar';
@@ -32,13 +32,27 @@ import { playSound, SoundEffect } from '../sfx';
 import { sessionAccuracy, sessionReducer, sessionStars, sessionXp, startSession, type Session } from '../state/session';
 import { COLORS, ThemeStyle, UI } from '../theme';
 import { useThemeStyle } from '../appearance/store';
+import { tagsOf, type Tag } from '../content/grammarTags';
+import { isUmbrellaTag, type WeakRoundStart } from '../state/weakSpots';
+import { tagName, wt } from './mistakes/strings';
+import { WeakResults } from './mistakes/WeakResults';
 
-/** SessionMode tells a normal lesson apart from a mistake-book review and a spaced (FSRS) word review. */
-export const SessionMode = { Lesson: 'lesson', Review: 'review', Srs: 'srs' } as const;
+/**
+ * SessionMode tells a normal lesson apart from a mistake-book review, a spaced (FSRS) word review and a
+ * weak-spot round.
+ */
+export const SessionMode = { Lesson: 'lesson', Review: 'review', Srs: 'srs', Weak: 'weak' } as const;
 export type SessionMode = (typeof SessionMode)[keyof typeof SessionMode];
 
+/**
+ * AfterSession says where the learner asked to go from the results: home, the next lesson,
+ * another weak-spot round, or their weak spots.
+ */
+export const AfterSession = { Home: 'home', Next: 'next', Again: 'again', WeakSpots: 'weakSpots' } as const;
+export type AfterSession = (typeof AfterSession)[keyof typeof AfterSession];
+
 /** SessionResult is what a finished session reports back to saved progress. */
-export type SessionResult = { xp: number; ms: number; missed: readonly string[]; keys: readonly string[] };
+export type SessionResult = { xp: number; ms: number; missed: readonly string[]; keys: readonly string[]; after: AfterSession };
 
 type Props = {
   items: readonly SessionItem[];
@@ -47,8 +61,15 @@ type Props = {
   /** totalXp is the learner's XP before this session, for the level bar on the results screen. */
   totalXp: number;
   onExit: () => void;
-  onMistake: (key: string) => void;
+  /** onAnswer hears every graded answer of an exercise from the course (not word reviews, whose keys are words). */
+  onAnswer?: (key: string, correct: boolean) => void;
   onComplete: (result: SessionResult) => void;
+  /** weak is the round being played in weak-spot mode, for its results page. */
+  weak?: WeakRoundStart;
+  /** weakTags are the learner's weak spots as they stand now; a lesson's results name any that are new since it began. */
+  weakTags?: readonly Tag[];
+  /** next is the lesson the results offer to start straight away, when there is one. */
+  next?: Lesson | null;
 };
 
 /**
@@ -67,18 +88,38 @@ export function SessionScreen(props: Props) {
   const { locale } = props;
   const [session, dispatch] = useReducer(sessionReducer, props.items, startSession);
   const [startedAt] = useState(() => Date.now());
+  const [weakAtStart] = useState(() => props.weakTags ?? []);
   const heartScale = useSharedValue(1);
   const heartStyle = useAnimatedStyle(() => ({ transform: [{ scale: heartScale.value }] }));
   const { phase } = session;
 
+  if (phase.kind === 'finished' && props.weak) {
+    const keys = [...new Set(session.queue.map((i) => i.key))];
+    const finish = (after: AfterSession) =>
+      props.onComplete({ xp: sessionXp(session), ms: Date.now() - startedAt, missed: session.missed, keys, after });
+    return (
+      <WeakResults
+        focus={props.weak.focus}
+        keys={keys}
+        missed={session.missed}
+        cleared={props.weak.fromBook.filter((k) => !session.missed.includes(k)).length}
+        locale={locale}
+        onAgain={() => finish(AfterSession.Again)}
+        onDone={() => finish(AfterSession.Home)}
+      />
+    );
+  }
+
   if (phase.kind === 'finished') {
     return (
       <Results
+        newWeakSpot={(props.weakTags ?? []).find((tag) => !weakAtStart.includes(tag)) ?? null}
         session={session}
         mode={props.mode}
         locale={locale}
         startedAt={startedAt}
         totalXp={props.totalXp}
+        next={props.next ?? null}
         onDone={props.onComplete}
       />
     );
@@ -107,10 +148,8 @@ export function SessionScreen(props: Props) {
     playSound(correct ? SoundEffect.Correct : SoundEffect.Wrong);
     const answer = answerOf(item.exercise);
     if (answer) speakChinese(answer.hanzi);
-    if (!correct) {
-      heartScale.value = withSequence(withTiming(1.5, { duration: 120 }), withSpring(1));
-      props.onMistake(item.key);
-    }
+    if (!correct) heartScale.value = withSequence(withTiming(1.5, { duration: 120 }), withSpring(1));
+    props.onAnswer?.(item.key, correct);
     dispatch({ type: 'graded', correct });
   };
 
@@ -134,6 +173,8 @@ export function SessionScreen(props: Props) {
           <Text style={styles.heartCount}>{session.hearts}</Text>
         </Animated.View>
       </View>
+
+      {props.weak && <FocusTag weak={props.weak} itemKey={item.key} locale={locale} />}
 
       <View style={styles.body}>
         <Animated.View key={session.position} entering={FadeInRight.duration(260)} style={styles.body}>
@@ -167,6 +208,18 @@ const SHEET_IN = SlideInDown.duration(200).easing(Easing.out(Easing.cubic));
 
 /** MARK_IN fades the verdict mark and mascot in just behind the sheet. */
 const MARK_IN = FadeIn.delay(80).duration(160);
+/** FocusTag tells the learner, during a weak-spot round, which weak spot the current question works on. */
+function FocusTag(props: { weak: WeakRoundStart; itemKey: string; locale: Locale }) {
+  const tags = tagsOf(props.itemKey);
+  const matching = props.weak.focus.filter((f) => tags.includes(f.tag));
+  const focus = matching.find((f) => !isUmbrellaTag(f.tag)) ?? matching[0];
+  return (
+    <View style={styles.focus}>
+      <Chip label={wt(props.locale, 'weakSpots')} bg={UI.locked} ink={UI.muted} />
+      {focus && <Chip label={tagName(focus.tag, props.locale)} bg={UI.goldSoft} ink={UI.goldInk} />}
+    </View>
+  );
+}
 
 /**
  * Feedback is the result sheet that slides up after each answer: a verdict
@@ -251,6 +304,10 @@ function Results(props: {
   locale: Locale;
   startedAt: number;
   totalXp: number;
+  /** newWeakSpot is a weak spot that appeared during this session, named in one line with a way to it. */
+  newWeakSpot: Tag | null;
+  /** next is the lesson to go on to; with one, the results lead there and home becomes the quiet choice. */
+  next: Lesson | null;
   onDone: (result: SessionResult) => void;
 }) {
   const { session, locale } = props;
@@ -265,7 +322,7 @@ function Results(props: {
   const listed = review ? keys.filter((k) => !session.missed.includes(k)) : session.missed;
   const listTitle = review ? t(locale, 'cleared') : `${t(locale, 'yourMistakes')} · ${session.missed.length}`;
 
-  const finish = () => props.onDone({ xp, ms, missed: session.missed, keys });
+  const finish = (after: AfterSession) => props.onDone({ xp, ms, missed: session.missed, keys, after });
 
   return (
     <View style={styles.screen}>
@@ -336,10 +393,34 @@ function Results(props: {
             {props.mode === SessionMode.Lesson && <Text style={styles.reviewNote}>{t(locale, 'savedToBook')}</Text>}
           </Animated.View>
         )}
+        {props.newWeakSpot && (
+          <Animated.View entering={FadeInDown.delay(940)} style={styles.weakNotice}>
+            <Text style={styles.weakNoticeText}>{wt(locale, 'newWeakSpot', { name: tagName(props.newWeakSpot, locale) })}</Text>
+            <Pressable accessibilityRole="button" onPress={() => finish(AfterSession.WeakSpots)} style={({ pressed }) => pressed && styles.pressed}>
+              <Text style={styles.weakNoticeLink}>{wt(locale, 'seeWeakSpots')}</Text>
+            </Pressable>
+          </Animated.View>
+        )}
       </ScrollView>
-      <View style={styles.footer}>
-        <Button label={t(locale, 'continue')} onPress={finish} />
-      </View>
+      {props.next ? (
+        <View style={styles.footer}>
+          <Text style={styles.upNext} numberOfLines={1}>
+            {`${t(locale, 'upNext')} · ${props.next.title[locale]}`}
+          </Text>
+          <View style={styles.footerRow}>
+            <View style={styles.flex}>
+              <Button label={t(locale, 'myPath')} tone={ButtonTone.Quiet} onPress={() => finish(AfterSession.Home)} />
+            </View>
+            <View style={styles.flex}>
+              <Button label={t(locale, 'nextLesson')} onPress={() => finish(AfterSession.Next)} />
+            </View>
+          </View>
+        </View>
+      ) : (
+        <View style={styles.footer}>
+          <Button label={t(locale, 'continue')} onPress={() => finish(AfterSession.Home)} />
+        </View>
+      )}
     </View>
   );
 }
@@ -465,5 +546,23 @@ const styles = StyleSheet.create({
   reviewTitle: { fontSize: 18, fontWeight: '900' },
   reviewNote: { fontSize: 13, color: UI.muted, fontWeight: '700', textAlign: 'center' },
   missed: { gap: 6 },
+  focus: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingHorizontal: 20, paddingBottom: 2 },
+  weakNotice: {
+    alignSelf: 'stretch',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    borderWidth: 1.5,
+    borderColor: UI.line,
+    backgroundColor: UI.surface,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  weakNoticeText: { flex: 1, fontSize: 14, fontWeight: '700' },
+  weakNoticeLink: { fontSize: 14, fontWeight: '900', color: UI.primaryEdge },
   footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, borderTopWidth: 2, borderTopColor: UI.line },
+  footerRow: { flexDirection: 'row', gap: 12 },
+  flex: { flex: 1 },
+  upNext: { fontSize: 13, fontWeight: '800', color: UI.muted, textAlign: 'center', marginBottom: 8 },
 });

@@ -5,8 +5,8 @@ const PLACEMENT_COPY = {
   step: { en: 'Step {n} of {total}', id: 'Langkah {n} dari {total}' },
   welcomeTitle: { en: 'Where should you start?', id: 'Mulai dari mana?' },
   welcomeHint: {
-    en: 'Pick a level. If you can read its sentence, you are ready for it.',
-    id: 'Pilih level. Kalau kamu bisa membaca kalimatnya, kamu siap untuk level itu.',
+    en: 'Skip what you already know and start where you are, not from zero. If you can read a level’s sentence, you are ready for it.',
+    id: 'Lewati yang sudah kamu kuasai dan mulai dari posisimu, bukan dari nol. Kalau kamu bisa membaca kalimat suatu level, kamu siap untuk level itu.',
   },
   level1Title: { en: "I'm new to Chinese", id: 'Saya baru mulai belajar Mandarin' },
   level1Hint: { en: 'Sounds, tones and first words', id: 'Bunyi, nada, dan kata pertama' },

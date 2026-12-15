@@ -27,10 +27,10 @@ await sleep(300);
 const next = locale === 'id' ? 'Lanjut' : 'Next';
 const start = locale === 'id' ? 'Pilih jalurku' : 'Choose my line';
 const bad = [];
-for (let i = 1; i <= 5; i++) {
+for (let i = 1; i <= 8; i++) {
   await sleep(700);
   await p.screenshot({ path: `${shots}/${locale}-${size}-${i}.png` });
-  const label = i === 5 ? start : next;
+  const label = i === 8 ? start : next;
   const box = await p.evaluate((label) => {
     const el = [...document.querySelectorAll('[role=button]')].find((e) => e.innerText.trim() === label);
     return el ? el.getBoundingClientRect().bottom : -1;

@@ -1,35 +1,46 @@
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import Svg, { Circle, Path } from 'react-native-svg';
 import { accounts, AccountStatus, SyncState, useAccount, type AccountUser, type AuthError } from '../account/account';
 import { at, errorText, type AccountStringKey } from '../account/strings';
 import { AuthSheet, BottomSheet, Link } from './account/AuthPanel';
 import { GuestMark } from './account/AccountAvatar';
 import { QuestionTop } from './onboarding/parts';
-import { BrandSignature } from '../brand/Brand';
-import { ThemePicker } from '../appearance/ThemePicker';
+import { BrandGlyph, BrandSignature } from '../brand/Brand';
+import { ThemePicker, useAppearanceSummary } from '../appearance/ThemePicker';
+import { APPEARANCE_STRINGS } from '../appearance/themes';
 import { Panda } from '../components/characters';
 import { Text } from '../components/Text';
-import { StatsRow, TrophyRoom } from '../celebration/AchievementsPanel';
+import { AchievementsCard, StatsRow, TrophyRoom } from '../celebration/AchievementsPanel';
+import { ct } from '../celebration/strings';
+import { MenuGroup, MenuRow } from '../components/MenuList';
 import { LevelBar } from '../celebration/LevelBar';
-import { Button, ButtonTone, useCardShape } from '../components/ui';
+import { Button, ButtonTone, ScreenHeader, useCardShape } from '../components/ui';
 import { useThemeStyle } from '../appearance/store';
 import type { Locale } from '../content/types';
 import type { Progress } from '../state/progress';
 import type { LineId } from '../content/lines';
 import { passedLessons } from '../state/course';
 import { currentHskLevel, LineMap } from './lines/LineHome';
-import { MyLines } from './lines/MyLines';
+import { linesSummary, MY_LINES_TITLE, MyLines } from './lines/MyLines';
 import { COLORS, ThemeStyle, UI } from '../theme';
+import { InviteSheet, PeopleMark } from '../sharing/InviteSheet';
+import { st } from '../sharing/strings';
 
-/** MeSheet is the sheet open over the Me tab: the sign-up / sign-in form, or a signed-in learner's account settings. */
-const MeSheet = { Auth: 'auth', Settings: 'settings' } as const;
+/** MeSheet is the sheet open over the Me tab: the sign-up / sign-in form, a signed-in learner's account settings, or inviting friends. */
+const MeSheet = { Auth: 'auth', Settings: 'settings', Invite: 'invite' } as const;
 type MeSheet = (typeof MeSheet)[keyof typeof MeSheet];
+
+/** MePage is the part of Me on screen: the overview, or one of the topics its rows open. */
+const MePage = { Overview: 'overview', Achievements: 'achievements', Lines: 'lines', Appearance: 'appearance' } as const;
+type MePage = (typeof MePage)[keyof typeof MePage];
 
 /**
  * AccountScreen is the Me page, opened from the avatar and stats at the head of the home screen,
- * with a back arrow home. The account sits in the profile card on top: guests sign up or in from there, signed-in learners see their sync state and open settings from the gear. Below it
- * everyone sees their numbers, learning lines, appearance and achievements.
+ * with a back arrow home. The overview fits on about one screen: the profile card (where the
+ * account lives), the headline numbers, a short achievements card, and a menu of rows for the
+ * learning lines, inviting friends and appearance. Each of those opens its own page or sheet,
+ * whose back arrow returns to the overview.
  */
 export function AccountScreen(props: {
   progress: Progress;
@@ -38,48 +49,103 @@ export function AccountScreen(props: {
   onGoals: (goals: readonly LineId[]) => void;
   /** onBack returns to the home screen, whose avatar and stats opened Me. */
   onBack: () => void;
+  /** onShared records that the learner sent an invitation, for the first-share badge. */
+  onShared: () => void;
+  /** onFriends saves how many friends have joined through the learner's link. */
+  onFriends: (count: number) => void;
+  /** onHideProgress keeps an invited learner's progress out of (or back in) their inviter's list. */
+  onHideProgress: (hidden: boolean) => void;
 }) {
   const { account } = useAccount();
   const [mapOpen, setMapOpen] = useState(false);
+  const [page, setPage] = useState<MePage>(MePage.Overview);
   const passed = passedLessons(props.progress);
-  const locale = props.progress.locale;
+  const { locale, line, goals } = props.progress;
   const user = account.status === AccountStatus.SignedIn ? account.user : null;
   const [sheet, setSheet] = useState<MeSheet | null>(null);
+  const appearance = useAppearanceSummary(locale);
+  const friends = props.progress.feats.friends;
   return (
     <View style={styles.flex}>
-      <QuestionTop locale={locale} onBack={props.onBack} />
-      <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
-        {account.status === AccountStatus.Loading ? (
-          <View style={styles.center}>
-            <ActivityIndicator color={UI.primary} size="large" />
-            <Text style={styles.muted}>{at(locale, 'loading')}</Text>
-          </View>
-        ) : (
-          <ProfileHero
-            user={user}
-            sync={account.status === AccountStatus.SignedIn ? account.sync : null}
-            xp={props.progress.xp}
-            locale={locale}
-            onAuth={() => setSheet(MeSheet.Auth)}
-            onSettings={() => setSheet(MeSheet.Settings)}
-          />
+      <QuestionTop locale={locale} onBack={page === MePage.Overview ? props.onBack : () => setPage(MePage.Overview)} />
+      <ScrollView key={page} contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
+        {page === MePage.Overview && (
+          <>
+            {account.status === AccountStatus.Loading ? (
+              <View style={styles.center}>
+                <ActivityIndicator color={UI.primary} size="large" />
+                <Text style={styles.muted}>{at(locale, 'loading')}</Text>
+              </View>
+            ) : (
+              <ProfileHero
+                user={user}
+                sync={account.status === AccountStatus.SignedIn ? account.sync : null}
+                xp={props.progress.xp}
+                locale={locale}
+                onAuth={() => setSheet(MeSheet.Auth)}
+                onSettings={() => setSheet(MeSheet.Settings)}
+              />
+            )}
+            <StatsRow progress={props.progress} />
+            <AchievementsCard progress={props.progress} onOpen={() => setPage(MePage.Achievements)} />
+            <MenuGroup>
+              <MenuRow
+                first
+                icon={<BrandGlyph size={18} />}
+                title={MY_LINES_TITLE[locale]}
+                detail={linesSummary(line, goals, locale)}
+                onPress={() => setPage(MePage.Lines)}
+              />
+              <MenuRow
+                icon={<PeopleMark />}
+                title={st(locale, 'inviteRow')}
+                detail={friends > 0 ? st(locale, 'inviteRowJoined', { n: friends }) : st(locale, 'inviteRowSub')}
+                onPress={() => setSheet(MeSheet.Invite)}
+              />
+              {appearance && (
+                <MenuRow
+                  icon={<PaletteMark />}
+                  title={APPEARANCE_STRINGS.title[locale]}
+                  detail={appearance}
+                  onPress={() => setPage(MePage.Appearance)}
+                />
+              )}
+            </MenuGroup>
+            <BrandSignature />
+          </>
         )}
-        <StatsRow progress={props.progress} />
-        <MyLines
-          line={props.progress.line}
-          goals={props.progress.goals}
-          locale={locale}
-          onGoals={props.onGoals}
-          onOpen={props.onLine}
-          onMap={() => setMapOpen(true)}
-        />
-        <ThemePicker locale={locale} />
-        <TrophyRoom progress={props.progress} />
-        <BrandSignature />
+        {page === MePage.Achievements && (
+          <>
+            <ScreenHeader title={ct(locale, 'achievements')} />
+            <TrophyRoom progress={props.progress} />
+          </>
+        )}
+        {page === MePage.Lines && (
+          <MyLines line={line} goals={goals} locale={locale} onGoals={props.onGoals} onOpen={props.onLine} onMap={() => setMapOpen(true)} />
+        )}
+        {page === MePage.Appearance && <ThemePicker locale={locale} />}
       </ScrollView>
       {/* The sign-in sheet closes itself by disappearing once someone is signed in; settings need someone signed in. */}
       {sheet === MeSheet.Auth && !user && <AuthSheet locale={locale} google onClose={() => setSheet(null)} />}
-      {sheet === MeSheet.Settings && user && <AccountSheet locale={locale} user={user} onClose={() => setSheet(null)} />}
+      {sheet === MeSheet.Settings && user && (
+        <AccountSheet
+          locale={locale}
+          user={user}
+          referral={props.progress.referral}
+          onHideProgress={props.onHideProgress}
+          onClose={() => setSheet(null)}
+        />
+      )}
+      {sheet === MeSheet.Invite && (
+        <InviteSheet
+          progress={props.progress}
+          user={user}
+          onSignIn={() => setSheet(MeSheet.Auth)}
+          onShared={props.onShared}
+          onFriends={props.onFriends}
+          onClose={() => setSheet(null)}
+        />
+      )}
       {mapOpen && (
         <LineMap
           line={props.progress.line}
@@ -188,7 +254,13 @@ function ProfileHero(props: {
 const displayName = (user: AccountUser, locale: Locale) => user.name ?? user.email?.split('@')[0] ?? at(locale, 'learner');
 
 /** AccountSheet holds the signed-in learner's account settings: who they are signed in as, sign-out and account deletion. */
-function AccountSheet(props: { locale: Locale; user: AccountUser; onClose: () => void }) {
+function AccountSheet(props: {
+  locale: Locale;
+  user: AccountUser;
+  referral: Progress['referral'];
+  onHideProgress: (hidden: boolean) => void;
+  onClose: () => void;
+}) {
   const { locale } = props;
   const [confirmDelete, setConfirmDelete] = useState<{ busy: boolean; error: AuthError | null } | null>(null);
 
@@ -210,6 +282,18 @@ function AccountSheet(props: { locale: Locale; user: AccountUser; onClose: () =>
           {props.user.email ?? displayName(props.user, locale)}
         </Text>
       </View>
+      {/* Only a learner who came through a friend's link has someone to show their progress to. */}
+      {props.referral && (
+        <View style={styles.toggle}>
+          <Text style={styles.toggleText}>{st(locale, 'shareMine')}</Text>
+          <Switch
+            value={!props.referral.hidden}
+            onValueChange={(on) => props.onHideProgress(!on)}
+            trackColor={{ true: UI.primary, false: UI.lineEdge }}
+            accessibilityLabel={st(locale, 'shareMine')}
+          />
+        </View>
+      )}
       <Button
         label={at(locale, 'signOut')}
         tone={ButtonTone.Quiet}
@@ -236,6 +320,24 @@ function AccountSheet(props: { locale: Locale; user: AccountUser; onClose: () =>
   );
 }
 
+
+/** PaletteMark is the Appearance row's icon: a painter's palette. */
+function PaletteMark() {
+  return (
+    <Svg width={20} height={20} viewBox="0 0 24 24">
+      <Path
+        d="M12 3a9 9 0 100 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1 0-.9.7-1.5 1.6-1.5H16a5 5 0 005-5c0-4.3-4-7.8-9-7.8z"
+        stroke={UI.primaryEdge}
+        strokeWidth={1.7}
+        fill="none"
+        strokeLinejoin="round"
+      />
+      <Circle cx={7.5} cy={11.5} r={1.3} fill={UI.primaryEdge} />
+      <Circle cx={10.5} cy={7.5} r={1.3} fill={UI.primaryEdge} />
+      <Circle cx={15} cy={8} r={1.3} fill={UI.primaryEdge} />
+    </Svg>
+  );
+}
 
 function ChevronMark() {
   return (
@@ -313,6 +415,8 @@ const styles = StyleSheet.create({
   whoBox: { gap: 2, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   who: { fontSize: 16, fontWeight: '700', color: UI.ink },
   links: { alignItems: 'center', gap: 12, paddingTop: 4 },
+  toggle: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
+  toggleText: { flex: 1, fontSize: 14.5, lineHeight: 20, color: UI.ink },
   danger: { gap: 10, padding: 14, borderRadius: 16, backgroundColor: UI.badSoft },
   dangerText: { fontSize: 14, fontWeight: '600', color: COLORS.badEdge },
 });

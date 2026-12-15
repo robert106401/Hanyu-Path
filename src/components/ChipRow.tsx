@@ -2,9 +2,9 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { UI } from '../theme';
 import { Text } from './Text';
 
-/** ChipRow is one filter: a label and a row of choices, exactly one selected. */
+/** ChipRow is one filter: an optional label and a row of choices, exactly one selected. */
 export function ChipRow<T extends string | number>(props: {
-  label: string;
+  label?: string;
   values: readonly T[];
   selected: T;
   name: (v: T) => string;
@@ -12,7 +12,7 @@ export function ChipRow<T extends string | number>(props: {
 }) {
   return (
     <View style={styles.filter}>
-      <Text style={styles.filterLabel}>{props.label}</Text>
+      {props.label && <Text style={styles.filterLabel}>{props.label}</Text>}
       <View style={styles.chips}>
         {props.values.map((v) => {
           const on = v === props.selected;

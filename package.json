@@ -40,7 +40,11 @@
     "check:share": "tsx scripts/check-share.ts",
     "check:platform": "tsx scripts/check-platform.ts",
     "check:native": "tsx scripts/check-platform.ts && expo export -p ios --output-dir dist-native/ios && expo export -p android --output-dir dist-native/android",
-    "gen:sfx": "tsx scripts/gen-sfx.ts"
+    "gen:sfx": "tsx scripts/gen-sfx.ts",
+    "check:tags": "tsx scripts/check-grammar-tags.ts",
+    "check:weak": "tsx scripts/check-weak.ts",
+    "art:sync": "tsx scripts/art.ts sync",
+    "art:missing": "tsx scripts/art.ts missing"
   },
   "private": true
 }

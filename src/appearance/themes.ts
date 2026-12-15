@@ -145,4 +145,9 @@ export const APPEARANCE_STRINGS = {
   kidsHint: { en: 'Bright, with the panda and a trail map', id: 'Ceria, dengan panda dan peta jalur' },
   colours: { en: 'Colour', id: 'Warna' },
   defaultColour: { en: 'Default', id: 'Bawaan' },
+  pictures: { en: 'Word pictures', id: 'Gambar kosakata' },
+  drawings: { en: 'Drawings', id: 'Gambar garis' },
+  drawingsHint: { en: 'The original set, every word', id: 'Set asli, semua kata' },
+  illustrations: { en: 'Illustrations', id: 'Ilustrasi' },
+  illustrationsHint: { en: 'Painted scenes, added unit by unit', id: 'Adegan berwarna, ditambah per unit' },
 } as const satisfies Record<string, Gloss>;
