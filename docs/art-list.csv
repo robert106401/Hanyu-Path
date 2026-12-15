@@ -1448,78 +1448,78 @@ huanbao-environmental.webp,环保,huánbǎo,environmental protection,4,hsk4-u15,
 baohu-protect.webp,保护,bǎohù,to protect,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:507,Backdrop
 diqiu-earth.webp,地球,dìqiú,the Earth,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:521,Backdrop Earth Sparkle
 quanqiu-whole.webp,全球,quánqiú,the whole world,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:529,Backdrop Earth
-jingju-peking.webp,京剧,jīngjù,Peking opera,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:166,Backdrop OperaFace Sparkle
-juyuan-theatre.webp,剧院,jùyuàn,theatre,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:174,Backdrop OperaFace
-yanchu-performance.webp,演出,yǎnchū,performance; to perform,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:186,Stage Performer Heads
-yanyuan-actor.webp,演员,yǎnyuán,actor; actress,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:194,Backdrop Performer Sparkle
-yan-act.webp,演,yǎn,to act; to perform,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:203,Stage Performer
-huaju-stage.webp,话剧,huàjù,stage play,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:216,Stage Place LiArt RinaArt
-guanzhong-audience.webp,观众,guānzhòng,audience,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:231,Backdrop Heads
-guankan-watch.webp,观看,guānkàn,to watch,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:239,Backdrop Performer Place RinaArt LiArt
-jingcai-wonderful.webp,精彩,jīngcǎi,wonderful,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:252,Stage Performer Sparkle
-pai-row.webp,排,pái,row; to line up,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:262,Backdrop
-geshou-singer.webp,歌手,gēshǒu,singer,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:284,Backdrop Place RinaArt Mic Note
-gesheng-singing.webp,歌声,gēshēng,singing,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:295,Backdrop Note
-yanchang-sing.webp,演唱,yǎnchàng,to sing (on stage),4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:305,Stage Performer Mic Note Heads
-liuxing-popular.webp,流行,liúxíng,popular,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:314,Backdrop Note
-tingzhong-listeners.webp,听众,tīngzhòng,listeners,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:330,Backdrop Note
-gangqin-piano.webp,钢琴,gāngqín,piano,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:350,Backdrop Piano
-qin-stringed.webp,琴,qín,(stringed) instrument,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:356,Backdrop Note
-tan-play.webp,弹,tán,"to play (piano, guitar)",4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:366,Backdrop Keys Note
-yishu-art.webp,艺术,yìshù,art,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:380,Backdrop
-gongfu-kung.webp,功夫,gōngfu,kung fu; effort,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:397,Backdrop
-xingfen-excited.webp,兴奋,xīngfèn,excited,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:419,Backdrop Place LiArt Sparkle
-jidong-excited.webp,激动,jīdòng,excited; moved,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:430,Backdrop Place RinaArt
-ganren-moving.webp,感人,gǎnrén,moving; touching,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:445,Backdrop Place RinaArt
-bofang-broadcast.webp,播放,bōfàng,to broadcast; to play,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:465,Backdrop TV OperaFace
-shouting-listen.webp,收听,shōutīng,to listen in,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:475,Backdrop Radio
-yuebing-mooncake.webp,月饼,yuèbing,mooncake,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:62,Backdrop Moon Mooncake
-qingzhu-celebrate.webp,庆祝,qìngzhù,to celebrate,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:70,Backdrop PaperLantern Person Sparkle
-liang-bright.webp,亮,liàng,bright,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:83,Backdrop Moon
-gua-hang.webp,挂,guà,to hang (up),4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:93,Backdrop PaperLantern Arrow Hand
-cai-guess.webp,猜,cāi,to guess,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:103,Backdrop Person ThoughtBubble Label
-laojia-family.webp,老家,lǎojiā,family home (where the family comes from),4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:136,Backdrop HouseFront Person
-qiao-knock.webp,敲,qiāo,to knock,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:115,Backdrop Door Fist
-sunzi-grandson.webp,孙子,sūnzi,grandson,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:146,Backdrop Person Arrow
-sunnv-granddaughter.webp,孙女,sūnnǚ,granddaughter,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:154,Backdrop Person Arrow
-qinqi-relative.webp,亲戚,qīnqi,relative (family),4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:124,Backdrop Person PaperLantern
-minzu-ethnic.webp,民族,mínzú,ethnic group,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:181,Backdrop Person
-jiaxiang-hometown.webp,家乡,jiāxiāng,hometown; home region,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:171,Backdrop HouseFront
-jiejiari-public.webp,节假日,jiéjiàrì,public holidays and festivals,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:192,Backdrop Calendar PaperLantern
-jiari-day.webp,假日,jiàrì,day off; holiday,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:202,Backdrop
-xiongdi-brothers.webp,兄弟,xiōngdì,brothers,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:162,Backdrop Person
-yuefen-month.webp,月份,yuèfèn,month (of the year),4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:231,Backdrop Label
-mo-end.webp,末,mò,end (of a period),4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:242,Backdrop Label
-niandi-end.webp,年底,niándǐ,end of the year,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:221,Backdrop Calendar Label Sparkle
-hongbao-red.webp,红包,hóngbāo,red envelope (gift money),4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:212,Backdrop Envelope Sparkle
-daolai-arrive.webp,到来,dàolái,to arrive; arrival,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:254,Backdrop Sparkle Arrow Label
-aiqing-romantic.webp,爱情,àiqíng,romantic love,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:55,Backdrop Person Heart
-langman-romantic.webp,浪漫,làngmàn,romantic,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:65,Backdrop Moon Heart Sparkle
-yuehui-date.webp,约会,yuēhuì,to date; a date,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:83,Backdrop Person Heart
-xingfu-happy.webp,幸福,xìngfú,happy (life); happiness,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:97,Backdrop Person Sparkle Heart
-yisheng-whole.webp,一生,yìshēng,whole life,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:109,Backdrop Person Arrow
-yongyuan-forever.webp,永远,yǒngyuǎn,forever; always,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:121,Backdrop Heart Sparkle
-youqing-friendship.webp,友情,yǒuqíng,friendship,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:136,Backdrop Person Arm Sparkle
-ganqing-feelings.webp,感情,gǎnqíng,feelings; bond,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:148,Backdrop Person Heart
-xin-heart.webp,心,xīn,heart,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:158,Backdrop Heart
-neixin-inner.webp,内心,nèixīn,inner heart; deep inside,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:165,Backdrop Heart
-xinqing-mood.webp,心情,xīnqíng,mood,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:174,Backdrop MoodFace
-aixin-kindness.webp,爱心,àixīn,kindness; caring heart,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:188,Backdrop Person Arm Heart
-wuhui-misunderstand.webp,误会,wùhuì,to misunderstand; misunderstanding,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:198,Backdrop Person ThoughtBubble Heart Label
-shangxin-sad.webp,伤心,shāngxīn,sad; heartbroken,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:221,Backdrop Person Heart
-nandao-don.webp,难道,nándào,(don't tell me …?; surely not …?),4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:212,Backdrop Person Arm Label
-guyi-purpose.webp,故意,gùyì,on purpose,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:229,Backdrop Target Person Arm
-xianmu-envy.webp,羡慕,xiànmù,to envy; to admire,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:237,Backdrop Person Sparkle ThoughtBubble
-daoqian-apologise.webp,道歉,dàoqiàn,to apologise,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:250,Backdrop Person Arrow
-baoqian-sorry.webp,抱歉,bàoqiàn,sorry (feeling bad),4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:261,Backdrop Person Arm Heart
-yuanliang-forgive.webp,原谅,yuánliàng,to forgive,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:271,Backdrop Person Heart Sparkle
-bao-hold.webp,抱,bào,to hold in one’s arms; to hug,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:282,Backdrop Person Cake Arm
-pei-keep.webp,陪,péi,to keep someone company,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:291,Backdrop Person Heart Arrow
-zhichi-support.webp,支持,zhīchí,to support,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:301,Backdrop Person Arm
-guli-encourage.webp,鼓励,gǔlì,to encourage,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:314,Backdrop Person Sparkle
-huxiang-each.webp,互相,hùxiāng,each other,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:324,Backdrop Person Arrow
-xianghu-mutual.webp,相互,xiānghù,mutual; mutually (formal),4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:333,Backdrop Arrow
-xiangfa-idea.webp,想法,xiǎngfǎ,idea; opinion,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:346,Backdrop Person Bulb
+jingju-peking.webp,京剧,jīngjù,Peking opera,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:166,Backdrop OperaFace Sparkle
+juyuan-theatre.webp,剧院,jùyuàn,theatre,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:174,Backdrop OperaFace
+yanchu-performance.webp,演出,yǎnchū,performance; to perform,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:186,Stage Performer Heads
+yanyuan-actor.webp,演员,yǎnyuán,actor; actress,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:194,Backdrop Performer Sparkle
+yan-act.webp,演,yǎn,to act; to perform,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:203,Stage Performer
+huaju-stage.webp,话剧,huàjù,stage play,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:216,Stage Place LiArt RinaArt
+guanzhong-audience.webp,观众,guānzhòng,audience,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:231,Backdrop Heads
+guankan-watch.webp,观看,guānkàn,to watch,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:239,Backdrop Performer Place RinaArt LiArt
+jingcai-wonderful.webp,精彩,jīngcǎi,wonderful,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:252,Stage Performer Sparkle
+pai-row.webp,排,pái,row; to line up,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:262,Backdrop
+geshou-singer.webp,歌手,gēshǒu,singer,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:284,Backdrop Place RinaArt Mic Note
+gesheng-singing.webp,歌声,gēshēng,singing,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:295,Backdrop Note
+yanchang-sing.webp,演唱,yǎnchàng,to sing (on stage),4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:305,Stage Performer Mic Note Heads
+liuxing-popular.webp,流行,liúxíng,popular,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:314,Backdrop Note
+tingzhong-listeners.webp,听众,tīngzhòng,listeners,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:330,Backdrop Note
+gangqin-piano.webp,钢琴,gāngqín,piano,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:350,Backdrop Piano
+qin-stringed.webp,琴,qín,(stringed) instrument,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:356,Backdrop Note
+tan-play.webp,弹,tán,"to play (piano, guitar)",4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:366,Backdrop Keys Note
+yishu-art.webp,艺术,yìshù,art,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:380,Backdrop
+gongfu-kung.webp,功夫,gōngfu,kung fu; effort,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:397,Backdrop
+xingfen-excited.webp,兴奋,xīngfèn,excited,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:419,Backdrop Place LiArt Sparkle
+jidong-excited.webp,激动,jīdòng,excited; moved,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:430,Backdrop Place RinaArt
+ganren-moving.webp,感人,gǎnrén,moving; touching,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:445,Backdrop Place RinaArt
+bofang-broadcast.webp,播放,bōfàng,to broadcast; to play,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:465,Backdrop TV OperaFace
+shouting-listen.webp,收听,shōutīng,to listen in,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:475,Backdrop Radio
+yuebing-mooncake.webp,月饼,yuèbing,mooncake,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:62,Backdrop Moon Mooncake
+qingzhu-celebrate.webp,庆祝,qìngzhù,to celebrate,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:70,Backdrop PaperLantern Person Sparkle
+liang-bright.webp,亮,liàng,bright,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:83,Backdrop Moon
+gua-hang.webp,挂,guà,to hang (up),4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:93,Backdrop PaperLantern Arrow Hand
+cai-guess.webp,猜,cāi,to guess,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:103,Backdrop Person ThoughtBubble Label
+laojia-family.webp,老家,lǎojiā,family home (where the family comes from),4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:136,Backdrop HouseFront Person
+qiao-knock.webp,敲,qiāo,to knock,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:115,Backdrop Door Fist
+sunzi-grandson.webp,孙子,sūnzi,grandson,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:146,Backdrop Person Arrow
+sunnv-granddaughter.webp,孙女,sūnnǚ,granddaughter,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:154,Backdrop Person Arrow
+qinqi-relative.webp,亲戚,qīnqi,relative (family),4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:124,Backdrop Person PaperLantern
+minzu-ethnic.webp,民族,mínzú,ethnic group,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:181,Backdrop Person
+jiaxiang-hometown.webp,家乡,jiāxiāng,hometown; home region,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:171,Backdrop HouseFront
+jiejiari-public.webp,节假日,jiéjiàrì,public holidays and festivals,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:192,Backdrop Calendar PaperLantern
+jiari-day.webp,假日,jiàrì,day off; holiday,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:202,Backdrop
+xiongdi-brothers.webp,兄弟,xiōngdì,brothers,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:162,Backdrop Person
+yuefen-month.webp,月份,yuèfèn,month (of the year),4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:231,Backdrop Label
+mo-end.webp,末,mò,end (of a period),4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:242,Backdrop Label
+niandi-end.webp,年底,niándǐ,end of the year,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:221,Backdrop Calendar Label Sparkle
+hongbao-red.webp,红包,hóngbāo,red envelope (gift money),4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:212,Backdrop Envelope Sparkle
+daolai-arrive.webp,到来,dàolái,to arrive; arrival,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:254,Backdrop Sparkle Arrow Label
+aiqing-romantic.webp,爱情,àiqíng,romantic love,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:55,Backdrop Person Heart
+langman-romantic.webp,浪漫,làngmàn,romantic,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:65,Backdrop Moon Heart Sparkle
+yuehui-date.webp,约会,yuēhuì,to date; a date,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:83,Backdrop Person Heart
+xingfu-happy.webp,幸福,xìngfú,happy (life); happiness,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:97,Backdrop Person Sparkle Heart
+yisheng-whole.webp,一生,yìshēng,whole life,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:109,Backdrop Person Arrow
+yongyuan-forever.webp,永远,yǒngyuǎn,forever; always,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:121,Backdrop Heart Sparkle
+youqing-friendship.webp,友情,yǒuqíng,friendship,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:136,Backdrop Person Arm Sparkle
+ganqing-feelings.webp,感情,gǎnqíng,feelings; bond,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:148,Backdrop Person Heart
+xin-heart.webp,心,xīn,heart,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:158,Backdrop Heart
+neixin-inner.webp,内心,nèixīn,inner heart; deep inside,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:165,Backdrop Heart
+xinqing-mood.webp,心情,xīnqíng,mood,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:174,Backdrop MoodFace
+aixin-kindness.webp,爱心,àixīn,kindness; caring heart,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:188,Backdrop Person Arm Heart
+wuhui-misunderstand.webp,误会,wùhuì,to misunderstand; misunderstanding,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:198,Backdrop Person ThoughtBubble Heart Label
+shangxin-sad.webp,伤心,shāngxīn,sad; heartbroken,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:221,Backdrop Person Heart
+nandao-don.webp,难道,nándào,(don't tell me …?; surely not …?),4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:212,Backdrop Person Arm Label
+guyi-purpose.webp,故意,gùyì,on purpose,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:229,Backdrop Target Person Arm
+xianmu-envy.webp,羡慕,xiànmù,to envy; to admire,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:237,Backdrop Person Sparkle ThoughtBubble
+daoqian-apologise.webp,道歉,dàoqiàn,to apologise,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:250,Backdrop Person Arrow
+baoqian-sorry.webp,抱歉,bàoqiàn,sorry (feeling bad),4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:261,Backdrop Person Arm Heart
+yuanliang-forgive.webp,原谅,yuánliàng,to forgive,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:271,Backdrop Person Heart Sparkle
+bao-hold.webp,抱,bào,to hold in one’s arms; to hug,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:282,Backdrop Person Cake Arm
+pei-keep.webp,陪,péi,to keep someone company,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:291,Backdrop Person Heart Arrow
+zhichi-support.webp,支持,zhīchí,to support,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:301,Backdrop Person Arm
+guli-encourage.webp,鼓励,gǔlì,to encourage,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:314,Backdrop Person Sparkle
+huxiang-each.webp,互相,hùxiāng,each other,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:324,Backdrop Person Arrow
+xianghu-mutual.webp,相互,xiānghù,mutual; mutually (formal),4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:333,Backdrop Arrow
+xiangfa-idea.webp,想法,xiǎngfǎ,idea; opinion,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:346,Backdrop Person Bulb
 jiating-family.webp,家庭,jiātíng,family; household,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:74,Backdrop HouseFront Person Heart
 fumu-parents.webp,父母,fùmǔ,parents,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:86,Backdrop Person Heart
 fuqin-father.webp,父亲,fùqīn,father,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:94,Backdrop Person
