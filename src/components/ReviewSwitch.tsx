@@ -4,20 +4,21 @@ import { t } from '../i18n';
 import { UI } from '../theme';
 import { Text } from './Text';
 import { Tab, type ReviewTab } from './TabBar';
+import { wt } from '../screens/mistakes/strings';
 
 /** VIDEOS_LABEL names the videos page on the switch. */
 const VIDEOS_LABEL: Record<Locale, string> = { en: 'Videos', id: 'Video' };
 
 
 /**
- * ReviewSwitch sits at the top of the Review button's page and flips between word review, videos and
- * the mistake book, with counts where something is waiting, so the three share one place in the bottom bar.
+ * ReviewSwitch sits at the top of the Review button's page and flips between word review, mistakes (weak
+ * spots and the mistake book) and videos, with counts where something is waiting, so the three share one place in the bottom bar.
  */
 export function ReviewSwitch(props: { tab: ReviewTab; locale: Locale; due: number; mistakes: number; onChange: (tab: ReviewTab) => void }) {
   const items: { tab: ReviewTab; label: string; count: number }[] = [
     { tab: Tab.Words, label: t(props.locale, 'tabWords'), count: props.due },
+    { tab: Tab.Mistakes, label: wt(props.locale, 'mistakes'), count: props.mistakes },
     { tab: Tab.Videos, label: VIDEOS_LABEL[props.locale], count: 0 },
-    { tab: Tab.Mistakes, label: t(props.locale, 'mistakeBook'), count: props.mistakes },
   ];
   return (
     <View style={styles.wrap}>

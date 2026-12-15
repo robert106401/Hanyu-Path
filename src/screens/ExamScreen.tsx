@@ -14,6 +14,8 @@ import { EXAM_SPECS } from '../exam/spec';
 import { et, LEVEL_NAMES, SECTION_NAMES, sectionName, SET_NAMES } from '../exam/strings';
 import { SectionKind, type ExamPaper } from '../exam/types';
 import { COLORS, UI, FONT } from '../theme';
+import { Skill } from '../content/lookup';
+import { wt } from './mistakes/strings';
 
 
 /**
@@ -83,6 +85,10 @@ type Props = {
   onRetry: () => void;
   /** onHandedIn records the attempt when the learner leaves the score report. */
   onHandedIn: (attempt: ExamAttempt) => void;
+  /** practisable tells whether the lessons done so far hold questions of a type, so the report can offer them. */
+  practisable: (skill: Skill) => boolean;
+  /** onPractise leaves the report for a round of course questions of one type. */
+  onPractise: (skill: Skill) => void;
 };
 
 /**
@@ -156,7 +162,19 @@ export function ExamScreen(props: Props) {
       </View>
     );
 
-  if (stage.step === 'report') return <Report paper={paper} title={title} state={state} locale={locale} onExit={(a) => leave(() => { props.onHandedIn(a); props.onExit(); })} onRetry={(a) => leave(() => { props.onHandedIn(a); props.onRetry(); })} />;
+  if (stage.step === 'report')
+    return (
+      <Report
+        paper={paper}
+        title={title}
+        state={state}
+        locale={locale}
+        practisable={props.practisable}
+        onExit={(a) => leave(() => { props.onHandedIn(a); props.onExit(); })}
+        onRetry={(a) => leave(() => { props.onHandedIn(a); props.onRetry(); })}
+        onPractise={(a, skill) => leave(() => { props.onHandedIn(a); props.onPractise(skill); })}
+      />
+    );
 
   const section = paper.sections[stage.section];
   const pages = paperQuestions(paper).filter((q) => q.section === stage.section && q.no > 0);
@@ -296,8 +314,10 @@ function Report(props: {
   title: string;
   state: State;
   locale: Locale;
+  practisable: (skill: Skill) => boolean;
   onExit: (attempt: ExamAttempt) => void;
   onRetry: (attempt: ExamAttempt) => void;
+  onPractise: (attempt: ExamAttempt, skill: Skill) => void;
 }) {
   const { paper, locale, state } = props;
   const scores = scorePaper(paper, state.responses);
@@ -331,6 +351,16 @@ function Report(props: {
           </View>
         </View>
         <Text style={styles.hint}>{et(locale, 'unofficial')}</Text>
+        <LostMost
+          sections={scores
+            .map((s, i) => ({ kind: s.section.kind, points: points[i] }))
+            .filter((s) => s.points < 100 && props.practisable(SECTION_SKILL[s.kind]))
+            .sort((a, b) => a.points - b.points)
+            .slice(0, LOST_MOST)}
+          level={paper.level}
+          locale={locale}
+          onPractise={(kind) => props.onPractise(attempt(), SECTION_SKILL[kind])}
+        />
         {paper.sections.map((section, s) => (
           <View key={section.kind} style={styles.reviewSection}>
             <Text style={styles.reviewTitle}>
@@ -362,6 +392,46 @@ function Report(props: {
           <Button label={et(locale, 'done')} onPress={() => props.onExit(attempt())} />
         </View>
       </View>
+    </View>
+  );
+}
+
+/** SECTION_SKILL is the course question type that trains for each paper section. */
+const SECTION_SKILL: Record<SectionKind, Skill> = {
+  listening: Skill.Listening,
+  reading: Skill.Reading,
+  writing: Skill.Writing,
+};
+
+/** LOST_MOST is how many of the weakest sections the report offers to practise. */
+const LOST_MOST = 2;
+
+/** LostMost offers a round of course questions for the one or two sections that cost the most points. */
+function LostMost(props: { sections: readonly { kind: SectionKind; points: number }[]; level: number; locale: Locale; onPractise: (kind: SectionKind) => void }) {
+  const { locale } = props;
+  if (props.sections.length === 0) return null;
+  return (
+    <View style={styles.lost}>
+      <Text style={styles.lostTitle}>{wt(locale, 'lostMost')}</Text>
+      <Text style={styles.hint}>{wt(locale, 'lostMostHint')}</Text>
+      {props.sections.map((s) => {
+        const name = sectionName(s.kind, props.level);
+        return (
+          <View key={s.kind} style={styles.lostRow}>
+            <Text style={styles.lostName}>
+              {name.zh} · {name.gloss[locale]}
+            </Text>
+            <Text style={styles.lostPoints}>{s.points}</Text>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => props.onPractise(s.kind)}
+              style={({ pressed }) => [styles.lostButton, pressed && styles.pressed]}
+            >
+              <Text style={styles.lostButtonText}>{wt(locale, 'practiseSection')}</Text>
+            </Pressable>
+          </View>
+        );
+      })}
     </View>
   );
 }
@@ -417,6 +487,13 @@ const styles = StyleSheet.create({
   waiting: { alignItems: 'center', gap: 8, paddingVertical: 40 },
   waitingTitle: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
   scoreRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  lost: { borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface, borderRadius: 14, padding: 14, gap: 8 },
+  lostTitle: { fontSize: 16, fontWeight: '900' },
+  lostRow: { flexDirection: 'row', alignItems: 'center', gap: 10, borderTopWidth: 1, borderTopColor: UI.line, paddingTop: 8 },
+  lostName: { flex: 1, fontSize: 15, fontWeight: '700' },
+  lostPoints: { fontSize: 15, fontWeight: '900', color: COLORS.bad },
+  lostButton: { borderRadius: 999, borderWidth: 1.5, borderColor: UI.primary, paddingHorizontal: 14, paddingVertical: 5 },
+  lostButtonText: { fontSize: 14, fontWeight: '800', color: UI.primaryEdge },
   scoreCard: { flexGrow: 1, minWidth: 90, alignItems: 'center', backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, padding: 10 },
   totalCard: { backgroundColor: UI.primary, borderColor: UI.primaryEdge },
   scoreName: { fontWeight: '900', fontFamily: FONT.hanzi },

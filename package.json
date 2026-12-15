@@ -34,7 +34,9 @@
     "check:exams": "tsx scripts/check-exams.ts",
     "check:placement": "tsx scripts/check-placement.ts",
     "build:preview": "expo export -p web && node scripts/build-single-html.mjs dist dist/single.html",
-    "check:share": "tsx scripts/check-share.ts"
+    "check:share": "tsx scripts/check-share.ts",
+    "check:tags": "tsx scripts/check-grammar-tags.ts",
+    "check:weak": "tsx scripts/check-weak.ts"
   },
   "private": true
 }
