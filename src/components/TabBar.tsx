@@ -9,7 +9,7 @@ import { COLORS, UI, FROSTED } from '../theme';
 import { Text } from './Text';
 
 /** Tab lists the home screen's sections reachable from the bottom bar. */
-export const Tab = { Learn: 'learn', Talk: 'talk', Words: 'words', Videos: 'videos', Mistakes: 'mistakes', Exams: 'exams', Explore: 'explore', Me: 'me' } as const;
+export const Tab = { Learn: 'learn', Talk: 'talk', Words: 'words', Grammar: 'grammar', Videos: 'videos', Mistakes: 'mistakes', Exams: 'exams', Explore: 'explore', Me: 'me' } as const;
 export type Tab = (typeof Tab)[keyof typeof Tab];
 
 /** REVIEW_LABEL names the one bottom-bar button that holds both word review and the mistake book. */
@@ -26,11 +26,11 @@ export const EXPLORE_LABEL: Record<Locale, string> = { en: 'Explore', id: 'Jelaj
 const BarItem = { Learn: Tab.Learn, Talk: Tab.Talk, Explore: Tab.Explore, Review: 'review', Exams: Tab.Exams } as const;
 type BarItem = (typeof BarItem)[keyof typeof BarItem];
 
-/** ReviewTab is one of the three pages under the Review button: words, videos and the mistake book. */
-export type ReviewTab = typeof Tab.Words | typeof Tab.Videos | typeof Tab.Mistakes;
+/** ReviewTab is one of the four pages under the Review button: words, the grammar book, the mistake book and videos. */
+export type ReviewTab = typeof Tab.Words | typeof Tab.Grammar | typeof Tab.Videos | typeof Tab.Mistakes;
 
-/** isReviewTab reports whether a tab lives under the Review button (words, videos or the mistake book). */
-export const isReviewTab = (tab: Tab): tab is ReviewTab => tab === Tab.Words || tab === Tab.Videos || tab === Tab.Mistakes;
+/** isReviewTab reports whether a tab lives under the Review button (words, grammar, the mistake book or videos). */
+export const isReviewTab = (tab: Tab): tab is ReviewTab => tab === Tab.Words || tab === Tab.Grammar || tab === Tab.Videos || tab === Tab.Mistakes;
 
 /** labelOf names a bottom-bar button in the learner's language. */
 const labelOf = (locale: Locale, item: BarItem): string => {

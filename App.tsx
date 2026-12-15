@@ -18,6 +18,9 @@ import { reportHandIn } from './src/exam/stats';
 import { ExploreScreen, ExploreSection } from './src/screens/ExploreScreen';
 import { TalkScreen } from './src/screens/TalkScreen';
 import { VideosScreen } from './src/screens/VideosScreen';
+import { grammarPoint } from './src/grammar/book';
+import { GrammarDetail } from './src/grammar/GrammarDetail';
+import { GrammarScreen } from './src/grammar/GrammarScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
 import { FirstRun, type LevelSlot } from './src/screens/onboarding/FirstRun';
 import { PathScreen } from './src/screens/PathScreen';
@@ -43,7 +46,7 @@ import {
 import { momentsBetween, type Moment } from './src/state/achievements';
 import { buildConfirm, buildReview, dueWords, wordOfSrsKey } from './src/state/srs';
 import { startWeakRound, weakRound, weakSpots, type WeakRoundStart } from './src/state/weakSpots';
-import { typeTag, type Tag } from './src/content/grammarTags';
+import { grammarTag, typeTag, type Tag } from './src/content/grammarTags';
 import { COLORS, UI } from './src/theme';
 
 /** Started once at module load so the first render can suspend on it instead of using an effect. */
@@ -54,9 +57,11 @@ const invite = takeInvite();
 
 /** Route is the screen currently shown; a session knows whether it is a lesson or a mistake review. */
 type Route =
-  | { screen: 'home'; tab: Tab; section?: ExploreSection; shelf?: ExamShelf }
+  | { screen: 'home'; tab: Tab; section?: ExploreSection; shelf?: ExamShelf; point?: number }
   | { screen: 'lesson'; lesson: Lesson; attempt: number }
   | { screen: 'review'; items: readonly SessionItem[]; attempt: number }
+  /** grammarPractice drills one grammar book point and comes back to its page. */
+  | { screen: 'grammarPractice'; point: number; items: readonly SessionItem[]; attempt: number }
   | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
   | { screen: 'weak'; round: WeakRoundStart; attempt: number }
   | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab }
@@ -91,7 +96,12 @@ function Main() {
   // or, when a friend's link brought them, with the landing page in their browser's language.
   const fresh = !saved.placed && saved.goals.length === 0;
   const landing = fresh ? invite : null;
-  const [progress, setProgress] = useState<Progress>(landing ? { ...saved, locale: browserLocale() } : saved);
+  // The inviter's code from the link is kept, so the friend is counted once they have learned something.
+  const [progress, setProgress] = useState<Progress>(
+    landing
+      ? { ...saved, locale: browserLocale(), referral: landing.ref ? { code: landing.ref, hidden: false } : saved.referral }
+      : saved,
+  );
   const [route, setRoute] = useState<Route>(
     landing ? { screen: 'landing', invite: landing } : fresh ? { screen: 'firstRun' } : { screen: 'home', tab: Tab.Learn },
   );
@@ -311,6 +321,25 @@ function Main() {
             const mastered = r.keys.filter((k) => !r.missed.includes(k));
             const again = r.after === AfterSession.Again ? (next: Progress) => startWeak(next, round.focus.map((f) => f.tag)) : undefined;
             finishSession({ type: 'reviewFinished', mastered, xp: r.xp, today: today(), now: new Date() }, Tab.Mistakes, again);
+            }}
+          />
+        );
+      }
+
+    if (route.screen === 'grammarPractice') {
+      const point = route.point;
+      return (
+        <SessionScreen
+          key={`grammar-${route.attempt}`}
+          items={route.items}
+          mode={SessionMode.Review}
+          locale={progress.locale}
+          totalXp={progress.xp}
+          onExit={() => setRoute({ screen: 'home', tab: Tab.Grammar, point })}
+          onAnswer={onAnswer}
+          onComplete={(r: SessionResult) => {
+            const mastered = r.keys.filter((k) => !r.missed.includes(k));
+            finishSession({ type: 'reviewFinished', mastered, xp: r.xp, today: today(), now: new Date() }, Tab.Grammar);
           }}
         />
       );
@@ -354,6 +383,8 @@ function Main() {
     const tab = route.tab;
     const section = route.section ?? ExploreSection.Courses;
     const due = dueWords(progress.deck, new Date()).length;
+    // A grammar book page covers the Review page (and the bar) while the list keeps its place underneath.
+    const openPoint = tab === Tab.Grammar && route.point ? grammarPoint(route.point) : undefined;
     return (
       <View style={styles.home}>
         <View style={styles.home}>
@@ -398,6 +429,14 @@ function Main() {
               onConfirm={(words) => setRoute({ screen: 'srs', items: buildConfirm(progress.deck, words), attempt: Date.now() })}
             />
           )}
+          {tab === Tab.Grammar && (
+            <GrammarScreen
+              record={progress}
+              locale={progress.locale}
+              startLevel={route.point ? (grammarPoint(route.point)?.level ?? currentLevel(progress)) : currentLevel(progress)}
+              onOpen={(point) => setRoute({ screen: 'home', tab: Tab.Grammar, point })}
+            />
+          )}
           {tab === Tab.Talk && <TalkScreen locale={progress.locale} />}
           {tab === Tab.Videos && <VideosScreen locale={progress.locale} />}
           {tab === Tab.Mistakes && (
@@ -433,6 +472,9 @@ function Main() {
               }}
               onGoals={(goals) => apply({ type: 'goalsChosen', goals, line: progress.line })}
               onBack={() => setRoute({ screen: 'home', tab: Tab.Learn })}
+              onShared={() => apply({ type: 'shared' })}
+              onFriends={(count) => apply({ type: 'friendsCounted', count, now: new Date() })}
+              onHideProgress={(hidden) => apply({ type: 'referralHidden', hidden })}
             />
           )}
         </View>
@@ -443,6 +485,20 @@ function Main() {
           due={due}
           onChange={(next) => setRoute({ screen: 'home', tab: next })}
         />
+        {openPoint && (
+          <View style={StyleSheet.absoluteFill}>
+            <GrammarDetail
+              point={openPoint}
+              locale={progress.locale}
+              record={progress}
+              onBack={() => setRoute({ screen: 'home', tab: Tab.Grammar })}
+              onPractise={() => {
+                const items = weakRound(progress, [grammarTag(openPoint.id)]);
+                setRoute({ screen: 'grammarPractice', point: openPoint.id, items, attempt: Date.now() });
+              }}
+            />
+          </View>
+        )}
       </View>
     );
   })();

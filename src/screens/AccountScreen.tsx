@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { accounts, AccountStatus, SyncState, useAccount, type AccountUser, type AuthError } from '../account/account';
 import { at, errorText, type AccountStringKey } from '../account/strings';
@@ -21,9 +21,11 @@ import { passedLessons } from '../state/course';
 import { currentHskLevel, LineMap } from './lines/LineHome';
 import { MyLines } from './lines/MyLines';
 import { COLORS, ThemeStyle, UI } from '../theme';
+import { InviteRow, InviteSheet } from '../sharing/InviteSheet';
+import { st } from '../sharing/strings';
 
-/** MeSheet is the sheet open over the Me tab: the sign-up / sign-in form, or a signed-in learner's account settings. */
-const MeSheet = { Auth: 'auth', Settings: 'settings' } as const;
+/** MeSheet is the sheet open over the Me tab: the sign-up / sign-in form, a signed-in learner's account settings, or inviting friends. */
+const MeSheet = { Auth: 'auth', Settings: 'settings', Invite: 'invite' } as const;
 type MeSheet = (typeof MeSheet)[keyof typeof MeSheet];
 
 /**
@@ -38,6 +40,12 @@ export function AccountScreen(props: {
   onGoals: (goals: readonly LineId[]) => void;
   /** onBack returns to the home screen, whose avatar and stats opened Me. */
   onBack: () => void;
+  /** onShared records that the learner sent an invitation, for the first-share badge. */
+  onShared: () => void;
+  /** onFriends saves how many friends have joined through the learner's link. */
+  onFriends: (count: number) => void;
+  /** onHideProgress keeps an invited learner's progress out of (or back in) their inviter's list. */
+  onHideProgress: (hidden: boolean) => void;
 }) {
   const { account } = useAccount();
   const [mapOpen, setMapOpen] = useState(false);
@@ -65,6 +73,7 @@ export function AccountScreen(props: {
           />
         )}
         <StatsRow progress={props.progress} />
+        <InviteRow friends={props.progress.feats.friends} locale={locale} onPress={() => setSheet(MeSheet.Invite)} />
         <MyLines
           line={props.progress.line}
           goals={props.progress.goals}
@@ -79,7 +88,25 @@ export function AccountScreen(props: {
       </ScrollView>
       {/* The sign-in sheet closes itself by disappearing once someone is signed in; settings need someone signed in. */}
       {sheet === MeSheet.Auth && !user && <AuthSheet locale={locale} google onClose={() => setSheet(null)} />}
-      {sheet === MeSheet.Settings && user && <AccountSheet locale={locale} user={user} onClose={() => setSheet(null)} />}
+      {sheet === MeSheet.Settings && user && (
+        <AccountSheet
+          locale={locale}
+          user={user}
+          referral={props.progress.referral}
+          onHideProgress={props.onHideProgress}
+          onClose={() => setSheet(null)}
+        />
+      )}
+      {sheet === MeSheet.Invite && (
+        <InviteSheet
+          progress={props.progress}
+          user={user}
+          onSignIn={() => setSheet(MeSheet.Auth)}
+          onShared={props.onShared}
+          onFriends={props.onFriends}
+          onClose={() => setSheet(null)}
+        />
+      )}
       {mapOpen && (
         <LineMap
           line={props.progress.line}
@@ -188,7 +215,13 @@ function ProfileHero(props: {
 const displayName = (user: AccountUser, locale: Locale) => user.name ?? user.email?.split('@')[0] ?? at(locale, 'learner');
 
 /** AccountSheet holds the signed-in learner's account settings: who they are signed in as, sign-out and account deletion. */
-function AccountSheet(props: { locale: Locale; user: AccountUser; onClose: () => void }) {
+function AccountSheet(props: {
+  locale: Locale;
+  user: AccountUser;
+  referral: Progress['referral'];
+  onHideProgress: (hidden: boolean) => void;
+  onClose: () => void;
+}) {
   const { locale } = props;
   const [confirmDelete, setConfirmDelete] = useState<{ busy: boolean; error: AuthError | null } | null>(null);
 
@@ -210,6 +243,18 @@ function AccountSheet(props: { locale: Locale; user: AccountUser; onClose: () =>
           {props.user.email ?? displayName(props.user, locale)}
         </Text>
       </View>
+      {/* Only a learner who came through a friend's link has someone to show their progress to. */}
+      {props.referral && (
+        <View style={styles.toggle}>
+          <Text style={styles.toggleText}>{st(locale, 'shareMine')}</Text>
+          <Switch
+            value={!props.referral.hidden}
+            onValueChange={(on) => props.onHideProgress(!on)}
+            trackColor={{ true: UI.primary, false: UI.lineEdge }}
+            accessibilityLabel={st(locale, 'shareMine')}
+          />
+        </View>
+      )}
       <Button
         label={at(locale, 'signOut')}
         tone={ButtonTone.Quiet}
@@ -313,6 +358,8 @@ const styles = StyleSheet.create({
   whoBox: { gap: 2, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   who: { fontSize: 16, fontWeight: '700', color: UI.ink },
   links: { alignItems: 'center', gap: 12, paddingTop: 4 },
+  toggle: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
+  toggleText: { flex: 1, fontSize: 14.5, lineHeight: 20, color: UI.ink },
   danger: { gap: 10, padding: 14, borderRadius: 16, backgroundColor: UI.badSoft },
   dangerText: { fontSize: 14, fontWeight: '600', color: COLORS.badEdge },
 });

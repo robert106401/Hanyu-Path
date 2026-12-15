@@ -1,4 +1,5 @@
-import { pointName, readTag, type Tag } from '../../content/grammarTags';
+import { readTag, type Tag } from '../../content/grammarTags';
+import { grammarTitle } from '../../grammar/book';
 import type { Locale } from '../../content/types';
 import { t } from '../../i18n';
 
@@ -49,11 +50,11 @@ export function wt(locale: Locale, key: WeakStringKey, vars: Record<string, stri
   return STRINGS[key][locale].replace(/\{(\w+)\}/g, (_, name: string) => String(vars[name] ?? ''));
 }
 
-/** tagName is the learner-facing name of a tag: the grammar card's heading, or the question type. */
+/** tagName is the learner-facing name of a tag: the grammar book's title, or the question type. */
 export function tagName(tag: Tag, locale: Locale): string {
   const ref = readTag(tag);
   if (!ref) return tag;
-  return ref.kind === 'grammar' ? pointName(ref.point, locale).title : t(locale, ref.skill);
+  return ref.kind === 'grammar' ? grammarTitle(ref.point, locale) : t(locale, ref.skill);
 }
 
 /** tagCategory says what kind of thing a tag names, shown small above its name. */

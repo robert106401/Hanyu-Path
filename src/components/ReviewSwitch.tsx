@@ -1,23 +1,27 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { Locale } from '../content/types';
+import { gt } from '../grammar/strings';
 import { t } from '../i18n';
 import { UI } from '../theme';
 import { Text } from './Text';
 import { Tab, type ReviewTab } from './TabBar';
-import { wt } from '../screens/mistakes/strings';
 
 /** VIDEOS_LABEL names the videos page on the switch. */
 const VIDEOS_LABEL: Record<Locale, string> = { en: 'Videos', id: 'Video' };
 
+/** MISTAKES_LABEL is the mistake book's short name on the switch, so four pages fit in one row. */
+const MISTAKES_LABEL: Record<Locale, string> = { en: 'Mistakes', id: 'Kesalahan' };
+
 
 /**
- * ReviewSwitch sits at the top of the Review button's page and flips between word review, mistakes (weak
- * spots and the mistake book) and videos, with counts where something is waiting, so the three share one place in the bottom bar.
+ * ReviewSwitch sits at the top of the Review button's page and flips between word review, the grammar book,
+ * the mistake book and videos, with counts where something is waiting, so the four share one place in the bottom bar.
  */
 export function ReviewSwitch(props: { tab: ReviewTab; locale: Locale; due: number; mistakes: number; onChange: (tab: ReviewTab) => void }) {
   const items: { tab: ReviewTab; label: string; count: number }[] = [
     { tab: Tab.Words, label: t(props.locale, 'tabWords'), count: props.due },
-    { tab: Tab.Mistakes, label: wt(props.locale, 'mistakes'), count: props.mistakes },
+    { tab: Tab.Grammar, label: gt(props.locale, 'tabGrammar'), count: 0 },
+    { tab: Tab.Mistakes, label: MISTAKES_LABEL[props.locale], count: props.mistakes },
     { tab: Tab.Videos, label: VIDEOS_LABEL[props.locale], count: 0 },
   ];
   return (
@@ -51,9 +55,9 @@ export function ReviewSwitch(props: { tab: ReviewTab; locale: Locale; due: numbe
 const styles = StyleSheet.create({
   wrap: { paddingHorizontal: 16, paddingTop: 12, width: '100%', maxWidth: 640, alignSelf: 'center' },
   switch: { flexDirection: 'row', backgroundColor: UI.locked, borderRadius: 12, padding: 3 },
-  item: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderRadius: 10, paddingVertical: 8 },
+  item: { flexGrow: 1, flexBasis: 'auto', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, borderRadius: 10, paddingVertical: 8, paddingHorizontal: 2 },
   itemOn: { backgroundColor: UI.surface },
-  label: { fontSize: 14, fontWeight: '800', color: UI.muted },
+  label: { fontSize: 13.5, fontWeight: '800', color: UI.muted },
   labelOn: { color: UI.ink },
   count: { minWidth: 20, borderRadius: 10, paddingHorizontal: 6, paddingVertical: 1, backgroundColor: UI.lineEdge },
   countOn: { backgroundColor: UI.primary },

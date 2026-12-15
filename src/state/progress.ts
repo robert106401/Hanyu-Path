@@ -39,6 +39,8 @@ export type Progress = {
    * for the last TALLY_DAYS days only; weak spots are worked out from it.
    */
   tallies: Tallies;
+  /** referral is the invite code of the friend whose link brought this learner, or null when they came on their own. */
+  referral: Referral | null;
 };
 
 /** TagTally is how often questions with one tag were answered right and wrong on one day. */
@@ -49,6 +51,12 @@ export type Tallies = Readonly<Record<string, Readonly<Partial<Record<Tag, TagTa
 
 /** TALLY_DAYS is how many days of answers weak spots look back over. */
 export const TALLY_DAYS = 30;
+
+/**
+ * Referral remembers who invited the learner, so that once they have learned something the
+ * inviter's list of friends can show them. hidden keeps their progress out of that list.
+ */
+export type Referral = { code: string; hidden: boolean };
 
 /** ExamAttempt is one handed-in mock paper: when, the points per section and the total out of max. */
 export type ExamAttempt = { at: string; points: readonly number[]; total: number; max: number };
@@ -66,6 +74,8 @@ export type Feats = {
   bestStreak: number;
   perfect: number;
   lessonMs: Readonly<Record<string, number>>;
+  /** friends is the most friends the learner has seen join through their invite link; it earns the friend badges. */
+  friends: number;
 };
 
 /** MistakeEntry records how often an exercise was answered wrongly. */
@@ -100,11 +110,15 @@ export type ProgressAction =
   | { type: 'levelReopened' }
   | { type: 'goalsChosen'; goals: readonly LineId[]; line: LineId }
   | { type: 'shared' }
+  /** referralHidden lets an invited learner keep their progress out of their inviter's list of friends. */
+  | { type: 'referralHidden'; hidden: boolean }
+  /** friendsCounted records how many friends have joined through the learner's link, awarding the friend badges. */
+  | { type: 'friendsCounted'; count: number; now: Date }
   | { type: 'examFinished'; paperId: string; attempt: ExamAttempt };
 
 const STORAGE_KEY = 'hanyu.progress.v1';
 
-const NO_FEATS: Feats = { badges: [], bestStreak: 0, perfect: 0, lessonMs: {} };
+const NO_FEATS: Feats = { badges: [], bestStreak: 0, perfect: 0, lessonMs: {}, friends: 0 };
 
 const INITIAL: Progress = {
   locale: Locale.En,
@@ -121,6 +135,7 @@ const INITIAL: Progress = {
   feats: NO_FEATS,
   exams: {},
   tallies: {},
+  referral: null,
 };
 
 /** localDay returns the learner's local calendar day as YYYY-MM-DD. */
@@ -191,6 +206,10 @@ function applyAction(state: Progress, action: ProgressAction): Progress {
       return { ...state, goals: action.goals, line: action.line };
     case 'shared':
       return state.feats.badges.includes(FIRST_SHARE) ? state : { ...state, feats: { ...state.feats, badges: [...state.feats.badges, FIRST_SHARE] } };
+    case 'referralHidden':
+      return state.referral ? { ...state, referral: { ...state.referral, hidden: action.hidden } } : state;
+    case 'friendsCounted':
+      return action.count > state.feats.friends ? { ...state, feats: { ...state.feats, friends: action.count } } : state;
     case 'examFinished': {
       const attempts = [...(state.exams[action.paperId] ?? []), action.attempt].slice(-EXAM_HISTORY);
       return { ...state, exams: { ...state.exams, [action.paperId]: attempts } };
@@ -251,6 +270,7 @@ function parseFeats(raw: unknown, p: Progress): Progress {
     bestStreak: numberOr(data.bestStreak, p.streak.days),
     perfect: numberOr(data.perfect, 0),
     lessonMs,
+    friends: numberOr(data.friends, 0),
   };
   return { ...p, feats };
 }
@@ -287,6 +307,17 @@ function parseTallies(raw: unknown): Tallies {
   );
 }
 
+/** INVITE_CODE is the shape of an invite code: the first ten letters and digits of the inviter's account id. */
+export const INVITE_CODE = /^[A-Za-z0-9]{10}$/;
+
+/** parseReferral reads who invited the learner, dropping anything that is not a valid invite code. */
+function parseReferral(raw: unknown): Referral | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const data: Partial<Record<keyof Referral, unknown>> = raw;
+  if (typeof data.code !== 'string' || !INVITE_CODE.test(data.code)) return null;
+  return { code: data.code, hidden: data.hidden === true };
+}
+
 /** parseProgress reads stored progress JSON, dropping anything malformed; it is shared by device and cloud storage. */
 export function parseProgress(raw: string | null): Progress {
   if (!raw) return INITIAL;
@@ -309,6 +340,7 @@ export function parseProgress(raw: string | null): Progress {
       feats: NO_FEATS,
       exams: parseExams(data.exams),
       tallies: parseTallies(data.tallies),
+      referral: parseReferral(data.referral),
     };
     return parseFeats(data.feats, base);
   } catch {
@@ -383,6 +415,7 @@ export function mergeProgress(device: Progress, cloud: Progress): Progress {
     bestStreak: Math.max(device.feats.bestStreak, cloud.feats.bestStreak, streak.days),
     perfect: Math.max(device.feats.perfect, cloud.feats.perfect),
     lessonMs: { ...cloud.feats.lessonMs, ...device.feats.lessonMs },
+    friends: Math.max(device.feats.friends, cloud.feats.friends),
   };
 
   const exams: Record<string, readonly ExamAttempt[]> = { ...cloud.exams };
@@ -418,5 +451,6 @@ export function mergeProgress(device: Progress, cloud: Progress): Progress {
     feats,
     exams,
     tallies,
+    referral: device.referral ?? cloud.referral,
   };
 }

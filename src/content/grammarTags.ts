@@ -220,6 +220,12 @@ export const grammarPointsOf = (key: string): number[] =>
 /** taggedKeys lists every graded exercise key in the course, in course order. */
 export const taggedKeys = (): readonly string[] => [...index().tags.keys()];
 
+/** keysOfPoint lists every graded exercise tagged with a syllabus grammar point, in course order. */
+export const keysOfPoint = (point: number): readonly string[] => {
+  const tag = grammarTag(point);
+  return taggedKeys().filter((k) => tagsOf(k).includes(tag));
+};
+
 /** lessonsOfPoint lists the lessons whose grammar card teaches a syllabus point, in course order. */
 export const lessonsOfPoint = (point: number): readonly string[] => index().lessons.get(point) ?? [];
 

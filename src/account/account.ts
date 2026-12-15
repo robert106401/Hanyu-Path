@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
-import type { Locale } from '../content/types';
+import type { LineId } from '../content/lines';
+import type { HskLevel, Locale } from '../content/types';
 import type { Progress } from '../state/progress';
 import { FIREBASE_CONFIG } from './config';
 import { accountUsedBefore, forgetAccountUse, GOOGLE_SIGN_IN, rememberAccountUse } from './usage';
@@ -12,8 +13,19 @@ export type AccountStatus = (typeof AccountStatus)[keyof typeof AccountStatus];
 export const SyncState = { Syncing: 'syncing', Synced: 'synced', Offline: 'offline' } as const;
 export type SyncState = (typeof SyncState)[keyof typeof SyncState];
 
-/** AccountUser is what the app shows about the signed-in learner. */
-export type AccountUser = { name: string | null; email: string | null };
+/**
+ * AccountUser is what the app shows about the signed-in learner. inviteCode goes into the links
+ * they share, so friends who join through them can be listed on the learner's Me page.
+ */
+export type AccountUser = { name: string | null; email: string | null; inviteCode: string };
+
+/**
+ * Friend is someone who started learning through the learner's invite link. A friend who hid
+ * their progress is still counted but shows nothing else.
+ */
+export type Friend =
+  | { shown: true; initial: string; line: LineId; level: HskLevel; streak: number; lastDay: string }
+  | { shown: false };
 
 /** Account is the learner's sign-in state; only a signed-in learner has a user and a sync state. */
 export type Account =
@@ -64,6 +76,8 @@ export interface AccountService {
   deleteAccount(locale: Locale): Promise<AuthResult>;
   /** push uploads progress shortly after it changes; it is ignored for guests and before the first merge. */
   push(progress: Progress): void;
+  /** friends lists who joined through the signed-in learner's invite link; it rejects when offline. */
+  friends(): Promise<readonly Friend[]>;
   /**
    * prefetch downloads the sign-in code without starting it (no request to Google), so that a later
    * tap on "Continue with Google" opens its popup straight away instead of being blocked as too slow.
@@ -83,6 +97,7 @@ const NO_ACCOUNTS: AccountService = {
   signOut: async () => undefined,
   deleteAccount: async () => ({ ok: false, error: AuthError.Unknown }),
   push: () => undefined,
+  friends: async () => [],
   prefetch: () => undefined,
 };
 const OFF: AccountSnapshot = { account: { status: AccountStatus.Off }, revision: 0, progress: null };
@@ -151,6 +166,7 @@ class DeferredAccounts implements AccountService {
     return result;
   };
   push = (progress: Progress) => this.real?.push(progress);
+  friends = async () => (this.real ? this.real.friends() : []);
   prefetch = () => void this.code().catch(() => undefined);
 }
 

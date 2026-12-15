@@ -59,6 +59,10 @@ export const isUmbrellaTag = (tag: Tag): boolean => {
   return ref?.kind === 'grammar' && isUmbrella(ref.point);
 };
 
+/** weakTags lists every tag that meets the weak-spot rule today, uncapped and unordered (the grammar book marks them). */
+export const weakTags = (p: Pick<Progress, 'tallies' | 'mistakes'>, today: string): Tag[] =>
+  [...tagRecords(p, today).values()].filter(isWeak).map((r) => r.tag);
+
 /** severity ranks weak spots: the more wrong answers and open mistakes, the higher; the error rate breaks ties. */
 const severity = (r: TagRecord): number => r.wrong + r.inBook + errorRate(r);
 

@@ -6,7 +6,8 @@ import { AnswerCard } from '../components/AnswerCard';
 import { ChipRow } from '../components/ChipRow';
 import { Text } from '../components/Text';
 import { Button, ButtonTone, Chip } from '../components/ui';
-import { grammarPointsOf, pointName, type Tag } from '../content/grammarTags';
+import { grammarPointsOf, isUmbrella, type Tag } from '../content/grammarTags';
+import { grammarTitle } from '../grammar/book';
 import { answerOf, findItem, Skill, skillOf } from '../content/lookup';
 import type { Locale } from '../content/types';
 import { t } from '../i18n';
@@ -213,7 +214,8 @@ function MistakeRow(props: { row: Row; locale: Locale; index: number }) {
   const { row, locale } = props;
   const answer = answerOf(row.found.item.exercise);
   const skill = skillOf(row.found.item.exercise);
-  const point = grammarPointsOf(row.key)[0];
+  const points = grammarPointsOf(row.key);
+  const point = points.find((p) => !isUmbrella(p)) ?? points[0];
   if (!answer) return null;
   return (
     <Animated.View entering={FadeInDown.delay(Math.min(props.index, 8) * 40)} style={styles.row}>
@@ -230,7 +232,7 @@ function MistakeRow(props: { row: Row; locale: Locale; index: number }) {
       <AnswerCard answer={answer} locale={locale} compact />
       {point !== undefined && (
         <Text style={styles.grammarLine} numberOfLines={1}>
-          {wt(locale, 'grammar')} · {pointName(point, locale).pattern}
+          {wt(locale, 'grammar')} · {grammarTitle(point, locale)}
         </Text>
       )}
     </Animated.View>
