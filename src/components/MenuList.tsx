@@ -14,7 +14,7 @@ export function MenuGroup(props: { children: ReactNode }) {
  * MenuRow is one line of a MenuGroup: an icon, a title, a short line saying what is set or what is
  * inside, and a chevron. It keeps long pages short by moving each topic one tap away.
  */
-export function MenuRow(props: { icon: ReactNode; title: string; detail: string; onPress: () => void; first?: boolean }) {
+export function MenuRow(props: { icon?: ReactNode; title: string; detail: string; onPress: () => void; first?: boolean }) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -22,7 +22,7 @@ export function MenuRow(props: { icon: ReactNode; title: string; detail: string;
       onPress={props.onPress}
       style={({ pressed }) => [styles.row, !props.first && styles.divided, pressed && styles.pressed]}
     >
-      <View style={styles.icon}>{props.icon}</View>
+      {props.icon && <View style={styles.icon}>{props.icon}</View>}
       <View style={styles.text}>
         <Text style={styles.title}>{props.title}</Text>
         <Text style={styles.detail} numberOfLines={1}>
