@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { levelTint, themeOf } from '../components/levelTheme';
 import { Text } from '../components/Text';
-import { Press3D, ScreenHeader } from '../components/ui';
+import { Button, ButtonTone, Press3D, ScreenHeader } from '../components/ui';
 import { useThemeStyle } from '../appearance/store';
 import { COURSE } from '../content/course';
 import { CSCA } from '../content/lines';
@@ -11,7 +11,7 @@ import { Locale, type Gloss, type HskLevel } from '../content/types';
 import { hasExams, papersOf } from '../exam/papers';
 import { EXAM_SPECS } from '../exam/spec';
 import { MIN_SHOWN, useExamStats } from '../exam/stats';
-import { et, PART_LABELS, sectionName } from '../exam/strings';
+import { et, sectionName } from '../exam/strings';
 import type { ExamPaper } from '../exam/types';
 import { unitPassed, type CourseProgress } from '../state/course';
 import type { ExamAttempt, Progress } from '../state/progress';
@@ -25,9 +25,6 @@ export const CSCA_SHELF = 'csca' as const;
 
 /** ExamShelf is one tab of the exams screen: an HSK level, or CSCA. */
 export type ExamShelf = HskLevel | typeof CSCA_SHELF;
-
-/** RECENT is how many past attempts each paper row lists. */
-const RECENT = 3;
 
 type Props = {
   locale: Locale;
@@ -118,9 +115,7 @@ function LevelExams(props: { level: HskLevel; locale: Locale; course: CourseProg
   const next = papers.find((p) => (props.exams[p.id] ?? []).length === 0);
   return (
     <View style={styles.shelf}>
-      <Text style={styles.levelLine}>
-        {et(props.locale, 'courseUnits', { done: passed, total: units.length })}
-      </Text>
+      <Text style={styles.levelLine}>{et(props.locale, 'courseUnits', { done: passed, total: units.length })}</Text>
       {papers.map((paper) => (
         <PaperCard
           key={paper.id}
@@ -229,94 +224,86 @@ function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly
           );
         })}
       </View>
-      <QuestionTypes paper={paper} locale={locale} />
-      {best && <BestRecord paper={paper} best={best} attempts={attempts} locale={locale} />}
+      {attempts.length > 0 && <AttemptsLine paper={paper} attempts={attempts} locale={locale} />}
     </View>
   );
 }
 
-/** QuestionTypes folds out the paper's parts: each section's question types and how many of each. */
-function QuestionTypes(props: { paper: ExamPaper; locale: Locale }) {
+/**
+ * AttemptsLine closes a taken paper's card below a dashed rule with one row: the latest
+ * score and the best. Tapping it opens every attempt with its section scores, so the card
+ * itself stays light however often the paper was taken.
+ */
+function AttemptsLine(props: { paper: ExamPaper; attempts: readonly ExamAttempt[]; locale: Locale }) {
   const [open, setOpen] = useState(false);
-  const { paper, locale } = props;
+  const { attempts, locale } = props;
+  const last = attempts[attempts.length - 1];
+  const best = attempts.reduce((b, a) => (a.total > b.total ? a : b), last);
   return (
-    <View style={styles.types}>
-      <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={() => setOpen(!open)} style={styles.typesToggle}>
-        <Text style={styles.typesToggleText}>{et(locale, 'questionTypes')}</Text>
-        <Text style={styles.typesToggleText}>{open ? '▴' : '▾'}</Text>
+    <>
+      <Pressable accessibilityRole="button" onPress={() => setOpen(true)} style={({ pressed }) => [styles.record, pressed && { opacity: 0.7 }]}>
+        <View style={styles.flex}>
+          <Text style={styles.lastText}>
+            {et(locale, 'lastScore', { score: last.total, max: last.max })} <Text style={styles.meta}>· {shortDate(last.at, locale)}</Text>
+          </Text>
+          {attempts.length > 1 && (
+            <View style={styles.best}>
+              <Trophy />
+              <Text style={styles.bestText}>{et(locale, 'bestOf', { score: best.total, n: attempts.length })}</Text>
+            </View>
+          )}
+        </View>
+        <Text style={styles.historyLink}>{et(locale, attempts.length > 1 ? 'history' : 'details')} ›</Text>
       </Pressable>
-      {open &&
-        EXAM_SPECS[paper.level].sections.map((s) => (
-          <View key={s.kind} style={styles.typeSection}>
-            <Text style={styles.sectionName}>{sectionName(s.kind, paper.level).zh}</Text>
-            {s.parts.map((p, i) => (
-              <View key={p.kind + i} style={styles.typeRow}>
-                <Text style={styles.typeNum}>{i + 1}</Text>
-                <Text style={[styles.typeName, styles.flex]}>{PART_LABELS[p.kind][locale]}</Text>
-                <Text style={styles.typeNum}>{et(locale, 'partCount', { n: p.count })}</Text>
-              </View>
-            ))}
-          </View>
-        ))}
-    </View>
+      {open && <HistorySheet paper={props.paper} attempts={attempts} best={best} locale={locale} onClose={() => setOpen(false)} />}
+    </>
   );
 }
 
-/** BestRecord closes a taken paper's card below a dashed rule: the best total, each section's best score as a bar, and recent totals. */
-function BestRecord(props: { paper: ExamPaper; best: ExamAttempt; attempts: readonly ExamAttempt[]; locale: Locale }) {
-  const { paper, best, locale } = props;
+/** HistorySheet lists every attempt at a paper, newest first, with each section's score as a bar. */
+function HistorySheet(props: { paper: ExamPaper; attempts: readonly ExamAttempt[]; best: ExamAttempt; locale: Locale; onClose: () => void }) {
+  const { paper, locale } = props;
   const theme = themeOf(paper.level);
+  const sections = EXAM_SPECS[paper.level].sections;
   return (
-    <View style={styles.record}>
-      <View style={styles.recordHead}>
-        <View style={styles.best}>
-          <Trophy />
-          <Text style={styles.bestText}>
-            {et(locale, 'best')} {best.total}/{best.max}
+    <Modal transparent visible animationType="fade" onRequestClose={props.onClose}>
+      <View style={styles.overlay}>
+        <Pressable accessibilityRole="button" accessibilityLabel={et(locale, 'close')} style={styles.dim} onPress={props.onClose} />
+        <View style={styles.sheet}>
+          <View style={styles.grab} />
+          <Text style={styles.sheetTitle} accessibilityRole="header">
+            HSK {paper.level} · {et(locale, 'set')} {paper.set}
           </Text>
-        </View>
-        <Text style={styles.meta}>
-          {et(locale, 'attemptsLast', {
-            n: props.attempts.length,
-            date: shortDate(props.attempts[props.attempts.length - 1].at, locale),
-          })}
-        </Text>
-      </View>
-      {props.attempts.length > 1 && (
-        <View style={styles.recent}>
-          {props.attempts
-            .slice(-RECENT)
-            .reverse()
-            .map((a) => (
-              <View key={a.at} style={styles.chip}>
-                <Text style={styles.chipScore}>{a.total}</Text>
-                <Text style={styles.chipDate}>{shortDate(a.at, locale)}</Text>
+          <ScrollView contentContainerStyle={styles.sheetList}>
+            {[...props.attempts].reverse().map((a) => (
+              <View key={a.at} style={styles.attempt}>
+                <View style={styles.attemptHead}>
+                  <Text style={styles.attemptTotal}>
+                    {a.total}/{a.max}
+                  </Text>
+                  {a === props.best && props.attempts.length > 1 && <Trophy />}
+                  <Text style={[styles.meta, styles.flex]}>{shortDate(a.at, locale)}</Text>
+                </View>
+                <View style={[styles.sections, styles.scores]}>
+                  {sections.map((s, i) => (
+                    <View key={s.kind} style={styles.section}>
+                      <View style={styles.scoreLine}>
+                        <Text style={styles.sectionName}>{sectionName(s.kind, paper.level).zh}</Text>
+                        <Text style={styles.scoreText}>{a.points[i] ?? 0}</Text>
+                      </View>
+                      <View style={[styles.sectionTrack, { backgroundColor: levelTint(paper.level) }]}>
+                        <View style={[styles.sectionFill, { width: `${a.points[i] ?? 0}%`, backgroundColor: theme.bg }]} />
+                      </View>
+                    </View>
+                  ))}
+                </View>
               </View>
             ))}
+          </ScrollView>
+          <Button label={et(locale, 'close')} tone={ButtonTone.Quiet} onPress={props.onClose} />
         </View>
-      )}
-      <View style={[styles.sections, styles.scores]}>
-        {EXAM_SPECS[paper.level].sections.map((s, i) => (
-          <View key={s.kind} style={styles.section}>
-            <View style={styles.scoreLine}>
-              <Text style={styles.sectionName}>{sectionName(s.kind, paper.level).zh}</Text>
-              <Text style={styles.scoreText}>{best.points[i]}</Text>
-            </View>
-            <View style={[styles.sectionTrack, { backgroundColor: levelTint(paper.level) }]}>
-              <View
-                style={[
-                  styles.sectionFill,
-                  {
-                    width: `${best.points[i] ?? 0}%`,
-                    backgroundColor: theme.bg,
-                  },
-                ]}
-              />
-            </View>
-          </View>
-        ))}
       </View>
-    </View>
+    </Modal>
   );
 }
 
@@ -413,33 +400,39 @@ const styles = StyleSheet.create({
   },
   best: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   bestText: { fontSize: 14, fontWeight: '900', color: UI.goldInk },
-  recent: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   crowd: { fontSize: 12.5, color: UI.goldInk, fontWeight: '800' },
-  types: { gap: 6 },
-  typesToggle: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 2,
-  },
-  typesToggleText: { fontSize: 13, fontWeight: '800', color: UI.muted },
-  typeSection: { gap: 3 },
-  typeRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  typeNum: { fontSize: 12, fontWeight: '800', color: UI.muted, minWidth: 12 },
-  typeName: { fontSize: 13, fontWeight: '700', color: UI.ink },
   scores: { gap: 18 },
+  lastText: { fontSize: 14, fontWeight: '900', color: UI.ink },
+  historyLink: { fontSize: 13.5, fontWeight: '900', color: UI.muted },
+  overlay: { flex: 1, justifyContent: 'flex-end' },
+  dim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(34,33,42,0.42)' },
+  sheet: {
+    backgroundColor: UI.bg,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    paddingBottom: 18,
+    gap: 12,
+    width: '100%',
+    maxWidth: 520,
+    maxHeight: '80%',
+    alignSelf: 'center',
+  },
+  grab: { width: 40, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, alignSelf: 'center' },
+  sheetTitle: { fontSize: 18, fontWeight: '900', color: UI.ink },
+  sheetList: { gap: 10 },
+  attempt: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1.5, borderColor: UI.line, padding: 12, gap: 8 },
+  attemptHead: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  attemptTotal: { fontSize: 17, fontWeight: '900', color: UI.ink },
   record: {
+    flexDirection: 'row',
+    alignItems: 'center',
     borderTopWidth: 1.5,
     borderStyle: 'dashed',
     borderColor: UI.line,
     paddingTop: 10,
     gap: 10,
-  },
-  recordHead: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
   },
   scoreLine: {
     flexDirection: 'row',
@@ -447,20 +440,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   scoreText: { fontSize: 13, fontWeight: '900', color: UI.ink },
-  chip: {
-    backgroundColor: UI.goldSoft,
-    borderRadius: 10,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    alignItems: 'center',
-  },
-  chipScore: {
-    fontSize: 14,
-    fontWeight: '900',
-    color: UI.ink,
-    fontFamily: FONT.ui,
-  },
-  chipDate: { fontSize: 11, color: UI.muted, fontWeight: '700' },
   csca: { borderRadius: 16, borderWidth: 1.5, padding: 16, gap: 6, alignItems: 'center' },
   cscaTitle: { fontSize: 17, fontWeight: '900' },
   cscaRow: { flexDirection: 'row', gap: 8, marginTop: 6, alignSelf: 'stretch' },

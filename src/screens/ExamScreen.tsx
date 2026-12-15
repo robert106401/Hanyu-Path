@@ -9,6 +9,7 @@ import { PartMode, PartView } from '../exam/ExamParts';
 import { partSize, paperQuestions, scorePaper, type Response } from '../exam/paper';
 import type { ExamAttempt } from '../state/progress';
 import { playRecording, recordingOf, type Recording } from '../exam/recording';
+import { PartList } from '../exam/PartList';
 import { EXAM_SPECS } from '../exam/spec';
 import { et, LEVEL_NAMES, SECTION_NAMES, sectionName, SET_NAMES } from '../exam/strings';
 import { SectionKind, type ExamPaper } from '../exam/types';
@@ -148,6 +149,7 @@ export function ExamScreen(props: Props) {
             {et(locale, 'total')} · {spec.questions} {et(locale, 'questions')} · ≈{spec.totalMinutes} {et(locale, 'minutes')}
           </Text>
           <Text style={styles.hint}>{et(locale, spec.listening.plays === 1 ? 'beginHintOnce' : 'beginHint')}</Text>
+          <PartList level={paper.level} locale={locale} />
         </ScrollView>
         <View style={styles.footer}>
           <Button label={et(locale, 'begin')} onPress={start} />
