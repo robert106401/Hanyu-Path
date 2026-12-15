@@ -1,7 +1,8 @@
 import { StatusBar } from 'expo-status-bar';
 import './src/webFonts';
 import { Suspense, use, useState } from 'react';
-import { ActivityIndicator, SafeAreaView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { COURSE } from './src/content/course';
 import { findItem, lessonItems, type SessionItem } from './src/content/lookup';
 import type { Lesson } from './src/content/types';
@@ -75,12 +76,14 @@ type Route =
 
 export default function App() {
   return (
-    <SafeAreaView style={styles.root}>
-      <StatusBar style="dark" />
-      <Suspense fallback={<Loading />}>
-        <Main />
-      </Suspense>
-    </SafeAreaView>
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.root}>
+        <StatusBar style="dark" />
+        <Suspense fallback={<Loading />}>
+          <Main />
+        </Suspense>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
