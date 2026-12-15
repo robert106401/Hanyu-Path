@@ -5417,92 +5417,92 @@ chunlian-spring.webp,春联,chūnlián,Spring Festival couplets (red paper scrol
 wanshi-ruyi-may.webp,万事如意,wànshì rúyì,may everything go your way,4,life-friends-festival,core,svg,src/components/scenes/life-friends.tsx:80,Box
 shiwu-zhaoling-lost.webp,失物招领,shīwù zhāolǐng,lost and found,3,life-friends-phone,core,svg,src/components/scenes/life-friends.tsx:91,Box
 shoujike-phone.webp,手机壳,shǒujīké,phone case,3,life-friends-phone,core,svg,src/components/scenes/life-friends.tsx:106,Box
-daiwei-dewi.webp,黛薇,Dàiwēi,Dewi (name),3,work-first-day,core,svg,src/components/scenes/tracks.tsx:145,Box Worker
-zhang-jingli-manager.webp,张经理,Zhāng jīnglǐ,Manager Zhang,3,work-1f-tasks,core,svg,src/components/scenes/work.tsx:114,Backdrop Bust NamePlate
-xiao-chen-xiao.webp,小陈,Xiǎo Chén,Xiao Chen (colleague),3,work-1f-tasks,core,svg,src/components/scenes/work.tsx:122,Backdrop Bust
-baobiao-report.webp,报表,bàobiǎo,report (figures),3,work-1f-tasks,core,svg,src/components/scenes/work.tsx:141,Backdrop
-richeng-schedule.webp,日程,rìchéng,schedule; agenda,3,work-1f-tasks,core,svg,src/components/scenes/work.tsx:155,Backdrop
-touyingyi-projector.webp,投影仪,tóuyǐngyí,projector,3,work-1f-meeting,core,svg,src/components/scenes/work.tsx:171,Backdrop
-baiban-whiteboard.webp,白板,báibǎn,whiteboard,3,work-1f-meeting,core,svg,src/components/scenes/work.tsx:183,Backdrop
-libai-pray.webp,礼拜,lǐbài,to pray (Muslim prayer),3,work-1f-leave,core,svg,src/components/scenes/work.tsx:193,Backdrop Crescent
-zhaiyue-ramadan.webp,斋月,zhāiyuè,Ramadan,3,work-1f-leave,core,svg,src/components/scenes/work.tsx:203,Backdrop Crescent Sparkle
-kaizhai-jie-eid.webp,开斋节,Kāizhāi Jié,Eid al-Fitr,3,work-1f-leave,core,svg,src/components/scenes/work.tsx:216,Backdrop Ketupat Crescent
-weixinqun-wechat.webp,微信群,wēixìnqún,WeChat group,3,work-1f-chat,core,svg,src/components/scenes/work.tsx:229,Backdrop GroupPhone
-jing-toast.webp,敬,jìng,to toast (respectfully),3,work-1f-dinner,core,svg,src/components/scenes/work.tsx:239,Backdrop Cup Sparkle
-lin-zong-mr.webp,林总,Lín zǒng,Mr Lin (company head),3,work-1f-client,core,svg,src/components/scenes/work.tsx:132,Backdrop Bust
-zhanting-showroom.webp,展厅,zhǎntīng,showroom,3,work-1f-client,core,svg,src/components/scenes/work.tsx:253,Backdrop
-yingwen-english.webp,英文,Yīngwén,English (language),4,work-2f-ad,core,svg,src/components/scenes/work-2f.tsx:50,Backdrop Label
-yingjiesheng-new.webp,应届生,yìngjièshēng,new graduate,4,work-2f-ad,core,svg,src/components/scenes/work-2f.tsx:66,Backdrop Label
-yinni-dun-rupiah.webp,印尼盾,Yìnní dùn,rupiah (IDR),4,work-2f-ad,core,svg,src/components/scenes/work-2f.tsx:84,Backdrop Label
-zhou-jingli-ms.webp,周经理,Zhōu jīnglǐ,Ms Zhou (recruiting manager),4,work-2f-ad,core,svg,src/components/scenes/work-2f.tsx:32,Backdrop Paper
-youbian-postcode.webp,邮编,yóubiān,postcode,4,work-2f-cv,core,svg,src/components/scenes/work-2f.tsx:96,Backdrop Label
-yinniwen-indonesian.webp,印尼文,Yìnníwén,Indonesian (language),4,work-2f-cv,core,svg,src/components/scenes/work-2f.tsx:110,Backdrop Label
-toujin-headscarf.webp,头巾,tóujīn,headscarf; hijab,4,work-2f-intro,core,svg,src/components/scenes/work-2f.tsx:121,Backdrop
-tiaocao-change.webp,跳槽,tiàocáo,to change jobs (job-hop),4,work-2f-questions,core,svg,src/components/scenes/work-2f.tsx:135,Backdrop
-geshi-format.webp,格式,géshì,format; layout,4,work-2f-test,core,svg,src/components/scenes/work-2f.tsx:153,Backdrop
-yuexin-monthly.webp,月薪,yuèxīn,monthly salary,4,work-2f-terms,core,svg,src/components/scenes/work-2f.tsx:165,Backdrop Label
-shuangxiu-two.webp,双休,shuāngxiū,two days off a week,4,work-2f-terms,core,svg,src/components/scenes/work-2f.tsx:177,Backdrop Label Sparkle
-fushi-second.webp,复试,fùshì,second-round interview,4,work-2f-mock,core,svg,src/components/scenes/work-2f.tsx:191,Backdrop Label Paper
-ruzhi-start.webp,入职,rùzhí,to start a new job,4,work-2f-offer,core,svg,src/components/scenes/work-2f.tsx:210,Backdrop Sparkle
-gongpai-staff.webp,工牌,gōngpái,staff badge,4,work-2f-offer,core,svg,src/components/scenes/work-2f.tsx:222,Backdrop Label
-zhoubao-weekly.webp,周报,zhōubào,weekly report,4,work-3f-report,core,svg,src/components/scenes/work-3f.tsx:155,Backdrop Sheet Label
-jietu-screenshot.webp,截图,jiétú,screenshot,4,work-3f-report,core,svg,src/components/scenes/work-3f.tsx:169,Backdrop
-fenji-phone.webp,分机,fēnjī,phone extension,4,work-3f-phone,core,svg,src/components/scenes/work-3f.tsx:182,Backdrop Label
-wang-gong-engineer.webp,王工,Wáng gōng,Engineer Wang,4,work-3f-phone,core,svg,src/components/scenes/work-3f.tsx:118,Backdrop Figure
-chongdianzhuang-charging.webp,充电桩,chōngdiànzhuāng,charging station,4,work-3f-tour,core,svg,src/components/scenes/work-3f.tsx:192,Backdrop Bolt Car
-shijia-test.webp,试驾,shìjià,test drive,4,work-3f-tour,core,svg,src/components/scenes/work-3f.tsx:203,Backdrop
-xuhang-driving.webp,续航,xùháng,driving range,4,work-3f-tour,core,svg,src/components/scenes/work-3f.tsx:216,Backdrop Car Label
-sulaweixi-sulawesi.webp,苏拉威西,Sūlāwēixī,Sulawesi,4,work-3f-trip,core,svg,src/components/scenes/work-3f.tsx:137,Backdrop
-nie-nickel.webp,镍,niè,nickel,4,work-3f-trip,core,svg,src/components/scenes/work-3f.tsx:229,Backdrop Label
-baoxiao-claim.webp,报销,bàoxiāo,to claim expenses,4,work-3f-forms,core,svg,src/components/scenes/work-3f.tsx:240,Backdrop Label
-shenpi-approve.webp,审批,shěnpī,to approve (officially),4,work-3f-forms,core,svg,src/components/scenes/work-3f.tsx:253,Backdrop Sheet
-anquanmao-safety.webp,安全帽,ānquánmào,safety helmet,4,work-3f-training,core,svg,src/components/scenes/work-3f.tsx:262,Backdrop Helmet
-fanguangyi-hi.webp,反光衣,fǎnguāngyī,hi-vis vest,4,work-3f-training,core,svg,src/components/scenes/work-3f.tsx:269,Backdrop
-miehuoqi-fire.webp,灭火器,mièhuǒqì,fire extinguisher,4,work-3f-training,core,svg,src/components/scenes/work-3f.tsx:278,Backdrop
-shouhou-after.webp,售后,shòuhòu,after-sales service,4,work-3f-complaint,core,svg,src/components/scenes/work-3f.tsx:289,Backdrop
-zhibao-warranty.webp,质保,zhìbǎo,warranty,4,work-3f-complaint,core,svg,src/components/scenes/work-3f.tsx:303,Backdrop Label
-budi-budi.webp,布迪,Bùdí,Budi (colleague),4,work-3f-culture,core,svg,src/components/scenes/work-3f.tsx:128,Backdrop Figure
-weiwan-tactful.webp,委婉,wěiwǎn,tactful; indirect,4,work-3f-culture,core,svg,src/components/scenes/work-3f.tsx:313,Backdrop
-jixiao-performance.webp,绩效,jìxiào,performance (rating),4,work-3f-review,core,svg,src/components/scenes/work-3f.tsx:323,Backdrop Star
-shengzhi-promoted.webp,升职,shēngzhí,to be promoted,4,work-3f-promotion,core,svg,src/components/scenes/work-3f.tsx:335,Backdrop
-jiaxin-pay.webp,加薪,jiāxīn,pay rise,4,work-3f-promotion,core,svg,src/components/scenes/work-3f.tsx:345,Backdrop Label
-fuyinji-photocopier.webp,复印机,fùyìnjī,photocopier,4,work-a-docs,core,svg,src/components/scenes/work-a.tsx:61,Backdrop Label
-caogao-draft.webp,草稿,cǎogǎo,draft,4,work-a-docs,core,svg,src/components/scenes/work-a.tsx:77,Backdrop Lines
-zhonggao-final.webp,终稿,zhōnggǎo,final version,4,work-a-docs,core,svg,src/components/scenes/work-a.tsx:90,Backdrop Lines
-jiyao-minutes.webp,纪要,jìyào,minutes (of a meeting),4,work-a-minutes,core,svg,src/components/scenes/work-a.tsx:101,Backdrop Label
-cizhi-letter.webp,此致,cǐzhì,"(letter closing, line 1) with this",4,work-a-email,core,svg,src/components/scenes/work-a.tsx:116,Backdrop Letter
-jingli-letter.webp,敬礼,jìnglǐ,"(letter closing, line 2) regards",4,work-a-email,core,svg,src/components/scenes/work-a.tsx:127,Backdrop Letter
-yuanhua-exact.webp,原话,yuánhuà,someone's exact words,4,work-a-interpret,core,svg,src/components/scenes/work-a.tsx:138,Backdrop Bubble
-baojia-price.webp,报价,bàojià,price quote,4,work-a-interpret,core,svg,src/components/scenes/work-a.tsx:149,Backdrop Label
-adi-adi.webp,阿迪,Ādí,Adi (technician),4,work-b-safety,core,svg,src/components/scenes/work-b.tsx:62,Backdrop Figure
-liu-shifu-master.webp,刘师傅,Liú shīfu,Master Liu (shift foreman),4,work-b-safety,core,svg,src/components/scenes/work-b.tsx:72,Backdrop Figure
-humujing-safety.webp,护目镜,hùmùjìng,safety goggles,4,work-b-safety,core,svg,src/components/scenes/work-b.tsx:82,Backdrop
-laobaoxie-safety.webp,劳保鞋,láobǎoxié,safety shoes,4,work-b-safety,core,svg,src/components/scenes/work-b.tsx:91,Backdrop
-jingbao-alarm.webp,警报,jǐngbào,alarm (siren),4,work-b-safety,core,svg,src/components/scenes/work-b.tsx:101,Backdrop
-gongdan-work.webp,工单,gōngdān,work order,4,work-b-shift,core,svg,src/components/scenes/work-b.tsx:111,Backdrop Label
-xunjian-inspection.webp,巡检,xúnjiǎn,inspection round,4,work-b-shift,core,svg,src/components/scenes/work-b.tsx:127,Backdrop Figure
-jichuang-machine.webp,机床,jīchuáng,machine tool,4,work-b-repair,core,svg,src/components/scenes/work-b.tsx:139,Backdrop Machine
-anniu-button.webp,按钮,ànniǔ,button,4,work-b-repair,core,svg,src/components/scenes/work-b.tsx:146,Backdrop
-shadie-satay.webp,沙爹,shādiē,satay,4,work-b-life,core,svg,src/components/scenes/work-b.tsx:155,Backdrop
-putu-putu.webp,普图,Pǔtú,Putu (hotel worker),4,work-c-checkin,core,svg,src/components/scenes/work-c.tsx:86,Backdrop Figure
-balidao-bali.webp,巴厘岛,Bālídǎo,Bali,4,work-c-checkin,core,svg,src/components/scenes/work-c.tsx:98,Backdrop
-haijingfang-sea.webp,海景房,hǎijǐngfáng,sea-view room,4,work-c-checkin,core,svg,src/components/scenes/work-c.tsx:128,Backdrop
-yongchi-swimming.webp,泳池,yǒngchí,swimming pool,4,work-c-hotel,core,svg,src/components/scenes/work-c.tsx:142,Backdrop
-simiao-temple.webp,寺庙,sìmiào,temple,4,work-c-hotel,core,svg,src/components/scenes/work-c.tsx:151,Backdrop Shrine
-shalong-sarong.webp,纱笼,shālóng,sarong,4,work-c-hotel,core,svg,src/components/scenes/work-c.tsx:159,Backdrop SarongCloth
-haishenmiao-tanah.webp,海神庙,Hǎishénmiào,Tanah Lot (sea temple),4,work-c-hotel,core,svg,src/components/scenes/work-c.tsx:117,Backdrop
-laran-batik.webp,蜡染,làrǎn,batik,4,work-c-shop,core,svg,src/components/scenes/work-c.tsx:165,Backdrop
-yinshi-silver.webp,银饰,yínshì,silver jewellery,4,work-c-shop,core,svg,src/components/scenes/work-c.tsx:181,Backdrop
-jiangjia-bargain.webp,讲价,jiǎngjià,to bargain,4,work-c-shop,core,svg,src/components/scenes/work-c.tsx:192,Backdrop Label
-kefangbu-housekeeping.webp,客房部,kèfángbù,housekeeping (department),4,work-c-complaint,core,svg,src/components/scenes/work-c.tsx:206,Backdrop
-gao-xiansheng-mr.webp,高先生,Gāo xiānsheng,Mr Gao (customer),4,work-d-welcome,core,svg,src/components/scenes/work-d.tsx:67,Backdrop Car Figure
-chexing-car.webp,车型,chēxíng,car model,4,work-d-welcome,core,svg,src/components/scenes/work-d.tsx:77,Backdrop Car Label
-yusuan-budget.webp,预算,yùsuàn,budget,4,work-d-welcome,core,svg,src/components/scenes/work-d.tsx:89,Backdrop Label
-houbeixiang-boot.webp,后备箱,hòubèixiāng,boot (of a car),4,work-d-compare,core,svg,src/components/scenes/work-d.tsx:104,Backdrop
-kuaichong-fast.webp,快充,kuàichōng,fast charging,4,work-d-compare,core,svg,src/components/scenes/work-d.tsx:115,Backdrop Bolt Label
-dingjin-deposit.webp,定金,dìngjīn,deposit,4,work-d-deal,core,svg,src/components/scenes/work-d.tsx:129,Backdrop Label
-huahen-scratch.webp,划痕,huáhén,scratch (on paint),4,work-d-service,core,svg,src/components/scenes/work-d.tsx:141,Backdrop
-huifang-follow.webp,回访,huífǎng,follow-up call or visit,4,work-d-service,core,svg,src/components/scenes/work-d.tsx:152,Backdrop
+daiwei-dewi.webp,黛薇,Dàiwēi,Dewi (name),3,work-first-day,core,image,src/components/scenes/tracks.tsx:145,Box Worker
+zhang-jingli-manager.webp,张经理,Zhāng jīnglǐ,Manager Zhang,3,work-1f-tasks,core,image,src/components/scenes/work.tsx:114,Backdrop Bust NamePlate
+xiao-chen-xiao.webp,小陈,Xiǎo Chén,Xiao Chen (colleague),3,work-1f-tasks,core,image,src/components/scenes/work.tsx:122,Backdrop Bust
+baobiao-report.webp,报表,bàobiǎo,report (figures),3,work-1f-tasks,core,image,src/components/scenes/work.tsx:141,Backdrop
+richeng-schedule.webp,日程,rìchéng,schedule; agenda,3,work-1f-tasks,core,image,src/components/scenes/work.tsx:155,Backdrop
+touyingyi-projector.webp,投影仪,tóuyǐngyí,projector,3,work-1f-meeting,core,image,src/components/scenes/work.tsx:171,Backdrop
+baiban-whiteboard.webp,白板,báibǎn,whiteboard,3,work-1f-meeting,core,image,src/components/scenes/work.tsx:183,Backdrop
+libai-pray.webp,礼拜,lǐbài,to pray (Muslim prayer),3,work-1f-leave,core,image,src/components/scenes/work.tsx:193,Backdrop Crescent
+zhaiyue-ramadan.webp,斋月,zhāiyuè,Ramadan,3,work-1f-leave,core,image,src/components/scenes/work.tsx:203,Backdrop Crescent Sparkle
+kaizhai-jie-eid.webp,开斋节,Kāizhāi Jié,Eid al-Fitr,3,work-1f-leave,core,image,src/components/scenes/work.tsx:216,Backdrop Ketupat Crescent
+weixinqun-wechat.webp,微信群,wēixìnqún,WeChat group,3,work-1f-chat,core,image,src/components/scenes/work.tsx:229,Backdrop GroupPhone
+jing-toast.webp,敬,jìng,to toast (respectfully),3,work-1f-dinner,core,image,src/components/scenes/work.tsx:239,Backdrop Cup Sparkle
+lin-zong-mr.webp,林总,Lín zǒng,Mr Lin (company head),3,work-1f-client,core,image,src/components/scenes/work.tsx:132,Backdrop Bust
+zhanting-showroom.webp,展厅,zhǎntīng,showroom,3,work-1f-client,core,image,src/components/scenes/work.tsx:253,Backdrop
+yingwen-english.webp,英文,Yīngwén,English (language),4,work-2f-ad,core,image,src/components/scenes/work-2f.tsx:50,Backdrop Label
+yingjiesheng-new.webp,应届生,yìngjièshēng,new graduate,4,work-2f-ad,core,image,src/components/scenes/work-2f.tsx:66,Backdrop Label
+yinni-dun-rupiah.webp,印尼盾,Yìnní dùn,rupiah (IDR),4,work-2f-ad,core,image,src/components/scenes/work-2f.tsx:84,Backdrop Label
+zhou-jingli-ms.webp,周经理,Zhōu jīnglǐ,Ms Zhou (recruiting manager),4,work-2f-ad,core,image,src/components/scenes/work-2f.tsx:32,Backdrop Paper
+youbian-postcode.webp,邮编,yóubiān,postcode,4,work-2f-cv,core,image,src/components/scenes/work-2f.tsx:96,Backdrop Label
+yinniwen-indonesian.webp,印尼文,Yìnníwén,Indonesian (language),4,work-2f-cv,core,image,src/components/scenes/work-2f.tsx:110,Backdrop Label
+toujin-headscarf.webp,头巾,tóujīn,headscarf; hijab,4,work-2f-intro,core,image,src/components/scenes/work-2f.tsx:121,Backdrop
+tiaocao-change.webp,跳槽,tiàocáo,to change jobs (job-hop),4,work-2f-questions,core,image,src/components/scenes/work-2f.tsx:135,Backdrop
+geshi-format.webp,格式,géshì,format; layout,4,work-2f-test,core,image,src/components/scenes/work-2f.tsx:153,Backdrop
+yuexin-monthly.webp,月薪,yuèxīn,monthly salary,4,work-2f-terms,core,image,src/components/scenes/work-2f.tsx:165,Backdrop Label
+shuangxiu-two.webp,双休,shuāngxiū,two days off a week,4,work-2f-terms,core,image,src/components/scenes/work-2f.tsx:177,Backdrop Label Sparkle
+fushi-second.webp,复试,fùshì,second-round interview,4,work-2f-mock,core,image,src/components/scenes/work-2f.tsx:191,Backdrop Label Paper
+ruzhi-start.webp,入职,rùzhí,to start a new job,4,work-2f-offer,core,image,src/components/scenes/work-2f.tsx:210,Backdrop Sparkle
+gongpai-staff.webp,工牌,gōngpái,staff badge,4,work-2f-offer,core,image,src/components/scenes/work-2f.tsx:222,Backdrop Label
+zhoubao-weekly.webp,周报,zhōubào,weekly report,4,work-3f-report,core,image,src/components/scenes/work-3f.tsx:155,Backdrop Sheet Label
+jietu-screenshot.webp,截图,jiétú,screenshot,4,work-3f-report,core,image,src/components/scenes/work-3f.tsx:169,Backdrop
+fenji-phone.webp,分机,fēnjī,phone extension,4,work-3f-phone,core,image,src/components/scenes/work-3f.tsx:182,Backdrop Label
+wang-gong-engineer.webp,王工,Wáng gōng,Engineer Wang,4,work-3f-phone,core,image,src/components/scenes/work-3f.tsx:118,Backdrop Figure
+chongdianzhuang-charging.webp,充电桩,chōngdiànzhuāng,charging station,4,work-3f-tour,core,image,src/components/scenes/work-3f.tsx:192,Backdrop Bolt Car
+shijia-test.webp,试驾,shìjià,test drive,4,work-3f-tour,core,image,src/components/scenes/work-3f.tsx:203,Backdrop
+xuhang-driving.webp,续航,xùháng,driving range,4,work-3f-tour,core,image,src/components/scenes/work-3f.tsx:216,Backdrop Car Label
+sulaweixi-sulawesi.webp,苏拉威西,Sūlāwēixī,Sulawesi,4,work-3f-trip,core,image,src/components/scenes/work-3f.tsx:137,Backdrop
+nie-nickel.webp,镍,niè,nickel,4,work-3f-trip,core,image,src/components/scenes/work-3f.tsx:229,Backdrop Label
+baoxiao-claim.webp,报销,bàoxiāo,to claim expenses,4,work-3f-forms,core,image,src/components/scenes/work-3f.tsx:240,Backdrop Label
+shenpi-approve.webp,审批,shěnpī,to approve (officially),4,work-3f-forms,core,image,src/components/scenes/work-3f.tsx:253,Backdrop Sheet
+anquanmao-safety.webp,安全帽,ānquánmào,safety helmet,4,work-3f-training,core,image,src/components/scenes/work-3f.tsx:262,Backdrop Helmet
+fanguangyi-hi.webp,反光衣,fǎnguāngyī,hi-vis vest,4,work-3f-training,core,image,src/components/scenes/work-3f.tsx:269,Backdrop
+miehuoqi-fire.webp,灭火器,mièhuǒqì,fire extinguisher,4,work-3f-training,core,image,src/components/scenes/work-3f.tsx:278,Backdrop
+shouhou-after.webp,售后,shòuhòu,after-sales service,4,work-3f-complaint,core,image,src/components/scenes/work-3f.tsx:289,Backdrop
+zhibao-warranty.webp,质保,zhìbǎo,warranty,4,work-3f-complaint,core,image,src/components/scenes/work-3f.tsx:303,Backdrop Label
+budi-budi.webp,布迪,Bùdí,Budi (colleague),4,work-3f-culture,core,image,src/components/scenes/work-3f.tsx:128,Backdrop Figure
+weiwan-tactful.webp,委婉,wěiwǎn,tactful; indirect,4,work-3f-culture,core,image,src/components/scenes/work-3f.tsx:313,Backdrop
+jixiao-performance.webp,绩效,jìxiào,performance (rating),4,work-3f-review,core,image,src/components/scenes/work-3f.tsx:323,Backdrop Star
+shengzhi-promoted.webp,升职,shēngzhí,to be promoted,4,work-3f-promotion,core,image,src/components/scenes/work-3f.tsx:335,Backdrop
+jiaxin-pay.webp,加薪,jiāxīn,pay rise,4,work-3f-promotion,core,image,src/components/scenes/work-3f.tsx:345,Backdrop Label
+fuyinji-photocopier.webp,复印机,fùyìnjī,photocopier,4,work-a-docs,core,image,src/components/scenes/work-a.tsx:61,Backdrop Label
+caogao-draft.webp,草稿,cǎogǎo,draft,4,work-a-docs,core,image,src/components/scenes/work-a.tsx:77,Backdrop Lines
+zhonggao-final.webp,终稿,zhōnggǎo,final version,4,work-a-docs,core,image,src/components/scenes/work-a.tsx:90,Backdrop Lines
+jiyao-minutes.webp,纪要,jìyào,minutes (of a meeting),4,work-a-minutes,core,image,src/components/scenes/work-a.tsx:101,Backdrop Label
+cizhi-letter.webp,此致,cǐzhì,"(letter closing, line 1) with this",4,work-a-email,core,image,src/components/scenes/work-a.tsx:116,Backdrop Letter
+jingli-letter.webp,敬礼,jìnglǐ,"(letter closing, line 2) regards",4,work-a-email,core,image,src/components/scenes/work-a.tsx:127,Backdrop Letter
+yuanhua-exact.webp,原话,yuánhuà,someone's exact words,4,work-a-interpret,core,image,src/components/scenes/work-a.tsx:138,Backdrop Bubble
+baojia-price.webp,报价,bàojià,price quote,4,work-a-interpret,core,image,src/components/scenes/work-a.tsx:149,Backdrop Label
+adi-adi.webp,阿迪,Ādí,Adi (technician),4,work-b-safety,core,image,src/components/scenes/work-b.tsx:62,Backdrop Figure
+liu-shifu-master.webp,刘师傅,Liú shīfu,Master Liu (shift foreman),4,work-b-safety,core,image,src/components/scenes/work-b.tsx:72,Backdrop Figure
+humujing-safety.webp,护目镜,hùmùjìng,safety goggles,4,work-b-safety,core,image,src/components/scenes/work-b.tsx:82,Backdrop
+laobaoxie-safety.webp,劳保鞋,láobǎoxié,safety shoes,4,work-b-safety,core,image,src/components/scenes/work-b.tsx:91,Backdrop
+jingbao-alarm.webp,警报,jǐngbào,alarm (siren),4,work-b-safety,core,image,src/components/scenes/work-b.tsx:101,Backdrop
+gongdan-work.webp,工单,gōngdān,work order,4,work-b-shift,core,image,src/components/scenes/work-b.tsx:111,Backdrop Label
+xunjian-inspection.webp,巡检,xúnjiǎn,inspection round,4,work-b-shift,core,image,src/components/scenes/work-b.tsx:127,Backdrop Figure
+jichuang-machine.webp,机床,jīchuáng,machine tool,4,work-b-repair,core,image,src/components/scenes/work-b.tsx:139,Backdrop Machine
+anniu-button.webp,按钮,ànniǔ,button,4,work-b-repair,core,image,src/components/scenes/work-b.tsx:146,Backdrop
+shadie-satay.webp,沙爹,shādiē,satay,4,work-b-life,core,image,src/components/scenes/work-b.tsx:155,Backdrop
+putu-putu.webp,普图,Pǔtú,Putu (hotel worker),4,work-c-checkin,core,image,src/components/scenes/work-c.tsx:86,Backdrop Figure
+balidao-bali.webp,巴厘岛,Bālídǎo,Bali,4,work-c-checkin,core,image,src/components/scenes/work-c.tsx:98,Backdrop
+haijingfang-sea.webp,海景房,hǎijǐngfáng,sea-view room,4,work-c-checkin,core,image,src/components/scenes/work-c.tsx:128,Backdrop
+yongchi-swimming.webp,泳池,yǒngchí,swimming pool,4,work-c-hotel,core,image,src/components/scenes/work-c.tsx:142,Backdrop
+simiao-temple.webp,寺庙,sìmiào,temple,4,work-c-hotel,core,image,src/components/scenes/work-c.tsx:151,Backdrop Shrine
+shalong-sarong.webp,纱笼,shālóng,sarong,4,work-c-hotel,core,image,src/components/scenes/work-c.tsx:159,Backdrop SarongCloth
+haishenmiao-tanah.webp,海神庙,Hǎishénmiào,Tanah Lot (sea temple),4,work-c-hotel,core,image,src/components/scenes/work-c.tsx:117,Backdrop
+laran-batik.webp,蜡染,làrǎn,batik,4,work-c-shop,core,image,src/components/scenes/work-c.tsx:165,Backdrop
+yinshi-silver.webp,银饰,yínshì,silver jewellery,4,work-c-shop,core,image,src/components/scenes/work-c.tsx:181,Backdrop
+jiangjia-bargain.webp,讲价,jiǎngjià,to bargain,4,work-c-shop,core,image,src/components/scenes/work-c.tsx:192,Backdrop Label
+kefangbu-housekeeping.webp,客房部,kèfángbù,housekeeping (department),4,work-c-complaint,core,image,src/components/scenes/work-c.tsx:206,Backdrop
+gao-xiansheng-mr.webp,高先生,Gāo xiānsheng,Mr Gao (customer),4,work-d-welcome,core,image,src/components/scenes/work-d.tsx:67,Backdrop Car Figure
+chexing-car.webp,车型,chēxíng,car model,4,work-d-welcome,core,image,src/components/scenes/work-d.tsx:77,Backdrop Car Label
+yusuan-budget.webp,预算,yùsuàn,budget,4,work-d-welcome,core,image,src/components/scenes/work-d.tsx:89,Backdrop Label
+houbeixiang-boot.webp,后备箱,hòubèixiāng,boot (of a car),4,work-d-compare,core,image,src/components/scenes/work-d.tsx:104,Backdrop
+kuaichong-fast.webp,快充,kuàichōng,fast charging,4,work-d-compare,core,image,src/components/scenes/work-d.tsx:115,Backdrop Bolt Label
+dingjin-deposit.webp,定金,dìngjīn,deposit,4,work-d-deal,core,image,src/components/scenes/work-d.tsx:129,Backdrop Label
+huahen-scratch.webp,划痕,huáhén,scratch (on paint),4,work-d-service,core,image,src/components/scenes/work-d.tsx:141,Backdrop
+huifang-follow.webp,回访,huífǎng,follow-up call or visit,4,work-d-service,core,image,src/components/scenes/work-d.tsx:152,Backdrop
 liziji-rizky.webp,里兹基,Lǐzījī,Rizky (name),4,study-apply-fair,core,svg,src/components/scenes/study.tsx:72,Backdrop Person Sign
 a-yu-ayu.webp,阿玉,Ā Yù,Ayu (name),4,study-apply-fair,core,svg,src/components/scenes/study.tsx:82,Backdrop Person
 haichuan-daxue-haichuan.webp,海川大学,Hǎichuān Dàxué,Haichuan University (made up),4,study-apply-fair,core,svg,src/components/scenes/study.tsx:100,Backdrop
