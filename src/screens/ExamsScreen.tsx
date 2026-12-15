@@ -111,8 +111,6 @@ function LevelExams(props: { level: HskLevel; locale: Locale; course: CourseProg
   const units = COURSE.filter((u) => u.level === props.level);
   const passed = units.filter((u) => unitPassed(props.course, u)).length;
   const papers = papersOf(props.level);
-  // The first paper never handed in is the one to try next.
-  const next = papers.find((p) => (props.exams[p.id] ?? []).length === 0);
   return (
     <View style={styles.shelf}>
       <Text style={styles.levelLine}>{et(props.locale, 'courseUnits', { done: passed, total: units.length })}</Text>
@@ -122,7 +120,6 @@ function LevelExams(props: { level: HskLevel; locale: Locale; course: CourseProg
           paper={paper}
           locale={props.locale}
           attempts={props.exams[paper.id] ?? []}
-          next={paper.id === next?.id}
           onStart={props.onStart}
         />
       ))}
@@ -162,7 +159,7 @@ function CscaExams(props: { locale: Locale }) {
  * PaperCard is one paper: its name and Start, a bar of its sections sized by question count
  * (with the best attempt's score in each once there is one), and the learner's record.
  */
-function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly ExamAttempt[]; next: boolean; onStart: (paper: ExamPaper) => void }) {
+function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly ExamAttempt[]; onStart: (paper: ExamPaper) => void }) {
   const { paper, locale, attempts } = props;
   const spec = EXAM_SPECS[paper.level];
   const theme = themeOf(paper.level);
@@ -170,18 +167,13 @@ function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly
   const best = attempts.reduce<ExamAttempt | null>((b, a) => (!b || a.total > b.total ? a : b), null);
   const crowd = useExamStats()[paper.id];
   return (
-    <View style={[styles.paper, props.next && { borderColor: theme.bg }]}>
+    <View style={styles.paper}>
       <View style={styles.row}>
         <View style={styles.flex}>
           <View style={styles.nameRow}>
             <Text style={styles.paperName}>
               {et(locale, 'set')} {paper.set}
             </Text>
-            {props.next && (
-              <View style={[styles.tag, { backgroundColor: levelTint(paper.level) }]}>
-                <Text style={[styles.tagText, { color: theme.edge }]}>{et(locale, 'upNext')}</Text>
-              </View>
-            )}
           </View>
           <Text style={styles.meta}>
             {et(locale, 'paperSize', {
@@ -370,8 +362,6 @@ const styles = StyleSheet.create({
   },
   sectionMeta: { fontSize: 11.5, color: UI.muted, fontWeight: '500' },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  tag: { borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2 },
-  tagText: { fontSize: 11, fontWeight: '700' },
   soonLine: {
     fontSize: 14,
     fontWeight: '500',
