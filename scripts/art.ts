@@ -163,7 +163,7 @@ function buildArt() {
     "import type { ImageSourcePropType } from 'react-native';",
     "import type { WordId } from '../content/words';",
     '',
-    '/** WORD_IMAGES maps each word that has a drawn image to its file; WordPicture prefers it over the SVG scene. */',
+    '/** WORD_IMAGES maps each word that has a drawn image to its file; WordPicture shows it when the learner picks illustrations. */',
     'export const WORD_IMAGES: Partial<Record<WordId, ImageSourcePropType>> = {',
     ...imaged.map(([id, slug]) => `  '${id}': require('../../${IMAGE_DIR}/${slug}.${ART_SPEC.ext}'),`),
     '};',

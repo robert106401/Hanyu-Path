@@ -1,6 +1,6 @@
 # 单词配图指南（给 Codex 和其他出图工具）
 
-App 里每个生词都配一张图。现在这些图是代码画的 SVG（`src/components/scenes/*.tsx`）。这份指南说的是怎么用**图片文件**一张张替换它们：放进约定的文件夹、跑一条命令，App 就自动改用图片；还没画的词照旧显示 SVG。网页、iPhone、Android 是同一套代码，同一张图三端通用。
+App 里每个生词都配一张图。现在有两套：代码画的 SVG（`src/components/scenes/*.tsx`，覆盖全部词，**永久保留**）和插画图片（`assets/art/words/`，按单元陆续补）。学生在 Me › Appearance › Word pictures 里选用哪一套，默认是 SVG；选了插画但某个词还没画，就照旧显示 SVG。这份指南说的是怎么添加插画图片。网页、iPhone、Android 是同一套代码，同一张图三端通用。
 
 出图的人（或 Codex）**只需要碰三样东西**：`assets/art/words/` 里的图片、自动生成的 `src/art/wordImages.ts`、`docs/art-list.csv`。不要改界面、内容或别的代码。
 
@@ -51,6 +51,8 @@ magick 原图.png -resize 640x480^ -gravity center -extent 640x480 -quality 75 a
 - 一张图只表达一个意思，主体清楚、背景简洁，小尺寸（约 100 点宽）也能一眼看懂。
 - 抽象词（“的”“已经”“因为”）不硬画物件：画一个能体现这个意思的小场景；实在画不出来的 `optional` 词可以跳过。
 
+**定稿风格：现代编辑插画**（12-15 Hui 选定）：干净大色块、简洁形体、轻微纸张颗粒、少量柔和阴影，不要油画笔触；配色克制，全套同一色板。样张见 PR #198。
+
 **先出样张再全量。** 第一批只画 HSK 1 第 1 单元（`unit` 列为 `hsk1-u1` 的 28 张），开 PR 给 Hui 看，他认可风格后再按单元批量画。换新风格时同样先出一个单元的样张。人物设定（Rina、王老师等）见 `docs/story-bible.md`。
 
 ## 4. 放图和提交
@@ -70,7 +72,7 @@ magick 原图.png -resize 640x480^ -gravity center -extent 640x480 -quality 75 a
 
 ## 5. 工作原理（给维护代码的人）
 
-- `WordPicture`（`src/components/pictures.tsx`）先查 `WORD_IMAGES`：有图片就显示图片，没有就画原来的 SVG，再没有就显示汉字卡。图片加载失败（比如离线单文件版没有图片文件）也会自动退回 SVG。
+- `WordPicture`（`src/components/pictures.tsx`）看学生的选择（`src/appearance/pictureStyle.ts`，存在本机）：选插画且 `WORD_IMAGES` 里有图就显示图片，否则画原来的 SVG，再没有就显示汉字卡（只有图片没有 SVG 的词，两套都显示图片）。图片加载失败（比如离线单文件版没有图片文件）也会自动退回 SVG。Appearance 里的切换要等仓库里至少有一张插画才出现。
 - `WORD_IMAGES`（`src/art/wordImages.ts`）由 `scripts/art.ts` 生成，用静态 `require` 引用图片，Metro 打包时会把图片带进网页和 App。不要手改。
 - 新课加了新词时，`check:content` 只会提示 `data/art-ids.json`、`docs/art-list.csv` 过时，不报错；谁先跑 `npm run art:sync` 都行。
 - 以后若要给徽章、庆祝画面、人物头像也换图片，可以照同样的方式加一个文件夹和注册表。
