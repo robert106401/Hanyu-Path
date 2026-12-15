@@ -1,46 +1,18 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 import { useThemeStyle } from '../appearance/store';
 import { Character } from '../content/types';
 import { COLORS, FONT, ThemeStyle, UI } from '../theme';
 import { Text } from './Text';
+import { SpeechBubble } from './ui';
 
 const SKIN = { rina: '#E9B48C', wang: '#F1C9A5', li: '#F3CFAE' } as const;
 
-/** PORTRAITED lists the characters drawn as cartoon busts in the playful look; the rest always wear a monogram. */
+/** Portraited lists the characters drawn as cartoon busts in the playful look. */
 type Portraited = typeof Character.Rina | typeof Character.Wang | typeof Character.Li;
 const isPortraited = (who: Character): who is Portraited =>
   who === Character.Rina || who === Character.Wang || who === Character.Li;
-
-/**
- * MONOGRAMS are the refined look's stand-ins for the cartoon portraits: one hanzi
- * of the character's name on a solid disc, as name badges in a textbook dialogue.
- */
-const MONOGRAMS: Record<Character, { glyph: string; color: string }> = {
-  rina: { glyph: '丽', color: '#E5534B' },
-  wang: { glyph: '王', color: '#2F9E6A' },
-  li: { glyph: '明', color: '#2E86DE' },
-  waiter: { glyph: '服', color: '#D9822B' },
-  manager: { glyph: '经', color: '#3C4A6B' },
-  colleague: { glyph: '同', color: '#7A5AC8' },
-  staff: { glyph: '员', color: '#2E7D8C' },
-  friend: { glyph: '友', color: '#C2577A' },
-  client: { glyph: '林', color: '#8C5A2B' },
-  recruiter: { glyph: '周', color: '#2E6E5E' },
-  engineer: { glyph: '工', color: '#4F6B2E' },
-  customer: { glyph: '客', color: '#B5523B' },
-  teammate: { glyph: '布', color: '#1F7A6B' },
-  ayu: { glyph: '玉', color: '#B0517A' },
-  advisor: { glyph: '周', color: '#5B4B8A' },
-  roommate: { glyph: '努', color: '#2F7D5B' },
-  professor: { glyph: '刘', color: '#6B4E2E' },
-  landlord: { glyph: '房', color: '#7A5C3E' },
-  neighbour: { glyph: '邻', color: '#4A7FA0' },
-  adi: { glyph: '迪', color: '#2D6A8F' },
-  foreman: { glyph: '刘', color: '#6B5B2E' },
-  putu: { glyph: '普', color: '#A0522D' },
-  tourist: { glyph: '游', color: '#7A4E8C' },
-};
 
 /** MONOGRAM_SCALE is how much of a portrait's box its monogram disc fills, so layouts keep their size. */
 const MONOGRAM_SCALE = 0.62;
@@ -57,20 +29,38 @@ function Monogram(props: { glyph: string; size: number; bg: string; ink: string 
   );
 }
 
-/** Avatar draws one of the story characters: a cartoon bust when playful, a name monogram when refined. */
-export function Avatar(props: { who: Character; size?: number }) {
-  const size = props.size ?? 88;
+/** Mascot names An'an the panda as a speaker, beside the story characters. */
+export const Mascot = 'mascot';
+
+/**
+ * Speaker frames a line said to the learner. In the playful look a cartoon speaks it
+ * from a tailed bubble, Duolingo-style. Elsewhere there is no face to draw, so the bubble
+ * stands alone, centred: a lone name glyph beside a word reads as noise, and the name can
+ * be a character the learner hasn't met yet.
+ */
+export function Speaker(props: { who: Character | typeof Mascot; size: number; children: ReactNode }) {
   const refined = useThemeStyle() === ThemeStyle.Refined;
-  if (refined || !isPortraited(props.who)) {
-    const m = MONOGRAMS[props.who];
-    return <Monogram glyph={m.glyph} size={size} bg={m.color} ink="#fff" />;
+  const drawn = props.who === Mascot || isPortraited(props.who);
+  if (refined || !drawn) {
+    return (
+      <View style={styles.alone}>
+        <SpeechBubble tail={false}>{props.children}</SpeechBubble>
+      </View>
+    );
   }
   return (
-    <Svg width={size} height={size} viewBox="0 0 100 100">
-      {props.who === Character.Rina && <RinaArt />}
-      {props.who === Character.Wang && <WangArt />}
-      {props.who === Character.Li && <LiArt />}
-    </Svg>
+    <View style={styles.speaker}>
+      {props.who === Mascot ? (
+        <Panda size={props.size} />
+      ) : (
+        <Svg width={props.size} height={props.size} viewBox="0 0 100 100">
+          {props.who === Character.Rina && <RinaArt />}
+          {props.who === Character.Wang && <WangArt />}
+          {props.who === Character.Li && <LiArt />}
+        </Svg>
+      )}
+      <SpeechBubble>{props.children}</SpeechBubble>
+    </View>
   );
 }
 
@@ -267,6 +257,8 @@ export function FamilyArt(props: { member: FamilyMember }) {
 }
 
 const styles = StyleSheet.create({
+  speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
+  alone: { alignItems: 'center' },
   box: { alignItems: 'center', justifyContent: 'center' },
   disc: { alignItems: 'center', justifyContent: 'center' },
   glyph: { fontFamily: FONT.hanzi, fontWeight: '700' },
