@@ -10,8 +10,23 @@ import {
   type Auth,
   type User,
 } from 'firebase/auth';
-import { connectFirestoreEmulator, deleteDoc, doc, getDoc, getFirestore, serverTimestamp, setDoc, type Firestore } from 'firebase/firestore';
-import type { Locale } from '../content/types';
+import {
+  collection,
+  connectFirestoreEmulator,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  getFirestore,
+  serverTimestamp,
+  setDoc,
+  type DocumentData,
+  type Firestore,
+} from 'firebase/firestore';
+import { LineId } from '../content/lines';
+import type { HskLevel, Locale } from '../content/types';
+import { COURSE } from '../content/course';
+import { unitPassed } from '../state/course';
 import {
   freshProgress,
   loadProgress,
@@ -29,6 +44,7 @@ import {
   type AccountSnapshot,
   type AccountUser,
   type AuthResult,
+  type Friend,
 } from './account';
 import { createAuth, googleSignIn } from './platform';
 
@@ -63,7 +79,47 @@ async function attempt(action: () => Promise<unknown>): Promise<AuthResult> {
   }
 }
 
-const userOf = (u: User): AccountUser => ({ name: u.displayName, email: u.email });
+/** INVITE_CODE_LENGTH is how much of the account id an invite link carries: enough to be unique, short enough to share. */
+const INVITE_CODE_LENGTH = 10;
+
+const inviteCodeOf = (uid: string) => uid.slice(0, INVITE_CODE_LENGTH);
+
+const userOf = (u: User): AccountUser => ({ name: u.displayName, email: u.email, inviteCode: inviteCodeOf(u.uid) });
+
+/** initialOf is the one letter an inviter sees for a friend: from their name, else their email. */
+const initialOf = (u: User) => (u.displayName ?? u.email ?? '').trim().slice(0, 1).toUpperCase();
+
+/**
+ * joinedEntry is what an invited learner tells their inviter: an initial, line, level and streak
+ * when they share their progress, or only that they joined when they keep it private.
+ */
+function joinedEntry(u: User, p: Progress): DocumentData {
+  if (p.referral?.hidden) return { shown: false };
+  return {
+    shown: true,
+    initial: initialOf(u),
+    line: p.line,
+    level: (COURSE.find((unit) => !unitPassed(p, unit)) ?? COURSE[COURSE.length - 1]).level,
+    streak: p.streak.days,
+    lastDay: p.streak.lastDay ?? '',
+  };
+}
+
+const isLine = (v: unknown): v is LineId => Object.values(LineId).some((l) => l === v);
+
+/** friendOf reads one joined-friend document, treating anything malformed as a private friend. */
+function friendOf(data: DocumentData): Friend {
+  const { initial, line, level, streak, lastDay } = data;
+  const valid =
+    data.shown === true &&
+    typeof initial === 'string' &&
+    isLine(line) &&
+    typeof level === 'number' &&
+    typeof streak === 'number' &&
+    typeof lastDay === 'string';
+  if (!valid) return { shown: false };
+  return { shown: true, initial, line, level: level as HskLevel, streak, lastDay };
+}
 
 class FirebaseAccounts implements AccountService {
   private state: AccountSnapshot = { account: { status: AccountStatus.Loading }, revision: 0, progress: null };
@@ -71,6 +127,10 @@ class FirebaseAccounts implements AccountService {
   private pending: ReturnType<typeof setTimeout> | null = null;
   /** mergedUid is the account whose cloud progress this device has merged; uploads before that would overwrite it. */
   private mergedUid: string | null = null;
+  /** joined is the last entry written to the inviter's list, so unchanged progress is not written again. */
+  private joined = '';
+  /** referralCode is the inviter of the signed-in learner, kept so deleting the account also removes them from that list. */
+  private referralCode: string | null = null;
   readonly googleAvailable = googleSignIn !== null;
 
   constructor(
@@ -118,6 +178,7 @@ class FirebaseAccounts implements AccountService {
       saveProgress(merged);
       await this.write(u.uid, merged);
       this.mergedUid = u.uid;
+      void this.tellInviter(u, merged);
       this.set({ account: this.withSync(SyncState.Synced), revision: this.state.revision + 1, progress: merged });
     } catch {
       this.set({ ...this.state, account: this.withSync(SyncState.Offline) });
@@ -126,6 +187,33 @@ class FirebaseAccounts implements AccountService {
 
   private write = (uid: string, p: Progress) =>
     setDoc(this.ref(uid), { progress: JSON.stringify(p), updatedAt: serverTimestamp() });
+
+  private joinedRef = (code: string, uid: string) => doc(this.db, 'invites', code, 'joined', uid);
+
+  /**
+   * tellInviter adds the learner to the list of the friend who invited them, once they have
+   * finished a lesson, and keeps their line, level and streak there up to date. Writes only
+   * happen when that entry changes. A learner cannot count as their own friend.
+   */
+  private async tellInviter(u: User, p: Progress) {
+    const code = p.referral?.code;
+    if (!code || p.completed.length === 0 || inviteCodeOf(u.uid) === code) return;
+    this.referralCode = code;
+    const entry = joinedEntry(u, p);
+    const key = `${code}|${JSON.stringify(entry)}`;
+    if (key === this.joined) return;
+    this.joined = key;
+    await setDoc(this.joinedRef(code, u.uid), { ...entry, updatedAt: serverTimestamp() }).catch(() => {
+      this.joined = '';
+    });
+  }
+
+  friends = async (): Promise<readonly Friend[]> => {
+    const u = this.auth.currentUser;
+    if (!u) return [];
+    const list = await getDocs(collection(this.db, 'invites', inviteCodeOf(u.uid), 'joined'));
+    return list.docs.map((d) => friendOf(d.data()));
+  };
 
   push(progress: Progress) {
     const u = this.auth.currentUser;
@@ -138,6 +226,7 @@ class FirebaseAccounts implements AccountService {
     if (this.pending) clearTimeout(this.pending);
     this.pending = setTimeout(() => {
       this.pending = null;
+      if (this.auth.currentUser?.uid === uid) void this.tellInviter(this.auth.currentUser, progress);
       this.write(uid, progress).then(
         () => this.set({ ...this.state, account: this.withSync(SyncState.Synced) }),
         () => this.set({ ...this.state, account: this.withSync(SyncState.Offline) }),
@@ -161,6 +250,8 @@ class FirebaseAccounts implements AccountService {
 
   private clearDevice(locale: Locale) {
     this.mergedUid = null;
+    this.joined = '';
+    this.referralCode = null;
     if (this.pending) clearTimeout(this.pending);
     this.pending = null;
     const fresh = freshProgress(locale);
@@ -178,6 +269,7 @@ class FirebaseAccounts implements AccountService {
     if (!u) return { ok: true } as const;
     const result = await attempt(async () => {
       await deleteDoc(this.ref(u.uid));
+      if (this.referralCode) await deleteDoc(this.joinedRef(this.referralCode, u.uid)).catch(() => undefined);
       await deleteUser(u);
     });
     if (result.ok) this.clearDevice(locale);

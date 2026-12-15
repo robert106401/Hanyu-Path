@@ -40,6 +40,12 @@ const STRINGS = {
   minutesShort: { en: '{n} min', id: '{n} menit' },
   hoursShort: { en: '{n} hours', id: '{n} jam' },
   ctaStart: { en: 'Start yours free', id: 'Mulai gratis' },
+  inviteHead: { en: 'Learn Chinese with me.', id: 'Yuk belajar Mandarin bareng.' },
+  inviteValue: {
+    en: 'Real conversations for daily life, work and HSK.',
+    id: 'Percakapan nyata untuk sehari-hari, kerja, dan HSK.',
+  },
+  inviteDaily: { en: '10 minutes a day', id: '10 menit sehari' },
   styleProof: { en: 'Skills', id: 'Kemampuan' },
   styleRoute: { en: 'Path', id: 'Jalur' },
   testLevel: { en: 'Find your level · 3 min', id: 'Tes levelmu · 3 menit' },
@@ -62,6 +68,41 @@ const STRINGS = {
   captionStreak: {
     en: '{days} days of Chinese in a row on Mandarin Lines. Start yours, it is free:',
     id: '{days} hari berturut-turut belajar Mandarin di Mandarin Lines. Mulai juga, gratis:',
+  },
+
+  captionInvite: {
+    en: 'I am learning Chinese on Mandarin Lines: real conversations for daily life, work and HSK, 10 minutes a day. Come learn with me, it is free:',
+    id: 'Aku belajar Mandarin di Mandarin Lines: percakapan nyata untuk sehari-hari, kerja, dan HSK, 10 menit sehari. Yuk belajar bareng, gratis:',
+  },
+
+  // Invite friends (Me page)
+  inviteRow: { en: 'Invite friends', id: 'Ajak teman' },
+  inviteRowSub: { en: 'Free for friends, no sign-up', id: 'Gratis untuk teman, tanpa daftar' },
+  inviteRowJoined: { en: '{n} joined with your link', id: '{n} bergabung lewat link-mu' },
+  inviteTitle: { en: 'Learn Chinese with friends', id: 'Belajar Mandarin bareng teman' },
+  inviteSub: { en: 'Send your path. Friends start free, no sign-up needed.', id: 'Kirim jalurmu. Teman mulai gratis, tanpa perlu daftar.' },
+  sendWhatsApp: { en: 'Send on WhatsApp', id: 'Kirim lewat WhatsApp' },
+  more: { en: 'More', id: 'Lainnya' },
+  joinedTitle: { en: 'Friends who joined', id: 'Teman yang bergabung' },
+  joinedNone: {
+    en: 'No one yet. Friends show up here after their first lesson.',
+    id: 'Belum ada. Teman muncul di sini setelah pelajaran pertamanya.',
+  },
+  joinedCount: { en: '{n} friends joined with your link', id: '{n} teman bergabung lewat link-mu' },
+  joinedOne: { en: '1 friend joined with your link', id: '1 teman bergabung lewat link-mu' },
+  joinedPrivate: { en: '{n} more keep their progress private', id: '{n} lainnya merahasiakan progresnya' },
+  joinedLoading: { en: 'Checking who joined…', id: 'Mengecek siapa yang bergabung…' },
+  joinedOffline: { en: 'Could not check right now.', id: 'Belum bisa dicek sekarang.' },
+  signInShort: { en: 'Sign in or sign up', id: 'Masuk atau daftar' },
+  joinedGuest: { en: 'Sign in to see who joins with your link.', id: 'Masuk untuk melihat siapa yang bergabung lewat link-mu.' },
+  joinedPrivacy: { en: 'Friends can hide their progress from you in their settings.', id: 'Teman bisa menyembunyikan progresnya di pengaturan mereka.' },
+  friendStreak: { en: '{days}-day streak', id: '{days} hari beruntun' },
+  friendToday: { en: 'studied today', id: 'belajar hari ini' },
+  badgesTitle: { en: 'Friend badges', id: 'Lencana teman' },
+  toGo: { en: '{n} to go', id: 'kurang {n}' },
+  shareMine: {
+    en: 'Show my progress to the friend who invited me',
+    id: 'Tampilkan progresku ke teman yang mengajakku',
   },
 
   // Share sheet

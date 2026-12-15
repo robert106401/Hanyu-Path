@@ -1,6 +1,9 @@
 rules_version = '2';
 
 // Each learner can read and write only their own progress document, users/{uid}.
+// invites/{code}/joined/{uid} lists the friends who started learning through a learner's link:
+// code is the first ten characters of the inviter's account id. Only the inviter can read the
+// list; each friend writes only their own entry, and nobody can join their own list.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid} {
@@ -10,6 +13,32 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['progress', 'updatedAt'])
         && request.resource.data.progress is string
         && request.resource.data.progress.size() < 800000;
+    }
+
+    match /invites/{code}/joined/{friend} {
+      function validCode() {
+        return code.matches('^[A-Za-z0-9]{10}$');
+      }
+      function isInviter() {
+        return request.auth != null && validCode() && request.auth.uid.matches('^' + code + '.*');
+      }
+      function isFriend() {
+        return request.auth != null && request.auth.uid == friend;
+      }
+      function validEntry() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['shown', 'initial', 'line', 'level', 'streak', 'lastDay', 'updatedAt'])
+          && d.shown is bool
+          && (!('initial' in d) || (d.initial is string && d.initial.size() <= 2))
+          && (!('line' in d) || (d.line is string && d.line.size() <= 12))
+          && (!('level' in d) || (d.level is int && d.level >= 1 && d.level <= 9))
+          && (!('streak' in d) || (d.streak is int && d.streak >= 0 && d.streak < 100000))
+          && (!('lastDay' in d) || (d.lastDay is string && d.lastDay.size() <= 10));
+      }
+
+      allow read: if isInviter();
+      allow create, update: if isFriend() && validCode() && !request.auth.uid.matches('^' + code + '.*') && validEntry();
+      allow delete: if isFriend();
     }
   }
 }
