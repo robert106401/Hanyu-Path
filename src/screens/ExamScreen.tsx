@@ -139,14 +139,13 @@ export function ExamScreen(props: Props) {
                 <Text style={styles.tileValue}>{s.parts.reduce((n, p) => n + p.count, 0)}</Text>
                 <Text style={styles.tileGloss}>{et(locale, 'questions')}</Text>
                 <Text style={styles.tileTime}>
-                  {s.kind === SectionKind.Listening ? '≈' : ''}
                   {s.minutes} {et(locale, 'minutes')}
                 </Text>
               </View>
             ))}
           </View>
           <Text style={styles.total}>
-            {et(locale, 'total')} · {spec.questions} {et(locale, 'questions')} · ≈{spec.totalMinutes} {et(locale, 'minutes')}
+            {et(locale, 'total')} · {spec.questions} {et(locale, 'questions')} · {spec.totalMinutes} {et(locale, 'minutes')}
           </Text>
           <Text style={styles.hint}>{et(locale, spec.listening.plays === 1 ? 'beginHintOnce' : 'beginHint')}</Text>
           <PartList level={paper.level} locale={locale} />

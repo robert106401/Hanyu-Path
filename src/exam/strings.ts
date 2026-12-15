@@ -15,7 +15,7 @@ const STRINGS = {
   close: { en: 'Close', id: 'Tutup' },
   questionTypes: { en: 'Question types', id: 'Jenis soal' },
   practised: { en: '{n} hand-ins · average {avg}', id: '{n} kali dikerjakan · rata-rata {avg}' },
-  paperSize: { en: '{q} questions · ≈{m} min', id: '{q} soal · ≈{m} mnt' },
+  paperSize: { en: '{q} questions · {m} min', id: '{q} soal · {m} mnt' },
   partCount: { en: '{n} Q', id: '{n} soal' },
   upNext: { en: 'Up next', id: 'Berikutnya' },
   retake: { en: 'Retake', id: 'Ulangi' },

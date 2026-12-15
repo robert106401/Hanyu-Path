@@ -34,13 +34,13 @@ export function PartList(props: { level: ExamLevel; locale: Locale }) {
 }
 
 const styles = StyleSheet.create({
-  list: { alignSelf: 'stretch', backgroundColor: UI.surface, borderRadius: 16, borderWidth: 1.5, borderColor: UI.line, padding: 14, gap: 10 },
-  heading: { fontSize: 14, fontWeight: '900', color: UI.muted },
-  section: { gap: 4 },
-  sectionName: { fontSize: 15, fontWeight: '900', color: UI.ink, fontFamily: FONT.hanzi },
-  gloss: { fontSize: 12, fontWeight: '700', color: UI.muted, fontFamily: FONT.ui },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  num: { fontSize: 12, fontWeight: '800', color: UI.muted, fontFamily: FONT.hanzi, width: 52 },
-  name: { flex: 1, fontSize: 13.5, fontWeight: '700', color: UI.ink },
-  count: { fontSize: 12.5, fontWeight: '800', color: UI.muted },
+  list: { alignSelf: 'stretch', backgroundColor: UI.surface, borderRadius: 16, borderWidth: 1, borderColor: UI.line, paddingHorizontal: 18, paddingVertical: 16, gap: 18 },
+  heading: { fontSize: 13, fontWeight: '600', color: UI.muted, letterSpacing: 0.3 },
+  section: { gap: 8 },
+  sectionName: { fontSize: 15, fontWeight: '600', color: UI.ink, fontFamily: FONT.hanzi },
+  gloss: { fontSize: 12, fontWeight: '400', color: UI.muted, fontFamily: FONT.ui },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 2 },
+  num: { fontSize: 12, fontWeight: '400', color: UI.muted, fontFamily: FONT.hanzi, width: 56 },
+  name: { flex: 1, fontSize: 14, fontWeight: '400', color: UI.ink },
+  count: { fontSize: 13, fontWeight: '400', color: UI.muted, fontVariant: ['tabular-nums'] },
 });
