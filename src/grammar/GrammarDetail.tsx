@@ -2,7 +2,6 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { NavButton, NavKind } from '../components/NavButton';
 import { Text } from '../components/Text';
 import { Button, SentenceView, useCardShape } from '../components/ui';
-import { unitNumber } from '../content/course';
 import { sentenceText } from '../content/sentence';
 import type { Locale } from '../content/types';
 import { COLORS, FONT, UI } from '../theme';
@@ -11,14 +10,6 @@ import { CATEGORY_NAMES, gt, localPattern } from './strings';
 
 /** HAS_HANZI tells a pattern block that carries Chinese (highlighted) from a slot name. */
 const HAS_HANZI = /[㐀-鿿]/;
-
-/** homeLabel names where a point is taught: "HSK 3 · Unit 6 · Moving house". */
-const homeLabel = (point: GrammarPoint, locale: Locale): string | null => {
-  const home = point.home;
-  if (!home) return null;
-  const n = unitNumber(home.unit);
-  return [`HSK ${home.unit.level}`, n ? gt(locale, 'unitTag', { n }) : null, home.unit.title[locale]].filter(Boolean).join(' · ');
-};
 
 /**
  * GrammarDetail is one grammar book page on the Review tab: a full-screen page with a back arrow, the
@@ -42,14 +33,14 @@ export function GrammarDetail(props: {
       <ScrollView style={styles.body} contentContainerStyle={styles.content}>
         <GrammarPointBody point={point} locale={locale} record={props.record} />
       </ScrollView>
-      <PractiseFooter point={point} status={status} locale={locale} home={homeLabel(point, locale)} onPractise={props.onPractise} />
+      <PractiseFooter point={point} status={status} locale={locale} onPractise={props.onPractise} />
     </View>
   );
 }
 
 /**
  * GrammarPointBody is the point itself: the pattern as blocks, the rule, examples with audio, the common
- * mistake, where the course teaches it and, with the learner's record, how often it was missed.
+ * mistake and, with the learner's record, how often it was missed.
  * Without a record (opened from a lesson) the point counts as learned, since the learner is on its lesson.
  * untitled leaves out the title, for a sheet that already shows it in its title row.
  */
@@ -57,13 +48,12 @@ export function GrammarPointBody(props: { point: GrammarPoint; locale: Locale; r
   const { point, locale } = props;
   const status = props.record ? pointStatus(point, props.record) : PointStatus.Learned;
   const missed = props.record ? missedCount(point, props.record) : 0;
-  const home = homeLabel(point, locale);
   const card = useCardShape();
   const category = CATEGORY_NAMES[point.category];
   return (
     <View style={styles.pointBody}>
       <Text style={styles.kicker}>
-        HSK {point.level} · {point.id} · {category.gloss[locale]}
+        HSK {point.level} · {category.gloss[locale]}
       </Text>
       {!props.untitled && (
         <Text style={styles.title} accessibilityRole="header">
@@ -92,14 +82,6 @@ export function GrammarPointBody(props: { point: GrammarPoint; locale: Locale; r
         </View>
       )}
 
-      {home && (
-        <View style={styles.fact}>
-          <Text style={styles.factLabel}>{gt(locale, status === PointStatus.Locked ? 'comesIn' : 'learnedIn')}</Text>
-          <Text style={styles.factValue} numberOfLines={2}>
-            {home}
-          </Text>
-        </View>
-      )}
       {missed > 0 && (
         <View style={styles.fact}>
           <Text style={styles.factLabel}>{gt(locale, 'inMistakeBook')}</Text>
@@ -110,14 +92,14 @@ export function GrammarPointBody(props: { point: GrammarPoint; locale: Locale; r
   );
 }
 
-/** PractiseFooter offers practice of a learned point, or says where a point not reached yet is taught. */
-function PractiseFooter(props: { point: GrammarPoint; status: PointStatus; locale: Locale; home: string | null; onPractise: () => void }) {
+/** PractiseFooter offers practice of a learned point, or says a point not reached yet opens once the lessons teach it. */
+function PractiseFooter(props: { point: GrammarPoint; status: PointStatus; locale: Locale; onPractise: () => void }) {
   const { point, locale } = props;
   const count = Math.min(point.practice.length, PRACTICE_SIZE);
   if (props.status === PointStatus.Locked)
     return (
       <View style={styles.footer}>
-        <Text style={styles.footerHint}>{gt(locale, 'lockedHint', { unit: props.home ?? `HSK ${point.level}` })}</Text>
+        <Text style={styles.footerHint}>{gt(locale, 'lockedHint')}</Text>
       </View>
     );
   if (count === 0)
