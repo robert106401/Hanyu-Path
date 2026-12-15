@@ -78,7 +78,7 @@ export function ExerciseView(props: Props) {
                 ))}
               </View>
             </View>
-            <GrammarBookLink cardTitle={ex.card.title.en} locale={locale} />
+            <GrammarBookLink card={ex.card} locale={locale} />
           </View>
         </ExerciseLayout>
       );

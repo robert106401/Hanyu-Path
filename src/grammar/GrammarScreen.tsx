@@ -4,7 +4,6 @@ import Svg, { Path, Rect } from 'react-native-svg';
 import { useUiPalette } from '../appearance/store';
 import { FilterChip, SearchBox, ShelfTab } from '../components/ShelfControls';
 import { Text } from '../components/Text';
-import { unitNumber } from '../content/course';
 import type { HskLevel, Locale } from '../content/types';
 import { COLORS, FONT, UI } from '../theme';
 import { GRAMMAR_BOOK, matchesQuery, pointStatus, PointStatus, type GrammarPoint, type LearnerRecord } from './book';
@@ -135,15 +134,6 @@ export function GrammarScreen(props: { record: LearnerRecord; locale: Locale; st
   );
 }
 
-/** lockLabel names the unit a point not reached yet is taught in: "Unit 9", or "HSK 2 · Unit 3" from another level. */
-function lockLabel(point: GrammarPoint, locale: Locale): string {
-  const home = point.home;
-  if (!home) return `HSK ${point.level}`;
-  const n = unitNumber(home.unit);
-  const unit = n ? gt(locale, 'unitTag', { n }) : home.unit.title[locale];
-  return home.unit.level === point.level ? unit : `HSK ${home.unit.level} · ${unit}`;
-}
-
 /** PointRow is one point in the list: title, its pattern on one line and the learner's status. */
 function PointRow(props: { row: Row; first: boolean; locale: Locale; onPress: () => void }) {
   const { point, status } = props.row;
@@ -163,12 +153,12 @@ function PointRow(props: { row: Row; first: boolean; locale: Locale; onPress: ()
           {localPattern(point.pattern, props.locale)}
         </Text>
       </View>
-      <StatusMark status={status} label={locked ? lockLabel(point, props.locale) : gt(props.locale, 'needsWork')} />
+      <StatusMark status={status} label={gt(props.locale, 'needsWork')} />
     </Pressable>
   );
 }
 
-/** StatusMark is a row's right edge: a red "needs work" pill, a green tick, or a lock with the unit it opens in. */
+/** StatusMark is a row's right edge: a red "needs work" pill, a green tick, or a lock for a point the lessons have not reached. */
 function StatusMark(props: { status: PointStatus; label: string }) {
   const ui = useUiPalette();
   if (props.status === PointStatus.NeedsWork)
@@ -191,7 +181,6 @@ function StatusMark(props: { status: PointStatus; label: string }) {
         <Rect x={4} y={10} width={16} height={12} rx={3} fill={ui.lineEdge} />
         <Path d="M8 10V7a4 4 0 018 0v3" stroke={ui.lineEdge} strokeWidth={2.6} fill="none" />
       </Svg>
-      <Text style={styles.lockText}>{props.label}</Text>
     </View>
   );
 }
@@ -221,5 +210,4 @@ const styles = StyleSheet.create({
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: COLORS.bad },
   needsWorkText: { fontSize: 12, fontWeight: '800', color: COLORS.badEdge },
   lock: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  lockText: { fontSize: 12, fontWeight: '700', color: UI.muted },
 });

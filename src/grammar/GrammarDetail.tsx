@@ -2,11 +2,10 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { NavButton, NavKind } from '../components/NavButton';
 import { Text } from '../components/Text';
 import { Button, SentenceView, useCardShape } from '../components/ui';
-import { unitNumber } from '../content/course';
 import { sentenceText } from '../content/sentence';
-import type { HskLevel, Locale, Unit } from '../content/types';
+import type { Locale, Sentence } from '../content/types';
 import { COLORS, FONT, UI } from '../theme';
-import { missedCount, pointStatus, PointStatus, PRACTICE_SIZE, type GrammarPoint, type LearnerRecord } from './book';
+import { missedCount, pointStatus, PointStatus, PRACTICE_SIZE, showsItem, splitsVerbs, syllabusItems, type GrammarPoint, type LearnerRecord } from './book';
 import { CATEGORY_NAMES, gt, localPattern } from './strings';
 
 /** CLAUSE_BREAK splits a pattern into its clauses at a comma, so "A，也 + B" shows A and 也 as separate blocks. */
@@ -14,30 +13,6 @@ const CLAUSE_BREAK = /\s*，\s*/;
 
 /** HAS_HANZI tells a pattern block that carries Chinese (highlighted) from a slot name. */
 const HAS_HANZI = /[㐀-鿿]/;
-
-/** homeLabel names where a point is taught: "HSK 3 · Unit 6 · Moving house". */
-const homeLabel = (point: GrammarPoint, locale: Locale): string | null => {
-  const home = point.home;
-  if (!home) return null;
-  const n = unitNumber(home.unit);
-  return [`HSK ${home.unit.level}`, n ? gt(locale, 'unitTag', { n }) : null, home.unit.title[locale]].filter(Boolean).join(' · ');
-};
-
-/**
- * taughtLabel names every unit that teaches a point, by level: "HSK 1 · Units 1, 8, 11", or
- * "HSK 4 · Unit 33 / HSK 6 · Unit 34". A point taught in one unit gets homeLabel, with the unit's name.
- */
-const taughtLabel = (point: GrammarPoint, locale: Locale): string | null => {
-  if (point.units.length < 2) return homeLabel(point, locale);
-  const byLevel = new Map<HskLevel, Unit[]>();
-  for (const u of point.units) byLevel.set(u.level, [...(byLevel.get(u.level) ?? []), u]);
-  return [...byLevel]
-    .map(([level, units]) => {
-      const names = units.map((u) => unitNumber(u) ?? u.title[locale]).join(', ');
-      return `HSK ${level} · ${gt(locale, units.length > 1 ? 'unitsTag' : 'unitTag', { n: names })}`;
-    })
-    .join(' / ');
-};
 
 /**
  * GrammarDetail is one grammar book page on the Review tab: a full-screen page with a back arrow, the
@@ -61,7 +36,7 @@ export function GrammarDetail(props: {
       <ScrollView style={styles.body} contentContainerStyle={styles.content}>
         <GrammarPointBody point={point} locale={locale} record={props.record} />
       </ScrollView>
-      <PractiseFooter point={point} status={status} locale={locale} home={homeLabel(point, locale)} onPractise={props.onPractise} />
+      <PractiseFooter point={point} status={status} locale={locale} onPractise={props.onPractise} />
     </View>
   );
 }
@@ -72,12 +47,16 @@ export function GrammarDetail(props: {
  * Without a record (opened from a lesson) the point counts as learned, since the learner is on its lesson.
  * untitled leaves out the title, for a sheet that already shows it in its title row.
  */
-export function GrammarPointBody(props: { point: GrammarPoint; locale: Locale; record?: LearnerRecord; untitled?: boolean }) {
+export function GrammarPointBody(props: { point: GrammarPoint; locale: Locale; record?: LearnerRecord; untitled?: boolean; focus?: readonly string[] }) {
   const { point, locale } = props;
   const status = props.record ? pointStatus(point, props.record) : PointStatus.Learned;
   const missed = props.record ? missedCount(point, props.record) : 0;
-  const home = taughtLabel(point, locale);
   const card = useCardShape();
+  const items = syllabusItems(point);
+  const focus = props.focus ?? [];
+  // The lesson's own items lead and are marked, so the learner finds what the card just taught.
+  const shows = (s: Sentence) => focus.some((item) => showsItem(sentenceText(s), item, splitsVerbs(point)));
+  const examples = [...point.examples.filter(shows), ...point.examples.filter((s) => !shows(s))];
   const category = CATEGORY_NAMES[point.category];
   return (
     <View style={styles.pointBody}>
@@ -92,10 +71,20 @@ export function GrammarPointBody(props: { point: GrammarPoint; locale: Locale; r
       <PatternBlocks pattern={point.pattern} locale={locale} />
       <Text style={styles.rule}>{point.rule[locale]}</Text>
 
-      {point.examples.length > 0 && (
+      {items.length > 1 && (
+        <View style={styles.items}>
+          {items.map((item) => (
+            <View key={item} style={[styles.item, focus.includes(item) && styles.itemFocus]}>
+              <Text style={[styles.itemText, focus.includes(item) && styles.itemTextFocus]}>{item}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+
+      {examples.length > 0 && (
         <View style={[styles.examples, card]}>
-          {point.examples.map((s, i) => (
-            <View key={sentenceText(s)} style={[styles.example, i > 0 && styles.exampleDivider]}>
+          {examples.map((s, i) => (
+            <View key={sentenceText(s)} style={[styles.example, i > 0 && styles.exampleDivider, shows(s) && styles.exampleFocus]}>
               <SentenceView sentence={s} locale={locale} size={20} />
             </View>
           ))}
@@ -111,14 +100,6 @@ export function GrammarPointBody(props: { point: GrammarPoint; locale: Locale; r
         </View>
       )}
 
-      {home && (
-        <View style={styles.fact}>
-          <Text style={styles.factLabel}>{gt(locale, status === PointStatus.Locked ? 'comesIn' : 'learnedIn')}</Text>
-          <Text style={styles.factValue} numberOfLines={2}>
-            {home}
-          </Text>
-        </View>
-      )}
       {missed > 0 && (
         <View style={styles.fact}>
           <Text style={styles.factLabel}>{gt(locale, 'inMistakeBook')}</Text>
@@ -129,22 +110,11 @@ export function GrammarPointBody(props: { point: GrammarPoint; locale: Locale; r
   );
 }
 
-/** PractiseFooter offers practice of a learned point, or says where a point not reached yet is taught. */
-function PractiseFooter(props: { point: GrammarPoint; status: PointStatus; locale: Locale; home: string | null; onPractise: () => void }) {
+/** PractiseFooter offers practice of a learned point; a point the lessons have not reached shows no footer. */
+function PractiseFooter(props: { point: GrammarPoint; status: PointStatus; locale: Locale; onPractise: () => void }) {
   const { point, locale } = props;
   const count = Math.min(point.practice.length, PRACTICE_SIZE);
-  if (props.status === PointStatus.Locked)
-    return (
-      <View style={styles.footer}>
-        <Text style={styles.footerHint}>{gt(locale, 'lockedHint', { unit: props.home ?? `HSK ${point.level}` })}</Text>
-      </View>
-    );
-  if (count === 0)
-    return (
-      <View style={styles.footer}>
-        <Text style={styles.footerHint}>{gt(locale, 'noQuestions')}</Text>
-      </View>
-    );
+  if (props.status === PointStatus.Locked || count === 0) return null;
   return (
     <View style={styles.footer}>
       <Button label={gt(locale, 'practise', { n: count })} onPress={props.onPractise} />
@@ -197,6 +167,12 @@ const styles = StyleSheet.create({
   blockText: { fontSize: 15, fontWeight: '700', color: UI.ink },
   blockTextHanzi: { fontFamily: FONT.hanzi, color: UI.goldInk, fontWeight: '800' },
   rule: { fontSize: 16, lineHeight: 24, color: UI.ink },
+  items: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  item: { borderRadius: 999, borderWidth: 1.5, borderColor: UI.line, paddingHorizontal: 10, paddingVertical: 3 },
+  itemFocus: { backgroundColor: UI.goldSoft, borderColor: UI.goldInk },
+  itemText: { fontFamily: FONT.hanzi, fontSize: 15, fontWeight: '700', color: UI.muted },
+  itemTextFocus: { color: UI.goldInk },
+  exampleFocus: { backgroundColor: UI.goldSoft, marginHorizontal: -14, paddingHorizontal: 14 },
   examples: { backgroundColor: UI.surface, borderWidth: 2, borderColor: UI.line, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 6 },
   example: { paddingVertical: 6 },
   exampleDivider: { borderTopWidth: 1, borderTopColor: UI.line },

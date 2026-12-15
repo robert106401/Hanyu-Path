@@ -47,3 +47,7 @@ Word pictures can be image files instead of the SVG scenes. Follow `docs/art-gui
 ## Design rules
 
 Before changing any screen, read `docs/design-system.md` (in Chinese): when to use a bottom sheet (`src/components/Sheet.tsx`) or a full-screen page (`src/components/NavButton.tsx`), the motion rules (`src/components/motion.ts`: no springs or bounces), and the visual rules Hui has already set. When Hui sets a new design rule, add it there in the same change.
+
+## Grammar content rules
+
+Before changing the grammar book, grammar cards or their examples, read `docs/content-rules/grammar.md` (in Chinese): the 2025 syllabus points are never split or merged, examples must cover every sub-item without words above the point's level, and lessons link one-way to points (the book never lists units). Run `npm run check:grammar` (must report 0 issues). When Hui sets a new grammar rule, add it there in the same change.

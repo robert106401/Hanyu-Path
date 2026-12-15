@@ -6,6 +6,7 @@ import { WEAK_ROUND, weakTags } from '../state/weakSpots';
 import { ExerciseKind, type Gloss, type HskLevel, type Lesson, type Locale, type Sentence, type Token, type Unit } from '../content/types';
 import { WORDS } from '../content/words';
 import type { Watch } from './define';
+import { SYLLABUS_EXAMPLES } from './examples';
 import { HSK1_POINTS } from './points/hsk1';
 import { HSK2_POINTS } from './points/hsk2';
 import { HSK3_POINTS } from './points/hsk3';
@@ -37,16 +38,55 @@ export type GrammarPoint = {
   examples: readonly Sentence[];
   /** home is the first lesson whose grammar card teaches the point; null for the few points no unit teaches yet. */
   home: Home | null;
-  /**
-   * units lists every unit with a card on the point, in course order. A point covering several words is often
-   * taught bit by bit (吗 and 呢 in HSK 1 Unit 1, 了 in Unit 8, 吧 in Unit 11), so naming only the first would mislead.
-   */
-  units: readonly Unit[];
   /** practice lists the graded exercises that follow the point's grammar cards in their lessons. */
   practice: readonly string[];
 };
 
 const HSK_LEVEL = /^〔([^〕]+)〕/;
+
+/**
+ * syllabusItems lists the items the syllabus names in a point, in its own wording: "吧1、了2、吗、呢1、呢2、呢3"
+ * gives 吧, 了, 吗, 呢. A point the syllabus states as one form or a sentence type has no items. The book keeps such
+ * a point whole, as the syllabus does, and makes sure its examples cover every item.
+ */
+export function syllabusItems(point: GrammarPoint): string[] {
+  const list = point.content.replace(/^[^：]*：/, '').replace('句公斤', '句、公斤');
+  if (!/[、]/.test(list) || STRUCTURE_WORDS.test(list)) return [];
+  const items = list.split('、').map((item) => item.replace(/（[^）]*）|\([^)]*\)|[\d\s—]/g, '').replace(/…+/g, '…').replace(/^…|…$/g, ''));
+  return [...new Set(items.filter((item) => /^[\u4e00-\u9fff…/]+$/.test(item)))];
+}
+
+/** STRUCTURE_WORDS marks a syllabus wording that describes a structure (名词作主语, 表示法) rather than listing words. */
+const STRUCTURE_WORDS = /短语|词语|作[主谓宾定状补]|表示|强调|动作|[A-Z]/;
+
+/**
+ * showsItem tells whether a sentence shows a syllabus item: each part in order ("除了…以外"), any of a part's
+ * alternatives ("也/都"). A split verb (离合词) also counts when split, its characters in order (上了两个小时的课).
+ */
+export function showsItem(text: string, item: string, split = false): boolean {
+  const parts = item.split('…').map((part) => part.split('/'));
+  if (split && parts.length === 1 && parts[0].length === 1 && parts[0][0].length === 2) parts.splice(0, 1, ...[...item].map((c) => [c]));
+  let from = 0;
+  for (const alternatives of parts) {
+    const at = Math.min(...alternatives.map((a) => text.indexOf(a, from)).filter((i) => i >= 0));
+    if (!Number.isFinite(at)) return false;
+    from = at + 1;
+  }
+  return true;
+}
+
+/** splitsVerbs tells a point on split verbs (离合词), whose items may show up split in a sentence. */
+export const splitsVerbs = (point: GrammarPoint): boolean => point.detail.includes('离合词');
+
+/**
+ * cardFocus names the syllabus items of a point that a lesson's grammar card teaches, so the link from the lesson
+ * can point at them: a card on 吗 opens the end-words point with 吗 marked. Empty when the card covers the whole point.
+ */
+export function cardFocus(point: GrammarPoint, cardText: string): string[] {
+  const items = syllabusItems(point);
+  const taught = items.filter((item) => showsItem(cardText, item, splitsVerbs(point)));
+  return taught.length === items.length ? [] : taught;
+}
 
 /** cardPoints reads the syllabus numbers a grammar card title starts with: "〔三级 215、217〕…" gives [215, 217]. */
 export const cardPoints = (title: string): number[] => [...(HSK_LEVEL.exec(title)?.[1].matchAll(/\d+/g) ?? [])].map((m) => Number(m[0]));
@@ -160,55 +200,6 @@ const TEXTS = [...HSK1_POINTS, ...HSK2_POINTS, ...HSK3_POINTS, ...HSK4_POINTS, .
 const TEXT_BY_ID = new Map(TEXTS.map((p) => [p.id, p]));
 
 /**
- * OWN_EXAMPLES replaces the card examples for points whose cards teach them through sentences that do not
- * show the point itself: a split verb never split, 从 only as "from" for "by way of". Original, using
- * only words of the point's level or below.
- */
-const OWN_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = {
-  3: [
-    say(['书', '在', '桌子', '上', '。'], 'The book is on the table.', 'Bukunya di atas meja.'),
-    say(['猫', '在', '椅子', '下', '。'], 'The cat is under the chair.', 'Kucingnya di bawah kursi.'),
-  ],
-  7: [
-    say(['我们', '上', '了', '两', '个', '小时', '的', '课', '。'], 'We had two hours of class.', 'Kami belajar di kelas selama dua jam.'),
-    say(['下', '了', '课', '，', '你', '去', '哪儿', '？'], 'Where are you going after class?', 'Setelah kelas, kamu mau ke mana?'),
-  ],
-  75: [
-    say(['你', '能', '帮', '我', '一', '个', '忙', '吗', '？'], 'Can you do me a favour?', 'Bisa bantu aku?'),
-    say(['他', '帮', '了', '我', '很', '多', '忙', '。'], 'He has helped me a lot.', 'Dia sudah banyak membantuku.'),
-  ],
-  89: [
-    say(['你', '休息', '一下', '再', '学习', '吧', '。'], 'Have a rest, then study.', 'Istirahat dulu, baru belajar.'),
-    say(['我', '下', '了', '课', '就', '去', '你', '家', '。'], "I'll come to your place right after class.", 'Selesai kelas aku langsung ke rumahmu.'),
-  ],
-  93: [
-    say(['我们', '从', '这边', '走', '吧', '。'], "Let's go this way.", 'Ayo lewat sini.'),
-    say(['你', '从', '这', '个', '门', '进去', '。'], 'Go in through this door.', 'Masuklah lewat pintu ini.'),
-  ],
-  96: [
-    say(['李明', '跟', '丽娜', '说', '中文', '。'], 'Li Ming speaks Chinese with Rina.', 'Li Ming berbicara bahasa Mandarin dengan Rina.'),
-    say(['我', '想', '跟', '你', '一起', '去', '。'], 'I want to go with you.', 'Aku mau pergi bersamamu.'),
-  ],
-  99: [
-    say(['虽然', '很', '忙', '，', '但是', '我', '很', '高兴', '。'], "I'm busy, but I'm happy.", 'Meskipun sibuk, aku senang.'),
-    say(['因为', '下雨', '了', '，', '所以', '我们', '在', '家', '。'], "It's raining, so we're at home.", 'Karena hujan, jadi kami di rumah.'),
-  ],
-  104: [
-    say(['你', '听', '懂', '了', '吗', '？'], 'Did you understand?', 'Kamu paham?'),
-    say(['这', '个', '字', '我', '写', '完', '了', '。'], "I've finished writing this character.", 'Aku sudah selesai menulis karakter ini.'),
-    say(['李明', '出去', '了', '。'], 'Li Ming has gone out.', 'Li Ming sudah keluar.'),
-  ],
-  120: [
-    say(['大家', '坐', '下', '吧', '。'], 'Sit down, everyone.', 'Silakan duduk, semuanya.'),
-    say(['李明', '走', '进', '教室', '。'], 'Li Ming walks into the classroom.', 'Li Ming masuk ke kelas.'),
-  ],
-  153: [
-    say(['我们', '见', '过', '面', '。'], 'We have met before.', 'Kami pernah bertemu.'),
-    say(['我', '跟', '他', '见', '过', '一', '次', '面', '。'], 'I have met him once.', 'Aku pernah bertemu dengannya sekali.'),
-  ],
-};
-
-/**
  * anchorsOf lists the Chinese a pattern variant needs, each as its alternatives: "…，还 + verb" gives [["还"]].
  * Optional parts in brackets, such as the 以 of "除 + noun + (以)外", are left out.
  */
@@ -250,7 +241,7 @@ export const GRAMMAR_BOOK: readonly GrammarPoint[] = SYLLABUS.map(([id, category
   const text = TEXT_BY_ID.get(id);
   if (!text) throw new Error(`grammar book: no text for syllabus point ${id}`);
   const cards = CARDS.filter((c) => c.points.includes(id));
-  const examples = OWN_EXAMPLES[id] ?? examplesOf(text.pattern, cards);
+  const examples = SYLLABUS_EXAMPLES[id] ?? examplesOf(text.pattern, cards);
   return {
     id,
     level: syllabusLevel(id),
@@ -263,7 +254,6 @@ export const GRAMMAR_BOOK: readonly GrammarPoint[] = SYLLABUS.map(([id, category
     watch: text.watch,
     examples: examples.length > 0 ? examples : (UNTAUGHT[id]?.examples ?? []),
     home: homeOf(id, cards),
-    units: [...new Set(cards.map((c) => c.unit))],
     practice: keysOfPoint(id),
   };
 });
