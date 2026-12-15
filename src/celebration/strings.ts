@@ -31,7 +31,7 @@ const STRINGS = {
   lessons: { en: 'Lessons', id: 'Pelajaran' },
   units: { en: 'Units', id: 'Unit' },
   share: { en: 'Share', id: 'Bagikan' },
-  bestRun: { en: 'Best run: {n} in a row', id: 'Terbaik: {n} berturut-turut' },
+  bestRun: { en: '{n} correct in a row', id: '{n} benar berturut-turut' },
   level: { en: 'Level {n}', id: 'Level {n}' },
   toNextLevel: { en: '{n} XP to level {next}', id: '{n} XP lagi ke level {next}' },
   achievements: { en: 'Achievements', id: 'Pencapaian' },

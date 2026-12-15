@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../components/Text';
-import { ScreenHeader } from '../components/ui';
+import { Button, ButtonTone, ScreenHeader } from '../components/ui';
 import type { Gloss, Locale } from '../content/types';
 import { COLORS, UI } from '../theme';
 
@@ -14,6 +14,18 @@ const COPY = {
     id: 'Bicara bahasa Mandarin dengan suara. AI mendengarkan, mengecek setiap nada, dan menjawab sesuai levelmu.',
   },
   soon: { en: 'Coming soon', id: 'Segera hadir' },
+  nowTitle: { en: 'Speak today, in your lessons', id: 'Latihan bicara sekarang, di pelajaranmu' },
+  now: {
+    en: 'Every unit already has read-aloud questions: say the sentence and your microphone checks it. AI conversations below are on the way.',
+    id: 'Setiap unit sudah punya soal membaca nyaring: ucapkan kalimatnya dan mikrofon akan mengeceknya. Percakapan AI di bawah segera hadir.',
+  },
+  practise: { en: 'Go to my lesson', id: 'Ke pelajaranku' },
+  notify: { en: 'Tell me when it opens', id: 'Kabari saya saat dibuka' },
+  notified: { en: '✓ We will tell you when Talk opens.', id: '✓ Kami akan mengabarimu saat Bicara dibuka.' },
+  notifiedGuest: {
+    en: '✓ Saved. Sign in from your profile so we can reach you when Talk opens.',
+    id: '✓ Tersimpan. Masuk lewat profilmu agar kami bisa mengabarimu saat Bicara dibuka.',
+  },
   checks: { en: 'Checks', id: 'Dicek' },
   helpTitle: { en: 'Stuck? Just ask', id: 'Bingung? Tanya saja' },
   help: {
@@ -77,12 +89,32 @@ const MODES: readonly TalkMode[] = [
  * role-play and free talk. It is a placeholder for now, so learners and testers can see where
  * speaking will live and what each mode will check, before any of it is switched on.
  */
-export function TalkScreen(props: { locale: Locale }) {
+export function TalkScreen(props: {
+  locale: Locale;
+  /** waiting is set once the learner asked to be told when Talk opens. */
+  waiting: boolean;
+  signedIn: boolean;
+  onNotify: () => void;
+  /** onPractise takes the learner to their path, where lessons already have read-aloud questions. */
+  onPractise: () => void;
+}) {
   const { locale } = props;
   return (
     <View style={styles.screen}>
       <ScreenHeader title={TALK_LABEL[locale]} subtitle={COPY.subtitle[locale]} />
       <ScrollView contentContainerStyle={styles.body}>
+        <View style={[styles.card, styles.nowCard]}>
+          <Text style={styles.title}>{COPY.nowTitle[locale]}</Text>
+          <Text style={styles.text}>{COPY.now[locale]}</Text>
+          <View style={styles.actions}>
+            <Button label={COPY.practise[locale]} onPress={props.onPractise} />
+            {props.waiting ? (
+              <Text style={styles.notified}>{(props.signedIn ? COPY.notified : COPY.notifiedGuest)[locale]}</Text>
+            ) : (
+              <Button label={COPY.notify[locale]} tone={ButtonTone.Quiet} onPress={props.onNotify} />
+            )}
+          </View>
+        </View>
         {MODES.map((mode) => (
           <View key={mode.key} style={styles.card} accessibilityLabel={`${mode.title[locale]} · ${COPY.soon[locale]}`}>
             <View style={styles.head}>
@@ -254,6 +286,9 @@ const styles = StyleSheet.create({
   title: { fontSize: 17, fontWeight: '800', color: UI.ink, flexShrink: 1 },
   soon: { borderRadius: 999, borderWidth: 1, borderColor: UI.line, paddingHorizontal: 10, paddingVertical: 3 },
   soonText: { fontSize: 12, fontWeight: '700', color: UI.muted },
+  nowCard: { borderColor: UI.primaryLine },
+  actions: { gap: 10, marginTop: 4 },
+  notified: { fontSize: 14, fontWeight: '700', color: COLORS.jadeEdge, textAlign: 'center', paddingVertical: 6 },
   text: { fontSize: 14, lineHeight: 20, color: UI.muted },
   examples: { fontSize: 13, fontWeight: '700', color: UI.ink },
   checks: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 2 },

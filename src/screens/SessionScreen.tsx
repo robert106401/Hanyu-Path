@@ -20,7 +20,7 @@ import { useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Button, ButtonTone, Chip, Coin, Flame, Heart, Star } from '../components/ui';
 import { answerOf, levelOfItem, skillOf, type SessionItem } from '../content/lookup';
-import type { HskLevel, Locale } from '../content/types';
+import type { HskLevel, Lesson, Locale } from '../content/types';
 import { pinyinModeFor, ReadingProvider, type ReadingSettings } from '../components/readingMode';
 import { Burst, Confetti, Odometer } from '../celebration/effects';
 import { LevelBar } from '../celebration/LevelBar';
@@ -43,8 +43,11 @@ import { WeakResults } from './mistakes/WeakResults';
 export const SessionMode = { Lesson: 'lesson', Review: 'review', Srs: 'srs', Weak: 'weak' } as const;
 export type SessionMode = (typeof SessionMode)[keyof typeof SessionMode];
 
-/** AfterSession says where the learner asked to go from the results: home, another weak-spot round, or their weak spots. */
-export const AfterSession = { Home: 'home', Again: 'again', WeakSpots: 'weakSpots' } as const;
+/**
+ * AfterSession says where the learner asked to go from the results: home, the next lesson,
+ * another weak-spot round, or their weak spots.
+ */
+export const AfterSession = { Home: 'home', Next: 'next', Again: 'again', WeakSpots: 'weakSpots' } as const;
 export type AfterSession = (typeof AfterSession)[keyof typeof AfterSession];
 
 /** SessionResult is what a finished session reports back to saved progress. */
@@ -64,6 +67,8 @@ type Props = {
   weak?: WeakRoundStart;
   /** weakTags are the learner's weak spots as they stand now; a lesson's results name any that are new since it began. */
   weakTags?: readonly Tag[];
+  /** next is the lesson the results offer to start straight away, when there is one. */
+  next?: Lesson | null;
 };
 
 /**
@@ -113,6 +118,7 @@ export function SessionScreen(props: Props) {
         locale={locale}
         startedAt={startedAt}
         totalXp={props.totalXp}
+        next={props.next ?? null}
         onDone={props.onComplete}
       />
     );
@@ -294,6 +300,8 @@ function Results(props: {
   totalXp: number;
   /** newWeakSpot is a weak spot that appeared during this session, named in one line with a way to it. */
   newWeakSpot: Tag | null;
+  /** next is the lesson to go on to; with one, the results lead there and home becomes the quiet choice. */
+  next: Lesson | null;
   onDone: (result: SessionResult) => void;
 }) {
   const { session, locale } = props;
@@ -388,9 +396,25 @@ function Results(props: {
           </Animated.View>
         )}
       </ScrollView>
-      <View style={styles.footer}>
-        <Button label={t(locale, 'continue')} onPress={() => finish(AfterSession.Home)} />
-      </View>
+      {props.next ? (
+        <View style={styles.footer}>
+          <Text style={styles.upNext} numberOfLines={1}>
+            {`${t(locale, 'upNext')} · ${props.next.title[locale]}`}
+          </Text>
+          <View style={styles.footerRow}>
+            <View style={styles.flex}>
+              <Button label={t(locale, 'myPath')} tone={ButtonTone.Quiet} onPress={() => finish(AfterSession.Home)} />
+            </View>
+            <View style={styles.flex}>
+              <Button label={t(locale, 'nextLesson')} onPress={() => finish(AfterSession.Next)} />
+            </View>
+          </View>
+        </View>
+      ) : (
+        <View style={styles.footer}>
+          <Button label={t(locale, 'continue')} onPress={() => finish(AfterSession.Home)} />
+        </View>
+      )}
     </View>
   );
 }
@@ -532,4 +556,7 @@ const styles = StyleSheet.create({
   weakNoticeText: { flex: 1, fontSize: 14, fontWeight: '700' },
   weakNoticeLink: { fontSize: 14, fontWeight: '900', color: UI.primaryEdge },
   footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, borderTopWidth: 2, borderTopColor: UI.line },
+  footerRow: { flexDirection: 'row', gap: 12 },
+  flex: { flex: 1 },
+  upNext: { fontSize: 13, fontWeight: '800', color: UI.muted, textAlign: 'center', marginBottom: 8 },
 });
