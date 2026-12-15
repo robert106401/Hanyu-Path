@@ -5,6 +5,7 @@ import { levelTone, Medal } from '../celebration/art';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { Lantern } from '../components/characters';
 import { Decor, PandaPose, PathDecor, PathPanda } from '../components/pathArt';
+import { FlipText, flipDirection } from '../components/FlipText';
 import { Text } from '../components/Text';
 import { Chip, Coin, Flame, Press3D, SpeechBubble } from '../components/ui';
 import { COURSE, unitNumber } from '../content/course';
@@ -142,6 +143,8 @@ type Props = {
   progress: Progress;
   /** arrived is a lesson the learner has just finished for the first time; the path shows the move from its stop to the next. */
   arrived?: string;
+  /** streakFrom is the streak before the session just finished; the head turns the streak over from it once. */
+  streakFrom?: number;
   onLocale: (locale: Locale) => void;
   onLine: (line: LineId) => void;
   onStart: (lesson: Lesson) => void;
@@ -156,6 +159,9 @@ type Props = {
 /** shortCount writes a big number in a few characters, such as 12.4k or 12,4 rb, for the narrowest top bar. */
 const shortCount = (n: number, locale: Locale): string =>
   n < 10000 ? String(n) : new Intl.NumberFormat(locale === Locale.Id ? 'id-ID' : 'en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
+
+/** STREAK_FLIP_DELAY lets the path settle on screen before the streak turns over, so the eye is free to catch it. */
+const STREAK_FLIP_DELAY = 450;
 
 /** PathScreen is the home screen: the avatar, streak and XP that lead to Me, then each unit's winding lesson path. */
 export function PathScreen(props: Props) {
@@ -224,9 +230,13 @@ export function PathScreen(props: Props) {
           {props.onMe && <AccountAvatar size={narrow ? 32 : 36} />}
           <View style={styles.stat}>
             <Flame lit={streak.days > 0} size={narrow ? 22 : 26} />
-            <Text style={[styles.statText, narrow && styles.statTextNarrow, { color: streak.days > 0 ? COLORS.flame : UI.lockedEdge }]}>
-              {streak.days}
-            </Text>
+            <FlipText
+              from={String(props.streakFrom ?? streak.days)}
+              to={String(streak.days)}
+              direction={flipDirection(props.streakFrom ?? streak.days, streak.days)}
+              delay={STREAK_FLIP_DELAY}
+              style={[styles.statText, narrow && styles.statTextNarrow, { color: streak.days > 0 ? COLORS.flame : UI.lockedEdge }]}
+            />
           </View>
           <View style={styles.stat}>
             <Coin size={narrow ? 20 : 24} />

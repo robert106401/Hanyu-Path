@@ -1,6 +1,8 @@
-import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import { useRef, useState, type ReactNode } from 'react';
+import { Pressable, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import Animated, { FadeInDown, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
+import { FlipAnchor, FlipDirection, FlipText } from '../components/FlipText';
+import { COLLAPSE, fadeIn } from '../components/motion';
 import Svg, { Path } from 'react-native-svg';
 import { AnswerCard } from '../components/AnswerCard';
 import { ChipRow } from '../components/ChipRow';
@@ -44,7 +46,11 @@ const FILTER_SKILLS: Partial<Record<BookFilter, readonly Skill[]>> = {
   speaking: [Skill.Speaking],
 };
 
-type Row = { key: string; entry: MistakeEntry; found: NonNullable<ReturnType<typeof findItem>> };
+/** Row is one question in the book; a cleared row was answered right in the session just finished and folds away. */
+type Row = { key: string; entry: MistakeEntry; found: NonNullable<ReturnType<typeof findItem>>; cleared: boolean };
+
+/** CLEAR_DELAY is how long a cleared row stays in view before it folds away, so the learner sees which one went. */
+const CLEAR_DELAY = 700;
 
 const keeps = (filter: BookFilter, row: Row): boolean => {
   if (filter === BookFilter.All) return true;
@@ -70,6 +76,8 @@ type Props = {
   progress: Pick<Progress, 'mistakes' | 'tallies'>;
   locale: Locale;
   today: string;
+  /** cleared holds the mistakes the session just finished cleared; their rows show once more and fold away. */
+  cleared?: Readonly<Record<string, MistakeEntry>>;
   /** onPractiseWeak starts a weak-spot round over the given tags. */
   onPractiseWeak: (tags: readonly Tag[]) => void;
   /** onPractiseMistakes reviews the given mistake-book questions. */
@@ -84,10 +92,11 @@ type Props = {
 export function MistakesScreen(props: Props) {
   const { locale } = props;
   const spots = weakSpots(props.progress, props.today);
-  const rows = Object.entries(props.progress.mistakes)
+  const book = { ...props.cleared, ...props.progress.mistakes };
+  const rows = Object.entries(book)
     .flatMap(([key, entry]) => {
       const found = findItem(key);
-      return found && answerOf(found.item.exercise) ? [{ key, entry, found }] : [];
+      return found && answerOf(found.item.exercise) ? [{ key, entry, found, cleared: !(key in props.progress.mistakes) }] : [];
     })
     .sort((a, b) => b.entry.count - a.entry.count || b.entry.lastDay.localeCompare(a.entry.lastDay));
 
@@ -179,13 +188,23 @@ function MistakeBook(props: { rows: readonly Row[]; locale: Locale; onPractise: 
   const [filter, setFilter] = useState<BookFilter>(BookFilter.All);
   const filters = Object.values(BookFilter).filter((f) => f === BookFilter.All || rows.some((r) => keeps(f, r)));
   const shown = rows.filter((r) => keeps(filter, r));
+  // Cleared rows are only on their way out: they count toward the number it turns over from, never toward what is left.
+  const kept = rows.filter((r) => !r.cleared);
+  const keptShown = shown.filter((r) => !r.cleared);
   return (
     <View style={styles.section}>
       <View style={styles.bookHead}>
         <Text style={styles.bookTitle} accessibilityRole="header">
           {wt(locale, 'mistakeBook')}
         </Text>
-        <Text style={styles.bookCount}>{rows.length}</Text>
+        <FlipText
+          from={String(rows.length)}
+          to={String(kept.length)}
+          direction={FlipDirection.Down}
+          anchor={FlipAnchor.Right}
+          delay={CLEAR_DELAY}
+          style={styles.bookCount}
+        />
       </View>
       {rows.length === 0 ? (
         <Text style={styles.noneHint}>{wt(locale, 'emptyBook')}</Text>
@@ -193,14 +212,27 @@ function MistakeBook(props: { rows: readonly Row[]; locale: Locale; onPractise: 
         <>
           {filters.length > 2 && <ChipRow values={filters} selected={filter} name={(f) => filterName(f, locale)} onSelect={setFilter} />}
           {shown.length === 0 && <Text style={styles.noneHint}>{wt(locale, 'emptyFilter')}</Text>}
-          {shown.map((row, i) => (
-            <MistakeRow key={row.key} row={row} locale={locale} index={i} />
-          ))}
-          {shown.length > 0 && (
+          {shown.map((row, i) =>
+            row.cleared ? (
+              <ClearedRow key={row.key}>
+                <MistakeRow row={row} locale={locale} />
+              </ClearedRow>
+            ) : (
+              <Animated.View key={row.key} entering={FadeInDown.delay(Math.min(i, 8) * 40)}>
+                <MistakeRow row={row} locale={locale} />
+              </Animated.View>
+            ),
+          )}
+          {kept.length === 0 && (
+            <Animated.View entering={fadeIn(CLEAR_DELAY + COLLAPSE.duration)}>
+              <Text style={styles.noneHint}>{wt(locale, 'emptyBook')}</Text>
+            </Animated.View>
+          )}
+          {keptShown.length > 0 && (
             <Button
-              label={wt(locale, 'practiseThese', { n: Math.min(shown.length, REVIEW_SIZE) })}
+              label={wt(locale, 'practiseThese', { n: Math.min(keptShown.length, REVIEW_SIZE) })}
               tone={ButtonTone.Quiet}
-              onPress={() => props.onPractise(shown.slice(0, REVIEW_SIZE).map((r) => r.key))}
+              onPress={() => props.onPractise(keptShown.slice(0, REVIEW_SIZE).map((r) => r.key))}
             />
           )}
         </>
@@ -210,7 +242,7 @@ function MistakeBook(props: { rows: readonly Row[]; locale: Locale; onPractise: 
 }
 
 /** MistakeRow is one missed question: its type and lesson, how often it was missed, the right answer and its grammar point. */
-function MistakeRow(props: { row: Row; locale: Locale; index: number }) {
+function MistakeRow(props: { row: Row; locale: Locale }) {
   const { row, locale } = props;
   const answer = answerOf(row.found.item.exercise);
   const skill = skillOf(row.found.item.exercise);
@@ -218,7 +250,7 @@ function MistakeRow(props: { row: Row; locale: Locale; index: number }) {
   const point = points.find((p) => !isUmbrella(p)) ?? points[0];
   if (!answer) return null;
   return (
-    <Animated.View entering={FadeInDown.delay(Math.min(props.index, 8) * 40)} style={styles.row}>
+    <View style={styles.row}>
       <View style={styles.rowHead}>
         {skill && <Chip label={t(locale, skill)} bg={UI.skySoft} ink={COLORS.skyEdge} />}
         <Text style={styles.lesson} numberOfLines={1}>
@@ -235,14 +267,45 @@ function MistakeRow(props: { row: Row; locale: Locale; index: number }) {
           {wt(locale, 'grammar')} · {grammarTitle(point, locale)}
         </Text>
       )}
+    </View>
+  );
+}
+
+/**
+ * ClearedRow shows a mistake the learner just got right one last time, then fades it out and folds its
+ * space away (closing the gap to the next row too), so the book visibly gets one shorter.
+ */
+function ClearedRow(props: { children: ReactNode }) {
+  const height = useSharedValue(-1);
+  const gone = useSharedValue(0);
+  const started = useRef(false);
+  const onLayout = (e: LayoutChangeEvent) => {
+    if (started.current) return;
+    started.current = true;
+    height.value = e.nativeEvent.layout.height;
+    gone.value = withDelay(CLEAR_DELAY, withTiming(1, COLLAPSE));
+  };
+  // Until it is measured the row takes its natural height; then it shrinks to nothing along with the gap above it.
+  const fold = useAnimatedStyle(() => ({
+    opacity: 1 - gone.value,
+    height: height.value < 0 ? undefined : height.value * (1 - gone.value),
+    marginTop: -ROW_GAP * gone.value,
+  }));
+  return (
+    <Animated.View style={[styles.cleared, fold]}>
+      <View onLayout={onLayout}>{props.children}</View>
     </Animated.View>
   );
 }
 
+/** ROW_GAP is the space between the book's rows (the section's gap). */
+const ROW_GAP = 10;
+
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
   content: { padding: 16, paddingTop: 14, gap: 22, paddingBottom: 32 },
-  section: { gap: 10 },
+  section: { gap: ROW_GAP },
+  cleared: { overflow: 'hidden' },
   title: { fontSize: 22, fontWeight: '900' },
   subtitle: { fontSize: 13.5, fontWeight: '600', color: UI.muted, marginTop: 2 },
   card: { backgroundColor: UI.surface, borderRadius: 16, borderWidth: 1.5, borderColor: UI.line, overflow: 'hidden' },

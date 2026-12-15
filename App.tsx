@@ -46,6 +46,7 @@ import {
   type ProgressAction,
 } from './src/state/progress';
 import { momentsBetween, type Moment } from './src/state/achievements';
+import { changesBetween, type Changes } from './src/state/changes';
 import { buildConfirm, buildReview, dueWords, wordOfSrsKey } from './src/state/srs';
 import { startWeakRound, weakRound, weakSpots, type WeakRoundStart } from './src/state/weakSpots';
 import { grammarTag, typeTag, type Tag } from './src/content/grammarTags';
@@ -59,8 +60,8 @@ const invite = takeInvite();
 
 /** Route is the screen currently shown; a session knows whether it is a lesson or a mistake review. */
 type Route =
-  /** arrived is a lesson finished for the first time just now; the path plays the move from its stop to the next one. */
-  | { screen: 'home'; tab: Tab; section?: ExploreSection; shelf?: ExamShelf; point?: number; arrived?: string }
+  /** changes is what the session just finished changed, for the screen it returns to to show once. */
+  | { screen: 'home'; tab: Tab; section?: ExploreSection; shelf?: ExamShelf; point?: number; changes?: Changes }
   | { screen: 'lesson'; lesson: Lesson; attempt: number }
   | { screen: 'review'; items: readonly SessionItem[]; attempt: number }
   /** grammarPractice drills one grammar book point and comes back to its page. */
@@ -68,7 +69,7 @@ type Route =
   | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
   | { screen: 'weak'; round: WeakRoundStart; attempt: number }
   /** celebrate plays what a session earned, then goes on to the next lesson when the learner chose it, or home. */
-  | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab; next?: Lesson; arrived?: string }
+  | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab; next?: Lesson; changes?: Changes }
   | { screen: 'exam'; paper: ExamPaper; attempt: number }
   | { screen: 'test'; spec: TestSpec; attempt: number }
   | { screen: 'placement' }
@@ -113,7 +114,7 @@ function Main() {
   );
   // A friend who tried a lesson straight from the landing page meets the first-run questions afterwards.
   const [firstRunPending, setFirstRunPending] = useState(landing !== null);
-  const goHome = (tab: Tab, arrived?: string) => setRoute(firstRunPending ? { screen: 'firstRun' } : { screen: 'home', tab, arrived });
+  const goHome = (tab: Tab, changes?: Changes) => setRoute(firstRunPending ? { screen: 'firstRun' } : { screen: 'home', tab, changes });
   const today = () => localDay(new Date());
 
   // Signing in merges cloud progress and signing out clears it; adopt each new revision once, during render.
@@ -154,12 +155,11 @@ function Main() {
   const finishSession = (action: ProgressAction, tab: Tab, then?: (next: Progress) => void, nextLesson?: Lesson) => {
     const next = progressReducer(progress, action);
     const moments = momentsBetween(progress, next);
-    // Only a lesson finished for the first time moves the learner along the path; a replay changes nothing there.
-    const arrived = action.type === 'lessonFinished' && !progress.completed.includes(action.lessonId) ? action.lessonId : undefined;
+    const changes = changesBetween(progress, next, action);
     apply(action);
-    if (moments.length === 0) return then ? then(next) : goHome(tab, arrived);
+    if (moments.length === 0) return then ? then(next) : goHome(tab, changes);
     playMomentSound(moments[0]);
-    setRoute({ screen: 'celebrate', moments, tab, next: nextLesson, arrived });
+    setRoute({ screen: 'celebrate', moments, tab, next: nextLesson, changes });
   };
   const startLesson = (lesson: Lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() });
 
@@ -261,7 +261,7 @@ function Main() {
           moments={route.moments}
           progress={progress}
           onShared={() => apply({ type: 'shared' })}
-          onDone={() => (route.next && !firstRunPending ? startLesson(route.next) : goHome(tab, route.arrived))}
+          onDone={() => (route.next && !firstRunPending ? startLesson(route.next) : goHome(tab, route.changes))}
         />
       );
     }
@@ -405,7 +405,8 @@ function Main() {
           {tab === Tab.Learn && (
             <PathScreen
               progress={progress}
-              arrived={route.arrived}
+              arrived={route.changes?.arrived}
+              streakFrom={route.changes?.streakFrom}
               onLocale={(locale) => apply({ type: 'localeChanged', locale })}
               onLine={(line) => apply({ type: 'lineChanged', line })}
               onStart={(lesson) => startLesson(lesson)}
@@ -467,6 +468,7 @@ function Main() {
               progress={progress}
               locale={progress.locale}
               today={today()}
+              cleared={route.changes?.cleared}
               onPractiseWeak={(tags) => startWeak(progress, tags)}
               onPractiseMistakes={(keys) => {
                 const items = keys.flatMap((k) => findItem(k)?.item ?? []);

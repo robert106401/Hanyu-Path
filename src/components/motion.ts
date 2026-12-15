@@ -55,3 +55,9 @@ export function useTween(): [number, (ms: number) => void] {
   }, []);
   return [progress, start];
 }
+
+/** FLIP is how long a changed number takes to turn over to its new value (FlipText). */
+export const FLIP = { duration: 380, easing: EASE_OUT };
+
+/** COLLAPSE fades and folds away a row that has just left a list, such as a cleared mistake. */
+export const COLLAPSE = { duration: 320, easing: EASE_OUT };

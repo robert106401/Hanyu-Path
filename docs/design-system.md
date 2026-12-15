@@ -39,8 +39,13 @@
 - 跟读麦克风（SpeakExercise）：听的时候按钮外有一圈柔和的环，还没听到声音时慢慢呼吸；听到说话后，每识别出一个字就向外轻轻一涨再落回。用识别器自己的 speechstart/结果事件驱动，不另开麦克风测音量（安卓上第二路录音会抢走识别器的麦克风）。
 - 配对题（MatchExercise）：配对成功的两张卡绿一下再淡成已完成；配错的只把点的那两张标红并轻抖两下。
 - 新词卡：卡片进来时先有汉字和图，拼音（140ms）、释义和播放键（240ms）、例句（360ms）、搭配（440ms）依次淡入，半秒内完成。
+- 结果页等级条：XP 数字从 0 滚到获得值；等级条从课前位置平滑填到课后位置，剩余 XP 文字翻到新值；升级时先填满，等级徽标翻到新级别，再从空接着填（LevelBar，Me 页上不动）。
+- 首页连续天数：完成当天第一节课回到首页时，数字从旧值翻到新值一次（`FlipText`，旧值上移淡出、新值从下方升起，380ms 缓出）。
+- 单词页“点亮”：上次打开单词页之后新学会的词，卡片从淡色亮到全色，角上的锁淡出、发音图标长出并扩散一圈细环，同一单元依次错开 110ms；只播一次（本机记在 mandarinlines.wordsSeen；首次打开或一次多于 30 个词不播）。
+- 错题本：复习后回到错题页，刚清掉的那题先停留约 0.7 秒，再淡出并收起高度，标题计数同时向下翻一个数。
+- 这些“刚刚发生了什么”由 App 路由上的 `changes`（src/state/changes.ts）带回目标页面，只播一次，换标签就没有了。
 
-做法：从 src/components/motion.ts 取 `SHEET_IN / SETTLE / popIn / fadeIn / riseIn`。不要用 `.springify()`、`withSpring`、`BounceIn`、`Easing.back/elastic/bounce`。
+做法：从 src/components/motion.ts 取 `SHEET_IN / SETTLE / FLIP / COLLAPSE / popIn / fadeIn / riseIn`，数字变化用 `src/components/FlipText.tsx`。不要用 `.springify()`、`withSpring`、`BounceIn`、`Easing.back/elastic/bounce`。
 
 ## 3. 已定的视觉与交互规则
 
