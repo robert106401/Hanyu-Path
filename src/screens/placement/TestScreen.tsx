@@ -1,6 +1,6 @@
 import { useReducer } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeInRight, SlideInDown, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+import Animated, { FadeInRight, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { speakChinese } from '../../audio';
 import { pinyinModeFor, ReadingProvider } from '../../components/readingMode';
@@ -18,6 +18,7 @@ import { startTest, testReducer, type TestSpec } from '../../state/testRun';
 import { COLORS, UI } from '../../theme';
 import { pt } from './copy';
 import { TestResult } from './TestResult';
+import { SETTLE, SHEET_IN } from '../../components/motion';
 
 /** SkipChoice is what the learner accepts at the end of a test: the units to mark skipped and the words shown to be known. */
 export type SkipChoice = { units: readonly string[]; known: readonly WordId[] };
@@ -106,7 +107,7 @@ export function TestScreen(props: Props) {
         </Animated.View>
       </View>
       {phase.kind === 'feedback' && (
-        <Animated.View entering={SlideInDown.springify().damping(18)} style={[styles.sheet, { backgroundColor: phase.correct ? UI.goodSoft : UI.badSoft }]}>
+        <Animated.View entering={SHEET_IN} style={[styles.sheet, { backgroundColor: phase.correct ? UI.goodSoft : UI.badSoft }]}>
           <Text style={[styles.verdict, { color: phase.correct ? COLORS.jadeEdge : COLORS.badEdge }]}>
             {phase.correct ? pt(locale, 'right') : phase.skipped ? pt(locale, 'answerShown') : pt(locale, 'notQuite')}
           </Text>
@@ -119,7 +120,7 @@ export function TestScreen(props: Props) {
 
 /** Bar is the test's slim progress bar. */
 function Bar(props: { value: number }) {
-  const fill = useAnimatedStyle(() => ({ width: withSpring(`${props.value * 100}%`, { damping: 18 }) }), [props.value]);
+  const fill = useAnimatedStyle(() => ({ width: withTiming(`${props.value * 100}%`, SETTLE) }), [props.value]);
   return (
     <View style={styles.track}>
       <Animated.View style={[styles.fill, fill]} />

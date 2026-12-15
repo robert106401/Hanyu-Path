@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
-import Animated, { BounceIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import { levelTone, Medal } from '../celebration/art';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { Lantern } from '../components/characters';
@@ -24,6 +24,7 @@ import { pt } from './placement/copy';
 import { at } from '../account/strings';
 import { AccountAvatar } from './account/AccountAvatar';
 import { CampusMap, ExamHall, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
+import { fadeIn, popIn } from '../components/motion';
 
 /** NodeState is a lesson stop's look; it is the lesson's place in the course (done, tested out, next, locked). */
 const NodeState = LessonState;
@@ -314,7 +315,7 @@ export function PathScreen(props: Props) {
                   </View>
                   <View style={styles.bannerArt}>
                     {done === unit.lessons.length ? (
-                      <Animated.View entering={ZoomIn.springify()}>
+                      <Animated.View entering={popIn()}>
                         <Medal emblem={unit.emblem} tone={levelTone(unit.level)} size={64} />
                       </Animated.View>
                     ) : (
@@ -724,7 +725,7 @@ function LessonNode(props: {
   return (
     <View style={[styles.node, { transform: [{ translateX: props.offset }] }]}>
       {current && (
-        <Animated.View entering={BounceIn.delay(300)} style={styles.startTip}>
+        <Animated.View entering={fadeIn(300)} style={styles.startTip}>
           <Text style={styles.startText}>{t(props.locale, 'start')}</Text>
           <View style={styles.startArrow} />
         </Animated.View>

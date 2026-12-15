@@ -1,6 +1,6 @@
 import { Suspense, use, useState } from 'react';
 import { Image, Modal, Pressable, StyleSheet, TextInput, View } from 'react-native';
-import Animated, { FadeIn, SlideInDown } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { Text } from '../components/Text';
 import { Button, ButtonTone } from '../components/ui';
 import type { Locale } from '../content/types';
@@ -9,6 +9,7 @@ import { UI } from '../theme';
 import { CardFormat, CardStyle, defaultStyle, MAX_NAME, shareLink, ShareKind, type ShareCard } from './card';
 import { drawCard } from './render';
 import { st, type ShareStringKey } from './strings';
+import { SHEET_IN } from '../components/motion';
 
 /** CardImage is a drawn card: the PNG to share and a URL the preview can show. */
 type CardImage = { blob: Blob; uri: string } | null;
@@ -79,7 +80,7 @@ export function ShareSheet(props: { card: ShareCard; locale: Locale; onShared: (
         <Animated.View entering={FadeIn} style={StyleSheet.absoluteFill}>
           <Pressable accessibilityRole="button" accessibilityLabel={st(locale, 'close')} style={styles.dim} onPress={props.onClose} />
         </Animated.View>
-        <Animated.View entering={SlideInDown.springify().damping(20)} style={styles.sheet}>
+        <Animated.View entering={SHEET_IN} style={styles.sheet}>
           <View style={styles.grab} />
           <View style={styles.titleRow}>
             <Text style={styles.title} accessibilityRole="header">

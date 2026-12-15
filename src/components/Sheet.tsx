@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from 'react';
 import { Modal, PanResponder, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, SlideInDown, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import Animated, { FadeIn, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { SETTLE, SHEET_IN } from './motion';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { useUiPalette } from '../appearance/store';
@@ -55,10 +56,10 @@ export function Sheet(props: {
       },
       onPanResponderRelease: (_, g) => {
         if (g.dy > DRAG_CLOSE || g.vy > 1.2) return closeRef.current();
-        drag.value = withSpring(0, { damping: 20 });
+        drag.value = withTiming(0, SETTLE);
       },
       onPanResponderTerminate: () => {
-        drag.value = withSpring(0, { damping: 20 });
+        drag.value = withTiming(0, SETTLE);
       },
     }),
   ).current;
@@ -70,10 +71,10 @@ export function Sheet(props: {
   return (
     <Modal transparent visible animationType="none" onRequestClose={props.onClose} statusBarTranslucent>
       <View style={styles.overlay}>
-        <Animated.View entering={FadeIn.duration(180)} style={StyleSheet.absoluteFill}>
+        <Animated.View entering={FadeIn.duration(200)} style={StyleSheet.absoluteFill}>
           <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} style={styles.dim} onPress={props.onClose} />
         </Animated.View>
-        <Animated.View entering={SlideInDown.springify().damping(22)} style={[styles.sheet, { marginTop: insets.top + 24 }, dragStyle]}>
+        <Animated.View entering={SHEET_IN} style={[styles.sheet, { marginTop: insets.top + 24 }, dragStyle]}>
           <View {...pull.panHandlers} style={styles.head}>
             <View style={styles.grab} />
             {(props.title || !choice) && (
@@ -99,6 +100,8 @@ export function Sheet(props: {
           </View>
           <ScrollView
             style={styles.scroll}
+            bounces={false}
+            overScrollMode="never"
             contentContainerStyle={[styles.body, !props.footer && { paddingBottom: bottom }]}
             keyboardShouldPersistTaps="handled"
           >
