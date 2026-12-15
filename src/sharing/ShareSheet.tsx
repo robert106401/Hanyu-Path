@@ -40,6 +40,8 @@ export function caption(card: ShareCard, locale: Locale): string {
       return st(locale, 'captionLevel', { level: card.level });
     case ShareKind.Streak:
       return st(locale, 'captionStreak', { days: card.days });
+    case ShareKind.Invite:
+      return st(locale, 'captionInvite');
   }
 }
 
