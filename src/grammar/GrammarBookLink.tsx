@@ -1,16 +1,17 @@
 import { useState } from 'react';
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
+import { Sheet } from '../components/Sheet';
 import { Text } from '../components/Text';
 import type { Locale } from '../content/types';
 import { COLORS, UI } from '../theme';
 import { cardPoints, grammarPoint } from './book';
-import { GrammarDetail } from './GrammarDetail';
+import { GrammarPointBody } from './GrammarDetail';
 import { gt } from './strings';
 
 /**
  * GrammarBookLink is the "In your grammar book" line at the foot of a lesson's grammar card. It opens the
- * point's grammar book page over the lesson, so the learner sees the general rule and comes straight back.
+ * point's grammar book page in a sheet over the lesson, so the learner sees the general rule and comes straight back.
  * Cards whose title names no syllabus point show nothing.
  */
 export function GrammarBookLink(props: { cardTitle: string; locale: Locale }) {
@@ -33,11 +34,11 @@ export function GrammarBookLink(props: { cardTitle: string; locale: Locale }) {
           <Path d="M9 5l7 7-7 7" stroke={COLORS.jadeEdge} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" fill="none" />
         </Svg>
       </Pressable>
-      <Modal visible={open} animationType="slide" onRequestClose={() => setOpen(false)}>
-        <View style={styles.sheet}>
-          <GrammarDetail point={point} locale={props.locale} onBack={() => setOpen(false)} />
-        </View>
-      </Modal>
+      {open && (
+        <Sheet locale={props.locale} title={point.title[props.locale]} onClose={() => setOpen(false)}>
+          <GrammarPointBody point={point} locale={props.locale} untitled />
+        </Sheet>
+      )}
     </>
   );
 }
@@ -46,5 +47,4 @@ const styles = StyleSheet.create({
   link: { flexDirection: 'row', alignItems: 'center', gap: 8, borderTopWidth: 1, borderTopColor: UI.line, paddingHorizontal: 18, paddingVertical: 12 },
   pressed: { backgroundColor: UI.goodSoft },
   label: { flex: 1, fontSize: 15, fontWeight: '800', color: COLORS.jadeEdge },
-  sheet: { flex: 1, backgroundColor: UI.bg },
 });

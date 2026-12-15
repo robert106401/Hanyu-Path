@@ -1,6 +1,5 @@
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
-import { useUiPalette } from '../appearance/store';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { NavButton, NavKind } from '../components/NavButton';
 import { Text } from '../components/Text';
 import { Button, SentenceView, useCardShape } from '../components/ui';
 import { unitNumber } from '../content/course';
@@ -22,18 +21,39 @@ const homeLabel = (point: GrammarPoint, locale: Locale): string | null => {
 };
 
 /**
- * GrammarDetail is one grammar book page: the pattern as blocks, the rule, two examples with audio,
- * the common mistake, where the course teaches it and, on the Review page, a button that practises just this point.
- * Without onPractise (opened from a lesson's grammar card) it is a read-only page with a close button.
+ * GrammarDetail is one grammar book page on the Review tab: a full-screen page with a back arrow, the
+ * point itself and a button that practises just this point. A lesson's grammar card shows the same
+ * point in a sheet instead (GrammarBookLink), since the learner only glances and goes back.
  */
 export function GrammarDetail(props: {
   point: GrammarPoint;
   locale: Locale;
-  /** record is the learner's progress; a page opened from a lesson leaves it out, since the learner is on the point's lesson. */
-  record?: LearnerRecord;
+  record: LearnerRecord;
   onBack: () => void;
-  onPractise?: () => void;
+  onPractise: () => void;
 }) {
+  const { point, locale } = props;
+  const status = pointStatus(point, props.record);
+  return (
+    <View style={styles.screen}>
+      <View style={styles.top}>
+        <NavButton kind={NavKind.Back} locale={locale} onPress={props.onBack} />
+      </View>
+      <ScrollView style={styles.body} contentContainerStyle={styles.content}>
+        <GrammarPointBody point={point} locale={locale} record={props.record} />
+      </ScrollView>
+      <PractiseFooter point={point} status={status} locale={locale} home={homeLabel(point, locale)} onPractise={props.onPractise} />
+    </View>
+  );
+}
+
+/**
+ * GrammarPointBody is the point itself: the pattern as blocks, the rule, examples with audio, the common
+ * mistake, where the course teaches it and, with the learner's record, how often it was missed.
+ * Without a record (opened from a lesson) the point counts as learned, since the learner is on its lesson.
+ * untitled leaves out the title, for a sheet that already shows it in its title row.
+ */
+export function GrammarPointBody(props: { point: GrammarPoint; locale: Locale; record?: LearnerRecord; untitled?: boolean }) {
   const { point, locale } = props;
   const status = props.record ? pointStatus(point, props.record) : PointStatus.Learned;
   const missed = props.record ? missedCount(point, props.record) : 0;
@@ -41,57 +61,51 @@ export function GrammarDetail(props: {
   const card = useCardShape();
   const category = CATEGORY_NAMES[point.category];
   return (
-    <View style={styles.screen}>
-      <View style={styles.top}>
-        <Pressable accessibilityRole="button" accessibilityLabel={gt(locale, props.onPractise ? 'back' : 'close')} onPress={props.onBack} hitSlop={12} style={styles.backButton}>
-          <BackIcon close={!props.onPractise} />
-        </Pressable>
-      </View>
-      <ScrollView style={styles.body} contentContainerStyle={styles.content}>
-        <Text style={styles.kicker}>
-          HSK {point.level} · {point.id} · {category.gloss[locale]}
-        </Text>
+    <View style={styles.pointBody}>
+      <Text style={styles.kicker}>
+        HSK {point.level} · {point.id} · {category.gloss[locale]}
+      </Text>
+      {!props.untitled && (
         <Text style={styles.title} accessibilityRole="header">
           {point.title[locale]}
         </Text>
-        <PatternBlocks pattern={point.pattern} locale={locale} />
-        <Text style={styles.rule}>{point.rule[locale]}</Text>
+      )}
+      <PatternBlocks pattern={point.pattern} locale={locale} />
+      <Text style={styles.rule}>{point.rule[locale]}</Text>
 
-        {point.examples.length > 0 && (
-          <View style={[styles.examples, card]}>
-            {point.examples.map((s, i) => (
-              <View key={sentenceText(s)} style={[styles.example, i > 0 && styles.exampleDivider]}>
-                <SentenceView sentence={s} locale={locale} size={20} />
-              </View>
-            ))}
-          </View>
-        )}
+      {point.examples.length > 0 && (
+        <View style={[styles.examples, card]}>
+          {point.examples.map((s, i) => (
+            <View key={sentenceText(s)} style={[styles.example, i > 0 && styles.exampleDivider]}>
+              <SentenceView sentence={s} locale={locale} size={20} />
+            </View>
+          ))}
+        </View>
+      )}
 
-        {point.watch && (
-          <View style={styles.watch}>
-            <Text style={styles.watchLabel}>{gt(locale, 'watchOut')}</Text>
-            <Text style={styles.wrong}>✕ {point.watch.wrong}</Text>
-            <Text style={styles.right}>✓ {point.watch.right}</Text>
-            <Text style={styles.why}>{point.watch.why[locale]}</Text>
-          </View>
-        )}
+      {point.watch && (
+        <View style={styles.watch}>
+          <Text style={styles.watchLabel}>{gt(locale, 'watchOut')}</Text>
+          <Text style={styles.wrong}>✕ {point.watch.wrong}</Text>
+          <Text style={styles.right}>✓ {point.watch.right}</Text>
+          <Text style={styles.why}>{point.watch.why[locale]}</Text>
+        </View>
+      )}
 
-        {home && (
-          <View style={styles.fact}>
-            <Text style={styles.factLabel}>{gt(locale, status === PointStatus.Locked ? 'comesIn' : 'learnedIn')}</Text>
-            <Text style={styles.factValue} numberOfLines={2}>
-              {home}
-            </Text>
-          </View>
-        )}
-        {missed > 0 && (
-          <View style={styles.fact}>
-            <Text style={styles.factLabel}>{gt(locale, 'inMistakeBook')}</Text>
-            <Text style={[styles.factValue, styles.factBad]}>{gt(locale, 'missedQuestions', { n: missed })}</Text>
-          </View>
-        )}
-      </ScrollView>
-      {props.onPractise && <PractiseFooter point={point} status={status} locale={locale} home={home} onPractise={props.onPractise} />}
+      {home && (
+        <View style={styles.fact}>
+          <Text style={styles.factLabel}>{gt(locale, status === PointStatus.Locked ? 'comesIn' : 'learnedIn')}</Text>
+          <Text style={styles.factValue} numberOfLines={2}>
+            {home}
+          </Text>
+        </View>
+      )}
+      {missed > 0 && (
+        <View style={styles.fact}>
+          <Text style={styles.factLabel}>{gt(locale, 'inMistakeBook')}</Text>
+          <Text style={[styles.factValue, styles.factBad]}>{gt(locale, 'missedQuestions', { n: missed })}</Text>
+        </View>
+      )}
     </View>
   );
 }
@@ -139,24 +153,14 @@ export function PatternBlocks(props: { pattern: string; locale: Locale; compact?
   );
 }
 
-/** BackIcon is the page's top-left control: a back chevron, or a cross when the page floats over a lesson. */
-function BackIcon(props: { close: boolean }) {
-  const ui = useUiPalette();
-  return (
-    <Svg width={24} height={24} viewBox="0 0 24 24">
-      <Path d={props.close ? 'M6 6l12 12M18 6L6 18' : 'M15 5l-7 7 7 7'} stroke={ui.ink} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-    </Svg>
-  );
-}
-
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center', backgroundColor: UI.bg },
-  top: { flexDirection: 'row', paddingHorizontal: 12, paddingTop: 10 },
-  backButton: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center', borderRadius: 20 },
+  top: { flexDirection: 'row', paddingHorizontal: 8, paddingTop: 6 },
   body: { flex: 1 },
-  content: { paddingHorizontal: 20, paddingBottom: 28, gap: 14 },
+  content: { paddingHorizontal: 20, paddingBottom: 28 },
+  pointBody: { gap: 14 },
   kicker: { fontSize: 13, fontWeight: '700', color: UI.muted },
-  title: { fontSize: 26, lineHeight: 33, fontWeight: '900', color: UI.ink, marginTop: -6 },
+  title: { fontSize: 24, lineHeight: 31, fontWeight: '900', color: UI.ink, marginTop: -6 },
   pattern: { gap: 8 },
   patternRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 8 },
   patternPiece: { flexDirection: 'row', alignItems: 'center' },

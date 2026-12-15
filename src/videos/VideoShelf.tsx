@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Image, Modal, Pressable, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from '../components/Text';
 import type { Gloss, Locale } from '../content/types';
 import { UI } from '../theme';
@@ -27,7 +28,7 @@ export function VideoShelf(props: { locale: Locale }) {
       <Text style={styles.more}>{COPY.more[locale]}</Text>
       <Modal animationType="fade" visible={playing !== null} onRequestClose={() => setPlaying(null)}>
         {playing && (
-          <View style={styles.player}>
+          <SafeAreaView style={styles.player}>
             <VideoPlayer source={playing.source[locale]} poster={playing.poster[locale]} label={playing.title[locale]} />
             <Pressable
               accessibilityRole="button"
@@ -37,7 +38,7 @@ export function VideoShelf(props: { locale: Locale }) {
             >
               <Text style={styles.closeText}>✕</Text>
             </Pressable>
-          </View>
+          </SafeAreaView>
         )}
       </Modal>
     </View>
