@@ -32,6 +32,7 @@ const COPY = {
     id: 'Jadwal diatur bersama konsultan',
   },
   lessons: { en: '{n} lessons × 45 min', id: '{n} pertemuan × 45 menit' },
+  perLesson: { en: '≈ {p} per lesson', id: '≈ {p} per pertemuan' },
   view: { en: 'View class', id: 'Lihat kelas' },
   all_classes: {
     en: 'All classes on UPER’s site',
@@ -158,7 +159,10 @@ function ClassCard(props: { item: UperClass; locale: Locale }) {
         {c.teacherFromChina ? ` · ${COPY.teacher[locale]}` : ''}
       </Text>
       <View style={styles.cardFoot}>
-        <Text style={styles.price}>{rupiah(c.price)}</Text>
+        <View>
+          <Text style={styles.price}>{rupiah(c.price)}</Text>
+          <Text style={styles.meta}>{fill(COPY.perLesson[locale], { p: rupiah(Math.round(c.price / c.lessons / 1000) * 1000) })}</Text>
+        </View>
         <Text style={styles.view}>{COPY.view[locale]} →</Text>
       </View>
     </Pressable>

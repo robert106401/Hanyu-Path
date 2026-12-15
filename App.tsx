@@ -8,6 +8,7 @@ import type { Lesson } from './src/content/types';
 import { accounts, AccountStatus, useAccount } from './src/account/account';
 import { AudioHelpSheet, VolumeHint } from './src/components/AudioHelpSheet';
 import { ReviewSwitch } from './src/components/ReviewSwitch';
+import { TabIntro } from './src/components/TabIntro';
 import { isReviewTab, Tab, TabBar } from './src/components/TabBar';
 import type { ExamPaper } from './src/exam/types';
 import { AccountScreen } from './src/screens/AccountScreen';
@@ -28,7 +29,7 @@ import { AfterSession, SessionMode, SessionScreen, type SessionResult } from './
 import { WordsScreen } from './src/screens/WordsScreen';
 import { OnboardingFlow } from './src/screens/onboarding/OnboardingFlow';
 import { TestScreen, type SkipChoice } from './src/screens/placement/TestScreen';
-import { currentLevel, passedLessons, unitsToSkip, wordsToConfirm } from './src/state/course';
+import { currentLevel, nextLessonAfter, passedLessons, unitsToSkip, wordsToConfirm } from './src/state/course';
 import type { TestSpec } from './src/state/testRun';
 import type { Invite } from './src/sharing/card';
 import { browserLocale, takeInvite } from './src/sharing/invite';
@@ -64,7 +65,8 @@ type Route =
   | { screen: 'grammarPractice'; point: number; items: readonly SessionItem[]; attempt: number }
   | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
   | { screen: 'weak'; round: WeakRoundStart; attempt: number }
-  | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab }
+  /** celebrate plays what a session earned, then goes on to the next lesson when the learner chose it, or home. */
+  | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab; next?: Lesson }
   | { screen: 'exam'; paper: ExamPaper; attempt: number }
   | { screen: 'test'; spec: TestSpec; attempt: number }
   | { screen: 'placement' }
@@ -145,14 +147,15 @@ function Main() {
    * Finishing a session saves it, then plays whatever it earned (a unit, a level, badges, the streak) before going
    * home; then, when given, replaces going home when nothing was earned (another weak-spot round).
    */
-  const finishSession = (action: ProgressAction, tab: Tab, then?: (next: Progress) => void) => {
+  const finishSession = (action: ProgressAction, tab: Tab, then?: (next: Progress) => void, nextLesson?: Lesson) => {
     const next = progressReducer(progress, action);
     const moments = momentsBetween(progress, next);
     apply(action);
     if (moments.length === 0) return then ? then(next) : goHome(tab);
     playMomentSound(moments[0]);
-    setRoute({ screen: 'celebrate', moments, tab });
+    setRoute({ screen: 'celebrate', moments, tab, next: nextLesson });
   };
+  const startLesson = (lesson: Lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() });
 
   // A weak-spot round is built from the progress it starts from; with no questions to ask it stays on the mistakes page.
   const startWeak = (from: Progress, tags: readonly Tag[]) => {
@@ -252,12 +255,13 @@ function Main() {
           moments={route.moments}
           progress={progress}
           onShared={() => apply({ type: 'shared' })}
-          onDone={() => goHome(tab)}
+          onDone={() => (route.next && !firstRunPending ? startLesson(route.next) : goHome(tab))}
         />
       );
     }
 
     if (route.screen === 'lesson') {
+      const next = nextLessonAfter({ ...progress, completed: [...progress.completed, route.lesson.id] }, route.lesson);
       return (
         <SessionScreen
           key={`${route.lesson.id}-${route.attempt}`}
@@ -266,9 +270,11 @@ function Main() {
           locale={progress.locale}
           totalXp={progress.xp}
           weakTags={weakSpots(progress, today()).map((s) => s.tag)}
+          next={firstRunPending ? null : next}
           onExit={() => goHome(Tab.Learn)}
           onAnswer={onAnswer}
-          onComplete={(r: SessionResult) =>
+          onComplete={(r: SessionResult) => {
+            const goNext = r.after === AfterSession.Next && next ? next : undefined;
             finishSession(
               {
                 type: 'lessonFinished',
@@ -281,8 +287,10 @@ function Main() {
                 now: new Date(),
               },
               r.after === AfterSession.WeakSpots ? Tab.Mistakes : Tab.Learn,
-            )
-          }
+              goNext && (() => startLesson(goNext)),
+              goNext,
+            );
+          }}
         />
       );
     }
@@ -393,7 +401,7 @@ function Main() {
               progress={progress}
               onLocale={(locale) => apply({ type: 'localeChanged', locale })}
               onLine={(line) => apply({ type: 'lineChanged', line })}
-              onStart={(lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() })}
+              onStart={(lesson) => startLesson(lesson)}
               onExplore={() => setRoute({ screen: 'home', tab: Tab.Explore, section: ExploreSection.Express })}
               onMe={
                 session.account.status === AccountStatus.Off
@@ -437,7 +445,15 @@ function Main() {
               onOpen={(point) => setRoute({ screen: 'home', tab: Tab.Grammar, point })}
             />
           )}
-          {tab === Tab.Talk && <TalkScreen locale={progress.locale} />}
+          {tab === Tab.Talk && (
+            <TalkScreen
+              locale={progress.locale}
+              waiting={progress.talkWaitlist}
+              signedIn={session.account.status === AccountStatus.SignedIn}
+              onNotify={() => apply({ type: 'talkWaitlistJoined' })}
+              onPractise={() => setRoute({ screen: 'home', tab: Tab.Learn })}
+            />
+          )}
           {tab === Tab.Videos && <VideosScreen locale={progress.locale} />}
           {tab === Tab.Mistakes && (
             <MistakesScreen
@@ -477,6 +493,7 @@ function Main() {
               onHideProgress={(hidden) => apply({ type: 'referralHidden', hidden })}
             />
           )}
+          <TabIntro tab={tab} locale={progress.locale} />
         </View>
         <TabBar
           tab={tab}

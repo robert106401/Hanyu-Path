@@ -41,6 +41,8 @@ export type Progress = {
   tallies: Tallies;
   /** referral is the invite code of the friend whose link brought this learner, or null when they came on their own. */
   referral: Referral | null;
+  /** talkWaitlist is set once the learner asks to be told when AI speaking practice on the Talk tab opens. */
+  talkWaitlist: boolean;
 };
 
 /** TagTally is how often questions with one tag were answered right and wrong on one day. */
@@ -114,7 +116,8 @@ export type ProgressAction =
   | { type: 'referralHidden'; hidden: boolean }
   /** friendsCounted records how many friends have joined through the learner's link, awarding the friend badges. */
   | { type: 'friendsCounted'; count: number; now: Date }
-  | { type: 'examFinished'; paperId: string; attempt: ExamAttempt };
+  | { type: 'examFinished'; paperId: string; attempt: ExamAttempt }
+  | { type: 'talkWaitlistJoined' };
 
 const STORAGE_KEY = 'hanyu.progress.v1';
 
@@ -136,6 +139,7 @@ const INITIAL: Progress = {
   exams: {},
   tallies: {},
   referral: null,
+  talkWaitlist: false,
 };
 
 /** localDay returns the learner's local calendar day as YYYY-MM-DD. */
@@ -190,6 +194,8 @@ function applyAction(state: Progress, action: ProgressAction): Progress {
       return { ...state, line: action.line };
     case 'startChosen':
       return { ...state, placed: true };
+    case 'talkWaitlistJoined':
+      return { ...state, talkWaitlist: true };
     case 'levelReopened':
       return { ...state, placed: false, tested: false, skipped: [] };
     case 'levelChosen':
@@ -341,6 +347,7 @@ export function parseProgress(raw: string | null): Progress {
       exams: parseExams(data.exams),
       tallies: parseTallies(data.tallies),
       referral: parseReferral(data.referral),
+      talkWaitlist: data.talkWaitlist === true,
     };
     return parseFeats(data.feats, base);
   } catch {
@@ -452,5 +459,6 @@ export function mergeProgress(device: Progress, cloud: Progress): Progress {
     exams,
     tallies,
     referral: device.referral ?? cloud.referral,
+    talkWaitlist: device.talkWaitlist || cloud.talkWaitlist,
   };
 }

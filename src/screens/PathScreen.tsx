@@ -275,6 +275,12 @@ export function PathScreen(props: Props) {
           );
           const done = unit.lessons.filter((l) => completed.includes(l.id)).length;
           const holdsCurrent = ui === currentUnit;
+          // A locked lesson in a later stage opens that stage's jump test, so the lock explains how to get past it.
+          const unitStage = STAGES.findIndex((s) => s.units.includes(unit));
+          const pressOf = (lesson: Lesson): (() => void) | undefined => {
+            if (stateOf(lesson) !== NodeState.Locked) return () => props.onStart(lesson);
+            return unitStage > hereStage ? () => setOffer(unitStage) : undefined;
+          };
           const look = lookOf(unit, ui);
           const pathHeight = unit.lessons.length * ROW + 20;
           const mascotTop = Math.min(
@@ -333,7 +339,7 @@ export function PathScreen(props: Props) {
                       last={i === unit.lessons.length - 1}
                       locale={locale}
                       state={stateOf(lesson)}
-                      onStart={() => props.onStart(lesson)}
+                      onPress={pressOf(lesson)}
                     />
                   ))}
                 </View>
@@ -351,7 +357,7 @@ export function PathScreen(props: Props) {
                       state={stateOf(lesson)}
                       review={lesson.teaches.length === 0}
                       offset={look.offsets[i]}
-                      onStart={() => props.onStart(lesson)}
+                      onPress={pressOf(lesson)}
                     />
                   ))}
                   {!refined && (
@@ -604,7 +610,8 @@ function LessonStep(props: {
   last: boolean;
   locale: Locale;
   state: NodeState;
-  onStart: () => void;
+  /** onPress starts the lesson, or offers a jump test past a locked one; without it the step does nothing. */
+  onPress?: () => void;
 }) {
   const { lesson, locale, state } = props;
   const done = state === NodeState.Done;
@@ -640,8 +647,8 @@ function LessonStep(props: {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={lesson.title[locale]}
-        disabled={locked}
-        onPress={props.onStart}
+        disabled={!props.onPress}
+        onPress={props.onPress}
         style={({ pressed }) => [
           styles.stepCard,
           current && styles.stepCardOn,
@@ -709,7 +716,8 @@ function LessonNode(props: {
   state: NodeState;
   review: boolean;
   offset: number;
-  onStart: () => void;
+  /** onPress starts the lesson, or offers a jump test past a locked one; without it the stop does nothing. */
+  onPress?: () => void;
 }) {
   const c = NODE_COLORS[props.state];
   const current = props.state === NodeState.Current;
@@ -724,8 +732,8 @@ function LessonNode(props: {
       <View style={[styles.ring, current && styles.ringOn]}>
         <Press3D
           label={props.lesson.title[props.locale]}
-          disabled={props.state === NodeState.Locked}
-          onPress={props.onStart}
+          disabled={!props.onPress}
+          onPress={props.onPress ?? (() => undefined)}
           bg={c.bg}
           edge={c.edge}
           radius={40}
