@@ -196,7 +196,7 @@ export function LineMap(props: {
         </Text>
         <Text style={styles.sheetHint}>{LINE_COPY.mapHint[locale]}</Text>
         <ScrollView contentContainerStyle={styles.sheetScroll}>
-          <MetroMap hskLevel={props.hskLevel} line={props.line} locale={locale} />
+          <MetroMap hskLevel={props.hskLevel} locale={locale} />
           {rows.map((r) => {
             const on = r.id === props.line;
             const color = colorOf(r.id);
@@ -228,19 +228,23 @@ export function LineMap(props: {
   );
 }
 
-/** MetroMap draws the line network: the HSK trunk top to bottom, branches leaving it to the right. */
-export function MetroMap(props: { hskLevel: HskLevel; line: LineId; locale: Locale }) {
+/**
+ * MetroMap draws the line network: the HSK trunk top to bottom, branches leaving it to the right.
+ * hskLevel marks where the learner is; the first-run intro leaves it out to show the network alone.
+ * height defaults to the map's own 340 and may be "100%" to fit a box.
+ */
+export function MetroMap(props: { hskLevel?: HskLevel; locale: Locale; height?: number | string }) {
   const x0 = 34;
   const ys = [34, 104, 174, 244];
   const life = LIFE.sections.map((s) => s.name[props.locale]);
   const label = { fontFamily: FONT.ui, fontWeight: '800' as const };
   return (
-    <Svg width="100%" height={340} viewBox="0 0 340 340" accessibilityLabel={LINE_COPY.mapTitle[props.locale]}>
+    <Svg width="100%" height={props.height ?? 340} viewBox="0 0 340 340" accessibilityLabel={LINE_COPY.mapTitle[props.locale]}>
       <SvgLine x1={x0} y1={ys[0]} x2={x0} y2={ys[3]} stroke={HSK_RED} strokeWidth={9} strokeLinecap="round" />
       <SvgLine x1={x0} y1={ys[3]} x2={x0} y2={330} stroke={HSK_RED} strokeWidth={9} strokeDasharray="2 12" strokeLinecap="round" opacity={0.45} />
       {/* Daily life branches off at HSK 1. */}
       <Path d={`M${x0} ${ys[0]} H322`} stroke={LIFE.color} strokeWidth={9} strokeLinecap="round" />
-      <SvgText x={112} y={18} fontSize={11.5} fill={LIFE.edge} {...label}>
+      <SvgText x={x0 + 22} y={18} fontSize={11.5} fill={LIFE.edge} {...label}>
         {LIFE.name[props.locale]}
       </SvgText>
       {life.map((name, i) => {
