@@ -1,5 +1,6 @@
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, Ellipse, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
+import { BADGE_IMAGES } from '../art/badgeImages';
 import { Text } from '../components/Text';
 import type { HskLevel } from '../content/types';
 import { BadgeTone } from '../state/achievements';
@@ -105,10 +106,16 @@ export function Trophy(props: { level: HskLevel; size: number; locked?: boolean 
   );
 }
 
-/** BadgeSeal draws a badge as a scalloped seal in its rank colour, stamped with its hanzi; locked seals are grey. */
-export function BadgeSeal(props: { glyph: string; tone: BadgeTone; size: number; locked?: boolean }) {
-  const tone = props.locked ? LOCKED : BADGE_TONES[props.tone];
+/**
+ * BadgeSeal shows a badge: its painted image from assets/art/badges/ when there is one,
+ * otherwise a scalloped seal drawn in its rank colour and stamped with its hanzi. Locked
+ * badges show the greyed version.
+ */
+export function BadgeSeal(props: { id: string; glyph: string; tone: BadgeTone; size: number; locked?: boolean }) {
+  const painted = BADGE_IMAGES[props.id];
   const { size } = props;
+  if (painted) return <Image source={props.locked ? painted.locked : painted.earned} style={{ width: size, height: size }} />;
+  const tone = props.locked ? LOCKED : BADGE_TONES[props.tone];
   return (
     <View style={{ width: size, height: size }}>
       <Svg width={size} height={size} viewBox="0 0 100 100">

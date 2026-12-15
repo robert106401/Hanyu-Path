@@ -296,7 +296,7 @@ function BadgesMoment(props: { badges: readonly Badge[]; locale: Locale; onConti
         <View style={styles.badgeRow}>
           {shown.map((b, i) => (
             <Animated.View key={b.id} entering={ZoomIn.delay(150 + i * 220).springify().damping(8)}>
-              <BadgeSeal glyph={b.glyph} tone={b.tone} size={size} />
+              <BadgeSeal id={b.id} glyph={b.glyph} tone={b.tone} size={size} />
             </Animated.View>
           ))}
         </View>
