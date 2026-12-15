@@ -886,73 +886,73 @@ xiangzi-suitcase.webp,箱子,xiāngzi,suitcase; box,3,hsk3-u15,core,svg,src/comp
 xingli-luggage.webp,行李,xíngli,luggage,3,hsk3-u15,core,svg,src/components/scenes/hsk3-u15.tsx:378,Backdrop Suitcase
 dai-bring.webp,带,dài,to bring; to take along,3,hsk3-u15,core,svg,src/components/scenes/hsk3-u15.tsx:387,Backdrop Place RinaArt Suitcase
 hounian-year.webp,后年,hòunián,the year after next,3,hsk3-u15,core,svg,src/components/scenes/hsk3-u15.tsx:347,Backdrop YearStrip
-jianpiao-check.webp,检票,jiǎnpiào,to check tickets,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:195,Backdrop Ticket Hand Ground
-wandian-late.webp,晚点,wǎndiǎn,to be late (of a plane or train),3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:206,Backdrop Plane Dial
-qifei-take.webp,起飞,qǐfēi,to take off,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:217,Backdrop Ground Plane
-mashang-right.webp,马上,mǎshàng,right away; at once,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:226,Backdrop Dial Plane Sparkle
-yizhi-all.webp,一直,yìzhí,all along; the whole time,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:236,Backdrop Place RinaArt Dial
-likai-leave.webp,离开,líkāi,to leave,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:247,Backdrop Place RinaArt Suitcase Arrow Ground
-gang-just.webp,刚,gāng,just (a moment ago),3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:260,Backdrop Ground Plane Dial Sparkle
-ganggang-only.webp,刚刚,gānggāng,only just; just now,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:271,Backdrop Dial
-zhidao-until.webp,直到,zhídào,until,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:279,Backdrop
-waidi-another.webp,外地,wàidì,another city; out of town,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:292,MapBackdrop MapPin
-jie-pick.webp,接,jiē,to pick up (someone),3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:300,Backdrop Place LiArt RinaArt Suitcase Sparkle
-binguan-guesthouse.webp,宾馆,bīnguǎn,guesthouse; hotel,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:316,Backdrop Tower Ground
-chengshi-city.webp,城市,chéngshì,city,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:326,Backdrop Tower Ground
-shi-city.webp,市,shì,"city (in names, e.g. Beijing City)",3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:337,Backdrop Tower
-difang-place.webp,地方,dìfang,place,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:347,MapBackdrop MapPin
-bujiu-soon.webp,不久,bùjiǔ,soon; not long after,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:354,Backdrop
-tian-anmen-tiananmen.webp,天安门,Tiān'ānmén,Tiananmen,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:367,Backdrop Gate Ground
-tingshuo-hear.webp,听说,tīngshuō,to hear (that); it is said,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:374,Backdrop Place RinaArt Gate
-youming-famous.webp,有名,yǒumíng,famous,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:386,Backdrop Sparkle
-youke-tourist.webp,游客,yóukè,tourist; visitor,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:402,Backdrop Gate Tourist Ground
-houlai-afterwards.webp,后来,hòulái,afterwards; later on,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:413,Backdrop Plane Arrow Gate
-xiangji-camera.webp,相机,xiàngjī,camera,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:424,Backdrop Camera
-zhaoxiang-take.webp,照相,zhàoxiàng,to take photos,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:430,Backdrop Place RinaArt Camera Flash
-zhaopian-photo.webp,照片,zhàopiàn,photo,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:451,Backdrop Photo Sparkle
-zhang-measure.webp,张,zhāng,"(measure word for flat things: photos, tickets)",3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:458,Backdrop Photo
-zhao-take.webp,照,zhào,to take (a photo); to shine on,3,hsk3-u16,core,svg,src/components/scenes/hsk3-u16.tsx:440,Backdrop Camera Place LiArt
-xiaoyuan-campus.webp,校园,xiàoyuán,campus,3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:103,Backdrop Tree Ground
-liuxuesheng-international.webp,留学生,liúxuéshēng,international student,3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:119,Backdrop Person
-zanmen-we.webp,咱们,zánmen,we; us (you and I),3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:134,Backdrop Place RinaArt LiArt Sparkle
-bieren-other.webp,别人,biérén,other people,3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:147,Backdrop Place RinaArt Arrow Person
-qita-other.webp,其他,qítā,other; the rest,3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:159,Backdrop Person
-shenghuo-life.webp,生活,shēnghuó,life; to live,3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:171,Backdrop Place RinaArt House Bowl Cup
-xiguan-used.webp,习惯,xíguàn,to be used to; habit,3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:184,Backdrop CalendarGrid Place RinaArt
-gandao-feel.webp,感到,gǎndào,to feel,3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:194,Backdrop Place RinaArt
-qishi-actually.webp,其实,qíshí,actually; in fact,3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:204,Backdrop Arrow
-chang-often.webp,常,cháng,often,3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:221,Backdrop CalendarGrid
-jiu-long.webp,久,jiǔ,long (of time),3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:227,Backdrop
-haojiu-long.webp,好久,hǎojiǔ,a long time,3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:236,Backdrop
-jianmian-meet.webp,见面,jiànmiàn,to meet (each other),3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:250,Backdrop Place RinaArt LiArt Sparkle
-yujian-run.webp,遇见,yùjiàn,to run into,3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:264,Backdrop Person
-fenkai-part.webp,分开,fēnkāi,to part; to separate,3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:274,Backdrop Person Arrow
-liao-chat.webp,聊,liáo,to chat (about),3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:284,Backdrop Talk
-liaotianr-have.webp,聊天儿,liáotiānr,to have a chat,3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:292,Backdrop Place RinaArt LiArt Talk Cup
-renwei-think.webp,认为,rènwéi,to think; to believe,3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:308,Backdrop Place WangArt
-zhishi-only.webp,只是,zhǐshì,only; it is just that,3,hsk3-u17,core,svg,src/components/scenes/hsk3-u17.tsx:321,Backdrop
-zhoumo-weekend.webp,周末,zhōumò,weekend,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:171,Backdrop Sparkle
-yikuair-together.webp,一块儿,yíkuàir,together,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:193,Backdrop Place RinaArt LiArt Ground
-dongwuyuan-zoo.webp,动物园,dòngwùyuán,zoo,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:216,Backdrop GiantPanda Sheep Ground
-dongwu-animal.webp,动物,dòngwù,animal,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:207,Backdrop Horse Sheep GiantPanda Ground
-daxiongmao-giant.webp,大熊猫,dàxióngmāo,giant panda,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:237,Backdrop GiantPanda Ground
-yuan-garden.webp,园,yuán,garden; (animal) enclosure,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:227,Backdrop Tree GiantPanda Ground Fence
-ma-horse.webp,马,mǎ,horse,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:245,Backdrop Horse Ground
-niu-cow.webp,牛,niú,cow; ox,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:252,Backdrop Cow Ground
-yang-sheep.webp,羊,yáng,sheep; goat,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:259,Backdrop Sheep Ground
-haoduo-lots.webp,好多,hǎoduō,lots of; a great many,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:280,Backdrop Sheep Ground
-yang-raise.webp,养,yǎng,to raise; to keep (animals),3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:266,Backdrop Place RinaArt Sheep Ground
-gongyuan-park.webp,公园,gōngyuán,park,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:293,Backdrop Tree Ground
-chuan-boat.webp,船,chuán,boat,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:306,Backdrop Boat
-bingjiling-ice.webp,冰激凌,bīngjīlíng,ice cream,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:314,Backdrop IceCream Sparkle
-daochu-everywhere.webp,到处,dàochù,everywhere,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:321,Backdrop Dot
-di-ground.webp,地,dì,ground; floor,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:329,Backdrop IceCream
-changcheng-great.webp,长城,Chángchéng,the Great Wall,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:337,Backdrop GreatWall
-shan-mountain.webp,山,shān,mountain; hill,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:343,Backdrop Mountain Ground
-pa-climb.webp,爬,pá,to climb,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:352,Backdrop Place RinaArt
-haipa-scared.webp,害怕,hàipà,to be scared,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:362,Backdrop Place RinaArt
-pa-afraid.webp,怕,pà,to be afraid of; to fear,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:373,Backdrop Place RinaArt Horse Ground
-paizhao-take.webp,拍照,pāizhào,to take a picture,3,hsk3-u18,core,svg,src/components/scenes/hsk3-u18.tsx:384,Backdrop GreatWall Place RinaArt
+jianpiao-check.webp,检票,jiǎnpiào,to check tickets,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:195,Backdrop Ticket Hand Ground
+wandian-late.webp,晚点,wǎndiǎn,to be late (of a plane or train),3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:206,Backdrop Plane Dial
+qifei-take.webp,起飞,qǐfēi,to take off,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:217,Backdrop Ground Plane
+mashang-right.webp,马上,mǎshàng,right away; at once,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:226,Backdrop Dial Plane Sparkle
+yizhi-all.webp,一直,yìzhí,all along; the whole time,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:236,Backdrop Place RinaArt Dial
+likai-leave.webp,离开,líkāi,to leave,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:247,Backdrop Place RinaArt Suitcase Arrow Ground
+gang-just.webp,刚,gāng,just (a moment ago),3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:260,Backdrop Ground Plane Dial Sparkle
+ganggang-only.webp,刚刚,gānggāng,only just; just now,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:271,Backdrop Dial
+zhidao-until.webp,直到,zhídào,until,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:279,Backdrop
+waidi-another.webp,外地,wàidì,another city; out of town,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:292,MapBackdrop MapPin
+jie-pick.webp,接,jiē,to pick up (someone),3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:300,Backdrop Place LiArt RinaArt Suitcase Sparkle
+binguan-guesthouse.webp,宾馆,bīnguǎn,guesthouse; hotel,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:316,Backdrop Tower Ground
+chengshi-city.webp,城市,chéngshì,city,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:326,Backdrop Tower Ground
+shi-city.webp,市,shì,"city (in names, e.g. Beijing City)",3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:337,Backdrop Tower
+difang-place.webp,地方,dìfang,place,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:347,MapBackdrop MapPin
+bujiu-soon.webp,不久,bùjiǔ,soon; not long after,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:354,Backdrop
+tian-anmen-tiananmen.webp,天安门,Tiān'ānmén,Tiananmen,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:367,Backdrop Gate Ground
+tingshuo-hear.webp,听说,tīngshuō,to hear (that); it is said,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:374,Backdrop Place RinaArt Gate
+youming-famous.webp,有名,yǒumíng,famous,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:386,Backdrop Sparkle
+youke-tourist.webp,游客,yóukè,tourist; visitor,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:402,Backdrop Gate Tourist Ground
+houlai-afterwards.webp,后来,hòulái,afterwards; later on,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:413,Backdrop Plane Arrow Gate
+xiangji-camera.webp,相机,xiàngjī,camera,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:424,Backdrop Camera
+zhaoxiang-take.webp,照相,zhàoxiàng,to take photos,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:430,Backdrop Place RinaArt Camera Flash
+zhaopian-photo.webp,照片,zhàopiàn,photo,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:451,Backdrop Photo Sparkle
+zhang-measure.webp,张,zhāng,"(measure word for flat things: photos, tickets)",3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:458,Backdrop Photo
+zhao-take.webp,照,zhào,to take (a photo); to shine on,3,hsk3-u16,core,image,src/components/scenes/hsk3-u16.tsx:440,Backdrop Camera Place LiArt
+xiaoyuan-campus.webp,校园,xiàoyuán,campus,3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:103,Backdrop Tree Ground
+liuxuesheng-international.webp,留学生,liúxuéshēng,international student,3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:119,Backdrop Person
+zanmen-we.webp,咱们,zánmen,we; us (you and I),3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:134,Backdrop Place RinaArt LiArt Sparkle
+bieren-other.webp,别人,biérén,other people,3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:147,Backdrop Place RinaArt Arrow Person
+qita-other.webp,其他,qítā,other; the rest,3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:159,Backdrop Person
+shenghuo-life.webp,生活,shēnghuó,life; to live,3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:171,Backdrop Place RinaArt House Bowl Cup
+xiguan-used.webp,习惯,xíguàn,to be used to; habit,3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:184,Backdrop CalendarGrid Place RinaArt
+gandao-feel.webp,感到,gǎndào,to feel,3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:194,Backdrop Place RinaArt
+qishi-actually.webp,其实,qíshí,actually; in fact,3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:204,Backdrop Arrow
+chang-often.webp,常,cháng,often,3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:221,Backdrop CalendarGrid
+jiu-long.webp,久,jiǔ,long (of time),3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:227,Backdrop
+haojiu-long.webp,好久,hǎojiǔ,a long time,3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:236,Backdrop
+jianmian-meet.webp,见面,jiànmiàn,to meet (each other),3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:250,Backdrop Place RinaArt LiArt Sparkle
+yujian-run.webp,遇见,yùjiàn,to run into,3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:264,Backdrop Person
+fenkai-part.webp,分开,fēnkāi,to part; to separate,3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:274,Backdrop Person Arrow
+liao-chat.webp,聊,liáo,to chat (about),3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:284,Backdrop Talk
+liaotianr-have.webp,聊天儿,liáotiānr,to have a chat,3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:292,Backdrop Place RinaArt LiArt Talk Cup
+renwei-think.webp,认为,rènwéi,to think; to believe,3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:308,Backdrop Place WangArt
+zhishi-only.webp,只是,zhǐshì,only; it is just that,3,hsk3-u17,core,image,src/components/scenes/hsk3-u17.tsx:321,Backdrop
+zhoumo-weekend.webp,周末,zhōumò,weekend,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:171,Backdrop Sparkle
+yikuair-together.webp,一块儿,yíkuàir,together,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:193,Backdrop Place RinaArt LiArt Ground
+dongwuyuan-zoo.webp,动物园,dòngwùyuán,zoo,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:216,Backdrop GiantPanda Sheep Ground
+dongwu-animal.webp,动物,dòngwù,animal,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:207,Backdrop Horse Sheep GiantPanda Ground
+daxiongmao-giant.webp,大熊猫,dàxióngmāo,giant panda,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:237,Backdrop GiantPanda Ground
+yuan-garden.webp,园,yuán,garden; (animal) enclosure,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:227,Backdrop Tree GiantPanda Ground Fence
+ma-horse.webp,马,mǎ,horse,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:245,Backdrop Horse Ground
+niu-cow.webp,牛,niú,cow; ox,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:252,Backdrop Cow Ground
+yang-sheep.webp,羊,yáng,sheep; goat,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:259,Backdrop Sheep Ground
+haoduo-lots.webp,好多,hǎoduō,lots of; a great many,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:280,Backdrop Sheep Ground
+yang-raise.webp,养,yǎng,to raise; to keep (animals),3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:266,Backdrop Place RinaArt Sheep Ground
+gongyuan-park.webp,公园,gōngyuán,park,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:293,Backdrop Tree Ground
+chuan-boat.webp,船,chuán,boat,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:306,Backdrop Boat
+bingjiling-ice.webp,冰激凌,bīngjīlíng,ice cream,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:314,Backdrop IceCream Sparkle
+daochu-everywhere.webp,到处,dàochù,everywhere,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:321,Backdrop Dot
+di-ground.webp,地,dì,ground; floor,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:329,Backdrop IceCream
+changcheng-great.webp,长城,Chángchéng,the Great Wall,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:337,Backdrop GreatWall
+shan-mountain.webp,山,shān,mountain; hill,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:343,Backdrop Mountain Ground
+pa-climb.webp,爬,pá,to climb,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:352,Backdrop Place RinaArt
+haipa-scared.webp,害怕,hàipà,to be scared,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:362,Backdrop Place RinaArt
+pa-afraid.webp,怕,pà,to be afraid of; to fear,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:373,Backdrop Place RinaArt Horse Ground
+paizhao-take.webp,拍照,pāizhào,to take a picture,3,hsk3-u18,core,image,src/components/scenes/hsk3-u18.tsx:384,Backdrop GreatWall Place RinaArt
 kuaizi-chopsticks.webp,筷子,kuàizi,chopsticks,3,hsk3-u19,core,svg,src/components/scenes/hsk3-u19.tsx:158,Backdrop Chopsticks Sparkle
 shaozi-spoon.webp,勺子,sháozi,spoon,3,hsk3-u19,core,svg,src/components/scenes/hsk3-u19.tsx:165,Backdrop Spoon
 wan-bowl.webp,碗,wǎn,bowl; a bowl of,3,hsk3-u19,core,svg,src/components/scenes/hsk3-u19.tsx:171,Backdrop Bowl
