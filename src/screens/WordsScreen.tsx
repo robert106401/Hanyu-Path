@@ -228,7 +228,6 @@ export function WordsScreen(props: {
             />
           ))}
         </View>
-        <Legend confirming={confirm.size > 0} locale={locale} />
         {blocks.length === 0 && (
           <Text style={styles.empty}>{t(locale, view.filter === WordFilter.Due && !searching ? 'noWordsDue' : 'noWordsMatch')}</Text>
         )}
@@ -511,31 +510,6 @@ function CardFoot(props: { text: string; tone: FootTone }) {
   );
 }
 
-/**
- * Legend explains the card looks in one line: learned, to confirm (only after a test), and
- * faded words not reached yet, which can be tapped to preview.
- */
-function Legend(props: { confirming: boolean; locale: Locale }) {
-  return (
-    <View style={styles.legend}>
-      <View style={styles.legendItem}>
-        <View style={[styles.swatch, { borderColor: UI.lineEdge, backgroundColor: UI.surface }]} />
-        <Text style={styles.legendText}>{pt(props.locale, 'legendLearned')}</Text>
-      </View>
-      {props.confirming && (
-        <View style={styles.legendItem}>
-          <View style={[styles.swatch, styles.swatchConfirm]} />
-          <Text style={styles.legendText}>{pt(props.locale, 'legendConfirm')}</Text>
-        </View>
-      )}
-      <View style={styles.legendItem}>
-        <View style={[styles.swatch, { borderColor: UI.line, backgroundColor: UI.locked }]} />
-        <Text style={styles.legendText}>{pt(props.locale, 'legendNotYet')}</Text>
-      </View>
-    </View>
-  );
-}
-
 /** DueTag is the card's footer strip saying when a word comes up for review next: now, or in N days. */
 function DueTag(props: { days: number; locale: Locale }) {
   const now = props.days === 0;
@@ -667,11 +641,6 @@ const styles = StyleSheet.create({
   },
   confirmText: { flex: 1, fontSize: 12.5, fontWeight: '600', color: UI.goldInk },
   confirmAction: { fontSize: 13, fontWeight: '800', color: UI.goldInk },
-  legend: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingHorizontal: 2 },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  swatch: { width: 12, height: 12, borderRadius: 3, borderWidth: 1.5 },
-  swatchConfirm: { borderColor: COLORS.gold, borderStyle: 'dashed', backgroundColor: UI.goldSoft },
-  legendText: { fontSize: 12, fontWeight: '600', color: UI.muted },
   pinyin: { fontSize: 11.5, fontWeight: '700', color: UI.primary },
   hanzi: { fontFamily: FONT.hanzi, fontSize: 24, lineHeight: 31, fontWeight: '700' },
   meaning: { fontSize: 11.5, fontWeight: '600', color: UI.muted },
