@@ -38,13 +38,19 @@ await click(L.exams); await sleep(700);
 await p.evaluate(() => [...document.querySelectorAll('[role=button]')].find((e) => /^(Start|Mulai)/.test(e.getAttribute('aria-label') ?? ''))?.click());
 await sleep(700);
 await click(L.begin);
-// Question 1 plays: wait for its play status, then its countdown; leave it blank till it turns red.
-await waitFor(/\b1\b[\s\S]*(1 of 2|1 dari 2)/); await shot('listen-playing');
-await waitFor(/(next question in|soal berikutnya) \d/); await sleep(1200); await shot('listen-countdown');
-await waitFor(/(next question in|soal berikutnya) [1-3] ?(s|dtk)/, 20000); await shot('listen-urgent');
-await waitFor(/(left blank|belum dijawab)/, 8000); await sleep(120); await shot('listen-turning'); await sleep(600); await shot('listen-left-blank');
-// Answer question 2 so its countdown shows the answered state with the skip button.
-await waitFor(/(next question in|soal berikutnya) \d/); await pick(); await sleep(400); await shot('listen-answered');
+// Question 1 plays: the header says which play is on, then the current segment drains as the
+// answer time runs out; leave it blank till it turns red and the recording moves on.
+await waitFor(/\b1\b[\s\S]*(Play 1 of 2|Putaran 1 dari 2)/); await shot('listen-playing');
+await waitFor(/(Next in|Berikutnya) \d/); await sleep(1200); await shot('listen-countdown');
+await waitFor(/(Next in|Berikutnya) [1-3] ?(s|dtk)/, 20000); await sleep(300); await shot('listen-urgent');
+await waitFor(/(Play 1 of 2|Putaran 1 dari 2)/, 20000); await sleep(300); await shot('listen-missed');
+// Answer question 2 so the Next question button shows.
+await waitFor(/(Next in|Berikutnya) \d/); await pick(); await sleep(400); await shot('listen-answered');
+// Skip to question 12, the second of a shared A–F board, and catch it turning in.
+for (let i = 0; i < 100 && !/\n12\n/.test(await text()); i++) {
+  await pick(); await click(locale === 'en' ? 'Next question' : 'Soal berikutnya'); await sleep(250);
+}
+await sleep(60); await shot('listen-board-turning'); await sleep(700); await shot('listen-board-turned');
 // Skip through the rest of the recording, answering each.
 for (let i = 0; i < 200 && !/(Recording ended|Rekaman selesai)/.test(await text()); i++) {
   await pick(); await click(locale === 'en' ? 'Next question' : 'Soal berikutnya'); await sleep(250);

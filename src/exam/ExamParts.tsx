@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { popIn, turnIn } from '../components/motion';
 import Svg, { Path } from 'react-native-svg';
 import { WordPicture } from '../components/pictures';
 import { PictureStyle } from '../appearance/pictureStyle';
@@ -53,6 +55,11 @@ type PartProps = {
   level: ExamLevel;
   /** In review, show only the questions the learner missed. */
   wrongOnly?: boolean;
+  /**
+   * The recording just moved on to a question with the same options as the last (a shared A–F
+   * board), so the question slides in and its number pops: otherwise only the number would change.
+   */
+  turn?: boolean;
 };
 
 /** CLOSING marks punctuation that must not begin a printed line. */
@@ -137,7 +144,9 @@ export function PartView(props: PartProps) {
               <View key={b} style={styles.boardBlock}>
                 <BoardOptions part={part} board={b} ruby={props.ruby} />
                 {mine.map((q) => (
-                  <QuestionRow key={`${q.board}-${q.item}`} q={q} {...props} />
+                  <Animated.View key={`${q.board}-${q.item}`} entering={props.turn ? turnIn : undefined}>
+                    <QuestionRow q={q} {...props} />
+                  </Animated.View>
                 ))}
               </View>
             );
@@ -219,9 +228,9 @@ function QuestionRow(props: PartProps & { q: Question }) {
           <Text style={styles.exampleNote}>{et(props.locale, 'exampleNote')}</Text>
         </View>
       ) : (
-        <View style={styles.qBadge}>
+        <Animated.View entering={props.turn ? popIn(120) : undefined} style={styles.qBadge}>
           <Text style={styles.qNo}>{q.no}</Text>
-        </View>
+        </Animated.View>
       )}
       {mark && (
         <View style={[styles.markBadge, { backgroundColor: mark === 'good' ? COLORS.jade : COLORS.bad }]}>

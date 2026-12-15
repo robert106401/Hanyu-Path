@@ -1,7 +1,6 @@
 import { useReducer, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, withTiming } from 'react-native-reanimated';
-import { fadeIn, turnIn } from '../components/motion';
 import { CountUp } from '../components/CountUp';
 import { Text } from '../components/Text';
 import { Button, ButtonTone } from '../components/ui';
@@ -28,13 +27,14 @@ import { wt } from './mistakes/strings';
  */
 type Stage =
   | { step: 'intro' }
-  | { step: 'section'; section: number; endsAt: number; page: number; cue: number | null; phase: Phase | null; blank: number | null }
+  | { step: 'section'; section: number; endsAt: number; page: number; cue: number | null; phase: Phase | null; turn: boolean }
   | { step: 'report' };
 
 /**
  * Phase is what the current listening cue is doing: playing its item (1 of 2), or
- * the silence left to answer, which ends at `endsAt`. `blank` on the stage is the
- * question the recording just moved past without an answer, so the next page says so.
+ * the silence left to answer, which ends at `endsAt`. `turn` on the stage says the
+ * recording moved to a question with the same options as the one before (a shared A–F
+ * board), where nothing on screen would change but the number, so the page must show the turn.
  */
 type Phase = { kind: 'play'; n: number; of: number } | { kind: 'gap'; ms: number; endsAt: number };
 
@@ -63,7 +63,7 @@ function examReducer(paper: ExamPaper, cues: readonly Cue[]) {
           page: 0,
           cue: paper.sections[section].kind === SectionKind.Listening ? 0 : null,
           phase: null,
-          blank: null,
+          turn: false,
         };
   return (state: State, action: Action): State => {
     const { stage } = state;
@@ -82,9 +82,10 @@ function examReducer(paper: ExamPaper, cues: readonly Cue[]) {
     if (stage.step !== 'section') return state;
     switch (action.type) {
       case 'cued': {
-        const left = stage.cue === null ? null : cues[stage.cue].focus;
-        const blank = left && left.no > 0 && state.responses[left.no] === undefined ? left.no : null;
-        return { ...state, stage: { ...stage, cue: action.index, phase: null, blank } };
+        const before = stage.cue === null ? null : cues[stage.cue].focus;
+        const next = cues[action.index].focus;
+        const turn = !!before && !!next && before.no > 0 && next.no > 0 && before.board !== undefined && before.part === next.part && before.board === next.board;
+        return { ...state, stage: { ...stage, cue: action.index, phase: null, turn } };
       }
       case 'phased': {
         const { phase } = action;
@@ -92,7 +93,7 @@ function examReducer(paper: ExamPaper, cues: readonly Cue[]) {
         return { ...state, now: action.now, stage: { ...stage, phase: next } };
       }
       case 'recordingEnded':
-        return { ...state, stage: { ...stage, cue: null, page: 0, phase: null, blank: null } };
+        return { ...state, stage: { ...stage, cue: null, page: 0, phase: null, turn: false } };
       case 'paged':
         return { ...state, stage: { ...stage, page: action.page } };
     }
@@ -214,6 +215,9 @@ export function ExamScreen(props: Props) {
   const heardAnswered = !!cue?.focus && cue.focus.no > 0 && state.responses[cue.focus.no] !== undefined;
   const listeningOver = section.kind === SectionKind.Listening && !cue;
   const answer = (no: number, response: Response) => dispatch({ type: 'answered', no, response });
+  // A listening question the recording has moved past; left unanswered, its segment shows it was missed.
+  const reached = !cue ? Infinity : cue.focus ? cue.focus.no : stage.cue === 0 ? 0 : Infinity;
+  const passed = (no: number) => section.kind === SectionKind.Listening && no < reached;
 
   return (
     <View style={styles.screen}>
@@ -228,12 +232,14 @@ export function ExamScreen(props: Props) {
           <Text style={styles.progress}>
             {answered} / {asked}
             {listeningOver ? ` · ${et(locale, 'recordingEnded')}` : ''}
+            {cue?.focus && cue.focus.no > 0 && <ListenStatus phase={stage.phase} now={state.now} answered={heardAnswered} locale={locale} />}
           </Text>
         </View>
         <Text style={[styles.timer, left < 60_000 && { color: COLORS.bad }]}>{clockText(left)}</Text>
       </View>
       <QuestionStrip
-        pages={numbered.map((q) => ({ no: q.no, done: state.responses[q.no] !== undefined }))}
+        pages={numbered.map((q) => ({ no: q.no, done: state.responses[q.no] !== undefined, missed: state.responses[q.no] === undefined && passed(q.no) }))}
+        countdown={cue?.focus && cue.focus.no > 0 && stage.phase?.kind === 'gap' ? { share: Math.max(0, stage.phase.endsAt - state.now) / stage.phase.ms, urgent: !heardAnswered && stage.phase.endsAt - state.now <= URGENT_MS } : null}
         current={numbered.findIndex((q) => q.no === (cue ? cue.focus?.no : page.no))}
         onJump={cue ? undefined : (i) => dispatch({ type: 'paged', page: pages.indexOf(numbered[i]) })}
       />
@@ -241,9 +247,7 @@ export function ExamScreen(props: Props) {
       <ScrollView key={`${stage.section}-${stage.page}-${stage.cue === null}`} contentContainerStyle={[styles.body, cue && styles.bodyCentred]}>
         {cue ? (
           cue.focus ? (
-            <Animated.View key={stage.cue} entering={turnIn} style={styles.turn}>
-              {stage.blank !== null && <Text style={styles.blank}>{et(locale, 'leftBlank', { no: stage.blank })}</Text>}
-              <PartView
+            <PartView
               part={section.parts[cue.focus.part]}
               index={cue.focus.part}
               section={stage.section}
@@ -255,8 +259,8 @@ export function ExamScreen(props: Props) {
               locale={locale}
               ruby={paper.level <= 2}
               level={paper.level}
-              />
-            </Animated.View>
+              turn={stage.turn}
+            />
           ) : (
             <View style={styles.waiting}>
               <Text style={styles.waitingTitle}>听力 · {SECTION_NAMES[SectionKind.Listening].gloss[locale]}</Text>
@@ -280,16 +284,7 @@ export function ExamScreen(props: Props) {
         )}
       </ScrollView>
 
-      {cue && (
-        <ListenBar
-          phase={cue.focus ? stage.phase : null}
-          example={cue.focus?.no === 0}
-          now={state.now}
-          answered={heardAnswered}
-          locale={locale}
-          onSkip={() => recording.current?.skip()}
-        />
-      )}
+      {cue && <SkipBar shown={heardAnswered} label={et(locale, 'nextQuestion')} onPress={() => recording.current?.skip()} />}
       {!cue && (
         <View style={styles.footerRow}>
           {stage.page > 0 && (
@@ -321,10 +316,17 @@ export function ExamScreen(props: Props) {
 }
 
 /**
- * QuestionStrip is a segmented bar of the section's questions: answered ones fill in,
- * the current one is darker, and tapping a segment jumps to that question.
+ * QuestionStrip is a segmented bar of the section's questions: answered ones fill in, listening
+ * ones the recording passed unanswered turn red, the current one is darker, and tapping a segment
+ * jumps to that question. While the recording waits for an answer, the current segment drains
+ * as the answer time runs out: the only countdown, so it never crowds the page or the footer.
  */
-function QuestionStrip(props: { pages: readonly { no: number; done: boolean }[]; current: number; onJump?: (index: number) => void }) {
+function QuestionStrip(props: {
+  pages: readonly { no: number; done: boolean; missed: boolean }[];
+  current: number;
+  countdown?: { share: number; urgent: boolean } | null;
+  onJump?: (index: number) => void;
+}) {
   return (
     <View style={styles.strip}>
       {props.pages.map((p, i) => (
@@ -335,11 +337,19 @@ function QuestionStrip(props: { pages: readonly { no: number; done: boolean }[];
           disabled={!props.onJump}
           onPress={() => props.onJump?.(i)}
           hitSlop={{ top: 10, bottom: 10 }}
-          style={[styles.segment, p.done && styles.segmentDone, i === props.current && styles.segmentOn]}
-        />
+          style={[styles.segment, p.done && styles.segmentDone, p.missed && styles.segmentMissed, i === props.current && !props.countdown && styles.segmentOn]}
+        >
+          {i === props.current && props.countdown && <Drain share={props.countdown.share} urgent={props.countdown.urgent} />}
+        </Pressable>
       ))}
     </View>
   );
+}
+
+/** Drain is the current segment's fill, shrinking a step each second as the answer time runs out. */
+function Drain(props: { share: number; urgent: boolean }) {
+  const width = useAnimatedStyle(() => ({ width: withTiming(`${props.share * 100}%`, { duration: 1000, easing: Easing.linear }) }));
+  return <Animated.View style={[styles.drain, props.urgent && styles.drainUrgent, width]} />;
 }
 
 /** exampleRange names the questions an example opens, such as "36–40": those of its part and board. */
@@ -496,42 +506,37 @@ function LostMost(props: { sections: readonly { kind: SectionKind; points: numbe
 }
 
 /**
- * ListenBar is the footer while the recording plays. It says which play of the item is on
- * (1 of 2), then counts down the silence left to answer with a draining bar, turning red
- * in the last seconds if nothing is picked, so the move to the next question never comes
- * as a surprise. Once the question is answered it offers to skip the rest of the silence.
+ * ListenStatus adds to the header line what the recording is doing: which play is on
+ * (1 of 2), then the seconds left to answer, red in the last ones if nothing is picked.
  */
-function ListenBar(props: { phase: Phase | null; example: boolean; now: number; answered: boolean; locale: Locale; onSkip: () => void }) {
-  const { locale } = props;
-  // An example is heard but not answered: no countdown for it.
-  const phase = props.example && props.phase?.kind === 'gap' ? null : props.phase;
-  const left = phase?.kind === 'gap' ? Math.max(0, phase.endsAt - props.now) : 0;
-  const share = phase?.kind === 'gap' && phase.ms > 0 ? left / phase.ms : 1;
-  const urgent = phase?.kind === 'gap' && !props.answered && left <= URGENT_MS;
-  const drain = useAnimatedStyle(() => ({ width: withTiming(`${share * 100}%`, { duration: 1000, easing: Easing.linear }) }));
-  const seconds = Math.ceil(left / 1000);
-  const status = !phase
-    ? ''
-    : phase.kind === 'play'
-      ? phase.of > 1
-        ? et(locale, 'playingOf', { n: phase.n, of: phase.of })
-        : et(locale, 'playing')
-      : et(locale, props.answered ? 'answeredNext' : 'answerNow', { s: seconds });
+function ListenStatus(props: { phase: Phase | null; now: number; answered: boolean; locale: Locale }) {
+  const { phase, locale } = props;
+  if (!phase) return null;
+  if (phase.kind === 'play') return <Text>{' · '}{phase.of > 1 ? et(locale, 'playingOf', { n: phase.n, of: phase.of }) : et(locale, 'playing')}</Text>;
+  const left = Math.max(0, phase.endsAt - props.now);
+  const urgent = !props.answered && left <= URGENT_MS;
   return (
-    <View style={styles.listenBar}>
-      <View style={[styles.listenStatus, urgent && styles.listenUrgent, !status && styles.hidden]} accessibilityLiveRegion="polite">
-        <Text style={[styles.listenText, urgent && styles.listenTextUrgent]}>{status}</Text>
-        {phase?.kind === 'gap' && (
-          <View style={styles.drainTrack}>
-            <Animated.View style={[styles.drain, urgent && styles.drainUrgent, drain]} />
-          </View>
-        )}
-      </View>
-      {props.answered && (
-        <Animated.View entering={fadeIn()} style={styles.skip}>
-          <Button label={et(locale, 'nextQuestion')} tone={ButtonTone.Quiet} onPress={props.onSkip} />
-        </Animated.View>
-      )}
+    <Text style={urgent && styles.urgentText}>
+      {' · '}
+      {et(locale, 'nextIn', { s: Math.ceil(left / 1000) })}
+    </Text>
+  );
+}
+
+/**
+ * SkipBar holds the footer's place for the whole recording, so the question
+ * never shifts; the "next question" button fades in there once it is answered.
+ */
+function SkipBar(props: { shown: boolean; label: string; onPress: () => void }) {
+  const fade = useAnimatedStyle(() => ({
+    opacity: withTiming(props.shown ? 1 : 0, { duration: 180 }),
+    transform: [{ translateY: withTiming(props.shown ? 0 : 8, { duration: 180 }) }],
+  }));
+  return (
+    <View style={styles.footerRow}>
+      <Animated.View style={[styles.flex, fade]} pointerEvents={props.shown ? 'auto' : 'none'} aria-hidden={!props.shown}>
+        <Button label={props.label} onPress={props.onPress} />
+      </Animated.View>
     </View>
   );
 }
@@ -558,18 +563,10 @@ const styles = StyleSheet.create({
   segmentOn: { backgroundColor: UI.ink },
   wide: { flex: 2 },
   bodyCentred: { flexGrow: 1, justifyContent: 'center' },
-  turn: { gap: 12 },
-  blank: { alignSelf: 'flex-start', fontSize: 14, fontWeight: '700', color: COLORS.badEdge, backgroundColor: UI.badSoft, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, overflow: 'hidden' },
-  listenBar: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderTopWidth: 1, borderColor: UI.line, backgroundColor: UI.bg },
-  listenStatus: { flex: 1, gap: 6, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: UI.surface, borderWidth: 2, borderColor: UI.line, minHeight: 52, justifyContent: 'center' },
-  listenUrgent: { borderColor: COLORS.bad, backgroundColor: UI.badSoft },
-  listenText: { fontSize: 14, fontWeight: '700', color: UI.ink },
-  listenTextUrgent: { color: COLORS.badEdge },
-  drainTrack: { height: 4, borderRadius: 2, backgroundColor: UI.line, overflow: 'hidden' },
-  drain: { height: 4, borderRadius: 2, backgroundColor: COLORS.sky },
+  segmentMissed: { backgroundColor: COLORS.bad, opacity: 0.55 },
+  drain: { height: '100%', borderRadius: 3, backgroundColor: UI.ink },
   drainUrgent: { backgroundColor: COLORS.bad },
-  skip: { width: 150 },
-  hidden: { opacity: 0 },
+  urgentText: { color: COLORS.bad, fontWeight: '800' },
   footer: { padding: 16, gap: 10, maxWidth: 640, width: '100%', alignSelf: 'center' },
   footerRow: { flexDirection: 'row', gap: 10, padding: 12, borderTopWidth: 1, borderColor: UI.line, backgroundColor: UI.bg },
   flex: { flex: 1 },
