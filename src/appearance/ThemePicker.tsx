@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
+import { hasIllustrations, WordPicture } from '../components/pictures';
 import { Section } from '../components/Section';
 import { Text } from '../components/Text';
 import type { Locale } from '../content/types';
+import type { WordId } from '../content/words';
 import { COLORS, ThemeStyle, UI } from '../theme';
+import { PictureStyle, setPictureStyle, usePictureStyle } from './pictureStyle';
 import { setTheme, standardColour, THEMES_SUPPORTED, useThemeId } from './store';
 import { APPEARANCE_STRINGS, ThemeId, THEMES, type Theme } from './themes';
 
@@ -14,17 +17,29 @@ const COLOUR_THEMES: readonly ThemeId[] = [ThemeId.Standard, ThemeId.Malam];
 /**
  * ThemePicker is the Appearance card on the Me tab. It offers one main choice, the
  * style (Standard or Kids), which also decides the home screen (course outline or
- * trail map); Standard then offers its colours. It hides itself where themes are not
- * supported yet.
+ * trail map); Standard then offers its colours, and the word pictures offer their
+ * two sets. Native builds cannot switch themes yet, so there the card shows only the
+ * picture sets, and nothing at all until there is an illustration to choose.
  */
 export function ThemePicker(props: { locale: Locale }) {
+  if (!THEMES_SUPPORTED && !hasIllustrations()) return null;
+  return (
+    <Section title={APPEARANCE_STRINGS.title[props.locale]}>
+      <StylePicker locale={props.locale} />
+      <PicturePicker locale={props.locale} />
+    </Section>
+  );
+}
+
+/** StylePicker offers Standard or Kids, then Standard's colours; it hides where themes are not supported. */
+function StylePicker(props: { locale: Locale }) {
   const active = useThemeId();
   if (!THEMES_SUPPORTED) return null;
   const s = (key: keyof typeof APPEARANCE_STRINGS) => APPEARANCE_STRINGS[key][props.locale];
   const kids = THEMES[active].style !== ThemeStyle.Refined;
   const standardLook = kids ? standardColour() : active;
   return (
-    <Section title={s('title')}>
+    <>
       <Group label={s('style')}>
         <View style={styles.row}>
           <Option selected={!kids} label={THEMES.standard.name[props.locale]} hint={s('standardHint')} onPress={() => setTheme(standardLook)}>
@@ -36,7 +51,34 @@ export function ThemePicker(props: { locale: Locale }) {
         </View>
       </Group>
       <ColourPicker active={active} locale={props.locale} />
-    </Section>
+    </>
+  );
+}
+
+/** PREVIEW_WORD is the word both picture-set options show, so the two sets compare side by side. */
+const PREVIEW_WORD: WordId = '你好';
+
+/** PICTURE_SETS lists the two picture sets with their name and hint keys. */
+const PICTURE_SETS = [
+  { style: PictureStyle.Drawings, label: 'drawings', hint: 'drawingsHint' },
+  { style: PictureStyle.Illustrations, label: 'illustrations', hint: 'illustrationsHint' },
+] as const;
+
+/** PicturePicker chooses the set of word pictures; it shows once at least one illustration exists. */
+function PicturePicker(props: { locale: Locale }) {
+  const chosen = usePictureStyle();
+  if (!hasIllustrations()) return null;
+  const s = (key: keyof typeof APPEARANCE_STRINGS) => APPEARANCE_STRINGS[key][props.locale];
+  return (
+    <Group label={s('pictures')}>
+      <View style={styles.row}>
+        {PICTURE_SETS.map((set) => (
+          <Option key={set.style} selected={chosen === set.style} label={s(set.label)} hint={s(set.hint)} onPress={() => setPictureStyle(set.style)}>
+            <WordPicture word={PREVIEW_WORD} width={96} style={set.style} />
+          </Option>
+        ))}
+      </View>
+    </Group>
   );
 }
 

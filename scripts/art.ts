@@ -16,7 +16,7 @@ const LIST_FILE = 'docs/art-list.csv';
 const SCENE_DIR = 'src/components/scenes';
 
 /** ART_SPEC is the one image format every word picture uses; docs/art-guide.md explains why. */
-export const ART_SPEC = { width: 640, height: 480, maxBytes: 50 * 1024, ext: 'webp' } as const;
+export const ART_SPEC = { width: 480, height: 360, maxBytes: 24 * 1024, ext: 'webp' } as const;
 
 /** Priority says whether the app needs a picture for a word (HSK 1–4 and the life/work/study lines) or merely may show one (HSK 5–6). */
 const Priority = { Core: 'core', Optional: 'optional' } as const;
@@ -163,7 +163,7 @@ function buildArt() {
     "import type { ImageSourcePropType } from 'react-native';",
     "import type { WordId } from '../content/words';",
     '',
-    '/** WORD_IMAGES maps each word that has a drawn image to its file; WordPicture prefers it over the SVG scene. */',
+    '/** WORD_IMAGES maps each word that has a drawn image to its file; WordPicture shows it when the learner picks illustrations. */',
     'export const WORD_IMAGES: Partial<Record<WordId, ImageSourcePropType>> = {',
     ...imaged.map(([id, slug]) => `  '${id}': require('../../${IMAGE_DIR}/${slug}.${ART_SPEC.ext}'),`),
     '};',

@@ -2,6 +2,7 @@ import Svg, { Rect, Text as SvgText } from 'react-native-svg';
 import { useState, type ReactNode } from 'react';
 import { Image } from 'react-native';
 import { WORD_IMAGES } from '../art/wordImages';
+import { PictureStyle, usePictureStyle } from '../appearance/pictureStyle';
 import { getWord, type WordId } from '../content/words';
 import { COLORS, FONT } from '../theme';
 import { HSK1_CORE_SCENES } from './scenes/hsk1-core';
@@ -219,14 +220,18 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
 export const hasPicture = (word: WordId): boolean => word in WORD_IMAGES || word in SCENES;
 
 /**
- * WordPicture shows the illustration for a word, so every new word is learned with an image.
- * A drawn image from assets/art/words/ wins (docs/art-guide.md); without one, or if it fails
- * to load (the single-file offline build has no image files), the SVG scene shows instead.
+ * WordPicture shows the picture for a word, so every new word is learned with an image.
+ * Learners pick the set in Appearance: the SVG drawings (default) or the painted
+ * illustrations from assets/art/words/ (docs/art-guide.md). A word with no illustration
+ * yet, or whose file fails to load (the single-file offline build has none), shows its
+ * drawing; a word with only an illustration shows it in either set. `style` overrides the learner's choice, for previews of each set.
  */
-export function WordPicture(props: { word: WordId; width?: number }) {
+export function WordPicture(props: { word: WordId; width?: number; style?: PictureStyle }) {
   const width = props.width ?? 200;
+  const chosen = usePictureStyle();
   const [failed, setFailed] = useState<WordId>();
-  const image = failed === props.word ? undefined : WORD_IMAGES[props.word];
+  const illustrations = (props.style ?? chosen) === PictureStyle.Illustrations;
+  const image = failed !== props.word && (illustrations || !(props.word in SCENES)) ? WORD_IMAGES[props.word] : undefined;
   if (image)
     return (
       <Image
@@ -241,6 +246,9 @@ export function WordPicture(props: { word: WordId; width?: number }) {
     </Svg>
   );
 }
+
+/** hasIllustrations reports whether any word has an illustration yet, so the picture-set choice only shows once there is one. */
+export const hasIllustrations = (): boolean => Object.keys(WORD_IMAGES).length > 0;
 
 /** HanziCard stands in for a word whose unit is not merged yet: the hanzi on a soft card. */
 function HanziCard(props: { word: WordId }) {
