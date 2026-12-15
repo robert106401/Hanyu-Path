@@ -4,6 +4,7 @@ import Animated, { LinearTransition, ZoomIn } from 'react-native-reanimated';
 import { Avatar } from '../components/characters';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
+import { PinyinMode, useReading } from '../components/readingMode';
 import { Button, Press3D, SpeechBubble } from '../components/ui';
 import { inOrder, isWordToken, shuffledAvoiding } from '../content/sentence';
 import { Character, type Locale, type Sentence } from '../content/types';
@@ -173,9 +174,11 @@ function Draggable(props: { children: ReactNode; disabled: boolean; onMove: () =
 
 /** TranslatePrompt is the default prompt: Rina asks for the sentence in the learner's language. */
 function TranslatePrompt(props: { text: string }) {
+  const compact = useCompact();
+  if (useReading().test) return <Text style={[styles.prompt, styles.testPrompt]}>{props.text}</Text>;
   return (
     <View style={styles.speaker}>
-      <Avatar who={Character.Rina} size={useCompact() ? 72 : 92} />
+      <Avatar who={Character.Rina} size={compact ? 72 : 92} />
       <SpeechBubble>
         <Text style={styles.prompt}>{props.text}</Text>
       </SpeechBubble>
@@ -198,6 +201,7 @@ function Tile(props: { word: WordId; onPress: () => void; disabled: boolean; ton
   const w = getWord(props.word);
   const tone = props.tone ?? TileTone.Normal;
   const colors = TILE_COLORS[tone];
+  const pinyin = useReading().pinyin !== PinyinMode.Off;
   return (
     <Press3D
       label={`${w.pinyin}\n${w.hanzi}`}
@@ -208,7 +212,7 @@ function Tile(props: { word: WordId; onPress: () => void; disabled: boolean; ton
       radius={14}
     >
       <View style={styles.tile}>
-        <Text style={[styles.tilePinyin, tone !== TileTone.Normal && { color: colors.ink }]}>{w.pinyin}</Text>
+        {pinyin && <Text style={[styles.tilePinyin, tone !== TileTone.Normal && { color: colors.ink }]}>{w.pinyin}</Text>}
         <Text style={[styles.tileText, { color: colors.ink }]}>{w.hanzi}</Text>
       </View>
     </Press3D>
@@ -218,6 +222,7 @@ function Tile(props: { word: WordId; onPress: () => void; disabled: boolean; ton
 const styles = StyleSheet.create({
   speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: 4, marginBottom: 16 },
   prompt: { fontSize: 19, fontWeight: '700' },
+  testPrompt: { marginBottom: 16 },
   answerArea: { minHeight: 140, marginBottom: 24 },
   answerShort: { minHeight: 64, marginBottom: 10 },
   rule: { position: 'absolute', left: 0, right: 0, top: 0, height: 2, backgroundColor: UI.line },

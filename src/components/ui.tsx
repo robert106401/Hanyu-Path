@@ -276,8 +276,15 @@ export function RubyLine(props: {
 /** HanziLine shows hanzi with pinyin above, word by word when given the sentence; tap levels hide the pinyin until tapped. */
 export function HanziLine(props: { hanzi: string; pinyin: string; size?: number; sentence?: Sentence; focus?: WordId }) {
   const size = props.size ?? 26;
-  const hidden = useReading().pinyin === PinyinMode.Tap;
+  const { pinyin } = useReading();
+  const hidden = pinyin === PinyinMode.Tap;
   const [revealed, setRevealed] = useState(false);
+  if (pinyin === PinyinMode.Off)
+    return (
+      <Text style={[styles.hanzi, { fontSize: size, lineHeight: size * 1.35 }]}>
+        {props.sentence ? <SceneHanzi sentence={props.sentence} /> : props.hanzi}
+      </Text>
+    );
   if (props.sentence && (!hidden || revealed || props.focus))
     return (
       <Pressable disabled={!hidden} onPress={() => setRevealed(!revealed)} accessibilityLabel={props.pinyin}>

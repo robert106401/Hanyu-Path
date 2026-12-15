@@ -78,7 +78,7 @@ export function ComposeExercise(props: Graded & { word: WordId; model: Sentence;
     >
       <View style={styles.stack}>
         <View style={styles.wordTag}>
-          {pinyin !== PinyinMode.Tap && <Text style={styles.wordPinyin}>{w.pinyin}</Text>}
+          {(pinyin === PinyinMode.Always || pinyin === PinyinMode.NewOnly) && <Text style={styles.wordPinyin}>{w.pinyin}</Text>}
           <Text style={styles.word}>{w.hanzi}</Text>
           <Text style={styles.wordGloss}>{w.gloss[props.locale]}</Text>
         </View>

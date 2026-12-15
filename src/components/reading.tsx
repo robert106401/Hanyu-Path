@@ -10,7 +10,7 @@ import { Text } from './Text';
 import { PinyinMode, useReading } from './readingMode';
 import { SpeakButton } from './ui';
 
-export { PinyinMode, pinyinModeFor, ReadingProvider, useReading, type ReadingSettings } from './readingMode';
+export { PinyinMode, pinyinModeFor, ReadingProvider, testReadingFor, useReading, type ReadingSettings } from './readingMode';
 
 /** SPEAKER_NAME is how a dialogue labels each recurring character. */
 export const SPEAKER_NAME: Record<Character, string> = {
@@ -223,7 +223,10 @@ export function PassageText(props: {
 }) {
   const [selected, setSelected] = useState<WordId | null>(null);
   const size = props.size ?? 18;
+  // In a test reading is the skill checked, so words don't open a card with their meaning and sound.
+  const tappable = !useReading().test;
   const pick = (w: WordId) => {
+    if (!tappable) return;
     setSelected(w);
     speakChinese(getWord(w).hanzi);
   };
@@ -249,7 +252,7 @@ export function PassageText(props: {
         </View>
       </ScrollView>
       {selected && <WordCard word={selected} locale={props.locale} />}
-      {!selected && (props.maxHeight ?? Infinity) >= 160 && (
+      {tappable && !selected && (props.maxHeight ?? Infinity) >= 160 && (
         <Text style={styles.hint}>{t(props.locale, 'tapAnyWord')}</Text>
       )}
     </View>

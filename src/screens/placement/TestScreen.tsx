@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeInRight, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { speakChinese } from '../../audio';
-import { pinyinModeFor, ReadingProvider } from '../../components/readingMode';
+import { ReadingProvider, testReadingFor } from '../../components/readingMode';
 import { Text } from '../../components/Text';
 import { Button } from '../../components/ui';
 import { answerOf } from '../../content/lookup';
@@ -33,8 +33,11 @@ type Props = {
   onRetry: () => void;
 };
 
-/** PLACEMENT_EXPECTED is a rough length of a placement test, for its progress bar: it adapts, so the bar only estimates. */
-const PLACEMENT_EXPECTED = 25;
+/**
+ * PLACEMENT_EXPECTED is a rough length of a placement test, for its progress bar and its "about 20"
+ * promise: it adapts, so both only estimate, and the count drops "of about" once a test runs past it.
+ */
+const PLACEMENT_EXPECTED = 20;
 
 /**
  * TestScreen runs a placement or jump test over exercises taken from the course. It asks each
@@ -55,10 +58,13 @@ export function TestScreen(props: Props) {
   const stage = STAGES[question.stage];
   const progress =
     run.mode.kind === 'jump' ? run.position / run.questions.length : Math.min(0.95, run.answers.length / PLACEMENT_EXPECTED);
-  const label =
-    run.mode.kind === 'placement'
-      ? `${pt(locale, 'findingLevel')} · HSK ${stage.level} · ${pt(locale, 'stage', { n: stage.number })}`
-      : `${pt(locale, 'jumpTest')} · ${run.position + 1}/${run.questions.length}`;
+  const placement = run.mode.kind === 'placement';
+  const asked = run.answers.length + 1;
+  const count =
+    asked <= PLACEMENT_EXPECTED ? pt(locale, 'questionOfAbout', { n: asked, total: PLACEMENT_EXPECTED }) : pt(locale, 'questionN', { n: asked });
+  const label = placement
+    ? `${count} · ${pt(locale, 'checkingLevel', { n: stage.level })}`
+    : `${pt(locale, 'jumpTest')} · ${run.position + 1}/${run.questions.length}`;
 
   const grade = (correct: boolean, skipped: boolean) => {
     playSound(correct ? SoundEffect.Correct : SoundEffect.Wrong);
@@ -92,10 +98,13 @@ export function TestScreen(props: Props) {
         <View style={[styles.label, run.mode.kind === 'jump' && { backgroundColor: UI.primarySoft }]}>
           <Text style={[styles.labelText, run.mode.kind === 'jump' && { color: UI.primaryEdge }]}>{label}</Text>
         </View>
+        {placement && run.answers.length === 0 && (
+          <Text style={styles.promise}>{pt(locale, 'testPromise', { total: PLACEMENT_EXPECTED })}</Text>
+        )}
       </View>
       <View style={styles.body}>
         <Animated.View key={run.position} entering={FadeInRight.duration(240)} style={styles.body}>
-          <ReadingProvider value={{ level: stage.level, pinyin: pinyinModeFor(stage.level) }}>
+          <ReadingProvider value={testReadingFor(stage.level)}>
             <ExerciseView
               exercise={question.exercise}
               locale={locale}
@@ -138,7 +147,8 @@ const styles = StyleSheet.create({
   dontKnow: { paddingHorizontal: 10, paddingVertical: 8, borderRadius: 10, borderWidth: 1, borderColor: UI.lineEdge, backgroundColor: UI.surface },
   dontKnowText: { fontSize: 13, fontWeight: '700', color: UI.muted },
   hidden: { opacity: 0 },
-  labelRow: { flexDirection: 'row', paddingHorizontal: 20, paddingTop: 6 },
+  labelRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 6, paddingHorizontal: 20, paddingTop: 6 },
+  promise: { width: '100%', fontSize: 13, color: UI.muted, lineHeight: 18 },
   label: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, backgroundColor: UI.skySoft },
   labelText: { fontSize: 12, fontWeight: '700', color: COLORS.skyEdge },
   body: { flex: 1 },
