@@ -1269,505 +1269,505 @@ cansai-take.webp,参赛,cānsài,to take part in a competition,4,hsk4-u9,core,im
 huojiang-win.webp,获奖,huòjiǎng,to win a prize,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:464,Backdrop Place RinaArt Sparkle
 jiang-prize.webp,奖,jiǎng,prize; award,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:478,Backdrop Trophy Sparkle
 jiangjin-prize.webp,奖金,jiǎngjīn,prize money; bonus,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:486,Backdrop Trophy
-chuzu-rent.webp,出租,chūzū,to rent out,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:243,Backdrop House Sign
-zu-rent.webp,租,zū,to rent,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:232,Backdrop Place RinaArt House Hand Coin
-fangzu-rent.webp,房租,fángzū,rent,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:218,Backdrop House Coin
-fangdong-landlord.webp,房东,fángdōng,landlord,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:210,Backdrop House OldMan Key
-tingchechang-car.webp,停车场,tíngchēchǎng,car park,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:428,Backdrop
-yaoshi-if.webp,要是,yàoshi,if (spoken),4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:534,Backdrop House
-keting-living.webp,客厅,kètīng,living room,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:281,Room Window Sofa Tv
-chufang-kitchen.webp,厨房,chúfáng,kitchen,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:270,Room
-cesuo-toilet.webp,厕所,cèsuǒ,toilet,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:450,Room
-chuanghu-window.webp,窗户,chuānghu,window,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:297,Backdrop Window
-chuang-window.webp,窗,chuāng,window (short form),4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:290,Room Window
-yuanzi-yard.webp,院子,yuànzi,yard; courtyard,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:307,Backdrop House
-gou-enough.webp,够,gòu,enough,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:481,Backdrop
-bu-gou-not.webp,不够,bú gòu,not enough,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:441,Backdrop
-kong-empty.webp,空,kōng,empty,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:490,Room Window
-kong-free.webp,空,kòng,free time; empty space,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:498,Backdrop
-jiaju-furniture.webp,家具,jiājù,furniture,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:260,Room
-tai-measure.webp,台,tái,(measure word for machines),4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:419,Backdrop Tv
-yaoshi-key.webp,钥匙,yàoshi,key,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:251,Backdrop Key Sparkle
-zhuang-pack.webp,装,zhuāng,to pack; to fit; to install,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:409,Backdrop Box
-la-pull.webp,拉,lā,to pull,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:510,Backdrop Place LiArt Arrow
-tui-push.webp,推,tuī,to push,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:523,Backdrop Door Place RinaArt Hand Arrow
-di-bottom.webp,底,dǐ,bottom,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:461,Backdrop Key
-dixia-underneath.webp,底下,dǐxia,underneath,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:470,Room
-luan-messy.webp,乱,luàn,messy,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:361,Room Crumple Box
-shoushi-tidy.webp,收拾,shōushi,to tidy up,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:382,Room Place RinaArt Sparkle
-zhengli-sort.webp,整理,zhěnglǐ,to sort out; to tidy,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:397,Backdrop
-ca-wipe.webp,擦,cā,to wipe,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:352,Backdrop Window Sparkle
-reng-throw.webp,扔,rēng,to throw away,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:340,Backdrop Place RinaArt Bin Crumple
-laji-rubbish.webp,垃圾,lājī,rubbish,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:320,Backdrop Crumple
-jiaotong-traffic.webp,交通,jiāotōng,traffic; transport,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:172,Backdrop Building Road Car Bus Light
-duche-traffic.webp,堵车,dǔchē,traffic jam,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:183,Backdrop Road Car
-chuxing-go.webp,出行,chūxíng,to go out; to travel,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:427,Backdrop Place RinaArt Train
-gonggong-public.webp,公共,gōnggòng,public,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:453,Backdrop Bus
-chengzuo-ride.webp,乘坐,chéngzuò,to ride; to take (transport),4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:269,Backdrop Place LiArt
-cheng-ride.webp,乘,chéng,to ride (short form),4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:259,Backdrop Bus Place RinaArt
-buru-not.webp,不如,bùrú,not as good as,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:438,Backdrop Car Train Sparkle
-juli-distance.webp,距离,jùlí,distance,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:341,Backdrop MapPin
-gongli-kilometre.webp,公里,gōnglǐ,kilometre,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:230,Backdrop MapPin
-dayue-about.webp,大约,dàyuē,about; approximately,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:350,Backdrop
-zuoyou-about.webp,左右,zuǒyòu,about; or so,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:359,Backdrop
-daolu-road.webp,道路,dàolù,road,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:199,Backdrop
-gonglu-highway.webp,公路,gōnglù,highway,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:208,Backdrop Car
-gaosu-high.webp,高速,gāosù,high-speed; expressway,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:217,Backdrop Road Car
-daba-coach.webp,大巴,dàbā,coach; big bus,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:244,Backdrop Road Bus
-dongche-bullet.webp,动车,dòngchē,bullet train (D-train),4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:251,Backdrop Train
-jiayouzhan-petrol.webp,加油站,jiāyóuzhàn,petrol station,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:463,Backdrop Pump Car
-diandongche-electric.webp,电动车,diàndòngchē,electric scooter,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:281,Backdrop Scooter
-tingche-park.webp,停车,tíngchē,to park,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:288,Backdrop Car
-chewei-parking.webp,车位,chēwèi,parking space,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:300,Backdrop Car MapPin
-ting-stop.webp,停,tíng,to stop; to park,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:474,Backdrop
-qiao-bridge.webp,桥,qiáo,bridge,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:331,Backdrop
-shizilukou-crossroads.webp,十字路口,shízìlùkǒu,crossroads,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:310,Backdrop Light Car
-qianfang-ahead.webp,前方,qiánfāng,ahead,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:376,Backdrop MapPin
-zhuan-turn.webp,转,zhuǎn,to turn,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:485,Backdrop TurnArrow
-duimian-opposite.webp,对面,duìmiàn,opposite,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:391,Backdrop Road Building Place RinaArt
-jiedao-street.webp,街道,jiēdào,street; neighbourhood,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:320,Backdrop Building
-luguo-pass.webp,路过,lùguò,to pass by,4,hsk4-u11,core,svg,src/components/scenes/hsk4-u11.tsx:408,Backdrop Building Label Place LiArt
-shujia-summer.webp,暑假,shǔjià,summer holiday,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:161,Backdrop Beach Sun Suitcase
-lvxing-travel.webp,旅行,lǚxíng,to travel,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:180,Backdrop Place RinaArt Suitcase
-dujia-go.webp,度假,dùjià,to go on holiday,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:169,Backdrop Beach Sun Place LiArt
-youwan-go.webp,游玩,yóuwán,to go sightseeing,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:472,Backdrop Place RinaArt LiArt Pagoda Sparkle
-mudidi-destination.webp,目的地,mùdìdì,destination,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:254,Backdrop MapPin Sparkle
-shoudu-capital.webp,首都,shǒudū,capital city,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:448,Backdrop Sparkle
-beibu-northern.webp,北部,běibù,northern part,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:376,Backdrop Region
-nanbu-southern.webp,南部,nánbù,southern part,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:385,Backdrop Region
-dongbu-eastern.webp,东部,dōngbù,eastern part,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:394,Backdrop Region
-xibu-western.webp,西部,xībù,western part,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:403,Backdrop Region
-ding-decide.webp,定,dìng,to decide; to fix,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:434,Backdrop MapPin
-yushi-so.webp,于是,yúshì,so; thereupon,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:460,Backdrop Sun Place LiArt
-lvguan-hotel.webp,旅馆,lǚguǎn,hotel; inn,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:191,Backdrop Hotel
-ding-book.webp,订,dìng,to book,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:211,Backdrop
-tiqian-advance.webp,提前,tíqián,in advance,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:285,Backdrop CalendarPage
-ruzhu-check.webp,入住,rùzhù,to check in,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:198,Backdrop Place RinaArt Suitcase
-riqi-date.webp,日期,rìqī,date,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:442,Backdrop CalendarPage
-tianxie-fill.webp,填写,tiánxiě,to fill in,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:318,Backdrop Sheet Pen
-jingdian-tourist.webp,景点,jǐngdiǎn,tourist spot,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:234,Backdrop Pagoda MapPin Sparkle
-jingqu-scenic.webp,景区,jǐngqū,scenic area,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:243,Backdrop Pagoda
-daoyou-tour.webp,导游,dǎoyóu,tour guide,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:223,Backdrop Place LiArt Flag Pagoda
-ziliao-data.webp,资料,zīliào,data; information,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:353,Backdrop
-xiangxi-detailed.webp,详细,xiángxì,detailed,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:365,Backdrop
-buguo-but.webp,不过,búguò,but; only,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:412,Backdrop Pagoda
-shijianbiao-timetable.webp,时间表,shíjiānbiǎo,timetable,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:263,Backdrop
-tuichi-postpone.webp,推迟,tuīchí,to postpone,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:294,Backdrop
-quxiao-cancel.webp,取消,qǔxiāo,to cancel,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:309,Backdrop Cross
-shenqing-apply.webp,申请,shēnqǐng,to apply,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:325,Backdrop Sheet
-cailiao-materials.webp,材料,cáiliào,materials; documents,4,hsk4-u12,core,svg,src/components/scenes/hsk4-u12.tsx:334,Backdrop Sheet
-hangban-flight.webp,航班,hángbān,flight,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:218,Backdrop Label Plane
-lvke-passenger.webp,旅客,lǚkè,passenger; traveller,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:228,Backdrop Place RinaArt LiArt Suitcase
-dating-hall.webp,大厅,dàtīng,hall; lobby,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:241,Backdrop Label
-guangbo-announcement.webp,广播,guǎngbō,announcement; broadcast,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:266,Backdrop Speaker Sparkle
-dengji-board.webp,登机,dēngjī,to board a plane,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:273,Backdrop Plane
-rukou-entrance.webp,入口,rùkǒu,entrance,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:286,Backdrop Door Runner
-anjian-security.webp,安检,ānjiǎn,security check,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:293,Backdrop Backpack
-beibao-backpack.webp,背包,bēibāo,backpack,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:305,Backdrop Backpack
-zhong-heavy.webp,重,zhòng,heavy,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:311,Backdrop Suitcase
-qianke-kilogram.webp,千克,qiānkè,kilogram,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:327,Backdrop Suitcase Scale
-ke-gram.webp,克,kè,gram,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:334,Backdrop Scale
-chaoguo-exceed.webp,超过,chāoguò,to exceed; more than,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:342,Backdrop Suitcase Scale
-gan-rush.webp,赶,gǎn,to rush for; to try to catch,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:357,Backdrop Plane Runner Suitcase
-ganjin-hurry.webp,赶紧,gǎnjǐn,hurry up and; without delay,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:365,Backdrop Clock Runner
-gankuai-quickly.webp,赶快,gǎnkuài,quickly; at once,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:373,Backdrop Runner Sparkle
-laideji-there.webp,来得及,láidejí,there is still time,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:381,Backdrop Clock
-laibuji-too.webp,来不及,láibují,too late; no time left,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:396,Backdrop Clock
-fouze-otherwise.webp,否则,fǒuzé,otherwise,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:404,Backdrop Runner Plane
-cuoguo-miss.webp,错过,cuòguò,"to miss (a chance, a flight)",4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:415,Backdrop Plane Runway Place RinaArt
-ganshang-catch.webp,赶上,gǎnshàng,to catch (in time),4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:426,Backdrop Plane Runway Runner Sparkle
-zhunshi-time.webp,准时,zhǔnshí,on time; punctual,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:435,Backdrop Clock Plane
-anshi-set.webp,按时,ànshí,at the set time,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:444,Backdrop Clock Label
-chi-late.webp,迟,chí,late,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:453,Backdrop Clock Place LiArt
-miao-second.webp,秒,miǎo,second (of time),4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:463,Backdrop Label
-zuowei-seat.webp,座位,zuòwèi,seat,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:492,Backdrop Seats
-zhuanji-change.webp,转机,zhuǎnjī,to change planes,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:474,Backdrop Plane
-jiangluo-land.webp,降落,jiàngluò,to land,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:484,Backdrop Runway Plane
-chukou-exit.webp,出口,chūkǒu,exit,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:498,Backdrop Door Runner
-zhenghao-just.webp,正好,zhènghǎo,just in time; just right,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:505,Backdrop Door Runner Clock Sparkle
-chong-again.webp,重,chóng,again; anew,4,hsk4-u13,core,svg,src/components/scenes/hsk4-u13.tsx:514,Backdrop
-yunnan-yunnan.webp,云南,Yúnnán,Yunnan (province),4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:166,Backdrop Mountains Cloud
-mei-beautiful.webp,美,měi,beautiful,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:180,Backdrop Flower Sparkle
-fengjing-scenery.webp,风景,fēngjǐng,scenery; landscape,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:189,Backdrop Sun Mountains River Tree
-jingse-view.webp,景色,jǐngsè,view; scene,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:198,Backdrop Sun Mountains Cloud
-meijing-beautiful.webp,美景,měijǐng,beautiful view,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:206,Backdrop Mountains River Sparkle
-meili-beautiful.webp,美丽,měilì,beautiful; lovely,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:217,Backdrop Flower Sparkle
-daziran-nature.webp,大自然,dàzìrán,nature; the natural world,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:228,Backdrop Sun Mountains Tree Flower
-senlin-forest.webp,森林,sēnlín,forest,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:238,Backdrop Pine
-shulin-woods.webp,树林,shùlín,woods; grove,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:246,Backdrop Tree
-zhiwu-plant.webp,植物,zhíwù,plant,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:255,Backdrop Leaf
-yezi-leaf.webp,叶子,yèzi,leaf,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:265,Backdrop Leaf
-laohu-tiger.webp,老虎,lǎohǔ,tiger,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:272,Backdrop
-xiong-bear.webp,熊,xióng,bear,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:291,Backdrop
-xianhua-fresh.webp,鲜花,xiānhuā,fresh flowers,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:304,Backdrop Flower
-ke-measure.webp,棵,kē,(measure word for trees and plants),4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:314,Backdrop Tree
-zhong-plant.webp,种,zhòng,to plant; to grow,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:323,Backdrop Leaf Place LiArt
-yun-cloud.webp,云,yún,cloud,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:337,Backdrop Cloud
-yangguang-sunshine.webp,阳光,yángguāng,sunshine,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:344,Backdrop Sun Flower
-pian-measure.webp,片,piàn,"(measure word for stretches, slices, leaves)",4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:358,Backdrop Pine Leaf
-jiang-big.webp,江,jiāng,big river,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:368,Backdrop Pine
-haiyang-ocean.webp,海洋,hǎiyáng,ocean,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:377,Backdrop
-xingxing-star.webp,星星,xīngxing,star,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:396,Backdrop Star
-ye-night.webp,夜,yè,night,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:406,Backdrop Star
-yewan-night.webp,夜晚,yèwǎn,night; evening,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:415,Backdrop
-duome-how.webp,多么,duōme,how (very)!,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:434,Backdrop Star Place RinaArt
-san-bu-take.webp,散步,sàn bù,to take a walk,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:447,Backdrop River Walker Sun
-pai-take.webp,拍,pāi,to take (a photo); to pat,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:457,Backdrop Camera
-xiyin-attract.webp,吸引,xīyǐn,to attract,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:464,Backdrop Flower Walker
-luo-fall.webp,落,luò,to fall; to go down,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:484,Backdrop Tree Leaf
-shi-make.webp,使,shǐ,to make (someone feel or do),4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:500,Backdrop Mountains Sun
-ziran-natural.webp,自然,zìrán,natural; naturally,4,hsk4-u14,core,svg,src/components/scenes/hsk4-u14.tsx:516,Backdrop Place RinaArt Leaf Flower
-qihou-climate.webp,气候,qìhòu,climate,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:183,Backdrop Sun Snowflake
-sheshidu-degree.webp,摄氏度,shèshìdù,degree Celsius,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:201,Backdrop Thermometer Label
-qiwen-air.webp,气温,qìwēn,air temperature,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:208,Backdrop Sun Thermometer
-wendu-temperature.webp,温度,wēndù,temperature,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:216,Backdrop Thermometer
-lingxia-below.webp,零下,língxià,below zero,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:229,Backdrop Thermometer Label Snowflake
-nuanhuo-warm.webp,暖和,nuǎnhuo,warm,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:237,Backdrop Sun Place RinaArt
-gaowen-high.webp,高温,gāowēn,high temperature,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:247,Backdrop Sun Thermometer Label
-diwen-low.webp,低温,dīwēn,low temperature,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:255,Backdrop Thermometer Label
-hanleng-cold.webp,寒冷,hánlěng,cold; frigid,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:263,Backdrop Snowflake
-liang-cool.webp,凉,liáng,cool; cold,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:281,Backdrop Wind
-gan-dry.webp,干,gān,dry,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:289,Backdrop Sun
-jiangwen-cool.webp,降温,jiàngwēn,to cool down,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:303,Backdrop Thermometer Arrow Wind
-xiajiang-fall.webp,下降,xiàjiàng,to fall; to drop,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:311,Backdrop
-jiang-fall.webp,降,jiàng,to fall; to lower,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:333,Backdrop Arrow
-di-low.webp,低,dī,low,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:340,Backdrop
-diyu-lower.webp,低于,dīyú,lower than,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:349,Backdrop Label Thermometer Snowflake
-gaoyu-higher.webp,高于,gāoyú,higher than,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:358,Backdrop
-kongqi-air.webp,空气,kōngqì,air,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:367,Backdrop Wind Sparkle
-wuran-pollution.webp,污染,wūrǎn,pollution; to pollute,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:377,Backdrop Factory
-chui-blow.webp,吹,chuī,to blow,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:385,Backdrop Wind
-yan-smoke.webp,烟,yān,smoke; cigarette,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:395,Backdrop
-wen-smell.webp,闻,wén,to smell,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:408,Backdrop
-xi-breathe.webp,吸,xī,to breathe in; to smoke,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:428,Backdrop Cigarette
-jinzhi-forbid.webp,禁止,jìnzhǐ,to forbid,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:434,Backdrop NoSign Cigarette
-tingzhi-stop.webp,停止,tíngzhǐ,to stop,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:442,Backdrop
-yuanli-keep.webp,远离,yuǎnlí,to keep away from,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:449,Backdrop Place RinaArt
-jianshao-reduce.webp,减少,jiǎnshǎo,to reduce,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:467,Backdrop Arrow
-huanbao-environmental.webp,环保,huánbǎo,environmental protection,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:487,Backdrop
-baohu-protect.webp,保护,bǎohù,to protect,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:507,Backdrop
-diqiu-earth.webp,地球,dìqiú,the Earth,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:521,Backdrop Earth Sparkle
-quanqiu-whole.webp,全球,quánqiú,the whole world,4,hsk4-u15,core,svg,src/components/scenes/hsk4-u15.tsx:529,Backdrop Earth
-jingju-peking.webp,京剧,jīngjù,Peking opera,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:166,Backdrop OperaFace Sparkle
-juyuan-theatre.webp,剧院,jùyuàn,theatre,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:174,Backdrop OperaFace
-yanchu-performance.webp,演出,yǎnchū,performance; to perform,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:186,Stage Performer Heads
-yanyuan-actor.webp,演员,yǎnyuán,actor; actress,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:194,Backdrop Performer Sparkle
-yan-act.webp,演,yǎn,to act; to perform,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:203,Stage Performer
-huaju-stage.webp,话剧,huàjù,stage play,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:216,Stage Place LiArt RinaArt
-guanzhong-audience.webp,观众,guānzhòng,audience,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:231,Backdrop Heads
-guankan-watch.webp,观看,guānkàn,to watch,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:239,Backdrop Performer Place RinaArt LiArt
-jingcai-wonderful.webp,精彩,jīngcǎi,wonderful,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:252,Stage Performer Sparkle
-pai-row.webp,排,pái,row; to line up,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:262,Backdrop
-geshou-singer.webp,歌手,gēshǒu,singer,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:284,Backdrop Place RinaArt Mic Note
-gesheng-singing.webp,歌声,gēshēng,singing,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:295,Backdrop Note
-yanchang-sing.webp,演唱,yǎnchàng,to sing (on stage),4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:305,Stage Performer Mic Note Heads
-liuxing-popular.webp,流行,liúxíng,popular,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:314,Backdrop Note
-tingzhong-listeners.webp,听众,tīngzhòng,listeners,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:330,Backdrop Note
-gangqin-piano.webp,钢琴,gāngqín,piano,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:350,Backdrop Piano
-qin-stringed.webp,琴,qín,(stringed) instrument,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:356,Backdrop Note
-tan-play.webp,弹,tán,"to play (piano, guitar)",4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:366,Backdrop Keys Note
-yishu-art.webp,艺术,yìshù,art,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:380,Backdrop
-gongfu-kung.webp,功夫,gōngfu,kung fu; effort,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:397,Backdrop
-xingfen-excited.webp,兴奋,xīngfèn,excited,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:419,Backdrop Place LiArt Sparkle
-jidong-excited.webp,激动,jīdòng,excited; moved,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:430,Backdrop Place RinaArt
-ganren-moving.webp,感人,gǎnrén,moving; touching,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:445,Backdrop Place RinaArt
-bofang-broadcast.webp,播放,bōfàng,to broadcast; to play,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:465,Backdrop TV OperaFace
-shouting-listen.webp,收听,shōutīng,to listen in,4,hsk4-u16,core,svg,src/components/scenes/hsk4-u16.tsx:475,Backdrop Radio
-yuebing-mooncake.webp,月饼,yuèbing,mooncake,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:62,Backdrop Moon Mooncake
-qingzhu-celebrate.webp,庆祝,qìngzhù,to celebrate,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:70,Backdrop PaperLantern Person Sparkle
-liang-bright.webp,亮,liàng,bright,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:83,Backdrop Moon
-gua-hang.webp,挂,guà,to hang (up),4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:93,Backdrop PaperLantern Arrow Hand
-cai-guess.webp,猜,cāi,to guess,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:103,Backdrop Person ThoughtBubble Label
-laojia-family.webp,老家,lǎojiā,family home (where the family comes from),4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:136,Backdrop HouseFront Person
-qiao-knock.webp,敲,qiāo,to knock,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:115,Backdrop Door Fist
-sunzi-grandson.webp,孙子,sūnzi,grandson,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:146,Backdrop Person Arrow
-sunnv-granddaughter.webp,孙女,sūnnǚ,granddaughter,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:154,Backdrop Person Arrow
-qinqi-relative.webp,亲戚,qīnqi,relative (family),4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:124,Backdrop Person PaperLantern
-minzu-ethnic.webp,民族,mínzú,ethnic group,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:181,Backdrop Person
-jiaxiang-hometown.webp,家乡,jiāxiāng,hometown; home region,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:171,Backdrop HouseFront
-jiejiari-public.webp,节假日,jiéjiàrì,public holidays and festivals,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:192,Backdrop Calendar PaperLantern
-jiari-day.webp,假日,jiàrì,day off; holiday,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:202,Backdrop
-xiongdi-brothers.webp,兄弟,xiōngdì,brothers,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:162,Backdrop Person
-yuefen-month.webp,月份,yuèfèn,month (of the year),4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:231,Backdrop Label
-mo-end.webp,末,mò,end (of a period),4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:242,Backdrop Label
-niandi-end.webp,年底,niándǐ,end of the year,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:221,Backdrop Calendar Label Sparkle
-hongbao-red.webp,红包,hóngbāo,red envelope (gift money),4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:212,Backdrop Envelope Sparkle
-daolai-arrive.webp,到来,dàolái,to arrive; arrival,4,hsk4-u17,core,svg,src/components/scenes/hsk4-u17.tsx:254,Backdrop Sparkle Arrow Label
-aiqing-romantic.webp,爱情,àiqíng,romantic love,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:55,Backdrop Person Heart
-langman-romantic.webp,浪漫,làngmàn,romantic,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:65,Backdrop Moon Heart Sparkle
-yuehui-date.webp,约会,yuēhuì,to date; a date,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:83,Backdrop Person Heart
-xingfu-happy.webp,幸福,xìngfú,happy (life); happiness,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:97,Backdrop Person Sparkle Heart
-yisheng-whole.webp,一生,yìshēng,whole life,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:109,Backdrop Person Arrow
-yongyuan-forever.webp,永远,yǒngyuǎn,forever; always,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:121,Backdrop Heart Sparkle
-youqing-friendship.webp,友情,yǒuqíng,friendship,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:136,Backdrop Person Arm Sparkle
-ganqing-feelings.webp,感情,gǎnqíng,feelings; bond,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:148,Backdrop Person Heart
-xin-heart.webp,心,xīn,heart,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:158,Backdrop Heart
-neixin-inner.webp,内心,nèixīn,inner heart; deep inside,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:165,Backdrop Heart
-xinqing-mood.webp,心情,xīnqíng,mood,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:174,Backdrop MoodFace
-aixin-kindness.webp,爱心,àixīn,kindness; caring heart,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:188,Backdrop Person Arm Heart
-wuhui-misunderstand.webp,误会,wùhuì,to misunderstand; misunderstanding,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:198,Backdrop Person ThoughtBubble Heart Label
-shangxin-sad.webp,伤心,shāngxīn,sad; heartbroken,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:221,Backdrop Person Heart
-nandao-don.webp,难道,nándào,(don't tell me …?; surely not …?),4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:212,Backdrop Person Arm Label
-guyi-purpose.webp,故意,gùyì,on purpose,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:229,Backdrop Target Person Arm
-xianmu-envy.webp,羡慕,xiànmù,to envy; to admire,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:237,Backdrop Person Sparkle ThoughtBubble
-daoqian-apologise.webp,道歉,dàoqiàn,to apologise,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:250,Backdrop Person Arrow
-baoqian-sorry.webp,抱歉,bàoqiàn,sorry (feeling bad),4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:261,Backdrop Person Arm Heart
-yuanliang-forgive.webp,原谅,yuánliàng,to forgive,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:271,Backdrop Person Heart Sparkle
-bao-hold.webp,抱,bào,to hold in one’s arms; to hug,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:282,Backdrop Person Cake Arm
-pei-keep.webp,陪,péi,to keep someone company,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:291,Backdrop Person Heart Arrow
-zhichi-support.webp,支持,zhīchí,to support,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:301,Backdrop Person Arm
-guli-encourage.webp,鼓励,gǔlì,to encourage,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:314,Backdrop Person Sparkle
-huxiang-each.webp,互相,hùxiāng,each other,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:324,Backdrop Person Arrow
-xianghu-mutual.webp,相互,xiānghù,mutual; mutually (formal),4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:333,Backdrop Arrow
-xiangfa-idea.webp,想法,xiǎngfǎ,idea; opinion,4,hsk4-u18,core,svg,src/components/scenes/hsk4-u18.tsx:346,Backdrop Person Bulb
-jiating-family.webp,家庭,jiātíng,family; household,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:74,Backdrop HouseFront Person Heart
-fumu-parents.webp,父母,fùmǔ,parents,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:86,Backdrop Person Heart
-fuqin-father.webp,父亲,fùqīn,father,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:94,Backdrop Person
-muqin-mother.webp,母亲,mǔqīn,mother,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:102,Backdrop Person Heart
-jiazhang-parent.webp,家长,jiāzhǎng,parent (of a pupil),4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:110,Backdrop School Person Arm
-lia-two.webp,俩,liǎ,the two (of them),4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:119,Backdrop Person Label
-funv-father.webp,父女,fùnǚ,father and daughter,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:128,Backdrop Person Arm
-fuzi-father.webp,父子,fùzǐ,father and son,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:136,Backdrop Person Ball
-munv-mother.webp,母女,mǔnǚ,mother and daughter,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:144,Backdrop Person Arm
-muzi-mother.webp,母子,mǔzǐ,mother and son,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:152,Backdrop Person Arm
-sheng-born.webp,生,shēng,to be born; raw,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:160,Backdrop Sparkle
-ertong-children.webp,儿童,értóng,children,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:174,Backdrop Person Sparkle
-tongnian-childhood.webp,童年,tóngnián,childhood,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:185,Backdrop Frame Person Ball
-meng-dream.webp,梦,mèng,dream,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:195,Backdrop ThoughtBubble Sparkle SleepyHead
-zuomeng-dream.webp,做梦,zuòmèng,to dream,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:206,Backdrop Bed SleepyHead Label ThoughtBubble Sparkle Heart
-dangshi-time.webp,当时,dāngshí,at that time,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:219,Backdrop Frame Person
-congci-from.webp,从此,cóngcǐ,from then on,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:231,Backdrop Arrow Sparkle Heart
-wu-without.webp,无,wú,without; to have no,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:242,Backdrop
-nianling-age.webp,年龄,niánlíng,age,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:285,Backdrop Person Label
-shaonian-teenager.webp,少年,shàonián,teenager,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:251,Backdrop Person Label
-qingnian-young.webp,青年,qīngnián,young adult,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:259,Backdrop Person Label
-zhongnian-middle.webp,中年,zhōngnián,middle age,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:268,Backdrop Person Label
-laonian-old.webp,老年,lǎonián,old age,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:275,Backdrop Person Label
-rizi-days.webp,日子,rìzi,days; life (time lived),4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:298,Backdrop Calendar Sparkle
-linghuaqian-pocket.webp,零花钱,línghuāqián,pocket money,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:309,Backdrop Person MoneyCoin
-gan-huor-do.webp,干活儿,gàn huór,to do chores; to work,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:320,Backdrop Person Broom
-lan-lazy.webp,懒,lǎn,lazy,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:328,Backdrop SleepyHead Label
-ben-clumsy.webp,笨,bèn,clumsy; slow-witted,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:340,Backdrop Person Mark Arm
-piping-criticise.webp,批评,pīpíng,to criticise; to scold,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:349,Backdrop Person Arm
-biaoyang-praise.webp,表扬,biǎoyáng,to praise,4,hsk4-u19,core,svg,src/components/scenes/hsk4-u19.tsx:358,Backdrop Person Arm Sparkle
-jiaoyu-educate.webp,教育,jiàoyù,to educate; education,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:65,Backdrop Board Person Arm
-yange-strict.webp,严格,yángé,strict,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:75,Backdrop Person Arm
-yunxu-allow.webp,允许,yǔnxǔ,to allow,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:86,Backdrop Person Mark
-guiding-stipulate.webp,规定,guīdìng,to stipulate; rule,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:96,Backdrop Phone
-naixin-patient.webp,耐心,nàixīn,patient; patience,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:112,Backdrop Person Heart
-taidu-attitude.webp,态度,tàidu,attitude,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:124,Backdrop Person Mark
-haochu-benefit.webp,好处,hǎochu,benefit; advantage,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:137,Backdrop Arrow Heart Sparkle
-huaichu-harm.webp,坏处,huàichu,harm; disadvantage,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:148,Backdrop Person Phone Arrow Label
-youdian-strong.webp,优点,yōudiǎn,strong point; merit,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:157,Backdrop Badge Sparkle
-quedian-weak.webp,缺点,quēdiǎn,weak point; shortcoming,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:167,Backdrop Badge
-xingge-personality.webp,性格,xìnggé,personality,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:176,Backdrop Person ThoughtBubble Heart
-fangmian-aspect.webp,方面,fāngmiàn,aspect; side,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:191,Backdrop Sparkle
-chengshi-honest.webp,诚实,chéngshí,honest,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:201,Backdrop Person Heart Arm Mark
-yonggan-brave.webp,勇敢,yǒnggǎn,brave,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:210,Backdrop Person Sparkle
-limao-polite.webp,礼貌,lǐmào,polite; manners,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:220,Backdrop Person Sparkle
-zunzhong-respect.webp,尊重,zūnzhòng,to respect,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:230,Backdrop Person Arm Heart
-zeren-responsibility.webp,责任,zérèn,responsibility,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:240,Backdrop Person Arm
-lijie-understand.webp,理解,lǐjiě,to understand (someone),4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:250,Backdrop Person ThoughtBubble Heart Mark
-kanfa-view.webp,看法,kànfǎ,view; opinion,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:265,Backdrop Speech
-yijian-suggestion.webp,意见,yìjiàn,suggestion; objection,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:276,Backdrop Person Arm Speech
-jiaoliu-communicate.webp,交流,jiāoliú,to communicate; to exchange,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:287,Backdrop Person Speech
-fandui-oppose.webp,反对,fǎnduì,to oppose,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:300,Backdrop Person Arm Mark
-xiangfan-opposite.webp,相反,xiāngfǎn,opposite; on the contrary,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:309,Backdrop Arrow
-duiyu-regarding.webp,对于,duìyú,regarding; as for,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:318,Backdrop Label Person Arrow
-yu-formal.webp,与,yǔ,with (formal),4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:327,Backdrop Person Arm
-tongyang-likewise.webp,同样,tóngyàng,likewise; equally,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:337,Backdrop Person Heart
-xiangtong-identical.webp,相同,xiāngtóng,identical; the same,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:347,Backdrop Mark
-piqi-temper.webp,脾气,píqi,temper,4,hsk4-u20,core,svg,src/components/scenes/hsk4-u20.tsx:356,Backdrop Person
-banshi-run.webp,办事,bànshì,to run an errand; to get things done,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:213,Backdrop Counter Place RinaArt Form
-paidui-queue.webp,排队,páiduì,to queue; to line up,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:223,Backdrop Counter Head
-cun-deposit.webp,存,cún,to deposit; to save; to store,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:233,Backdrop Banknote Arrow Piggy Label
-qu-take.webp,取,qǔ,to take out; to withdraw; to collect,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:242,Backdrop Banknote Place LiArt
-banli-handle.webp,办理,bànlǐ,"to handle; to apply for (a card, a service)",4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:254,Backdrop Counter BankCard Sparkle
-shunxu-order.webp,顺序,shùnxù,order; sequence,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:263,Backdrop Label Arrow
-biaoge-form.webp,表格,biǎogé,form (to fill in); table,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:276,Backdrop Form
-biao-form.webp,表,biǎo,form; table; watch; meter,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:283,Backdrop Form
-zhengming-prove.webp,证明,zhèngmíng,to prove; proof; certificate,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:293,Backdrop
-huiyuan-member.webp,会员,huìyuán,member,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:305,Backdrop BankCard Place RinaArt Sparkle
-fei-fee.webp,费,fèi,fee; charge (电费 electricity bill),4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:316,Backdrop MoneyCoin
-feiyong-cost.webp,费用,fèiyòng,cost; expenses,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:325,Backdrop Label MoneyCoin
-ji-send.webp,寄,jì,to send by post,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:341,Backdrop Parcel Arrow House
-shu-count.webp,数,shǔ,to count,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:349,Backdrop Label Place LiArt
-shuliang-quantity.webp,数量,shùliàng,quantity; amount,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:363,Backdrop Parcel Bubble
-suan-calculate.webp,算,suàn,to calculate; to work out,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:371,Backdrop Label
-shuoming-explain.webp,说明,shuōmíng,to explain; explanation,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:384,Backdrop Place WangArt Parcel Bubble
-shuomingshu-instruction.webp,说明书,shuōmíngshū,instruction manual,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:394,Backdrop Phone
-tongzhi-notice.webp,通知,tōngzhī,notice; to notify,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:403,Backdrop Label AirCon
-shifu-repairman.webp,师傅,shīfu,repairman; (polite address for a worker or driver),4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:415,Backdrop Place WorkerArt Wrench
-shangmen-come.webp,上门,shàngmén,to come to the door; home visit,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:424,Backdrop Door Place WorkerArt Arrow
-mafan-trouble.webp,麻烦,máfan,to trouble (someone); troublesome,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:434,Backdrop Place RinaArt AirCon WorkerArt Bubble
-darao-disturb.webp,打扰,dǎrǎo,to disturb; excuse me (for interrupting),4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:447,Backdrop Place WangArt RinaArt Bubble
-bubi-need.webp,不必,búbì,need not; no need to,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:460,Backdrop Place LiArt Bubble
-shouru-income.webp,收入,shōurù,income,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:471,Backdrop Place FamilyArt Banknote Arrow
-sheng-save.webp,省,shěng,"to save (money, time); province",4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:482,Backdrop Piggy MoneyCoin Bowl Sparkle
-sheng-left.webp,剩,shèng,to be left over; to remain,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:491,Backdrop Banknote Bubble
-huixin-write.webp,回信,huíxìn,to write back; reply letter,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:500,Backdrop Envelope Arrow
-diao-drop.webp,掉,diào,to drop; to fall; to lose,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:129,Backdrop
-nong-do.webp,弄,nòng,to do; to make; to handle (弄丢 to lose),4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:138,Backdrop Place RinaArt Label Purse
-huran-suddenly.webp,忽然,hūrán,suddenly,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:149,Backdrop Place RinaArt Label
-yuanlai-so.webp,原来,yuánlái,so it turns out; original(ly),4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:159,Backdrop Purse Place LiArt Sparkle
-jingran-unexpectedly.webp,竟然,jìngrán,unexpectedly; actually (to one’s surprise),4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:171,Backdrop Purse Face Label
-chijing-surprised.webp,吃惊,chījīng,to be surprised; shocked,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:179,Backdrop Face
-jingcha-police.webp,警察,jǐngchá,police; police officer,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:186,Backdrop Place OfficerArt
-han-shout.webp,喊,hǎn,to shout; to call out,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:194,Backdrop Place RinaArt Label
-lengjing-calm.webp,冷静,lěngjìng,calm; to calm down,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:204,Backdrop Face
-qingkuang-situation.webp,情况,qíngkuàng,situation; what happened,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:211,Backdrop Place OfficerArt RinaArt
-zhihao-have.webp,只好,zhǐhǎo,have no choice but to,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:224,Backdrop Place OfficerArt
-yexu-perhaps.webp,也许,yěxǔ,perhaps; maybe,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:236,Backdrop Place LiArt Bus Label
-kongpa-am.webp,恐怕,kǒngpà,I am afraid (that); probably,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:249,Backdrop Face Purse Label
-huaiyi-suspect.webp,怀疑,huáiyí,to suspect; to doubt,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:258,Backdrop Place RinaArt Label
-wufa-unable.webp,无法,wúfǎ,unable to; no way to,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:271,Backdrop
-chadianr-almost.webp,差点儿,chàdiǎnr,almost; nearly,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:281,Backdrop Place RinaArt Bubble
-qiao-what.webp,巧,qiǎo,what a coincidence; skilful,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:322,Backdrop Place RinaArt LiArt Sparkle
-que-but.webp,却,què,but; yet (contrary to what you expect),4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:291,Backdrop Purse Banknote Label
-po-broken.webp,破,pò,broken; torn; to break,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:336,Backdrop Purse
-kexi-pity.webp,可惜,kěxī,it is a pity; too bad,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:301,Backdrop Face
-houhui-regret.webp,后悔,hòuhuǐ,to regret,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:309,Backdrop Place RinaArt Label
-jiaojing-traffic.webp,交警,jiāojǐng,traffic police,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:350,Backdrop Place OfficerArt
-chesu-speed.webp,车速,chēsù,speed of a vehicle,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:342,Backdrop Speedometer Label
-weixian-dangerous.webp,危险,wēixiǎn,dangerous; danger,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:362,Backdrop
-huo-fire.webp,火,huǒ,fire,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:370,Backdrop Flame
-zhaohuo-catch.webp,着火,zháohuǒ,to catch fire,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:377,Backdrop Car Flame Place WangArt
-juban-hold.webp,举办,jǔbàn,to hold; to organise (an event),4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:96,Backdrop Place WangArt Poster Mic
-juxing-held.webp,举行,jǔxíng,to be held; to take place,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:107,Backdrop Stage Mic Sparkle
-huodong-activity.webp,活动,huódòng,activity; event,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:116,Backdrop
-baoming-sign.webp,报名,bàomíng,to sign up; to register,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:127,Backdrop Poster Label Place RinaArt
-qi-period.webp,期,qī,period; session; issue (of a magazine),4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:143,Backdrop Calendar Label
-ju-raise.webp,举,jǔ,to raise; to lift (举手 raise your hand),4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:151,Backdrop Place LiArt
-youxiu-excellent.webp,优秀,yōuxiù,excellent; outstanding,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:173,Backdrop Label
-duoshu-majority.webp,多数,duōshù,majority; most,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:181,Backdrop Voter
-shaoshu-minority.webp,少数,shǎoshù,minority; a few,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:189,Backdrop Voter
-wei-choose.webp,为,wéi,as; to be (选……为…… choose … as …),4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:161,Backdrop Place RinaArt Sparkle
-jiaru-join.webp,加入,jiārù,to join,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:197,Backdrop Voter Place LiArt
-renshu-number.webp,人数,rénshù,number of people,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:209,Backdrop Voter Bubble
-quanbu-all.webp,全部,quánbù,all; whole; entirely,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:218,Backdrop Label
-suoyou-all.webp,所有,suǒyǒu,all; every,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:230,Backdrop Voter
-fengfu-rich.webp,丰富,fēngfù,rich; varied; plentiful,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:239,Backdrop Mic Sparkle
-ru-enter.webp,入,rù,to enter; to go in,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:262,Backdrop
-jinru-enter.webp,进入,jìnrù,to enter; to get into,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:251,Backdrop Place RinaArt
-biaoxian-perform.webp,表现,biǎoxiàn,to perform; to do (well or badly); performance,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:270,Backdrop Stage Place RinaArt Mic
-buguan-no.webp,不管,bùguǎn,"no matter (what, how …)",4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:280,Backdrop Place LiArt
-deyi-pleased.webp,得意,déyì,pleased with oneself; proud,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:292,Backdrop Place LiArt Label
-huode-win.webp,获得,huòdé,to win; to obtain,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:302,Backdrop Place RinaArt Trophy
-qude-achieve.webp,取得,qǔdé,to achieve; to gain,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:311,Backdrop
-chenggong-success.webp,成功,chénggōng,success; successful,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:321,Backdrop Sparkle
-chengwei-become.webp,成为,chéngwéi,to become,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:330,Backdrop Place RinaArt
-xiaoshuo-novel.webp,小说,xiǎoshuō,novel; fiction,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:109,Backdrop Place RinaArt OpenBook
-zuojia-writer.webp,作家,zuòjiā,writer; author (by profession),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:118,Backdrop Place WangArt Page Pen
-zuopin-work.webp,作品,zuòpǐn,work (of art or writing),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:129,Backdrop Book Sparkle
-zuozhe-author.webp,作者,zuòzhě,author (of a particular text),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:138,Backdrop Book Place LiArt
-duzhe-reader.webp,读者,dúzhě,reader,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:149,Backdrop Place RinaArt LiArt Book
-pian-measure-2.webp,篇,piān,(measure word for essays and articles),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:163,Backdrop Page Label
-zazhi-magazine.webp,杂志,zázhì,magazine,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:170,Backdrop
-wenzhang-article.webp,文章,wénzhāng,article; essay,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:180,Backdrop
-tu-picture.webp,图,tú,picture; drawing; chart,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:190,Backdrop OpenBook
-fu-measure.webp,幅,fú,(measure word for paintings),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:196,Backdrop Painting
-shou-measure.webp,首,shǒu,(measure word for songs and poems),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:203,Backdrop Place LiArt Label
-dai-bag.webp,袋,dài,bag; (measure word: a bag of),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:215,Backdrop
-youqu-interesting.webp,有趣,yǒuqù,interesting; amusing,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:224,Backdrop Place RinaArt OpenBook Sparkle
-wuliao-boring.webp,无聊,wúliáo,boring; bored,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:235,Backdrop Place LiArt Label
-xiaohua-joke.webp,笑话,xiàohua,joke,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:246,Backdrop Place LiArt Bubble RinaArt Label
-haoxiao-funny.webp,好笑,hǎoxiào,funny,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:259,Backdrop Laugh Label
-kai-wanxiao-joke.webp,开玩笑,kāi wánxiào,to joke; to kid,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:267,Backdrop Place LiArt RinaArt Bubble
-neirong-content.webp,内容,nèiróng,content,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:279,Backdrop Book
-wenzi-writing.webp,文字,wénzì,writing system; written words,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:289,Backdrop
-gai-correct.webp,改,gǎi,to correct; to change,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:301,Backdrop Page Pen
-shuofa-way.webp,说法,shuōfǎ,way of saying something; view,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:308,Backdrop Bubble
-jiaozuo-called.webp,叫作,jiàozuò,to be called; to be known as,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:317,Backdrop Book Label
-yinqi-cause.webp,引起,yǐnqǐ,to cause; to arouse (interest),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:326,Backdrop Label
-fanyi-translate.webp,翻译,fānyì,to translate; translator,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:340,Backdrop Label
-zhi-formal.webp,之,zhī,(formal) of (之一 one of),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:350,Backdrop Label
-zhe-suffix.webp,者,zhě,(suffix) person who … (报名者 applicant),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:360,Backdrop Place RinaArt Pointer
-jiushi-just.webp,就是,jiùshì,just (do it); exactly (……就是了 that’s all),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:371,Backdrop Place WangArt Bubble
-deng-so.webp,等,děng,and so on; etc.,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:380,Backdrop Book
-kexue-science.webp,科学,kēxué,science,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:172,Backdrop Flask Sparkle
-yanjiu-research.webp,研究,yánjiū,to research; to study,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:186,Backdrop
-jishu-technique.webp,技术,jìshù,technique; technology,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:197,Backdrop Gear
-keji-science.webp,科技,kējì,science and technology,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:208,Backdrop Phone Gear Train Sparkle
-shiji-century.webp,世纪,shìjì,century,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:222,Backdrop Label
-chuxian-appear.webp,出现,chūxiàn,to appear,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:237,Backdrop Sparkle
-chansheng-bring.webp,产生,chǎnshēng,to bring about; to produce,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:250,Backdrop Phone Label Sparkle
-shengming-life.webp,生命,shēngmìng,life,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:260,Backdrop Sprout
-huo-alive.webp,活,huó,alive; to live,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:273,Backdrop Fish
-fachu-give.webp,发出,fāchū,"to give off (a sound, light)",4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:283,Backdrop Phone SoundWaves
-yonglai-used.webp,用来,yònglái,to be used for,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:292,Backdrop Phone Arrow
-yongyu-used.webp,用于,yòngyú,to be used in,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:304,Backdrop
-shiyong-use.webp,使用,shǐyòng,to use,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:314,Backdrop Phone Hand
-zuoyong-effect.webp,作用,zuòyòng,effect; role,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:327,Backdrop Sprout Arrow Sparkle
-qidao-play.webp,起到,qǐdào,to play (a role),4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:336,Backdrop Place RinaArt
-xiaoguo-result.webp,效果,xiàoguǒ,result; effect,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:356,Backdrop Check
-youxiao-effective.webp,有效,yǒuxiào,effective,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:366,Backdrop Medicine Check
-jiakuai-speed.webp,加快,jiākuài,to speed up,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:379,Backdrop Place LiArt
-dada-greatly.webp,大大,dàdà,greatly,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:395,Backdrop Arrow Sparkle
-bianyu-easy.webp,便于,biànyú,easy to; handy for,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:404,Backdrop Hand Check
-bujin-not.webp,不仅,bùjǐn,not only,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:430,Backdrop Train Label Sparkle
-buguang-not.webp,不光,bùguāng,not only (spoken),4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:416,Backdrop Phone Label
-shiji-practical.webp,实际,shíjì,practical; reality,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:442,Backdrop Arrow
-shijishang-fact.webp,实际上,shíjìshang,in fact,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:464,Backdrop
-ran-er-however.webp,然而,rán'ér,however,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:480,Backdrop
-diaocha-survey.webp,调查,diàochá,survey; to investigate,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:502,Backdrop
-huoqu-obtain.webp,获取,huòqǔ,to obtain; to get,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:545,Backdrop Arrow Phone
-liang-amount.webp,量,liàng,amount; quantity,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:533,Backdrop
-bei-times.webp,倍,bèi,times (as much),4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:521,Backdrop Apple Label
-shehui-society.webp,社会,shèhuì,society,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:85,Backdrop Tower Person
-jizhe-reporter.webp,记者,jìzhě,reporter,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:99,Backdrop Place LiArt
-guanggao-advertisement.webp,广告,guǎnggào,advertisement,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:116,Backdrop Label Sparkle
-tuichu-launch.webp,推出,tuīchū,to launch; to bring out,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:128,Backdrop Sparkle
-tigong-provide.webp,提供,tígōng,to provide,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:139,Backdrop Cup Bowl
-cheng-town.webp,城,chéng,town; city,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:149,Backdrop
-qu-district.webp,区,qū,district; area,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:162,Backdrop MapPin
-shiqu-city.webp,市区,shìqū,city centre; urban area,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:183,Backdrop Tower
-jiaoqu-suburbs.webp,郊区,jiāoqū,suburbs,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:196,Backdrop House Tree
-guoji-international.webp,国际,guójì,international,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:211,Backdrop
-nongcun-countryside.webp,农村,nóngcūn,countryside,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:233,Backdrop House Tree
-cun-village.webp,村,cūn,village,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:245,Backdrop House
-tu-soil.webp,土,tǔ,soil; dust,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:258,Backdrop
-putong-ordinary.webp,普通,pǔtōng,ordinary,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:276,Backdrop
-zengjia-increase.webp,增加,zēngjiā,to increase,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:295,Backdrop
-pingchang-usually.webp,平常,píngcháng,usually; normally,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:311,Backdrop
-richang-daily.webp,日常,rìcháng,daily; everyday,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:327,Backdrop Bowl
-pubian-common.webp,普遍,pǔbiàn,common; widespread,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:343,Backdrop Person
-shaojian-rare.webp,少见,shǎojiàn,rare,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:360,Backdrop Sparkle
-xianyou-existing.webp,现有,xiànyǒu,existing; now have,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:377,Backdrop Label
-xuduo-many.webp,许多,xǔduō,many; a lot of,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:393,Backdrop Person
-daliang-large.webp,大量,dàliàng,a large amount,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:407,Backdrop Newspaper
-shaoliang-small.webp,少量,shǎoliàng,a small amount,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:418,Backdrop
-qizhong-among.webp,其中,qízhōng,among them,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:433,Backdrop
-gedi-all.webp,各地,gèdì,all places; everywhere,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:450,Backdrop MapPin
-gezhong-all.webp,各种,gèzhǒng,all kinds of,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:471,Backdrop Apple
-duoyang-varied.webp,多样,duōyàng,varied; diverse,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:491,Backdrop
-shenzhi-even.webp,甚至,shènzhì,even,4,hsk4-u26,core,svg,src/components/scenes/hsk4-u26.tsx:507,Backdrop Place RinaArt Newspaper Person Label Sparkle
-zhaopin-recruit.webp,招聘,zhāopìn,to recruit; to hire,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:121,Backdrop Label Person
-dagong-work.webp,打工,dǎgōng,to work a part-time job,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:133,Backdrop Place RinaArt
-danwei-workplace.webp,单位,dānwèi,workplace; employer,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:147,Backdrop
-bumen-department.webp,部门,bùmén,department,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:167,Backdrop Person
-renyuan-staff.webp,人员,rényuán,staff; personnel,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:189,Backdrop Person
-tiaojian-requirement.webp,条件,tiáojiàn,requirement; condition,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:205,Backdrop Label
-fuhe-meet.webp,符合,fúhé,to meet; to fit,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:220,Backdrop PuzzlePiece Check
-biye-graduate.webp,毕业,bìyè,to graduate,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:230,Backdrop GradCap Sparkle
-biyesheng-graduate.webp,毕业生,bìyèshēng,graduate,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:242,Backdrop Place LiArt GradCap
-nenggou-able.webp,能够,nénggòu,to be able to,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:255,Backdrop Place RinaArt Bubble Check
-gongzi-wages.webp,工资,gōngzī,wages; pay,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:265,Backdrop Banknote
-zhengshi-formal.webp,正式,zhèngshì,formal; official,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:274,Backdrop Check
-zanshi-time.webp,暂时,zànshí,for the time being,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:289,Backdrop
-muqian-present.webp,目前,mùqián,at present,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:304,Backdrop
-zhuanmen-specially.webp,专门,zhuānmén,specially; specialised,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:319,Backdrop
-jingyan-experience.webp,经验,jīngyàn,experience (know-how),4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:329,Backdrop
-jingli-experience.webp,经历,jīnglì,experience (what you went through),4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:361,Backdrop
-congzhong-from.webp,从中,cóngzhōng,from it; out of it,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:384,Backdrop
-queshao-lack.webp,缺少,quēshǎo,to lack,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:400,Backdrop PuzzlePiece Label
-que-short.webp,缺,quē,to be short of,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:411,Backdrop Person Label
-yingpin-apply.webp,应聘,yìngpìn,to apply for a job,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:425,Backdrop Place RinaArt WangArt Paper
-lianxi-contact.webp,联系,liánxì,to contact,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:438,Backdrop Phone Sparkle
-jingzheng-competition.webp,竞争,jìngzhēng,competition; to compete,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:448,Backdrop Person
-kaolv-think.webp,考虑,kǎolǜ,to think over; to consider,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:469,Backdrop Place LiArt Label
-jieshou-accept.webp,接受,jiēshòu,to accept,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:481,Backdrop Check
-jiran-since.webp,既然,jìrán,since; now that,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:495,Backdrop House
-bingqie-also.webp,并且,bìngqiě,and also; moreover,4,hsk4-u27,core,svg,src/components/scenes/hsk4-u27.tsx:514,Backdrop GradCap Label
+chuzu-rent.webp,出租,chūzū,to rent out,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:243,Backdrop House Sign
+zu-rent.webp,租,zū,to rent,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:232,Backdrop Place RinaArt House Hand Coin
+fangzu-rent.webp,房租,fángzū,rent,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:218,Backdrop House Coin
+fangdong-landlord.webp,房东,fángdōng,landlord,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:210,Backdrop House OldMan Key
+tingchechang-car.webp,停车场,tíngchēchǎng,car park,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:428,Backdrop
+yaoshi-if.webp,要是,yàoshi,if (spoken),4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:534,Backdrop House
+keting-living.webp,客厅,kètīng,living room,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:281,Room Window Sofa Tv
+chufang-kitchen.webp,厨房,chúfáng,kitchen,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:270,Room
+cesuo-toilet.webp,厕所,cèsuǒ,toilet,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:450,Room
+chuanghu-window.webp,窗户,chuānghu,window,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:297,Backdrop Window
+chuang-window.webp,窗,chuāng,window (short form),4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:290,Room Window
+yuanzi-yard.webp,院子,yuànzi,yard; courtyard,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:307,Backdrop House
+gou-enough.webp,够,gòu,enough,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:481,Backdrop
+bu-gou-not.webp,不够,bú gòu,not enough,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:441,Backdrop
+kong-empty.webp,空,kōng,empty,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:490,Room Window
+kong-free.webp,空,kòng,free time; empty space,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:498,Backdrop
+jiaju-furniture.webp,家具,jiājù,furniture,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:260,Room
+tai-measure.webp,台,tái,(measure word for machines),4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:419,Backdrop Tv
+yaoshi-key.webp,钥匙,yàoshi,key,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:251,Backdrop Key Sparkle
+zhuang-pack.webp,装,zhuāng,to pack; to fit; to install,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:409,Backdrop Box
+la-pull.webp,拉,lā,to pull,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:510,Backdrop Place LiArt Arrow
+tui-push.webp,推,tuī,to push,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:523,Backdrop Door Place RinaArt Hand Arrow
+di-bottom.webp,底,dǐ,bottom,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:461,Backdrop Key
+dixia-underneath.webp,底下,dǐxia,underneath,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:470,Room
+luan-messy.webp,乱,luàn,messy,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:361,Room Crumple Box
+shoushi-tidy.webp,收拾,shōushi,to tidy up,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:382,Room Place RinaArt Sparkle
+zhengli-sort.webp,整理,zhěnglǐ,to sort out; to tidy,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:397,Backdrop
+ca-wipe.webp,擦,cā,to wipe,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:352,Backdrop Window Sparkle
+reng-throw.webp,扔,rēng,to throw away,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:340,Backdrop Place RinaArt Bin Crumple
+laji-rubbish.webp,垃圾,lājī,rubbish,4,hsk4-u10,core,image,src/components/scenes/hsk4-u10.tsx:320,Backdrop Crumple
+jiaotong-traffic.webp,交通,jiāotōng,traffic; transport,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:172,Backdrop Building Road Car Bus Light
+duche-traffic.webp,堵车,dǔchē,traffic jam,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:183,Backdrop Road Car
+chuxing-go.webp,出行,chūxíng,to go out; to travel,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:427,Backdrop Place RinaArt Train
+gonggong-public.webp,公共,gōnggòng,public,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:453,Backdrop Bus
+chengzuo-ride.webp,乘坐,chéngzuò,to ride; to take (transport),4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:269,Backdrop Place LiArt
+cheng-ride.webp,乘,chéng,to ride (short form),4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:259,Backdrop Bus Place RinaArt
+buru-not.webp,不如,bùrú,not as good as,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:438,Backdrop Car Train Sparkle
+juli-distance.webp,距离,jùlí,distance,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:341,Backdrop MapPin
+gongli-kilometre.webp,公里,gōnglǐ,kilometre,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:230,Backdrop MapPin
+dayue-about.webp,大约,dàyuē,about; approximately,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:350,Backdrop
+zuoyou-about.webp,左右,zuǒyòu,about; or so,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:359,Backdrop
+daolu-road.webp,道路,dàolù,road,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:199,Backdrop
+gonglu-highway.webp,公路,gōnglù,highway,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:208,Backdrop Car
+gaosu-high.webp,高速,gāosù,high-speed; expressway,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:217,Backdrop Road Car
+daba-coach.webp,大巴,dàbā,coach; big bus,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:244,Backdrop Road Bus
+dongche-bullet.webp,动车,dòngchē,bullet train (D-train),4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:251,Backdrop Train
+jiayouzhan-petrol.webp,加油站,jiāyóuzhàn,petrol station,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:463,Backdrop Pump Car
+diandongche-electric.webp,电动车,diàndòngchē,electric scooter,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:281,Backdrop Scooter
+tingche-park.webp,停车,tíngchē,to park,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:288,Backdrop Car
+chewei-parking.webp,车位,chēwèi,parking space,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:300,Backdrop Car MapPin
+ting-stop.webp,停,tíng,to stop; to park,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:474,Backdrop
+qiao-bridge.webp,桥,qiáo,bridge,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:331,Backdrop
+shizilukou-crossroads.webp,十字路口,shízìlùkǒu,crossroads,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:310,Backdrop Light Car
+qianfang-ahead.webp,前方,qiánfāng,ahead,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:376,Backdrop MapPin
+zhuan-turn.webp,转,zhuǎn,to turn,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:485,Backdrop TurnArrow
+duimian-opposite.webp,对面,duìmiàn,opposite,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:391,Backdrop Road Building Place RinaArt
+jiedao-street.webp,街道,jiēdào,street; neighbourhood,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:320,Backdrop Building
+luguo-pass.webp,路过,lùguò,to pass by,4,hsk4-u11,core,image,src/components/scenes/hsk4-u11.tsx:408,Backdrop Building Label Place LiArt
+shujia-summer.webp,暑假,shǔjià,summer holiday,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:161,Backdrop Beach Sun Suitcase
+lvxing-travel.webp,旅行,lǚxíng,to travel,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:180,Backdrop Place RinaArt Suitcase
+dujia-go.webp,度假,dùjià,to go on holiday,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:169,Backdrop Beach Sun Place LiArt
+youwan-go.webp,游玩,yóuwán,to go sightseeing,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:472,Backdrop Place RinaArt LiArt Pagoda Sparkle
+mudidi-destination.webp,目的地,mùdìdì,destination,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:254,Backdrop MapPin Sparkle
+shoudu-capital.webp,首都,shǒudū,capital city,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:448,Backdrop Sparkle
+beibu-northern.webp,北部,běibù,northern part,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:376,Backdrop Region
+nanbu-southern.webp,南部,nánbù,southern part,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:385,Backdrop Region
+dongbu-eastern.webp,东部,dōngbù,eastern part,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:394,Backdrop Region
+xibu-western.webp,西部,xībù,western part,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:403,Backdrop Region
+ding-decide.webp,定,dìng,to decide; to fix,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:434,Backdrop MapPin
+yushi-so.webp,于是,yúshì,so; thereupon,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:460,Backdrop Sun Place LiArt
+lvguan-hotel.webp,旅馆,lǚguǎn,hotel; inn,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:191,Backdrop Hotel
+ding-book.webp,订,dìng,to book,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:211,Backdrop
+tiqian-advance.webp,提前,tíqián,in advance,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:285,Backdrop CalendarPage
+ruzhu-check.webp,入住,rùzhù,to check in,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:198,Backdrop Place RinaArt Suitcase
+riqi-date.webp,日期,rìqī,date,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:442,Backdrop CalendarPage
+tianxie-fill.webp,填写,tiánxiě,to fill in,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:318,Backdrop Sheet Pen
+jingdian-tourist.webp,景点,jǐngdiǎn,tourist spot,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:234,Backdrop Pagoda MapPin Sparkle
+jingqu-scenic.webp,景区,jǐngqū,scenic area,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:243,Backdrop Pagoda
+daoyou-tour.webp,导游,dǎoyóu,tour guide,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:223,Backdrop Place LiArt Flag Pagoda
+ziliao-data.webp,资料,zīliào,data; information,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:353,Backdrop
+xiangxi-detailed.webp,详细,xiángxì,detailed,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:365,Backdrop
+buguo-but.webp,不过,búguò,but; only,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:412,Backdrop Pagoda
+shijianbiao-timetable.webp,时间表,shíjiānbiǎo,timetable,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:263,Backdrop
+tuichi-postpone.webp,推迟,tuīchí,to postpone,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:294,Backdrop
+quxiao-cancel.webp,取消,qǔxiāo,to cancel,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:309,Backdrop Cross
+shenqing-apply.webp,申请,shēnqǐng,to apply,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:325,Backdrop Sheet
+cailiao-materials.webp,材料,cáiliào,materials; documents,4,hsk4-u12,core,image,src/components/scenes/hsk4-u12.tsx:334,Backdrop Sheet
+hangban-flight.webp,航班,hángbān,flight,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:218,Backdrop Label Plane
+lvke-passenger.webp,旅客,lǚkè,passenger; traveller,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:228,Backdrop Place RinaArt LiArt Suitcase
+dating-hall.webp,大厅,dàtīng,hall; lobby,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:241,Backdrop Label
+guangbo-announcement.webp,广播,guǎngbō,announcement; broadcast,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:266,Backdrop Speaker Sparkle
+dengji-board.webp,登机,dēngjī,to board a plane,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:273,Backdrop Plane
+rukou-entrance.webp,入口,rùkǒu,entrance,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:286,Backdrop Door Runner
+anjian-security.webp,安检,ānjiǎn,security check,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:293,Backdrop Backpack
+beibao-backpack.webp,背包,bēibāo,backpack,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:305,Backdrop Backpack
+zhong-heavy.webp,重,zhòng,heavy,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:311,Backdrop Suitcase
+qianke-kilogram.webp,千克,qiānkè,kilogram,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:327,Backdrop Suitcase Scale
+ke-gram.webp,克,kè,gram,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:334,Backdrop Scale
+chaoguo-exceed.webp,超过,chāoguò,to exceed; more than,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:342,Backdrop Suitcase Scale
+gan-rush.webp,赶,gǎn,to rush for; to try to catch,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:357,Backdrop Plane Runner Suitcase
+ganjin-hurry.webp,赶紧,gǎnjǐn,hurry up and; without delay,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:365,Backdrop Clock Runner
+gankuai-quickly.webp,赶快,gǎnkuài,quickly; at once,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:373,Backdrop Runner Sparkle
+laideji-there.webp,来得及,láidejí,there is still time,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:381,Backdrop Clock
+laibuji-too.webp,来不及,láibují,too late; no time left,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:396,Backdrop Clock
+fouze-otherwise.webp,否则,fǒuzé,otherwise,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:404,Backdrop Runner Plane
+cuoguo-miss.webp,错过,cuòguò,"to miss (a chance, a flight)",4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:415,Backdrop Plane Runway Place RinaArt
+ganshang-catch.webp,赶上,gǎnshàng,to catch (in time),4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:426,Backdrop Plane Runway Runner Sparkle
+zhunshi-time.webp,准时,zhǔnshí,on time; punctual,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:435,Backdrop Clock Plane
+anshi-set.webp,按时,ànshí,at the set time,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:444,Backdrop Clock Label
+chi-late.webp,迟,chí,late,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:453,Backdrop Clock Place LiArt
+miao-second.webp,秒,miǎo,second (of time),4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:463,Backdrop Label
+zuowei-seat.webp,座位,zuòwèi,seat,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:492,Backdrop Seats
+zhuanji-change.webp,转机,zhuǎnjī,to change planes,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:474,Backdrop Plane
+jiangluo-land.webp,降落,jiàngluò,to land,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:484,Backdrop Runway Plane
+chukou-exit.webp,出口,chūkǒu,exit,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:498,Backdrop Door Runner
+zhenghao-just.webp,正好,zhènghǎo,just in time; just right,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:505,Backdrop Door Runner Clock Sparkle
+chong-again.webp,重,chóng,again; anew,4,hsk4-u13,core,image,src/components/scenes/hsk4-u13.tsx:514,Backdrop
+yunnan-yunnan.webp,云南,Yúnnán,Yunnan (province),4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:166,Backdrop Mountains Cloud
+mei-beautiful.webp,美,měi,beautiful,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:180,Backdrop Flower Sparkle
+fengjing-scenery.webp,风景,fēngjǐng,scenery; landscape,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:189,Backdrop Sun Mountains River Tree
+jingse-view.webp,景色,jǐngsè,view; scene,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:198,Backdrop Sun Mountains Cloud
+meijing-beautiful.webp,美景,měijǐng,beautiful view,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:206,Backdrop Mountains River Sparkle
+meili-beautiful.webp,美丽,měilì,beautiful; lovely,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:217,Backdrop Flower Sparkle
+daziran-nature.webp,大自然,dàzìrán,nature; the natural world,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:228,Backdrop Sun Mountains Tree Flower
+senlin-forest.webp,森林,sēnlín,forest,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:238,Backdrop Pine
+shulin-woods.webp,树林,shùlín,woods; grove,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:246,Backdrop Tree
+zhiwu-plant.webp,植物,zhíwù,plant,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:255,Backdrop Leaf
+yezi-leaf.webp,叶子,yèzi,leaf,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:265,Backdrop Leaf
+laohu-tiger.webp,老虎,lǎohǔ,tiger,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:272,Backdrop
+xiong-bear.webp,熊,xióng,bear,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:291,Backdrop
+xianhua-fresh.webp,鲜花,xiānhuā,fresh flowers,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:304,Backdrop Flower
+ke-measure.webp,棵,kē,(measure word for trees and plants),4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:314,Backdrop Tree
+zhong-plant.webp,种,zhòng,to plant; to grow,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:323,Backdrop Leaf Place LiArt
+yun-cloud.webp,云,yún,cloud,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:337,Backdrop Cloud
+yangguang-sunshine.webp,阳光,yángguāng,sunshine,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:344,Backdrop Sun Flower
+pian-measure.webp,片,piàn,"(measure word for stretches, slices, leaves)",4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:358,Backdrop Pine Leaf
+jiang-big.webp,江,jiāng,big river,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:368,Backdrop Pine
+haiyang-ocean.webp,海洋,hǎiyáng,ocean,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:377,Backdrop
+xingxing-star.webp,星星,xīngxing,star,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:396,Backdrop Star
+ye-night.webp,夜,yè,night,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:406,Backdrop Star
+yewan-night.webp,夜晚,yèwǎn,night; evening,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:415,Backdrop
+duome-how.webp,多么,duōme,how (very)!,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:434,Backdrop Star Place RinaArt
+san-bu-take.webp,散步,sàn bù,to take a walk,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:447,Backdrop River Walker Sun
+pai-take.webp,拍,pāi,to take (a photo); to pat,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:457,Backdrop Camera
+xiyin-attract.webp,吸引,xīyǐn,to attract,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:464,Backdrop Flower Walker
+luo-fall.webp,落,luò,to fall; to go down,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:484,Backdrop Tree Leaf
+shi-make.webp,使,shǐ,to make (someone feel or do),4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:500,Backdrop Mountains Sun
+ziran-natural.webp,自然,zìrán,natural; naturally,4,hsk4-u14,core,image,src/components/scenes/hsk4-u14.tsx:516,Backdrop Place RinaArt Leaf Flower
+qihou-climate.webp,气候,qìhòu,climate,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:183,Backdrop Sun Snowflake
+sheshidu-degree.webp,摄氏度,shèshìdù,degree Celsius,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:201,Backdrop Thermometer Label
+qiwen-air.webp,气温,qìwēn,air temperature,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:208,Backdrop Sun Thermometer
+wendu-temperature.webp,温度,wēndù,temperature,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:216,Backdrop Thermometer
+lingxia-below.webp,零下,língxià,below zero,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:229,Backdrop Thermometer Label Snowflake
+nuanhuo-warm.webp,暖和,nuǎnhuo,warm,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:237,Backdrop Sun Place RinaArt
+gaowen-high.webp,高温,gāowēn,high temperature,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:247,Backdrop Sun Thermometer Label
+diwen-low.webp,低温,dīwēn,low temperature,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:255,Backdrop Thermometer Label
+hanleng-cold.webp,寒冷,hánlěng,cold; frigid,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:263,Backdrop Snowflake
+liang-cool.webp,凉,liáng,cool; cold,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:281,Backdrop Wind
+gan-dry.webp,干,gān,dry,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:289,Backdrop Sun
+jiangwen-cool.webp,降温,jiàngwēn,to cool down,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:303,Backdrop Thermometer Arrow Wind
+xiajiang-fall.webp,下降,xiàjiàng,to fall; to drop,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:311,Backdrop
+jiang-fall.webp,降,jiàng,to fall; to lower,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:333,Backdrop Arrow
+di-low.webp,低,dī,low,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:340,Backdrop
+diyu-lower.webp,低于,dīyú,lower than,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:349,Backdrop Label Thermometer Snowflake
+gaoyu-higher.webp,高于,gāoyú,higher than,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:358,Backdrop
+kongqi-air.webp,空气,kōngqì,air,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:367,Backdrop Wind Sparkle
+wuran-pollution.webp,污染,wūrǎn,pollution; to pollute,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:377,Backdrop Factory
+chui-blow.webp,吹,chuī,to blow,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:385,Backdrop Wind
+yan-smoke.webp,烟,yān,smoke; cigarette,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:395,Backdrop
+wen-smell.webp,闻,wén,to smell,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:408,Backdrop
+xi-breathe.webp,吸,xī,to breathe in; to smoke,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:428,Backdrop Cigarette
+jinzhi-forbid.webp,禁止,jìnzhǐ,to forbid,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:434,Backdrop NoSign Cigarette
+tingzhi-stop.webp,停止,tíngzhǐ,to stop,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:442,Backdrop
+yuanli-keep.webp,远离,yuǎnlí,to keep away from,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:449,Backdrop Place RinaArt
+jianshao-reduce.webp,减少,jiǎnshǎo,to reduce,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:467,Backdrop Arrow
+huanbao-environmental.webp,环保,huánbǎo,environmental protection,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:487,Backdrop
+baohu-protect.webp,保护,bǎohù,to protect,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:507,Backdrop
+diqiu-earth.webp,地球,dìqiú,the Earth,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:521,Backdrop Earth Sparkle
+quanqiu-whole.webp,全球,quánqiú,the whole world,4,hsk4-u15,core,image,src/components/scenes/hsk4-u15.tsx:529,Backdrop Earth
+jingju-peking.webp,京剧,jīngjù,Peking opera,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:166,Backdrop OperaFace Sparkle
+juyuan-theatre.webp,剧院,jùyuàn,theatre,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:174,Backdrop OperaFace
+yanchu-performance.webp,演出,yǎnchū,performance; to perform,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:186,Stage Performer Heads
+yanyuan-actor.webp,演员,yǎnyuán,actor; actress,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:194,Backdrop Performer Sparkle
+yan-act.webp,演,yǎn,to act; to perform,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:203,Stage Performer
+huaju-stage.webp,话剧,huàjù,stage play,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:216,Stage Place LiArt RinaArt
+guanzhong-audience.webp,观众,guānzhòng,audience,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:231,Backdrop Heads
+guankan-watch.webp,观看,guānkàn,to watch,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:239,Backdrop Performer Place RinaArt LiArt
+jingcai-wonderful.webp,精彩,jīngcǎi,wonderful,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:252,Stage Performer Sparkle
+pai-row.webp,排,pái,row; to line up,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:262,Backdrop
+geshou-singer.webp,歌手,gēshǒu,singer,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:284,Backdrop Place RinaArt Mic Note
+gesheng-singing.webp,歌声,gēshēng,singing,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:295,Backdrop Note
+yanchang-sing.webp,演唱,yǎnchàng,to sing (on stage),4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:305,Stage Performer Mic Note Heads
+liuxing-popular.webp,流行,liúxíng,popular,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:314,Backdrop Note
+tingzhong-listeners.webp,听众,tīngzhòng,listeners,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:330,Backdrop Note
+gangqin-piano.webp,钢琴,gāngqín,piano,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:350,Backdrop Piano
+qin-stringed.webp,琴,qín,(stringed) instrument,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:356,Backdrop Note
+tan-play.webp,弹,tán,"to play (piano, guitar)",4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:366,Backdrop Keys Note
+yishu-art.webp,艺术,yìshù,art,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:380,Backdrop
+gongfu-kung.webp,功夫,gōngfu,kung fu; effort,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:397,Backdrop
+xingfen-excited.webp,兴奋,xīngfèn,excited,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:419,Backdrop Place LiArt Sparkle
+jidong-excited.webp,激动,jīdòng,excited; moved,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:430,Backdrop Place RinaArt
+ganren-moving.webp,感人,gǎnrén,moving; touching,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:445,Backdrop Place RinaArt
+bofang-broadcast.webp,播放,bōfàng,to broadcast; to play,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:465,Backdrop TV OperaFace
+shouting-listen.webp,收听,shōutīng,to listen in,4,hsk4-u16,core,image,src/components/scenes/hsk4-u16.tsx:475,Backdrop Radio
+yuebing-mooncake.webp,月饼,yuèbing,mooncake,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:62,Backdrop Moon Mooncake
+qingzhu-celebrate.webp,庆祝,qìngzhù,to celebrate,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:70,Backdrop PaperLantern Person Sparkle
+liang-bright.webp,亮,liàng,bright,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:83,Backdrop Moon
+gua-hang.webp,挂,guà,to hang (up),4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:93,Backdrop PaperLantern Arrow Hand
+cai-guess.webp,猜,cāi,to guess,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:103,Backdrop Person ThoughtBubble Label
+laojia-family.webp,老家,lǎojiā,family home (where the family comes from),4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:136,Backdrop HouseFront Person
+qiao-knock.webp,敲,qiāo,to knock,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:115,Backdrop Door Fist
+sunzi-grandson.webp,孙子,sūnzi,grandson,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:146,Backdrop Person Arrow
+sunnv-granddaughter.webp,孙女,sūnnǚ,granddaughter,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:154,Backdrop Person Arrow
+qinqi-relative.webp,亲戚,qīnqi,relative (family),4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:124,Backdrop Person PaperLantern
+minzu-ethnic.webp,民族,mínzú,ethnic group,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:181,Backdrop Person
+jiaxiang-hometown.webp,家乡,jiāxiāng,hometown; home region,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:171,Backdrop HouseFront
+jiejiari-public.webp,节假日,jiéjiàrì,public holidays and festivals,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:192,Backdrop Calendar PaperLantern
+jiari-day.webp,假日,jiàrì,day off; holiday,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:202,Backdrop
+xiongdi-brothers.webp,兄弟,xiōngdì,brothers,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:162,Backdrop Person
+yuefen-month.webp,月份,yuèfèn,month (of the year),4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:231,Backdrop Label
+mo-end.webp,末,mò,end (of a period),4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:242,Backdrop Label
+niandi-end.webp,年底,niándǐ,end of the year,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:221,Backdrop Calendar Label Sparkle
+hongbao-red.webp,红包,hóngbāo,red envelope (gift money),4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:212,Backdrop Envelope Sparkle
+daolai-arrive.webp,到来,dàolái,to arrive; arrival,4,hsk4-u17,core,image,src/components/scenes/hsk4-u17.tsx:254,Backdrop Sparkle Arrow Label
+aiqing-romantic.webp,爱情,àiqíng,romantic love,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:55,Backdrop Person Heart
+langman-romantic.webp,浪漫,làngmàn,romantic,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:65,Backdrop Moon Heart Sparkle
+yuehui-date.webp,约会,yuēhuì,to date; a date,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:83,Backdrop Person Heart
+xingfu-happy.webp,幸福,xìngfú,happy (life); happiness,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:97,Backdrop Person Sparkle Heart
+yisheng-whole.webp,一生,yìshēng,whole life,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:109,Backdrop Person Arrow
+yongyuan-forever.webp,永远,yǒngyuǎn,forever; always,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:121,Backdrop Heart Sparkle
+youqing-friendship.webp,友情,yǒuqíng,friendship,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:136,Backdrop Person Arm Sparkle
+ganqing-feelings.webp,感情,gǎnqíng,feelings; bond,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:148,Backdrop Person Heart
+xin-heart.webp,心,xīn,heart,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:158,Backdrop Heart
+neixin-inner.webp,内心,nèixīn,inner heart; deep inside,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:165,Backdrop Heart
+xinqing-mood.webp,心情,xīnqíng,mood,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:174,Backdrop MoodFace
+aixin-kindness.webp,爱心,àixīn,kindness; caring heart,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:188,Backdrop Person Arm Heart
+wuhui-misunderstand.webp,误会,wùhuì,to misunderstand; misunderstanding,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:198,Backdrop Person ThoughtBubble Heart Label
+shangxin-sad.webp,伤心,shāngxīn,sad; heartbroken,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:221,Backdrop Person Heart
+nandao-don.webp,难道,nándào,(don't tell me …?; surely not …?),4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:212,Backdrop Person Arm Label
+guyi-purpose.webp,故意,gùyì,on purpose,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:229,Backdrop Target Person Arm
+xianmu-envy.webp,羡慕,xiànmù,to envy; to admire,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:237,Backdrop Person Sparkle ThoughtBubble
+daoqian-apologise.webp,道歉,dàoqiàn,to apologise,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:250,Backdrop Person Arrow
+baoqian-sorry.webp,抱歉,bàoqiàn,sorry (feeling bad),4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:261,Backdrop Person Arm Heart
+yuanliang-forgive.webp,原谅,yuánliàng,to forgive,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:271,Backdrop Person Heart Sparkle
+bao-hold.webp,抱,bào,to hold in one’s arms; to hug,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:282,Backdrop Person Cake Arm
+pei-keep.webp,陪,péi,to keep someone company,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:291,Backdrop Person Heart Arrow
+zhichi-support.webp,支持,zhīchí,to support,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:301,Backdrop Person Arm
+guli-encourage.webp,鼓励,gǔlì,to encourage,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:314,Backdrop Person Sparkle
+huxiang-each.webp,互相,hùxiāng,each other,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:324,Backdrop Person Arrow
+xianghu-mutual.webp,相互,xiānghù,mutual; mutually (formal),4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:333,Backdrop Arrow
+xiangfa-idea.webp,想法,xiǎngfǎ,idea; opinion,4,hsk4-u18,core,image,src/components/scenes/hsk4-u18.tsx:346,Backdrop Person Bulb
+jiating-family.webp,家庭,jiātíng,family; household,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:74,Backdrop HouseFront Person Heart
+fumu-parents.webp,父母,fùmǔ,parents,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:86,Backdrop Person Heart
+fuqin-father.webp,父亲,fùqīn,father,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:94,Backdrop Person
+muqin-mother.webp,母亲,mǔqīn,mother,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:102,Backdrop Person Heart
+jiazhang-parent.webp,家长,jiāzhǎng,parent (of a pupil),4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:110,Backdrop School Person Arm
+lia-two.webp,俩,liǎ,the two (of them),4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:119,Backdrop Person Label
+funv-father.webp,父女,fùnǚ,father and daughter,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:128,Backdrop Person Arm
+fuzi-father.webp,父子,fùzǐ,father and son,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:136,Backdrop Person Ball
+munv-mother.webp,母女,mǔnǚ,mother and daughter,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:144,Backdrop Person Arm
+muzi-mother.webp,母子,mǔzǐ,mother and son,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:152,Backdrop Person Arm
+sheng-born.webp,生,shēng,to be born; raw,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:160,Backdrop Sparkle
+ertong-children.webp,儿童,értóng,children,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:174,Backdrop Person Sparkle
+tongnian-childhood.webp,童年,tóngnián,childhood,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:185,Backdrop Frame Person Ball
+meng-dream.webp,梦,mèng,dream,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:195,Backdrop ThoughtBubble Sparkle SleepyHead
+zuomeng-dream.webp,做梦,zuòmèng,to dream,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:206,Backdrop Bed SleepyHead Label ThoughtBubble Sparkle Heart
+dangshi-time.webp,当时,dāngshí,at that time,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:219,Backdrop Frame Person
+congci-from.webp,从此,cóngcǐ,from then on,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:231,Backdrop Arrow Sparkle Heart
+wu-without.webp,无,wú,without; to have no,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:242,Backdrop
+nianling-age.webp,年龄,niánlíng,age,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:285,Backdrop Person Label
+shaonian-teenager.webp,少年,shàonián,teenager,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:251,Backdrop Person Label
+qingnian-young.webp,青年,qīngnián,young adult,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:259,Backdrop Person Label
+zhongnian-middle.webp,中年,zhōngnián,middle age,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:268,Backdrop Person Label
+laonian-old.webp,老年,lǎonián,old age,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:275,Backdrop Person Label
+rizi-days.webp,日子,rìzi,days; life (time lived),4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:298,Backdrop Calendar Sparkle
+linghuaqian-pocket.webp,零花钱,línghuāqián,pocket money,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:309,Backdrop Person MoneyCoin
+gan-huor-do.webp,干活儿,gàn huór,to do chores; to work,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:320,Backdrop Person Broom
+lan-lazy.webp,懒,lǎn,lazy,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:328,Backdrop SleepyHead Label
+ben-clumsy.webp,笨,bèn,clumsy; slow-witted,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:340,Backdrop Person Mark Arm
+piping-criticise.webp,批评,pīpíng,to criticise; to scold,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:349,Backdrop Person Arm
+biaoyang-praise.webp,表扬,biǎoyáng,to praise,4,hsk4-u19,core,image,src/components/scenes/hsk4-u19.tsx:358,Backdrop Person Arm Sparkle
+jiaoyu-educate.webp,教育,jiàoyù,to educate; education,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:65,Backdrop Board Person Arm
+yange-strict.webp,严格,yángé,strict,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:75,Backdrop Person Arm
+yunxu-allow.webp,允许,yǔnxǔ,to allow,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:86,Backdrop Person Mark
+guiding-stipulate.webp,规定,guīdìng,to stipulate; rule,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:96,Backdrop Phone
+naixin-patient.webp,耐心,nàixīn,patient; patience,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:112,Backdrop Person Heart
+taidu-attitude.webp,态度,tàidu,attitude,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:124,Backdrop Person Mark
+haochu-benefit.webp,好处,hǎochu,benefit; advantage,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:137,Backdrop Arrow Heart Sparkle
+huaichu-harm.webp,坏处,huàichu,harm; disadvantage,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:148,Backdrop Person Phone Arrow Label
+youdian-strong.webp,优点,yōudiǎn,strong point; merit,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:157,Backdrop Badge Sparkle
+quedian-weak.webp,缺点,quēdiǎn,weak point; shortcoming,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:167,Backdrop Badge
+xingge-personality.webp,性格,xìnggé,personality,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:176,Backdrop Person ThoughtBubble Heart
+fangmian-aspect.webp,方面,fāngmiàn,aspect; side,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:191,Backdrop Sparkle
+chengshi-honest.webp,诚实,chéngshí,honest,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:201,Backdrop Person Heart Arm Mark
+yonggan-brave.webp,勇敢,yǒnggǎn,brave,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:210,Backdrop Person Sparkle
+limao-polite.webp,礼貌,lǐmào,polite; manners,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:220,Backdrop Person Sparkle
+zunzhong-respect.webp,尊重,zūnzhòng,to respect,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:230,Backdrop Person Arm Heart
+zeren-responsibility.webp,责任,zérèn,responsibility,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:240,Backdrop Person Arm
+lijie-understand.webp,理解,lǐjiě,to understand (someone),4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:250,Backdrop Person ThoughtBubble Heart Mark
+kanfa-view.webp,看法,kànfǎ,view; opinion,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:265,Backdrop Speech
+yijian-suggestion.webp,意见,yìjiàn,suggestion; objection,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:276,Backdrop Person Arm Speech
+jiaoliu-communicate.webp,交流,jiāoliú,to communicate; to exchange,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:287,Backdrop Person Speech
+fandui-oppose.webp,反对,fǎnduì,to oppose,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:300,Backdrop Person Arm Mark
+xiangfan-opposite.webp,相反,xiāngfǎn,opposite; on the contrary,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:309,Backdrop Arrow
+duiyu-regarding.webp,对于,duìyú,regarding; as for,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:318,Backdrop Label Person Arrow
+yu-formal.webp,与,yǔ,with (formal),4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:327,Backdrop Person Arm
+tongyang-likewise.webp,同样,tóngyàng,likewise; equally,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:337,Backdrop Person Heart
+xiangtong-identical.webp,相同,xiāngtóng,identical; the same,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:347,Backdrop Mark
+piqi-temper.webp,脾气,píqi,temper,4,hsk4-u20,core,image,src/components/scenes/hsk4-u20.tsx:356,Backdrop Person
+banshi-run.webp,办事,bànshì,to run an errand; to get things done,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:213,Backdrop Counter Place RinaArt Form
+paidui-queue.webp,排队,páiduì,to queue; to line up,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:223,Backdrop Counter Head
+cun-deposit.webp,存,cún,to deposit; to save; to store,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:233,Backdrop Banknote Arrow Piggy Label
+qu-take.webp,取,qǔ,to take out; to withdraw; to collect,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:242,Backdrop Banknote Place LiArt
+banli-handle.webp,办理,bànlǐ,"to handle; to apply for (a card, a service)",4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:254,Backdrop Counter BankCard Sparkle
+shunxu-order.webp,顺序,shùnxù,order; sequence,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:263,Backdrop Label Arrow
+biaoge-form.webp,表格,biǎogé,form (to fill in); table,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:276,Backdrop Form
+biao-form.webp,表,biǎo,form; table; watch; meter,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:283,Backdrop Form
+zhengming-prove.webp,证明,zhèngmíng,to prove; proof; certificate,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:293,Backdrop
+huiyuan-member.webp,会员,huìyuán,member,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:305,Backdrop BankCard Place RinaArt Sparkle
+fei-fee.webp,费,fèi,fee; charge (电费 electricity bill),4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:316,Backdrop MoneyCoin
+feiyong-cost.webp,费用,fèiyòng,cost; expenses,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:325,Backdrop Label MoneyCoin
+ji-send.webp,寄,jì,to send by post,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:341,Backdrop Parcel Arrow House
+shu-count.webp,数,shǔ,to count,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:349,Backdrop Label Place LiArt
+shuliang-quantity.webp,数量,shùliàng,quantity; amount,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:363,Backdrop Parcel Bubble
+suan-calculate.webp,算,suàn,to calculate; to work out,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:371,Backdrop Label
+shuoming-explain.webp,说明,shuōmíng,to explain; explanation,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:384,Backdrop Place WangArt Parcel Bubble
+shuomingshu-instruction.webp,说明书,shuōmíngshū,instruction manual,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:394,Backdrop Phone
+tongzhi-notice.webp,通知,tōngzhī,notice; to notify,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:403,Backdrop Label AirCon
+shifu-repairman.webp,师傅,shīfu,repairman; (polite address for a worker or driver),4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:415,Backdrop Place WorkerArt Wrench
+shangmen-come.webp,上门,shàngmén,to come to the door; home visit,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:424,Backdrop Door Place WorkerArt Arrow
+mafan-trouble.webp,麻烦,máfan,to trouble (someone); troublesome,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:434,Backdrop Place RinaArt AirCon WorkerArt Bubble
+darao-disturb.webp,打扰,dǎrǎo,to disturb; excuse me (for interrupting),4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:447,Backdrop Place WangArt RinaArt Bubble
+bubi-need.webp,不必,búbì,need not; no need to,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:460,Backdrop Place LiArt Bubble
+shouru-income.webp,收入,shōurù,income,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:471,Backdrop Place FamilyArt Banknote Arrow
+sheng-save.webp,省,shěng,"to save (money, time); province",4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:482,Backdrop Piggy MoneyCoin Bowl Sparkle
+sheng-left.webp,剩,shèng,to be left over; to remain,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:491,Backdrop Banknote Bubble
+huixin-write.webp,回信,huíxìn,to write back; reply letter,4,hsk4-u21,core,image,src/components/scenes/hsk4-u21.tsx:500,Backdrop Envelope Arrow
+diao-drop.webp,掉,diào,to drop; to fall; to lose,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:129,Backdrop
+nong-do.webp,弄,nòng,to do; to make; to handle (弄丢 to lose),4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:138,Backdrop Place RinaArt Label Purse
+huran-suddenly.webp,忽然,hūrán,suddenly,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:149,Backdrop Place RinaArt Label
+yuanlai-so.webp,原来,yuánlái,so it turns out; original(ly),4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:159,Backdrop Purse Place LiArt Sparkle
+jingran-unexpectedly.webp,竟然,jìngrán,unexpectedly; actually (to one’s surprise),4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:171,Backdrop Purse Face Label
+chijing-surprised.webp,吃惊,chījīng,to be surprised; shocked,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:179,Backdrop Face
+jingcha-police.webp,警察,jǐngchá,police; police officer,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:186,Backdrop Place OfficerArt
+han-shout.webp,喊,hǎn,to shout; to call out,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:194,Backdrop Place RinaArt Label
+lengjing-calm.webp,冷静,lěngjìng,calm; to calm down,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:204,Backdrop Face
+qingkuang-situation.webp,情况,qíngkuàng,situation; what happened,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:211,Backdrop Place OfficerArt RinaArt
+zhihao-have.webp,只好,zhǐhǎo,have no choice but to,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:224,Backdrop Place OfficerArt
+yexu-perhaps.webp,也许,yěxǔ,perhaps; maybe,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:236,Backdrop Place LiArt Bus Label
+kongpa-am.webp,恐怕,kǒngpà,I am afraid (that); probably,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:249,Backdrop Face Purse Label
+huaiyi-suspect.webp,怀疑,huáiyí,to suspect; to doubt,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:258,Backdrop Place RinaArt Label
+wufa-unable.webp,无法,wúfǎ,unable to; no way to,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:271,Backdrop
+chadianr-almost.webp,差点儿,chàdiǎnr,almost; nearly,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:281,Backdrop Place RinaArt Bubble
+qiao-what.webp,巧,qiǎo,what a coincidence; skilful,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:322,Backdrop Place RinaArt LiArt Sparkle
+que-but.webp,却,què,but; yet (contrary to what you expect),4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:291,Backdrop Purse Banknote Label
+po-broken.webp,破,pò,broken; torn; to break,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:336,Backdrop Purse
+kexi-pity.webp,可惜,kěxī,it is a pity; too bad,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:301,Backdrop Face
+houhui-regret.webp,后悔,hòuhuǐ,to regret,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:309,Backdrop Place RinaArt Label
+jiaojing-traffic.webp,交警,jiāojǐng,traffic police,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:350,Backdrop Place OfficerArt
+chesu-speed.webp,车速,chēsù,speed of a vehicle,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:342,Backdrop Speedometer Label
+weixian-dangerous.webp,危险,wēixiǎn,dangerous; danger,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:362,Backdrop
+huo-fire.webp,火,huǒ,fire,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:370,Backdrop Flame
+zhaohuo-catch.webp,着火,zháohuǒ,to catch fire,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:377,Backdrop Car Flame Place WangArt
+juban-hold.webp,举办,jǔbàn,to hold; to organise (an event),4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:96,Backdrop Place WangArt Poster Mic
+juxing-held.webp,举行,jǔxíng,to be held; to take place,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:107,Backdrop Stage Mic Sparkle
+huodong-activity.webp,活动,huódòng,activity; event,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:116,Backdrop
+baoming-sign.webp,报名,bàomíng,to sign up; to register,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:127,Backdrop Poster Label Place RinaArt
+qi-period.webp,期,qī,period; session; issue (of a magazine),4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:143,Backdrop Calendar Label
+ju-raise.webp,举,jǔ,to raise; to lift (举手 raise your hand),4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:151,Backdrop Place LiArt
+youxiu-excellent.webp,优秀,yōuxiù,excellent; outstanding,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:173,Backdrop Label
+duoshu-majority.webp,多数,duōshù,majority; most,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:181,Backdrop Voter
+shaoshu-minority.webp,少数,shǎoshù,minority; a few,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:189,Backdrop Voter
+wei-choose.webp,为,wéi,as; to be (选……为…… choose … as …),4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:161,Backdrop Place RinaArt Sparkle
+jiaru-join.webp,加入,jiārù,to join,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:197,Backdrop Voter Place LiArt
+renshu-number.webp,人数,rénshù,number of people,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:209,Backdrop Voter Bubble
+quanbu-all.webp,全部,quánbù,all; whole; entirely,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:218,Backdrop Label
+suoyou-all.webp,所有,suǒyǒu,all; every,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:230,Backdrop Voter
+fengfu-rich.webp,丰富,fēngfù,rich; varied; plentiful,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:239,Backdrop Mic Sparkle
+ru-enter.webp,入,rù,to enter; to go in,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:262,Backdrop
+jinru-enter.webp,进入,jìnrù,to enter; to get into,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:251,Backdrop Place RinaArt
+biaoxian-perform.webp,表现,biǎoxiàn,to perform; to do (well or badly); performance,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:270,Backdrop Stage Place RinaArt Mic
+buguan-no.webp,不管,bùguǎn,"no matter (what, how …)",4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:280,Backdrop Place LiArt
+deyi-pleased.webp,得意,déyì,pleased with oneself; proud,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:292,Backdrop Place LiArt Label
+huode-win.webp,获得,huòdé,to win; to obtain,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:302,Backdrop Place RinaArt Trophy
+qude-achieve.webp,取得,qǔdé,to achieve; to gain,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:311,Backdrop
+chenggong-success.webp,成功,chénggōng,success; successful,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:321,Backdrop Sparkle
+chengwei-become.webp,成为,chéngwéi,to become,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:330,Backdrop Place RinaArt
+xiaoshuo-novel.webp,小说,xiǎoshuō,novel; fiction,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:109,Backdrop Place RinaArt OpenBook
+zuojia-writer.webp,作家,zuòjiā,writer; author (by profession),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:118,Backdrop Place WangArt Page Pen
+zuopin-work.webp,作品,zuòpǐn,work (of art or writing),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:129,Backdrop Book Sparkle
+zuozhe-author.webp,作者,zuòzhě,author (of a particular text),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:138,Backdrop Book Place LiArt
+duzhe-reader.webp,读者,dúzhě,reader,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:149,Backdrop Place RinaArt LiArt Book
+pian-measure-2.webp,篇,piān,(measure word for essays and articles),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:163,Backdrop Page Label
+zazhi-magazine.webp,杂志,zázhì,magazine,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:170,Backdrop
+wenzhang-article.webp,文章,wénzhāng,article; essay,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:180,Backdrop
+tu-picture.webp,图,tú,picture; drawing; chart,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:190,Backdrop OpenBook
+fu-measure.webp,幅,fú,(measure word for paintings),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:196,Backdrop Painting
+shou-measure.webp,首,shǒu,(measure word for songs and poems),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:203,Backdrop Place LiArt Label
+dai-bag.webp,袋,dài,bag; (measure word: a bag of),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:215,Backdrop
+youqu-interesting.webp,有趣,yǒuqù,interesting; amusing,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:224,Backdrop Place RinaArt OpenBook Sparkle
+wuliao-boring.webp,无聊,wúliáo,boring; bored,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:235,Backdrop Place LiArt Label
+xiaohua-joke.webp,笑话,xiàohua,joke,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:246,Backdrop Place LiArt Bubble RinaArt Label
+haoxiao-funny.webp,好笑,hǎoxiào,funny,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:259,Backdrop Laugh Label
+kai-wanxiao-joke.webp,开玩笑,kāi wánxiào,to joke; to kid,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:267,Backdrop Place LiArt RinaArt Bubble
+neirong-content.webp,内容,nèiróng,content,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:279,Backdrop Book
+wenzi-writing.webp,文字,wénzì,writing system; written words,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:289,Backdrop
+gai-correct.webp,改,gǎi,to correct; to change,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:301,Backdrop Page Pen
+shuofa-way.webp,说法,shuōfǎ,way of saying something; view,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:308,Backdrop Bubble
+jiaozuo-called.webp,叫作,jiàozuò,to be called; to be known as,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:317,Backdrop Book Label
+yinqi-cause.webp,引起,yǐnqǐ,to cause; to arouse (interest),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:326,Backdrop Label
+fanyi-translate.webp,翻译,fānyì,to translate; translator,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:340,Backdrop Label
+zhi-formal.webp,之,zhī,(formal) of (之一 one of),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:350,Backdrop Label
+zhe-suffix.webp,者,zhě,(suffix) person who … (报名者 applicant),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:360,Backdrop Place RinaArt Pointer
+jiushi-just.webp,就是,jiùshì,just (do it); exactly (……就是了 that’s all),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:371,Backdrop Place WangArt Bubble
+deng-so.webp,等,děng,and so on; etc.,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:380,Backdrop Book
+kexue-science.webp,科学,kēxué,science,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:172,Backdrop Flask Sparkle
+yanjiu-research.webp,研究,yánjiū,to research; to study,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:186,Backdrop
+jishu-technique.webp,技术,jìshù,technique; technology,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:197,Backdrop Gear
+keji-science.webp,科技,kējì,science and technology,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:208,Backdrop Phone Gear Train Sparkle
+shiji-century.webp,世纪,shìjì,century,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:222,Backdrop Label
+chuxian-appear.webp,出现,chūxiàn,to appear,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:237,Backdrop Sparkle
+chansheng-bring.webp,产生,chǎnshēng,to bring about; to produce,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:250,Backdrop Phone Label Sparkle
+shengming-life.webp,生命,shēngmìng,life,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:260,Backdrop Sprout
+huo-alive.webp,活,huó,alive; to live,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:273,Backdrop Fish
+fachu-give.webp,发出,fāchū,"to give off (a sound, light)",4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:283,Backdrop Phone SoundWaves
+yonglai-used.webp,用来,yònglái,to be used for,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:292,Backdrop Phone Arrow
+yongyu-used.webp,用于,yòngyú,to be used in,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:304,Backdrop
+shiyong-use.webp,使用,shǐyòng,to use,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:314,Backdrop Phone Hand
+zuoyong-effect.webp,作用,zuòyòng,effect; role,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:327,Backdrop Sprout Arrow Sparkle
+qidao-play.webp,起到,qǐdào,to play (a role),4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:336,Backdrop Place RinaArt
+xiaoguo-result.webp,效果,xiàoguǒ,result; effect,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:356,Backdrop Check
+youxiao-effective.webp,有效,yǒuxiào,effective,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:366,Backdrop Medicine Check
+jiakuai-speed.webp,加快,jiākuài,to speed up,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:379,Backdrop Place LiArt
+dada-greatly.webp,大大,dàdà,greatly,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:395,Backdrop Arrow Sparkle
+bianyu-easy.webp,便于,biànyú,easy to; handy for,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:404,Backdrop Hand Check
+bujin-not.webp,不仅,bùjǐn,not only,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:430,Backdrop Train Label Sparkle
+buguang-not.webp,不光,bùguāng,not only (spoken),4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:416,Backdrop Phone Label
+shiji-practical.webp,实际,shíjì,practical; reality,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:442,Backdrop Arrow
+shijishang-fact.webp,实际上,shíjìshang,in fact,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:464,Backdrop
+ran-er-however.webp,然而,rán'ér,however,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:480,Backdrop
+diaocha-survey.webp,调查,diàochá,survey; to investigate,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:502,Backdrop
+huoqu-obtain.webp,获取,huòqǔ,to obtain; to get,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:545,Backdrop Arrow Phone
+liang-amount.webp,量,liàng,amount; quantity,4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:533,Backdrop
+bei-times.webp,倍,bèi,times (as much),4,hsk4-u25,core,image,src/components/scenes/hsk4-u25.tsx:521,Backdrop Apple Label
+shehui-society.webp,社会,shèhuì,society,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:85,Backdrop Tower Person
+jizhe-reporter.webp,记者,jìzhě,reporter,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:99,Backdrop Place LiArt
+guanggao-advertisement.webp,广告,guǎnggào,advertisement,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:116,Backdrop Label Sparkle
+tuichu-launch.webp,推出,tuīchū,to launch; to bring out,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:128,Backdrop Sparkle
+tigong-provide.webp,提供,tígōng,to provide,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:139,Backdrop Cup Bowl
+cheng-town.webp,城,chéng,town; city,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:149,Backdrop
+qu-district.webp,区,qū,district; area,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:162,Backdrop MapPin
+shiqu-city.webp,市区,shìqū,city centre; urban area,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:183,Backdrop Tower
+jiaoqu-suburbs.webp,郊区,jiāoqū,suburbs,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:196,Backdrop House Tree
+guoji-international.webp,国际,guójì,international,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:211,Backdrop
+nongcun-countryside.webp,农村,nóngcūn,countryside,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:233,Backdrop House Tree
+cun-village.webp,村,cūn,village,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:245,Backdrop House
+tu-soil.webp,土,tǔ,soil; dust,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:258,Backdrop
+putong-ordinary.webp,普通,pǔtōng,ordinary,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:276,Backdrop
+zengjia-increase.webp,增加,zēngjiā,to increase,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:295,Backdrop
+pingchang-usually.webp,平常,píngcháng,usually; normally,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:311,Backdrop
+richang-daily.webp,日常,rìcháng,daily; everyday,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:327,Backdrop Bowl
+pubian-common.webp,普遍,pǔbiàn,common; widespread,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:343,Backdrop Person
+shaojian-rare.webp,少见,shǎojiàn,rare,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:360,Backdrop Sparkle
+xianyou-existing.webp,现有,xiànyǒu,existing; now have,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:377,Backdrop Label
+xuduo-many.webp,许多,xǔduō,many; a lot of,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:393,Backdrop Person
+daliang-large.webp,大量,dàliàng,a large amount,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:407,Backdrop Newspaper
+shaoliang-small.webp,少量,shǎoliàng,a small amount,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:418,Backdrop
+qizhong-among.webp,其中,qízhōng,among them,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:433,Backdrop
+gedi-all.webp,各地,gèdì,all places; everywhere,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:450,Backdrop MapPin
+gezhong-all.webp,各种,gèzhǒng,all kinds of,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:471,Backdrop Apple
+duoyang-varied.webp,多样,duōyàng,varied; diverse,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:491,Backdrop
+shenzhi-even.webp,甚至,shènzhì,even,4,hsk4-u26,core,image,src/components/scenes/hsk4-u26.tsx:507,Backdrop Place RinaArt Newspaper Person Label Sparkle
+zhaopin-recruit.webp,招聘,zhāopìn,to recruit; to hire,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:121,Backdrop Label Person
+dagong-work.webp,打工,dǎgōng,to work a part-time job,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:133,Backdrop Place RinaArt
+danwei-workplace.webp,单位,dānwèi,workplace; employer,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:147,Backdrop
+bumen-department.webp,部门,bùmén,department,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:167,Backdrop Person
+renyuan-staff.webp,人员,rényuán,staff; personnel,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:189,Backdrop Person
+tiaojian-requirement.webp,条件,tiáojiàn,requirement; condition,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:205,Backdrop Label
+fuhe-meet.webp,符合,fúhé,to meet; to fit,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:220,Backdrop PuzzlePiece Check
+biye-graduate.webp,毕业,bìyè,to graduate,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:230,Backdrop GradCap Sparkle
+biyesheng-graduate.webp,毕业生,bìyèshēng,graduate,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:242,Backdrop Place LiArt GradCap
+nenggou-able.webp,能够,nénggòu,to be able to,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:255,Backdrop Place RinaArt Bubble Check
+gongzi-wages.webp,工资,gōngzī,wages; pay,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:265,Backdrop Banknote
+zhengshi-formal.webp,正式,zhèngshì,formal; official,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:274,Backdrop Check
+zanshi-time.webp,暂时,zànshí,for the time being,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:289,Backdrop
+muqian-present.webp,目前,mùqián,at present,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:304,Backdrop
+zhuanmen-specially.webp,专门,zhuānmén,specially; specialised,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:319,Backdrop
+jingyan-experience.webp,经验,jīngyàn,experience (know-how),4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:329,Backdrop
+jingli-experience.webp,经历,jīnglì,experience (what you went through),4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:361,Backdrop
+congzhong-from.webp,从中,cóngzhōng,from it; out of it,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:384,Backdrop
+queshao-lack.webp,缺少,quēshǎo,to lack,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:400,Backdrop PuzzlePiece Label
+que-short.webp,缺,quē,to be short of,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:411,Backdrop Person Label
+yingpin-apply.webp,应聘,yìngpìn,to apply for a job,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:425,Backdrop Place RinaArt WangArt Paper
+lianxi-contact.webp,联系,liánxì,to contact,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:438,Backdrop Phone Sparkle
+jingzheng-competition.webp,竞争,jìngzhēng,competition; to compete,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:448,Backdrop Person
+kaolv-think.webp,考虑,kǎolǜ,to think over; to consider,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:469,Backdrop Place LiArt Label
+jieshou-accept.webp,接受,jiēshòu,to accept,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:481,Backdrop Check
+jiran-since.webp,既然,jìrán,since; now that,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:495,Backdrop House
+bingqie-also.webp,并且,bìngqiě,and also; moreover,4,hsk4-u27,core,image,src/components/scenes/hsk4-u27.tsx:514,Backdrop GradCap Label
 mianshi-interview.webp,面试,miànshì,interview,4,hsk4-u28,core,svg,src/components/scenes/hsk4-u28.tsx:118,Backdrop Place RinaArt WangArt Desk
 duifang-other.webp,对方,duìfāng,the other person,4,hsk4-u28,core,svg,src/components/scenes/hsk4-u28.tsx:131,Backdrop Place RinaArt LiArt
 tan-talk.webp,谈,tán,to talk; to discuss,4,hsk4-u28,core,svg,src/components/scenes/hsk4-u28.tsx:145,Backdrop Place WangArt RinaArt
