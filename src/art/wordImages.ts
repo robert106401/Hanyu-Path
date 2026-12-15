@@ -4,4 +4,8 @@ import type { WordId } from '../content/words';
 
 /** WORD_IMAGES maps each word that has a drawn image to its file; WordPicture prefers it over the SVG scene. */
 export const WORD_IMAGES: Partial<Record<WordId, ImageSourcePropType>> = {
+  '你好': require('../../assets/art/words/ni-hao-hello.webp'),
+  '老师': require('../../assets/art/words/laoshi-teacher.webp'),
+  '谢谢': require('../../assets/art/words/xiexie-thank.webp'),
+  '学生': require('../../assets/art/words/xuesheng-student.webp'),
 };

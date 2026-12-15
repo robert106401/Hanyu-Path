@@ -1,10 +1,10 @@
 file,word,pinyin,english,level,unit,priority,status,svg_source,svg_parts
-ni-hao-hello.webp,你好,nǐ hǎo,hello,1,hsk1-u1,core,svg,src/components/scenes/hsk1-core.tsx:33,Place RinaArt Hand Bubble
+ni-hao-hello.webp,你好,nǐ hǎo,hello,1,hsk1-u1,core,image,src/components/scenes/hsk1-core.tsx:33,Place RinaArt Hand Bubble
 nin-you.webp,您,nín,you (polite),1,hsk1-u1,core,svg,src/components/scenes/hsk1-core.tsx:42,Place RinaArt WangArt Sparkle
 hao-good.webp,好,hǎo,good; well,1,hsk1-u1,core,svg,src/components/scenes/hsk1-core.tsx:54,Sparkle
-laoshi-teacher.webp,老师,lǎoshī,teacher,1,hsk1-u1,core,svg,src/components/scenes/hsk1-core.tsx:68,Place WangArt
+laoshi-teacher.webp,老师,lǎoshī,teacher,1,hsk1-u1,core,image,src/components/scenes/hsk1-core.tsx:68,Place WangArt
 zaijian-goodbye.webp,再见,zàijiàn,goodbye,1,hsk1-u1,core,svg,src/components/scenes/hsk1-core.tsx:80,Place LiArt Hand
-xiexie-thank.webp,谢谢,xièxie,thank you,1,hsk1-u1,core,svg,src/components/scenes/hsk1-core.tsx:98,Place RinaArt Sparkle
+xiexie-thank.webp,谢谢,xièxie,thank you,1,hsk1-u1,core,image,src/components/scenes/hsk1-core.tsx:98,Place RinaArt Sparkle
 bu-keqi-you.webp,不客气,bú kèqi,you're welcome,1,hsk1-u1,core,svg,src/components/scenes/hsk1-core.tsx:110,Place LiArt Sparkle
 duibuqi-sorry.webp,对不起,duìbuqǐ,sorry,1,hsk1-u1,core,svg,src/components/scenes/hsk1-core.tsx:124,Place LiArt
 mei-guanxi-ok.webp,没关系,méi guānxi,it's OK,1,hsk1-u1,core,svg,src/components/scenes/hsk1-core.tsx:137,Place RinaArt
@@ -18,7 +18,7 @@ ma-yes.webp,吗,ma,(yes/no question),1,hsk1-u1,core,svg,src/components/scenes/hs
 ne-follow.webp,呢,ne,and …? (follow-up),1,hsk1-u1,core,svg,src/components/scenes/hsk1-core.tsx:250,Place LiArt RinaArt
 lina-rina.webp,丽娜,Lìnà,Rina (name),1,hsk1-u1,core,svg,src/components/scenes/hsk1-core.tsx:1031,Place RinaArt
 li-ming-li.webp,李明,Lǐ Míng,Li Ming (name),1,hsk1-u1,core,svg,src/components/scenes/hsk1-core.tsx:1039,Place LiArt
-xuesheng-student.webp,学生,xuésheng,student,1,hsk1-u1,core,svg,src/components/scenes/hsk1-core.tsx:265,Place LiArt
+xuesheng-student.webp,学生,xuésheng,student,1,hsk1-u1,core,image,src/components/scenes/hsk1-core.tsx:265,Place LiArt
 ren-person.webp,人,rén,person,1,hsk1-u1,core,svg,src/components/scenes/hsk1-core.tsx:278,
 zhongguo-china.webp,中国,Zhōngguó,China,1,hsk1-u1,core,svg,src/components/scenes/hsk1-core.tsx:288,
 yindunixiya-indonesia.webp,印度尼西亚,Yìndùníxīyà,Indonesia,1,hsk1-u1,core,svg,src/components/scenes/hsk1-core.tsx:470,
