@@ -1908,52 +1908,52 @@ daodi-after.webp,到底,dàodǐ,after all; on earth (in questions),4,hsk4-u33,co
 jiujing-actually.webp,究竟,jiūjìng,"actually; exactly (in questions, formal)",4,hsk4-u33,core,svg,src/components/scenes/hsk4-u33.tsx:265,Backdrop Label
 wulun-no.webp,无论,wúlùn,no matter (what/how),4,hsk4-u33,core,svg,src/components/scenes/hsk4-u33.tsx:273,Backdrop Cloud Drop Place RinaArt Mark
 bulun-no.webp,不论,búlùn,"no matter (what/how), same as 无论",4,hsk4-u33,core,svg,src/components/scenes/hsk4-u33.tsx:291,Backdrop Place LiArt WangArt Label RinaArt Mark
-qianzheng-visa.webp,签证,qiānzhèng,visa,4,hsk4-u34,core,svg,src/components/scenes/hsk4-u34.tsx:104,Backdrop Label
-shiguan-embassy.webp,使馆,shǐguǎn,embassy,4,hsk4-u34,core,svg,src/components/scenes/hsk4-u34.tsx:119,Backdrop IndonesiaFlag Place RinaArt
-zhengjian-id.webp,证件,zhèngjiàn,ID papers; documents,4,hsk4-u34,core,svg,src/components/scenes/hsk4-u34.tsx:134,Backdrop Passport IdCard
-youyu-because.webp,由于,yóuyú,because of; due to,4,hsk4-u34,core,svg,src/components/scenes/hsk4-u34.tsx:142,Backdrop Cloud Drop Arrow
-yuanyin-reason.webp,原因,yuányīn,reason; cause,4,hsk4-u34,core,svg,src/components/scenes/hsk4-u34.tsx:168,Backdrop Place LiArt Label
-shenfenzheng-id.webp,身份证,shēnfènzhèng,ID card,4,hsk4-u34,core,svg,src/components/scenes/hsk4-u34.tsx:186,Backdrop IdCard
-zheng-card.webp,证,zhèng,card; certificate (学生证 student card),4,hsk4-u34,core,svg,src/components/scenes/hsk4-u34.tsx:192,Backdrop IdCard
-guoji-nationality.webp,国籍,guójí,nationality,4,hsk4-u34,core,svg,src/components/scenes/hsk4-u34.tsx:200,Backdrop IndonesiaFlag
-yinci-therefore.webp,因此,yīncǐ,therefore; so,4,hsk4-u34,core,svg,src/components/scenes/hsk4-u34.tsx:213,Backdrop Cloud Drop Arrow Mark
-xiu-fix.webp,修,xiū,to fix; to repair,4,hsk4-u34,core,svg,src/components/scenes/hsk4-u34.tsx:225,Backdrop Laptop Wrench Hand
-xiuli-repair.webp,修理,xiūlǐ,to repair (more formal than 修),4,hsk4-u34,core,svg,src/components/scenes/hsk4-u34.tsx:233,Backdrop Place LiArt Wrench
-bubian-inconvenience.webp,不便,búbiàn,inconvenience; inconvenient,4,hsk4-u34,core,svg,src/components/scenes/hsk4-u34.tsx:247,Backdrop Mark Place RinaArt
-jieshi-explain.webp,解释,jiěshì,to explain,4,hsk4-u34,core,svg,src/components/scenes/hsk4-u34.tsx:262,Backdrop Arrow Place RinaArt WangArt
-baozheng-guarantee.webp,保证,bǎozhèng,to guarantee; to promise,4,hsk4-u34,core,svg,src/components/scenes/hsk4-u34.tsx:277,Backdrop Place RinaArt Hand Mark
-jiashang-plus.webp,加上,jiāshàng,plus; on top of that,4,hsk4-u34,core,svg,src/components/scenes/hsk4-u34.tsx:288,Backdrop Cloud Drop Label MoodFace
-mengxiang-dream.webp,梦想,mèngxiǎng,dream (wish for the future),4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:65,Backdrop Place RinaArt ThoughtCloud Office Sparkle
-lixiang-ideal.webp,理想,lǐxiǎng,ideal; aspiration,4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:77,Backdrop Sparkle Place RinaArt
-mubiao-goal.webp,目标,mùbiāo,goal; target,4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:95,Backdrop Target
-jianglai-future.webp,将来,jiānglái,the future; in the future,4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:101,Backdrop Label Arrow Place RinaArt Office Sparkle
-jinhou-from.webp,今后,jīnhòu,from now on,4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:115,Backdrop Place RinaArt
-dadao-reach.webp,达到,dádào,to reach; to achieve,4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:136,Backdrop Place RinaArt Sparkle
-mudi-purpose.webp,目的,mùdì,purpose; aim,4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:148,Backdrop Place RinaArt Label
-zuizhong-finally.webp,最终,zuìzhōng,finally; in the end,4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:172,Backdrop Mark
-yanqian-before.webp,眼前,yǎnqián,before one’s eyes; at present,4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:185,Backdrop Place LiArt Sparkle
-jiaqiang-strengthen.webp,加强,jiāqiáng,to strengthen,4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:197,Backdrop Place RinaArt Dumbbell Label
-jianqing-lighten.webp,减轻,jiǎnqīng,to lighten; to ease,4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:208,Backdrop Place RinaArt Arrow LiArt
-jiangdi-lower.webp,降低,jiàngdī,to lower; to reduce,4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:222,Backdrop Label Arrow
-jian-subtract.webp,减,jiǎn,to subtract; to cut down,4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:233,Backdrop Label Coin
-zhide-worth.webp,值得,zhíde,to be worth (doing),4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:242,Backdrop Mark Sparkle
-zhi-worth.webp,值,zhí,to be worth (a price),4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:253,Backdrop Label Coin
-rensheng-life.webp,人生,rénshēng,life (one’s whole life),4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:264,Backdrop Sparkle
-jiao-ao-proud.webp,骄傲,jiāo'ào,proud; arrogant,4,hsk4-u35,core,svg,src/components/scenes/hsk4-u35.tsx:275,Backdrop MoodFace Hand Sparkle
-zhiye-occupation.webp,职业,zhíyè,occupation; career,4,hsk4-u36,core,svg,src/components/scenes/hsk4-u36.tsx:60,Backdrop Briefcase Scales Label
-lvshi-lawyer.webp,律师,lǜshī,lawyer,4,hsk4-u36,core,svg,src/components/scenes/hsk4-u36.tsx:74,Backdrop Place LiArt Briefcase Scales
-falv-law.webp,法律,fǎlǜ,law,4,hsk4-u36,core,svg,src/components/scenes/hsk4-u36.tsx:84,Backdrop Scales Label
-youqi-especially.webp,尤其,yóuqí,especially,4,hsk4-u36,core,svg,src/components/scenes/hsk4-u36.tsx:93,Backdrop Arrow Sparkle
-nengli-ability.webp,能力,nénglì,ability,4,hsk4-u36,core,svg,src/components/scenes/hsk4-u36.tsx:104,Backdrop Place RinaArt Sparkle
-shihe-suit.webp,适合,shìhé,to suit; to be right for,4,hsk4-u36,core,svg,src/components/scenes/hsk4-u36.tsx:126,Backdrop Arrow Mark
-tedian-characteristic.webp,特点,tèdiǎn,characteristic; feature,4,hsk4-u36,core,svg,src/components/scenes/hsk4-u36.tsx:135,Backdrop
-qubie-difference.webp,区别,qūbié,difference; to tell apart,4,hsk4-u36,core,svg,src/components/scenes/hsk4-u36.tsx:157,Backdrop Place RinaArt LiArt Label
-shengyi-business.webp,生意,shēngyi,business; trade,4,hsk4-u36,core,svg,src/components/scenes/hsk4-u36.tsx:170,Backdrop Coin
-zhuan-earn.webp,赚,zhuàn,to earn (money),4,hsk4-u36,core,svg,src/components/scenes/hsk4-u36.tsx:187,Backdrop Coin Arrow Label
-jingji-economy.webp,经济,jīngjì,economy,4,hsk4-u36,core,svg,src/components/scenes/hsk4-u36.tsx:199,Backdrop BarChart Office Coin
-yazhou-asia.webp,亚洲,Yàzhōu,Asia,4,hsk4-u36,core,svg,src/components/scenes/hsk4-u36.tsx:207,Backdrop
-zengzhang-grow.webp,增长,zēngzhǎng,to grow; growth,4,hsk4-u36,core,svg,src/components/scenes/hsk4-u36.tsx:226,Backdrop BarChart
-fa-law.webp,法,fǎ,law; method,4,hsk4-u36,core,svg,src/components/scenes/hsk4-u36.tsx:232,Backdrop Hand
+qianzheng-visa.webp,签证,qiānzhèng,visa,4,hsk4-u34,core,image,src/components/scenes/hsk4-u34.tsx:104,Backdrop Label
+shiguan-embassy.webp,使馆,shǐguǎn,embassy,4,hsk4-u34,core,image,src/components/scenes/hsk4-u34.tsx:119,Backdrop IndonesiaFlag Place RinaArt
+zhengjian-id.webp,证件,zhèngjiàn,ID papers; documents,4,hsk4-u34,core,image,src/components/scenes/hsk4-u34.tsx:134,Backdrop Passport IdCard
+youyu-because.webp,由于,yóuyú,because of; due to,4,hsk4-u34,core,image,src/components/scenes/hsk4-u34.tsx:142,Backdrop Cloud Drop Arrow
+yuanyin-reason.webp,原因,yuányīn,reason; cause,4,hsk4-u34,core,image,src/components/scenes/hsk4-u34.tsx:168,Backdrop Place LiArt Label
+shenfenzheng-id.webp,身份证,shēnfènzhèng,ID card,4,hsk4-u34,core,image,src/components/scenes/hsk4-u34.tsx:186,Backdrop IdCard
+zheng-card.webp,证,zhèng,card; certificate (学生证 student card),4,hsk4-u34,core,image,src/components/scenes/hsk4-u34.tsx:192,Backdrop IdCard
+guoji-nationality.webp,国籍,guójí,nationality,4,hsk4-u34,core,image,src/components/scenes/hsk4-u34.tsx:200,Backdrop IndonesiaFlag
+yinci-therefore.webp,因此,yīncǐ,therefore; so,4,hsk4-u34,core,image,src/components/scenes/hsk4-u34.tsx:213,Backdrop Cloud Drop Arrow Mark
+xiu-fix.webp,修,xiū,to fix; to repair,4,hsk4-u34,core,image,src/components/scenes/hsk4-u34.tsx:225,Backdrop Laptop Wrench Hand
+xiuli-repair.webp,修理,xiūlǐ,to repair (more formal than 修),4,hsk4-u34,core,image,src/components/scenes/hsk4-u34.tsx:233,Backdrop Place LiArt Wrench
+bubian-inconvenience.webp,不便,búbiàn,inconvenience; inconvenient,4,hsk4-u34,core,image,src/components/scenes/hsk4-u34.tsx:247,Backdrop Mark Place RinaArt
+jieshi-explain.webp,解释,jiěshì,to explain,4,hsk4-u34,core,image,src/components/scenes/hsk4-u34.tsx:262,Backdrop Arrow Place RinaArt WangArt
+baozheng-guarantee.webp,保证,bǎozhèng,to guarantee; to promise,4,hsk4-u34,core,image,src/components/scenes/hsk4-u34.tsx:277,Backdrop Place RinaArt Hand Mark
+jiashang-plus.webp,加上,jiāshàng,plus; on top of that,4,hsk4-u34,core,image,src/components/scenes/hsk4-u34.tsx:288,Backdrop Cloud Drop Label MoodFace
+mengxiang-dream.webp,梦想,mèngxiǎng,dream (wish for the future),4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:65,Backdrop Place RinaArt ThoughtCloud Office Sparkle
+lixiang-ideal.webp,理想,lǐxiǎng,ideal; aspiration,4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:77,Backdrop Sparkle Place RinaArt
+mubiao-goal.webp,目标,mùbiāo,goal; target,4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:95,Backdrop Target
+jianglai-future.webp,将来,jiānglái,the future; in the future,4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:101,Backdrop Label Arrow Place RinaArt Office Sparkle
+jinhou-from.webp,今后,jīnhòu,from now on,4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:115,Backdrop Place RinaArt
+dadao-reach.webp,达到,dádào,to reach; to achieve,4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:136,Backdrop Place RinaArt Sparkle
+mudi-purpose.webp,目的,mùdì,purpose; aim,4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:148,Backdrop Place RinaArt Label
+zuizhong-finally.webp,最终,zuìzhōng,finally; in the end,4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:172,Backdrop Mark
+yanqian-before.webp,眼前,yǎnqián,before one’s eyes; at present,4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:185,Backdrop Place LiArt Sparkle
+jiaqiang-strengthen.webp,加强,jiāqiáng,to strengthen,4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:197,Backdrop Place RinaArt Dumbbell Label
+jianqing-lighten.webp,减轻,jiǎnqīng,to lighten; to ease,4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:208,Backdrop Place RinaArt Arrow LiArt
+jiangdi-lower.webp,降低,jiàngdī,to lower; to reduce,4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:222,Backdrop Label Arrow
+jian-subtract.webp,减,jiǎn,to subtract; to cut down,4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:233,Backdrop Label Coin
+zhide-worth.webp,值得,zhíde,to be worth (doing),4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:242,Backdrop Mark Sparkle
+zhi-worth.webp,值,zhí,to be worth (a price),4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:253,Backdrop Label Coin
+rensheng-life.webp,人生,rénshēng,life (one’s whole life),4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:264,Backdrop Sparkle
+jiao-ao-proud.webp,骄傲,jiāo'ào,proud; arrogant,4,hsk4-u35,core,image,src/components/scenes/hsk4-u35.tsx:275,Backdrop MoodFace Hand Sparkle
+zhiye-occupation.webp,职业,zhíyè,occupation; career,4,hsk4-u36,core,image,src/components/scenes/hsk4-u36.tsx:60,Backdrop Briefcase Scales Label
+lvshi-lawyer.webp,律师,lǜshī,lawyer,4,hsk4-u36,core,image,src/components/scenes/hsk4-u36.tsx:74,Backdrop Place LiArt Briefcase Scales
+falv-law.webp,法律,fǎlǜ,law,4,hsk4-u36,core,image,src/components/scenes/hsk4-u36.tsx:84,Backdrop Scales Label
+youqi-especially.webp,尤其,yóuqí,especially,4,hsk4-u36,core,image,src/components/scenes/hsk4-u36.tsx:93,Backdrop Arrow Sparkle
+nengli-ability.webp,能力,nénglì,ability,4,hsk4-u36,core,image,src/components/scenes/hsk4-u36.tsx:104,Backdrop Place RinaArt Sparkle
+shihe-suit.webp,适合,shìhé,to suit; to be right for,4,hsk4-u36,core,image,src/components/scenes/hsk4-u36.tsx:126,Backdrop Arrow Mark
+tedian-characteristic.webp,特点,tèdiǎn,characteristic; feature,4,hsk4-u36,core,image,src/components/scenes/hsk4-u36.tsx:135,Backdrop
+qubie-difference.webp,区别,qūbié,difference; to tell apart,4,hsk4-u36,core,image,src/components/scenes/hsk4-u36.tsx:157,Backdrop Place RinaArt LiArt Label
+shengyi-business.webp,生意,shēngyi,business; trade,4,hsk4-u36,core,image,src/components/scenes/hsk4-u36.tsx:170,Backdrop Coin
+zhuan-earn.webp,赚,zhuàn,to earn (money),4,hsk4-u36,core,image,src/components/scenes/hsk4-u36.tsx:187,Backdrop Coin Arrow Label
+jingji-economy.webp,经济,jīngjì,economy,4,hsk4-u36,core,image,src/components/scenes/hsk4-u36.tsx:199,Backdrop BarChart Office Coin
+yazhou-asia.webp,亚洲,Yàzhōu,Asia,4,hsk4-u36,core,image,src/components/scenes/hsk4-u36.tsx:207,Backdrop
+zengzhang-grow.webp,增长,zēngzhǎng,to grow; growth,4,hsk4-u36,core,image,src/components/scenes/hsk4-u36.tsx:226,Backdrop BarChart
+fa-law.webp,法,fǎ,law; method,4,hsk4-u36,core,image,src/components/scenes/hsk4-u36.tsx:232,Backdrop Hand
 yangzi-appearance.webp,样子,yàngzi,appearance; look,4,hsk4-u37,core,svg,src/components/scenes/hsk4-u37.tsx:152,Backdrop Place LiArt Sparkle
 dai-wear.webp,戴,dài,"to wear (glasses, a hat)",4,hsk4-u37,core,svg,src/components/scenes/hsk4-u37.tsx:165,Backdrop Place LiArt Glasses Arrow Hand
 yanjing-glasses.webp,眼镜,yǎnjìng,glasses,4,hsk4-u37,core,svg,src/components/scenes/hsk4-u37.tsx:176,Backdrop Glasses Sparkle
