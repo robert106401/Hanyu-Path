@@ -23,6 +23,7 @@ import { PinyinMode, useReading } from '../components/reading';
 import { hasPicture } from '../components/pictures';
 import { useState } from 'react';
 import { SCENE_INK, SCENE_WORD_COPY, SceneWordTag } from '../components/SceneWordTag';
+import { GrammarBookLink } from '../grammar/GrammarBookLink';
 
 type Props = {
   exercise: Exercise;
@@ -82,6 +83,7 @@ export function ExerciseView(props: Props) {
                 ))}
               </View>
             </View>
+            <GrammarBookLink cardTitle={ex.card.title.en} locale={locale} />
           </View>
         </ExerciseLayout>
       );
