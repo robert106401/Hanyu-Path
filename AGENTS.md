@@ -44,6 +44,11 @@ Docs: https://docs.expo.dev/eas/index.md
 
 Word pictures can be image files instead of the SVG scenes. Follow `docs/art-guide.md`: put 480×360 WebP files (≤ 24 KB) named as in `docs/art-list.csv` into `assets/art/words/`, then run `npm run art:sync` and `npm run check:content`. Never edit `data/art-ids.json` or `src/art/wordImages.ts` by hand.
 
-## Design rules
+## Rules (read before any change)
 
-Before changing any screen, read `docs/design-system.md` (in Chinese): when to use a bottom sheet (`src/components/Sheet.tsx`) or a full-screen page (`src/components/NavButton.tsx`), the motion rules (`src/components/motion.ts`: no springs or bounces), and the visual rules Hui has already set. When Hui sets a new design rule, add it there in the same change.
+All project rules start at `docs/RULES.md` (in Chinese). They come in two parts:
+
+- **Design rules** — `docs/design-system.md`: how screens look and behave. When to use a bottom sheet (`src/components/Sheet.tsx`) or a full-screen page (`src/components/NavButton.tsx`), the motion rules (`src/components/motion.ts`: no springs or bounces), and the visual rules Hui has set.
+- **Content rules** — `docs/content-rules/`: what is taught and how it is written. The 2025 HSK syllabus with no out-of-level words, grammar, lesson and exercise structure, scene words on the life/work/study lines, plus the linked guides for tests, mock exams, word pictures and the story bible.
+
+Hui's standing rule: whenever a change or a problem Hui raises about a page is not covered by these rules, add the new rule to the right file in the same change. When Hui sets a new rule, add it the same day.
