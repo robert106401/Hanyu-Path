@@ -304,7 +304,7 @@ function NetworkArt({ locale, ui }: ArtProps) {
               <Station x={x0} y={y} color={red} ui={ui} />
             )}
             <SvgText x={x0 - 18} y={y + 4.5} fontSize={12} fill={ui.ink} textAnchor="end" {...artText}>
-              HSK {i + 1}
+              {`HSK ${i + 1}`}
             </SvgText>
           </G>
         );
@@ -416,7 +416,7 @@ function SyllabusArt({ locale, ui }: ArtProps) {
             </SvgText>
             <Rect x={x} y={228 - h} width={44} height={h} rx={6} fill={themeOf(level).bg} />
             <SvgText x={x + 22} y={245} fontSize={11} fill={ui.muted} textAnchor="middle" {...artText}>
-              HSK {level}
+              {`HSK ${level}`}
             </SvgText>
           </G>
         );
@@ -487,7 +487,7 @@ function StartArt({ locale, ui }: ArtProps) {
             <Rect x={8} y={y} width={304} height={44} rx={12} fill={on ? theme.soft : ui.surface} stroke={on ? theme.bg : ui.line} strokeWidth={on ? 2.5 : 1.5} />
             <Rect x={20} y={y + 8} width={52} height={28} rx={8} fill={on ? theme.bg : ui.line} />
             <SvgText x={46} y={y + 27} fontSize={13} fill={on ? '#fff' : ui.ink} textAnchor="middle" {...artText}>
-              HSK {level}
+              {`HSK ${level}`}
             </SvgText>
             {done && (
               <G>
