@@ -1180,95 +1180,95 @@ guozhi-fruit.webp,果汁,guǒzhī,fruit juice,4,hsk4-u6,core,svg,src/components/
 qishui-soda.webp,汽水,qìshuǐ,soda; soft drink,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:408,Card Glass
 chaye-tea.webp,茶叶,cháyè,tea leaves,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:421,Card
 shipin-food.webp,食品,shípǐn,food product,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:438,Card
-jucan-dine.webp,聚餐,jùcān,to dine together,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:85,Card Place RinaArt LiArt Table
-juhui-party.webp,聚会,jùhuì,party; gathering,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:97,Card Place RinaArt LiArt Sparkle
-ju-get.webp,聚,jù,to get together,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:113,Card
-yaoqing-invite.webp,邀请,yāoqǐng,to invite,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:127,Card Place LiArt Envelope Sparkle
-yue-arrange.webp,约,yuē,to arrange; to make an appointment,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:137,Card Word Clock
-anpai-arrange.webp,安排,ānpái,to arrange,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:146,Card
-zhuyi-idea.webp,主意,zhǔyi,idea,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:160,Card Place RinaArt
-suibian-you.webp,随便,suíbiàn,as you like; casual,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:171,Card Place LiArt Word
-canting-restaurant.webp,餐厅,cāntīng,restaurant; dining hall,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:182,Card
-shitang-canteen.webp,食堂,shítáng,canteen,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:192,Card Bowl
-zaocan-breakfast.webp,早餐,zǎocān,breakfast (formal),4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:203,Card Cup
-wucan-lunch.webp,午餐,wǔcān,lunch (formal),4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:213,Card
-wancan-dinner.webp,晚餐,wǎncān,dinner (formal),4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:224,Card
-dun-measure.webp,顿,dùn,(measure word for meals),4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:233,Card Bowl Word
-chushi-chef.webp,厨师,chúshī,chef; cook,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:244,Card Place LiArt
-fen-portion.webp,份,fèn,portion; serving,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:256,Card Word
-ganbei-cheers.webp,干杯,gānbēi,cheers!,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:266,Card WineGlass Sparkle
-putaojiu-wine.webp,葡萄酒,pútaojiǔ,wine,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:276,Card Bottle WineGlass
-baijiu-chinese.webp,白酒,báijiǔ,Chinese liquor (baijiu),4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:288,Card
-dao-pour.webp,倒,dào,to pour,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:297,Card Cup
-man-full.webp,满,mǎn,full,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:308,Card
-renao-lively.webp,热闹,rènao,lively,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:317,Card Place RinaArt LiArt Word
-hezi-box.webp,盒子,hézi,box,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:331,Card
-he-box.webp,盒,hé,box (measure word),4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:339,Card Word
-daizi-bag.webp,袋子,dàizi,bag,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:349,Card Bag
-suliao-plastic.webp,塑料,sùliào,plastic,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:356,Card Bag
-dao-knife.webp,刀,dāo,knife,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:364,Card
-langfei-waste.webp,浪费,làngfèi,to waste,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:373,Card Bowl
-jieyue-save.webp,节约,jiéyuē,to save; to economise,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:384,Card
-keqi-polite.webp,客气,kèqi,polite; to stand on ceremony,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:394,Card Place RinaArt LiArt Bowl Sparkle
-tong-bucket.webp,桶,tǒng,bucket,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:407,Card
-nanshou-feel.webp,难受,nánshòu,to feel unwell,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:143,Card Place RinaArt
-kesou-cough.webp,咳嗽,késou,to cough,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:153,Card Head Word
-ke-cough.webp,咳,ké,to cough (short form),4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:161,Card Head
-toutong-headache.webp,头痛,tóutòng,headache,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:169,Card Head
-tong-hurt.webp,痛,tòng,to hurt; pain,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:180,Card
-tang-lie.webp,躺,tǎng,to lie down,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:188,Card Bed Head
-zhao-after.webp,着,zháo,"(after a verb: to succeed, e.g. 睡不着)",4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:195,Card Bed Word
-xing-wake.webp,醒,xǐng,to wake up,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:207,Card Bed Head
-kun-sleepy.webp,困,kùn,sleepy,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:216,Card Head Word
-si-die.webp,死,sǐ,to die; extremely (…死了),4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:225,Card
-daifu-doctor.webp,大夫,dàifu,doctor (spoken),4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:233,Card Coat Cross
-hushi-nurse.webp,护士,hùshi,nurse,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:240,Card Coat
-tiwen-body.webp,体温,tǐwēn,body temperature,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:246,Card Thermometer Word
-dazhen-have.webp,打针,dǎzhēn,to have an injection,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:253,Card Syringe
-lihai-severe.webp,厉害,lìhai,severe; terrible; awesome,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:260,Card Head
-tijian-medical.webp,体检,tǐjiǎn,medical check-up,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:270,Card Cross Thermometer
-tizhong-body.webp,体重,tǐzhòng,body weight,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:284,Card Figure BodyScale
-quanshen-whole.webp,全身,quánshēn,the whole body,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:291,Card Figure
-shen-body.webp,身,shēn,body,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:298,Card Figure Sparkle
-zhengchang-normal.webp,正常,zhèngcháng,normal,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:306,Card Thermometer
-shoushang-get.webp,受伤,shòushāng,to get hurt,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:314,Card Place LiArt
-gebo-arm.webp,胳膊,gēbo,arm,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:325,Card Figure
-duzi-belly.webp,肚子,dùzi,belly; stomach,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:332,Card Figure
-bizi-nose.webp,鼻子,bízi,nose,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:338,Card
-pifu-skin.webp,皮肤,pífū,skin,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:348,Card Sparkle
-xue-blood.webp,血,xuè,blood,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:357,Card
-liu-flow.webp,流,liú,to flow,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:364,Card
-yanzhong-serious.webp,严重,yánzhòng,serious; severe,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:372,Card
-jishi-time.webp,及时,jíshí,in time; promptly,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:380,Card Clock Cross
-weisheng-hygiene.webp,卫生,wèishēng,hygiene; clean,4,hsk4-u8,core,svg,src/components/scenes/hsk4-u8.tsx:389,Card Sparkle
-jianshen-work.webp,健身,jiànshēn,to work out,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:173,Backdrop Place LiArt Dumbbell Drop
-jianshenfang-gym.webp,健身房,jiànshēnfáng,gym,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:184,Backdrop Dumbbell
-jiaolian-coach.webp,教练,jiàoliàn,coach,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:196,Backdrop Place LiArt
-liqi-strength.webp,力气,lìqi,strength,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:210,Backdrop Place LiArt Sparkle
-han-sweat.webp,汗,hàn,sweat,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:223,Backdrop Place RinaArt Drop
-gan-dare.webp,敢,gǎn,to dare,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:236,Backdrop Place RinaArt Sparkle
-paiqiu-volleyball.webp,排球,páiqiú,volleyball,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:250,Backdrop Ground Net Volleyball
-caochang-sports.webp,操场,cāochǎng,sports ground,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:258,Backdrop
-qiudui-team.webp,球队,qiúduì,team (ball games),4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:269,Backdrop Jersey Volleyball
-duiyuan-team.webp,队员,duìyuán,team member,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:303,Backdrop Jersey Sparkle
-duizhang-team.webp,队长,duìzhǎng,team captain,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:312,Backdrop Jersey
-dui-team.webp,队,duì,team,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:293,Backdrop Jersey
-pingpangqiu-table.webp,乒乓球,pīngpāngqiú,table tennis,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:325,Backdrop Paddle
-chang-measure.webp,场,chǎng,"(measure word for games, shows)",4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:336,Backdrop Score Volleyball
-qiumi-fan.webp,球迷,qiúmí,fan (of a ball game),4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:278,Backdrop Place LiArt RinaArt Sparkle
-sudu-speed.webp,速度,sùdù,speed,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:352,Backdrop
-kuaisu-fast.webp,快速,kuàisù,fast; rapid,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:362,Backdrop Place RinaArt Speed
-bu-step.webp,步,bù,step,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:372,Backdrop Foot
-ying-win.webp,赢,yíng,to win,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:381,Backdrop Place RinaArt Score Sparkle
-shu-lose.webp,输,shū,to lose (a game),4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:393,Backdrop Place LiArt Score
-dabai-defeat.webp,打败,dǎbài,to defeat,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:405,Backdrop Score Jersey Sparkle
-yingde-win.webp,赢得,yíngdé,to win; to gain,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:417,Backdrop Place RinaArt Trophy Sparkle
-bang-great.webp,棒,bàng,great; excellent,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:428,Backdrop Sparkle
-dasai-big.webp,大赛,dàsài,big competition,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:443,Backdrop Banner Ground Net Volleyball
-cansai-take.webp,参赛,cānsài,to take part in a competition,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:452,Backdrop Volleyball
-huojiang-win.webp,获奖,huòjiǎng,to win a prize,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:464,Backdrop Place RinaArt Sparkle
-jiang-prize.webp,奖,jiǎng,prize; award,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:478,Backdrop Trophy Sparkle
-jiangjin-prize.webp,奖金,jiǎngjīn,prize money; bonus,4,hsk4-u9,core,svg,src/components/scenes/hsk4-u9.tsx:486,Backdrop Trophy
+jucan-dine.webp,聚餐,jùcān,to dine together,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:85,Card Place RinaArt LiArt Table
+juhui-party.webp,聚会,jùhuì,party; gathering,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:97,Card Place RinaArt LiArt Sparkle
+ju-get.webp,聚,jù,to get together,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:113,Card
+yaoqing-invite.webp,邀请,yāoqǐng,to invite,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:127,Card Place LiArt Envelope Sparkle
+yue-arrange.webp,约,yuē,to arrange; to make an appointment,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:137,Card Word Clock
+anpai-arrange.webp,安排,ānpái,to arrange,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:146,Card
+zhuyi-idea.webp,主意,zhǔyi,idea,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:160,Card Place RinaArt
+suibian-you.webp,随便,suíbiàn,as you like; casual,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:171,Card Place LiArt Word
+canting-restaurant.webp,餐厅,cāntīng,restaurant; dining hall,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:182,Card
+shitang-canteen.webp,食堂,shítáng,canteen,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:192,Card Bowl
+zaocan-breakfast.webp,早餐,zǎocān,breakfast (formal),4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:203,Card Cup
+wucan-lunch.webp,午餐,wǔcān,lunch (formal),4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:213,Card
+wancan-dinner.webp,晚餐,wǎncān,dinner (formal),4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:224,Card
+dun-measure.webp,顿,dùn,(measure word for meals),4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:233,Card Bowl Word
+chushi-chef.webp,厨师,chúshī,chef; cook,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:244,Card Place LiArt
+fen-portion.webp,份,fèn,portion; serving,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:256,Card Word
+ganbei-cheers.webp,干杯,gānbēi,cheers!,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:266,Card WineGlass Sparkle
+putaojiu-wine.webp,葡萄酒,pútaojiǔ,wine,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:276,Card Bottle WineGlass
+baijiu-chinese.webp,白酒,báijiǔ,Chinese liquor (baijiu),4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:288,Card
+dao-pour.webp,倒,dào,to pour,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:297,Card Cup
+man-full.webp,满,mǎn,full,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:308,Card
+renao-lively.webp,热闹,rènao,lively,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:317,Card Place RinaArt LiArt Word
+hezi-box.webp,盒子,hézi,box,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:331,Card
+he-box.webp,盒,hé,box (measure word),4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:339,Card Word
+daizi-bag.webp,袋子,dàizi,bag,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:349,Card Bag
+suliao-plastic.webp,塑料,sùliào,plastic,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:356,Card Bag
+dao-knife.webp,刀,dāo,knife,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:364,Card
+langfei-waste.webp,浪费,làngfèi,to waste,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:373,Card Bowl
+jieyue-save.webp,节约,jiéyuē,to save; to economise,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:384,Card
+keqi-polite.webp,客气,kèqi,polite; to stand on ceremony,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:394,Card Place RinaArt LiArt Bowl Sparkle
+tong-bucket.webp,桶,tǒng,bucket,4,hsk4-u7,core,image,src/components/scenes/hsk4-u7.tsx:407,Card
+nanshou-feel.webp,难受,nánshòu,to feel unwell,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:143,Card Place RinaArt
+kesou-cough.webp,咳嗽,késou,to cough,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:153,Card Head Word
+ke-cough.webp,咳,ké,to cough (short form),4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:161,Card Head
+toutong-headache.webp,头痛,tóutòng,headache,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:169,Card Head
+tong-hurt.webp,痛,tòng,to hurt; pain,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:180,Card
+tang-lie.webp,躺,tǎng,to lie down,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:188,Card Bed Head
+zhao-after.webp,着,zháo,"(after a verb: to succeed, e.g. 睡不着)",4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:195,Card Bed Word
+xing-wake.webp,醒,xǐng,to wake up,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:207,Card Bed Head
+kun-sleepy.webp,困,kùn,sleepy,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:216,Card Head Word
+si-die.webp,死,sǐ,to die; extremely (…死了),4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:225,Card
+daifu-doctor.webp,大夫,dàifu,doctor (spoken),4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:233,Card Coat Cross
+hushi-nurse.webp,护士,hùshi,nurse,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:240,Card Coat
+tiwen-body.webp,体温,tǐwēn,body temperature,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:246,Card Thermometer Word
+dazhen-have.webp,打针,dǎzhēn,to have an injection,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:253,Card Syringe
+lihai-severe.webp,厉害,lìhai,severe; terrible; awesome,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:260,Card Head
+tijian-medical.webp,体检,tǐjiǎn,medical check-up,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:270,Card Cross Thermometer
+tizhong-body.webp,体重,tǐzhòng,body weight,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:284,Card Figure BodyScale
+quanshen-whole.webp,全身,quánshēn,the whole body,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:291,Card Figure
+shen-body.webp,身,shēn,body,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:298,Card Figure Sparkle
+zhengchang-normal.webp,正常,zhèngcháng,normal,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:306,Card Thermometer
+shoushang-get.webp,受伤,shòushāng,to get hurt,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:314,Card Place LiArt
+gebo-arm.webp,胳膊,gēbo,arm,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:325,Card Figure
+duzi-belly.webp,肚子,dùzi,belly; stomach,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:332,Card Figure
+bizi-nose.webp,鼻子,bízi,nose,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:338,Card
+pifu-skin.webp,皮肤,pífū,skin,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:348,Card Sparkle
+xue-blood.webp,血,xuè,blood,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:357,Card
+liu-flow.webp,流,liú,to flow,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:364,Card
+yanzhong-serious.webp,严重,yánzhòng,serious; severe,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:372,Card
+jishi-time.webp,及时,jíshí,in time; promptly,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:380,Card Clock Cross
+weisheng-hygiene.webp,卫生,wèishēng,hygiene; clean,4,hsk4-u8,core,image,src/components/scenes/hsk4-u8.tsx:389,Card Sparkle
+jianshen-work.webp,健身,jiànshēn,to work out,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:173,Backdrop Place LiArt Dumbbell Drop
+jianshenfang-gym.webp,健身房,jiànshēnfáng,gym,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:184,Backdrop Dumbbell
+jiaolian-coach.webp,教练,jiàoliàn,coach,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:196,Backdrop Place LiArt
+liqi-strength.webp,力气,lìqi,strength,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:210,Backdrop Place LiArt Sparkle
+han-sweat.webp,汗,hàn,sweat,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:223,Backdrop Place RinaArt Drop
+gan-dare.webp,敢,gǎn,to dare,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:236,Backdrop Place RinaArt Sparkle
+paiqiu-volleyball.webp,排球,páiqiú,volleyball,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:250,Backdrop Ground Net Volleyball
+caochang-sports.webp,操场,cāochǎng,sports ground,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:258,Backdrop
+qiudui-team.webp,球队,qiúduì,team (ball games),4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:269,Backdrop Jersey Volleyball
+duiyuan-team.webp,队员,duìyuán,team member,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:303,Backdrop Jersey Sparkle
+duizhang-team.webp,队长,duìzhǎng,team captain,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:312,Backdrop Jersey
+dui-team.webp,队,duì,team,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:293,Backdrop Jersey
+pingpangqiu-table.webp,乒乓球,pīngpāngqiú,table tennis,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:325,Backdrop Paddle
+chang-measure.webp,场,chǎng,"(measure word for games, shows)",4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:336,Backdrop Score Volleyball
+qiumi-fan.webp,球迷,qiúmí,fan (of a ball game),4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:278,Backdrop Place LiArt RinaArt Sparkle
+sudu-speed.webp,速度,sùdù,speed,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:352,Backdrop
+kuaisu-fast.webp,快速,kuàisù,fast; rapid,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:362,Backdrop Place RinaArt Speed
+bu-step.webp,步,bù,step,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:372,Backdrop Foot
+ying-win.webp,赢,yíng,to win,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:381,Backdrop Place RinaArt Score Sparkle
+shu-lose.webp,输,shū,to lose (a game),4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:393,Backdrop Place LiArt Score
+dabai-defeat.webp,打败,dǎbài,to defeat,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:405,Backdrop Score Jersey Sparkle
+yingde-win.webp,赢得,yíngdé,to win; to gain,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:417,Backdrop Place RinaArt Trophy Sparkle
+bang-great.webp,棒,bàng,great; excellent,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:428,Backdrop Sparkle
+dasai-big.webp,大赛,dàsài,big competition,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:443,Backdrop Banner Ground Net Volleyball
+cansai-take.webp,参赛,cānsài,to take part in a competition,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:452,Backdrop Volleyball
+huojiang-win.webp,获奖,huòjiǎng,to win a prize,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:464,Backdrop Place RinaArt Sparkle
+jiang-prize.webp,奖,jiǎng,prize; award,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:478,Backdrop Trophy Sparkle
+jiangjin-prize.webp,奖金,jiǎngjīn,prize money; bonus,4,hsk4-u9,core,image,src/components/scenes/hsk4-u9.tsx:486,Backdrop Trophy
 chuzu-rent.webp,出租,chūzū,to rent out,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:243,Backdrop House Sign
 zu-rent.webp,租,zū,to rent,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:232,Backdrop Place RinaArt House Hand Coin
 fangzu-rent.webp,房租,fángzū,rent,4,hsk4-u10,core,svg,src/components/scenes/hsk4-u10.tsx:218,Backdrop House Coin
