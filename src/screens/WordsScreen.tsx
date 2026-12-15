@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { Pressable, ScrollView, type LayoutChangeEvent, type ScrollViewInstance, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
-import Svg, { Circle, Path } from 'react-native-svg';
+import { Pressable, ScrollView, type LayoutChangeEvent, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 import { useThemeStyle, useUiPalette } from '../appearance/store';
 import { speakChinese } from '../audio';
 import { WordPicture } from '../components/pictures';
@@ -11,7 +11,7 @@ import type { Locale } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t, type StringKey } from '../i18n';
 import { CONFIRM_PER_REVIEW, daysUntilDue, dueWords, type Deck } from '../state/srs';
-import { COLORS, UI, FONT, ThemeStyle, UI_FONT } from '../theme';
+import { COLORS, UI, FONT, ThemeStyle } from '../theme';
 import { SCENE_INK, SCENE_WORD_COPY, SceneWordTag } from '../components/SceneWordTag';
 import { LineId, lineOf } from '../content/lines';
 import {
@@ -31,6 +31,7 @@ import {
   WordStatus,
 } from './words/wordShelves';
 import { WordPreview } from './words/WordPreview';
+import { FilterChip, SearchBox, ShelfTab } from '../components/ShelfControls';
 import { pt } from './placement/copy';
 
 /**
@@ -167,7 +168,12 @@ export function WordsScreen(props: {
           <ReviewStrip due={due} confirming={Math.min(confirm.size, CONFIRM_PER_REVIEW)} locale={locale} onReview={props.onReview} />
         )}
         <View style={styles.toolRow}>
-          <SearchBox query={view.query} locale={locale} onChange={(query) => setView({ ...view, query })} />
+          <SearchBox
+            query={view.query}
+            placeholder={t(locale, 'searchWords')}
+            clearLabel={t(locale, 'clearSearch')}
+            onChange={(query) => setView({ ...view, query })}
+          />
           <View style={styles.lens}>
             {LENS_LABELS.map((l) => (
               <Pressable
@@ -257,73 +263,6 @@ function ReviewStrip(props: { due: number; confirming: number; locale: Locale; o
         </Press3D>
       )}
     </View>
-  );
-}
-
-/** ShelfTab is one HSK level or line in the shelf row, with its learned/total word count. */
-function ShelfTab(props: { name: string; learned: number; total: number; on: boolean; onPress: () => void; onLayout?: (e: LayoutChangeEvent) => void }) {
-  return (
-    <Pressable
-      accessibilityRole="tab"
-      accessibilityState={{ selected: props.on }}
-      accessibilityLabel={props.name}
-      onPress={props.onPress}
-      onLayout={props.onLayout}
-      style={[styles.shelf, props.on && styles.shelfOn]}
-    >
-      <Text style={[styles.shelfName, props.on && styles.shelfNameOn]} numberOfLines={1}>
-        {props.name}
-      </Text>
-      <Text style={[styles.shelfCount, props.on && styles.shelfCountOn]}>
-        {props.learned}/{props.total}
-      </Text>
-    </Pressable>
-  );
-}
-
-/** SearchBox finds words on every shelf; typing replaces the shelf view with the matches. */
-function SearchBox(props: { query: string; locale: Locale; onChange: (query: string) => void }) {
-  const ui = useUiPalette();
-  return (
-    <View style={[styles.search, useCardShape()]}>
-      <Svg width={16} height={16} viewBox="0 0 24 24">
-        <Circle cx={10.5} cy={10.5} r={6.5} stroke={ui.muted} strokeWidth={2.4} fill="none" />
-        <Path d="M15.5 15.5L20 20" stroke={ui.muted} strokeWidth={2.4} strokeLinecap="round" />
-      </Svg>
-      <TextInput
-        value={props.query}
-        onChangeText={props.onChange}
-        placeholder={t(props.locale, 'searchWords')}
-        placeholderTextColor={ui.muted}
-        autoCorrect={false}
-        autoCapitalize="none"
-        style={styles.searchInput}
-      />
-      {props.query !== '' && (
-        <Pressable accessibilityRole="button" accessibilityLabel={t(props.locale, 'clearSearch')} onPress={() => props.onChange('')} hitSlop={10}>
-          <Svg width={16} height={16} viewBox="0 0 24 24">
-            <Circle cx={12} cy={12} r={10} fill={ui.lineEdge} />
-            <Path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" strokeWidth={2.2} strokeLinecap="round" />
-          </Svg>
-        </Pressable>
-      )}
-    </View>
-  );
-}
-
-/** FilterChip is one of the All / Learned / Due chips, with how many words it would show. */
-function FilterChip(props: { label: string; count: number; on: boolean; onPress: () => void }) {
-  return (
-    <Pressable
-      accessibilityRole="radio"
-      accessibilityState={{ checked: props.on }}
-      accessibilityLabel={props.label}
-      onPress={props.onPress}
-      style={[styles.filter, props.on && styles.filterOn]}
-    >
-      <Text style={[styles.filterText, props.on && styles.filterTextOn]}>{props.label}</Text>
-      <Text style={[styles.filterCount, props.on && styles.filterTextOn]}>{props.count}</Text>
-    </Pressable>
   );
 }
 
@@ -586,41 +525,7 @@ const styles = StyleSheet.create({
   reviewIcon: { width: 40, height: 40, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   reviewButton: { color: '#fff', fontSize: 14, fontWeight: '900', paddingHorizontal: 14, paddingVertical: 8 },
   shelves: { gap: 6, paddingVertical: 2 },
-  shelf: {
-    minWidth: 68,
-    alignItems: 'center',
-    borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: UI.line,
-    backgroundColor: UI.surface,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-  },
-  shelfOn: { backgroundColor: UI.ink, borderColor: UI.ink },
-  shelfName: { fontSize: 14, fontWeight: '900' },
-  shelfNameOn: { color: UI.surface },
-  shelfCount: { fontSize: 11, fontWeight: '700', color: UI.muted },
-  shelfCountOn: { color: UI.surface, opacity: 0.75 },
-  search: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: UI.surface,
-    borderWidth: 2,
-    borderBottomWidth: 2,
-    borderColor: UI.line,
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    height: 42,
-  },
-  searchInput: { flex: 1, backgroundColor: 'transparent', fontFamily: UI_FONT, fontSize: 15, color: UI.ink, outlineWidth: 0, outlineColor: 'transparent', minWidth: 0, height: '100%' },
   filters: { flexDirection: 'row', gap: 6 },
-  filter: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 5, backgroundColor: UI.locked },
-  filterOn: { backgroundColor: UI.primarySoft },
-  filterText: { fontSize: 13, fontWeight: '800', color: UI.muted },
-  filterCount: { fontSize: 12, fontWeight: '700', color: UI.muted, opacity: 0.8 },
-  filterTextOn: { color: UI.primaryEdge, opacity: 1 },
   empty: { textAlign: 'center', color: UI.muted, fontSize: 14, fontWeight: '700', paddingVertical: 24 },
   block: { backgroundColor: UI.surface, borderWidth: BLOCK_BORDER, borderBottomWidth: 4, borderColor: UI.line, borderRadius: 16, overflow: 'hidden' },
   blockHead: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 12 },
