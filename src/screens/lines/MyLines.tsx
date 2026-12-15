@@ -14,7 +14,20 @@ const MY_LINES_COPY = {
   hsk: { en: 'HSK path', id: 'Jalur HSK' },
   current: { en: 'Now learning', id: 'Sedang dipelajari' },
   star: { en: 'Goal', id: 'Tujuan' },
+  goals: { en: '{n} goals', id: '{n} tujuan' },
+  oneGoal: { en: '1 goal', id: '1 tujuan' },
 } satisfies Record<string, Gloss>;
+
+/** MY_LINES_TITLE is the name of the Me page's learning-lines card, also used for its row on Me. */
+export const MY_LINES_TITLE = MY_LINES_COPY.title;
+
+/** linesSummary says which line is being learned now and how many are starred, for the Me page's row. */
+export function linesSummary(line: LineId, goals: readonly LineId[], locale: Locale): string {
+  const name = line === LineId.Hsk ? MY_LINES_COPY.hsk[locale] : (LINES.find((l) => l.id === line)?.name[locale] ?? '');
+  if (goals.length === 0) return `${MY_LINES_COPY.current[locale]}: ${name}`;
+  const count = goals.length === 1 ? MY_LINES_COPY.oneGoal[locale] : MY_LINES_COPY.goals[locale].replace('{n}', String(goals.length));
+  return `${MY_LINES_COPY.current[locale]}: ${name} · ${count}`;
+}
 
 /**
  * MyLines is the Me page's entry to the learning lines: every line with its goal star, which can be
