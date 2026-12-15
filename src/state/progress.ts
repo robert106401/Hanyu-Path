@@ -3,6 +3,7 @@ import { COURSE } from '../content/course';
 import { LineId } from '../content/lines';
 import { Locale, type Lesson } from '../content/types';
 import { getWord, type WordId } from '../content/words';
+import { isTag, tagsOf, type Tag } from '../content/grammarTags';
 import { awardBadges, FIRST_SHARE } from './achievements';
 import { addKnownWords, addWords, reviewWord, type Deck } from './srs';
 
@@ -33,9 +34,23 @@ export type Progress = {
   feats: Feats;
   /** exams holds every handed-in mock paper, by paper id, oldest first. */
   exams: Readonly<Record<string, readonly ExamAttempt[]>>;
+  /**
+   * tallies counts right and wrong answers per tag (grammar point or question type) per local day,
+   * for the last TALLY_DAYS days only; weak spots are worked out from it.
+   */
+  tallies: Tallies;
   /** referral is the invite code of the friend whose link brought this learner, or null when they came on their own. */
   referral: Referral | null;
 };
+
+/** TagTally is how often questions with one tag were answered right and wrong on one day. */
+export type TagTally = { right: number; wrong: number };
+
+/** Tallies maps a local day (YYYY-MM-DD) to the answer counts of every tag seen that day. */
+export type Tallies = Readonly<Record<string, Readonly<Partial<Record<Tag, TagTally>>>>>;
+
+/** TALLY_DAYS is how many days of answers weak spots look back over. */
+export const TALLY_DAYS = 30;
 
 /**
  * Referral remembers who invited the learner, so that once they have learned something the
@@ -80,7 +95,8 @@ export type ProgressAction =
     }
   | { type: 'wordsReviewed'; results: readonly { word: string; remembered: boolean }[]; xp: number; today: string; now: Date }
   | { type: 'reviewFinished'; mastered: readonly string[]; xp: number; today: string; now: Date }
-  | { type: 'mistakeRecorded'; key: string; today: string }
+  /** answered records one graded answer: its tags are tallied and, when wrong, it goes into the mistake book. */
+  | { type: 'answered'; key: string; correct: boolean; today: string }
   | { type: 'localeChanged'; locale: Locale }
   | { type: 'lineChanged'; line: LineId }
   | { type: 'startChosen' }
@@ -118,6 +134,7 @@ const INITIAL: Progress = {
   deck: {},
   feats: NO_FEATS,
   exams: {},
+  tallies: {},
   referral: null,
 };
 
@@ -133,6 +150,30 @@ function nextStreak(streak: Progress['streak'], today: string): Progress['streak
   yesterday.setDate(yesterday.getDate() - 1);
   const continued = streak.lastDay === localDay(yesterday);
   return { days: continued ? streak.days + 1 : 1, lastDay: today };
+}
+
+/** firstTallyDay is the oldest day still inside the weak-spot window ending today. */
+export function firstTallyDay(today: string): string {
+  const d = new Date(`${today}T12:00:00`);
+  d.setDate(d.getDate() - (TALLY_DAYS - 1));
+  return localDay(d);
+}
+
+/** recentTallies drops days that have left the weak-spot window. */
+const recentTallies = (tallies: Tallies, today: string): Tallies => {
+  const first = firstTallyDay(today);
+  return Object.fromEntries(Object.entries(tallies).filter(([day]) => day >= first));
+};
+
+/** tallyAnswer adds one answer to every tag of a question, on today's row. */
+function tallyAnswer(tallies: Tallies, tags: readonly Tag[], correct: boolean, today: string): Tallies {
+  if (tags.length === 0) return tallies;
+  const day = { ...tallies[today] };
+  for (const tag of tags) {
+    const was = day[tag] ?? { right: 0, wrong: 0 };
+    day[tag] = correct ? { ...was, right: was.right + 1 } : { ...was, wrong: was.wrong + 1 };
+  }
+  return { ...recentTallies(tallies, today), [today]: day };
 }
 
 /** progressReducer applies one action to saved progress; finishing any session also awards newly earned badges. */
@@ -173,9 +214,11 @@ function applyAction(state: Progress, action: ProgressAction): Progress {
       const attempts = [...(state.exams[action.paperId] ?? []), action.attempt].slice(-EXAM_HISTORY);
       return { ...state, exams: { ...state.exams, [action.paperId]: attempts } };
     }
-    case 'mistakeRecorded': {
+    case 'answered': {
+      const tallies = tallyAnswer(state.tallies, tagsOf(action.key), action.correct, action.today);
+      if (action.correct) return { ...state, tallies };
       const count = (state.mistakes[action.key]?.count ?? 0) + 1;
-      return { ...state, mistakes: { ...state.mistakes, [action.key]: { count, lastDay: action.today } } };
+      return { ...state, tallies, mistakes: { ...state.mistakes, [action.key]: { count, lastDay: action.today } } };
     }
     case 'reviewFinished': {
       const mistakes = Object.fromEntries(Object.entries(state.mistakes).filter(([k]) => !action.mastered.includes(k)));
@@ -246,6 +289,24 @@ function parseExams(raw: unknown): Progress['exams'] {
   );
 }
 
+const isCount = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0;
+
+/** parseTallies reads stored answer counts, dropping malformed days, tags and counts. */
+function parseTallies(raw: unknown): Tallies {
+  if (!raw || typeof raw !== 'object') return {};
+  return Object.fromEntries(
+    Object.entries(raw).flatMap(([day, tags]) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !tags || typeof tags !== 'object') return [];
+      const counts = Object.entries(tags).flatMap(([tag, c]): [Tag, TagTally][] => {
+        if (!isTag(tag) || !c || typeof c !== 'object') return [];
+        const { right, wrong }: Partial<Record<keyof TagTally, unknown>> = c;
+        return isCount(right) && isCount(wrong) ? [[tag, { right, wrong }]] : [];
+      });
+      return [[day, Object.fromEntries(counts)]];
+    }),
+  );
+}
+
 /** INVITE_CODE is the shape of an invite code: the first ten letters and digits of the inviter's account id. */
 export const INVITE_CODE = /^[A-Za-z0-9]{10}$/;
 
@@ -278,6 +339,7 @@ export function parseProgress(raw: string | null): Progress {
       deck: data.deck && typeof data.deck === 'object' ? data.deck : {},
       feats: NO_FEATS,
       exams: parseExams(data.exams),
+      tallies: parseTallies(data.tallies),
       referral: parseReferral(data.referral),
     };
     return parseFeats(data.feats, base);
@@ -362,6 +424,18 @@ export function mergeProgress(device: Progress, cloud: Progress): Progress {
     exams[id] = [...seen.values()].sort((a, b) => a.at.localeCompare(b.at)).slice(-EXAM_HISTORY);
   }
 
+  // Each device counts its own answers; both sync the same days back and forth, so take the larger count, not the sum.
+  const tallies: Record<string, Partial<Record<Tag, TagTally>>> = { ...cloud.tallies };
+  for (const [day, tags] of Object.entries(device.tallies)) {
+    const merged = { ...tallies[day] };
+    for (const [tag, mine] of Object.entries(tags)) {
+      if (!mine || !isTag(tag)) continue;
+      const other = merged[tag];
+      merged[tag] = other ? { right: Math.max(mine.right, other.right), wrong: Math.max(mine.wrong, other.wrong) } : mine;
+    }
+    tallies[day] = merged;
+  }
+
   return {
     locale: device.locale,
     line: device.line,
@@ -376,6 +450,7 @@ export function mergeProgress(device: Progress, cloud: Progress): Progress {
     deck,
     feats,
     exams,
+    tallies,
     referral: device.referral ?? cloud.referral,
   };
 }

@@ -1,5 +1,7 @@
 import { COURSE } from '../content/course';
-import { exerciseKey, skillOf, type SessionItem } from '../content/lookup';
+import { keysOfPoint, readTag } from '../content/grammarTags';
+import { localDay, type Progress } from '../state/progress';
+import { WEAK_ROUND, weakTags } from '../state/weakSpots';
 import { ExerciseKind, type Gloss, type HskLevel, type Lesson, type Locale, type Sentence, type Token, type Unit } from '../content/types';
 import { WORDS } from '../content/words';
 import type { Watch } from './define';
@@ -148,20 +150,6 @@ const CARDS: readonly CardUse[] = COURSE.flatMap((unit) =>
   ),
 );
 
-/**
- * questionsAfter lists the graded exercises that follow a grammar card in its lesson, up to the next card:
- * they are the questions built on that card's pattern.
- */
-function questionsAfter(card: CardUse): string[] {
-  const keys: string[] = [];
-  for (let i = card.index + 1; i < card.lesson.exercises.length; i++) {
-    const ex = card.lesson.exercises[i];
-    if (ex.kind === ExerciseKind.Grammar) break;
-    if (skillOf(ex) !== null) keys.push(exerciseKey(card.lesson.id, i));
-  }
-  return keys;
-}
-
 const TEXTS = [...HSK1_POINTS, ...HSK2_POINTS, ...HSK3_POINTS, ...HSK4_POINTS, ...HSK5_POINTS, ...HSK6_POINTS];
 const TEXT_BY_ID = new Map(TEXTS.map((p) => [p.id, p]));
 
@@ -189,7 +177,7 @@ export const GRAMMAR_BOOK: readonly GrammarPoint[] = SYLLABUS.map(([id, category
     watch: text.watch,
     examples: examples.length > 0 ? examples : (UNTAUGHT[id]?.examples ?? []),
     home: homeOf(id, cards),
-    practice: [...new Set(cards.flatMap(questionsAfter))],
+    practice: keysOfPoint(id),
   };
 });
 
@@ -201,29 +189,41 @@ export const grammarPoint = (id: number): GrammarPoint | undefined => BY_ID.get(
 /** grammarTitle is the grammar book's name for a syllabus point, for other pages that list grammar points. */
 export const grammarTitle = (id: number, locale: Locale): string => BY_ID.get(id)?.title[locale] ?? `#${id}`;
 
-/** PRACTICE_SIZE is how many questions "Practise this point" asks at most. */
-export const PRACTICE_SIZE = 6;
-
-/** practiceItems picks up to PRACTICE_SIZE questions for one point, missed ones first, then the rest in course order. */
-export function practiceItems(point: GrammarPoint, missed: ReadonlySet<string>, find: (key: string) => SessionItem | null): SessionItem[] {
-  const ordered = [...point.practice.filter((k) => missed.has(k)), ...point.practice.filter((k) => !missed.has(k))];
-  return ordered.flatMap((k) => find(k) ?? []).slice(0, PRACTICE_SIZE);
-}
+/** PRACTICE_SIZE is how many questions "Practise this point" asks at most: one weak-spot round. */
+export const PRACTICE_SIZE = WEAK_ROUND;
 
 /** PointStatus is how a grammar point stands for the learner: not reached yet, learned, or learned but missed in practice. */
 export const PointStatus = { Locked: 'locked', Learned: 'learned', NeedsWork: 'needsWork' } as const;
 export type PointStatus = (typeof PointStatus)[keyof typeof PointStatus];
 
 /** LearnerRecord is the part of saved progress the grammar book reads. */
-export type LearnerRecord = { completed: readonly string[]; skipped: readonly string[]; mistakes: Readonly<Record<string, unknown>> };
+export type LearnerRecord = Pick<Progress, 'completed' | 'skipped' | 'mistakes' | 'tallies'>;
 
-/** pointStatus tells whether the learner has reached a point's lesson, and whether its questions sit in the mistake book. */
+/** weakPointsOf caches, per saved progress, the grammar points that meet the weak-spot rule today. */
+const weakPointsCache = new WeakMap<LearnerRecord, ReadonlySet<number>>();
+function weakPointsOf(record: LearnerRecord): ReadonlySet<number> {
+  const cached = weakPointsCache.get(record);
+  if (cached) return cached;
+  const points = new Set(
+    weakTags(record, localDay(new Date())).flatMap((tag) => {
+      const ref = readTag(tag);
+      return ref?.kind === 'grammar' ? [ref.point] : [];
+    }),
+  );
+  weakPointsCache.set(record, points);
+  return points;
+}
+
+/**
+ * pointStatus tells whether the learner has reached a point's lesson and, once reached, whether it is a weak spot:
+ * the same rule as the Mistakes page (enough recent answers mostly wrong, or several in the mistake book).
+ */
 export function pointStatus(point: GrammarPoint, record: LearnerRecord): PointStatus {
   const home = point.home;
   if (!home) return PointStatus.Locked;
   const reached = record.completed.includes(home.lesson.id) || record.skipped.includes(home.unit.id);
   if (!reached) return PointStatus.Locked;
-  return point.practice.some((k) => k in record.mistakes) ? PointStatus.NeedsWork : PointStatus.Learned;
+  return weakPointsOf(record).has(point.id) ? PointStatus.NeedsWork : PointStatus.Learned;
 }
 
 /** missedCount is how many of a point's questions are in the mistake book. */

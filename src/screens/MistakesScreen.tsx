@@ -1,144 +1,271 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
+import Svg, { Path } from 'react-native-svg';
 import { AnswerCard } from '../components/AnswerCard';
-import { Panda } from '../components/characters';
+import { ChipRow } from '../components/ChipRow';
 import { Text } from '../components/Text';
-import { Button, Chip, ScreenHeader } from '../components/ui';
-import { answerOf, findItem, skillOf } from '../content/lookup';
+import { Button, ButtonTone, Chip } from '../components/ui';
+import { grammarPointsOf, isUmbrella, type Tag } from '../content/grammarTags';
+import { grammarTitle } from '../grammar/book';
+import { answerOf, findItem, Skill, skillOf } from '../content/lookup';
 import type { Locale } from '../content/types';
 import { t } from '../i18n';
-import type { MistakeEntry } from '../state/progress';
+import type { MistakeEntry, Progress } from '../state/progress';
+import { errorRate, WEAK_ROUND, weakSpots, type TagRecord } from '../state/weakSpots';
 import { COLORS, UI } from '../theme';
+import { tagCategory, tagName, wt } from './mistakes/strings';
 
 /** REVIEW_SIZE caps how many mistakes one review session practises. */
 export const REVIEW_SIZE = 10;
 
+/** BookFilter narrows the mistake book to one kind of question. */
+const BookFilter = {
+  All: 'all',
+  Grammar: 'grammar',
+  Words: 'words',
+  Listening: 'listening',
+  Tones: 'tones',
+  Sentences: 'sentences',
+  Reading: 'reading',
+  Writing: 'writing',
+  Speaking: 'speaking',
+} as const;
+type BookFilter = (typeof BookFilter)[keyof typeof BookFilter];
+
+/** FILTER_SKILLS lists the question types each type filter keeps. */
+const FILTER_SKILLS: Partial<Record<BookFilter, readonly Skill[]>> = {
+  words: [Skill.Meaning, Skill.Words],
+  listening: [Skill.Listening],
+  tones: [Skill.Tones],
+  sentences: [Skill.Sentences, Skill.Dialogue],
+  reading: [Skill.Reading],
+  writing: [Skill.Writing],
+  speaking: [Skill.Speaking],
+};
+
+type Row = { key: string; entry: MistakeEntry; found: NonNullable<ReturnType<typeof findItem>> };
+
+const keeps = (filter: BookFilter, row: Row): boolean => {
+  if (filter === BookFilter.All) return true;
+  if (filter === BookFilter.Grammar) return grammarPointsOf(row.key).length > 0;
+  const skill = skillOf(row.found.item.exercise);
+  return skill !== null && (FILTER_SKILLS[filter] ?? []).includes(skill);
+};
+
+const filterName = (filter: BookFilter, locale: Locale): string => {
+  switch (filter) {
+    case BookFilter.All:
+      return wt(locale, 'all');
+    case BookFilter.Grammar:
+      return wt(locale, 'grammar');
+    case BookFilter.Words:
+      return wt(locale, 'words');
+    default:
+      return t(locale, FILTER_SKILLS[filter]?.[0] ?? Skill.Meaning);
+  }
+};
+
 type Props = {
-  mistakes: Readonly<Record<string, MistakeEntry>>;
+  progress: Pick<Progress, 'mistakes' | 'tallies'>;
   locale: Locale;
-  onPractice: (keys: readonly string[]) => void;
+  today: string;
+  /** onPractiseWeak starts a weak-spot round over the given tags. */
+  onPractiseWeak: (tags: readonly Tag[]) => void;
+  /** onPractiseMistakes reviews the given mistake-book questions. */
+  onPractiseMistakes: (keys: readonly string[]) => void;
 };
 
 /**
- * MistakesScreen is the mistake book: every exercise the learner has missed,
- * most-missed first, with the correct answer and audio, and a button that
- * turns the list into a review session.
+ * MistakesScreen is the Mistakes page under Review: weak spots worked out from the last 30 days of
+ * answers on top, each with its own practice and one mixed round, and below it the mistake book,
+ * filterable by kind of question, with the right answer and the grammar point of each missed question.
  */
 export function MistakesScreen(props: Props) {
   const { locale } = props;
-  const rows = Object.entries(props.mistakes)
+  const spots = weakSpots(props.progress, props.today);
+  const rows = Object.entries(props.progress.mistakes)
     .flatMap(([key, entry]) => {
       const found = findItem(key);
-      return found ? [{ key, entry, found }] : [];
+      return found && answerOf(found.item.exercise) ? [{ key, entry, found }] : [];
     })
     .sort((a, b) => b.entry.count - a.entry.count || b.entry.lastDay.localeCompare(a.entry.lastDay));
 
   return (
-    <View style={styles.screen}>
-      <ScreenHeader
-        title={t(locale, 'mistakeBook')}
-        right={
-          rows.length > 0 && (
-            <View style={styles.count}>
-              <Text style={styles.countText}>{rows.length}</Text>
-            </View>
-          )
-        }
-      />
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      <WeakSpots spots={spots} locale={locale} onPractise={props.onPractiseWeak} />
+      <MistakeBook rows={rows} locale={locale} onPractise={props.onPractiseMistakes} />
+    </ScrollView>
+  );
+}
 
+/** WeakSpots lists up to three weak spots, each opening its own round, above one button that mixes them. */
+function WeakSpots(props: { spots: readonly TagRecord[]; locale: Locale; onPractise: (tags: readonly Tag[]) => void }) {
+  const { spots, locale } = props;
+  return (
+    <View style={styles.section}>
+      <View>
+        <Text style={styles.title} accessibilityRole="header">
+          {wt(locale, 'weakSpots')}
+        </Text>
+        <Text style={styles.subtitle}>{wt(locale, 'weakSpotsHint')}</Text>
+      </View>
+      <View style={styles.card}>
+        {spots.length === 0 ? (
+          <View style={styles.none}>
+            <Text style={styles.noneTitle}>{wt(locale, 'noWeakSpots')}</Text>
+            <Text style={styles.noneHint}>{wt(locale, 'noWeakSpotsHint')}</Text>
+          </View>
+        ) : (
+          <>
+            {spots.map((spot, i) => (
+              <SpotRow key={spot.tag} spot={spot} locale={locale} first={i === 0} onPress={() => props.onPractise([spot.tag])} />
+            ))}
+            <View style={styles.cardFooter}>
+              <Button label={wt(locale, 'practiseWeak', { n: WEAK_ROUND })} onPress={() => props.onPractise(spots.map((s) => s.tag))} />
+            </View>
+          </>
+        )}
+      </View>
+    </View>
+  );
+}
+
+/** SpotRow is one weak spot: what it is, how often it went wrong, and a tap to practise only that. */
+function SpotRow(props: { spot: TagRecord; locale: Locale; first: boolean; onPress: () => void }) {
+  const { spot, locale } = props;
+  const total = spot.right + spot.wrong;
+  const rate = errorRate(spot);
+  const name = tagName(spot.tag, locale);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={wt(locale, 'practiseOne', { name })}
+      onPress={props.onPress}
+      style={({ pressed }) => [styles.spot, !props.first && styles.spotDivided, pressed && styles.pressed]}
+    >
+      <View style={styles.flex}>
+        <Text style={styles.category}>{tagCategory(spot.tag, locale)}</Text>
+        <Text style={styles.spotName} numberOfLines={2}>
+          {name}
+        </Text>
+        <View style={styles.spotStats}>
+          {total > 0 && (
+            <View style={styles.bar}>
+              <View style={[styles.barFill, { width: `${Math.round(rate * 100)}%`, backgroundColor: rate >= 0.5 ? COLORS.bad : COLORS.flame }]} />
+            </View>
+          )}
+          <Text style={styles.spotCount}>
+            {total > 0 ? wt(locale, 'wrongOf', { wrong: spot.wrong, total }) : wt(locale, 'inBook', { n: spot.inBook })}
+          </Text>
+        </View>
+      </View>
+      <Chevron />
+    </Pressable>
+  );
+}
+
+function Chevron() {
+  return (
+    <Svg width={16} height={16} viewBox="0 0 24 24">
+      <Path d="M9 5l7 7-7 7" stroke={COLORS.lockedEdge} strokeWidth={2.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </Svg>
+  );
+}
+
+/** MistakeBook lists missed questions, most-missed first, narrowed by a filter, with a button to practise what is shown. */
+function MistakeBook(props: { rows: readonly Row[]; locale: Locale; onPractise: (keys: readonly string[]) => void }) {
+  const { rows, locale } = props;
+  const [filter, setFilter] = useState<BookFilter>(BookFilter.All);
+  const filters = Object.values(BookFilter).filter((f) => f === BookFilter.All || rows.some((r) => keeps(f, r)));
+  const shown = rows.filter((r) => keeps(filter, r));
+  return (
+    <View style={styles.section}>
+      <View style={styles.bookHead}>
+        <Text style={styles.bookTitle} accessibilityRole="header">
+          {wt(locale, 'mistakeBook')}
+        </Text>
+        <Text style={styles.bookCount}>{rows.length}</Text>
+      </View>
       {rows.length === 0 ? (
-        <Empty locale={locale} />
+        <Text style={styles.noneHint}>{wt(locale, 'emptyBook')}</Text>
       ) : (
-        <List rows={rows} locale={locale} onPractice={props.onPractice} />
+        <>
+          {filters.length > 2 && <ChipRow values={filters} selected={filter} name={(f) => filterName(f, locale)} onSelect={setFilter} />}
+          {shown.length === 0 && <Text style={styles.noneHint}>{wt(locale, 'emptyFilter')}</Text>}
+          {shown.map((row, i) => (
+            <MistakeRow key={row.key} row={row} locale={locale} index={i} />
+          ))}
+          {shown.length > 0 && (
+            <Button
+              label={wt(locale, 'practiseThese', { n: Math.min(shown.length, REVIEW_SIZE) })}
+              tone={ButtonTone.Quiet}
+              onPress={() => props.onPractise(shown.slice(0, REVIEW_SIZE).map((r) => r.key))}
+            />
+          )}
+        </>
       )}
     </View>
   );
 }
 
-type Row = { key: string; entry: MistakeEntry; found: NonNullable<ReturnType<typeof findItem>> };
-
-/** Empty is the clean slate: a cheering panda and what the book will hold, with nothing to press yet. */
-function Empty(props: { locale: Locale }) {
+/** MistakeRow is one missed question: its type and lesson, how often it was missed, the right answer and its grammar point. */
+function MistakeRow(props: { row: Row; locale: Locale; index: number }) {
+  const { row, locale } = props;
+  const answer = answerOf(row.found.item.exercise);
+  const skill = skillOf(row.found.item.exercise);
+  const points = grammarPointsOf(row.key);
+  const point = points.find((p) => !isUmbrella(p)) ?? points[0];
+  if (!answer) return null;
   return (
-    <View style={styles.empty}>
-      <Animated.View entering={ZoomIn.springify().damping(12)}>
-        <Panda size={150} mood="cheer" />
-      </Animated.View>
-      <Text style={styles.emptyTitle}>{t(props.locale, 'noMistakes')}</Text>
-      <Text style={styles.emptyHint}>{t(props.locale, 'mistakeBookHint')}</Text>
-    </View>
-  );
-}
-
-/** List shows every missed exercise, most-missed first, above the button that practises them. */
-function List(props: { rows: readonly Row[]; locale: Locale; onPractice: (keys: readonly string[]) => void }) {
-  const { rows, locale } = props;
-  return (
-    <>
-      <ScrollView style={styles.body} contentContainerStyle={styles.content}>
-        <View style={styles.intro}>
-          <Panda size={72} mood="happy" />
-          <Text style={styles.introText}>{t(locale, 'mistakeBookHint')}</Text>
-        </View>
-        {rows.map(({ key, entry, found }, i) => {
-          const answer = answerOf(found.item.exercise);
-          const skill = skillOf(found.item.exercise);
-          if (!answer) return null;
-          return (
-            <Animated.View key={key} entering={FadeInDown.delay(i * 50)} style={styles.row}>
-              <View style={styles.rowHead}>
-                {skill && <Chip label={t(locale, skill)} bg={UI.skySoft} ink={COLORS.skyEdge} />}
-                <Text style={styles.lesson}>{found.lesson.title[locale]}</Text>
-                <View style={styles.flex} />
-                <Text style={styles.times}>
-                  ×{entry.count} {t(locale, 'missedTimes')}
-                </Text>
-              </View>
-              <AnswerCard answer={answer} locale={locale} compact />
-            </Animated.View>
-          );
-        })}
-      </ScrollView>
-
-      <View style={styles.footer}>
-        <Button
-          label={t(locale, 'practiceMistakes')}
-          onPress={() => props.onPractice(rows.slice(0, REVIEW_SIZE).map((r) => r.key))}
-        />
+    <Animated.View entering={FadeInDown.delay(Math.min(props.index, 8) * 40)} style={styles.row}>
+      <View style={styles.rowHead}>
+        {skill && <Chip label={t(locale, skill)} bg={UI.skySoft} ink={COLORS.skyEdge} />}
+        <Text style={styles.lesson} numberOfLines={1}>
+          {row.found.lesson.title[locale]}
+        </Text>
+        <View style={styles.flex} />
+        <Text style={styles.times}>
+          ×{row.entry.count} {t(locale, 'missedTimes')}
+        </Text>
       </View>
-    </>
+      <AnswerCard answer={answer} locale={locale} compact />
+      {point !== undefined && (
+        <Text style={styles.grammarLine} numberOfLines={1}>
+          {wt(locale, 'grammar')} · {grammarTitle(point, locale)}
+        </Text>
+      )}
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  count: {
-    backgroundColor: UI.primary,
-    borderRadius: 999,
-    minWidth: 32,
-    paddingHorizontal: 10,
-    paddingVertical: 3,
-    alignItems: 'center',
-  },
-  countText: { color: '#fff', fontWeight: '900', fontSize: 15 },
-  body: { flex: 1 },
-  content: { padding: 16, paddingTop: 4, gap: 14 },
-  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 36, paddingBottom: 48, gap: 10 },
-  emptyTitle: { fontSize: 20, fontWeight: '900', textAlign: 'center', marginTop: 8 },
-  emptyHint: { fontSize: 15, lineHeight: 22, fontWeight: '600', color: UI.muted, textAlign: 'center' },
-  intro: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    backgroundColor: UI.goldSoft,
-    borderRadius: 18,
-    padding: 12,
-  },
-  introText: { flex: 1, fontSize: 15, fontWeight: '700', lineHeight: 21 },
+  content: { padding: 16, paddingTop: 14, gap: 22, paddingBottom: 32 },
+  section: { gap: 10 },
+  title: { fontSize: 22, fontWeight: '900' },
+  subtitle: { fontSize: 13.5, fontWeight: '600', color: UI.muted, marginTop: 2 },
+  card: { backgroundColor: UI.surface, borderRadius: 16, borderWidth: 1.5, borderColor: UI.line, overflow: 'hidden' },
+  cardFooter: { padding: 14, paddingTop: 10 },
+  none: { padding: 16, gap: 4 },
+  noneTitle: { fontSize: 16, fontWeight: '800' },
+  noneHint: { fontSize: 14, lineHeight: 20, fontWeight: '600', color: UI.muted },
+  spot: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingVertical: 12 },
+  spotDivided: { borderTopWidth: 1, borderTopColor: UI.line },
+  pressed: { backgroundColor: UI.locked },
+  flex: { flex: 1 },
+  category: { fontSize: 12, fontWeight: '700', color: UI.muted },
+  spotName: { fontSize: 16, fontWeight: '800', marginTop: 1 },
+  spotStats: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8 },
+  bar: { flex: 1, height: 5, borderRadius: 3, backgroundColor: UI.locked, overflow: 'hidden' },
+  barFill: { height: '100%', borderRadius: 3 },
+  spotCount: { fontSize: 12.5, fontWeight: '700', color: UI.muted, marginLeft: 'auto' },
+  bookHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
+  bookTitle: { fontSize: 17, fontWeight: '900' },
+  bookCount: { fontSize: 15, fontWeight: '800', color: UI.muted },
   row: { gap: 6 },
   rowHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  lesson: { fontSize: 13, fontWeight: '700', color: UI.muted },
-  flex: { flex: 1 },
-  times: { fontSize: 13, fontWeight: '900', color: COLORS.bad },
-  footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, borderTopWidth: 2, borderTopColor: UI.line },
+  lesson: { fontSize: 13, fontWeight: '700', color: UI.muted, flexShrink: 1 },
+  times: { fontSize: 13, fontWeight: '900', color: COLORS.bad, flexShrink: 0 },
+  grammarLine: { fontSize: 13, fontWeight: '700', color: UI.primaryEdge, paddingHorizontal: 4 },
 });

@@ -18,13 +18,13 @@ import { reportHandIn } from './src/exam/stats';
 import { ExploreScreen, ExploreSection } from './src/screens/ExploreScreen';
 import { TalkScreen } from './src/screens/TalkScreen';
 import { VideosScreen } from './src/screens/VideosScreen';
-import { grammarPoint, practiceItems } from './src/grammar/book';
+import { grammarPoint } from './src/grammar/book';
 import { GrammarDetail } from './src/grammar/GrammarDetail';
 import { GrammarScreen } from './src/grammar/GrammarScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
 import { FirstRun, type LevelSlot } from './src/screens/onboarding/FirstRun';
 import { PathScreen } from './src/screens/PathScreen';
-import { SessionMode, SessionScreen, type SessionResult } from './src/screens/SessionScreen';
+import { AfterSession, SessionMode, SessionScreen, type SessionResult } from './src/screens/SessionScreen';
 import { WordsScreen } from './src/screens/WordsScreen';
 import { OnboardingFlow } from './src/screens/onboarding/OnboardingFlow';
 import { TestScreen, type SkipChoice } from './src/screens/placement/TestScreen';
@@ -45,6 +45,8 @@ import {
 } from './src/state/progress';
 import { momentsBetween, type Moment } from './src/state/achievements';
 import { buildConfirm, buildReview, dueWords, wordOfSrsKey } from './src/state/srs';
+import { startWeakRound, weakRound, weakSpots, type WeakRoundStart } from './src/state/weakSpots';
+import { grammarTag, typeTag, type Tag } from './src/content/grammarTags';
 import { COLORS, UI } from './src/theme';
 
 /** Started once at module load so the first render can suspend on it instead of using an effect. */
@@ -61,6 +63,7 @@ type Route =
   /** grammarPractice drills one grammar book point and comes back to its page. */
   | { screen: 'grammarPractice'; point: number; items: readonly SessionItem[]; attempt: number }
   | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
+  | { screen: 'weak'; round: WeakRoundStart; attempt: number }
   | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab }
   | { screen: 'exam'; paper: ExamPaper; attempt: number }
   | { screen: 'test'; spec: TestSpec; attempt: number }
@@ -136,15 +139,25 @@ function Main() {
       return next;
     });
 
-  const onMistake = (key: string) => apply({ type: 'mistakeRecorded', key, today: today() });
+  const onAnswer = (key: string, correct: boolean) => apply({ type: 'answered', key, correct, today: today() });
 
-  // Finishing a session saves it, then plays whatever it earned (a unit, a level, badges, the streak) before going home.
-  const finishSession = (action: ProgressAction, tab: Tab) => {
-    const moments = momentsBetween(progress, progressReducer(progress, action));
+  /**
+   * Finishing a session saves it, then plays whatever it earned (a unit, a level, badges, the streak) before going
+   * home; then, when given, replaces going home when nothing was earned (another weak-spot round).
+   */
+  const finishSession = (action: ProgressAction, tab: Tab, then?: (next: Progress) => void) => {
+    const next = progressReducer(progress, action);
+    const moments = momentsBetween(progress, next);
     apply(action);
-    if (moments.length === 0) return goHome(tab);
+    if (moments.length === 0) return then ? then(next) : goHome(tab);
     playMomentSound(moments[0]);
     setRoute({ screen: 'celebrate', moments, tab });
+  };
+
+  // A weak-spot round is built from the progress it starts from; with no questions to ask it stays on the mistakes page.
+  const startWeak = (from: Progress, tags: readonly Tag[]) => {
+    const round = startWeakRound(from, tags, today());
+    setRoute(round.items.length === 0 ? { screen: 'home', tab: Tab.Mistakes } : { screen: 'weak', round, attempt: Date.now() });
   };
 
   // A placed learner's result: tested-out units are saved with the words they showed they know.
@@ -252,8 +265,9 @@ function Main() {
           mode={SessionMode.Lesson}
           locale={progress.locale}
           totalXp={progress.xp}
+          weakTags={weakSpots(progress, today()).map((s) => s.tag)}
           onExit={() => goHome(Tab.Learn)}
-          onMistake={onMistake}
+          onAnswer={onAnswer}
           onComplete={(r: SessionResult) =>
             finishSession(
               {
@@ -266,7 +280,7 @@ function Main() {
                 today: today(),
                 now: new Date(),
               },
-              Tab.Learn,
+              r.after === AfterSession.WeakSpots ? Tab.Mistakes : Tab.Learn,
             )
           }
         />
@@ -282,7 +296,7 @@ function Main() {
           locale={progress.locale}
           totalXp={progress.xp}
           onExit={() => setRoute({ screen: 'home', tab: Tab.Mistakes })}
-          onMistake={onMistake}
+          onAnswer={onAnswer}
           onComplete={(r: SessionResult) => {
             const mastered = r.keys.filter((k) => !r.missed.includes(k));
             finishSession({ type: 'reviewFinished', mastered, xp: r.xp, today: today(), now: new Date() }, Tab.Mistakes);
@@ -290,6 +304,27 @@ function Main() {
         />
       );
     }
+
+    if (route.screen === 'weak') {
+      const { round } = route;
+      return (
+        <SessionScreen
+          key={`weak-${route.attempt}`}
+          items={round.items}
+          mode={SessionMode.Weak}
+          weak={round}
+          locale={progress.locale}
+          totalXp={progress.xp}
+          onExit={() => setRoute({ screen: 'home', tab: Tab.Mistakes })}
+          onAnswer={onAnswer}
+          onComplete={(r: SessionResult) => {
+            const mastered = r.keys.filter((k) => !r.missed.includes(k));
+            const again = r.after === AfterSession.Again ? (next: Progress) => startWeak(next, round.focus.map((f) => f.tag)) : undefined;
+            finishSession({ type: 'reviewFinished', mastered, xp: r.xp, today: today(), now: new Date() }, Tab.Mistakes, again);
+            }}
+          />
+        );
+      }
 
     if (route.screen === 'grammarPractice') {
       const point = route.point;
@@ -301,7 +336,7 @@ function Main() {
           locale={progress.locale}
           totalXp={progress.xp}
           onExit={() => setRoute({ screen: 'home', tab: Tab.Grammar, point })}
-          onMistake={onMistake}
+          onAnswer={onAnswer}
           onComplete={(r: SessionResult) => {
             const mastered = r.keys.filter((k) => !r.missed.includes(k));
             finishSession({ type: 'reviewFinished', mastered, xp: r.xp, today: today(), now: new Date() }, Tab.Grammar);
@@ -322,6 +357,8 @@ function Main() {
             apply({ type: 'examFinished', paperId: route.paper.id, attempt });
             reportHandIn(route.paper.id, attempt.total);
           }}
+          practisable={(skill) => weakRound(progress, [typeTag(skill)]).length > 0}
+          onPractise={(skill) => startWeak(progress, [typeTag(skill)])}
         />
       );
     }
@@ -335,7 +372,6 @@ function Main() {
           locale={progress.locale}
           totalXp={progress.xp}
           onExit={() => setRoute({ screen: 'home', tab: Tab.Words })}
-          onMistake={() => undefined}
           onComplete={(r: SessionResult) => {
             const results = r.keys.map((k) => ({ word: wordOfSrsKey(k), remembered: !r.missed.includes(k) }));
             finishSession({ type: 'wordsReviewed', results, xp: r.xp, today: today(), now: new Date() }, Tab.Words);
@@ -405,9 +441,11 @@ function Main() {
           {tab === Tab.Videos && <VideosScreen locale={progress.locale} />}
           {tab === Tab.Mistakes && (
             <MistakesScreen
-              mistakes={progress.mistakes}
+              progress={progress}
               locale={progress.locale}
-              onPractice={(keys) => {
+              today={today()}
+              onPractiseWeak={(tags) => startWeak(progress, tags)}
+              onPractiseMistakes={(keys) => {
                 const items = keys.flatMap((k) => findItem(k)?.item ?? []);
                 setRoute({ screen: 'review', items, attempt: Date.now() });
               }}
@@ -455,8 +493,7 @@ function Main() {
               record={progress}
               onBack={() => setRoute({ screen: 'home', tab: Tab.Grammar })}
               onPractise={() => {
-                const missed = new Set(Object.keys(progress.mistakes));
-                const items = practiceItems(openPoint, missed, (k) => findItem(k)?.item ?? null);
+                const items = weakRound(progress, [grammarTag(openPoint.id)]);
                 setRoute({ screen: 'grammarPractice', point: openPoint.id, items, attempt: Date.now() });
               }}
             />
