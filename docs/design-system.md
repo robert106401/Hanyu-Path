@@ -34,8 +34,13 @@
 - 答题判分（ChoiceExercise）：答案项编号变成实心 ✓、选错的那项变成实心 ✗（`popIn`），其余选项淡到 45%；只有选错的那一张左右轻抖两下（6px，约 250ms），不再整组晃。
 - 连对：连续答对 3 题起，进度条末端挂一个小标签“3 in a row”，跟着进度走，每多对一题数字轻轻换一下，答错就淡出。答题反馈卡里不再重复显示。
 - 回首页站点推进（PathScreen 列表版）：第一次学完一课回到首页时，上一站填色打勾 → 小圆点沿线从上一站开到下一站（先加速后减速，像列车进站）→ 下一站和它的卡片、Start 按钮亮起，共约 1.5 秒，只播一次；重学旧课不播。由 App 路由的 `arrived` 带过来。
+- 结果页等级条：XP 数字从 0 滚到获得值；等级条从课前位置平滑填到课后位置，剩余 XP 文字翻到新值；升级时先填满，等级徽标翻到新级别，再从空接着填（LevelBar，Me 页上不动）。
+- 首页连续天数：完成当天第一节课回到首页时，数字从旧值翻到新值一次（`FlipText`，旧值上移淡出、新值从下方升起，380ms 缓出）。
+- 单词页“点亮”：上次打开单词页之后新学会的词，卡片从淡色亮到全色，角上的锁淡出、发音图标长出并扩散一圈细环，同一单元依次错开 110ms；只播一次（本机记在 mandarinlines.wordsSeen；首次打开或一次多于 30 个词不播）。
+- 错题本：复习后回到错题页，刚清掉的那题先停留约 0.7 秒，再淡出并收起高度，标题计数同时向下翻一个数。
+- 这些“刚刚发生了什么”由 App 路由上的 `changes`（src/state/changes.ts）带回目标页面，只播一次，换标签就没有了。
 
-做法：从 src/components/motion.ts 取 `SHEET_IN / SETTLE / popIn / fadeIn / riseIn`。不要用 `.springify()`、`withSpring`、`BounceIn`、`Easing.back/elastic/bounce`。
+做法：从 src/components/motion.ts 取 `SHEET_IN / SETTLE / FLIP / COLLAPSE / popIn / fadeIn / riseIn`，数字变化用 `src/components/FlipText.tsx`。不要用 `.springify()`、`withSpring`、`BounceIn`、`Easing.back/elastic/bounce`。
 
 ## 3. 已定的视觉与交互规则
 

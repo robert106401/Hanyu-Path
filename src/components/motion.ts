@@ -23,3 +23,9 @@ export const fadeIn = (delay = 0) => FadeIn.delay(delay).duration(200);
 
 /** riseIn fades a row in while it rises a little, for lists that arrive in turn. */
 export const riseIn = (delay = 0) => FadeInDown.delay(delay).duration(240).easing(EASE_OUT);
+
+/** FLIP is how long a changed number takes to turn over to its new value (FlipText). */
+export const FLIP = { duration: 380, easing: EASE_OUT };
+
+/** COLLAPSE fades and folds away a row that has just left a list, such as a cleared mistake. */
+export const COLLAPSE = { duration: 320, easing: EASE_OUT };

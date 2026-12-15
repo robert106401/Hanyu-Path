@@ -1,38 +1,56 @@
 import { StyleSheet, View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, withDelay, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, withDelay, withSequence, withTiming } from 'react-native-reanimated';
+import { FlipAnchor, FlipText } from '../components/FlipText';
+import { EASE_OUT } from '../components/motion';
 import { Text } from '../components/Text';
 import type { Locale } from '../content/types';
-import { learnerLevel } from '../state/achievements';
+import { learnerLevel, type LearnerLevel } from '../state/achievements';
 import { COLORS, UI } from '../theme';
 import { useAnimateOnLayout } from './effects';
 import { ct } from './strings';
 
+/** FILL_MS is how long the bar takes to sweep over the XP just earned (each leg of a level-up takes the same). */
+const FILL_MS = 900;
+
 /**
  * LevelBar shows the learner's level and fills the bar toward the next one.
- * With gained it starts from the XP before a session and sweeps forward, so
- * the learner watches the XP they just earned land; a level-up fills it to the end.
+ * With gained it starts from the XP before a session and sweeps forward, so the learner watches
+ * the XP they just earned land: the XP still needed turns over to its new value, and on a level-up
+ * the bar fills to the end, the level turns over to the new one and the bar carries on from empty.
+ * Without gained (the Me page) it simply stands at the learner's level.
  */
 export function LevelBar(props: { xp: number; gained?: number; locale: Locale; delay?: number }) {
+  const { locale } = props;
+  const delay = props.delay ?? 0;
   const gained = props.gained ?? 0;
   const before = learnerLevel(props.xp - gained);
   const after = learnerLevel(props.xp);
   const levelledUp = after.level > before.level;
-  const from = gained > 0 ? before.into / before.span : 0;
-  const to = levelledUp ? 1 : after.into / after.span;
+  const to = after.into / after.span;
+  const from = gained > 0 ? before.into / before.span : to;
+  // One leg (0→1) fills toward to; a level-up runs two (0→1 fills the old level, 1→2 the new one).
   const { value, onLayout } = useAnimateOnLayout((v) => {
-    v.value = withDelay(props.delay ?? 0, withTiming(1, { duration: 900, easing: Easing.out(Easing.cubic) }));
+    const leg = (end: number) => withTiming(end, { duration: FILL_MS, easing: EASE_OUT });
+    v.value = withDelay(delay, levelledUp ? withSequence(leg(1), leg(2)) : leg(1));
   });
-  const fill = useAnimatedStyle(() => ({ width: `${(from + (to - from) * value.value) * 100}%` }));
-  const shown = levelledUp ? before : after;
+  const fill = useAnimatedStyle(() => {
+    const share = levelledUp ? (value.value <= 1 ? from + (1 - from) * value.value : to * (value.value - 1)) : from + (to - from) * value.value;
+    return { width: `${share * 100}%` };
+  });
+  const turnover = delay + FILL_MS;
+  const toNext = (l: LearnerLevel) => ct(locale, 'toNextLevel', { n: l.span - l.into, next: l.level + 1 });
   return (
     <View style={styles.wrap} onLayout={onLayout}>
       <View style={styles.row}>
         <View style={styles.level}>
-          <Text style={styles.levelText}>{ct(props.locale, 'level', { n: shown.level })}</Text>
+          <FlipText
+            from={ct(locale, 'level', { n: before.level })}
+            to={ct(locale, 'level', { n: after.level })}
+            style={styles.levelText}
+            delay={turnover}
+          />
         </View>
-        <Text style={[styles.next, levelledUp && { color: COLORS.skyEdge }]}>
-          {levelledUp ? `★ ${ct(props.locale, 'level', { n: after.level })}` : ct(props.locale, 'toNextLevel', { n: after.span - after.into, next: after.level + 1 })}
-        </Text>
+        <FlipText from={toNext(before)} to={toNext(after)} style={styles.next} anchor={FlipAnchor.Right} delay={turnover} />
       </View>
       <View style={styles.track}>
         <Animated.View style={[styles.fill, fill]}>
