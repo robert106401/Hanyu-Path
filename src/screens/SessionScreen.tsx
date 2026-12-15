@@ -1,6 +1,6 @@
 import { useReducer, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeInDown, FadeInRight, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown, FadeInRight, FadeOut, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { speakChinese } from '../audio';
 import { AnswerCard } from '../components/AnswerCard';
@@ -156,7 +156,7 @@ export function SessionScreen(props: Props) {
             <Path d="M5 5l14 14M19 5L5 19" stroke={COLORS.lockedEdge} strokeWidth={3.2} strokeLinecap="round" />
           </Svg>
         </Pressable>
-        <ProgressBar value={progress} />
+        <ProgressBar value={progress} streak={session.combo} locale={locale} />
         <Animated.View style={[styles.hearts, heartStyle]}>
           <Heart filled={session.hearts > 0} size={28} />
           <Text style={styles.heartCount}>{session.hearts}</Text>
@@ -182,7 +182,6 @@ export function SessionScreen(props: Props) {
       {phase.kind === 'feedback' && (
         <Feedback
           correct={phase.correct}
-          combo={session.combo}
           praise={PRAISE[session.position % PRAISE.length]}
           locale={locale}
           onContinue={advance}
@@ -210,10 +209,10 @@ function FocusTag(props: { weak: WeakRoundStart; itemKey: string; locale: Locale
 
 /**
  * Feedback is the result sheet that slides up after each answer: a verdict
- * with the mascot's reaction and a streak of correct answers. It carries
- * no answer text: the question above already highlights the right option.
+ * with the mascot's reaction. It carries no answer text: the question above
+ * already highlights the right option, and the streak rides on the progress bar.
  */
-function Feedback(props: { correct: boolean; combo: number; praise: StringKey; locale: Locale; onContinue: () => void }) {
+function Feedback(props: { correct: boolean; praise: StringKey; locale: Locale; onContinue: () => void }) {
   const { correct, locale } = props;
   const compact = useCompact();
   const tone = correct
@@ -236,14 +235,6 @@ function Feedback(props: { correct: boolean; combo: number; praise: StringKey; l
         </Animated.View>
         <View style={styles.verdictText}>
           <Text style={[styles.verdict, { color: tone.ink }]}>{correct ? t(locale, props.praise) : t(locale, 'wrong')}</Text>
-          {correct && props.combo >= 3 && (
-            <Animated.View entering={MARK_IN} style={styles.combo}>
-              <Flame lit size={18} />
-              <Text style={styles.comboText}>
-                {props.combo} {t(locale, 'combo')}
-              </Text>
-            </Animated.View>
-          )}
         </View>
         {!compact && (
           <Animated.View entering={MARK_IN} style={styles.reaction}>
@@ -256,16 +247,41 @@ function Feedback(props: { correct: boolean; combo: number; praise: StringKey; l
   );
 }
 
-/** ProgressBar animates toward the share of the session already done. */
-function ProgressBar(props: { value: number }) {
+/** STREAK_SHOWN is the run of correct answers at which the streak tag appears on the progress bar. */
+const STREAK_SHOWN = 3;
+
+/**
+ * ProgressBar animates toward the share of the session already done. From three right answers in a row
+ * a small streak tag rides the end of the fill, counts up with each right answer, and leaves on a miss.
+ */
+function ProgressBar(props: { value: number; streak: number; locale: Locale }) {
   const fill = useAnimatedStyle(() => ({ width: withTiming(`${props.value * 100}%`, SETTLE) }), [props.value]);
   // The refined look uses a slim bar without the glossy highlight.
   const refined = useThemeStyle() === ThemeStyle.Refined;
+  const [size, setSize] = useState({ track: 0, tag: 0 });
+  // The tag's right edge sits on the end of the fill, but never hangs off either end of the track.
+  const tagLeft = Math.min(Math.max(props.value * size.track - size.tag + 6, 0), size.track - size.tag);
+  const ride = useAnimatedStyle(() => ({ left: withTiming(tagLeft, SETTLE) }), [tagLeft]);
   return (
-    <View style={[styles.track, refined && styles.trackSlim]}>
-      <Animated.View style={[styles.fill, fill]}>
-        {!refined && <View style={styles.shine} />}
-      </Animated.View>
+    <View style={styles.bar} onLayout={(e) => setSize((s) => ({ ...s, track: e.nativeEvent.layout.width }))}>
+      <View style={[styles.track, refined && styles.trackSlim]}>
+        <Animated.View style={[styles.fill, fill]}>
+          {!refined && <View style={styles.shine} />}
+        </Animated.View>
+      </View>
+      {props.streak >= STREAK_SHOWN && (
+        <Animated.View
+          entering={FadeIn.duration(200)}
+          exiting={FadeOut.duration(200)}
+          onLayout={(e) => setSize((s) => ({ ...s, tag: e.nativeEvent.layout.width }))}
+          style={[styles.streakTag, ride]}
+        >
+          <Flame lit size={14} />
+          <Animated.View key={props.streak} entering={FadeInDown.duration(200)}>
+            <Text style={styles.streakText}>{`${props.streak} ${t(props.locale, 'combo')}`}</Text>
+          </Animated.View>
+        </Animated.View>
+      )}
     </View>
   );
 }
@@ -445,7 +461,7 @@ const styles = StyleSheet.create({
   close: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.6, backgroundColor: UI.locked },
   trackSlim: { height: 12, borderRadius: 6 },
-  track: { flex: 1, height: 18, borderRadius: 9, backgroundColor: UI.locked, overflow: 'hidden' },
+  track: { height: 18, borderRadius: 9, backgroundColor: UI.locked, overflow: 'hidden' },
   fill: { height: '100%', backgroundColor: COLORS.jade, borderRadius: 9 },
   shine: { position: 'absolute', top: 4, left: 8, right: 8, height: 4, borderRadius: 2, backgroundColor: '#ffffff55' },
   hearts: { flexDirection: 'row', alignItems: 'center', gap: 4, minWidth: 48 },
@@ -472,8 +488,20 @@ const styles = StyleSheet.create({
   badge: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
   verdictText: { flex: 1, gap: 2 },
   verdict: { fontSize: 24, fontWeight: '900' },
-  combo: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  comboText: { fontSize: 15, fontWeight: '900', color: COLORS.flame },
+  bar: { flex: 1, justifyContent: 'center' },
+  streakTag: {
+    position: 'absolute',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    paddingHorizontal: 8,
+    height: 22,
+    borderRadius: 11,
+    borderWidth: 1,
+    borderColor: UI.line,
+    backgroundColor: UI.surface,
+  },
+  streakText: { fontSize: 12, fontWeight: '700', color: COLORS.flame },
   reaction: { marginVertical: -12 },
   end: { alignItems: 'center', justifyContent: 'center', padding: 24, gap: 18 },
   endTitle: { fontSize: 30, fontWeight: '900', textAlign: 'center', color: UI.goldInk },

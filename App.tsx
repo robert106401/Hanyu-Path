@@ -59,7 +59,8 @@ const invite = takeInvite();
 
 /** Route is the screen currently shown; a session knows whether it is a lesson or a mistake review. */
 type Route =
-  | { screen: 'home'; tab: Tab; section?: ExploreSection; shelf?: ExamShelf; point?: number }
+  /** arrived is a lesson finished for the first time just now; the path plays the move from its stop to the next one. */
+  | { screen: 'home'; tab: Tab; section?: ExploreSection; shelf?: ExamShelf; point?: number; arrived?: string }
   | { screen: 'lesson'; lesson: Lesson; attempt: number }
   | { screen: 'review'; items: readonly SessionItem[]; attempt: number }
   /** grammarPractice drills one grammar book point and comes back to its page. */
@@ -67,7 +68,7 @@ type Route =
   | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
   | { screen: 'weak'; round: WeakRoundStart; attempt: number }
   /** celebrate plays what a session earned, then goes on to the next lesson when the learner chose it, or home. */
-  | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab; next?: Lesson }
+  | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab; next?: Lesson; arrived?: string }
   | { screen: 'exam'; paper: ExamPaper; attempt: number }
   | { screen: 'test'; spec: TestSpec; attempt: number }
   | { screen: 'placement' }
@@ -112,7 +113,7 @@ function Main() {
   );
   // A friend who tried a lesson straight from the landing page meets the first-run questions afterwards.
   const [firstRunPending, setFirstRunPending] = useState(landing !== null);
-  const goHome = (tab: Tab) => setRoute(firstRunPending ? { screen: 'firstRun' } : { screen: 'home', tab });
+  const goHome = (tab: Tab, arrived?: string) => setRoute(firstRunPending ? { screen: 'firstRun' } : { screen: 'home', tab, arrived });
   const today = () => localDay(new Date());
 
   // Signing in merges cloud progress and signing out clears it; adopt each new revision once, during render.
@@ -153,10 +154,12 @@ function Main() {
   const finishSession = (action: ProgressAction, tab: Tab, then?: (next: Progress) => void, nextLesson?: Lesson) => {
     const next = progressReducer(progress, action);
     const moments = momentsBetween(progress, next);
+    // Only a lesson finished for the first time moves the learner along the path; a replay changes nothing there.
+    const arrived = action.type === 'lessonFinished' && !progress.completed.includes(action.lessonId) ? action.lessonId : undefined;
     apply(action);
-    if (moments.length === 0) return then ? then(next) : goHome(tab);
+    if (moments.length === 0) return then ? then(next) : goHome(tab, arrived);
     playMomentSound(moments[0]);
-    setRoute({ screen: 'celebrate', moments, tab, next: nextLesson });
+    setRoute({ screen: 'celebrate', moments, tab, next: nextLesson, arrived });
   };
   const startLesson = (lesson: Lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() });
 
@@ -258,7 +261,7 @@ function Main() {
           moments={route.moments}
           progress={progress}
           onShared={() => apply({ type: 'shared' })}
-          onDone={() => (route.next && !firstRunPending ? startLesson(route.next) : goHome(tab))}
+          onDone={() => (route.next && !firstRunPending ? startLesson(route.next) : goHome(tab, route.arrived))}
         />
       );
     }
@@ -402,6 +405,7 @@ function Main() {
           {tab === Tab.Learn && (
             <PathScreen
               progress={progress}
+              arrived={route.arrived}
               onLocale={(locale) => apply({ type: 'localeChanged', locale })}
               onLine={(line) => apply({ type: 'lineChanged', line })}
               onStart={(lesson) => startLesson(lesson)}
