@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { checkUnit } from '../src/content/check';
+import { checkArt, summarise } from './art';
 import { COURSE, unitNumber } from '../src/content/course';
 import { TRACK_UNITS } from '../src/content/lines';
 import { untopicedUnits } from '../src/content/topics';
@@ -182,5 +183,11 @@ for (const { unit, lesson, title } of titles)
 
 // Every HSK unit needs exactly one topic for the Words page's topic view (src/content/topics.ts).
 for (const id of untopicedUnits()) fail(`${id} is filed under no topic, or more than one, in src/content/topics.ts`);
+
+// Word pictures drawn as image files (docs/art-guide.md): bad files fail, missing ones are only counted.
+const art = checkArt();
+for (const e of art.errors) fail(`art: ${e}`);
+console.log(`… art: word pictures that are images: ${summarise(art.slots).join(', ')} (npm run art:missing lists the rest)`);
+if (art.outdated.length) console.log(`… art: ${art.outdated.join(', ')} are out of date; run npm run art:sync`);
 
 process.exit(failures > 0 ? 1 : 0);
