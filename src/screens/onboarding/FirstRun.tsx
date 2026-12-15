@@ -15,7 +15,7 @@ import { LocaleSwitch, type StepCount } from './parts';
  */
 type FirstRunStep =
   | { kind: 'intro' }
-  | { kind: 'account'; signIn: boolean }
+  | { kind: 'account' }
   | { kind: 'goal'; goals: readonly LineId[] }
   | { kind: 'level'; goals: readonly LineId[] }
   | { kind: 'tour'; goals: readonly LineId[] };
@@ -51,26 +51,23 @@ export function FirstRun(props: {
   const top = <LocaleSwitch locale={props.locale} onLocale={props.onLocale} />;
   // The questions are counted without the intro and the account: goals, the level when it is asked, and the line map.
   const of = props.level ? 3 : 2;
-  const toAccount = (signIn: boolean) => setStep(askAccount ? { kind: 'account', signIn } : { kind: 'goal', goals: [] });
-  const goalBack = props.intro ? () => setStep(askAccount ? { kind: 'account', signIn: false } : { kind: 'intro' }) : undefined;
+  const toAccount = () => setStep(askAccount ? { kind: 'account' } : { kind: 'goal', goals: [] });
+  const goalBack = props.intro ? () => setStep(askAccount ? { kind: 'account' } : { kind: 'intro' }) : undefined;
 
   if (step.kind === 'intro')
     return (
       <IntroStep
         locale={props.locale}
         top={top}
-        onDone={() => toAccount(false)}
-        onSignIn={askAccount ? () => toAccount(true) : undefined}
+        onDone={toAccount}
       />
     );
 
   if (step.kind === 'account')
     return (
       <AccountStep
-        key={String(step.signIn)}
         locale={props.locale}
         top={top}
-        signIn={step.signIn}
         onBack={() => setStep({ kind: 'intro' })}
         onGuest={() => setStep({ kind: 'goal', goals: [] })}
       />

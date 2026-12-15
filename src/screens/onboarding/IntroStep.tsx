@@ -1,6 +1,4 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { at } from '../../account/strings';
-import { Link } from '../account/AuthPanel';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
 import Svg, { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { useUiPalette } from '../../appearance/store';
@@ -155,8 +153,6 @@ export function IntroStep(props: {
   locale: Locale;
   top: ReactNode;
   onDone: () => void;
-  /** onSignIn, when accounts are on, puts "Already have an account? Sign in" under every page's button. */
-  onSignIn?: () => void;
 }) {
   const { locale } = props;
   const ui = useUiPalette();
@@ -213,12 +209,6 @@ export function IntroStep(props: {
       <View style={styles.footer}>
         <Route page={page} ui={ui} onStop={goTo} />
         <Button label={last ? INTRO_COPY.start[locale] : INTRO_COPY.next[locale]} onPress={() => (last ? props.onDone() : goTo(page + 1))} />
-        {props.onSignIn && (
-          <View style={styles.signIn}>
-            <Text style={styles.signInAsk}>{at(locale, 'haveAccountAsk')}</Text>
-            <Link label={at(locale, 'signIn')} onPress={props.onSignIn} />
-          </View>
-        )}
       </View>
     </View>
   );
@@ -663,8 +653,6 @@ const styles = StyleSheet.create({
   title: { fontSize: 25, lineHeight: 31, fontWeight: '700', color: UI.ink, marginTop: 4, paddingHorizontal: 4 },
   body: { fontSize: 15, lineHeight: 22, color: UI.muted, marginTop: 8, paddingHorizontal: 4, minHeight: 88 },
   footer: { paddingHorizontal: 20, paddingTop: 6, paddingBottom: 18, gap: 14 },
-  signIn: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6, marginTop: -4 },
-  signInAsk: { fontSize: 15, color: UI.muted },
   route: { alignSelf: 'center', width: '72%', maxWidth: 300, height: 24 },
   routeHits: { ...StyleSheet.absoluteFill, flexDirection: 'row' },
   routeHit: { flex: 1 },
