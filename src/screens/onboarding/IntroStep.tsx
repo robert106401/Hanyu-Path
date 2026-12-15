@@ -652,7 +652,7 @@ const styles = StyleSheet.create({
   skip: { fontSize: 15, fontWeight: '700', color: UI.muted },
   pager: { flex: 1 },
   // The brand page's network map takes the height left above the slogan and scales to fit it.
-  hero: { flex: 1, minHeight: 160, maxHeight: 360, marginBottom: 18, justifyContent: 'center' },
+  hero: { flex: 1, minHeight: 150, maxHeight: 340, marginBottom: 40, justifyContent: 'center' },
   slogan: { fontFamily: FONT.hanzi, fontSize: 34, lineHeight: 44, fontWeight: '700', color: UI.ink, paddingHorizontal: 4 },
   sloganGloss: { fontSize: 20, lineHeight: 26, fontWeight: '700', color: UI.ink, marginTop: 2, paddingHorizontal: 4 },
   value: { fontSize: 15.5, lineHeight: 23, color: UI.muted, marginTop: 10, paddingHorizontal: 4, minHeight: 88 },
