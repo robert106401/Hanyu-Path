@@ -28,3 +28,11 @@ The app runs in **Expo Go** (App Store / Google Play), which supports SDK 58, th
 
 - On a Mac on the same Wi-Fi: `npx expo start`, then scan the QR code with the phone's camera (iPhone) or the Expo Go app (Android).
 - Without a computer running: publish an EAS Update (`npx eas-cli@latest update`) from an Expo account; Expo Go can open updates of projects owned by the signed-in account or its organisation.
+
+## Publishing to Expo Go (EAS Update)
+
+The app is the Expo project `@robert106401/hanyu-path` (id `3fd0a2c4-bda6-4623-8066-e13452522510`). `app.json` carries its `owner`, `extra.eas.projectId` and `updates.url`.
+
+- `runtimeVersion` is `exposdk:58.0.0` so Expo Go accepts the updates. A store or development build will need a runtime policy instead; change it then.
+- Publish main from a machine signed in to that Expo account: `npx eas-cli@latest update --branch main --message "<what changed>"`.
+- Expo Go opens only updates of projects owned by the signed-in account (or its organisation), so this route is for the owner's own phone, not for other testers.
