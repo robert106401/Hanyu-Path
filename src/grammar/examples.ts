@@ -8,7 +8,7 @@ const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ t
  * lists for a point (吗, 呢, 吧, 了 for 26) with no word above the point's level. HSK 1–4 sentences are original, written
  * to show each item's form; HSK 5–6 sentences come from the course's grammar cards and texts, picked per item.
  * None copies the syllabus's own examples.
- * Rules: docs/grammar-rules.md.
+ * Rules: docs/content-rules/grammar.md.
  */
 export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = {
   1: [
@@ -232,8 +232,8 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
   40: [
     say(['我们', '都', '很', '高兴', '。'], 'We are all happy.', 'Kami semua senang.'),
     say(['你', '多', '吃', '一点儿', '。'], 'Eat a bit more.', 'Makanlah lebih banyak.'),
-    say(['我', '明天', '下午', '去', '医院', '。'], 'I\'m going to the hospital tomorrow afternoon.', 'Besok sore aku ke rumah sakit.'),
-    say(['我', '在', '家', '看', '电视', '。'], 'I watch TV at home.', 'Aku menonton TV di rumah.'),
+    say(['你', '少', '喝', '一点儿', '。'], 'Drink a bit less.', 'Minumlah sedikit saja.'),
+    say(['他', '也', '是', '学生', '。'], 'He is a student too.', 'Dia juga pelajar.'),
   ],
   41: [
     say(['你', '来', '看', '一下', '这个', '字', '。'], 'Come and look at this character.', 'Coba lihat aksara ini.'),
@@ -325,7 +325,7 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
   ],
   62: [
     say(['我', '写', '了', '五', '个', '汉字', '。'], 'I wrote five characters.', 'Aku menulis lima aksara.'),
-    say(['我', '没有', '吃', '午饭', '。'], 'I didn\'t have lunch.', 'Aku belum makan siang.'),
+    say(['我们', '看', '了', '一', '个', '电影', '。'], 'We watched a film.', 'Kami menonton satu film.'),
   ],
   63: [
     say(['十', '二', '点', '了', '，', '我们', '吃', '饭', '吧', '。'], 'It\'s twelve o\'clock; let\'s eat.', 'Sudah jam dua belas, ayo makan.'),
@@ -434,9 +434,9 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
     say(['十', '点', '了', '，', '他', '还', '在', '睡觉', '。'], 'It\'s ten o\'clock and he\'s still asleep.', 'Sudah jam sepuluh, dia masih tidur.'),
     say(['电影', '已经', '开始', '了', '。'], 'The film has already started.', 'Filmnya sudah mulai.'),
     say(['我', '有', '时候', '坐', '地铁', '上班', '。'], 'Sometimes I take the metro to work.', 'Kadang-kadang aku naik kereta bawah tanah ke kantor.'),
-    say(['快', '上', '车', '吧', '！'], 'Get in the car, quick!', 'Cepat naik!'),
     say(['快要', '考试', '了', '。'], 'The exam is coming soon.', 'Sebentar lagi ujian.'),
     say(['我', '进', '门', '的', '时候', '，', '妈妈', '正', '做饭', '呢', '。'], 'When I came in, Mum was cooking.', 'Waktu aku masuk, Ibu sedang memasak.'),
+    say(['快', '八', '点', '了', '，', '我们', '走', '吧', '。'], 'It\'s almost eight; let\'s go.', 'Sudah hampir jam delapan, ayo berangkat.'),
   ],
   87: [
     say(['我', '不', '常', '喝', '咖啡', '。'], 'I don\'t often drink coffee.', 'Aku jarang minum kopi.'),
@@ -751,9 +751,9 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
     say(['这个', '门', '我', '打', '不', '开', '。'], 'I can\'t open this door.', 'Pintu ini tidak bisa kubuka.'),
     say(['那么', '远', '，', '你', '看', '得', '见', '吗', '？'], 'It\'s so far away — can you see it?', 'Sejauh itu, kamu bisa melihatnya?'),
     say(['他', '已经', '离', '不', '开', '这个', '城市', '了', '。'], 'He can\'t do without this city any more.', 'Dia sudah tidak bisa lepas dari kota ini.'),
-    say(['作业', '太', '多', '，', '今天', '写', '不', '完', '了', '。'], 'There\'s too much homework; I can\'t finish it today.', 'PR-nya terlalu banyak, hari ini tidak bisa selesai.'),
     say(['我们', '两', '个', '人', '一直', '分', '不', '开', '。'], 'The two of us have always been inseparable.', 'Kami berdua selalu tidak terpisahkan.'),
     say(['这么', '多', '作业', '，', '我', '今天', '完成', '不', '了', '。'], 'So much homework — I can\'t finish it today.', 'PR sebanyak ini, hari ini tidak bisa kuselesaikan.'),
+    say(['下', '了', '课', '，', '大家', '就', '分开', '了', '。'], 'After class, everyone went their own way.', 'Setelah pelajaran selesai, semua berpisah.'),
   ],
   155: [
     say(['怎样', '才', '能', '提高', '汉语', '水平', '？'], 'How can I improve my Chinese?', 'Bagaimana caranya meningkatkan bahasa Mandarinku?'),
@@ -1631,14 +1631,14 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
     say(['这', '朵', '花', '是', '紫', '的', '。'], 'This flower is purple.', 'Bunga ini ungu.'),
     say(['雅加达', '办', '过_guo', '一', '届', '亚运会', '。'], 'Jakarta once hosted an Asian Games.', 'Jakarta pernah menjadi tuan rumah Asian Games.'),
     say(['草地', '上', '有', '两', '匹', '马', '。'], 'There are two horses on the grass.', 'Ada dua ekor kuda di padang rumput.'),
-    say(['一', '群', '猴子'], 'A troop of monkeys', 'Sekelompok monyet'),
-    say(['一', '支', '毛笔'], 'A writing brush', 'Sebatang kuas'),
     say(['这', '批', '大米', '是', '昨天', '到', '的', '。'], 'This batch of rice arrived yesterday.', 'Beras gelombang ini tiba kemarin.'),
     say(['秘书', '戴', '着', '一', '副', '眼镜', '。'], 'The secretary wears a pair of glasses.', 'Sekretaris itu memakai sebuah kacamata.'),
     say(['这个', '节目', '一共', '有', '几', '集', '？'], 'How many episodes does this programme have?', 'Acara ini ada berapa episode?'),
-    say(['这', '周', '。'], 'This week.', 'Minggu ini.'),
     say(['天上', '有', '一', '架', '飞机', '。'], 'There is a plane in the sky.', 'Ada sebuah pesawat di langit.'),
     say(['天上', '有', '很', '多', '颗', '星星', '。'], 'There are lots of stars in the sky.', 'Di langit ada banyak bintang.'),
+    say(['我', '在', '北京', '住', '了', '两', '周', '。'], 'I stayed in Beijing for two weeks.', 'Aku tinggal di Beijing selama dua minggu.'),
+    say(['山', '上', '有', '一', '群', '猴子', '。'], 'There is a troop of monkeys on the hill.', 'Di gunung ada sekelompok monyet.'),
+    say(['我', '买', '了', '一', '支', '毛笔', '。'], 'I bought a writing brush.', 'Aku membeli sebatang kuas tulis.'),
   ],
   343: [
     say(['她', '看', '了', '我', '一', '眼', '，', '没有', '说', '什么', '。'], 'She glanced at me and said nothing.', 'Dia melirikku sekilas dan tidak berkata apa-apa.'),
@@ -1656,7 +1656,6 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
     say(['丽娜', '即将', '离开', '北京', '。'], 'Rina is about to leave Beijing.', 'Rina akan segera meninggalkan Beijing.'),
     say(['她', '曾经', '在', '这', '家', '公司', '打工', '。'], 'She once worked part-time at this company.', 'Dia pernah bekerja paruh waktu di perusahaan ini.'),
     say(['这', '是', '我', '一生', '中', '最', '难忘', '的', '时刻', '。'], 'This is the most unforgettable moment of my life.', 'Ini momen paling tak terlupakan dalam hidupku.'),
-    say(['立刻', '告诉', '物业'], 'Tell the property office at once', 'Segera beri tahu pengelola'),
     say(['听', '到', '电话', '，', '她', '连忙', '站', '了', '起来', '。'], 'Hearing the phone, she promptly stood up.', 'Mendengar telepon, dia langsung berdiri.'),
     say(['李明', '始终', '支持', '她', '。'], 'Li Ming has supported her all along.', 'Li Ming selalu mendukungnya.'),
     say(['她', '早已', '打包', '好', '了', '行李', '。'], 'She packed her luggage long ago.', 'Dia sudah lama selesai berkemas.'),
@@ -1664,6 +1663,7 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
     say(['她', '渐渐', '习惯', '了', '北京', '的', '生活', '。'], 'She gradually got used to life in Beijing.', 'Perlahan-lahan dia terbiasa dengan kehidupan di Beijing.'),
     say(['经理', '希望', '她', '尽快', '开始', '工作', '。'], 'The manager hopes she can start work as soon as possible.', 'Manajer berharap dia bisa mulai bekerja secepatnya.'),
     say(['你', '别', '着急', '，', '他', '早晚', '会', '明白', '的', '。'], 'Don’t worry, he’ll understand sooner or later.', 'Jangan cemas, cepat atau lambat dia akan mengerti.'),
+    say(['有', '问题', '请', '立刻', '告诉', '我', '。'], 'If there\'s a problem, tell me at once.', 'Kalau ada masalah, segera beri tahu aku.'),
   ],
   346: [
     say(['他们', '通常', '觉得', '自己', '年轻', '，', '身体', '没有', '问题', '。'], 'They usually think they are young and fine.', 'Mereka biasanya merasa masih muda dan sehat.'),
@@ -1786,7 +1786,7 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
   ],
   372: [
     say(['养', '宠物', '，', '开心', '是', '它', '，', '累', '也', '是', '它', '。'], 'Keeping a pet brings both the fun and the tiredness.', 'Memelihara hewan, senangnya karena dia, capeknya juga karena dia.'),
-    say(['做', '桌子', '是', '它', '，', '做饭', '用', '的', '筷子', '也', '是', '它', '。'], 'Tables are made of it, and so are the chopsticks they cook with.', 'Meja dibuat dari bambu, sumpit untuk memasak juga.'),
+    say(['让', '我', '开心', '的', '是', '它', '，', '让', '我', '难过', '的', '也', '是', '它', '。'], 'It\'s what makes me happy, and it\'s also what makes me sad.', 'Yang membuatku senang itu dia, yang membuatku sedih juga dia.'),
   ],
   373: [
     say(['家', '里', '有', '一', '台', '旧', '计算机', '，', '放', '着', '也', '是', '放', '着', '。'], 'There was an old computer at home that was just sitting there.', 'Di rumah ada komputer lama yang toh cuma tersimpan.'),
@@ -1818,6 +1818,7 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
   ],
   380: [
     say(['以前', '，', '有的', '家庭', '里', '父母', '说', '什么', '就是', '什么', '。'], 'In the past, in some families whatever the parents said went.', 'Dulu, di sebagian keluarga apa kata orang tua itulah yang berlaku.'),
+    say(['在', '这个', '家', '里', '，', '奶奶', '说', '什么', '就是', '什么', '。'], 'In this family, whatever Grandma says goes.', 'Di keluarga ini, apa kata nenek, itulah yang berlaku.'),
   ],
   381: [
     say(['为了', '这', '次', '演讲', '，', '她', '每', '天', '晚上', '一', '个', '人', '在', '宿舍', '认真', '地', '练习', '一', '个', '小时', '。'], 'For this speech she practised carefully alone in her dormitory for an hour every night.', 'Untuk pidato ini dia berlatih sungguh-sungguh sendirian di asrama satu jam setiap malam.'),
@@ -1868,8 +1869,8 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
     say(['他', '复习', '到', '很', '晚', '，', '第', '二', '天', '考试', '什么', '都', '想', '不', '起来', '。'], 'He revised till late, then could not remember anything in the exam.', 'Dia belajar sampai larut, lalu saat ujian tidak ingat apa-apa.'),
   ],
   393: [
-    say(['北京', '的', '地铁', '早', '雅加达', '几', '十', '年', '。'], 'Beijing\'s metro is decades older than Jakarta\'s.', 'MRT Beijing beberapa puluh tahun lebih awal daripada Jakarta.'),
     say(['哥哥', '大', '我', '三', '岁', '。'], 'My brother is three years older than me.', 'Kakakku tiga tahun lebih tua dariku.'),
+    say(['他', '高', '我', '一', '头', '。'], 'He is a head taller than me.', 'Dia lebih tinggi satu kepala dariku.'),
   ],
   394: [
     say(['我', '的', '包', '被', '人', '给', '打开', '了', '。'], 'Someone opened my bag.', 'Tas saya dibuka orang.'),
@@ -1892,8 +1893,8 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
     say(['假如', '有', '一', '天', '我', '有', '了', '孩子', '，', '说不定', '他们', '的', '想法', '又', '不', '一样', '了', '。'], 'If I have children one day, they will probably think differently again.', 'Seandainya suatu hari aku punya anak, mungkin pikiran mereka beda lagi.'),
   ],
   399: [
-    say(['万一', '找', '不', '到', '，', '身份证', '怎么办', '？'], 'What if it can\'t be found, what about the ID card?', 'Kalau tidak ketemu, bagaimana dengan KTP-nya?'),
     say(['万一', '下雨', '，', '我们', '就', '不', '去', '了', '。'], 'If by any chance it rains, we won\'t go.', 'Kalau-kalau hujan, kita tidak jadi pergi.'),
+    say(['万一', '找', '不', '到', '身份证', '，', '就', '马上', '给', '我', '打电话', '。'], 'If by any chance you can\'t find your ID card, call me right away.', 'Kalau sampai KTP-mu tidak ketemu, segera telepon aku.'),
   ],
   400: [
     say(['请', '大家', '尽量', '提前', '十', '分钟', '到', '，', '要', '不然', '会', '影响', '培训', '的', '安排', '。'], 'Please try to arrive ten minutes early, otherwise it will disrupt the schedule.', 'Mohon sebisa mungkin datang sepuluh menit lebih awal, kalau tidak akan mengganggu jadwal.'),
@@ -1955,12 +1956,13 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
   413: [
     say(['下班', '回', '家', '的', '路上', '，', '她', '买', '了', '几', '枝', '花', '。'], 'On the way home from work, she bought a few flowers.', 'Dalam perjalanan pulang kerja, dia membeli beberapa tangkai bunga.'),
     say(['请', '把', '那', '扇', '窗', '打开', '。'], 'Please open that window.', 'Tolong buka jendela itu.'),
-    say(['有', '一', '串', '脚印', '。'], 'A line of footprints.', 'Ada sederet jejak kaki.'),
-    say(['一', '滴', '水'], 'a drop of water', 'setetes air'),
     say(['这', '本', '书', '分', '上下', '两', '卷', '。'], 'This book comes in two volumes.', 'Buku ini terbagi dua jilid.'),
+    say(['我', '买', '了', '一', '串', '香蕉', '。'], 'I bought a bunch of bananas.', 'Aku membeli satu sisir pisang.'),
+    say(['桌子', '上', '有', '一', '滴', '水', '。'], 'There is a drop of water on the table.', 'Ada setetes air di atas meja.'),
   ],
   414: [
     say(['经过', '一', '番', '努力', '，', '他们', '终于', '找', '到', '了', '自己', '的', '渠道', '。'], 'After a lot of effort they finally found their own channels.', 'Setelah berusaha keras, akhirnya mereka menemukan saluran sendiri.'),
+    say(['经过', '一', '番', '讨论', '，', '大家', '同意', '了', '这个', '计划', '。'], 'After a round of discussion, everyone agreed to the plan.', 'Setelah berdiskusi panjang, semua setuju dengan rencana ini.'),
   ],
   415: [
     say(['听说', '我', '拿', '了', '奖学金', '，', '同学', '们', '都', '特', '羡慕', '。'], 'When they heard I got a scholarship, my classmates were really envious.', 'Mendengar aku mendapat beasiswa, teman-teman sangat iri.'),
@@ -1970,14 +1972,14 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
   416: [
     say(['要', '读', '的', '东西', '净', '是', '理论', '，', '有点儿', '枯燥', '。'], 'The reading is nothing but theory, a bit dry.', 'Bacaannya melulu teori, agak membosankan.'),
     say(['大家', '分为', '几', '个', '小组', '，', '一同', '讨论', '一', '个', '问题', '。'], 'Everyone splits into groups to discuss a question together.', 'Semua dibagi menjadi kelompok untuk mendiskusikan satu soal bersama.'),
-    say(['大都', '是', '学', '新闻', '的'], 'Most studied journalism', 'Sebagian besar dari jurnalistik'),
+    say(['我们', '班', '的', '同学', '大都', '是', '学', '新闻', '的', '。'], 'Most of my classmates study journalism.', 'Teman sekelasku kebanyakan belajar jurnalistik.'),
   ],
   417: [
     say(['两', '家', '公司', '合并', '以后', '，', '问题', '不时', '出现', '。'], 'After the two companies merged, problems kept cropping up.', 'Setelah kedua perusahaan bergabung, masalah sesekali muncul.'),
     say(['新', '工厂', '仍旧', '有', '亏损', '。'], 'The new factory is still losing money.', 'Pabrik baru masih merugi.'),
-    say(['她', '现在', '依旧', '每', '个', '月', '去', '工厂'], 'She still goes to the factory every month', 'Dia masih ke pabrik setiap bulan'),
     say(['她', '一向', '很', '重视', '职员', '的', '意见', '。'], 'She has always valued her staff\'s opinions.', 'Dia sejak dulu menghargai pendapat pegawai.'),
     say(['房东', '问', '她', '要不', '要', '租', '，', '她', '一时', '不', '知道', '怎么', '回答', '。'], 'When the landlord asked if she\'d take it, for a moment she didn\'t know what to say.', 'Waktu pemilik rumah bertanya mau disewa atau tidak, sesaat dia tidak tahu harus menjawab apa.'),
+    say(['她', '现在', '依旧', '每', '个', '月', '去', '工厂', '。'], 'She still goes to the factory every month.', 'Sekarang dia tetap pergi ke pabrik setiap bulan.'),
   ],
   418: [
     say(['我', '一再', '提醒', '学生', '，', '论文', '的', '题目', '要', '小', '而', '具体', '。'], 'I keep reminding students that a thesis topic should be small and specific.', 'Aku berulang kali mengingatkan mahasiswa bahwa topik tesis harus kecil dan spesifik.'),
@@ -1997,9 +1999,9 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
   421: [
     say(['她', '倒是', '对', '纪律', '要求', '很', '严格', '。'], 'She is, however, strict about discipline.', 'Namun dia sangat tegas soal disiplin.'),
     say(['如果', '大家', '都', '说', '需要', '，', '干脆', '明年', '一', '月', '就', '买', '。'], 'If everyone says we need them, we\'ll just buy them in January.', 'Kalau semua bilang perlu, sekalian saja beli bulan Januari.'),
-    say(['飞机', '恰好', '来', '了', '。'], 'The plane just came.', 'Pesawatnya kebetulan datang.'),
     say(['我', '明明', '在', '家', '里', '。'], 'I was clearly at home.', 'Aku jelas-jelas di rumah.'),
     say(['总算', '下雨', '了', '。'], 'It\'s finally raining.', 'Akhirnya hujan.'),
+    say(['我', '到', '车站', '的', '时候', '，', '车', '恰好', '来', '了', '。'], 'Just as I got to the stop, the bus came.', 'Pas aku sampai di halte, busnya datang.'),
   ],
   422: [
     say(['这', '家', '厂家', '于', '去年', '开始', '在', '网上', '卖', '咖啡', '。'], 'The firm began selling coffee online last year.', 'Perusahaan itu mulai menjual kopi lewat internet tahun lalu.'),
@@ -2011,7 +2013,7 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
   ],
   424: [
     say(['因', '天气', '原因', '，', '今天', '的', '活动', '延期', '了', '。'], 'Because of the weather, today’s event has been postponed.', 'Karena cuaca, acara hari ini ditunda.'),
-    say(['其次', '要', '看', '保质期', '，', '因', '保存', '方法', '不同', '，', '保质期', '也', '不', '一样', '。'], 'Next, check the shelf life; it differs because storage methods differ.', 'Kedua, lihat masa simpan; karena cara penyimpanan berbeda, masa simpannya juga berbeda.'),
+    say(['因', '工作', '需要', '，', '他', '下', '个', '月', '去', '上海', '。'], 'Because of work, he is going to Shanghai next month.', 'Karena keperluan pekerjaan, bulan depan dia ke Shanghai.'),
   ],
   425: [
     say(['除', '包装', '上', '有', '特殊', '要求', '外', '，', '打开', '的', '食品', '最好', '在', '三', '天', '内', '吃', '完', '。'], 'Unless the packet says otherwise, opened food is best eaten within three days.', 'Kecuali ada keterangan khusus, makanan yang dibuka sebaiknya dihabiskan dalam tiga hari.'),
@@ -2098,8 +2100,8 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
     say(['考试', '过去', '了', '就', '过去', '了', '，', '有', '什么', '好', '担心', '的', '？'], 'The exam is over, so it’s over; what is there to worry about?', 'Ujiannya sudah lewat ya sudah; apa yang perlu dikhawatirkan?'),
   ],
   446: [
-    say(['见', '了', '以后', '，', '父母', '这', '也', '不', '满意', '，', '那', '也', '不', '喜欢', '。'], 'After meeting, the parents were never satisfied with anyone.', 'Setelah bertemu, orang tua ini tidak puas, itu tidak suka.'),
     say(['他', '这', '也', '不', '吃', '，', '那', '也', '不', '喝', '，', '妈妈', '很', '着急', '。'], 'He won’t eat this or drink that, and his mum is worried.', 'Dia ini tidak mau makan, itu tidak mau minum, ibunya cemas.'),
+    say(['父母', '这', '也', '不', '满意', '，', '那', '也', '不', '喜欢', '。'], 'The parents aren\'t satisfied with this or happy with that.', 'Orang tuanya tidak puas dengan ini, tidak suka dengan itu.'),
   ],
   447: [
     say(['我', '觉得', '，', '争吵', '归', '争吵', '，', '父母', '心疼', '孩子', '，', '这', '一', '点', '不', '会', '错', '。'], 'Arguments aside, parents love their children dearly; that much is certain.', 'Berselisih ya berselisih, orang tua sangat menyayangi anaknya, itu pasti.'),
