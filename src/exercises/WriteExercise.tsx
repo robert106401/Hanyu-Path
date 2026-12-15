@@ -3,6 +3,7 @@ import { PanResponder, StyleSheet, View, type GestureResponderEvent } from 'reac
 import Svg, { Circle, G, Line, Path, Polyline } from 'react-native-svg';
 import { useUiPalette } from '../appearance/store';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
+import { easeOut, span, useTween } from '../components/motion';
 import { Text } from '../components/Text';
 import { Press3D, SpeakButton } from '../components/ui';
 import { STROKES } from '../content/strokes';
@@ -47,8 +48,15 @@ const StrokeMiss = { Reversed: 'reversed', Off: 'off', Short: 'short' } as const
 type StrokeMiss = (typeof StrokeMiss)[keyof typeof StrokeMiss];
 
 const MISS_HINT = { reversed: 'strokeReversed', off: 'strokeOff', short: 'strokeShort' } as const satisfies Record<StrokeMiss, StringKey>;
-/** MISS_SHOWN_MS is how long a rejected trace stays on the canvas in red. */
-const MISS_SHOWN_MS = 700;
+/** MISS_SHOWN_MS is how long a rejected trace takes to fade from the canvas while the start point is hinted. */
+const MISS_SHOWN_MS = 750;
+/** SNAP_MS is how long an accepted trace takes to settle onto the real stroke and turn to ink. */
+const SNAP_MS = 320;
+/** SNAP_POINTS is how finely a trace and its stroke are matched while one glides onto the other. */
+const SNAP_POINTS = 24;
+/** PALE is the fill of the stroke to trace next; PALE_HELP is that fill after two misses on it. */
+const PALE = '#E3EEF8';
+const PALE_HELP = '#9CCBF2';
 
 const pathLength = (points: readonly Point[]) => points.slice(1).reduce((sum, p, i) => sum + dist(points[i], p), 0);
 
@@ -69,7 +77,8 @@ function strokeMiss(trace: readonly Point[], median: readonly Point[]): StrokeMi
 
 /**
  * WriteState is the tracing progress: strokes done, misses so far, the stroke shown by the demo,
- * and the last rejected trace with why it missed, shown in red until the next try.
+ * the last rejected trace with why it missed (it fades out in red), and the last accepted trace,
+ * which glides from where the finger drew it onto the real stroke.
  */
 type WriteState = {
   done: number;
@@ -77,7 +86,11 @@ type WriteState = {
   strokeMisses: number;
   demo: number | null;
   missed: { trace: readonly Point[]; why: StrokeMiss } | null;
+  settling: { stroke: number; from: readonly Point[]; to: readonly Point[] } | null;
 };
+
+const lerpLine = (a: readonly Point[], b: readonly Point[], f: number) =>
+  a.map((p, i) => `${p[0] + (b[i][0] - p[0]) * f},${p[1] + (b[i][1] - p[1]) * f}`).join(' ');
 
 type Props = { word: WordId; char: string; locale: Locale; onGraded: (correct: boolean) => void };
 
@@ -90,7 +103,9 @@ export function WriteExercise(props: Props) {
   const data = STROKES[props.char];
   const w = getWord(props.word);
   const size = useCompact() ? 230 : 290;
-  const [state, setState] = useState<WriteState>({ done: 0, misses: 0, strokeMisses: 0, demo: null, missed: null });
+  const [state, setState] = useState<WriteState>({ done: 0, misses: 0, strokeMisses: 0, demo: null, missed: null, settling: null });
+  const [snapT, startSnap] = useTween();
+  const [missT, startMiss] = useTween();
   const [trace, setTrace] = useState<readonly Point[]>([]);
   const canvas = useRef<ComponentRef<typeof View>>(null);
   const origin = useRef<Point>([0, 0]);
@@ -111,11 +126,14 @@ export function WriteExercise(props: Props) {
     const why = strokeMiss(points, data.medians[state.done]);
     if (why) {
       setState((s) => ({ ...s, misses: s.misses + 1, strokeMisses: s.strokeMisses + 1, missed: { trace: points, why } }));
-      setTimeout(() => setState((s) => (s.missed?.trace === points ? { ...s, missed: { ...s.missed, trace: [] } } : s)), MISS_SHOWN_MS);
+      startMiss(MISS_SHOWN_MS);
       return;
     }
-    const next = { ...state, done: state.done + 1, strokeMisses: 0, missed: null };
+    const median = data.medians[state.done];
+    const settling = { stroke: state.done, from: resample(points, SNAP_POINTS), to: resample(median, SNAP_POINTS) };
+    const next = { ...state, done: state.done + 1, strokeMisses: 0, missed: null, settling };
     setState(next);
+    startSnap(SNAP_MS);
     if (next.done < data.strokes.length) return;
     playSound(next.misses <= MAX_MISSES ? SoundEffect.Correct : SoundEffect.Wrong);
     props.onGraded(next.misses <= MAX_MISSES);
@@ -151,13 +169,19 @@ export function WriteExercise(props: Props) {
     setTimeout(() => setState((s) => ({ ...s, demo: null })), data.strokes.length * 550 + 500);
   };
 
+  // An accepted trace glides onto the stroke (0–70%), the stroke inks in under it (35–100%),
+  // and the trace dissolves (55–100%); the next start point appears once the stroke has settled.
+  const settling = snapT < 1 ? state.settling : null;
   const strokeFill = (i: number) => {
     if (state.demo !== null) return i <= state.demo ? COLORS.sky : ui.line;
-    if (i < state.done) return ui.primary;
-    if (i === state.done) return state.strokeMisses >= 2 ? '#9CCBF2' : '#E3EEF8';
+    if (i === settling?.stroke) return PALE;
+    if (i < state.done) return ui.ink;
+    if (i === state.done) return state.strokeMisses >= 2 ? PALE_HELP : PALE;
     return ui.line;
   };
   const current = data.medians[state.done];
+  // A rejected trace holds for a moment, then fades, while one soft ring widens from the stroke's start.
+  const missFade = missT < 1 ? 0.6 * (1 - easeOut(span(missT, 0.3, 1))) : 0;
   const hintKey: StringKey = state.missed ? MISS_HINT[state.missed.why] : tracesWithFinger() ? 'traceHint' : 'traceHintMouse';
 
   return (
@@ -195,10 +219,35 @@ export function WriteExercise(props: Props) {
               {data.strokes.map((d, i) => (
                 <Path key={i} d={d} fill={strokeFill(i)} />
               ))}
-              {!finished && state.demo === null && current && (
-                <Circle cx={current[0][0]} cy={current[0][1]} r={34} fill={COLORS.sky} opacity={0.85} />
+              {settling && (
+                <>
+                  <Path d={data.strokes[settling.stroke]} fill={ui.ink} opacity={easeOut(span(snapT, 0.35, 1))} />
+                  <Polyline
+                    points={lerpLine(settling.from, settling.to, easeOut(span(snapT, 0, 0.7)))}
+                    stroke={ui.ink}
+                    strokeWidth={46}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                    opacity={0.75 * (1 - span(snapT, 0.55, 1))}
+                  />
+                </>
               )}
-              {state.missed && state.missed.trace.length > 1 && (
+              {!finished && state.demo === null && current && state.missed && missT < 1 && (
+                <Circle
+                  cx={current[0][0]}
+                  cy={current[0][1]}
+                  r={34 + 70 * easeOut(missT)}
+                  fill="none"
+                  stroke={COLORS.sky}
+                  strokeWidth={8}
+                  opacity={0.5 * (1 - missT)}
+                />
+              )}
+              {!finished && state.demo === null && current && (
+                <Circle cx={current[0][0]} cy={current[0][1]} r={34} fill={COLORS.sky} opacity={settling ? 0.85 * span(snapT, 0.6, 1) : 0.85} />
+              )}
+              {state.missed && state.missed.trace.length > 1 && missFade > 0 && (
                 <Polyline
                   points={state.missed.trace.map((p) => p.join(',')).join(' ')}
                   stroke={COLORS.red}
@@ -206,7 +255,7 @@ export function WriteExercise(props: Props) {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   fill="none"
-                  opacity={0.6}
+                  opacity={missFade}
                 />
               )}
               {trace.length > 1 && (

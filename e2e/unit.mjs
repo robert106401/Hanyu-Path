@@ -17,7 +17,7 @@ p.on('console', (m) => { if (m.type() === 'error') errs.push('console ' + m.text
 await p.addInitScript((before) => {
   if (sessionStorage.getItem('seeded')) return;
   localStorage.clear();
-  localStorage.setItem('hanyu.progress.v1', JSON.stringify({ locale: 'en', xp: 9000, completed: before, streak: { days: 0, lastDay: null }, mistakes: {}, deck: {}, feats: { badges: [], bestStreak: 0, perfect: 0, lessonMs: {} }, exams: {} }));
+  localStorage.setItem('hanyu.progress.v1', JSON.stringify({ locale: 'en', xp: 9000, completed: before, streak: { days: 0, lastDay: null }, mistakes: {}, deck: {}, feats: { badges: [], bestStreak: 0, perfect: 0, lessonMs: {} }, exams: {}, goals: ['hsk'], placed: true }));
   sessionStorage.setItem('seeded', '1');
 }, before);
 await p.goto('http://localhost:8088/'); await sleep(2000);

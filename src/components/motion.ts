@@ -1,3 +1,4 @@
+import { useCallback, useRef, useState } from 'react';
 import { Easing, FadeIn, FadeInDown, SlideInDown, ZoomIn } from 'react-native-reanimated';
 
 /**
@@ -23,6 +24,37 @@ export const fadeIn = (delay = 0) => FadeIn.delay(delay).duration(200);
 
 /** riseIn fades a row in while it rises a little, for lists that arrive in turn. */
 export const riseIn = (delay = 0) => FadeInDown.delay(delay).duration(240).easing(EASE_OUT);
+
+/** GLIDE is how long a dragged or tapped tile takes to slide into its slot. */
+export const GLIDE_MS = 220;
+
+/** easeOut is EASE_OUT for plain JS tweens: fast start, gentle stop, no overshoot. */
+export const easeOut = (t: number) => 1 - (1 - t) ** 3;
+
+/** span maps t onto the window [from, to] of a tween, clamped to 0–1, so one tween can stage several steps. */
+export const span = (t: number, from: number, to: number) => Math.min(Math.max((t - from) / (to - from), 0), 1);
+
+/**
+ * useTween drives a 0→1 progress on the JS thread, for shapes reanimated cannot animate on every
+ * platform (SVG paths on the web). start(ms) restarts it from 0; when idle the progress rests at 1.
+ * It is started from event handlers, so no effect is needed.
+ */
+export function useTween(): [number, (ms: number) => void] {
+  const [progress, setProgress] = useState(1);
+  const frame = useRef(0);
+  const start = useCallback((ms: number) => {
+    cancelAnimationFrame(frame.current);
+    const t0 = performance.now();
+    const tick = () => {
+      const p = Math.min((performance.now() - t0) / ms, 1);
+      setProgress(p);
+      if (p < 1) frame.current = requestAnimationFrame(tick);
+    };
+    setProgress(0);
+    frame.current = requestAnimationFrame(tick);
+  }, []);
+  return [progress, start];
+}
 
 /** FLIP is how long a changed number takes to turn over to its new value (FlipText). */
 export const FLIP = { duration: 380, easing: EASE_OUT };
