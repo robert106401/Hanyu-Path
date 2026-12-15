@@ -1089,97 +1089,97 @@ shiwang-disappointed.webp,失望,shīwàng,disappointed,4,hsk4-u3,core,svg,src/c
 gaokao-national.webp,高考,gāokǎo,national university entrance exam,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:274,Backdrop Clock
 kaosheng-exam.webp,考生,kǎoshēng,exam candidate,4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:299,Backdrop Person Pencil
 baokao-apply.webp,报考,bàokǎo,to apply to sit an exam (for a school),4,hsk4-u3,core,svg,src/components/scenes/hsk4-u3.tsx:310,Backdrop Sheet Pencil School Arrow
-shipin-video.webp,视频,shìpín,video,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:151,Backdrop Phone Sparkle
-xinhao-signal.webp,信号,xìnhào,signal,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:162,Backdrop Phone Bars
-tong-get.webp,通,tōng,to get through (on the phone),4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:177,Backdrop Phone Tick
-xiang-ring.webp,响,xiǎng,to ring; to make a sound,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:188,Backdrop Phone
-a-ah.webp,啊,ā,ah! oh! (surprise),4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:204,Backdrop Person Bubble
-ng-mm.webp,嗯,ǹg,mm; uh-huh (yes),4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:213,Backdrop Person Bubble
-duanxin-text.webp,短信,duǎnxìn,text message,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:222,Backdrop Phone Chat
-xinxi-information.webp,信息,xìnxī,information; message,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:233,Backdrop
-xiaoxi-news.webp,消息,xiāoxi,news; message,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:241,Backdrop Label
-huifu-reply.webp,回复,huífù,to reply,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:250,Backdrop
-zhuanfa-forward.webp,转发,zhuǎnfā,to forward,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:268,Backdrop Arrow Person
-fasong-send.webp,发送,fāsòng,to send,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:277,Backdrop
-hulianwang-internet.webp,互联网,hùliánwǎng,the internet,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:291,Backdrop Globe
-wangye-web.webp,网页,wǎngyè,web page,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:308,Backdrop Browser
-wangzhi-web.webp,网址,wǎngzhǐ,web address,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:323,Backdrop Browser Label
-wangyou-online.webp,网友,wǎngyǒu,online friend,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:334,Backdrop Monitor Person
-chakan-look.webp,查看,chákàn,to look up; to check,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:353,Backdrop Monitor Label
-chazhao-search.webp,查找,cházhǎo,to search for,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:364,Backdrop Browser
-saoma-scan.webp,扫码,sǎomǎ,to scan a QR code,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:379,Backdrop Qr Phone
-mima-password.webp,密码,mìmǎ,password,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:391,Backdrop Label
-shuzi-number.webp,数字,shùzì,number; digit; digital,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:402,Backdrop Label
-xianshang-online.webp,线上,xiànshàng,online,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:413,Backdrop Monitor Person
-xianxia-offline.webp,线下,xiànxià,offline; in person,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:423,Backdrop Person Book
-tupian-picture.webp,图片,túpiàn,picture; image,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:432,Backdrop
-wenjian-document.webp,文件,wénjiàn,document; file,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:447,Backdrop Sheet
-dayin-print.webp,打印,dǎyìn,to print,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:461,Backdrop Printer Sheet Arrow
-dayinji-printer.webp,打印机,dǎyìnjī,printer,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:469,Backdrop Printer Sparkle
-fuyin-photocopy.webp,复印,fùyìn,to photocopy,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:477,Backdrop Sheet Label Arrow
-dianshiju-tv.webp,电视剧,diànshìjù,TV series,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:488,Backdrop Person
-zanting-pause.webp,暂停,zàntíng,to pause,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:498,Backdrop
-fangshi-way.webp,方式,fāngshì,way; mode,4,hsk4-u4,core,svg,src/components/scenes/hsk4-u4.tsx:510,Backdrop Book Phone
-wanggou-shop.webp,网购,wǎnggòu,to shop online,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:190,Backdrop Phone Shirt Label Cart Parcel
-gouwu-go.webp,购物,gòuwù,to go shopping,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:202,Backdrop Place RinaArt
-shangpin-goods.webp,商品,shāngpǐn,goods; product,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:214,Backdrop Shirt Phone Parcel
-goumai-purchase.webp,购买,gòumǎi,to purchase,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:226,Backdrop Phone Shirt Hand Banknote
-jiage-price.webp,价格,jiàgé,price,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:239,Backdrop Shirt PriceTag
-jiaqian-price.webp,价钱,jiàqián,price; cost (spoken),4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:247,Backdrop PriceTag MoneyCoin
-dijia-low.webp,低价,dījià,low price,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:255,Backdrop PriceTag Arrow Sparkle
-gaojia-high.webp,高价,gāojià,high price,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:263,Backdrop PriceTag Arrow
-xiangbi-compare.webp,相比,xiāngbǐ,to compare,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:270,Backdrop Balance Shirt Label
-dazhe-give.webp,打折,dǎzhé,to give a discount,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:283,Backdrop Shirt Label
-jiangjia-cut.webp,降价,jiàngjià,to cut prices,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:291,Backdrop Phone Label Arrow
-zhiliang-quality.webp,质量,zhìliàng,quality,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:301,Backdrop
-jia-fake.webp,假,jiǎ,fake,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:319,Backdrop Phone Label
-paizi-brand.webp,牌子,páizi,brand,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:329,Backdrop Label Shirt
-pai-brand.webp,牌,pái,brand; sign,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:341,Backdrop Label
-kuaidi-express.webp,快递,kuàidì,express delivery; courier,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:349,Backdrop Parcel
-dizhi-address.webp,地址,dìzhǐ,address,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:361,Backdrop Lines
-huo-goods.webp,货,huò,goods,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:371,Backdrop Parcel
-guke-customer.webp,顾客,gùkè,customer,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:381,Backdrop Shopfront Place LiArt
-zhijie-direct.webp,直接,zhíjiē,direct; directly,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:391,Backdrop Parcel
-fu-pay.webp,付,fù,to pay (money),4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:401,Backdrop Hand Banknote MoneyCoin
-xianjin-cash.webp,现金,xiànjīn,cash,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:409,Backdrop Banknote MoneyCoin
-lingqian-small.webp,零钱,língqián,small change,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:418,Backdrop MoneyCoin
-zhifu-pay.webp,支付,zhīfù,to pay (by card or phone),4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:428,Backdrop Phone Qr
-jiezhang-pay.webp,结账,jiézhàng,to pay the bill,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:440,Backdrop Lines Label Banknote
-guang-stroll.webp,逛,guàng,to stroll; to browse (shops),4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:450,Backdrop Shopfront Place RinaArt
-shichang-market.webp,市场,shìchǎng,market,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:460,Backdrop Stall
-mianfei-free.webp,免费,miǎnfèi,free (of charge),4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:469,Backdrop Parcel Label
-shoufei-charge.webp,收费,shōufèi,to charge a fee,4,hsk4-u5,core,svg,src/components/scenes/hsk4-u5.tsx:477,Backdrop Parcel MoneyCoin Label
-meishi-delicious.webp,美食,měishí,delicious food,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:117,Card Bowl Bun Steam Sparkle
-xiaochi-snack.webp,小吃,xiǎochī,snack,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:129,Card Bun
-zhongcan-chinese.webp,中餐,zhōngcān,Chinese food,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:142,Card Bowl
-kuaican-fast.webp,快餐,kuàicān,fast food,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:152,Card
-mantou-steamed.webp,馒头,mántou,"steamed bun (plain, no filling)",4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:165,Card Bun Steam
-weidao-taste.webp,味道,wèidào,taste; flavour,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:174,Card Place LiArt Bowl Steam Word
-suan-sour.webp,酸,suān,sour,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:185,Card Face
-la-spicy.webp,辣,là,spicy,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:193,Card Face
-xian-salty.webp,咸,xián,salty,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:202,Card Face
-ku-bitter.webp,苦,kǔ,bitter,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:213,Card Face Cup
-ji-both.webp,既,jì,both … (and),4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:221,Card Face Word
-xiang-fragrant.webp,香,xiāng,fragrant; tasty,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:229,Card Place RinaArt Bowl Steam Sparkle
-tang-soup.webp,汤,tāng,soup,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:240,Card Steam
-you-oil.webp,油,yóu,oil,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:250,Card
-yan-salt.webp,盐,yán,salt,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:258,Card
-xian-fresh.webp,鲜,xiān,fresh; delicious,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:271,Card Sparkle
-wei-taste.webp,味,wèi,taste; smell,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:281,Card Steam
-xihongshi-tomato.webp,西红柿,xīhóngshì,tomato,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:290,Card Tomato
-kao-roast.webp,烤,kǎo,to roast; to bake,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:297,Card Steam
-dao-measure.webp,道,dào,(measure word for dishes),4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:312,Card Word
-liang-liang.webp,两,liǎng,liang (50 grams),4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:323,Card Word
-shiwu-food.webp,食物,shíwù,food,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:335,Card Bowl Bun Tomato
-lingshi-snacks.webp,零食,língshí,snacks,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:345,Card
-binggan-biscuit.webp,饼干,bǐnggān,biscuit,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:355,Card
-qiaokeli-chocolate.webp,巧克力,qiǎokèlì,chocolate,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:370,Card
-putao-grape.webp,葡萄,pútao,grape,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:382,Card Grapes
-suannai-yoghurt.webp,酸奶,suānnǎi,yoghurt,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:389,Card
-guozhi-fruit.webp,果汁,guǒzhī,fruit juice,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:399,Card Glass
-qishui-soda.webp,汽水,qìshuǐ,soda; soft drink,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:408,Card Glass
-chaye-tea.webp,茶叶,cháyè,tea leaves,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:421,Card
-shipin-food.webp,食品,shípǐn,food product,4,hsk4-u6,core,svg,src/components/scenes/hsk4-u6.tsx:438,Card
+shipin-video.webp,视频,shìpín,video,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:151,Backdrop Phone Sparkle
+xinhao-signal.webp,信号,xìnhào,signal,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:162,Backdrop Phone Bars
+tong-get.webp,通,tōng,to get through (on the phone),4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:177,Backdrop Phone Tick
+xiang-ring.webp,响,xiǎng,to ring; to make a sound,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:188,Backdrop Phone
+a-ah.webp,啊,ā,ah! oh! (surprise),4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:204,Backdrop Person Bubble
+ng-mm.webp,嗯,ǹg,mm; uh-huh (yes),4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:213,Backdrop Person Bubble
+duanxin-text.webp,短信,duǎnxìn,text message,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:222,Backdrop Phone Chat
+xinxi-information.webp,信息,xìnxī,information; message,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:233,Backdrop
+xiaoxi-news.webp,消息,xiāoxi,news; message,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:241,Backdrop Label
+huifu-reply.webp,回复,huífù,to reply,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:250,Backdrop
+zhuanfa-forward.webp,转发,zhuǎnfā,to forward,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:268,Backdrop Arrow Person
+fasong-send.webp,发送,fāsòng,to send,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:277,Backdrop
+hulianwang-internet.webp,互联网,hùliánwǎng,the internet,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:291,Backdrop Globe
+wangye-web.webp,网页,wǎngyè,web page,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:308,Backdrop Browser
+wangzhi-web.webp,网址,wǎngzhǐ,web address,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:323,Backdrop Browser Label
+wangyou-online.webp,网友,wǎngyǒu,online friend,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:334,Backdrop Monitor Person
+chakan-look.webp,查看,chákàn,to look up; to check,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:353,Backdrop Monitor Label
+chazhao-search.webp,查找,cházhǎo,to search for,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:364,Backdrop Browser
+saoma-scan.webp,扫码,sǎomǎ,to scan a QR code,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:379,Backdrop Qr Phone
+mima-password.webp,密码,mìmǎ,password,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:391,Backdrop Label
+shuzi-number.webp,数字,shùzì,number; digit; digital,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:402,Backdrop Label
+xianshang-online.webp,线上,xiànshàng,online,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:413,Backdrop Monitor Person
+xianxia-offline.webp,线下,xiànxià,offline; in person,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:423,Backdrop Person Book
+tupian-picture.webp,图片,túpiàn,picture; image,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:432,Backdrop
+wenjian-document.webp,文件,wénjiàn,document; file,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:447,Backdrop Sheet
+dayin-print.webp,打印,dǎyìn,to print,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:461,Backdrop Printer Sheet Arrow
+dayinji-printer.webp,打印机,dǎyìnjī,printer,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:469,Backdrop Printer Sparkle
+fuyin-photocopy.webp,复印,fùyìn,to photocopy,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:477,Backdrop Sheet Label Arrow
+dianshiju-tv.webp,电视剧,diànshìjù,TV series,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:488,Backdrop Person
+zanting-pause.webp,暂停,zàntíng,to pause,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:498,Backdrop
+fangshi-way.webp,方式,fāngshì,way; mode,4,hsk4-u4,core,image,src/components/scenes/hsk4-u4.tsx:510,Backdrop Book Phone
+wanggou-shop.webp,网购,wǎnggòu,to shop online,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:190,Backdrop Phone Shirt Label Cart Parcel
+gouwu-go.webp,购物,gòuwù,to go shopping,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:202,Backdrop Place RinaArt
+shangpin-goods.webp,商品,shāngpǐn,goods; product,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:214,Backdrop Shirt Phone Parcel
+goumai-purchase.webp,购买,gòumǎi,to purchase,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:226,Backdrop Phone Shirt Hand Banknote
+jiage-price.webp,价格,jiàgé,price,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:239,Backdrop Shirt PriceTag
+jiaqian-price.webp,价钱,jiàqián,price; cost (spoken),4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:247,Backdrop PriceTag MoneyCoin
+dijia-low.webp,低价,dījià,low price,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:255,Backdrop PriceTag Arrow Sparkle
+gaojia-high.webp,高价,gāojià,high price,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:263,Backdrop PriceTag Arrow
+xiangbi-compare.webp,相比,xiāngbǐ,to compare,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:270,Backdrop Balance Shirt Label
+dazhe-give.webp,打折,dǎzhé,to give a discount,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:283,Backdrop Shirt Label
+jiangjia-cut.webp,降价,jiàngjià,to cut prices,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:291,Backdrop Phone Label Arrow
+zhiliang-quality.webp,质量,zhìliàng,quality,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:301,Backdrop
+jia-fake.webp,假,jiǎ,fake,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:319,Backdrop Phone Label
+paizi-brand.webp,牌子,páizi,brand,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:329,Backdrop Label Shirt
+pai-brand.webp,牌,pái,brand; sign,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:341,Backdrop Label
+kuaidi-express.webp,快递,kuàidì,express delivery; courier,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:349,Backdrop Parcel
+dizhi-address.webp,地址,dìzhǐ,address,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:361,Backdrop Lines
+huo-goods.webp,货,huò,goods,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:371,Backdrop Parcel
+guke-customer.webp,顾客,gùkè,customer,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:381,Backdrop Shopfront Place LiArt
+zhijie-direct.webp,直接,zhíjiē,direct; directly,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:391,Backdrop Parcel
+fu-pay.webp,付,fù,to pay (money),4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:401,Backdrop Hand Banknote MoneyCoin
+xianjin-cash.webp,现金,xiànjīn,cash,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:409,Backdrop Banknote MoneyCoin
+lingqian-small.webp,零钱,língqián,small change,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:418,Backdrop MoneyCoin
+zhifu-pay.webp,支付,zhīfù,to pay (by card or phone),4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:428,Backdrop Phone Qr
+jiezhang-pay.webp,结账,jiézhàng,to pay the bill,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:440,Backdrop Lines Label Banknote
+guang-stroll.webp,逛,guàng,to stroll; to browse (shops),4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:450,Backdrop Shopfront Place RinaArt
+shichang-market.webp,市场,shìchǎng,market,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:460,Backdrop Stall
+mianfei-free.webp,免费,miǎnfèi,free (of charge),4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:469,Backdrop Parcel Label
+shoufei-charge.webp,收费,shōufèi,to charge a fee,4,hsk4-u5,core,image,src/components/scenes/hsk4-u5.tsx:477,Backdrop Parcel MoneyCoin Label
+meishi-delicious.webp,美食,měishí,delicious food,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:117,Card Bowl Bun Steam Sparkle
+xiaochi-snack.webp,小吃,xiǎochī,snack,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:129,Card Bun
+zhongcan-chinese.webp,中餐,zhōngcān,Chinese food,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:142,Card Bowl
+kuaican-fast.webp,快餐,kuàicān,fast food,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:152,Card
+mantou-steamed.webp,馒头,mántou,"steamed bun (plain, no filling)",4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:165,Card Bun Steam
+weidao-taste.webp,味道,wèidào,taste; flavour,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:174,Card Place LiArt Bowl Steam Word
+suan-sour.webp,酸,suān,sour,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:185,Card Face
+la-spicy.webp,辣,là,spicy,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:193,Card Face
+xian-salty.webp,咸,xián,salty,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:202,Card Face
+ku-bitter.webp,苦,kǔ,bitter,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:213,Card Face Cup
+ji-both.webp,既,jì,both … (and),4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:221,Card Face Word
+xiang-fragrant.webp,香,xiāng,fragrant; tasty,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:229,Card Place RinaArt Bowl Steam Sparkle
+tang-soup.webp,汤,tāng,soup,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:240,Card Steam
+you-oil.webp,油,yóu,oil,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:250,Card
+yan-salt.webp,盐,yán,salt,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:258,Card
+xian-fresh.webp,鲜,xiān,fresh; delicious,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:271,Card Sparkle
+wei-taste.webp,味,wèi,taste; smell,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:281,Card Steam
+xihongshi-tomato.webp,西红柿,xīhóngshì,tomato,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:290,Card Tomato
+kao-roast.webp,烤,kǎo,to roast; to bake,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:297,Card Steam
+dao-measure.webp,道,dào,(measure word for dishes),4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:312,Card Word
+liang-liang.webp,两,liǎng,liang (50 grams),4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:323,Card Word
+shiwu-food.webp,食物,shíwù,food,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:335,Card Bowl Bun Tomato
+lingshi-snacks.webp,零食,língshí,snacks,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:345,Card
+binggan-biscuit.webp,饼干,bǐnggān,biscuit,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:355,Card
+qiaokeli-chocolate.webp,巧克力,qiǎokèlì,chocolate,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:370,Card
+putao-grape.webp,葡萄,pútao,grape,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:382,Card Grapes
+suannai-yoghurt.webp,酸奶,suānnǎi,yoghurt,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:389,Card
+guozhi-fruit.webp,果汁,guǒzhī,fruit juice,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:399,Card Glass
+qishui-soda.webp,汽水,qìshuǐ,soda; soft drink,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:408,Card Glass
+chaye-tea.webp,茶叶,cháyè,tea leaves,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:421,Card
+shipin-food.webp,食品,shípǐn,food product,4,hsk4-u6,core,image,src/components/scenes/hsk4-u6.tsx:438,Card
 jucan-dine.webp,聚餐,jùcān,to dine together,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:85,Card Place RinaArt LiArt Table
 juhui-party.webp,聚会,jùhuì,party; gathering,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:97,Card Place RinaArt LiArt Sparkle
 ju-get.webp,聚,jù,to get together,4,hsk4-u7,core,svg,src/components/scenes/hsk4-u7.tsx:113,Card
