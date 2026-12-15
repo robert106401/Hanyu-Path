@@ -1,15 +1,17 @@
 import { useReducer, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, withTiming } from 'react-native-reanimated';
+import { fadeIn, turnIn } from '../components/motion';
 import { CountUp } from '../components/CountUp';
 import { Text } from '../components/Text';
 import { Button, ButtonTone } from '../components/ui';
+import { FilterChip } from '../components/ShelfControls';
 import type { Locale } from '../content/types';
 import { stopChinese } from '../audio';
 import { PartMode, PartView } from '../exam/ExamParts';
-import { partSize, paperQuestions, scorePaper, type Response } from '../exam/paper';
+import { isCorrect, partSize, paperQuestions, scorePaper, type Question, type Response } from '../exam/paper';
 import type { ExamAttempt } from '../state/progress';
-import { playRecording, recordingOf, type Recording } from '../exam/recording';
+import { playRecording, recordingOf, type Cue, type CuePhase, type Recording } from '../exam/recording';
 import { PartList } from '../exam/PartList';
 import { EXAM_SPECS } from '../exam/spec';
 import { et, LEVEL_NAMES, SECTION_NAMES, sectionName, SET_NAMES } from '../exam/strings';
@@ -26,14 +28,22 @@ import { wt } from './mistakes/strings';
  */
 type Stage =
   | { step: 'intro' }
-  | { step: 'section'; section: number; endsAt: number; page: number; cue: number | null }
+  | { step: 'section'; section: number; endsAt: number; page: number; cue: number | null; phase: Phase | null; blank: number | null }
   | { step: 'report' };
+
+/**
+ * Phase is what the current listening cue is doing: playing its item (1 of 2), or
+ * the silence left to answer, which ends at `endsAt`. `blank` on the stage is the
+ * question the recording just moved past without an answer, so the next page says so.
+ */
+type Phase = { kind: 'play'; n: number; of: number } | { kind: 'gap'; ms: number; endsAt: number };
 
 type State = { stage: Stage; responses: Readonly<Record<number, Response>>; now: number };
 
 type Action =
   | { type: 'started'; now: number }
   | { type: 'cued'; index: number }
+  | { type: 'phased'; phase: CuePhase; now: number }
   | { type: 'recordingEnded' }
   | { type: 'answered'; no: number; response: Response }
   | { type: 'paged'; page: number }
@@ -41,7 +51,7 @@ type Action =
   | { type: 'sectionFinished'; now: number };
 
 /** examReducer moves through a paper; a section ends when its time is up or the learner finishes it. */
-function examReducer(paper: ExamPaper) {
+function examReducer(paper: ExamPaper, cues: readonly Cue[]) {
   const minutes = EXAM_SPECS[paper.level].sections.map((s) => s.minutes);
   const enter = (section: number, now: number): Stage =>
     section >= paper.sections.length
@@ -52,6 +62,8 @@ function examReducer(paper: ExamPaper) {
           endsAt: now + minutes[section] * 60_000,
           page: 0,
           cue: paper.sections[section].kind === SectionKind.Listening ? 0 : null,
+          phase: null,
+          blank: null,
         };
   return (state: State, action: Action): State => {
     const { stage } = state;
@@ -69,10 +81,18 @@ function examReducer(paper: ExamPaper) {
     }
     if (stage.step !== 'section') return state;
     switch (action.type) {
-      case 'cued':
-        return { ...state, stage: { ...stage, cue: action.index } };
+      case 'cued': {
+        const left = stage.cue === null ? null : cues[stage.cue].focus;
+        const blank = left && left.no > 0 && state.responses[left.no] === undefined ? left.no : null;
+        return { ...state, stage: { ...stage, cue: action.index, phase: null, blank } };
+      }
+      case 'phased': {
+        const { phase } = action;
+        const next: Phase = phase.kind === 'gap' ? { ...phase, endsAt: action.now + phase.ms } : phase;
+        return { ...state, now: action.now, stage: { ...stage, phase: next } };
+      }
       case 'recordingEnded':
-        return { ...state, stage: { ...stage, cue: null, page: 0 } };
+        return { ...state, stage: { ...stage, cue: null, page: 0, phase: null, blank: null } };
       case 'paged':
         return { ...state, stage: { ...stage, page: action.page } };
     }
@@ -100,8 +120,8 @@ type Props = {
 export function ExamScreen(props: Props) {
   const { paper, locale } = props;
   const spec = EXAM_SPECS[paper.level];
-  const [state, dispatch] = useReducer(examReducer(paper), { stage: { step: 'intro' }, responses: {}, now: Date.now() });
   const [cues] = useState(() => recordingOf(paper, 0, spec.listening));
+  const [state, dispatch] = useReducer(examReducer(paper, cues), { stage: { step: 'intro' }, responses: {}, now: Date.now() });
   const recording = useRef<Recording | null>(null);
   const clock = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -113,6 +133,7 @@ export function ExamScreen(props: Props) {
       spec.listening,
       (index) => dispatch({ type: 'cued', index }),
       () => dispatch({ type: 'recordingEnded' }),
+      (phase) => dispatch({ type: 'phased', phase, now: Date.now() }),
     );
   };
   const halt = () => {
@@ -178,7 +199,10 @@ export function ExamScreen(props: Props) {
     );
 
   const section = paper.sections[stage.section];
-  const pages = paperQuestions(paper).filter((q) => q.section === stage.section && q.no > 0);
+  // Each part's example is a page of its own before its questions. Listening plays its examples in the
+  // recording, so once the recording ends its pages are only the questions to check.
+  const pages = paperQuestions(paper).filter((q) => q.section === stage.section && (q.no > 0 || section.kind !== SectionKind.Listening));
+  const numbered = pages.filter((q) => q.no > 0);
   const page = pages[Math.min(stage.page, pages.length - 1)];
   const firstOf = (part: number) => paperQuestions(paper).find((q) => q.section === stage.section && q.part === part && q.no > 0)?.no ?? 1;
   const cue = stage.cue === null ? null : cues[stage.cue];
@@ -186,7 +210,7 @@ export function ExamScreen(props: Props) {
   const isLastPage = stage.page >= pages.length - 1;
   const isLastSection = stage.section === paper.sections.length - 1;
   const asked = section.parts.reduce((n, p) => n + partSize(p), 0);
-  const answered = pages.filter((q) => state.responses[q.no] !== undefined).length;
+  const answered = numbered.filter((q) => state.responses[q.no] !== undefined).length;
   const heardAnswered = !!cue?.focus && cue.focus.no > 0 && state.responses[cue.focus.no] !== undefined;
   const listeningOver = section.kind === SectionKind.Listening && !cue;
   const answer = (no: number, response: Response) => dispatch({ type: 'answered', no, response });
@@ -209,15 +233,17 @@ export function ExamScreen(props: Props) {
         <Text style={[styles.timer, left < 60_000 && { color: COLORS.bad }]}>{clockText(left)}</Text>
       </View>
       <QuestionStrip
-        pages={pages.map((q) => ({ no: q.no, done: state.responses[q.no] !== undefined }))}
-        current={cue ? -1 : stage.page}
-        onJump={cue ? undefined : (i) => dispatch({ type: 'paged', page: i })}
+        pages={numbered.map((q) => ({ no: q.no, done: state.responses[q.no] !== undefined }))}
+        current={numbered.findIndex((q) => q.no === (cue ? cue.focus?.no : page.no))}
+        onJump={cue ? undefined : (i) => dispatch({ type: 'paged', page: pages.indexOf(numbered[i]) })}
       />
 
       <ScrollView key={`${stage.section}-${stage.page}-${stage.cue === null}`} contentContainerStyle={[styles.body, cue && styles.bodyCentred]}>
         {cue ? (
           cue.focus ? (
-            <PartView
+            <Animated.View key={stage.cue} entering={turnIn} style={styles.turn}>
+              {stage.blank !== null && <Text style={styles.blank}>{et(locale, 'leftBlank', { no: stage.blank })}</Text>}
+              <PartView
               part={section.parts[cue.focus.part]}
               index={cue.focus.part}
               section={stage.section}
@@ -229,7 +255,8 @@ export function ExamScreen(props: Props) {
               locale={locale}
               ruby={paper.level <= 2}
               level={paper.level}
-            />
+              />
+            </Animated.View>
           ) : (
             <View style={styles.waiting}>
               <Text style={styles.waitingTitle}>听力 · {SECTION_NAMES[SectionKind.Listening].gloss[locale]}</Text>
@@ -253,7 +280,16 @@ export function ExamScreen(props: Props) {
         )}
       </ScrollView>
 
-      {cue && <SkipBar shown={heardAnswered} label={et(locale, 'nextQuestion')} onPress={() => recording.current?.skip()} />}
+      {cue && (
+        <ListenBar
+          phase={cue.focus ? stage.phase : null}
+          example={cue.focus?.no === 0}
+          now={state.now}
+          answered={heardAnswered}
+          locale={locale}
+          onSkip={() => recording.current?.skip()}
+        />
+      )}
       {!cue && (
         <View style={styles.footerRow}>
           {stage.page > 0 && (
@@ -272,7 +308,10 @@ export function ExamScreen(props: Props) {
                 }}
               />
             ) : (
-              <Button label={et(locale, 'next')} onPress={() => dispatch({ type: 'paged', page: stage.page + 1 })} />
+              <Button
+                label={page.no === 0 ? et(locale, 'startQuestions', { range: exampleRange(pages, page) }) : et(locale, 'next')}
+                onPress={() => dispatch({ type: 'paged', page: stage.page + 1 })}
+              />
             )}
           </View>
         </View>
@@ -303,6 +342,13 @@ function QuestionStrip(props: { pages: readonly { no: number; done: boolean }[];
   );
 }
 
+/** exampleRange names the questions an example opens, such as "36–40": those of its part and board. */
+function exampleRange(pages: readonly Question[], example: Question): string {
+  const nos = pages.filter((q) => q.no > 0 && q.part === example.part && q.board === example.board).map((q) => q.no);
+  const [first, last] = [Math.min(...nos), Math.max(...nos)];
+  return first === last ? `${first}` : `${first}–${last}`;
+}
+
 /** clockText shows remaining time as m:ss. */
 function clockText(ms: number): string {
   const seconds = Math.ceil(ms / 1000);
@@ -324,6 +370,8 @@ function Report(props: {
   const scores = scorePaper(paper, state.responses);
   const points = scores.map((s) => Math.round((s.correct / s.total) * 100));
   const firsts = paperQuestions(paper).filter((q) => q.no > 0);
+  const [wrongOnly, setWrongOnly] = useState(false);
+  const wrong = firsts.filter((q) => !isCorrect(q.expected, state.responses[q.no]));
   const attempt = (): ExamAttempt => ({
     at: new Date().toISOString(),
     points,
@@ -332,58 +380,68 @@ function Report(props: {
   });
   return (
     <View style={styles.screen}>
-      <ScrollView contentContainerStyle={styles.body}>
-        <Text style={styles.title}>{et(locale, 'report')}</Text>
-        <Text style={styles.subtitle}>{props.title}</Text>
-        <View style={styles.scoreRow}>
-          {scores.map((s, i) => (
-            <View key={s.section.kind} style={styles.scoreCard}>
-              <Text style={styles.scoreName}>{sectionName(s.section.kind, paper.level).zh}</Text>
-              <CountUp to={points[i]} delay={i * 120} style={styles.scoreValue} />
-              <Text style={styles.scoreSub}>
-                {s.correct}/{s.total} {et(locale, 'correctCount')}
-              </Text>
-            </View>
-          ))}
-          <View style={[styles.scoreCard, styles.totalCard]}>
-            <Text style={[styles.scoreName, { color: '#fff' }]}>总分</Text>
-            <CountUp to={points.reduce((a, b) => a + b, 0)} delay={scores.length * 120} style={[styles.scoreValue, { color: '#fff' }]} />
-            <Text style={[styles.scoreSub, { color: '#fff' }]}>/ {scores.length * 100}</Text>
-          </View>
-        </View>
-        <Text style={styles.hint}>{et(locale, 'unofficial')}</Text>
-        <LostMost
-          sections={scores
-            .map((s, i) => ({ kind: s.section.kind, points: points[i] }))
-            .filter((s) => s.points < 100 && props.practisable(SECTION_SKILL[s.kind]))
-            .sort((a, b) => a.points - b.points)
-            .slice(0, LOST_MOST)}
-          level={paper.level}
-          locale={locale}
-          onPractise={(kind) => props.onPractise(attempt(), SECTION_SKILL[kind])}
-        />
-        {paper.sections.map((section, s) => (
-          <View key={section.kind} style={styles.reviewSection}>
-            <Text style={styles.reviewTitle}>
-              {sectionName(section.kind, paper.level).zh} · {sectionName(section.kind, paper.level).gloss[locale]}
-            </Text>
-            {section.parts.map((part, p) => (
-              <PartView
-                key={p}
-                part={part}
-                index={p}
-                section={s}
-                first={firsts.find((q) => q.section === s && q.part === p)?.no ?? 1}
-                mode={PartMode.Review}
-                responses={state.responses}
-                onAnswer={() => undefined}
-                locale={locale}
-                ruby={paper.level <= 2}
-                level={paper.level}
-              />
+      <ScrollView contentContainerStyle={styles.body} stickyHeaderIndices={[1]}>
+        <View style={styles.reportTop}>
+          <Text style={styles.title}>{et(locale, 'report')}</Text>
+          <Text style={styles.subtitle}>{props.title}</Text>
+          <View style={styles.scoreRow}>
+            {scores.map((s, i) => (
+              <View key={s.section.kind} style={styles.scoreCard}>
+                <Text style={styles.scoreName}>{sectionName(s.section.kind, paper.level).zh}</Text>
+                <CountUp to={points[i]} delay={i * 120} style={styles.scoreValue} />
+                <Text style={styles.scoreSub}>
+                  {s.correct}/{s.total} {et(locale, 'correctCount')}
+                </Text>
+              </View>
             ))}
+            <View style={[styles.scoreCard, styles.totalCard]}>
+              <Text style={[styles.scoreName, { color: '#fff' }]}>总分</Text>
+              <CountUp to={points.reduce((a, b) => a + b, 0)} delay={scores.length * 120} style={[styles.scoreValue, { color: '#fff' }]} />
+              <Text style={[styles.scoreSub, { color: '#fff' }]}>/ {scores.length * 100}</Text>
+            </View>
           </View>
-        ))}
+          <Text style={styles.hint}>{et(locale, 'unofficial')}</Text>
+          <LostMost
+            sections={scores
+              .map((s, i) => ({ kind: s.section.kind, points: points[i] }))
+              .filter((s) => s.points < 100 && props.practisable(SECTION_SKILL[s.kind]))
+              .sort((a, b) => a.points - b.points)
+              .slice(0, LOST_MOST)}
+            level={paper.level}
+            locale={locale}
+            onPractise={(kind) => props.onPractise(attempt(), SECTION_SKILL[kind])}
+          />
+        </View>
+        <View style={styles.filters} accessibilityRole="radiogroup">
+          <FilterChip label={et(locale, 'allAnswers')} count={firsts.length} on={!wrongOnly} onPress={() => setWrongOnly(false)} />
+          <FilterChip label={et(locale, 'wrongAnswers')} count={wrong.length} on={wrongOnly} onPress={() => setWrongOnly(true)} />
+        </View>
+        {wrongOnly && wrong.length === 0 && <Text style={styles.hint}>{et(locale, 'noWrong')}</Text>}
+        {paper.sections.map((section, s) =>
+          wrongOnly && !wrong.some((q) => q.section === s) ? null : (
+            <View key={section.kind} style={styles.reviewSection}>
+              <Text style={styles.reviewTitle}>
+                {sectionName(section.kind, paper.level).zh} · {sectionName(section.kind, paper.level).gloss[locale]}
+              </Text>
+              {section.parts.map((part, p) => (
+                <PartView
+                  key={p}
+                  part={part}
+                  index={p}
+                  section={s}
+                  first={firsts.find((q) => q.section === s && q.part === p)?.no ?? 1}
+                  mode={PartMode.Review}
+                  responses={state.responses}
+                  onAnswer={() => undefined}
+                  locale={locale}
+                  ruby={paper.level <= 2}
+                  level={paper.level}
+                  wrongOnly={wrongOnly}
+                />
+              ))}
+            </View>
+          ),
+        )}
       </ScrollView>
       <View style={styles.footerRow}>
         <View style={styles.flex}>
@@ -438,22 +496,48 @@ function LostMost(props: { sections: readonly { kind: SectionKind; points: numbe
 }
 
 /**
- * SkipBar holds the footer's place for the whole recording, so the question
- * never shifts; the "next question" button fades in there once it is answered.
+ * ListenBar is the footer while the recording plays. It says which play of the item is on
+ * (1 of 2), then counts down the silence left to answer with a draining bar, turning red
+ * in the last seconds if nothing is picked, so the move to the next question never comes
+ * as a surprise. Once the question is answered it offers to skip the rest of the silence.
  */
-function SkipBar(props: { shown: boolean; label: string; onPress: () => void }) {
-  const fade = useAnimatedStyle(() => ({
-    opacity: withTiming(props.shown ? 1 : 0, { duration: 180 }),
-    transform: [{ translateY: withTiming(props.shown ? 0 : 8, { duration: 180 }) }],
-  }));
+function ListenBar(props: { phase: Phase | null; example: boolean; now: number; answered: boolean; locale: Locale; onSkip: () => void }) {
+  const { locale } = props;
+  // An example is heard but not answered: no countdown for it.
+  const phase = props.example && props.phase?.kind === 'gap' ? null : props.phase;
+  const left = phase?.kind === 'gap' ? Math.max(0, phase.endsAt - props.now) : 0;
+  const share = phase?.kind === 'gap' && phase.ms > 0 ? left / phase.ms : 1;
+  const urgent = phase?.kind === 'gap' && !props.answered && left <= URGENT_MS;
+  const drain = useAnimatedStyle(() => ({ width: withTiming(`${share * 100}%`, { duration: 1000, easing: Easing.linear }) }));
+  const seconds = Math.ceil(left / 1000);
+  const status = !phase
+    ? ''
+    : phase.kind === 'play'
+      ? phase.of > 1
+        ? et(locale, 'playingOf', { n: phase.n, of: phase.of })
+        : et(locale, 'playing')
+      : et(locale, props.answered ? 'answeredNext' : 'answerNow', { s: seconds });
   return (
-    <View style={styles.footerRow}>
-      <Animated.View style={[styles.flex, fade]} pointerEvents={props.shown ? 'auto' : 'none'} aria-hidden={!props.shown}>
-        <Button label={props.label} onPress={props.onPress} />
-      </Animated.View>
+    <View style={styles.listenBar}>
+      <View style={[styles.listenStatus, urgent && styles.listenUrgent, !status && styles.hidden]} accessibilityLiveRegion="polite">
+        <Text style={[styles.listenText, urgent && styles.listenTextUrgent]}>{status}</Text>
+        {phase?.kind === 'gap' && (
+          <View style={styles.drainTrack}>
+            <Animated.View style={[styles.drain, urgent && styles.drainUrgent, drain]} />
+          </View>
+        )}
+      </View>
+      {props.answered && (
+        <Animated.View entering={fadeIn()} style={styles.skip}>
+          <Button label={et(locale, 'nextQuestion')} tone={ButtonTone.Quiet} onPress={props.onSkip} />
+        </Animated.View>
+      )}
     </View>
   );
 }
+
+/** URGENT_MS is when an unanswered question's countdown turns red. */
+const URGENT_MS = 3000;
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: UI.bg },
@@ -474,6 +558,18 @@ const styles = StyleSheet.create({
   segmentOn: { backgroundColor: UI.ink },
   wide: { flex: 2 },
   bodyCentred: { flexGrow: 1, justifyContent: 'center' },
+  turn: { gap: 12 },
+  blank: { alignSelf: 'flex-start', fontSize: 14, fontWeight: '700', color: COLORS.badEdge, backgroundColor: UI.badSoft, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, overflow: 'hidden' },
+  listenBar: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderTopWidth: 1, borderColor: UI.line, backgroundColor: UI.bg },
+  listenStatus: { flex: 1, gap: 6, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: UI.surface, borderWidth: 2, borderColor: UI.line, minHeight: 52, justifyContent: 'center' },
+  listenUrgent: { borderColor: COLORS.bad, backgroundColor: UI.badSoft },
+  listenText: { fontSize: 14, fontWeight: '700', color: UI.ink },
+  listenTextUrgent: { color: COLORS.badEdge },
+  drainTrack: { height: 4, borderRadius: 2, backgroundColor: UI.line, overflow: 'hidden' },
+  drain: { height: 4, borderRadius: 2, backgroundColor: COLORS.sky },
+  drainUrgent: { backgroundColor: COLORS.bad },
+  skip: { width: 150 },
+  hidden: { opacity: 0 },
   footer: { padding: 16, gap: 10, maxWidth: 640, width: '100%', alignSelf: 'center' },
   footerRow: { flexDirection: 'row', gap: 10, padding: 12, borderTopWidth: 1, borderColor: UI.line, backgroundColor: UI.bg },
   flex: { flex: 1 },
@@ -501,5 +597,7 @@ const styles = StyleSheet.create({
   scoreValue: { fontSize: 30, fontWeight: '900' },
   scoreSub: { fontSize: 12, color: UI.muted },
   reviewSection: { gap: 16 },
+  reportTop: { gap: 16 },
+  filters: { flexDirection: 'row', gap: 8, paddingVertical: 10, marginVertical: -10, backgroundColor: UI.bg, borderBottomWidth: 1, borderColor: UI.line },
   reviewTitle: { fontSize: 20, fontWeight: '900', fontFamily: FONT.hanzi, marginTop: 8 },
 });
