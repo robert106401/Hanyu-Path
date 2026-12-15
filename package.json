@@ -6,8 +6,11 @@
     "@expo/metro-runtime": "~58.0.19",
     "@react-native-async-storage/async-storage": "^2.2.0",
     "expo": "~58.1.3",
+    "expo-audio": "~58.0.12",
+    "expo-localization": "~58.0.5",
     "expo-speech": "~58.0.4",
     "expo-status-bar": "~58.0.6",
+    "expo-video": "~58.0.14",
     "firebase": "^13.5.0",
     "react": "19.3.0",
     "react-dom": "^19.3.0",
@@ -34,7 +37,10 @@
     "check:exams": "tsx scripts/check-exams.ts",
     "check:placement": "tsx scripts/check-placement.ts",
     "build:preview": "expo export -p web && node scripts/build-single-html.mjs dist dist/single.html",
-    "check:share": "tsx scripts/check-share.ts"
+    "check:share": "tsx scripts/check-share.ts",
+    "check:platform": "tsx scripts/check-platform.ts",
+    "check:native": "tsx scripts/check-platform.ts && expo export -p ios --output-dir dist-native/ios && expo export -p android --output-dir dist-native/android",
+    "gen:sfx": "tsx scripts/gen-sfx.ts"
   },
   "private": true
 }
