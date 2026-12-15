@@ -1,5 +1,7 @@
 import Svg, { Rect, Text as SvgText } from 'react-native-svg';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { Image } from 'react-native';
+import { WORD_IMAGES } from '../art/wordImages';
 import { getWord, type WordId } from '../content/words';
 import { COLORS, FONT } from '../theme';
 import { HSK1_CORE_SCENES } from './scenes/hsk1-core';
@@ -213,13 +215,26 @@ const SCENES: Partial<Record<WordId, () => ReactNode>> = {
   ...STUDY_SCENES,
 };
 
-/** hasPicture reports whether a word has its own drawing rather than the hanzi stand-in card. */
-export const hasPicture = (word: WordId): boolean => word in SCENES;
+/** hasPicture reports whether a word has its own picture (an image or a drawing) rather than the hanzi stand-in card. */
+export const hasPicture = (word: WordId): boolean => word in WORD_IMAGES || word in SCENES;
 
-/** WordPicture shows the illustration for a word, so every new word is learned with an image. */
-
+/**
+ * WordPicture shows the illustration for a word, so every new word is learned with an image.
+ * A drawn image from assets/art/words/ wins (docs/art-guide.md); without one, or if it fails
+ * to load (the single-file offline build has no image files), the SVG scene shows instead.
+ */
 export function WordPicture(props: { word: WordId; width?: number }) {
   const width = props.width ?? 200;
+  const [failed, setFailed] = useState<WordId>();
+  const image = failed === props.word ? undefined : WORD_IMAGES[props.word];
+  if (image)
+    return (
+      <Image
+        source={image}
+        onError={() => setFailed(props.word)}
+        style={{ width, height: (width * 120) / 160, borderRadius: (width * 14) / 160 }}
+      />
+    );
   return (
     <Svg width={width} height={(width * 120) / 160} viewBox="0 0 160 120">
       {SCENES[props.word]?.() ?? <HanziCard word={props.word} />}
