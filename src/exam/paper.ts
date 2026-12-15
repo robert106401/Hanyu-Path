@@ -33,19 +33,67 @@ export const tokensOf = (line: Line): string[] => line.split(' ').filter((t) => 
 /** wordOfToken strips the write mark so the token names its word. */
 export const wordOfToken = (token: string): string => (token.startsWith(WRITE_MARK) ? token.slice(1) : token);
 
-/** glyphsOf turns a line into display units; pinyin comes from the word list. */
+/**
+ * glyphsOf turns a line into display units. Pinyin comes from the word list and is then printed
+ * the way the official paper prints it: 不 and 一 with their changed tones (bú tài, yì běn,
+ * yí ge) and the first word of each sentence capitalised (Wǒ hěn xǐhuan…).
+ */
 export function glyphsOf(line: Line, showWrittenPinyin = true): Glyph[] {
-  return tokensOf(line).map((token): Glyph => {
-    if (token === BLANK) return { kind: 'gap' };
-    if (token === TURN) return { kind: 'break' };
-    if ((PUNCT as readonly string[]).includes(token)) return { kind: 'punct', text: token };
-    const id = wordOfToken(token);
+  const tokens = tokensOf(line);
+  const ids = tokens.map(wordOfToken);
+  const isSentence = tokens.some((t) => SENTENCE_END.includes(t));
+  let opens = isSentence;
+  return tokens.map((token, i): Glyph => {
+    if (token === BLANK) {
+      opens = false;
+      return { kind: 'gap' };
+    }
+    if (token === TURN) {
+      opens = isSentence;
+      return { kind: 'break' };
+    }
+    if ((PUNCT as readonly string[]).includes(token)) {
+      if (SENTENCE_END.includes(token)) opens = true;
+      return { kind: 'punct', text: token };
+    }
+    const id = ids[i];
     if (!isWord(id)) return { kind: 'punct', text: id };
     const word = getWord(id);
-    if (token.startsWith(WRITE_MARK)) return { kind: 'gap', pinyin: showWrittenPinyin ? word.pinyin : undefined };
-    return { kind: 'word', hanzi: word.hanzi, pinyin: word.pinyin };
+    const pinyin = capitalised(spokenPinyin(id, word.pinyin, ids[i - 1], ids[i + 1]), opens);
+    opens = false;
+    if (token.startsWith(WRITE_MARK)) return { kind: 'gap', pinyin: showWrittenPinyin ? pinyin : undefined };
+    return { kind: 'word', hanzi: word.hanzi, pinyin };
   });
 }
+
+/** YI_KEEPS lists the words that keep 一 as yī when they come before it: ordinals, weekdays and numbers (第一, 星期一, 十一). */
+const YI_KEEPS = new Set(['第', '星期', '十', '二', '三', '四', '五', '六', '七', '八', '九', '零']);
+
+/** YI_COUNTS lists the words after which 一 is a number in a time or date (一点 one o'clock, 一号, 一月) and keeps yī. */
+const YI_COUNTS = new Set(['点', '号', '月', '日']);
+
+/** MARKED maps each tone-marked vowel to its tone. */
+const MARKED: Record<string, number> = Object.fromEntries(
+  ['āēīōūǖ', 'áéíóúǘ', 'ǎěǐǒǔǚ', 'àèìòùǜ'].flatMap((vowels, t) => [...vowels].map((v) => [v, t + 1])),
+);
+
+/** firstTone is the tone of a word's first syllable, 0 when it is unmarked (neutral). */
+const firstTone = (pinyin: string): number => MARKED[[...pinyin.toLowerCase()].find((c) => c in MARKED) ?? ''] ?? 0;
+
+/**
+ * spokenPinyin applies the tone changes of 不 and 一 that printed pinyin shows: 不 is bú before
+ * a fourth tone; 一 is yí before a fourth tone and yì before the others, unless it is a number
+ * read on its own (第一, 星期一, 十一, 一点 as a time) or nothing follows it.
+ */
+function spokenPinyin(id: WordId, pinyin: string, prev?: string, next?: string): string {
+  const tone = next && isWord(next) ? firstTone(getWord(next).pinyin) : 0;
+  if (id === '不') return tone === 4 ? 'bú' : pinyin;
+  if (id !== '一' || tone === 0 || (prev && YI_KEEPS.has(prev)) || YI_COUNTS.has(next ?? '')) return pinyin;
+  return tone === 4 ? 'yí' : 'yì';
+}
+
+/** capitalised upper-cases the first letter when the word opens a sentence. */
+const capitalised = (pinyin: string, opens: boolean): string => (opens ? pinyin.charAt(0).toUpperCase() + pinyin.slice(1) : pinyin);
 
 /** textOf joins a line into plain Chinese, as it is read aloud. */
 export const textOf = (line: Line): string =>
@@ -189,8 +237,8 @@ export type Response = number | string;
 /** hanziCount counts the Chinese characters of a written answer, as an essay's length is counted (punctuation excluded). */
 export const hanziCount = (text: string): number => [...text].filter((c) => /[\u3400-\u9fff]/.test(c)).length;
 
-/** SENTENCE_END lists the marks a written sentence may end with. */
-const SENTENCE_END = ['。', '？', '！'];
+/** SENTENCE_END lists the marks a sentence ends with: a written answer must end with one, and the printed pinyin capitalises the word after one. */
+const SENTENCE_END: readonly string[] = ['。', '？', '！'];
 
 /**
  * isCorrect grades one response; written answers ignore surrounding spaces.
