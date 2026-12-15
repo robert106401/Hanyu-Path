@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Avatar, Panda } from '../components/characters';
 import { WordPicture } from '../components/pictures';
+import { IllustrationHint } from '../appearance/IllustrationHint';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Button, Chip, HanziLine, SentenceView, SpeakButton, SpeechBubble, useCardShape } from '../components/ui';
@@ -425,6 +426,7 @@ function NewWordCard(props: {
             </View>
           )}
         </View>
+        {picture && !side && <IllustrationHint word={props.word} locale={props.locale} />}
         {props.collocations && props.collocations.length > 0 && (
           <View style={styles.collocations}>
             <Text style={styles.collocLabel}>{t(props.locale, 'collocations')}</Text>

@@ -150,4 +150,11 @@ export const APPEARANCE_STRINGS = {
   drawingsHint: { en: 'The original set, every word', id: 'Set asli, semua kata' },
   illustrations: { en: 'Illustrations', id: 'Ilustrasi' },
   illustrationsHint: { en: 'Painted scenes, added unit by unit', id: 'Adegan berwarna, ditambah per unit' },
+  hintOffer: { en: 'This word also has a painted illustration.', id: 'Kata ini juga punya ilustrasi berwarna.' },
+  hintTry: { en: 'Try it', id: 'Coba' },
+  hintClose: { en: 'Close', id: 'Tutup' },
+  hintSwitched: {
+    en: 'Now showing illustrations. Change anytime in Me › Appearance.',
+    id: 'Kini menampilkan ilustrasi. Ubah kapan saja di Saya › Tampilan.',
+  },
 } as const satisfies Record<string, Gloss>;
