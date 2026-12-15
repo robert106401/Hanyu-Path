@@ -1,3 +1,4 @@
+import type { ComponentRef, Ref } from 'react';
 import { Text as RNText, StyleSheet, type TextProps, type TextStyle } from 'react-native';
 import { useThemeStyle } from '../appearance/store';
 import { ThemeStyle, UI, UI_FONT } from '../theme';
@@ -16,7 +17,7 @@ const refinedWeight = (weight: TextStyle['fontWeight']): TextStyle['fontWeight']
  * Text is the app's text primitive: React Native Text with the theme's font and ink
  * colour. In the refined style it also drops capitals and wide tracking from labels.
  */
-export function Text(props: TextProps) {
+export function Text(props: TextProps & { ref?: Ref<ComponentRef<typeof RNText>> }) {
   const style = useThemeStyle();
   if (style !== ThemeStyle.Refined) return <RNText {...props} style={[styles.base, props.style]} />;
   const flat: TextStyle = StyleSheet.flatten(props.style) ?? {};
