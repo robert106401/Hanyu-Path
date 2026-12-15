@@ -1,11 +1,10 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
-import { at } from '../account/strings';
 import { useUiPalette } from '../appearance/store';
 import { et } from '../exam/strings';
 import { TALK_LABEL } from '../screens/TalkScreen';
 import type { Locale } from '../content/types';
-import { t, type StringKey } from '../i18n';
+import { t } from '../i18n';
 import { COLORS, UI, FROSTED } from '../theme';
 import { Text } from './Text';
 
@@ -19,8 +18,12 @@ const REVIEW_LABEL: Record<Locale, string> = { en: 'Review', id: 'Ulang' };
 /** EXPLORE_LABEL names the tab for partner courses and Express Line programmes. */
 export const EXPLORE_LABEL: Record<Locale, string> = { en: 'Explore', id: 'Jelajah' };
 
-/** BarItem is one bottom-bar button; Review stands for the words and mistakes tabs together. */
-const BarItem = { Learn: Tab.Learn, Talk: Tab.Talk, Review: 'review', Exams: Tab.Exams, Explore: Tab.Explore, Me: Tab.Me } as const;
+/**
+ * BarItem is one bottom-bar button, in bar order; Review stands for the words, videos and mistakes tabs together.
+ * Explore sits in the middle, the easiest spot for a thumb, because partner courses are where the app earns.
+ * Me has no button: the avatar and stats at the head of the home screen open it.
+ */
+const BarItem = { Learn: Tab.Learn, Talk: Tab.Talk, Explore: Tab.Explore, Review: 'review', Exams: Tab.Exams } as const;
 type BarItem = (typeof BarItem)[keyof typeof BarItem];
 
 /** ReviewTab is one of the three pages under the Review button: words, videos and the mistake book. */
@@ -29,38 +32,39 @@ export type ReviewTab = typeof Tab.Words | typeof Tab.Videos | typeof Tab.Mistak
 /** isReviewTab reports whether a tab lives under the Review button (words, videos or the mistake book). */
 export const isReviewTab = (tab: Tab): tab is ReviewTab => tab === Tab.Words || tab === Tab.Videos || tab === Tab.Mistakes;
 
-const label = (locale: Locale, tab: Tab): string => {
-  if (tab === Tab.Me) return at(locale, 'tabMe');
-  if (tab === Tab.Exams) return et(locale, 'tabExams');
-  if (tab === Tab.Explore) return EXPLORE_LABEL[locale];
-  if (tab === Tab.Talk) return TALK_LABEL[locale];
-  if (tab === Tab.Videos) return REVIEW_LABEL[locale];
-  const keys: Record<Exclude<Tab, 'me' | 'exams' | 'explore' | 'videos' | 'talk'>, StringKey> = { learn: 'tabLearn', words: 'tabWords', mistakes: 'mistakeBook' };
-  return t(locale, keys[tab]);
+/** labelOf names a bottom-bar button in the learner's language. */
+const labelOf = (locale: Locale, item: BarItem): string => {
+  const labels: Record<BarItem, string> = {
+    learn: t(locale, 'tabLearn'),
+    talk: TALK_LABEL[locale],
+    explore: EXPLORE_LABEL[locale],
+    review: REVIEW_LABEL[locale],
+    exams: et(locale, 'tabExams'),
+  };
+  return labels[item];
 };
 
 /**
  * TabBar is the bottom navigation between learning, spoken practice with the AI, review (words and the mistake book), mock exams, Explore
- * (partner courses and Express Line) and the learner's account; badges show pending reviews. The Me tab only appears when accounts are switched on.
+ * (partner courses and Express Line); badges show pending reviews. The learner's own page, Me, opens from the head of the home screen instead.
  */
 export function TabBar(props: {
   tab: Tab;
   locale: Locale;
   mistakes: number;
   due: number;
-  showMe: boolean;
   onChange: (tab: Tab) => void;
 }) {
-  // Word review, videos and the mistake book share one Review button, so the bar holds six buttons.
-  const counts: Record<BarItem, number> = { learn: 0, talk: 0, review: props.due + props.mistakes, exams: 0, explore: 0, me: 0 };
-  const items = Object.values(BarItem).filter((item) => item !== BarItem.Me || props.showMe);
-  const itemOf = (tab: Tab): BarItem => (isReviewTab(tab) ? BarItem.Review : tab);
+  // Word review, videos and the mistake book share one Review button, so the bar holds five buttons.
+  const counts: Record<BarItem, number> = { learn: 0, talk: 0, explore: 0, review: props.due + props.mistakes, exams: 0 };
+  // Me has no button, so nothing in the bar is lit while it is open.
+  const itemOf = (tab: Tab): BarItem | null => (isReviewTab(tab) ? BarItem.Review : tab === Tab.Me ? null : tab);
   const tabOf = (item: BarItem): Tab => (item === BarItem.Review ? (props.due > 0 || props.mistakes === 0 ? Tab.Words : Tab.Mistakes) : item);
   return (
     <View style={styles.bar}>
-      {items.map((item) => {
+      {Object.values(BarItem).map((item) => {
         const on = item === itemOf(props.tab);
-        const name = item === BarItem.Review ? REVIEW_LABEL[props.locale] : label(props.locale, item);
+        const name = labelOf(props.locale, item);
         return (
           <Pressable
             key={item}
@@ -144,13 +148,6 @@ function TabIcon(props: { tab: Tab; on: boolean }) {
           <Path d="M15 3a12 12 0 1 1 0 24a12 12 0 1 1 0-24z" fill={main} />
           <Path d="M20.5 9.5l-3.2 7.8l-7.8 3.2l3.2-7.8z" fill={accent} />
           <Path d="M15 13.6a1.4 1.4 0 1 1 0 2.8a1.4 1.4 0 1 1 0-2.8z" fill="#fff" />
-        </Svg>
-      );
-    case Tab.Me:
-      return (
-        <Svg width={30} height={30} viewBox="0 0 30 30">
-          <Path d="M4 27a11 9 0 0 1 22 0z" fill={main} />
-          <Path d="M15 4a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13z" fill={accent} />
         </Svg>
       );
   }

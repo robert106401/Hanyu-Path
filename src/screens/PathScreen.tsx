@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
 import Animated, { BounceIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
 import { levelTone, Medal } from '../celebration/art';
 import Svg, { Circle, Path } from 'react-native-svg';
@@ -21,6 +21,8 @@ import { STAGES } from '../content/stages';
 import { currentLesson, currentStageIndex, LessonState, lessonState, levelPassed, passedLessons, unitFinished, unitPassed, unitsToSkip } from '../state/course';
 import { JumpSheet } from './placement/JumpSheet';
 import { pt } from './placement/copy';
+import { at } from '../account/strings';
+import { AccountAvatar } from './account/AccountAvatar';
 import { CampusMap, ExamHall, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
 
 /** NodeState is a lesson stop's look; it is the lesson's place in the course (done, tested out, next, locked). */
@@ -144,12 +146,20 @@ type Props = {
   onExplore: () => void;
   /** onJumpTest starts a jump test to the start of a stage, once the learner has read what it involves. */
   onJumpTest: (stage: number) => void;
+  /** onMe opens the Me page from the avatar and stats at the head of the screen; left out when accounts are off and there is no Me. */
+  onMe?: () => void;
 };
 
-/** PathScreen is the home screen: streak and XP, then each unit's winding lesson path. */
+/** shortCount writes a big number in a few characters, such as 12.4k or 12,4 rb, for the narrowest top bar. */
+const shortCount = (n: number, locale: Locale): string =>
+  n < 10000 ? String(n) : new Intl.NumberFormat(locale === Locale.Id ? 'id-ID' : 'en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
+
+/** PathScreen is the home screen: the avatar, streak and XP that lead to Me, then each unit's winding lesson path. */
 export function PathScreen(props: Props) {
   const { locale, completed, xp, streak, line, goals } = props.progress;
   const [mapOpen, setMapOpen] = useState(false);
+  // On the narrowest phones (320 wide) the top bar tightens so the avatar, stats, map and language switch share one row.
+  const narrow = useWindowDimensions().width < 360;
   // The stage a jump test is being offered for; the sheet explaining it shows while this is set.
   const [offer, setOffer] = useState<number | null>(null);
   // The theme decides how unit headers and the mascot look; the learner's layout pick decides map or outline.
@@ -192,25 +202,36 @@ export function PathScreen(props: Props) {
   return (
     <View style={styles.screen}>
       <View style={styles.topBar}>
-        <View style={styles.stats}>
+        {/* The head of the screen is the shortcut to Me: avatar, streak and XP open it together. */}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={at(locale, 'tabMe')}
+          disabled={!props.onMe}
+          onPress={props.onMe}
+          hitSlop={6}
+          style={({ pressed }) => [styles.stats, narrow && styles.statsNarrow, pressed && styles.statsPressed]}
+        >
+          {props.onMe && <AccountAvatar size={narrow ? 32 : 36} />}
           <View style={styles.stat}>
-            <Flame lit={streak.days > 0} size={26} />
-            <Text style={[styles.statText, { color: streak.days > 0 ? COLORS.flame : UI.lockedEdge }]}>{streak.days}</Text>
+            <Flame lit={streak.days > 0} size={narrow ? 22 : 26} />
+            <Text style={[styles.statText, narrow && styles.statTextNarrow, { color: streak.days > 0 ? COLORS.flame : UI.lockedEdge }]}>
+              {streak.days}
+            </Text>
           </View>
           <View style={styles.stat}>
-            <Coin size={24} />
-            <Text style={[styles.statText, { color: UI.goldInk }]}>{xp}</Text>
+            <Coin size={narrow ? 20 : 24} />
+            <Text style={[styles.statText, narrow && styles.statTextNarrow, { color: UI.goldInk }]}>{narrow ? shortCount(xp, locale) : xp}</Text>
           </View>
-        </View>
-        <View style={styles.topRight}>
-          <MapButton locale={locale} onPress={() => setMapOpen(true)} />
+        </Pressable>
+        <View style={[styles.topRight, narrow && styles.topRightNarrow]}>
+          <MapButton locale={locale} iconOnly={narrow} onPress={() => setMapOpen(true)} />
           <View style={styles.switch}>
             {Object.values(Locale).map((l) => (
               <Pressable
                 key={l}
                 accessibilityRole="button"
                 onPress={() => props.onLocale(l)}
-                style={[styles.switchItem, l === locale && styles.switchOn]}
+                style={[styles.switchItem, narrow && styles.switchItemNarrow, l === locale && styles.switchOn]}
               >
                 <Text style={[styles.switchText, l === locale && { color: '#fff' }]}>{LOCALE_LABELS[l]}</Text>
               </Pressable>
@@ -787,11 +808,16 @@ const styles = StyleSheet.create({
     backgroundColor: UI.bg,
   },
   topRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  topRightNarrow: { gap: 6 },
   stats: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  statsNarrow: { gap: 7 },
+  statsPressed: { opacity: 0.7 },
   stat: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   statText: { fontSize: 18, fontWeight: '900' },
+  statTextNarrow: { fontSize: 16 },
   switch: { flexDirection: 'row', borderWidth: 2, borderColor: UI.line, borderRadius: 14, overflow: 'hidden' },
   switchItem: { paddingHorizontal: 9, paddingVertical: 6, minWidth: 34, alignItems: 'center' },
+  switchItemNarrow: { paddingHorizontal: 6, minWidth: 30 },
   switchOn: { backgroundColor: COLORS.sky },
   switchText: { fontWeight: '900', color: UI.muted, fontSize: 14 },
   scroll: { padding: 16, paddingBottom: 48 },

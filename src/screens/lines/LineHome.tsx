@@ -133,7 +133,7 @@ export function LineSwitch(props: {
  * MapButton sits in the home screen's top bar and opens the line map. Its icon is the brand's
  * interchange glyph, itself a tiny map of the lines in their own colours.
  */
-export function MapButton(props: { locale: Locale; onPress: () => void }) {
+export function MapButton(props: { locale: Locale; onPress: () => void; /** iconOnly drops the word on the narrowest phones, where the home top bar is full. */ iconOnly?: boolean }) {
   const label = LINE_COPY.mapButton[props.locale];
   return (
     <Pressable
@@ -144,7 +144,7 @@ export function MapButton(props: { locale: Locale; onPress: () => void }) {
       style={({ pressed }) => [styles.mapButton, pressed && styles.pressed]}
     >
       <BrandGlyph size={16} />
-      <Text style={styles.mapButtonText}>{label}</Text>
+      {!props.iconOnly && <Text style={styles.mapButtonText}>{label}</Text>}
     </Pressable>
   );
 }

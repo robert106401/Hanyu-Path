@@ -328,6 +328,15 @@ function Main() {
               onLine={(line) => apply({ type: 'lineChanged', line })}
               onStart={(lesson) => setRoute({ screen: 'lesson', lesson, attempt: Date.now() })}
               onExplore={() => setRoute({ screen: 'home', tab: Tab.Explore, section: ExploreSection.Express })}
+              onMe={
+                session.account.status === AccountStatus.Off
+                  ? undefined
+                  : () => {
+                      // Fetch the sign-in code when Me opens, so Google's popup is not blocked for being slow.
+                      accounts.prefetch();
+                      setRoute({ screen: 'home', tab: Tab.Me });
+                    }
+              }
               onJumpTest={(stage) =>
                 setRoute({ screen: 'test', spec: { kind: 'jump', target: stage, units: unitsToSkip(progress, stage) }, attempt: Date.now() })
               }
@@ -385,6 +394,7 @@ function Main() {
                 setRoute({ screen: 'home', tab: Tab.Learn });
               }}
               onGoals={(goals) => apply({ type: 'goalsChosen', goals, line: progress.line })}
+              onBack={() => setRoute({ screen: 'home', tab: Tab.Learn })}
             />
           )}
         </View>
@@ -393,12 +403,7 @@ function Main() {
           locale={progress.locale}
           mistakes={Object.keys(progress.mistakes).length}
           due={due}
-          showMe={session.account.status !== AccountStatus.Off}
-          onChange={(next) => {
-            // Fetch the sign-in code when Me opens, so Google's popup is not blocked for being slow.
-            if (next === Tab.Me) accounts.prefetch();
-            setRoute({ screen: 'home', tab: next });
-          }}
+          onChange={(next) => setRoute({ screen: 'home', tab: next })}
         />
       </View>
     );
