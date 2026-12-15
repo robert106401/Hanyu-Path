@@ -1606,84 +1606,84 @@ shouru-income.webp,收入,shōurù,income,4,hsk4-u21,core,svg,src/components/sce
 sheng-save.webp,省,shěng,"to save (money, time); province",4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:482,Backdrop Piggy MoneyCoin Bowl Sparkle
 sheng-left.webp,剩,shèng,to be left over; to remain,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:491,Backdrop Banknote Bubble
 huixin-write.webp,回信,huíxìn,to write back; reply letter,4,hsk4-u21,core,svg,src/components/scenes/hsk4-u21.tsx:500,Backdrop Envelope Arrow
-diao-drop.webp,掉,diào,to drop; to fall; to lose,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:129,Backdrop
-nong-do.webp,弄,nòng,to do; to make; to handle (弄丢 to lose),4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:138,Backdrop Place RinaArt Label Purse
-huran-suddenly.webp,忽然,hūrán,suddenly,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:149,Backdrop Place RinaArt Label
-yuanlai-so.webp,原来,yuánlái,so it turns out; original(ly),4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:159,Backdrop Purse Place LiArt Sparkle
-jingran-unexpectedly.webp,竟然,jìngrán,unexpectedly; actually (to one’s surprise),4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:171,Backdrop Purse Face Label
-chijing-surprised.webp,吃惊,chījīng,to be surprised; shocked,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:179,Backdrop Face
-jingcha-police.webp,警察,jǐngchá,police; police officer,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:186,Backdrop Place OfficerArt
-han-shout.webp,喊,hǎn,to shout; to call out,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:194,Backdrop Place RinaArt Label
-lengjing-calm.webp,冷静,lěngjìng,calm; to calm down,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:204,Backdrop Face
-qingkuang-situation.webp,情况,qíngkuàng,situation; what happened,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:211,Backdrop Place OfficerArt RinaArt
-zhihao-have.webp,只好,zhǐhǎo,have no choice but to,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:224,Backdrop Place OfficerArt
-yexu-perhaps.webp,也许,yěxǔ,perhaps; maybe,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:236,Backdrop Place LiArt Bus Label
-kongpa-am.webp,恐怕,kǒngpà,I am afraid (that); probably,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:249,Backdrop Face Purse Label
-huaiyi-suspect.webp,怀疑,huáiyí,to suspect; to doubt,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:258,Backdrop Place RinaArt Label
-wufa-unable.webp,无法,wúfǎ,unable to; no way to,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:271,Backdrop
-chadianr-almost.webp,差点儿,chàdiǎnr,almost; nearly,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:281,Backdrop Place RinaArt Bubble
-qiao-what.webp,巧,qiǎo,what a coincidence; skilful,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:322,Backdrop Place RinaArt LiArt Sparkle
-que-but.webp,却,què,but; yet (contrary to what you expect),4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:291,Backdrop Purse Banknote Label
-po-broken.webp,破,pò,broken; torn; to break,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:336,Backdrop Purse
-kexi-pity.webp,可惜,kěxī,it is a pity; too bad,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:301,Backdrop Face
-houhui-regret.webp,后悔,hòuhuǐ,to regret,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:309,Backdrop Place RinaArt Label
-jiaojing-traffic.webp,交警,jiāojǐng,traffic police,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:350,Backdrop Place OfficerArt
-chesu-speed.webp,车速,chēsù,speed of a vehicle,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:342,Backdrop Speedometer Label
-weixian-dangerous.webp,危险,wēixiǎn,dangerous; danger,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:362,Backdrop
-huo-fire.webp,火,huǒ,fire,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:370,Backdrop Flame
-zhaohuo-catch.webp,着火,zháohuǒ,to catch fire,4,hsk4-u22,core,svg,src/components/scenes/hsk4-u22.tsx:377,Backdrop Car Flame Place WangArt
-juban-hold.webp,举办,jǔbàn,to hold; to organise (an event),4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:96,Backdrop Place WangArt Poster Mic
-juxing-held.webp,举行,jǔxíng,to be held; to take place,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:107,Backdrop Stage Mic Sparkle
-huodong-activity.webp,活动,huódòng,activity; event,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:116,Backdrop
-baoming-sign.webp,报名,bàomíng,to sign up; to register,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:127,Backdrop Poster Label Place RinaArt
-qi-period.webp,期,qī,period; session; issue (of a magazine),4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:143,Backdrop Calendar Label
-ju-raise.webp,举,jǔ,to raise; to lift (举手 raise your hand),4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:151,Backdrop Place LiArt
-youxiu-excellent.webp,优秀,yōuxiù,excellent; outstanding,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:173,Backdrop Label
-duoshu-majority.webp,多数,duōshù,majority; most,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:181,Backdrop Voter
-shaoshu-minority.webp,少数,shǎoshù,minority; a few,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:189,Backdrop Voter
-wei-choose.webp,为,wéi,as; to be (选……为…… choose … as …),4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:161,Backdrop Place RinaArt Sparkle
-jiaru-join.webp,加入,jiārù,to join,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:197,Backdrop Voter Place LiArt
-renshu-number.webp,人数,rénshù,number of people,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:209,Backdrop Voter Bubble
-quanbu-all.webp,全部,quánbù,all; whole; entirely,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:218,Backdrop Label
-suoyou-all.webp,所有,suǒyǒu,all; every,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:230,Backdrop Voter
-fengfu-rich.webp,丰富,fēngfù,rich; varied; plentiful,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:239,Backdrop Mic Sparkle
-ru-enter.webp,入,rù,to enter; to go in,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:262,Backdrop
-jinru-enter.webp,进入,jìnrù,to enter; to get into,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:251,Backdrop Place RinaArt
-biaoxian-perform.webp,表现,biǎoxiàn,to perform; to do (well or badly); performance,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:270,Backdrop Stage Place RinaArt Mic
-buguan-no.webp,不管,bùguǎn,"no matter (what, how …)",4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:280,Backdrop Place LiArt
-deyi-pleased.webp,得意,déyì,pleased with oneself; proud,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:292,Backdrop Place LiArt Label
-huode-win.webp,获得,huòdé,to win; to obtain,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:302,Backdrop Place RinaArt Trophy
-qude-achieve.webp,取得,qǔdé,to achieve; to gain,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:311,Backdrop
-chenggong-success.webp,成功,chénggōng,success; successful,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:321,Backdrop Sparkle
-chengwei-become.webp,成为,chéngwéi,to become,4,hsk4-u23,core,svg,src/components/scenes/hsk4-u23.tsx:330,Backdrop Place RinaArt
-xiaoshuo-novel.webp,小说,xiǎoshuō,novel; fiction,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:109,Backdrop Place RinaArt OpenBook
-zuojia-writer.webp,作家,zuòjiā,writer; author (by profession),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:118,Backdrop Place WangArt Page Pen
-zuopin-work.webp,作品,zuòpǐn,work (of art or writing),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:129,Backdrop Book Sparkle
-zuozhe-author.webp,作者,zuòzhě,author (of a particular text),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:138,Backdrop Book Place LiArt
-duzhe-reader.webp,读者,dúzhě,reader,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:149,Backdrop Place RinaArt LiArt Book
-pian-measure-2.webp,篇,piān,(measure word for essays and articles),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:163,Backdrop Page Label
-zazhi-magazine.webp,杂志,zázhì,magazine,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:170,Backdrop
-wenzhang-article.webp,文章,wénzhāng,article; essay,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:180,Backdrop
-tu-picture.webp,图,tú,picture; drawing; chart,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:190,Backdrop OpenBook
-fu-measure.webp,幅,fú,(measure word for paintings),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:196,Backdrop Painting
-shou-measure.webp,首,shǒu,(measure word for songs and poems),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:203,Backdrop Place LiArt Label
-dai-bag.webp,袋,dài,bag; (measure word: a bag of),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:215,Backdrop
-youqu-interesting.webp,有趣,yǒuqù,interesting; amusing,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:224,Backdrop Place RinaArt OpenBook Sparkle
-wuliao-boring.webp,无聊,wúliáo,boring; bored,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:235,Backdrop Place LiArt Label
-xiaohua-joke.webp,笑话,xiàohua,joke,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:246,Backdrop Place LiArt Bubble RinaArt Label
-haoxiao-funny.webp,好笑,hǎoxiào,funny,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:259,Backdrop Laugh Label
-kai-wanxiao-joke.webp,开玩笑,kāi wánxiào,to joke; to kid,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:267,Backdrop Place LiArt RinaArt Bubble
-neirong-content.webp,内容,nèiróng,content,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:279,Backdrop Book
-wenzi-writing.webp,文字,wénzì,writing system; written words,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:289,Backdrop
-gai-correct.webp,改,gǎi,to correct; to change,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:301,Backdrop Page Pen
-shuofa-way.webp,说法,shuōfǎ,way of saying something; view,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:308,Backdrop Bubble
-jiaozuo-called.webp,叫作,jiàozuò,to be called; to be known as,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:317,Backdrop Book Label
-yinqi-cause.webp,引起,yǐnqǐ,to cause; to arouse (interest),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:326,Backdrop Label
-fanyi-translate.webp,翻译,fānyì,to translate; translator,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:340,Backdrop Label
-zhi-formal.webp,之,zhī,(formal) of (之一 one of),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:350,Backdrop Label
-zhe-suffix.webp,者,zhě,(suffix) person who … (报名者 applicant),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:360,Backdrop Place RinaArt Pointer
-jiushi-just.webp,就是,jiùshì,just (do it); exactly (……就是了 that’s all),4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:371,Backdrop Place WangArt Bubble
-deng-so.webp,等,děng,and so on; etc.,4,hsk4-u24,core,svg,src/components/scenes/hsk4-u24.tsx:380,Backdrop Book
+diao-drop.webp,掉,diào,to drop; to fall; to lose,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:129,Backdrop
+nong-do.webp,弄,nòng,to do; to make; to handle (弄丢 to lose),4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:138,Backdrop Place RinaArt Label Purse
+huran-suddenly.webp,忽然,hūrán,suddenly,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:149,Backdrop Place RinaArt Label
+yuanlai-so.webp,原来,yuánlái,so it turns out; original(ly),4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:159,Backdrop Purse Place LiArt Sparkle
+jingran-unexpectedly.webp,竟然,jìngrán,unexpectedly; actually (to one’s surprise),4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:171,Backdrop Purse Face Label
+chijing-surprised.webp,吃惊,chījīng,to be surprised; shocked,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:179,Backdrop Face
+jingcha-police.webp,警察,jǐngchá,police; police officer,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:186,Backdrop Place OfficerArt
+han-shout.webp,喊,hǎn,to shout; to call out,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:194,Backdrop Place RinaArt Label
+lengjing-calm.webp,冷静,lěngjìng,calm; to calm down,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:204,Backdrop Face
+qingkuang-situation.webp,情况,qíngkuàng,situation; what happened,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:211,Backdrop Place OfficerArt RinaArt
+zhihao-have.webp,只好,zhǐhǎo,have no choice but to,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:224,Backdrop Place OfficerArt
+yexu-perhaps.webp,也许,yěxǔ,perhaps; maybe,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:236,Backdrop Place LiArt Bus Label
+kongpa-am.webp,恐怕,kǒngpà,I am afraid (that); probably,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:249,Backdrop Face Purse Label
+huaiyi-suspect.webp,怀疑,huáiyí,to suspect; to doubt,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:258,Backdrop Place RinaArt Label
+wufa-unable.webp,无法,wúfǎ,unable to; no way to,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:271,Backdrop
+chadianr-almost.webp,差点儿,chàdiǎnr,almost; nearly,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:281,Backdrop Place RinaArt Bubble
+qiao-what.webp,巧,qiǎo,what a coincidence; skilful,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:322,Backdrop Place RinaArt LiArt Sparkle
+que-but.webp,却,què,but; yet (contrary to what you expect),4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:291,Backdrop Purse Banknote Label
+po-broken.webp,破,pò,broken; torn; to break,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:336,Backdrop Purse
+kexi-pity.webp,可惜,kěxī,it is a pity; too bad,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:301,Backdrop Face
+houhui-regret.webp,后悔,hòuhuǐ,to regret,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:309,Backdrop Place RinaArt Label
+jiaojing-traffic.webp,交警,jiāojǐng,traffic police,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:350,Backdrop Place OfficerArt
+chesu-speed.webp,车速,chēsù,speed of a vehicle,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:342,Backdrop Speedometer Label
+weixian-dangerous.webp,危险,wēixiǎn,dangerous; danger,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:362,Backdrop
+huo-fire.webp,火,huǒ,fire,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:370,Backdrop Flame
+zhaohuo-catch.webp,着火,zháohuǒ,to catch fire,4,hsk4-u22,core,image,src/components/scenes/hsk4-u22.tsx:377,Backdrop Car Flame Place WangArt
+juban-hold.webp,举办,jǔbàn,to hold; to organise (an event),4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:96,Backdrop Place WangArt Poster Mic
+juxing-held.webp,举行,jǔxíng,to be held; to take place,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:107,Backdrop Stage Mic Sparkle
+huodong-activity.webp,活动,huódòng,activity; event,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:116,Backdrop
+baoming-sign.webp,报名,bàomíng,to sign up; to register,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:127,Backdrop Poster Label Place RinaArt
+qi-period.webp,期,qī,period; session; issue (of a magazine),4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:143,Backdrop Calendar Label
+ju-raise.webp,举,jǔ,to raise; to lift (举手 raise your hand),4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:151,Backdrop Place LiArt
+youxiu-excellent.webp,优秀,yōuxiù,excellent; outstanding,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:173,Backdrop Label
+duoshu-majority.webp,多数,duōshù,majority; most,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:181,Backdrop Voter
+shaoshu-minority.webp,少数,shǎoshù,minority; a few,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:189,Backdrop Voter
+wei-choose.webp,为,wéi,as; to be (选……为…… choose … as …),4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:161,Backdrop Place RinaArt Sparkle
+jiaru-join.webp,加入,jiārù,to join,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:197,Backdrop Voter Place LiArt
+renshu-number.webp,人数,rénshù,number of people,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:209,Backdrop Voter Bubble
+quanbu-all.webp,全部,quánbù,all; whole; entirely,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:218,Backdrop Label
+suoyou-all.webp,所有,suǒyǒu,all; every,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:230,Backdrop Voter
+fengfu-rich.webp,丰富,fēngfù,rich; varied; plentiful,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:239,Backdrop Mic Sparkle
+ru-enter.webp,入,rù,to enter; to go in,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:262,Backdrop
+jinru-enter.webp,进入,jìnrù,to enter; to get into,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:251,Backdrop Place RinaArt
+biaoxian-perform.webp,表现,biǎoxiàn,to perform; to do (well or badly); performance,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:270,Backdrop Stage Place RinaArt Mic
+buguan-no.webp,不管,bùguǎn,"no matter (what, how …)",4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:280,Backdrop Place LiArt
+deyi-pleased.webp,得意,déyì,pleased with oneself; proud,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:292,Backdrop Place LiArt Label
+huode-win.webp,获得,huòdé,to win; to obtain,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:302,Backdrop Place RinaArt Trophy
+qude-achieve.webp,取得,qǔdé,to achieve; to gain,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:311,Backdrop
+chenggong-success.webp,成功,chénggōng,success; successful,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:321,Backdrop Sparkle
+chengwei-become.webp,成为,chéngwéi,to become,4,hsk4-u23,core,image,src/components/scenes/hsk4-u23.tsx:330,Backdrop Place RinaArt
+xiaoshuo-novel.webp,小说,xiǎoshuō,novel; fiction,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:109,Backdrop Place RinaArt OpenBook
+zuojia-writer.webp,作家,zuòjiā,writer; author (by profession),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:118,Backdrop Place WangArt Page Pen
+zuopin-work.webp,作品,zuòpǐn,work (of art or writing),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:129,Backdrop Book Sparkle
+zuozhe-author.webp,作者,zuòzhě,author (of a particular text),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:138,Backdrop Book Place LiArt
+duzhe-reader.webp,读者,dúzhě,reader,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:149,Backdrop Place RinaArt LiArt Book
+pian-measure-2.webp,篇,piān,(measure word for essays and articles),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:163,Backdrop Page Label
+zazhi-magazine.webp,杂志,zázhì,magazine,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:170,Backdrop
+wenzhang-article.webp,文章,wénzhāng,article; essay,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:180,Backdrop
+tu-picture.webp,图,tú,picture; drawing; chart,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:190,Backdrop OpenBook
+fu-measure.webp,幅,fú,(measure word for paintings),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:196,Backdrop Painting
+shou-measure.webp,首,shǒu,(measure word for songs and poems),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:203,Backdrop Place LiArt Label
+dai-bag.webp,袋,dài,bag; (measure word: a bag of),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:215,Backdrop
+youqu-interesting.webp,有趣,yǒuqù,interesting; amusing,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:224,Backdrop Place RinaArt OpenBook Sparkle
+wuliao-boring.webp,无聊,wúliáo,boring; bored,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:235,Backdrop Place LiArt Label
+xiaohua-joke.webp,笑话,xiàohua,joke,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:246,Backdrop Place LiArt Bubble RinaArt Label
+haoxiao-funny.webp,好笑,hǎoxiào,funny,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:259,Backdrop Laugh Label
+kai-wanxiao-joke.webp,开玩笑,kāi wánxiào,to joke; to kid,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:267,Backdrop Place LiArt RinaArt Bubble
+neirong-content.webp,内容,nèiróng,content,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:279,Backdrop Book
+wenzi-writing.webp,文字,wénzì,writing system; written words,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:289,Backdrop
+gai-correct.webp,改,gǎi,to correct; to change,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:301,Backdrop Page Pen
+shuofa-way.webp,说法,shuōfǎ,way of saying something; view,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:308,Backdrop Bubble
+jiaozuo-called.webp,叫作,jiàozuò,to be called; to be known as,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:317,Backdrop Book Label
+yinqi-cause.webp,引起,yǐnqǐ,to cause; to arouse (interest),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:326,Backdrop Label
+fanyi-translate.webp,翻译,fānyì,to translate; translator,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:340,Backdrop Label
+zhi-formal.webp,之,zhī,(formal) of (之一 one of),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:350,Backdrop Label
+zhe-suffix.webp,者,zhě,(suffix) person who … (报名者 applicant),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:360,Backdrop Place RinaArt Pointer
+jiushi-just.webp,就是,jiùshì,just (do it); exactly (……就是了 that’s all),4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:371,Backdrop Place WangArt Bubble
+deng-so.webp,等,děng,and so on; etc.,4,hsk4-u24,core,image,src/components/scenes/hsk4-u24.tsx:380,Backdrop Book
 kexue-science.webp,科学,kēxué,science,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:172,Backdrop Flask Sparkle
 yanjiu-research.webp,研究,yánjiū,to research; to study,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:186,Backdrop
 jishu-technique.webp,技术,jìshù,technique; technology,4,hsk4-u25,core,svg,src/components/scenes/hsk4-u25.tsx:197,Backdrop Gear
