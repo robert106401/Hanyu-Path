@@ -359,57 +359,57 @@ wang-towards.webp,往,wǎng,towards,2,hsk2-u3,core,svg,src/components/scenes/hsk
 cong-from.webp,从,cóng,from,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:263,Backdrop MapBackdrop MapPin
 jichang-airport.webp,机场,jīchǎng,airport,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:273,Backdrop Plane
 lu-shang-way.webp,路上,lù shang,on the way; on the road,2,hsk2-u3,core,svg,src/components/scenes/hsk2-u3.tsx:285,Backdrop Road Taxi Bus Place RinaArt
-chuang-bed.webp,床,chuáng,bed,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:184,Room Bed
-men-door.webp,门,mén,door,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:190,Room Door
-dakai-open.webp,打开,dǎkāi,to open,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:196,Room Door Place RinaArt Hand Sparkle
-zhe-ongoing.webp,着,zhe,(ongoing state or action),2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:207,Room Door Sparkle
-mian-side.webp,面,miàn,side (after a position word),2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:217,Box
-qianmian-front.webp,前面,qiánmiàn,in front,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:235,PositionScene
-houmian-behind.webp,后面,hòumiàn,behind,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:236,PositionScene
-limian-inside.webp,里面,lǐmiàn,inside,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:237,PositionScene
-waimian-outside.webp,外面,wàimiàn,outside,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:238,PositionScene
-shangmian-top.webp,上面,shàngmiàn,on top; above,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:239,PositionScene
-xiamian-under.webp,下面,xiàmiàn,under; below,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:240,PositionScene
-pangbian-beside.webp,旁边,pángbiān,beside; next to,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:241,Room Bed Chair Spot
-menkou-doorway.webp,门口,ménkǒu,doorway; entrance,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:249,Room Door Place LiArt Spot
-zuo-left.webp,左,zuǒ,left,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:259,SideArrow
-you-right.webp,右,yòu,right,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:265,SideArrow
-zuobian-left.webp,左边,zuǒbiān,left side,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:271,Room Table Cat Spot
-youbian-right.webp,右边,yòubiān,right side,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:279,Room Table Cat Spot
-na-take.webp,拿,ná,to take; to hold,2,hsk2-u4,core,svg,src/components/scenes/hsk2-u4.tsx:287,Room Kid Book Hand
-aihao-hobby.webp,爱好,àihào,hobby,2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:124,Basketball Football
-yundong-sport.webp,运动,yùndòng,sport; to exercise,2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:135,SportsFigure Speed Basketball Football
-da-play.webp,打,dǎ,to play (ball games with the hands),2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:145,Basketball Hand
-qiu-ball.webp,球,qiú,ball,2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:153,
-lanqiu-basketball.webp,篮球,lánqiú,basketball,2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:164,Basketball
-zuqiu-football.webp,足球,zúqiú,football; soccer,2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:175,Football
-ti-kick.webp,踢,tī,to kick; to play (football),2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:183,SportsFigure Football Speed
-pao-run.webp,跑,pǎo,to run,2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:193,SportsFigure Speed
-paobu-go.webp,跑步,pǎobù,to go running; to jog,2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:201,SportsFigure
-jingchang-often.webp,经常,jīngcháng,often,2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:211,WeekTicks Football
-youshi-sometimes.webp,有时,yǒushí,sometimes,2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:217,WeekTicks SportsFigure
-youyong-go.webp,游泳,yóuyǒng,to go swimming,2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:233,
-tiaowu-dance.webp,跳舞,tiàowǔ,to dance,2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:247,Place FamilyArt SportsFigure Sparkle
-kuai-fast.webp,快,kuài,fast,2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:276,Speed
-man-slow.webp,慢,màn,slow,2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:286,
-de-links.webp,得,de,(links a verb to how well it is done),2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:260,SportsFigure Speed Bubble
-you-swim.webp,游,yóu,to swim,2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:223,Water
-bi-than.webp,比,bǐ,than (compared with),2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:298,SportsFigure
-de-turns.webp,地,de,"(turns an adjective into ""-ly"")",2,hsk2-u5,core,svg,src/components/scenes/hsk2-u5.tsx:310,Place LiArt RinaArt Football Bubble Sparkle
-shangchang-shopping.webp,商场,shāngchǎng,shopping mall,2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:71,Handbag
-yanse-colour.webp,颜色,yánsè,colour,2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:87,
-hongse-red.webp,红色,hóngsè,red,2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:104,ColourScene
-baise-white.webp,白色,báisè,white,2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:105,ColourScene
-heise-black.webp,黑色,hēisè,black,2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:106,ColourScene
-lvse-green.webp,绿色,lǜsè,green,2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:107,ColourScene
-kuzi-trousers.webp,裤子,kùzi,trousers,2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:108,Trousers
-tiao-measure.webp,条,tiáo,(measure word for long things),2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:114,Trousers Bubble
-zui-most.webp,最,zuì,most; -est,2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:122,Sparkle
-bucuo-pretty.webp,不错,búcuò,pretty good; not bad,2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:132,Trousers Sparkle
-haishi-questions.webp,还是,háishi,or (in questions); had better,2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:146,Trousers
-bao-bag.webp,包,bāo,bag; a bag of,2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:157,Handbag
-wan-ten.webp,万,wàn,ten thousand,2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:163,
-song-give.webp,送,sòng,to give (as a present),2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:176,Hand
+chuang-bed.webp,床,chuáng,bed,2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:184,Room Bed
+men-door.webp,门,mén,door,2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:190,Room Door
+dakai-open.webp,打开,dǎkāi,to open,2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:196,Room Door Place RinaArt Hand Sparkle
+zhe-ongoing.webp,着,zhe,(ongoing state or action),2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:207,Room Door Sparkle
+mian-side.webp,面,miàn,side (after a position word),2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:217,Box
+qianmian-front.webp,前面,qiánmiàn,in front,2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:235,PositionScene
+houmian-behind.webp,后面,hòumiàn,behind,2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:236,PositionScene
+limian-inside.webp,里面,lǐmiàn,inside,2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:237,PositionScene
+waimian-outside.webp,外面,wàimiàn,outside,2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:238,PositionScene
+shangmian-top.webp,上面,shàngmiàn,on top; above,2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:239,PositionScene
+xiamian-under.webp,下面,xiàmiàn,under; below,2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:240,PositionScene
+pangbian-beside.webp,旁边,pángbiān,beside; next to,2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:241,Room Bed Chair Spot
+menkou-doorway.webp,门口,ménkǒu,doorway; entrance,2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:249,Room Door Place LiArt Spot
+zuo-left.webp,左,zuǒ,left,2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:259,SideArrow
+you-right.webp,右,yòu,right,2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:265,SideArrow
+zuobian-left.webp,左边,zuǒbiān,left side,2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:271,Room Table Cat Spot
+youbian-right.webp,右边,yòubiān,right side,2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:279,Room Table Cat Spot
+na-take.webp,拿,ná,to take; to hold,2,hsk2-u4,core,image,src/components/scenes/hsk2-u4.tsx:287,Room Kid Book Hand
+aihao-hobby.webp,爱好,àihào,hobby,2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:124,Basketball Football
+yundong-sport.webp,运动,yùndòng,sport; to exercise,2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:135,SportsFigure Speed Basketball Football
+da-play.webp,打,dǎ,to play (ball games with the hands),2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:145,Basketball Hand
+qiu-ball.webp,球,qiú,ball,2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:153,
+lanqiu-basketball.webp,篮球,lánqiú,basketball,2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:164,Basketball
+zuqiu-football.webp,足球,zúqiú,football; soccer,2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:175,Football
+ti-kick.webp,踢,tī,to kick; to play (football),2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:183,SportsFigure Football Speed
+pao-run.webp,跑,pǎo,to run,2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:193,SportsFigure Speed
+paobu-go.webp,跑步,pǎobù,to go running; to jog,2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:201,SportsFigure
+jingchang-often.webp,经常,jīngcháng,often,2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:211,WeekTicks Football
+youshi-sometimes.webp,有时,yǒushí,sometimes,2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:217,WeekTicks SportsFigure
+youyong-go.webp,游泳,yóuyǒng,to go swimming,2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:233,
+tiaowu-dance.webp,跳舞,tiàowǔ,to dance,2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:247,Place FamilyArt SportsFigure Sparkle
+kuai-fast.webp,快,kuài,fast,2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:276,Speed
+man-slow.webp,慢,màn,slow,2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:286,
+de-links.webp,得,de,(links a verb to how well it is done),2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:260,SportsFigure Speed Bubble
+you-swim.webp,游,yóu,to swim,2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:223,Water
+bi-than.webp,比,bǐ,than (compared with),2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:298,SportsFigure
+de-turns.webp,地,de,"(turns an adjective into ""-ly"")",2,hsk2-u5,core,image,src/components/scenes/hsk2-u5.tsx:310,Place LiArt RinaArt Football Bubble Sparkle
+shangchang-shopping.webp,商场,shāngchǎng,shopping mall,2,hsk2-u6,core,image,src/components/scenes/hsk2-u6.tsx:71,Handbag
+yanse-colour.webp,颜色,yánsè,colour,2,hsk2-u6,core,image,src/components/scenes/hsk2-u6.tsx:87,
+hongse-red.webp,红色,hóngsè,red,2,hsk2-u6,core,image,src/components/scenes/hsk2-u6.tsx:104,ColourScene
+baise-white.webp,白色,báisè,white,2,hsk2-u6,core,image,src/components/scenes/hsk2-u6.tsx:105,ColourScene
+heise-black.webp,黑色,hēisè,black,2,hsk2-u6,core,image,src/components/scenes/hsk2-u6.tsx:106,ColourScene
+lvse-green.webp,绿色,lǜsè,green,2,hsk2-u6,core,image,src/components/scenes/hsk2-u6.tsx:107,ColourScene
+kuzi-trousers.webp,裤子,kùzi,trousers,2,hsk2-u6,core,image,src/components/scenes/hsk2-u6.tsx:108,Trousers
+tiao-measure.webp,条,tiáo,(measure word for long things),2,hsk2-u6,core,image,src/components/scenes/hsk2-u6.tsx:114,Trousers Bubble
+zui-most.webp,最,zuì,most; -est,2,hsk2-u6,core,image,src/components/scenes/hsk2-u6.tsx:122,Sparkle
+bucuo-pretty.webp,不错,búcuò,pretty good; not bad,2,hsk2-u6,core,image,src/components/scenes/hsk2-u6.tsx:132,Trousers Sparkle
+haishi-questions.webp,还是,háishi,or (in questions); had better,2,hsk2-u6,core,image,src/components/scenes/hsk2-u6.tsx:146,Trousers
+bao-bag.webp,包,bāo,bag; a bag of,2,hsk2-u6,core,image,src/components/scenes/hsk2-u6.tsx:157,Handbag
+wan-ten.webp,万,wàn,ten thousand,2,hsk2-u6,core,image,src/components/scenes/hsk2-u6.tsx:163,
+song-give.webp,送,sòng,to give (as a present),2,hsk2-u6,core,image,src/components/scenes/hsk2-u6.tsx:176,Hand
 fanguan-restaurant.webp,饭馆,fànguǎn,restaurant,2,hsk2-u7,core,svg,src/components/scenes/hsk2-u7.tsx:74,Bowl
 yiqi-together.webp,一起,yìqǐ,together,2,hsk2-u7,core,svg,src/components/scenes/hsk2-u7.tsx:93,Place RinaArt LiArt Bowl
 yu-fish.webp,鱼,yú,fish,2,hsk2-u7,core,svg,src/components/scenes/hsk2-u7.tsx:112,Plate Fish
