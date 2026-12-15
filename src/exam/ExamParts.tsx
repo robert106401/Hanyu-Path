@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { WordPicture } from '../components/pictures';
+import { PictureStyle } from '../appearance/pictureStyle';
 import { Text } from '../components/Text';
 import { getWord, type WordId } from '../content/words';
 import type { Locale } from '../content/types';
@@ -95,6 +96,16 @@ export function RubyLine(props: { line: Line; size?: number; star?: boolean; inv
 }
 
 /**
+ * ExamPicture shows a picture option the way the paper does, as a picture with no writing on it:
+ * the painted illustration when the word has one, whatever set the learner picked for lessons, because
+ * some drawings carry a sign or a blackboard with hanzi (车站, 老师) that would hand over a reading answer.
+ * `npm run check:exams` holds the drawings that still stand in to the same rule.
+ */
+const ExamPicture = (props: { word: WordId; width: number }) => (
+  <WordPicture word={props.word} width={props.width} style={PictureStyle.Illustrations} />
+);
+
+/**
  * PartView shows a part of a paper: its heading, any shared board and its questions. With a
  * focus it shows just that question, so a page fits one screen and the board stays beside it.
  */
@@ -147,7 +158,7 @@ function BoardOptions(props: { part: Part; board: number; ruby: boolean }) {
         {(options as readonly WordId[]).map((word, i) => (
           <View key={i} style={styles.pictureCell}>
             <Text style={styles.letter}>{LETTERS[i]}</Text>
-            <WordPicture word={word} width={92} />
+            <ExamPicture word={word} width={92} />
           </View>
         ))}
       </View>
@@ -257,7 +268,8 @@ function Prompt(props: PartProps & { q: Question }) {
   // One question per page: a passage's later questions reprint it, so the text is always beside its question.
   const showsText = opensPassage || props.focus !== undefined;
   if (heard) {
-    const reveal = mode === PartMode.Review || q.no === 0;
+    // The paper prints no script, not even for the 示例: the example is heard, and only its answer is marked.
+    const reveal = mode === PartMode.Review;
     return (
       <View style={styles.readBlock}>
         {opensPassage &&
@@ -299,7 +311,7 @@ function Prompt(props: PartProps & { q: Question }) {
       const it = itemOf(part, q);
       return (
         <View style={styles.sentenceTask}>
-          <WordPicture word={it.picture} width={140} />
+          <ExamPicture word={it.picture} width={140} />
           <Text style={styles.givenWord}>{getWord(it.word).hanzi}</Text>
         </View>
       );
@@ -367,7 +379,7 @@ function Prompt(props: PartProps & { q: Question }) {
               {essay.pictures.map((word, i) => (
                 <View key={i} style={styles.storyCell}>
                   <Text style={styles.letterSmall}>{i + 1}</Text>
-                  <WordPicture word={word} width={72} />
+                  <ExamPicture word={word} width={72} />
                 </View>
               ))}
             </View>
@@ -567,7 +579,7 @@ function Answer(props: {
       <View style={styles.picks}>
         {it.options.map((word, i) => (
           <Choice key={i} tone={toneOf(i)} locked={props.locked} onPress={() => props.onAnswer(i)} fill>
-            <WordPicture word={word} width={88} />
+            <ExamPicture word={word} width={88} />
             <Text style={[styles.letter, isInverse(toneOf(i)) && { color: '#fff' }]}>{LETTERS[i]}</Text>
           </Choice>
         ))}

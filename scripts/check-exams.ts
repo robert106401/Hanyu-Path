@@ -12,11 +12,22 @@ const fail = (where: string, message: string) => {
   console.log(`✗ ${where}: ${message}`);
 };
 
-const pictured = new Set(
-  readdirSync('src/components/scenes').flatMap((f) =>
-    [...readFileSync(`src/components/scenes/${f}`, 'utf8').matchAll(/^ {2}'?([^\s:'/]+)'?: \(\) =>/gm)].map((m) => m[1]),
-  ),
+/** sceneSources maps each drawn word to the source of its drawing in src/components/scenes/. */
+const sceneSources = new Map(
+  readdirSync('src/components/scenes').flatMap((f) => {
+    const src = readFileSync(`src/components/scenes/${f}`, 'utf8');
+    const heads = [...src.matchAll(/^ {2}'?([^\s:'/]+)'?: \(\) =>/gm)];
+    return heads.map((m, i): [string, string] => [m[1], src.slice(m.index, heads[i + 1]?.index ?? src.length)]);
+  }),
 );
+
+/** illustrated lists the words with a painted illustration (src/art/wordImages.ts), which the exam shows first. */
+const illustrated = new Set(
+  [...readFileSync('src/art/wordImages.ts', 'utf8').matchAll(/^ {2}'?([^\s:']+)'?: require\(/gm)].map((m) => m[1]),
+);
+
+/** HANZI_IN_DRAWING finds hanzi written into a drawing, as a text child or a label/title/text prop. */
+const HANZI_IN_DRAWING = /(?:(?:label|title|text)="[^"]*[\u3400-\u9fff][^"]*")|(?:>[^<>{}]*[\u3400-\u9fff][^<>{}]*<)/;
 
 /** Proper nouns an HSK 1 paper may use: the story names taught in HSK 1 units. 王 and 北京 are taught in HSK 2. */
 const HSK1_PROPER = new Set(['丽娜', '李明', '印度尼西亚', '雅加达']);
@@ -164,9 +175,14 @@ function essayIndex(paper: ExamPaper, part: Part): number {
   return parts.slice(0, parts.indexOf(part)).reduce((n, p) => n + (p.kind === PartKind.WriteEssay ? p.items.length : 0), 0);
 }
 
-/** checkPicture requires a drawing for every picture option. */
+/**
+ * checkPicture requires a drawing for every picture option, and no hanzi in the picture the exam
+ * shows: a sign reading 车站 would let a reading item be matched by its characters, which the paper never allows.
+ */
 function checkPicture(where: string, word: WordId) {
-  if (!pictured.has(word)) fail(where, `${word} has no picture in src/components/scenes/`);
+  const drawing = sceneSources.get(word);
+  if (!drawing) return fail(where, `${word} has no picture in src/components/scenes/`);
+  if (!illustrated.has(word) && HANZI_IN_DRAWING.test(drawing)) fail(where, `${word}'s drawing has hanzi on it; add an illustration or take the writing off`);
 }
 
 /** checkTalk level-checks every spoken turn and the question. */
