@@ -410,49 +410,49 @@ haishi-questions.webp,还是,háishi,or (in questions); had better,2,hsk2-u6,cor
 bao-bag.webp,包,bāo,bag; a bag of,2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:157,Handbag
 wan-ten.webp,万,wàn,ten thousand,2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:163,
 song-give.webp,送,sòng,to give (as a present),2,hsk2-u6,core,svg,src/components/scenes/hsk2-u6.tsx:176,Hand
-fanguan-restaurant.webp,饭馆,fànguǎn,restaurant,2,hsk2-u7,core,svg,src/components/scenes/hsk2-u7.tsx:74,Bowl
-yiqi-together.webp,一起,yìqǐ,together,2,hsk2-u7,core,svg,src/components/scenes/hsk2-u7.tsx:93,Place RinaArt LiArt Bowl
-yu-fish.webp,鱼,yú,fish,2,hsk2-u7,core,svg,src/components/scenes/hsk2-u7.tsx:112,Plate Fish
-rou-meat.webp,肉,ròu,meat,2,hsk2-u7,core,svg,src/components/scenes/hsk2-u7.tsx:119,Plate Steak
-a-exclamation.webp,啊,a,(exclamation particle),2,hsk2-u7,core,svg,src/components/scenes/hsk2-u7.tsx:126,Place RinaArt Bubble Plate Fish Sparkle
-kafei-coffee.webp,咖啡,kāfēi,coffee,2,hsk2-u7,core,svg,src/components/scenes/hsk2-u7.tsx:139,Mug
-naicha-milk.webp,奶茶,nǎichá,milk tea,2,hsk2-u7,core,svg,src/components/scenes/hsk2-u7.tsx:148,
-hongcha-black.webp,红茶,hóngchá,black tea,2,hsk2-u7,core,svg,src/components/scenes/hsk2-u7.tsx:159,Mug TeaLeaf
-lvcha-green.webp,绿茶,lǜchá,green tea,2,hsk2-u7,core,svg,src/components/scenes/hsk2-u7.tsx:166,Mug TeaLeaf
-wan-finish.webp,完,wán,to finish; (be) done,2,hsk2-u7,core,svg,src/components/scenes/hsk2-u7.tsx:173,Plate Bowl
-mei-every.webp,每,měi,every; each,2,hsk2-u7,core,svg,src/components/scenes/hsk2-u7.tsx:184,Mug
-xi-wash.webp,洗,xǐ,to wash,2,hsk2-u7,core,svg,src/components/scenes/hsk2-u7.tsx:197,Mug
-xishoujian-restroom.webp,洗手间,xǐshǒujiān,restroom; toilet,2,hsk2-u7,core,svg,src/components/scenes/hsk2-u7.tsx:214,
-qing-sunny.webp,晴,qíng,sunny; clear,2,hsk2-u8,core,svg,src/components/scenes/hsk2-u8.tsx:128,Sun
-yin-cloudy.webp,阴,yīn,cloudy; overcast,2,hsk2-u8,core,svg,src/components/scenes/hsk2-u8.tsx:135,Cloud
-keneng-maybe.webp,可能,kěnéng,maybe; probably,2,hsk2-u8,core,svg,src/components/scenes/hsk2-u8.tsx:143,Sun Cloud Drops
-kuaiyao-about.webp,快要,kuàiyào,about to; soon,2,hsk2-u8,core,svg,src/components/scenes/hsk2-u8.tsx:155,Cloud Clock
-yijing-already.webp,已经,yǐjīng,already,2,hsk2-u8,core,svg,src/components/scenes/hsk2-u8.tsx:163,Cloud Drops
-shenti-body.webp,身体,shēntǐ,body; health,2,hsk2-u8,core,svg,src/components/scenes/hsk2-u8.tsx:173,Sparkle
-shufu-comfortable.webp,舒服,shūfu,comfortable; well,2,hsk2-u8,core,svg,src/components/scenes/hsk2-u8.tsx:185,Place RinaArt Sparkle
-shou-hand.webp,手,shǒu,hand,2,hsk2-u8,core,svg,src/components/scenes/hsk2-u8.tsx:199,Hand
-teng-hurt.webp,疼,téng,to hurt; sore,2,hsk2-u8,core,svg,src/components/scenes/hsk2-u8.tsx:207,Hand
-lei-tired.webp,累,lèi,tired,2,hsk2-u8,core,svg,src/components/scenes/hsk2-u8.tsx:232,Place FamilyArt
-yao-medicine.webp,药,yào,medicine,2,hsk2-u8,core,svg,src/components/scenes/hsk2-u8.tsx:251,PillBottle Pill
-yaodian-pharmacy.webp,药店,yàodiàn,pharmacy,2,hsk2-u8,core,svg,src/components/scenes/hsk2-u8.tsx:260,PillBottle
-yinwei-because.webp,因为,yīnwèi,because,2,hsk2-u8,core,svg,src/components/scenes/hsk2-u8.tsx:273,ReasonResult
-suoyi-so.webp,所以,suǒyǐ,so; therefore,2,hsk2-u8,core,svg,src/components/scenes/hsk2-u8.tsx:274,ReasonResult
-yihuir-little.webp,一会儿,yíhuìr,a little while,2,hsk2-u8,core,svg,src/components/scenes/hsk2-u8.tsx:275,Clock
-huai-bad.webp,坏,huài,bad; broken; gone off,2,hsk2-u8,core,svg,src/components/scenes/hsk2-u8.tsx:282,Apple
-zhangfu-husband.webp,丈夫,zhàngfu,husband,2,hsk2-u9,core,svg,src/components/scenes/hsk2-u9.tsx:84,Couple
-qizi-wife.webp,妻子,qīzi,wife,2,hsk2-u9,core,svg,src/components/scenes/hsk2-u9.tsx:85,Couple
-gen.webp,跟,gēn,with; and,2,hsk2-u9,core,svg,src/components/scenes/hsk2-u9.tsx:86,Place RinaArt LiArt
-shiqing-matter.webp,事情,shìqing,matter; thing,2,hsk2-u9,core,svg,src/components/scenes/hsk2-u9.tsx:106,
-niao-bird.webp,鸟,niǎo,bird,2,hsk2-u9,core,svg,src/components/scenes/hsk2-u9.tsx:162,Bird
-hua-draw.webp,画,huà,to draw; picture,2,hsk2-u9,core,svg,src/components/scenes/hsk2-u9.tsx:151,Easel Place RinaArt
-xiao-shihou-childhood.webp,小时候,xiǎo shíhou,in childhood,2,hsk2-u9,core,svg,src/components/scenes/hsk2-u9.tsx:120,Place RinaArt
-congxiao-since.webp,从小,cóngxiǎo,since childhood,2,hsk2-u9,core,svg,src/components/scenes/hsk2-u9.tsx:131,Place RinaArt
-ziji-oneself.webp,自己,zìjǐ,oneself,2,hsk2-u9,core,svg,src/components/scenes/hsk2-u9.tsx:169,Place RinaArt
-wei-shenme-why.webp,为什么,wèi shénme,why,2,hsk2-u9,core,svg,src/components/scenes/hsk2-u9.tsx:180,Place FamilyArt Sparkle
-rang-let.webp,让,ràng,to let; to ask (sb to do),2,hsk2-u9,core,svg,src/components/scenes/hsk2-u9.tsx:192,Place FamilyArt
-deng-wait.webp,等,děng,to wait,2,hsk2-u9,core,svg,src/components/scenes/hsk2-u9.tsx:207,Place LiArt Clock
-bang-help.webp,帮,bāng,to help,2,hsk2-u9,core,svg,src/components/scenes/hsk2-u9.tsx:219,Place FamilyArt Box Heart
-bang-mang-help.webp,帮忙,bāng máng,to help out; to do a favour,2,hsk2-u9,core,svg,src/components/scenes/hsk2-u9.tsx:232,Place RinaArt LiArt Box Sparkle
+fanguan-restaurant.webp,饭馆,fànguǎn,restaurant,2,hsk2-u7,core,image,src/components/scenes/hsk2-u7.tsx:74,Bowl
+yiqi-together.webp,一起,yìqǐ,together,2,hsk2-u7,core,image,src/components/scenes/hsk2-u7.tsx:93,Place RinaArt LiArt Bowl
+yu-fish.webp,鱼,yú,fish,2,hsk2-u7,core,image,src/components/scenes/hsk2-u7.tsx:112,Plate Fish
+rou-meat.webp,肉,ròu,meat,2,hsk2-u7,core,image,src/components/scenes/hsk2-u7.tsx:119,Plate Steak
+a-exclamation.webp,啊,a,(exclamation particle),2,hsk2-u7,core,image,src/components/scenes/hsk2-u7.tsx:126,Place RinaArt Bubble Plate Fish Sparkle
+kafei-coffee.webp,咖啡,kāfēi,coffee,2,hsk2-u7,core,image,src/components/scenes/hsk2-u7.tsx:139,Mug
+naicha-milk.webp,奶茶,nǎichá,milk tea,2,hsk2-u7,core,image,src/components/scenes/hsk2-u7.tsx:148,
+hongcha-black.webp,红茶,hóngchá,black tea,2,hsk2-u7,core,image,src/components/scenes/hsk2-u7.tsx:159,Mug TeaLeaf
+lvcha-green.webp,绿茶,lǜchá,green tea,2,hsk2-u7,core,image,src/components/scenes/hsk2-u7.tsx:166,Mug TeaLeaf
+wan-finish.webp,完,wán,to finish; (be) done,2,hsk2-u7,core,image,src/components/scenes/hsk2-u7.tsx:173,Plate Bowl
+mei-every.webp,每,měi,every; each,2,hsk2-u7,core,image,src/components/scenes/hsk2-u7.tsx:184,Mug
+xi-wash.webp,洗,xǐ,to wash,2,hsk2-u7,core,image,src/components/scenes/hsk2-u7.tsx:197,Mug
+xishoujian-restroom.webp,洗手间,xǐshǒujiān,restroom; toilet,2,hsk2-u7,core,image,src/components/scenes/hsk2-u7.tsx:214,
+qing-sunny.webp,晴,qíng,sunny; clear,2,hsk2-u8,core,image,src/components/scenes/hsk2-u8.tsx:128,Sun
+yin-cloudy.webp,阴,yīn,cloudy; overcast,2,hsk2-u8,core,image,src/components/scenes/hsk2-u8.tsx:135,Cloud
+keneng-maybe.webp,可能,kěnéng,maybe; probably,2,hsk2-u8,core,image,src/components/scenes/hsk2-u8.tsx:143,Sun Cloud Drops
+kuaiyao-about.webp,快要,kuàiyào,about to; soon,2,hsk2-u8,core,image,src/components/scenes/hsk2-u8.tsx:155,Cloud Clock
+yijing-already.webp,已经,yǐjīng,already,2,hsk2-u8,core,image,src/components/scenes/hsk2-u8.tsx:163,Cloud Drops
+shenti-body.webp,身体,shēntǐ,body; health,2,hsk2-u8,core,image,src/components/scenes/hsk2-u8.tsx:173,Sparkle
+shufu-comfortable.webp,舒服,shūfu,comfortable; well,2,hsk2-u8,core,image,src/components/scenes/hsk2-u8.tsx:185,Place RinaArt Sparkle
+shou-hand.webp,手,shǒu,hand,2,hsk2-u8,core,image,src/components/scenes/hsk2-u8.tsx:199,Hand
+teng-hurt.webp,疼,téng,to hurt; sore,2,hsk2-u8,core,image,src/components/scenes/hsk2-u8.tsx:207,Hand
+lei-tired.webp,累,lèi,tired,2,hsk2-u8,core,image,src/components/scenes/hsk2-u8.tsx:232,Place FamilyArt
+yao-medicine.webp,药,yào,medicine,2,hsk2-u8,core,image,src/components/scenes/hsk2-u8.tsx:251,PillBottle Pill
+yaodian-pharmacy.webp,药店,yàodiàn,pharmacy,2,hsk2-u8,core,image,src/components/scenes/hsk2-u8.tsx:260,PillBottle
+yinwei-because.webp,因为,yīnwèi,because,2,hsk2-u8,core,image,src/components/scenes/hsk2-u8.tsx:273,ReasonResult
+suoyi-so.webp,所以,suǒyǐ,so; therefore,2,hsk2-u8,core,image,src/components/scenes/hsk2-u8.tsx:274,ReasonResult
+yihuir-little.webp,一会儿,yíhuìr,a little while,2,hsk2-u8,core,image,src/components/scenes/hsk2-u8.tsx:275,Clock
+huai-bad.webp,坏,huài,bad; broken; gone off,2,hsk2-u8,core,image,src/components/scenes/hsk2-u8.tsx:282,Apple
+zhangfu-husband.webp,丈夫,zhàngfu,husband,2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:84,Couple
+qizi-wife.webp,妻子,qīzi,wife,2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:85,Couple
+gen.webp,跟,gēn,with; and,2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:86,Place RinaArt LiArt
+shiqing-matter.webp,事情,shìqing,matter; thing,2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:106,
+niao-bird.webp,鸟,niǎo,bird,2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:162,Bird
+hua-draw.webp,画,huà,to draw; picture,2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:151,Easel Place RinaArt
+xiao-shihou-childhood.webp,小时候,xiǎo shíhou,in childhood,2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:120,Place RinaArt
+congxiao-since.webp,从小,cóngxiǎo,since childhood,2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:131,Place RinaArt
+ziji-oneself.webp,自己,zìjǐ,oneself,2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:169,Place RinaArt
+wei-shenme-why.webp,为什么,wèi shénme,why,2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:180,Place FamilyArt Sparkle
+rang-let.webp,让,ràng,to let; to ask (sb to do),2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:192,Place FamilyArt
+deng-wait.webp,等,děng,to wait,2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:207,Place LiArt Clock
+bang-help.webp,帮,bāng,to help,2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:219,Place FamilyArt Box Heart
+bang-mang-help.webp,帮忙,bāng máng,to help out; to do a favour,2,hsk2-u9,core,image,src/components/scenes/hsk2-u9.tsx:232,Place RinaArt LiArt Box Sparkle
 lvyou-travel.webp,旅游,lǚyóu,to travel; tourism,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:144,Plane Suitcase Place RinaArt
 piao-ticket.webp,票,piào,ticket,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:155,Ticket
 menpiao-admission.webp,门票,ménpiào,admission ticket,2,hsk2-u10,core,svg,src/components/scenes/hsk2-u10.tsx:166,Ticket Sparkle
