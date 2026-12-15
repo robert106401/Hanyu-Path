@@ -1,6 +1,10 @@
+import { setAudioModeAsync } from 'expo-audio';
 import * as Speech from 'expo-speech';
 import { noteSpeakerTap } from './audioHelp';
 import { markAllStopped, markPlaying, markStopped, playbackKey } from './playback';
+
+// Read aloud even with the iPhone's silent switch on, as a language app's audio is the lesson itself.
+void setAudioModeAsync({ playsInSilentMode: true }).catch(() => undefined);
 
 /** Counts playbacks so a replaced one cannot clear the newer one's playing state. */
 let playback = 0;

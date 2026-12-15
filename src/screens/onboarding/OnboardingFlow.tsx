@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../../components/Text';
-import { Button } from '../../components/ui';
+import { Button, ButtonTone } from '../../components/ui';
 import type { HskLevel, Locale } from '../../content/types';
 import type { Progress } from '../../state/progress';
 import { FONT, UI } from '../../theme';
@@ -121,12 +121,12 @@ function LevelStep(props: LevelStepProps) {
       }
       footer={
         <>
+          {!fresh && <Button label={pt(locale, 'testInstead')} tone={ButtonTone.Quiet} onPress={() => props.onTest(level)} />}
           <Button
             label={level === null ? pt(locale, 'startNow') : pt(locale, 'startAt', { n: level })}
             disabled={!picked}
             onPress={() => (fresh ? props.onBrandNew() : props.onStartAt(level))}
           />
-          {!fresh && <TextLink label={pt(locale, 'testInstead')} onPress={() => props.onTest(level)} />}
           <Text style={styles.note}>
             {fresh ? pt(locale, 'welcomeNote') : pt(locale, 'startAtNote', { from: level > 2 ? `1–${level - 1}` : '1' })}
           </Text>

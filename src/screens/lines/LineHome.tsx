@@ -314,7 +314,7 @@ export function MetroMap(props: { hskLevel?: HskLevel; locale: Locale; height?: 
             <Circle cx={x0} cy={y} r={here ? 11 : 9} fill={here ? HSK_RED : '#fff'} stroke={here ? '#fff' : HSK_RED} strokeWidth={here ? 3 : 4} />
             {here && <Circle cx={x0} cy={y} r={15} fill="none" stroke={HSK_RED} strokeWidth={2} opacity={0.4} />}
             <SvgText x={x0 + 22} y={y + (i === 0 || i === 2 || i === 3 ? 22 : 5)} fontSize={12.5} fill={UI.ink} {...label}>
-              HSK {level}
+              {`HSK ${level}`}
             </SvgText>
           </G>
         );

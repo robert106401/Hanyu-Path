@@ -1,6 +1,7 @@
 import { useReducer, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, {
+  Easing,
   FadeIn,
   FadeInDown,
   FadeInRight,
@@ -202,6 +203,11 @@ export function SessionScreen(props: Props) {
   );
 }
 
+/** SHEET_IN is the feedback sheet's entrance: a short, eased rise with no overshoot, calm enough to see after every answer. */
+const SHEET_IN = SlideInDown.duration(200).easing(Easing.out(Easing.cubic));
+
+/** MARK_IN fades the verdict mark and mascot in just behind the sheet. */
+const MARK_IN = FadeIn.delay(80).duration(160);
 /** FocusTag tells the learner, during a weak-spot round, which weak spot the current question works on. */
 function FocusTag(props: { weak: WeakRoundStart; itemKey: string; locale: Locale }) {
   const tags = tagsOf(props.itemKey);
@@ -227,9 +233,9 @@ function Feedback(props: { correct: boolean; combo: number; praise: StringKey; l
     ? { bg: UI.goodSoft, main: COLORS.jade, ink: COLORS.jadeEdge }
     : { bg: UI.badSoft, main: COLORS.bad, ink: COLORS.badEdge };
   return (
-    <Animated.View entering={SlideInDown.springify().damping(18)} style={[styles.feedback, { backgroundColor: tone.bg }]}>
+    <Animated.View entering={SHEET_IN} style={[styles.feedback, { backgroundColor: tone.bg }]}>
       <View style={styles.verdictRow}>
-        <Animated.View entering={ZoomIn.delay(100).springify()} style={[styles.badge, { backgroundColor: tone.main }]}>
+        <Animated.View entering={MARK_IN} style={[styles.badge, { backgroundColor: tone.main }]}>
           <Svg width={26} height={26} viewBox="0 0 24 24">
             <Path
               d={correct ? 'M5 12.5l4.5 4.5L19 7.5' : 'M6 6l12 12M18 6L6 18'}
@@ -244,7 +250,7 @@ function Feedback(props: { correct: boolean; combo: number; praise: StringKey; l
         <View style={styles.verdictText}>
           <Text style={[styles.verdict, { color: tone.ink }]}>{correct ? t(locale, props.praise) : t(locale, 'wrong')}</Text>
           {correct && props.combo >= 3 && (
-            <Animated.View entering={FadeIn.delay(200)} style={styles.combo}>
+            <Animated.View entering={MARK_IN} style={styles.combo}>
               <Flame lit size={18} />
               <Text style={styles.comboText}>
                 {props.combo} {t(locale, 'combo')}
@@ -253,7 +259,7 @@ function Feedback(props: { correct: boolean; combo: number; praise: StringKey; l
           )}
         </View>
         {!compact && (
-          <Animated.View entering={ZoomIn.delay(160).springify()} style={styles.reaction}>
+          <Animated.View entering={MARK_IN} style={styles.reaction}>
             <Panda size={64} mood={correct ? 'cheer' : 'sad'} decorative />
           </Animated.View>
         )}
