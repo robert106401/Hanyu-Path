@@ -19,32 +19,6 @@ import { st } from './strings';
 /** FRIEND_BADGES are the badges earned by friends joining, in the order the sheet shows them. */
 const FRIEND_BADGES = ['friends-1', 'friends-3', 'friends-10'].flatMap((id) => BADGES.filter((b) => b.id === id));
 
-/**
- * InviteRow sits on the Me page under the learner's numbers. It opens the invite sheet and, once
- * friends have joined, says how many.
- */
-export function InviteRow(props: { friends: number; locale: Locale; onPress: () => void }) {
-  const { locale, friends } = props;
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={props.onPress}
-      style={({ pressed }) => [styles.row, useCardShape(), styles.rowTint, pressed && styles.pressed]}
-    >
-      <View style={styles.rowIcon}>
-        <PeopleMark />
-      </View>
-      <View style={styles.flex}>
-        <Text style={styles.rowTitle}>{st(locale, 'inviteRow')}</Text>
-        <Text style={styles.rowSub} numberOfLines={1}>
-          {friends > 0 ? st(locale, 'inviteRowJoined', { n: friends }) : st(locale, 'inviteRowSub')}
-        </Text>
-      </View>
-      <Chevron />
-    </Pressable>
-  );
-}
-
 /** CardImage is the drawn invite card: the PNG to share and a URL the preview can show. */
 type CardImage = { blob: Blob; uri: string } | null;
 
@@ -234,7 +208,8 @@ function FriendBadges(props: { count: number; locale: Locale }) {
   );
 }
 
-function PeopleMark() {
+/** PeopleMark is the two-people icon of inviting friends. */
+export function PeopleMark() {
   return (
     <Svg width={22} height={22} viewBox="0 0 22 22">
       <Circle cx={8} cy={7} r={3.4} fill="none" stroke={UI.primaryEdge} strokeWidth={1.7} />

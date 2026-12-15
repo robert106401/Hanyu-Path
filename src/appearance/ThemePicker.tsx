@@ -31,6 +31,27 @@ export function ThemePicker(props: { locale: Locale }) {
   );
 }
 
+/**
+ * useAppearanceSummary names what is chosen now, such as "Standard · Night · Drawings", for the Me
+ * page's Appearance row; it is null where ThemePicker would show nothing.
+ */
+export function useAppearanceSummary(locale: Locale): string | null {
+  const active = useThemeId();
+  const pictures = usePictureStyle();
+  if (!THEMES_SUPPORTED && !hasIllustrations()) return null;
+  const parts: string[] = [];
+  if (THEMES_SUPPORTED) {
+    const kids = THEMES[active].style !== ThemeStyle.Refined;
+    parts.push(kids ? THEMES.classic.name[locale] : THEMES.standard.name[locale]);
+    if (!kids && active !== ThemeId.Standard) parts.push(THEMES[active].name[locale]);
+  }
+  if (hasIllustrations()) {
+    const set = PICTURE_SETS.find((p) => p.style === pictures) ?? PICTURE_SETS[0];
+    parts.push(APPEARANCE_STRINGS[set.label][locale]);
+  }
+  return parts.join(' · ');
+}
+
 /** StylePicker offers Standard or Kids, then Standard's colours; it hides where themes are not supported. */
 function StylePicker(props: { locale: Locale }) {
   const active = useThemeId();
