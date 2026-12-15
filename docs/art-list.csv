@@ -5503,35 +5503,35 @@ kuaichong-fast.webp,快充,kuàichōng,fast charging,4,work-d-compare,core,svg,s
 dingjin-deposit.webp,定金,dìngjīn,deposit,4,work-d-deal,core,svg,src/components/scenes/work-d.tsx:129,Backdrop Label
 huahen-scratch.webp,划痕,huáhén,scratch (on paint),4,work-d-service,core,svg,src/components/scenes/work-d.tsx:141,Backdrop
 huifang-follow.webp,回访,huífǎng,follow-up call or visit,4,work-d-service,core,svg,src/components/scenes/work-d.tsx:152,Backdrop
-liziji-rizky.webp,里兹基,Lǐzījī,Rizky (name),4,study-apply-fair,core,svg,src/components/scenes/study.tsx:72,Backdrop Person Sign
-a-yu-ayu.webp,阿玉,Ā Yù,Ayu (name),4,study-apply-fair,core,svg,src/components/scenes/study.tsx:82,Backdrop Person
-haichuan-daxue-haichuan.webp,海川大学,Hǎichuān Dàxué,Haichuan University (made up),4,study-apply-fair,core,svg,src/components/scenes/study.tsx:100,Backdrop
-hangzhou-hangzhou.webp,杭州,Hángzhōu,Hangzhou (city),4,study-apply-fair,core,svg,src/components/scenes/study.tsx:116,Backdrop
-zhou-laoshi-ms.webp,周老师,Zhōu lǎoshī,Ms Zhou (admissions teacher),4,study-apply-guide,core,svg,src/components/scenes/study.tsx:91,Backdrop Person
-jieji-meet.webp,接机,jiējī,to meet someone at the airport,4,study-arrive-airport,core,svg,src/components/scenes/study.tsx:205,Backdrop Person
-xinglixiang-suitcase.webp,行李箱,xínglixiāng,suitcase,4,study-arrive-airport,core,svg,src/components/scenes/study.tsx:221,Backdrop
-xuejie-female.webp,学姐,xuéjiě,female senior student,4,study-arrive-airport,core,svg,src/components/scenes/study.tsx:233,Backdrop Person Sign
-lin-xiao-lin.webp,林晓,Lín Xiǎo,Lin Xiao (name),4,study-arrive-airport,core,svg,src/components/scenes/study.tsx:193,Backdrop Person
-shiyou-roommate.webp,室友,shìyǒu,roommate,4,study-arrive-airport,core,svg,src/components/scenes/study.tsx:140,Backdrop Person
-nu-erlan-nurlan.webp,努尔兰,Nǔ’ěrlán,Nurlan (name),4,study-arrive-airport,core,svg,src/components/scenes/study.tsx:129,Backdrop Person
-menjin-door.webp,门禁,ménjìn,door curfew; entry control,4,study-arrive-room,core,svg,src/components/scenes/study.tsx:244,Backdrop
-xiyifang-laundry.webp,洗衣房,xǐyīfáng,laundry room,4,study-arrive-room,core,svg,src/components/scenes/study.tsx:258,Backdrop Sign
-juliuzheng-residence.webp,居留证,jūliúzhèng,residence permit,4,study-arrive-permit,core,svg,src/components/scenes/study.tsx:272,Backdrop
-yanxie-blood.webp,验血,yànxiě,blood test,4,study-arrive-permit,core,svg,src/components/scenes/study.tsx:283,Backdrop
-kongfu-empty.webp,空腹,kōngfù,on an empty stomach,4,study-arrive-permit,core,svg,src/components/scenes/study.tsx:296,Backdrop
-shiming-under.webp,实名,shímíng,under your real name (ID-registered),4,study-arrive-cards,core,svg,src/components/scenes/study.tsx:310,Backdrop
-qingzhensi-mosque.webp,清真寺,qīngzhēnsì,mosque,4,study-arrive-halal,core,svg,src/components/scenes/study.tsx:153,Backdrop Mosque
-zhuma-friday.webp,主麻,zhǔmá,Friday prayer (Jumu’ah),4,study-arrive-halal,core,svg,src/components/scenes/study.tsx:160,Backdrop
-kaizhai-break.webp,开斋,kāizhāi,to break the fast (iftar),4,study-arrive-halal,core,svg,src/components/scenes/study.tsx:179,Backdrop
-liu-jiaoshou-professor.webp,刘教授,Liú jiàoshòu,Professor Liu,4,study-class-first,core,svg,src/components/scenes/study.tsx:322,Backdrop Person
-huandengpian-slides.webp,幻灯片,huàndēngpiàn,slides (for a talk or class),4,study-class-first,core,svg,src/components/scenes/study.tsx:331,Backdrop
-suoshuhao-call.webp,索书号,suǒshūhào,call number (library),4,study-class-library,core,svg,src/components/scenes/study.tsx:343,Backdrop
-xujie-renew.webp,续借,xùjiè,to renew a loan,4,study-class-library,core,svg,src/components/scenes/study.tsx:360,Backdrop
-jiankao-exam.webp,监考,jiānkǎo,exam invigilator; to invigilate,4,study-class-exams,core,svg,src/components/scenes/study.tsx:374,Backdrop Person
-zuobi-cheat.webp,作弊,zuòbì,to cheat (in an exam),4,study-class-exams,core,svg,src/components/scenes/study.tsx:390,Backdrop
-xiangcai-coriander.webp,香菜,xiāngcài,coriander; cilantro,4,,core,svg,src/components/scenes/life-eat.tsx:95,Box
-qishou-delivery.webp,骑手,qíshǒu,delivery rider,3,,core,svg,src/components/scenes/life-eat.tsx:104,Box
-niurou-beef.webp,牛肉,niúròu,beef,3,,core,svg,src/components/scenes/tracks.tsx:82,Box Animal Meat
-jirou-chicken.webp,鸡肉,jīròu,chicken (meat),3,,core,svg,src/components/scenes/tracks.tsx:89,Box Animal Meat
-yangrou-mutton.webp,羊肉,yángròu,mutton; lamb,3,,core,svg,src/components/scenes/tracks.tsx:96,Box Animal Meat
-fuwuyuan-waiter.webp,服务员,fúwùyuán,waiter; waitress,3,,core,svg,src/components/scenes/tracks.tsx:128,Box Worker Bowl
+liziji-rizky.webp,里兹基,Lǐzījī,Rizky (name),4,study-apply-fair,core,image,src/components/scenes/study.tsx:72,Backdrop Person Sign
+a-yu-ayu.webp,阿玉,Ā Yù,Ayu (name),4,study-apply-fair,core,image,src/components/scenes/study.tsx:82,Backdrop Person
+haichuan-daxue-haichuan.webp,海川大学,Hǎichuān Dàxué,Haichuan University (made up),4,study-apply-fair,core,image,src/components/scenes/study.tsx:100,Backdrop
+hangzhou-hangzhou.webp,杭州,Hángzhōu,Hangzhou (city),4,study-apply-fair,core,image,src/components/scenes/study.tsx:116,Backdrop
+zhou-laoshi-ms.webp,周老师,Zhōu lǎoshī,Ms Zhou (admissions teacher),4,study-apply-guide,core,image,src/components/scenes/study.tsx:91,Backdrop Person
+jieji-meet.webp,接机,jiējī,to meet someone at the airport,4,study-arrive-airport,core,image,src/components/scenes/study.tsx:205,Backdrop Person
+xinglixiang-suitcase.webp,行李箱,xínglixiāng,suitcase,4,study-arrive-airport,core,image,src/components/scenes/study.tsx:221,Backdrop
+xuejie-female.webp,学姐,xuéjiě,female senior student,4,study-arrive-airport,core,image,src/components/scenes/study.tsx:233,Backdrop Person Sign
+lin-xiao-lin.webp,林晓,Lín Xiǎo,Lin Xiao (name),4,study-arrive-airport,core,image,src/components/scenes/study.tsx:193,Backdrop Person
+shiyou-roommate.webp,室友,shìyǒu,roommate,4,study-arrive-airport,core,image,src/components/scenes/study.tsx:140,Backdrop Person
+nu-erlan-nurlan.webp,努尔兰,Nǔ’ěrlán,Nurlan (name),4,study-arrive-airport,core,image,src/components/scenes/study.tsx:129,Backdrop Person
+menjin-door.webp,门禁,ménjìn,door curfew; entry control,4,study-arrive-room,core,image,src/components/scenes/study.tsx:244,Backdrop
+xiyifang-laundry.webp,洗衣房,xǐyīfáng,laundry room,4,study-arrive-room,core,image,src/components/scenes/study.tsx:258,Backdrop Sign
+juliuzheng-residence.webp,居留证,jūliúzhèng,residence permit,4,study-arrive-permit,core,image,src/components/scenes/study.tsx:272,Backdrop
+yanxie-blood.webp,验血,yànxiě,blood test,4,study-arrive-permit,core,image,src/components/scenes/study.tsx:283,Backdrop
+kongfu-empty.webp,空腹,kōngfù,on an empty stomach,4,study-arrive-permit,core,image,src/components/scenes/study.tsx:296,Backdrop
+shiming-under.webp,实名,shímíng,under your real name (ID-registered),4,study-arrive-cards,core,image,src/components/scenes/study.tsx:310,Backdrop
+qingzhensi-mosque.webp,清真寺,qīngzhēnsì,mosque,4,study-arrive-halal,core,image,src/components/scenes/study.tsx:153,Backdrop Mosque
+zhuma-friday.webp,主麻,zhǔmá,Friday prayer (Jumu’ah),4,study-arrive-halal,core,image,src/components/scenes/study.tsx:160,Backdrop
+kaizhai-break.webp,开斋,kāizhāi,to break the fast (iftar),4,study-arrive-halal,core,image,src/components/scenes/study.tsx:179,Backdrop
+liu-jiaoshou-professor.webp,刘教授,Liú jiàoshòu,Professor Liu,4,study-class-first,core,image,src/components/scenes/study.tsx:322,Backdrop Person
+huandengpian-slides.webp,幻灯片,huàndēngpiàn,slides (for a talk or class),4,study-class-first,core,image,src/components/scenes/study.tsx:331,Backdrop
+suoshuhao-call.webp,索书号,suǒshūhào,call number (library),4,study-class-library,core,image,src/components/scenes/study.tsx:343,Backdrop
+xujie-renew.webp,续借,xùjiè,to renew a loan,4,study-class-library,core,image,src/components/scenes/study.tsx:360,Backdrop
+jiankao-exam.webp,监考,jiānkǎo,exam invigilator; to invigilate,4,study-class-exams,core,image,src/components/scenes/study.tsx:374,Backdrop Person
+zuobi-cheat.webp,作弊,zuòbì,to cheat (in an exam),4,study-class-exams,core,image,src/components/scenes/study.tsx:390,Backdrop
+xiangcai-coriander.webp,香菜,xiāngcài,coriander; cilantro,4,,core,image,src/components/scenes/life-eat.tsx:95,Box
+qishou-delivery.webp,骑手,qíshǒu,delivery rider,3,,core,image,src/components/scenes/life-eat.tsx:104,Box
+niurou-beef.webp,牛肉,niúròu,beef,3,,core,image,src/components/scenes/tracks.tsx:82,Box Animal Meat
+jirou-chicken.webp,鸡肉,jīròu,chicken (meat),3,,core,image,src/components/scenes/tracks.tsx:89,Box Animal Meat
+yangrou-mutton.webp,羊肉,yángròu,mutton; lamb,3,,core,image,src/components/scenes/tracks.tsx:96,Box Animal Meat
+fuwuyuan-waiter.webp,服务员,fúwùyuán,waiter; waitress,3,,core,image,src/components/scenes/tracks.tsx:128,Box Worker Bowl
