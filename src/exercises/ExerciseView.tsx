@@ -40,7 +40,7 @@ export function ExerciseView(props: Props) {
   const compact = useCompact();
   const face = compact ? 72 : 96;
   const shared = { checkLabel: t(locale, 'check'), graded: props.graded, onGraded: props.onGraded };
-  const { pinyin } = useReading();
+  const { pinyin, test } = useReading();
   // Answer cards carry pinyin where the level shows it; the translation waits until the answer is graded.
   const pinyinOf = (s: Sentence) => (pinyin === PinyinMode.Always ? sentencePinyin(s) : undefined);
 
@@ -97,15 +97,21 @@ export function ExerciseView(props: Props) {
           {...shared}
           title={t(locale, 'chooseMeaning')}
           prompt={
-            <Speaker who={<Panda size={face} />}>
-              <View style={styles.bubbleWord}>
-                <SpeakButton text={w.hanzi} size={38} />
-                <View style={styles.wordWithTag}>
-                  <HanziLine hanzi={w.hanzi} pinyin={w.pinyin} size={30} />
-                  {w.scene && <SceneWordTag locale={locale} compact />}
-                </View>
+            test ? (
+              <View style={styles.testWord}>
+                <HanziLine hanzi={w.hanzi} pinyin={w.pinyin} size={40} />
               </View>
-            </Speaker>
+            ) : (
+              <Speaker who={<Panda size={face} />}>
+                <View style={styles.bubbleWord}>
+                  <SpeakButton text={w.hanzi} size={38} />
+                  <View style={styles.wordWithTag}>
+                    <HanziLine hanzi={w.hanzi} pinyin={w.pinyin} size={30} />
+                    {w.scene && <SceneWordTag locale={locale} compact />}
+                  </View>
+                </View>
+              </Speaker>
+            )
           }
           layout={ChoiceLayout.List}
           choices={ex.options.map((id) => ({ key: id, main: getWord(id).gloss[locale] }))}
@@ -124,8 +130,8 @@ export function ExerciseView(props: Props) {
           choices={ex.options.map((id) => ({
             key: id,
             main: getWord(id).hanzi,
-            sub: getWord(id).pinyin,
-            picture: <WordPicture word={id} width={compact ? 76 : 104} />,
+            sub: pinyin === PinyinMode.Off ? undefined : getWord(id).pinyin,
+            picture: test ? undefined : <WordPicture word={id} width={compact ? 76 : 104} />,
           }))}
           answerKey={ex.word}
         />
@@ -178,9 +184,15 @@ export function ExerciseView(props: Props) {
           {...shared}
           title={t(locale, 'respond')}
           prompt={
-            <Speaker who={<Avatar who={ex.speaker} size={face} />}>
-              <RespondPrompt prompt={ex.prompt} locale={locale} graded={props.graded} />
-            </Speaker>
+            test ? (
+              <View style={styles.testWord}>
+                <RespondPrompt prompt={ex.prompt} locale={locale} graded={props.graded} />
+              </View>
+            ) : (
+              <Speaker who={<Avatar who={ex.speaker} size={face} />}>
+                <RespondPrompt prompt={ex.prompt} locale={locale} graded={props.graded} />
+              </Speaker>
+            )
           }
           layout={ChoiceLayout.List}
           choices={ex.options.map((s) => ({ key: sentenceText(s), main: sentenceText(s), sub: pinyinOf(s), sentence: s, meaning: s.gloss[locale] }))}
@@ -334,9 +346,11 @@ export function ExerciseView(props: Props) {
  * first: the text stays hidden until the learner answers or asks to see it.
  */
 function RespondPrompt(props: { prompt: Sentence; locale: Locale; graded: boolean }) {
-  const { level } = useReading();
+  const { level, test } = useReading();
   const [shown, setShown] = useState(level < 3);
   const text = sentenceText(props.prompt);
+  // In a test this is a reading question: the line is shown, with no sound to lean on.
+  if (test) return <HanziLine hanzi={text} pinyin={sentencePinyin(props.prompt)} size={22} sentence={props.prompt} />;
   return (
     <View style={styles.bubbleWord}>
       <SpeakButton text={text} size={38} />
@@ -465,6 +479,7 @@ const styles = StyleSheet.create({
   collocGloss: { fontSize: 12, fontWeight: '600', color: UI.muted },
   speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
   bubbleWord: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  testWord: { alignItems: 'center', paddingVertical: 12 },
   bubbleHanzi: { fontFamily: FONT.hanzi, fontSize: 30, fontWeight: '700' },
   muted: { color: UI.muted, fontSize: 15, fontWeight: '600' },
   listen: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 16, paddingVertical: 8 },
