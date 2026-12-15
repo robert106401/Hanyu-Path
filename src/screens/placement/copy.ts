@@ -18,7 +18,7 @@ const PLACEMENT_COPY = {
   level4Hint: { en: 'I can talk about plans and feelings', id: 'Saya bisa bicara soal rencana dan perasaan' },
   canRead: { en: 'You can read', id: 'Kamu bisa membaca' },
   startNow: { en: 'Start learning', id: 'Mulai belajar' },
-  testInstead: { en: 'Not sure? Take a placement test · 10 min', id: 'Ragu? Ikuti tes penempatan · 10 menit' },
+  testInstead: { en: 'Not sure? Take a 10-min test', id: 'Ragu? Ikuti tes 10 menit' },
   skipStep: { en: 'Skip', id: 'Lewati' },
   startAtNote: {
     en: 'You can still open HSK {from} any time. Its words show up in review to confirm.',
