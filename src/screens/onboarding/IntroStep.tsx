@@ -5,7 +5,6 @@ import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type Scro
 import Svg, { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { useUiPalette } from '../../appearance/store';
 import { BrandLockup } from '../../brand/Brand';
-import { BRAND_COLORS, markParts } from '../../brand/mark';
 import { themeOf } from '../../components/levelTheme';
 import { Text } from '../../components/Text';
 import { Button } from '../../components/ui';
@@ -15,7 +14,7 @@ import { GRAMMAR_BOOK } from '../../grammar/book';
 import { LIFE, LineId, STUDY, WORK, type Line } from '../../content/lines';
 import { Locale, type Gloss, type HskLevel } from '../../content/types';
 import { FONT, UI, UI_FONT, type UiPalette } from '../../theme';
-import { colorOf, SLOGAN } from '../lines/LineHome';
+import { colorOf, MetroMap, SLOGAN } from '../lines/LineHome';
 
 /** FRAME_WIDTH matches StepFrame, so the intro and the questions after it share one column. */
 const FRAME_WIDTH = 560;
@@ -26,9 +25,6 @@ const INTRO_COPY = {
   next: { en: 'Next', id: 'Lanjut' },
   start: { en: 'Choose my line', id: 'Pilih jalurku' },
   units: { en: 'units', id: 'unit' },
-  skipped: { en: 'Skipped', id: 'Dilewati' },
-  startHere: { en: 'Start here', id: 'Mulai di sini' },
-  test: { en: 'Not sure? A 10-minute test is optional', id: 'Belum yakin? Tes 10 menit, opsional' },
 } satisfies Record<string, Gloss>;
 
 /** builtUnits counts the units a branch line has ready to play. */
@@ -62,7 +58,8 @@ const count = (n: number, locale: Locale) => n.toLocaleString(locale === Locale.
 
 /**
  * SLIDES are the stops after the brand page, told in order: what you learn (the HSK standard, then real
- * scenes), where you start, how you learn, how it sticks, where to look things up, and where it leads.
+ * scenes), how you learn, how it sticks, where to look things up, the AI talk to come,
+ * and where it leads.
  */
 /** SLIDES after the brand page, each one thing the learner gets. */
 const SLIDES: readonly Slide[] = [
@@ -87,17 +84,6 @@ const SLIDES: readonly Slide[] = [
       id: 'Pesan makanan dan naik MRT, diterima kerja di perusahaan Tiongkok, menetap di kampus Tiongkok. Kata di luar HSK diberi tanda jelas.',
     },
     art: (locale, ui) => <CardListArt cards={LINE_CARDS} locale={locale} ui={ui} />,
-  },
-  {
-    id: 'time',
-    color: STUDY.color,
-    kicker: { en: 'Your time counts', id: 'Waktumu berharga' },
-    title: { en: 'Start at your level', id: 'Mulai dari levelmu' },
-    body: {
-      en: 'Already know some Chinese? Skip what you have mastered and start where you are, not from zero. A short test can find your level for you.',
-      id: 'Sudah bisa sedikit Mandarin? Lewati yang sudah kamu kuasai dan mulai dari posisimu, bukan dari nol. Tes singkat bisa menentukan levelmu.',
-    },
-    art: (locale, ui) => <StartArt locale={locale} ui={ui} />,
   },
   {
     id: 'skills',
@@ -131,6 +117,17 @@ const SLIDES: readonly Slide[] = [
       id: `Semua kata yang pernah kamu temui, per level dan unit. Seluruh ${count(GRAMMAR_BOOK.length, Locale.Id)} poin tata bahasa dengan contoh. Video pendek untuk mengulang materi.`,
     },
     art: (locale, ui) => <CardListArt cards={LIBRARY_CARDS} locale={locale} ui={ui} />,
+  },
+  {
+    id: 'talk',
+    color: WORK.color,
+    kicker: { en: 'Coming soon · AI Talk', id: 'Segera hadir · Bicara dengan AI' },
+    title: { en: 'Talk it through with AI', id: 'Ngobrol langsung dengan AI' },
+    body: {
+      en: 'Role-play real scenes out loud. The AI answers at your level and checks every tone. Stuck? Ask “how do I say…” in English or Bahasa Indonesia, mid-conversation.',
+      id: 'Main peran dalam situasi nyata dengan suara. AI menjawab sesuai levelmu dan mengecek setiap nada. Bingung? Tanya “bagaimana bilang…” dalam bahasa Indonesia atau Inggris, di tengah obrolan.',
+    },
+    art: (locale, ui) => <TalkArt locale={locale} ui={ui} />,
   },
   {
     id: 'china',
@@ -174,10 +171,7 @@ export function IntroStep(props: {
   return (
     <View style={styles.frame}>
       <View style={styles.top}>
-        {/* The brand page carries the mark large, so the small lockup joins from the first stop on. */}
-        <View style={page === 0 && styles.hidden}>
-          <BrandLockup />
-        </View>
+        <BrandLockup />
         <View style={styles.topRight}>
           {props.top}
           <Pressable accessibilityRole="button" onPress={props.onDone} hitSlop={8}>
@@ -197,7 +191,7 @@ export function IntroStep(props: {
       >
         <View style={[styles.slide, { width, height }]}>
           <View style={styles.hero}>
-            <HeroMark ui={ui} />
+            <MetroMap locale={locale} height="100%" />
           </View>
           <Text style={styles.slogan} accessibilityRole="header">
             {SLOGAN.hanzi}
@@ -227,34 +221,6 @@ export function IntroStep(props: {
         )}
       </View>
     </View>
-  );
-}
-
-/**
- * HERO_LINES are the mark's lines carried far past its frame, so on the brand page they run in from
- * the screen's edges: the branches from the left and out in three directions, the HSK trunk from
- * top to bottom. The station box sits on top of them, as in the icon.
- */
-const HERO_LINES: readonly { d: string; color: number; width: number }[] = [
-  { d: 'M-600 42 L68 42 Q76 42 81.66 36.34 L700 -582', color: 1, width: 5.5 },
-  { d: 'M-600 50 L700 50', color: 2, width: 5.5 },
-  { d: 'M-600 58 L68 58 Q76 58 81.66 63.66 L700 682', color: 3, width: 5.5 },
-];
-const HERO_TRUNK = { d: 'M50 -600 V700', color: 0, width: 7 } as const;
-
-/** HeroMark is the 中 interchange drawn large, its four lines running in from the page's edges. */
-function HeroMark({ ui }: { ui: UiPalette }) {
-  const station = markParts(true).find((p) => p.kind === 'station');
-  return (
-    <Svg width="100%" height="100%" viewBox="-40 -5 180 110">
-      {HERO_LINES.map((l) => (
-        <Path key={l.d} d={l.d} fill="none" stroke={BRAND_COLORS.lines[l.color]} strokeWidth={l.width} strokeLinecap="round" strokeLinejoin="round" />
-      ))}
-      {station?.kind === 'station' && (
-        <Rect x={station.x} y={station.y} width={station.w} height={station.h} rx={station.r} fill={ui.bg} stroke={ui.ink} strokeWidth={station.width} />
-      )}
-      <Path d={HERO_TRUNK.d} stroke={BRAND_COLORS.lines[HERO_TRUNK.color]} strokeWidth={HERO_TRUNK.width} strokeLinecap="round" />
-    </Svg>
   );
 }
 
@@ -306,53 +272,6 @@ type ArtProps = { locale: Locale; ui: UiPalette };
 /** Station draws the white-filled stop ring of the line maps. */
 function Station(props: { x: number; y: number; color: string; ui: UiPalette }) {
   return <Circle cx={props.x} cy={props.y} r={6.5} fill={props.ui.surface} stroke={props.color} strokeWidth={3.5} />;
-}
-
-/** NetworkArt is the whole network: the HSK trunk with its six levels and the three branch lines. */
-function NetworkArt({ locale, ui }: ArtProps) {
-  const x0 = 64;
-  const ys = [26, 66, 106, 146, 186, 226];
-  const red = colorOf(LineId.Hsk);
-  // Each branch leaves the trunk at the level it suits, turns down 45 degrees, then runs right.
-  const branches = [
-    { line: LIFE, from: 0, y: 56 },
-    { line: WORK, from: 2, y: 136 },
-    { line: STUDY, from: 3, y: 206 },
-  ];
-  return (
-    <Svg width="100%" height="100%" viewBox="0 0 320 250">
-      {branches.map(({ line, from, y }) => {
-        const y0 = ys[from];
-        return (
-          <G key={line.id}>
-            <Path d={`M${x0} ${y0} H${x0 + 40} L${x0 + 40 + (y - y0)} ${y} H306`} stroke={line.color} strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <SvgText x={x0 + 50 + (y - y0)} y={y - 14} fontSize={12} fill={line.edge} {...artText}>
-              {line.name[locale]}
-            </SvgText>
-            {[196, 246, 296].map((x) => (
-              <Station key={x} x={x} y={y} color={line.color} ui={ui} />
-            ))}
-          </G>
-        );
-      })}
-      <Path d={`M${x0} ${ys[0]} V${ys[5]}`} stroke={red} strokeWidth={8} strokeLinecap="round" />
-      {ys.map((y, i) => {
-        const interchange = branches.some((b) => b.from === i);
-        return (
-          <G key={y}>
-            {interchange ? (
-              <Rect x={x0 - 10} y={y - 10} width={20} height={20} rx={6} fill={ui.surface} stroke={ui.ink} strokeWidth={3} />
-            ) : (
-              <Station x={x0} y={y} color={red} ui={ui} />
-            )}
-            <SvgText x={x0 - 18} y={y + 4.5} fontSize={12} fill={ui.ink} textAnchor="end" {...artText}>
-              HSK {i + 1}
-            </SvgText>
-          </G>
-        );
-      })}
-    </Svg>
-  );
 }
 
 /**
@@ -593,45 +512,63 @@ function SkillsArt({ locale, ui }: ArtProps) {
   );
 }
 
-/** StartArt is the level picker in miniature: two levels skipped, the third chosen, the test offered below. */
-function StartArt({ locale, ui }: ArtProps) {
-  const chosen = 3;
+/** TALK_ART_COPY is the wording of the AI talk page's illustration. */
+const TALK_ART_COPY = {
+  scene: { en: 'Pharmacy · HSK 3', id: 'Apotek · HSK 3' },
+  soon: { en: 'Coming soon', id: 'Segera hadir' },
+  ask: { en: 'How do I say “cough”?', id: 'Bagaimana bilang “batuk”?' },
+  tones: { en: 'Tones', id: 'Nada' },
+} satisfies Record<string, Gloss>;
+
+/**
+ * TalkArt is a role-play in miniature: the pharmacist asks, the learner answers with each tone
+ * checked, then asks for a word mid-conversation and gets it with its pinyin.
+ */
+function TalkArt({ locale, ui }: ArtProps) {
+  const ai = WORK.color;
+  const me = LIFE.color;
+  const hanzi = { fontFamily: FONT.hanzi, fontWeight: '700' as const };
   return (
     <Svg width="100%" height="100%" viewBox="0 0 320 250">
-      {([1, 2, 3, 4] as const).map((level, i) => {
-        const y = 8 + i * 52;
-        const on = level === chosen;
-        const done = level < chosen;
-        const theme = themeOf(level);
-        return (
-          <G key={level} opacity={level > chosen ? 0.55 : 1}>
-            <Rect x={8} y={y} width={304} height={44} rx={12} fill={on ? theme.soft : ui.surface} stroke={on ? theme.bg : ui.line} strokeWidth={on ? 2.5 : 1.5} />
-            <Rect x={20} y={y + 8} width={52} height={28} rx={8} fill={on ? theme.bg : ui.line} />
-            <SvgText x={46} y={y + 27} fontSize={13} fill={on ? '#fff' : ui.ink} textAnchor="middle" {...artText}>
-              HSK {level}
-            </SvgText>
-            {done && (
-              <G>
-                <Path d={`M88 ${y + 22} l5 5 l10 -11`} stroke={ui.muted} strokeWidth={2.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                <SvgText x={112} y={y + 27} fontSize={12.5} fill={ui.muted} {...artText}>
-                  {INTRO_COPY.skipped[locale]}
-                </SvgText>
-              </G>
-            )}
-            {on && (
-              <G>
-                <SvgText x={88} y={y + 27} fontSize={13.5} fill={theme.edge} {...artText}>
-                  {INTRO_COPY.startHere[locale]}
-                </SvgText>
-                <Circle cx={290} cy={y + 22} r={10} fill={theme.bg} />
-                <Path d={`M285 ${y + 22} l3.5 3.5 l6.5 -7`} stroke="#fff" strokeWidth={2.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-              </G>
-            )}
-          </G>
-        );
-      })}
-      <SvgText x={160} y={238} fontSize={12} fill={ui.muted} textAnchor="middle" {...artText} fontWeight="500">
-        {INTRO_COPY.test[locale]}
+      <SvgText x={8} y={16} fontSize={11.5} fill={ui.muted} {...artText}>
+        {TALK_ART_COPY.scene[locale]}
+      </SvgText>
+      <Rect x={222} y={3} width={90} height={20} rx={10} fill={ui.surface} stroke={ai} strokeWidth={1.5} />
+      <SvgText x={267} y={17} fontSize={10.5} fill={ai} textAnchor="middle" {...artText}>
+        {TALK_ART_COPY.soon[locale]}
+      </SvgText>
+      <Circle cx={22} cy={52} r={14} fill={ai} />
+      <SvgText x={22} y={57} fontSize={13} fill="#fff" textAnchor="middle" {...artText}>
+        AI
+      </SvgText>
+      <Rect x={44} y={32} width={180} height={42} rx={14} fill={ui.surface} stroke={ui.line} strokeWidth={1.5} />
+      <SvgText x={58} y={59} fontSize={17} fill={ui.ink} {...hanzi}>
+        你哪儿不舒服？
+      </SvgText>
+      <Rect x={92} y={86} width={220} height={58} rx={14} fill={me} />
+      <SvgText x={108} y={112} fontSize={17} fill="#fff" {...hanzi}>
+        我头疼，有点儿发烧。
+      </SvgText>
+      <SvgText x={108} y={133} fontSize={10.5} fill="#fff" {...artText} fontWeight="500">
+        {TALK_ART_COPY.tones[locale]}
+      </SvgText>
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+        <Circle key={i} cx={150 + i * 16} cy={129} r={4.5} fill="#fff" opacity={i === 5 ? 0.45 : 1} />
+      ))}
+      <Rect x={92} y={156} width={220} height={30} rx={15} fill={ui.surface} stroke={me} strokeWidth={1.5} strokeDasharray="4 3" />
+      <SvgText x={202} y={176} fontSize={12} fill={ui.ink} textAnchor="middle" {...artText}>
+        {TALK_ART_COPY.ask[locale]}
+      </SvgText>
+      <Rect x={44} y={198} width={150} height={46} rx={14} fill={ui.surface} stroke={ui.line} strokeWidth={1.5} />
+      <SvgText x={58} y={218} fontSize={11} fill={ui.muted} {...artText} fontWeight="500">
+        késou
+      </SvgText>
+      <SvgText x={58} y={237} fontSize={17} fill={ui.ink} {...hanzi}>
+        咳嗽
+      </SvgText>
+      <Circle cx={22} cy={221} r={14} fill={ai} />
+      <SvgText x={22} y={226} fontSize={13} fill="#fff" textAnchor="middle" {...artText}>
+        AI
       </SvgText>
     </Svg>
   );
@@ -713,10 +650,9 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 18, minHeight: 50 },
   topRight: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   skip: { fontSize: 15, fontWeight: '700', color: UI.muted },
-  hidden: { opacity: 0 },
   pager: { flex: 1 },
-  // The brand page's mark runs edge to edge, past the page's side padding.
-  hero: { flex: 1, minHeight: 160, marginHorizontal: -20, marginBottom: 22, overflow: 'hidden' },
+  // The brand page's network map takes the height left above the slogan and scales to fit it.
+  hero: { flex: 1, minHeight: 160, maxHeight: 360, marginBottom: 18, justifyContent: 'center' },
   slogan: { fontFamily: FONT.hanzi, fontSize: 34, lineHeight: 44, fontWeight: '700', color: UI.ink, paddingHorizontal: 4 },
   sloganGloss: { fontSize: 20, lineHeight: 26, fontWeight: '700', color: UI.ink, marginTop: 2, paddingHorizontal: 4 },
   value: { fontSize: 15.5, lineHeight: 23, color: UI.muted, marginTop: 10, paddingHorizontal: 4, minHeight: 88 },

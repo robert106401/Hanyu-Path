@@ -50,7 +50,7 @@ export function LinesTourStep(props: {
       cta={TOUR_COPY.cta[locale]}
       onCta={props.onDone}
     >
-      <MetroMap hskLevel={currentHskLevel(passed)} line={props.line} locale={locale} />
+      <MetroMap hskLevel={currentHskLevel(passed)} locale={locale} />
       {picked.map((l) => {
         const ready = levelDone(l.opensAfter, passed);
         return (
