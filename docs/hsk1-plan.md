@@ -98,4 +98,4 @@ npx prettier --print-width 130 --single-quote --check "src/**/*.{ts,tsx}"
 
 ### 3. 合并
 
-我按单元编号顺序合并；PR 描述列出生词数、语法点编号、自查结果。合并后 `main` 自动部署到 hanyu-path.pages.dev。
+我按单元编号顺序合并；PR 描述列出生词数、语法点编号、自查结果。合并后 `main` 自动部署到 mandarinlines.com。

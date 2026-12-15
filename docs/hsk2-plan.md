@@ -179,4 +179,4 @@ npx prettier --print-width 130 --single-quote --check "src/**/*.{ts,tsx}"
 
 ### 3. PR 与合并
 
-PR 标题 `Add HSK 2 unit <编号>: <英文主题>`；描述列出生词数、语法点编号、对应的大纲任务、自查结果、放不进剧情的词（如有）。合并后 `main` 自动部署到 hanyu-path.pages.dev。
+PR 标题 `Add HSK 2 unit <编号>: <英文主题>`；描述列出生词数、语法点编号、对应的大纲任务、自查结果、放不进剧情的词（如有）。合并后 `main` 自动部署到 mandarinlines.com。
