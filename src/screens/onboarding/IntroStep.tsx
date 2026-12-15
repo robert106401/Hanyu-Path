@@ -10,6 +10,8 @@ import { themeOf } from '../../components/levelTheme';
 import { Text } from '../../components/Text';
 import { Button } from '../../components/ui';
 import { COURSE } from '../../content/course';
+import { EXAM_PAPERS } from '../../exam/papers';
+import { GRAMMAR_BOOK } from '../../grammar/book';
 import { LIFE, LineId, STUDY, WORK, type Line } from '../../content/lines';
 import { Locale, type Gloss, type HskLevel } from '../../content/types';
 import { FONT, UI, UI_FONT, type UiPalette } from '../../theme';
@@ -55,7 +57,14 @@ const VALUE: Gloss = {
   id: 'Belajar Mandarin yang benar-benar kamu butuhkan, lewat jalur yang membawamu ke sana.',
 };
 
-/** SLIDES are the stops after the brand page, each one thing the learner gets. */
+/** count writes a number with the thousands mark of the learner's language: 5,334 in English, 5.334 in Indonesian. */
+const count = (n: number, locale: Locale) => n.toLocaleString(locale === Locale.Id ? 'id-ID' : 'en-US');
+
+/**
+ * SLIDES are the stops after the brand page, told in order: what you learn (the HSK standard, then real
+ * scenes), where you start, how you learn, how it sticks, where to look things up, and where it leads.
+ */
+/** SLIDES after the brand page, each one thing the learner gets. */
 const SLIDES: readonly Slide[] = [
   {
     id: 'hsk',
@@ -63,8 +72,8 @@ const SLIDES: readonly Slide[] = [
     kicker: { en: 'Syllabus-aligned', id: 'Sesuai silabus' },
     title: { en: '100% on the 2025 HSK syllabus', id: '100% sesuai silabus HSK 2025' },
     body: {
-      en: 'HSK 1–6 teach every word of the syllabus released in November 2025, each at its own level and never above yours. Mock papers follow the new exam format.',
-      id: 'HSK 1–6 mengajarkan semua kata dari silabus yang terbit November 2025, masing-masing di levelnya dan tak pernah di atas levelmu. Soal simulasi mengikuti format ujian baru.',
+      en: `HSK 1–6 teach every word of the syllabus released in November 2025, each at its own level and never above yours. ${EXAM_PAPERS.length} mock papers follow the new exam format.`,
+      id: `HSK 1–6 mengajarkan semua kata dari silabus yang terbit November 2025, masing-masing di levelnya dan tak pernah di atas levelmu. ${EXAM_PAPERS.length} soal simulasi mengikuti format ujian baru.`,
     },
     art: (locale, ui) => <SyllabusArt locale={locale} ui={ui} />,
   },
@@ -77,18 +86,51 @@ const SLIDES: readonly Slide[] = [
       en: 'Order food and ride the metro, get hired at a Chinese company, settle in at a Chinese university. Words beyond HSK are clearly marked.',
       id: 'Pesan makanan dan naik MRT, diterima kerja di perusahaan Tiongkok, menetap di kampus Tiongkok. Kata di luar HSK diberi tanda jelas.',
     },
-    art: (locale, ui) => <LinesArt locale={locale} ui={ui} />,
+    art: (locale, ui) => <CardListArt cards={LINE_CARDS} locale={locale} ui={ui} />,
   },
   {
     id: 'time',
-    color: WORK.color,
+    color: STUDY.color,
     kicker: { en: 'Your time counts', id: 'Waktumu berharga' },
-    title: { en: 'No minute wasted', id: 'Tak ada waktu terbuang' },
+    title: { en: 'Start at your level', id: 'Mulai dari levelmu' },
     body: {
-      en: 'Start at the level you already have instead of from zero. Each day, review brings back the words you are about to forget.',
-      id: 'Mulai dari level yang sudah kamu kuasai, bukan dari nol. Setiap hari, ulasan memunculkan kata yang hampir kamu lupa.',
+      en: 'Already know some Chinese? Skip what you have mastered and start where you are, not from zero. A short test can find your level for you.',
+      id: 'Sudah bisa sedikit Mandarin? Lewati yang sudah kamu kuasai dan mulai dari posisimu, bukan dari nol. Tes singkat bisa menentukan levelmu.',
     },
     art: (locale, ui) => <StartArt locale={locale} ui={ui} />,
+  },
+  {
+    id: 'skills',
+    color: WORK.color,
+    kicker: { en: 'All four skills', id: 'Empat keterampilan' },
+    title: { en: 'Listen, speak, read, write', id: 'Dengar, bicara, baca, tulis' },
+    body: {
+      en: 'Match pairs, drag words into sentences, trace each character stroke by stroke, say it aloud and get checked, read stories with pinyin a tap away.',
+      id: 'Cocokkan pasangan, seret kata jadi kalimat, tulis tiap karakter goresan demi goresan, ucapkan dan langsung dicek, baca cerita dengan pinyin sekali ketuk.',
+    },
+    art: (locale, ui) => <SkillsArt locale={locale} ui={ui} />,
+  },
+  {
+    id: 'review',
+    color: colorOf(LineId.Hsk),
+    kicker: { en: 'Smart review', id: 'Ulasan pintar' },
+    title: { en: 'Remember what you learn', id: 'Ingat yang kamu pelajari' },
+    body: {
+      en: 'Words come back right before you would forget them. Every wrong answer goes into your mistake book, and the grammar you keep missing becomes short drills.',
+      id: 'Kata muncul lagi tepat sebelum kamu lupa. Setiap jawaban salah masuk buku kesalahan, dan tata bahasa yang sering salah jadi latihan singkat.',
+    },
+    art: (locale, ui) => <CardListArt cards={REVIEW_CARDS} locale={locale} ui={ui} />,
+  },
+  {
+    id: 'library',
+    color: LIFE.color,
+    kicker: { en: 'Your library', id: 'Perpustakaanmu' },
+    title: { en: 'Look it up any time', id: 'Cari kapan saja' },
+    body: {
+      en: `Every word you have met, by level and unit. All ${count(GRAMMAR_BOOK.length, Locale.En)} grammar points with examples. Short videos to watch again what you learned.`,
+      id: `Semua kata yang pernah kamu temui, per level dan unit. Seluruh ${count(GRAMMAR_BOOK.length, Locale.Id)} poin tata bahasa dengan contoh. Video pendek untuk mengulang materi.`,
+    },
+    art: (locale, ui) => <CardListArt cards={LIBRARY_CARDS} locale={locale} ui={ui} />,
   },
   {
     id: 'china',
@@ -322,8 +364,8 @@ const SYLLABUS_WORDS: Readonly<Partial<Record<HskLevel, number>>> = { 1: 300, 2:
 /** wordsAt is a level's new-word count, zero for the levels above 6 the course does not teach. */
 const wordsAt = (level: HskLevel) => SYLLABUS_WORDS[level] ?? 0;
 
-/** SYLLABUS_GRAMMAR is how many grammar points the 2025 syllabus lists for HSK 1–6 (points 1–459, data/hsk-grammar-2025*.md). */
-const SYLLABUS_GRAMMAR = 459;
+/** SYLLABUS_GRAMMAR is how many grammar points the 2025 syllabus lists for HSK 1–6: the grammar book holds every one. */
+const SYLLABUS_GRAMMAR = GRAMMAR_BOOK.length;
 
 /** HSK_UNITS and HSK_EXERCISES count what the course holds for HSK 1–6, so the page grows with it. */
 const HSK_UNITS = COURSE.length;
@@ -336,7 +378,7 @@ const SYLLABUS_COPY = {
   words: { en: 'words', id: 'kata' },
   grammar: { en: 'grammar', id: 'tata bahasa' },
   units: { en: 'units', id: 'unit' },
-  exercises: { en: 'exercises', id: 'latihan' },
+  mocks: { en: 'mock papers', id: 'soal simulasi' },
   perLevel: { en: 'New words per level', id: 'Kata baru per level' },
 } satisfies Record<string, Gloss>;
 
@@ -364,10 +406,7 @@ function SyllabusSeal(props: { x: number; y: number }) {
   );
 }
 
-/** count writes a number with the thousands mark of the learner's language: 5,334 in English, 5.334 in Indonesian. */
-const count = (n: number, locale: Locale) => n.toLocaleString(locale === Locale.Id ? 'id-ID' : 'en-US');
-
-/** SyllabusArt is the syllabus page: the edition with a seal, four counts of what is covered, and the new words level by level. */
+/** SyllabusArt is the syllabus page: the edition with a seal, four counts of what is covered (words, grammar, units, mock papers), and the new words level by level. */
 function SyllabusArt({ locale, ui }: ArtProps) {
   const red = colorOf(LineId.Hsk);
   const most = Math.max(...HSK_LEVELS.map(wordsAt));
@@ -376,7 +415,7 @@ function SyllabusArt({ locale, ui }: ArtProps) {
     { big: count(total, locale), small: SYLLABUS_COPY.words[locale] },
     { big: count(SYLLABUS_GRAMMAR, locale), small: SYLLABUS_COPY.grammar[locale] },
     { big: count(HSK_UNITS, locale), small: SYLLABUS_COPY.units[locale] },
-    { big: count(HSK_EXERCISES, locale), small: SYLLABUS_COPY.exercises[locale] },
+    { big: count(EXAM_PAPERS.length, locale), small: SYLLABUS_COPY.mocks[locale] },
   ];
   return (
     <Svg width="100%" height="100%" viewBox="0 0 320 250">
@@ -425,12 +464,8 @@ function SyllabusArt({ locale, ui }: ArtProps) {
   );
 }
 
-/** LINE_BADGES is the hanzi on each branch line's card, as on the goal question. */
-const LINE_BADGES: readonly { line: Line; badge: string }[] = [
-  { line: LIFE, badge: '生' },
-  { line: WORK, badge: '职' },
-  { line: STUDY, badge: '留' },
-];
+/** Card is one row of a card-list illustration: a hanzi badge in the row's colour, a name, a detail line and an optional note on the right. */
+type Card = { key: string; badge: string; color: string; edge?: string; title: (locale: Locale) => string; detail: (locale: Locale) => string; note?: (locale: Locale) => string };
 
 /** SECTION_CHARS is how much of a card's second line the section names may fill before it runs off the card. */
 const SECTION_CHARS = 32;
@@ -442,32 +477,118 @@ const sectionNames = (line: Line, locale: Locale) =>
     .map((s) => s.name[locale].replace(/^\dF /, ''))
     .reduce((shown, name) => (shown === '' ? name : `${shown} · ${name}`.length <= SECTION_CHARS ? `${shown} · ${name}` : shown), '');
 
-/** LinesArt shows the three branch lines as cards: badge, name, where they go and how many units are ready. */
-function LinesArt({ locale, ui }: ArtProps) {
+/** lineCard is a branch line's card, with the same hanzi badge as on the goal question. */
+const lineCard = (line: Line, badge: string): Card => ({
+  key: line.id,
+  badge,
+  color: line.color,
+  edge: line.edge,
+  title: (locale) => line.name[locale],
+  detail: (locale) => sectionNames(line, locale),
+  note: (locale) => `${builtUnits(line)} ${INTRO_COPY.units[locale]}`,
+});
+
+/** LINE_CARDS are the three branch lines: where they go and how many units are ready. */
+const LINE_CARDS: readonly Card[] = [lineCard(LIFE, '生'), lineCard(WORK, '职'), lineCard(STUDY, '留')];
+
+/** glossCard is a card whose name and detail are fixed wording. */
+const glossCard = (key: string, badge: string, color: string, title: Gloss, detail: Gloss): Card => ({
+  key,
+  badge,
+  color,
+  title: (locale) => title[locale],
+  detail: (locale) => detail[locale],
+});
+
+/** REVIEW_CARDS are the three ways the Review tab keeps what was learned: spaced word review, the mistake book and weak-spot drills. */
+const REVIEW_CARDS: readonly Card[] = [
+  glossCard('words', '记', colorOf(LineId.Hsk), { en: 'Daily word review', id: 'Ulasan kata harian' }, { en: 'Back just before you would forget', id: 'Muncul tepat sebelum kamu lupa' }),
+  glossCard('mistakes', '错', WORK.color, { en: 'Mistake book', id: 'Buku kesalahan' }, { en: 'Every wrong answer, ready to retry', id: 'Semua jawaban salah, siap diulang' }),
+  glossCard('weak', '练', STUDY.color, { en: 'Weak spots', id: 'Titik lemah' }, { en: 'Drills on the grammar you keep missing', id: 'Latihan tata bahasa yang sering salah' }),
+];
+
+/** LIBRARY_CARDS are what a learner can look up at any time: the words, the grammar book and the videos. */
+const LIBRARY_CARDS: readonly Card[] = [
+  glossCard('words', '词', LIFE.color, { en: 'Words', id: 'Kata' }, { en: 'By level and unit, with search', id: 'Per level dan unit, bisa dicari' }),
+  glossCard('grammar', '语', colorOf(LineId.Hsk), { en: 'Grammar book', id: 'Buku tata bahasa' }, { en: `All ${GRAMMAR_BOOK.length} points, with examples`, id: `Semua ${GRAMMAR_BOOK.length} poin, dengan contoh` }),
+  glossCard('videos', '视', STUDY.color, { en: 'Videos', id: 'Video' }, { en: 'Short dramas and explainers', id: 'Drama pendek dan video penjelasan' }),
+];
+
+/** CardListArt draws up to three cards stacked: badge, name, detail and the note on the right. */
+function CardListArt({ cards, locale, ui }: ArtProps & { cards: readonly Card[] }) {
   return (
     <Svg width="100%" height="100%" viewBox="0 0 320 250">
-      {LINE_BADGES.map(({ line, badge }, i) => {
+      {cards.map((c, i) => {
         const y = 10 + i * 80;
         return (
-          <G key={line.id}>
+          <G key={c.key}>
             <Rect x={8} y={y} width={304} height={68} rx={14} fill={ui.surface} stroke={ui.line} strokeWidth={1.5} />
-            <Rect x={8} y={y} width={6} height={68} rx={3} fill={line.color} />
-            <Rect x={28} y={y + 12} width={44} height={44} rx={11} fill={line.color} />
+            <Rect x={8} y={y} width={6} height={68} rx={3} fill={c.color} />
+            <Rect x={28} y={y + 12} width={44} height={44} rx={11} fill={c.color} />
             <SvgText x={50} y={y + 42} fontSize={22} fill="#fff" textAnchor="middle" fontFamily={FONT.hanzi} fontWeight="700">
-              {badge}
+              {c.badge}
             </SvgText>
             <SvgText x={86} y={y + 30} fontSize={14.5} fill={ui.ink} {...artText}>
-              {line.name[locale]}
+              {c.title(locale)}
             </SvgText>
             <SvgText x={86} y={y + 49} fontSize={11.5} fill={ui.muted} {...artText} fontWeight="500">
-              {sectionNames(line, locale)}
+              {c.detail(locale)}
             </SvgText>
-            <SvgText x={298} y={y + 30} fontSize={12} fill={line.edge} textAnchor="end" {...artText}>
-              {`${builtUnits(line)} ${INTRO_COPY.units[locale]}`}
+            {c.note && (
+              <SvgText x={298} y={y + 30} fontSize={12} fill={c.edge ?? c.color} textAnchor="end" {...artText}>
+                {c.note(locale)}
+              </SvgText>
+            )}
+          </G>
+        );
+      })}
+    </Svg>
+  );
+}
+
+/** SKILLS are the four skills page's tiles: the hanzi for each skill, its name and what the learner does. */
+const SKILLS: readonly { badge: string; color: string; title: Gloss; detail: Gloss }[] = [
+  { badge: '听', color: LIFE.color, title: { en: 'Listen', id: 'Dengar' }, detail: { en: 'Dialogues, stories', id: 'Dialog, cerita' } },
+  { badge: '说', color: colorOf(LineId.Hsk), title: { en: 'Speak', id: 'Bicara' }, detail: { en: 'Say it, get checked', id: 'Ucapkan, lalu dicek' } },
+  { badge: '读', color: STUDY.color, title: { en: 'Read', id: 'Baca' }, detail: { en: 'Pinyin a tap away', id: 'Pinyin sekali ketuk' } },
+  { badge: '写', color: WORK.color, title: { en: 'Write', id: 'Tulis' }, detail: { en: 'Stroke by stroke', id: 'Goresan demi goresan' } },
+];
+
+/** EXERCISE_KINDS counts the kinds of exercise the HSK course uses. */
+const EXERCISE_KINDS = new Set(COURSE.flatMap((u) => u.lessons.flatMap((l) => l.exercises.map((e) => e.kind)))).size;
+
+/** SKILLS_COPY is the line under the four skills. */
+const SKILLS_COPY = {
+  kinds: { en: 'kinds of exercise', id: 'jenis latihan' },
+  exercises: { en: 'exercises', id: 'latihan' },
+} satisfies Record<string, Gloss>;
+
+/** SkillsArt is the four skills as a two-by-two grid, with how many kinds of exercise and exercises train them. */
+function SkillsArt({ locale, ui }: ArtProps) {
+  return (
+    <Svg width="100%" height="100%" viewBox="0 0 320 250">
+      {SKILLS.map((s, i) => {
+        const x = 8 + (i % 2) * 156;
+        const y = 6 + Math.floor(i / 2) * 104;
+        return (
+          <G key={s.badge}>
+            <Rect x={x} y={y} width={148} height={96} rx={14} fill={ui.surface} stroke={ui.line} strokeWidth={1.5} />
+            <Rect x={x + 14} y={y + 14} width={40} height={40} rx={10} fill={s.color} />
+            <SvgText x={x + 34} y={y + 42} fontSize={21} fill="#fff" textAnchor="middle" fontFamily={FONT.hanzi} fontWeight="700">
+              {s.badge}
+            </SvgText>
+            <SvgText x={x + 64} y={y + 40} fontSize={15} fill={ui.ink} {...artText}>
+              {s.title[locale]}
+            </SvgText>
+            <SvgText x={x + 14} y={y + 78} fontSize={11.5} fill={ui.muted} {...artText} fontWeight="500">
+              {s.detail[locale]}
             </SvgText>
           </G>
         );
       })}
+      <SvgText x={160} y={238} fontSize={12} fill={ui.muted} textAnchor="middle" {...artText} fontWeight="500">
+        {`${EXERCISE_KINDS} ${SKILLS_COPY.kinds[locale]} · ${count(HSK_EXERCISES, locale)} ${SKILLS_COPY.exercises[locale]}`}
+      </SvgText>
     </Svg>
   );
 }
