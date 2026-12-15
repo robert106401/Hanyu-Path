@@ -374,7 +374,7 @@ function SyllabusArt({ locale, ui }: ArtProps) {
             </SvgText>
             <Rect x={x} y={228 - h} width={44} height={h} rx={6} fill={themeOf(level).bg} />
             <SvgText x={x + 22} y={245} fontSize={11} fill={ui.muted} textAnchor="middle" {...artText}>
-              HSK {level}
+              {`HSK ${level}`}
             </SvgText>
           </G>
         );
