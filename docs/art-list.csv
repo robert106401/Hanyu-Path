@@ -5372,51 +5372,51 @@ yibeizi-all.webp,一辈子,yíbèizi,all one's life,6,hsk6-u44,optional,hanzi-ca
 jin-give.webp,尽,jǐn,to give priority to; to the utmost,6,hsk6-u44,optional,hanzi-card,,
 gu-attend.webp,顾,gù,to attend to; to consider,6,hsk6-u44,optional,hanzi-card,,
 yuanman-satisfactory.webp,圆满,yuánmǎn,satisfactory; complete,6,hsk6-u44,optional,hanzi-card,,
-chaofan-fried.webp,炒饭,chǎofàn,fried rice,1,life-eat-menu,core,svg,src/components/scenes/life.tsx:78,Box
-kele-cola.webp,可乐,kělè,cola,1,life-eat-menu,core,svg,src/components/scenes/life.tsx:91,Box
-maidan-bill.webp,买单,mǎidān,"the bill, please; to pay the bill",1,life-eat-menu,core,svg,src/components/scenes/life.tsx:103,Box Label Sparkle
-qingzhen-halal.webp,清真,qīngzhēn,halal,3,life-eat-halal,core,svg,src/components/scenes/tracks.tsx:103,Box HalalMark Sparkle
-zhurou-pork.webp,猪肉,zhūròu,pork,3,life-eat-halal,core,svg,src/components/scenes/tracks.tsx:113,Box Animal Meat
-musilin-muslim.webp,穆斯林,mùsīlín,Muslim,3,life-eat-halal,core,svg,src/components/scenes/tracks.tsx:120,Box Worker
-yeguo-coconut.webp,椰果,yēguǒ,coconut jelly (nata de coco),3,life-eat-tea,core,svg,src/components/scenes/life-eat.tsx:51,Box Cup
-buding-pudding.webp,布丁,bùdīng,pudding,3,life-eat-tea,core,svg,src/components/scenes/life-eat.tsx:61,Box
-beizhu-note.webp,备注,bèizhù,note (on an order),4,life-eat-delivery,core,svg,src/components/scenes/life-eat.tsx:69,Box
-weila-mildly.webp,微辣,wēilà,mildly spicy,4,life-eat-delivery,core,svg,src/components/scenes/life-eat.tsx:77,Box
-canju-cutlery.webp,餐具,cānjù,"cutlery (chopsticks, spoon)",4,life-eat-delivery,core,svg,src/components/scenes/life-eat.tsx:87,Box
-weihao-last.webp,尾号,wěihào,last digits (of a number plate or phone number),2,life-go-taxi,core,svg,src/components/scenes/life-go.tsx:31,Box Label
-daohang-navigation.webp,导航,dǎoháng,navigation (app); to navigate,2,life-go-taxi,core,svg,src/components/scenes/life-go.tsx:42,Box
-haoxian-metro.webp,号线,hàoxiàn,(metro) line No.,3,life-go-metro,core,svg,src/components/scenes/life.tsx:114,Box Label
-zhongdianzhan-last.webp,终点站,zhōngdiǎnzhàn,last stop; terminus,3,life-go-metro,core,svg,src/components/scenes/life.tsx:125,Box
-houcheshi-waiting.webp,候车室,hòuchēshì,waiting hall (at a station),3,life-go-train,core,svg,src/components/scenes/life-go.tsx:53,Box Label
-bianjian-border.webp,边检,biānjiǎn,border control; immigration,4,life-go-airport,core,svg,src/components/scenes/life-go.tsx:70,Box
-zhiwen-fingerprint.webp,指纹,zhǐwén,fingerprint,4,life-go-airport,core,svg,src/components/scenes/life-go.tsx:82,Box
-fangka-room.webp,房卡,fángkǎ,room key card,3,life-stay-hotel,core,svg,src/components/scenes/life.tsx:136,Box Label
-tuifang-check.webp,退房,tuìfáng,to check out (of a hotel),3,life-stay-hotel,core,svg,src/components/scenes/life.tsx:158,Box
-baoxiu-report.webp,报修,bàoxiū,to report something for repair,3,life-stay-repair,core,svg,src/components/scenes/life-stay.tsx:29,Box Label Wrench
-kanfang-view.webp,看房,kànfáng,to view a flat,4,life-stay-rent,core,svg,src/components/scenes/life-stay.tsx:41,Box
-ya-yi-fu-san-month.webp,押一付三,yā yī fù sān,"one month's deposit, three months' rent up front",4,life-stay-rent,core,svg,src/components/scenes/life-stay.tsx:54,Box Label
-ping-measure.webp,瓶,píng,(measure word) bottle of,1,life-shop-store,core,svg,src/components/scenes/life-shop.tsx:39,Box
-fukuanma-payment.webp,付款码,fùkuǎnmǎ,payment code (you show it),4,life-shop-scan,core,svg,src/components/scenes/life.tsx:236,Box Phone QrCode
-shoukuanma-shop.webp,收款码,shōukuǎnmǎ,shop's QR code (you scan it),4,life-shop-scan,core,svg,src/components/scenes/life.tsx:246,Box QrCode
-chima-size.webp,尺码,chǐmǎ,size (of clothes or shoes),3,life-shop-return,core,svg,src/components/scenes/life-shop.tsx:58,Box Label
-biaoqian-tag.webp,标签,biāoqiān,tag; label,3,life-shop-return,core,svg,src/components/scenes/life-shop.tsx:68,Box Label
-yisui-fragile.webp,易碎,yìsuì,fragile,4,life-shop-parcel,core,svg,src/components/scenes/life-shop.tsx:82,Box Carton
-wuliu-delivery.webp,物流,wùliú,delivery status; logistics,4,life-shop-parcel,core,svg,src/components/scenes/life-shop.tsx:93,Box
-jiaofei-pay.webp,缴费,jiǎofèi,to pay (a bill or fee),3,life-care-doctor,core,svg,src/components/scenes/life-care.tsx:50,Box Label
-huayan-lab.webp,化验,huàyàn,lab test; to have a lab test,3,life-care-doctor,core,svg,src/components/scenes/life-care.tsx:61,Box
-yaofang-hospital.webp,药房,yàofáng,(hospital) pharmacy,3,life-care-doctor,core,svg,src/components/scenes/life-care.tsx:76,Box Cross
-xia-shrimp.webp,虾,xiā,shrimp; prawn,4,life-care-allergy,core,svg,src/components/scenes/life-care.tsx:93,Box
-chuangketie-plaster.webp,创可贴,chuāngkětiē,plaster; adhesive bandage,4,life-care-allergy,core,svg,src/components/scenes/life-care.tsx:109,Box
-yaoxiang-first.webp,药箱,yàoxiāng,first-aid kit; medicine box,4,life-care-allergy,core,svg,src/components/scenes/life-care.tsx:124,Box Cross
-jiaonang-capsule.webp,胶囊,jiāonáng,capsule,4,life-care-label,core,svg,src/components/scenes/life-care.tsx:133,Box Capsule
-wenshui-warm.webp,温水,wēnshuǐ,warm water,4,life-care-label,core,svg,src/components/scenes/life-care.tsx:141,Box
-yunfu-pregnant.webp,孕妇,yùnfù,pregnant woman,4,life-care-label,core,svg,src/components/scenes/life-care.tsx:153,Box
-weixin-wechat.webp,微信,Wēixìn,WeChat,3,life-friends-add,core,svg,src/components/scenes/life.tsx:207,Box Phone Sparkle
-chun-jie-spring.webp,春节,Chūn Jié,Spring Festival,5,life-friends-festival,core,svg,src/components/scenes/life-friends.tsx:44,Box Burst
-chunlian-spring.webp,春联,chūnlián,Spring Festival couplets (red paper scrolls by the door),4,life-friends-festival,core,svg,src/components/scenes/life-friends.tsx:64,Box Scroll
-wanshi-ruyi-may.webp,万事如意,wànshì rúyì,may everything go your way,4,life-friends-festival,core,svg,src/components/scenes/life-friends.tsx:80,Box
-shiwu-zhaoling-lost.webp,失物招领,shīwù zhāolǐng,lost and found,3,life-friends-phone,core,svg,src/components/scenes/life-friends.tsx:91,Box
-shoujike-phone.webp,手机壳,shǒujīké,phone case,3,life-friends-phone,core,svg,src/components/scenes/life-friends.tsx:106,Box
+chaofan-fried.webp,炒饭,chǎofàn,fried rice,1,life-eat-menu,core,image,src/components/scenes/life.tsx:78,Box
+kele-cola.webp,可乐,kělè,cola,1,life-eat-menu,core,image,src/components/scenes/life.tsx:91,Box
+maidan-bill.webp,买单,mǎidān,"the bill, please; to pay the bill",1,life-eat-menu,core,image,src/components/scenes/life.tsx:103,Box Label Sparkle
+qingzhen-halal.webp,清真,qīngzhēn,halal,3,life-eat-halal,core,image,src/components/scenes/tracks.tsx:103,Box HalalMark Sparkle
+zhurou-pork.webp,猪肉,zhūròu,pork,3,life-eat-halal,core,image,src/components/scenes/tracks.tsx:113,Box Animal Meat
+musilin-muslim.webp,穆斯林,mùsīlín,Muslim,3,life-eat-halal,core,image,src/components/scenes/tracks.tsx:120,Box Worker
+yeguo-coconut.webp,椰果,yēguǒ,coconut jelly (nata de coco),3,life-eat-tea,core,image,src/components/scenes/life-eat.tsx:51,Box Cup
+buding-pudding.webp,布丁,bùdīng,pudding,3,life-eat-tea,core,image,src/components/scenes/life-eat.tsx:61,Box
+beizhu-note.webp,备注,bèizhù,note (on an order),4,life-eat-delivery,core,image,src/components/scenes/life-eat.tsx:69,Box
+weila-mildly.webp,微辣,wēilà,mildly spicy,4,life-eat-delivery,core,image,src/components/scenes/life-eat.tsx:77,Box
+canju-cutlery.webp,餐具,cānjù,"cutlery (chopsticks, spoon)",4,life-eat-delivery,core,image,src/components/scenes/life-eat.tsx:87,Box
+weihao-last.webp,尾号,wěihào,last digits (of a number plate or phone number),2,life-go-taxi,core,image,src/components/scenes/life-go.tsx:31,Box Label
+daohang-navigation.webp,导航,dǎoháng,navigation (app); to navigate,2,life-go-taxi,core,image,src/components/scenes/life-go.tsx:42,Box
+haoxian-metro.webp,号线,hàoxiàn,(metro) line No.,3,life-go-metro,core,image,src/components/scenes/life.tsx:114,Box Label
+zhongdianzhan-last.webp,终点站,zhōngdiǎnzhàn,last stop; terminus,3,life-go-metro,core,image,src/components/scenes/life.tsx:125,Box
+houcheshi-waiting.webp,候车室,hòuchēshì,waiting hall (at a station),3,life-go-train,core,image,src/components/scenes/life-go.tsx:53,Box Label
+bianjian-border.webp,边检,biānjiǎn,border control; immigration,4,life-go-airport,core,image,src/components/scenes/life-go.tsx:70,Box
+zhiwen-fingerprint.webp,指纹,zhǐwén,fingerprint,4,life-go-airport,core,image,src/components/scenes/life-go.tsx:82,Box
+fangka-room.webp,房卡,fángkǎ,room key card,3,life-stay-hotel,core,image,src/components/scenes/life.tsx:136,Box Label
+tuifang-check.webp,退房,tuìfáng,to check out (of a hotel),3,life-stay-hotel,core,image,src/components/scenes/life.tsx:158,Box
+baoxiu-report.webp,报修,bàoxiū,to report something for repair,3,life-stay-repair,core,image,src/components/scenes/life-stay.tsx:29,Box Label Wrench
+kanfang-view.webp,看房,kànfáng,to view a flat,4,life-stay-rent,core,image,src/components/scenes/life-stay.tsx:41,Box
+ya-yi-fu-san-month.webp,押一付三,yā yī fù sān,"one month's deposit, three months' rent up front",4,life-stay-rent,core,image,src/components/scenes/life-stay.tsx:54,Box Label
+ping-measure.webp,瓶,píng,(measure word) bottle of,1,life-shop-store,core,image,src/components/scenes/life-shop.tsx:39,Box
+fukuanma-payment.webp,付款码,fùkuǎnmǎ,payment code (you show it),4,life-shop-scan,core,image,src/components/scenes/life.tsx:236,Box Phone QrCode
+shoukuanma-shop.webp,收款码,shōukuǎnmǎ,shop's QR code (you scan it),4,life-shop-scan,core,image,src/components/scenes/life.tsx:246,Box QrCode
+chima-size.webp,尺码,chǐmǎ,size (of clothes or shoes),3,life-shop-return,core,image,src/components/scenes/life-shop.tsx:58,Box Label
+biaoqian-tag.webp,标签,biāoqiān,tag; label,3,life-shop-return,core,image,src/components/scenes/life-shop.tsx:68,Box Label
+yisui-fragile.webp,易碎,yìsuì,fragile,4,life-shop-parcel,core,image,src/components/scenes/life-shop.tsx:82,Box Carton
+wuliu-delivery.webp,物流,wùliú,delivery status; logistics,4,life-shop-parcel,core,image,src/components/scenes/life-shop.tsx:93,Box
+jiaofei-pay.webp,缴费,jiǎofèi,to pay (a bill or fee),3,life-care-doctor,core,image,src/components/scenes/life-care.tsx:50,Box Label
+huayan-lab.webp,化验,huàyàn,lab test; to have a lab test,3,life-care-doctor,core,image,src/components/scenes/life-care.tsx:61,Box
+yaofang-hospital.webp,药房,yàofáng,(hospital) pharmacy,3,life-care-doctor,core,image,src/components/scenes/life-care.tsx:76,Box Cross
+xia-shrimp.webp,虾,xiā,shrimp; prawn,4,life-care-allergy,core,image,src/components/scenes/life-care.tsx:93,Box
+chuangketie-plaster.webp,创可贴,chuāngkětiē,plaster; adhesive bandage,4,life-care-allergy,core,image,src/components/scenes/life-care.tsx:109,Box
+yaoxiang-first.webp,药箱,yàoxiāng,first-aid kit; medicine box,4,life-care-allergy,core,image,src/components/scenes/life-care.tsx:124,Box Cross
+jiaonang-capsule.webp,胶囊,jiāonáng,capsule,4,life-care-label,core,image,src/components/scenes/life-care.tsx:133,Box Capsule
+wenshui-warm.webp,温水,wēnshuǐ,warm water,4,life-care-label,core,image,src/components/scenes/life-care.tsx:141,Box
+yunfu-pregnant.webp,孕妇,yùnfù,pregnant woman,4,life-care-label,core,image,src/components/scenes/life-care.tsx:153,Box
+weixin-wechat.webp,微信,Wēixìn,WeChat,3,life-friends-add,core,image,src/components/scenes/life.tsx:207,Box Phone Sparkle
+chun-jie-spring.webp,春节,Chūn Jié,Spring Festival,5,life-friends-festival,core,image,src/components/scenes/life-friends.tsx:44,Box Burst
+chunlian-spring.webp,春联,chūnlián,Spring Festival couplets (red paper scrolls by the door),4,life-friends-festival,core,image,src/components/scenes/life-friends.tsx:64,Box Scroll
+wanshi-ruyi-may.webp,万事如意,wànshì rúyì,may everything go your way,4,life-friends-festival,core,image,src/components/scenes/life-friends.tsx:80,Box
+shiwu-zhaoling-lost.webp,失物招领,shīwù zhāolǐng,lost and found,3,life-friends-phone,core,image,src/components/scenes/life-friends.tsx:91,Box
+shoujike-phone.webp,手机壳,shǒujīké,phone case,3,life-friends-phone,core,image,src/components/scenes/life-friends.tsx:106,Box
 daiwei-dewi.webp,黛薇,Dàiwēi,Dewi (name),3,work-first-day,core,svg,src/components/scenes/tracks.tsx:145,Box Worker
 zhang-jingli-manager.webp,张经理,Zhāng jīnglǐ,Manager Zhang,3,work-1f-tasks,core,svg,src/components/scenes/work.tsx:114,Backdrop Bust NamePlate
 xiao-chen-xiao.webp,小陈,Xiǎo Chén,Xiao Chen (colleague),3,work-1f-tasks,core,svg,src/components/scenes/work.tsx:122,Backdrop Bust
