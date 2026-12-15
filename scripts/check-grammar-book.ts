@@ -26,6 +26,8 @@ for (const p of GRAMMAR_BOOK) {
       if (!w) issues.push(`${p.id}: unknown word ${t} in ${sentenceText(s)}`);
       else if ((LEVEL_OF[t] ?? w.level) > p.level && !ALLOWED[p.id]?.includes(t)) issues.push(`${p.id}: ${t} is HSK ${w.level} in ${sentenceText(s)}`);
     }
+  const phrases = /短语|结构类型|功能类型|数|表示法|表达法/.test(p.detail + p.content);
+  for (const s of p.examples) if (!phrases && !/[。？！]$/.test(sentenceText(s))) issues.push(`${p.id}: "${sentenceText(s)}" is not a whole sentence`);
   const items = syllabusItems(p);
   const named = items.filter((item) => item.split(/[…/]/).every((part) => p.title.en.includes(part)));
   if (named.length && named.length < items.length && !p.title.en.endsWith('…')) issues.push(`${p.id} ${p.title.en}: the title names only some items; name them all or end it with …`);
