@@ -11,7 +11,7 @@ import type { Progress } from './progress';
 export const LessonState = { Done: 'done', Skipped: 'skipped', Current: 'current', Locked: 'locked' } as const;
 export type LessonState = (typeof LessonState)[keyof typeof LessonState];
 
-type CourseProgress = Pick<Progress, 'completed' | 'skipped'>;
+export type CourseProgress = Pick<Progress, 'completed' | 'skipped'>;
 
 const TRUNK_LESSONS: readonly Lesson[] = COURSE.flatMap((u) => u.lessons);
 const UNIT_OF_LESSON = new Map(COURSE.flatMap((u) => u.lessons.map((l) => [l.id, u] as const)));
@@ -20,6 +20,12 @@ const UNIT_OF_LESSON = new Map(COURSE.flatMap((u) => u.lessons.map((l) => [l.id,
 export function currentLesson(p: CourseProgress): Lesson | null {
   return TRUNK_LESSONS.find((l) => !p.completed.includes(l.id) && !p.skipped.includes(UNIT_OF_LESSON.get(l.id)?.id ?? '')) ?? null;
 }
+
+/** currentLevel is the HSK level of the next lesson to study, or the last level once the course is done. */
+export const currentLevel = (p: CourseProgress): HskLevel => {
+  const id = currentLesson(p)?.id;
+  return (id ? UNIT_OF_LESSON.get(id)?.level : undefined) ?? COURSE[COURSE.length - 1].level;
+};
 
 /** lessonState says where one trunk lesson stands, given the current lesson worked out once per render. */
 export function lessonState(p: CourseProgress, lesson: Lesson, current: Lesson | null): LessonState {

@@ -13,7 +13,8 @@ import type { ExamPaper } from './src/exam/types';
 import { AccountScreen } from './src/screens/AccountScreen';
 import { CelebrationScreen, playMomentSound } from './src/screens/CelebrationScreen';
 import { ExamScreen } from './src/screens/ExamScreen';
-import { ExamsScreen } from './src/screens/ExamsScreen';
+import { ExamsScreen, type ExamShelf } from './src/screens/ExamsScreen';
+import { reportHandIn } from './src/exam/stats';
 import { ExploreScreen, ExploreSection } from './src/screens/ExploreScreen';
 import { TalkScreen } from './src/screens/TalkScreen';
 import { VideosScreen } from './src/screens/VideosScreen';
@@ -24,7 +25,7 @@ import { SessionMode, SessionScreen, type SessionResult } from './src/screens/Se
 import { WordsScreen } from './src/screens/WordsScreen';
 import { OnboardingFlow } from './src/screens/onboarding/OnboardingFlow';
 import { TestScreen, type SkipChoice } from './src/screens/placement/TestScreen';
-import { passedLessons, unitsToSkip, wordsToConfirm } from './src/state/course';
+import { currentLevel, passedLessons, unitsToSkip, wordsToConfirm } from './src/state/course';
 import type { TestSpec } from './src/state/testRun';
 import type { Invite } from './src/sharing/card';
 import { browserLocale, takeInvite } from './src/sharing/invite';
@@ -51,7 +52,7 @@ const invite = takeInvite();
 
 /** Route is the screen currently shown; a session knows whether it is a lesson or a mistake review. */
 type Route =
-  | { screen: 'home'; tab: Tab; section?: ExploreSection }
+  | { screen: 'home'; tab: Tab; section?: ExploreSection; shelf?: ExamShelf }
   | { screen: 'lesson'; lesson: Lesson; attempt: number }
   | { screen: 'review'; items: readonly SessionItem[]; attempt: number }
   | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
@@ -286,9 +287,12 @@ function Main() {
           key={`${route.paper.id}-${route.attempt}`}
           paper={route.paper}
           locale={progress.locale}
-          onExit={() => setRoute({ screen: 'home', tab: Tab.Exams })}
+          onExit={() => setRoute({ screen: 'home', tab: Tab.Exams, shelf: route.paper.level })}
           onRetry={() => setRoute({ screen: 'exam', paper: route.paper, attempt: Date.now() })}
-          onHandedIn={(attempt) => apply({ type: 'examFinished', paperId: route.paper.id, attempt })}
+          onHandedIn={(attempt) => {
+            apply({ type: 'examFinished', paperId: route.paper.id, attempt });
+            reportHandIn(route.paper.id, attempt.total);
+          }}
         />
       );
     }
@@ -365,6 +369,8 @@ function Main() {
             <ExamsScreen
               locale={progress.locale}
               exams={progress.exams}
+              course={progress}
+              shelf={route.shelf ?? currentLevel(progress)}
               onStart={(paper) => setRoute({ screen: 'exam', paper, attempt: Date.now() })}
             />
           )}
