@@ -2,6 +2,8 @@ import { useState, type ReactNode } from 'react';
 import type { LineId } from '../../content/lines';
 import type { Locale } from '../../content/types';
 import { startingLine } from '../lines/LineHome';
+import { AccountStatus, useAccount } from '../../account/account';
+import { AccountStep } from './AccountStep';
 import { GoalStep } from './GoalStep';
 import { IntroStep } from './IntroStep';
 import { LinesTourStep } from './LinesTourStep';
@@ -13,6 +15,7 @@ import { LocaleSwitch, type StepCount } from './parts';
  */
 type FirstRunStep =
   | { kind: 'intro' }
+  | { kind: 'account'; signIn: boolean }
   | { kind: 'goal'; goals: readonly LineId[] }
   | { kind: 'level'; goals: readonly LineId[] }
   | { kind: 'tour'; goals: readonly LineId[] };
@@ -21,7 +24,8 @@ type FirstRunStep =
 export type LevelSlot = { next: () => void; back: () => void; step: StepCount };
 
 /**
- * FirstRun greets a new learner: a short swipeable intro to the app, what they want Chinese for,
+ * FirstRun greets a new learner: a short swipeable intro to the app, the account front door
+ * (sign up, sign in, or carry on as a guest), what they want Chinese for,
  * then the line map with where they start and how to switch. The level question from the
  * placement work slots in between them. Each question can step back to the one before.
  */
@@ -39,13 +43,38 @@ export function FirstRun(props: {
   onLevelReopened: () => void;
   onDone: () => void;
 }) {
-  const [step, setStep] = useState<FirstRunStep>(props.intro ? { kind: 'intro' } : { kind: 'goal', goals: [] });
+  const { account } = useAccount();
+  // The front door shows only where accounts exist and nobody is signed in yet; signing in there moves straight on.
+  const askAccount = account.status === AccountStatus.Guest;
+  const [chosen, setStep] = useState<FirstRunStep>(props.intro ? { kind: 'intro' } : { kind: 'goal', goals: [] });
+  const step: FirstRunStep = chosen.kind === 'account' && !askAccount ? { kind: 'goal', goals: [] } : chosen;
   const top = <LocaleSwitch locale={props.locale} onLocale={props.onLocale} />;
-  // The questions are counted without the intro: goals, the level when it is asked, and the line map.
+  // The questions are counted without the intro and the account: goals, the level when it is asked, and the line map.
   const of = props.level ? 3 : 2;
-  const goalBack = props.intro ? () => setStep({ kind: 'intro' }) : undefined;
+  const toAccount = (signIn: boolean) => setStep(askAccount ? { kind: 'account', signIn } : { kind: 'goal', goals: [] });
+  const goalBack = props.intro ? () => setStep(askAccount ? { kind: 'account', signIn: false } : { kind: 'intro' }) : undefined;
 
-  if (step.kind === 'intro') return <IntroStep locale={props.locale} top={top} onDone={() => setStep({ kind: 'goal', goals: [] })} />;
+  if (step.kind === 'intro')
+    return (
+      <IntroStep
+        locale={props.locale}
+        top={top}
+        onDone={() => toAccount(false)}
+        onSignIn={askAccount ? () => toAccount(true) : undefined}
+      />
+    );
+
+  if (step.kind === 'account')
+    return (
+      <AccountStep
+        key={String(step.signIn)}
+        locale={props.locale}
+        top={top}
+        signIn={step.signIn}
+        onBack={() => setStep({ kind: 'intro' })}
+        onGuest={() => setStep({ kind: 'goal', goals: [] })}
+      />
+    );
 
   if (step.kind === 'goal')
     return (

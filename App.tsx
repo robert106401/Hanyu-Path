@@ -16,6 +16,7 @@ import { ExamScreen } from './src/screens/ExamScreen';
 import { ExamsScreen, type ExamShelf } from './src/screens/ExamsScreen';
 import { reportHandIn } from './src/exam/stats';
 import { ExploreScreen, ExploreSection } from './src/screens/ExploreScreen';
+import { TalkScreen } from './src/screens/TalkScreen';
 import { VideosScreen } from './src/screens/VideosScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
 import { FirstRun, type LevelSlot } from './src/screens/onboarding/FirstRun';
@@ -103,6 +104,11 @@ function Main() {
     setAdopted(session.revision);
     const incoming = session.progress;
     const signedIn = session.account.status === AccountStatus.SignedIn;
+    // A returning learner who signs in at the first-run front door goes straight to their path.
+    if (incoming && signedIn && route.screen === 'firstRun' && incoming.placed) {
+      setFirstRunPending(false);
+      setRoute({ screen: 'home', tab: Tab.Learn });
+    }
     if (incoming)
       setProgress((p) => {
         const next = signedIn ? mergeProgress(p, incoming) : incoming;
@@ -347,6 +353,7 @@ function Main() {
               onConfirm={(words) => setRoute({ screen: 'srs', items: buildConfirm(progress.deck, words), attempt: Date.now() })}
             />
           )}
+          {tab === Tab.Talk && <TalkScreen locale={progress.locale} />}
           {tab === Tab.Videos && <VideosScreen locale={progress.locale} />}
           {tab === Tab.Mistakes && (
             <MistakesScreen

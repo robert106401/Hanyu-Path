@@ -32,7 +32,7 @@ const STRINGS = {
     id: 'Cek kotak masukmu untuk tautan atur ulang.',
   },
   learner: { en: 'Learner', id: 'Pelajar' },
-  synced: { en: 'Progress saved to the cloud', id: 'Kemajuan tersimpan di cloud' },
+  synced: { en: 'Saved to the cloud', id: 'Tersimpan di cloud' },
   syncing: { en: 'Syncing…', id: 'Menyinkronkan…' },
   offline: { en: 'Offline · will sync later', id: 'Offline · disinkronkan nanti' },
   streakDays: { en: 'Day streak', id: 'Hari beruntun' },
@@ -48,11 +48,40 @@ const STRINGS = {
   deleteConfirm: { en: 'Delete forever', id: 'Hapus permanen' },
   cancel: { en: 'Cancel', id: 'Batal' },
   loading: { en: 'Checking your account…', id: 'Memeriksa akunmu…' },
+  guest: { en: 'Guest', id: 'Tamu' },
+  guestNote: { en: 'Progress is saved on this device only', id: 'Kemajuan hanya tersimpan di perangkat ini' },
+  accountTitle: { en: 'Account', id: 'Akun' },
+  signedInAs: { en: 'Signed in as', id: 'Masuk sebagai' },
+  close: { en: 'Close', id: 'Tutup' },
+  haveAccountAsk: { en: 'Already have an account?', id: 'Sudah punya akun?' },
+  frontTitle: { en: 'Save your path', id: 'Simpan jalurmu' },
+  frontHint: {
+    en: 'A free account keeps your progress safe. Or start as a guest and sign up later.',
+    id: 'Akun gratis menjaga kemajuanmu tetap aman. Atau mulai sebagai tamu dan daftar nanti.',
+  },
+  perkDevices: { en: 'Same progress on phone and web', id: 'Kemajuan sama di HP dan web' },
+  perkSafe: { en: 'Streak and words backed up', id: 'Runtunan dan kosakata tersimpan' },
+  perkFree: { en: 'Free, one step', id: 'Gratis, satu langkah' },
+  emailHint: {
+    en: "New here? We'll create your account. Been here before? We'll sign you in.",
+    id: 'Baru? Kami buatkan akunmu. Sudah pernah? Kami langsung masukkan.',
+  },
+  continue: { en: 'Continue', id: 'Lanjut' },
+  authCta: { en: 'Sign in or sign up', id: 'Masuk atau daftar' },
+  emailCta: { en: 'Continue with email', id: 'Lanjutkan dengan email' },
+  guestCta: { en: 'Continue as guest', id: 'Lanjut sebagai tamu' },
+  guestHint: {
+    en: 'Every lesson works without an account. Sign up any time from Me.',
+    id: 'Semua pelajaran bisa dipakai tanpa akun. Daftar kapan saja di Saya.',
+  },
 } as const satisfies Record<string, Gloss>;
 
 const ERROR_TEXT: Record<AuthError, Gloss> = {
   invalidEmail: { en: 'Please enter a valid email address.', id: 'Masukkan alamat email yang valid.' },
-  wrongPassword: { en: 'Email or password is incorrect.', id: 'Email atau kata sandi salah.' },
+  wrongPassword: {
+    en: 'That password does not match this email. Signed up with Google? Use the Google button.',
+    id: 'Kata sandi tidak cocok dengan email ini. Daftar dengan Google? Pakai tombol Google.',
+  },
   weakPassword: { en: 'Use at least 6 characters for your password.', id: 'Kata sandi minimal 6 karakter.' },
   emailInUse: {
     en: 'This email already has an account. Try signing in.',
