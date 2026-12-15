@@ -28,16 +28,16 @@ App 里每个生词都配一张图。现在有两套：代码画的 SVG（`src/c
 | 项目 | 要求 | 原因 |
 | --- | --- | --- |
 | 格式 | WebP（`.webp`） | 三端都支持，体积最小 |
-| 尺寸 | **640 × 480 像素**，横版 4:3 | App 里图最大显示约 200 点宽，iPhone 3 倍屏刚好清晰 |
-| 体积 | **每张不超过 50 KB**，一般 20–40 KB | 2,000 多张图都要装进 App；超出 `check:content` 会报错 |
-| 背景 | 画满整张，不透明，不要白边 | App 会把四角裁成圆角（约 4%），重要内容离边缘至少 24 px |
+| 尺寸 | **480 × 360 像素**，横版 4:3 | App 里图最大显示约 200 点宽，2 倍屏清晰；再大只是多占空间和流量 |
+| 体积 | **每张不超过 24 KB**，一般 10–20 KB（WebP 质量 75–80） | 2,000 多张图都要装进 App，网页按需下载也要省流量（12-15 Hui 要求）；超出 `check:content` 会报错 |
+| 背景 | 画满整张，不透明，不要白边 | App 会把四角裁成圆角（约 4%），重要内容离边缘至少 18 px |
 | 文字 | 图里**不要放文字**（汉字、拼音、英文都不要） | 题目常常是“看图选词”，图里有字等于给答案；而且要同时服务英文和印尼文用户 |
 
 转换示例（任选其一）：
 
 ```bash
-cwebp -q 75 -resize 640 480 原图.png -o assets/art/words/zou-lu-walk.webp
-magick 原图.png -resize 640x480^ -gravity center -extent 640x480 -quality 75 assets/art/words/zou-lu-walk.webp
+cwebp -q 80 -resize 480 360 原图.png -o assets/art/words/zou-lu-walk.webp
+magick 原图.png -resize 480x360^ -gravity center -extent 480x360 -quality 80 assets/art/words/zou-lu-walk.webp
 ```
 
 ## 3. 风格要求
@@ -64,7 +64,7 @@ magick 原图.png -resize 640x480^ -gravity center -extent 640x480 -quality 75 a
 
 `check:content` 会因为这些情况失败：
 
-- 图片不是 WebP、不是 640×480、超过 50 KB；
+- 图片不是 WebP、不是 480×360、超过 24 KB；
 - 文件名对不上任何词（拼错了，或者不在清单里）；
 - 加了或删了图片但没跑 `npm run art:sync`。
 
