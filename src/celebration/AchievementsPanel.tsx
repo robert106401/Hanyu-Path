@@ -79,7 +79,7 @@ export function AchievementsCard(props: { progress: Progress; onOpen: () => void
       </View>
       <View style={styles.strip}>
         {strip.map((b) => (
-          <BadgeSeal key={b.id} glyph={b.glyph} tone={b.tone} size={44} locked={!feats.badges.includes(b.id)} />
+          <BadgeSeal key={b.id} id={b.id} glyph={b.glyph} tone={b.tone} size={44} locked={!feats.badges.includes(b.id)} />
         ))}
       </View>
       <View style={styles.counts}>
