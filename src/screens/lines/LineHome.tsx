@@ -565,55 +565,18 @@ export function WorkTower(props: LineHomeProps) {
   const section = line.sections[floor];
   const floors = line.sections.filter((s) => !s.pack);
   const packs = line.sections.filter((s) => s.pack);
-  const floorRow = (key: string, icon: string, name: string, detail: string, on: boolean, built: boolean, onPress: () => void) => (
-    <Pressable
-      key={key}
-      accessibilityRole="tab"
-      accessibilityState={{ selected: on }}
-      accessibilityLabel={name}
-      onPress={onPress}
-      style={[styles.floor, on && { backgroundColor: line.soft, borderColor: line.color }]}
-    >
-      <View style={[styles.floorNo, { backgroundColor: on ? line.color : built ? line.soft : UI.locked }]}>
-        <Text style={[styles.floorNoText, !on && { color: built ? line.edge : UI.muted }]}>{icon}</Text>
-      </View>
-      <View style={styles.flex}>
-        <Text style={styles.floorName}>{name}</Text>
-        <Text style={styles.floorDetail}>{detail}</Text>
-      </View>
-      <View style={styles.windows}>
-        {[0, 1, 2].map((w) => (
-          <View key={w} style={[styles.window, on && { backgroundColor: '#FFE7A3' }]} />
-        ))}
-      </View>
-    </Pressable>
-  );
+  const stations = floors.map((s) => stationOf(s.id, s.icon, s.name[locale].replace(/^\dF /, ''), [s], completed));
+  if (packs.length > 0) stations.push(stationOf('packs', `${floors.length + 1}F`, LINE_COPY.packs[locale], packs, completed));
+  const openPacks = () => setFloor(line.sections.indexOf(packs[Math.max(0, packs.findIndex((s) => s.stops.some((st) => st.unit && !unitDone(st.unit, completed))))]));
   return (
     <ScrollView contentContainerStyle={styles.scroll}>
       <Text style={[styles.company, { color: line.edge }]}>{LINE_COPY.company[locale]}</Text>
-      <View style={styles.tower}>
-        <View style={[styles.roof, { backgroundColor: line.edge }]} />
-        {packs.length > 0 &&
-          floorRow(
-            'packs',
-            `${floors.length + 1}F`,
-            LINE_COPY.packs[locale],
-            `${packs.length} ${LINE_COPY.departments[locale]}`,
-            !!section.pack,
-            packs.some((s) => s.stops.some((st) => st.unit)),
-            () => setFloor(line.sections.indexOf(packs[Math.max(0, packs.findIndex((s) => s.stops.some((st) => st.unit && !unitDone(st.unit, completed))))])),
-          )}
-        {[...floors].reverse().map((s) => {
-          const built = s.stops.filter((st) => st.unit).length;
-          const finished = stopsDone({ ...line, sections: [s] }, completed);
-          const detail = `${finished}/${s.stops.length} ${LINE_COPY.units[locale]}${built === 0 ? ` · ${LINE_COPY.soon[locale]}` : ''}`;
-          const i = line.sections.indexOf(s);
-          return floorRow(s.id, s.icon, s.name[locale].replace(/^\dF /, ''), detail, i === floor, built > 0, () => setFloor(i));
-        })}
-        <View style={[styles.lobby, { backgroundColor: line.edge }]}>
-          <View style={styles.door} />
-        </View>
-      </View>
+      <StationStrip
+        line={line}
+        stations={stations}
+        selected={section.pack ? floors.length : floors.indexOf(section)}
+        onSelect={(i) => (i < floors.length ? setFloor(line.sections.indexOf(floors[i])) : openPacks())}
+      />
       {section.pack && (
         <View style={styles.packGrid}>
           {packs.map((s) => {
@@ -664,7 +627,12 @@ export function CampusMap(props: LineHomeProps & { onExplore: () => void; onCsca
   return (
     <ScrollView contentContainerStyle={styles.scroll}>
       <Text style={[styles.company, { color: line.edge }]}>{LINE_COPY.campus[locale]}</Text>
-      <StationStrip line={line} completed={completed} locale={locale} selected={place} onSelect={setPlace} />
+      <StationStrip
+        line={line}
+        stations={line.sections.map((sec) => stationOf(sec.id, sec.icon, sec.name[locale], [sec], completed))}
+        selected={place}
+        onSelect={setPlace}
+      />
       <EarlyNote line={line} completed={completed} locale={locale} />
       <Text style={styles.sectionLabel}>
         {LINE_COPY.story[locale]} · {section.name[locale]}
@@ -676,26 +644,35 @@ export function CampusMap(props: LineHomeProps & { onExplore: () => void; onCsca
   );
 }
 
+/** Station is one stop on a line's home strip: its mark in the dot, its name, and its progress. */
+type Station = { key: string; mark: string; name: string; done: number; total: number };
+
+/** stationOf sums a group of sections into one station, so a floor of role packs shows as a single stop. */
+const stationOf = (key: string, mark: string, name: string, sections: readonly LineSection[], completed: readonly string[]): Station => {
+  const built = sections.flatMap((s) => s.stops).filter((st) => st.unit);
+  return { key, mark, name, done: built.filter((st) => st.unit && unitDone(st.unit, completed)).length, total: built.length };
+};
+
 /**
- * StationStrip is the study line's home navigator: the line's stations on one track, each with its
- * progress. Tapping a station shows its units below, so one control does what a map and tabs did.
+ * StationStrip is a line's home navigator: the line's stations on one track, each with its progress.
+ * Tapping a station shows its units below, so one control does what a picture and tabs did. The
+ * study, work and daily-life lines all use it, so every line's home reads the same way.
  */
-function StationStrip(props: { line: Line; completed: readonly string[]; locale: Locale; selected: number; onSelect: (i: number) => void }) {
-  const { line, completed, locale } = props;
+function StationStrip(props: { line: Line; stations: readonly Station[]; selected: number; onSelect: (i: number) => void }) {
+  const { line, stations } = props;
+  const inset = `${50 / stations.length}%` as const;
   return (
     <View style={styles.strip} accessibilityRole="tablist">
-      <View style={[styles.stripTrack, { backgroundColor: line.color }]} />
-      {line.sections.map((s, i) => {
+      <View style={[styles.stripTrack, { backgroundColor: line.color, left: inset, right: inset }]} />
+      {stations.map((st, i) => {
         const on = i === props.selected;
-        const built = s.stops.filter((st) => st.unit);
-        const done = built.filter((st) => st.unit && unitDone(st.unit, completed)).length;
-        const finished = built.length > 0 && done === built.length;
+        const finished = st.total > 0 && st.done === st.total;
         return (
           <Pressable
-            key={s.id}
+            key={st.key}
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
-            accessibilityLabel={s.name[locale]}
+            accessibilityLabel={st.name}
             onPress={() => props.onSelect(i)}
             style={({ pressed }) => [styles.station, pressed && styles.pressed]}
           >
@@ -707,14 +684,12 @@ function StationStrip(props: { line: Line; completed: readonly string[]; locale:
                 on && styles.stationDotOn,
               ]}
             >
-              <Text style={[styles.stationNo, { color: on || finished ? '#fff' : line.edge }]}>{finished && !on ? '✓' : i + 1}</Text>
+              <Text style={[styles.stationNo, { color: on || finished ? '#fff' : line.edge }]}>{finished && !on ? '✓' : st.mark}</Text>
             </View>
             <Text numberOfLines={2} style={[styles.stationName, on && { color: line.edge }]}>
-              {s.name[locale]}
+              {st.name}
             </Text>
-            <Text style={styles.stationCount}>
-              {done}/{built.length}
-            </Text>
+            <Text style={styles.stationCount}>{st.total > 0 ? `${st.done}/${st.total}` : '…'}</Text>
           </Pressable>
         );
       })}
@@ -889,8 +864,8 @@ const styles = StyleSheet.create({
   },
   tabIcon: { fontSize: 16 },
   tabText: { fontSize: 11.5, fontWeight: '800', color: UI.muted },
-  scroll: { padding: 16, paddingBottom: 48, gap: 12 },
   street: { borderRadius: 18, overflow: 'hidden', paddingTop: 6 },
+  scroll: { padding: 16, paddingBottom: 48, gap: 12 },
   early: { borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9 },
   earlyText: { fontSize: 13, fontWeight: '700', lineHeight: 18 },
   stops: { gap: 10 },
@@ -925,28 +900,8 @@ const styles = StyleSheet.create({
   lessonTitle: { flex: 1, fontSize: 15, fontWeight: '700' },
   again: { fontSize: 12.5, fontWeight: '700', color: UI.muted },
   company: { textAlign: 'center', fontSize: 13, fontWeight: '900', letterSpacing: 0.5 },
-  tower: { marginHorizontal: 18 },
-  roof: { height: 12, marginHorizontal: 24, borderTopLeftRadius: 8, borderTopRightRadius: 8 },
-  floor: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    padding: 10,
-    borderWidth: 1.5,
-    borderColor: UI.line,
-    marginTop: -1.5,
-    backgroundColor: UI.surface,
-  },
-  floorNo: { width: 38, height: 38, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  floorNoText: { color: '#fff', fontWeight: '900', fontSize: 14 },
-  floorName: { fontSize: 15, fontWeight: '800' },
-  floorDetail: { fontSize: 12.5, color: UI.muted, marginTop: 1 },
-  windows: { flexDirection: 'row', gap: 4 },
-  window: { width: 12, height: 16, borderRadius: 2, backgroundColor: UI.locked },
-  lobby: { height: 18, alignItems: 'center', justifyContent: 'flex-end', borderBottomLeftRadius: 6, borderBottomRightRadius: 6 },
-  door: { width: 26, height: 12, backgroundColor: '#FFE7A3', borderTopLeftRadius: 4, borderTopRightRadius: 4 },
   strip: { flexDirection: 'row', paddingTop: 6 },
-  stripTrack: { position: 'absolute', left: '12.5%', right: '12.5%', top: 24, height: 6, borderRadius: 3 },
+  stripTrack: { position: 'absolute', top: 24, height: 6, borderRadius: 3 },
   station: { flex: 1, alignItems: 'center', gap: 4 },
   stationDot: { width: 34, height: 34, borderRadius: 17, borderWidth: 4, backgroundColor: UI.surface, alignItems: 'center', justifyContent: 'center' },
   stationDotOn: { width: 40, height: 40, borderRadius: 20, marginVertical: -3, borderColor: '#fff', shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
