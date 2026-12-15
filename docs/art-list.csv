@@ -205,56 +205,56 @@ yuan-yuan.webp,元,yuán,yuan (written),1,hsk1-u10,core,svg,src/components/scene
 yiban-half.webp,一半,yíbàn,half,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:218,
 gei-give.webp,给,gěi,to give,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:246,Place FamilyArt RinaArt Banknote Hand
 yixie.webp,一些,yìxiē,some,1,hsk1-u10,core,svg,src/components/scenes/hsk1-u10.tsx:237,FruitBasket Apple
-qingwen-excuse.webp,请问,qǐngwèn,"excuse me, may I ask …",1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:68,Place WangArt Bubble Hand
-qing-please.webp,请,qǐng,please (invite),1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:80,Place RinaArt Cup Sparkle
-ba-let.webp,吧,ba,let's …; … OK? (suggestion),1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:92,Place RinaArt Bubble Pointer Sparkle
-beizi-cup.webp,杯子,bēizi,cup; glass,1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:103,
-fan-meal.webp,饭,fàn,meal; food,1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:118,Plate Bowl
-zuo-fan-cook.webp,做饭,zuò fàn,to cook,1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:138,Place FamilyArt
-jiaozi-dumpling.webp,饺子,jiǎozi,dumpling,1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:156,Plate Dumpling
-baozi-steamed.webp,包子,bāozi,steamed bun,1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:172,Bun
-haochi-tasty.webp,好吃,hǎochī,tasty; delicious,1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:188,Place LiArt Bowl Sparkle
-pingguo-apple.webp,苹果,píngguǒ,apple,1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:225,Apple Sparkle
-keyi-can.webp,可以,kěyǐ,can; may,1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:200,Place LiArt Bubble Cup
-miantiaor-noodles.webp,面条儿,miàntiáor,noodles,1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:232,
-yixia-bit.webp,一下,yíxià,a bit; for a moment,1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:212,
-mianbao-bread.webp,面包,miànbāo,bread,1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:250,Sparkle
-jidan-egg.webp,鸡蛋,jīdàn,egg,1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:259,Egg Sparkle
-niunai-milk.webp,牛奶,niúnǎi,milk,1,hsk1-u11,core,svg,src/components/scenes/hsk1-u11.tsx:267,
-hanyu-chinese.webp,汉语,Hànyǔ,Chinese (language),1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:192,Place LiArt SoundWaves Bubble
-xue-learn.webp,学,xué,to learn,1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:201,Place RinaArt Desk OpenBook Sparkle
-zhongwen-chinese.webp,中文,Zhōngwén,Chinese (spoken and written),1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:215,Board
-xuexi-study.webp,学习,xuéxí,to study,1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:222,Place RinaArt Desk OpenBook Pencil Clock
-tongxue-classmate.webp,同学,tóngxué,classmate,1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:236,Place RinaArt LiArt
-ke-class.webp,课,kè,class; lesson,1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:250,Board Place WangArt
-di-ordinal.webp,第,dì,(ordinal: No. …),1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:259,Podium
-zi-character.webp,字,zì,character; word,1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:272,GridCell
-xie-write.webp,写,xiě,to write,1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:286,GridCell Pencil Hand
-xia-ke-class.webp,下课,xià kè,class is over,1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:409,School Clock
-hanzi-chinese.webp,汉字,Hànzì,Chinese character,1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:278,GridCell
-du-read.webp,读,dú,to read (aloud),1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:260,Place RinaArt OpenBook SoundWaves Bubble
-shuo-speak.webp,说,shuō,to speak; to say,1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:296,Place LiArt SoundWaves Bubble
-ting-listen.webp,听,tīng,to listen,1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:305,Place RinaArt Hand SoundWaves
-shuo-hua-talk.webp,说话,shuō huà,to talk,1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:337,Place RinaArt LiArt Bubble SoundWaves
-bu-yao-don.webp,不要,bú yào,don't,1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:326,Place WangArt
-dajia-everyone.webp,大家,dàjiā,everyone,1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:379,Board
-wen-ask.webp,问,wèn,to ask,1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:316,Place RinaArt Hand Bubble
-wenti-question.webp,问题,wèntí,question,1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:351,Sparkle
-dui-right.webp,对,duì,"right, correct; to (someone)",1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:371,Sparkle
-zhidao-know.webp,知道,zhīdào,to know (a fact),1,hsk1-u12,core,svg,src/components/scenes/hsk1-u12.tsx:362,Place LiArt Bulb
-ge-song.webp,歌,gē,song,1,hsk1-u13,core,svg,src/components/scenes/hsk1-u13.tsx:165,Notes Sparkle
-chang-sing.webp,唱,chàng,to sing,1,hsk1-u13,core,svg,src/components/scenes/hsk1-u13.tsx:151,Place LiArt Notes
-haoting-nice.webp,好听,hǎotīng,nice to listen to,1,hsk1-u13,core,svg,src/components/scenes/hsk1-u13.tsx:176,Ear Notes
-ai-love.webp,爱,ài,to love,1,hsk1-u13,core,svg,src/components/scenes/hsk1-u13.tsx:190,Sparkle
-kan-watch.webp,看,kàn,to watch; to look,1,hsk1-u13,core,svg,src/components/scenes/hsk1-u13.tsx:206,Place RinaArt Screen
-dianying-film.webp,电影,diànyǐng,film; movie,1,hsk1-u13,core,svg,src/components/scenes/hsk1-u13.tsx:217,FilmReel
-dianyingyuan-cinema.webp,电影院,diànyǐngyuàn,cinema,1,hsk1-u13,core,svg,src/components/scenes/hsk1-u13.tsx:229,Screen Seats
-haowanr-fun.webp,好玩儿,hǎowánr,fun,1,hsk1-u13,core,svg,src/components/scenes/hsk1-u13.tsx:238,Place RinaArt LiArt Sparkle
-hui-can.webp,会,huì,can (know how to),1,hsk1-u13,core,svg,src/components/scenes/hsk1-u13.tsx:253,Place WangArt Bowl
-wan-play.webp,玩,wán,to play; to have fun,1,hsk1-u13,core,svg,src/components/scenes/hsk1-u13.tsx:270,Place LiArt Ball
-neng-can.webp,能,néng,can (be able to),1,hsk1-u13,core,svg,src/components/scenes/hsk1-u13.tsx:289,Place RinaArt
-kanjian-see.webp,看见,kànjiàn,to see,1,hsk1-u13,core,svg,src/components/scenes/hsk1-u13.tsx:303,Eye Place LiArt
-tingjian-hear.webp,听见,tīngjiàn,to hear,1,hsk1-u13,core,svg,src/components/scenes/hsk1-u13.tsx:313,Ear Waves
+qingwen-excuse.webp,请问,qǐngwèn,"excuse me, may I ask …",1,hsk1-u11,core,image,src/components/scenes/hsk1-u11.tsx:68,Place WangArt Bubble Hand
+qing-please.webp,请,qǐng,please (invite),1,hsk1-u11,core,image,src/components/scenes/hsk1-u11.tsx:80,Place RinaArt Cup Sparkle
+ba-let.webp,吧,ba,let's …; … OK? (suggestion),1,hsk1-u11,core,image,src/components/scenes/hsk1-u11.tsx:92,Place RinaArt Bubble Pointer Sparkle
+beizi-cup.webp,杯子,bēizi,cup; glass,1,hsk1-u11,core,image,src/components/scenes/hsk1-u11.tsx:103,
+fan-meal.webp,饭,fàn,meal; food,1,hsk1-u11,core,image,src/components/scenes/hsk1-u11.tsx:118,Plate Bowl
+zuo-fan-cook.webp,做饭,zuò fàn,to cook,1,hsk1-u11,core,image,src/components/scenes/hsk1-u11.tsx:138,Place FamilyArt
+jiaozi-dumpling.webp,饺子,jiǎozi,dumpling,1,hsk1-u11,core,image,src/components/scenes/hsk1-u11.tsx:156,Plate Dumpling
+baozi-steamed.webp,包子,bāozi,steamed bun,1,hsk1-u11,core,image,src/components/scenes/hsk1-u11.tsx:172,Bun
+haochi-tasty.webp,好吃,hǎochī,tasty; delicious,1,hsk1-u11,core,image,src/components/scenes/hsk1-u11.tsx:188,Place LiArt Bowl Sparkle
+pingguo-apple.webp,苹果,píngguǒ,apple,1,hsk1-u11,core,image,src/components/scenes/hsk1-u11.tsx:225,Apple Sparkle
+keyi-can.webp,可以,kěyǐ,can; may,1,hsk1-u11,core,image,src/components/scenes/hsk1-u11.tsx:200,Place LiArt Bubble Cup
+miantiaor-noodles.webp,面条儿,miàntiáor,noodles,1,hsk1-u11,core,image,src/components/scenes/hsk1-u11.tsx:232,
+yixia-bit.webp,一下,yíxià,a bit; for a moment,1,hsk1-u11,core,image,src/components/scenes/hsk1-u11.tsx:212,
+mianbao-bread.webp,面包,miànbāo,bread,1,hsk1-u11,core,image,src/components/scenes/hsk1-u11.tsx:250,Sparkle
+jidan-egg.webp,鸡蛋,jīdàn,egg,1,hsk1-u11,core,image,src/components/scenes/hsk1-u11.tsx:259,Egg Sparkle
+niunai-milk.webp,牛奶,niúnǎi,milk,1,hsk1-u11,core,image,src/components/scenes/hsk1-u11.tsx:267,
+hanyu-chinese.webp,汉语,Hànyǔ,Chinese (language),1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:192,Place LiArt SoundWaves Bubble
+xue-learn.webp,学,xué,to learn,1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:201,Place RinaArt Desk OpenBook Sparkle
+zhongwen-chinese.webp,中文,Zhōngwén,Chinese (spoken and written),1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:215,Board
+xuexi-study.webp,学习,xuéxí,to study,1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:222,Place RinaArt Desk OpenBook Pencil Clock
+tongxue-classmate.webp,同学,tóngxué,classmate,1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:236,Place RinaArt LiArt
+ke-class.webp,课,kè,class; lesson,1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:250,Board Place WangArt
+di-ordinal.webp,第,dì,(ordinal: No. …),1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:259,Podium
+zi-character.webp,字,zì,character; word,1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:272,GridCell
+xie-write.webp,写,xiě,to write,1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:286,GridCell Pencil Hand
+xia-ke-class.webp,下课,xià kè,class is over,1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:409,School Clock
+hanzi-chinese.webp,汉字,Hànzì,Chinese character,1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:278,GridCell
+du-read.webp,读,dú,to read (aloud),1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:260,Place RinaArt OpenBook SoundWaves Bubble
+shuo-speak.webp,说,shuō,to speak; to say,1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:296,Place LiArt SoundWaves Bubble
+ting-listen.webp,听,tīng,to listen,1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:305,Place RinaArt Hand SoundWaves
+shuo-hua-talk.webp,说话,shuō huà,to talk,1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:337,Place RinaArt LiArt Bubble SoundWaves
+bu-yao-don.webp,不要,bú yào,don't,1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:326,Place WangArt
+dajia-everyone.webp,大家,dàjiā,everyone,1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:379,Board
+wen-ask.webp,问,wèn,to ask,1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:316,Place RinaArt Hand Bubble
+wenti-question.webp,问题,wèntí,question,1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:351,Sparkle
+dui-right.webp,对,duì,"right, correct; to (someone)",1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:371,Sparkle
+zhidao-know.webp,知道,zhīdào,to know (a fact),1,hsk1-u12,core,image,src/components/scenes/hsk1-u12.tsx:362,Place LiArt Bulb
+ge-song.webp,歌,gē,song,1,hsk1-u13,core,image,src/components/scenes/hsk1-u13.tsx:165,Notes Sparkle
+chang-sing.webp,唱,chàng,to sing,1,hsk1-u13,core,image,src/components/scenes/hsk1-u13.tsx:151,Place LiArt Notes
+haoting-nice.webp,好听,hǎotīng,nice to listen to,1,hsk1-u13,core,image,src/components/scenes/hsk1-u13.tsx:176,Ear Notes
+ai-love.webp,爱,ài,to love,1,hsk1-u13,core,image,src/components/scenes/hsk1-u13.tsx:190,Sparkle
+kan-watch.webp,看,kàn,to watch; to look,1,hsk1-u13,core,image,src/components/scenes/hsk1-u13.tsx:206,Place RinaArt Screen
+dianying-film.webp,电影,diànyǐng,film; movie,1,hsk1-u13,core,image,src/components/scenes/hsk1-u13.tsx:217,FilmReel
+dianyingyuan-cinema.webp,电影院,diànyǐngyuàn,cinema,1,hsk1-u13,core,image,src/components/scenes/hsk1-u13.tsx:229,Screen Seats
+haowanr-fun.webp,好玩儿,hǎowánr,fun,1,hsk1-u13,core,image,src/components/scenes/hsk1-u13.tsx:238,Place RinaArt LiArt Sparkle
+hui-can.webp,会,huì,can (know how to),1,hsk1-u13,core,image,src/components/scenes/hsk1-u13.tsx:253,Place WangArt Bowl
+wan-play.webp,玩,wán,to play; to have fun,1,hsk1-u13,core,image,src/components/scenes/hsk1-u13.tsx:270,Place LiArt Ball
+neng-can.webp,能,néng,can (be able to),1,hsk1-u13,core,image,src/components/scenes/hsk1-u13.tsx:289,Place RinaArt
+kanjian-see.webp,看见,kànjiàn,to see,1,hsk1-u13,core,image,src/components/scenes/hsk1-u13.tsx:303,Eye Place LiArt
+tingjian-hear.webp,听见,tīngjiàn,to hear,1,hsk1-u13,core,image,src/components/scenes/hsk1-u13.tsx:313,Ear Waves
 dianhua-telephone.webp,电话,diànhuà,telephone; phone call,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:134,Phone
 da-dianhua-make.webp,打电话,dǎ diànhuà,to make a phone call,1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:141,Place RinaArt Handset Waves Phone
 wei-hello.webp,喂,wéi,hello? (on the phone),1,hsk1-u14,core,svg,src/components/scenes/hsk1-u14.tsx:123,Place LiArt Handset Bubble Waves
