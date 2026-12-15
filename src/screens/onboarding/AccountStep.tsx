@@ -19,12 +19,11 @@ const PERKS: readonly { key: AccountStringKey; icon: string }[] = [
 /**
  * AccountStep is the front door of the first run, right after the intro: Google or email (one
  * form that signs in or signs up as needed), or carry on as a guest. Guests get the whole app; the account only keeps their
- * progress safe across devices. Opened from the intro's "Sign in" link, it starts with the sign-in sheet up.
+ * progress safe across devices.
  */
-export function AccountStep(props: { locale: Locale; top: ReactNode; signIn: boolean; onBack: () => void; onGuest: () => void }) {
+export function AccountStep(props: { locale: Locale; top: ReactNode; onBack: () => void; onGuest: () => void }) {
   const { locale } = props;
-  // Opened from the intro's Sign in link, the form is already up and carries Google too, since the buttons behind it are hidden.
-  const [sheet, setSheet] = useState<{ google: boolean } | null>(props.signIn ? { google: true } : null);
+  const [sheet, setSheet] = useState<{ google: boolean } | null>(null);
   return (
     <View style={styles.frame}>
       <QuestionTop locale={locale} onBack={props.onBack} right={props.top} />
