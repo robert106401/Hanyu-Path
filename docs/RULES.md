@@ -1,0 +1,42 @@
+# Mandarin Lines 规则总入口
+
+**写课、改界面、出题、配图之前，先从这里找到对应的规则读一遍。**
+
+## Hui 的长期要求：规则跟着改动一起长
+
+以后任何修改，或者 Hui 对某个页面提出具体问题时，如果发现现有规则覆盖不了，**改完之后要把新规则补进对应的规范文件，和改动放在同一个 PR 里**。规则写成“以后都这样做”的通用说法，再举一个例子；不要只记这一次改了什么。Hui 新定的规则当天补进来。
+
+## 两大块规范
+
+| 规范 | 管什么 | 入口 |
+| --- | --- | --- |
+| **设计规范** | 长什么样、怎么交互：面板与全屏页、动效、颜色、排版、拼音和翻译怎么显示 | [design-system.md](design-system.md) |
+| **内容规范** | 教什么、怎么写：大纲与级别、语法、课和题、专线场景词、测试与模拟考、配图、人物剧情 | [content-rules/README.md](content-rules/README.md) |
+
+一条规则只写在一个地方，别处链接过去。分不清放哪块时：用户“看见/操作”的方式放设计规范，“学到/读到”的内容放内容规范。
+
+## 全部规则文件
+
+设计规范
+- [design-system.md](design-system.md)：半屏面板与全屏页、动效、已定的视觉与交互规则（含拼音、选项翻译、琥珀色、不用单字头像）。
+
+内容规范
+- [content-rules/README.md](content-rules/README.md)：内容总则和目录。
+- [content-rules/syllabus.md](content-rules/syllabus.md)：2025 大纲、零超纲、级别不交叉、先教后用、专有名词。
+- [content-rules/grammar.md](content-rules/grammar.md)：语法手册、语法卡、课与语法条目的链接。检查脚本 `scripts/check-grammar-book.ts`（`npm run check:grammar`，必须 0 issues）。
+- [content-rules/lessons.md](content-rules/lessons.md)：单元和课的结构、题型、打乱顺序、小屏限制。
+- [content-rules/tracks.md](content-rules/tracks.md)：生活/职场/留学专线、场景词。
+- [test-rules.md](test-rules.md)：定级和跳级测试每种题怎么呈现（英文）。
+- [mock-exams.md](mock-exams.md)：模拟考与官方结构对照、卷面呈现规则；另有 [mock-exams-hsk4.md](mock-exams-hsk4.md)、[mock-exams-hsk5-6.md](mock-exams-hsk5-6.md)。
+- [art-guide.md](art-guide.md)：单词配图和徽章图片的规格、风格、提交方式。
+- [story-bible.md](story-bible.md)：人物、固定事实、各级剧情线。
+- [hsk5-6-writing-guide.md](hsk5-6-writing-guide.md)：HSK 5–6 写课约定和验收。
+
+各级单元分工（hsk1-plan.md … hsk4-plan.md、work-*-plan.md、study-plan*.md）是当时的工作计划，记录每个单元教哪些词和语法；通用规则以上面的规范为准。
+
+## 改动流程（Hui 已定）
+
+- HSK 3–6 新课：检查全部通过就攒一批合并上线，上线后汇报，不必每批等 Hui 预览。
+- 专线内容、界面和设计改动：先给 Hui 看（截图或预览），他同意再上线。
+- 只改文档的 PR：检查通过可以直接合并，合并后简短汇报。
+- 合并要批量做，一批只推一次 main，避免 Cloudflare 构建排队。
