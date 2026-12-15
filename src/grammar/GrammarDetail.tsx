@@ -3,10 +3,13 @@ import { NavButton, NavKind } from '../components/NavButton';
 import { Text } from '../components/Text';
 import { Button, SentenceView, useCardShape } from '../components/ui';
 import { sentenceText } from '../content/sentence';
-import type { Locale } from '../content/types';
+import type { Locale, Sentence } from '../content/types';
 import { COLORS, FONT, UI } from '../theme';
-import { missedCount, pointStatus, PointStatus, PRACTICE_SIZE, type GrammarPoint, type LearnerRecord } from './book';
+import { missedCount, pointStatus, PointStatus, PRACTICE_SIZE, showsItem, splitsVerbs, syllabusItems, type GrammarPoint, type LearnerRecord } from './book';
 import { CATEGORY_NAMES, gt, localPattern } from './strings';
+
+/** CLAUSE_BREAK splits a pattern into its clauses at a comma, so "A，也 + B" shows A and 也 as separate blocks. */
+const CLAUSE_BREAK = /\s*，\s*/;
 
 /** HAS_HANZI tells a pattern block that carries Chinese (highlighted) from a slot name. */
 const HAS_HANZI = /[㐀-鿿]/;
@@ -40,15 +43,20 @@ export function GrammarDetail(props: {
 
 /**
  * GrammarPointBody is the point itself: the pattern as blocks, the rule, examples with audio, the common
- * mistake and, with the learner's record, how often it was missed.
+ * mistake, where the course teaches it and, with the learner's record, how often it was missed.
  * Without a record (opened from a lesson) the point counts as learned, since the learner is on its lesson.
  * untitled leaves out the title, for a sheet that already shows it in its title row.
  */
-export function GrammarPointBody(props: { point: GrammarPoint; locale: Locale; record?: LearnerRecord; untitled?: boolean }) {
+export function GrammarPointBody(props: { point: GrammarPoint; locale: Locale; record?: LearnerRecord; untitled?: boolean; focus?: readonly string[] }) {
   const { point, locale } = props;
   const status = props.record ? pointStatus(point, props.record) : PointStatus.Learned;
   const missed = props.record ? missedCount(point, props.record) : 0;
   const card = useCardShape();
+  const items = syllabusItems(point);
+  const focus = props.focus ?? [];
+  // The lesson's own items lead and are marked, so the learner finds what the card just taught.
+  const shows = (s: Sentence) => focus.some((item) => showsItem(sentenceText(s), item, splitsVerbs(point)));
+  const examples = [...point.examples.filter(shows), ...point.examples.filter((s) => !shows(s))];
   const category = CATEGORY_NAMES[point.category];
   return (
     <View style={styles.pointBody}>
@@ -63,10 +71,20 @@ export function GrammarPointBody(props: { point: GrammarPoint; locale: Locale; r
       <PatternBlocks pattern={point.pattern} locale={locale} />
       <Text style={styles.rule}>{point.rule[locale]}</Text>
 
-      {point.examples.length > 0 && (
+      {items.length > 1 && (
+        <View style={styles.items}>
+          {items.map((item) => (
+            <View key={item} style={[styles.item, focus.includes(item) && styles.itemFocus]}>
+              <Text style={[styles.itemText, focus.includes(item) && styles.itemTextFocus]}>{item}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+
+      {examples.length > 0 && (
         <View style={[styles.examples, card]}>
-          {point.examples.map((s, i) => (
-            <View key={sentenceText(s)} style={[styles.example, i > 0 && styles.exampleDivider]}>
+          {examples.map((s, i) => (
+            <View key={sentenceText(s)} style={[styles.example, i > 0 && styles.exampleDivider, shows(s) && styles.exampleFocus]}>
               <SentenceView sentence={s} locale={locale} size={20} />
             </View>
           ))}
@@ -92,22 +110,11 @@ export function GrammarPointBody(props: { point: GrammarPoint; locale: Locale; r
   );
 }
 
-/** PractiseFooter offers practice of a learned point, or says a point not reached yet opens once the lessons teach it. */
+/** PractiseFooter offers practice of a learned point; a point the lessons have not reached shows no footer. */
 function PractiseFooter(props: { point: GrammarPoint; status: PointStatus; locale: Locale; onPractise: () => void }) {
   const { point, locale } = props;
   const count = Math.min(point.practice.length, PRACTICE_SIZE);
-  if (props.status === PointStatus.Locked)
-    return (
-      <View style={styles.footer}>
-        <Text style={styles.footerHint}>{gt(locale, 'lockedHint')}</Text>
-      </View>
-    );
-  if (count === 0)
-    return (
-      <View style={styles.footer}>
-        <Text style={styles.footerHint}>{gt(locale, 'noQuestions')}</Text>
-      </View>
-    );
+  if (props.status === PointStatus.Locked || count === 0) return null;
   return (
     <View style={styles.footer}>
       <Button label={gt(locale, 'practise', { n: count })} onPress={props.onPractise} />
@@ -121,14 +128,20 @@ export function PatternBlocks(props: { pattern: string; locale: Locale; compact?
     <View style={styles.pattern}>
       {props.pattern.split(' · ').map((alt) => (
         <View key={alt} style={styles.patternRow}>
-          {alt.split(' + ').map((block, i) => (
-            <View key={`${i}-${block}`} style={styles.patternPiece}>
-              {i > 0 && <Text style={styles.plus}>+</Text>}
-              <View style={[styles.block, HAS_HANZI.test(block) && styles.blockHanzi, props.compact && styles.blockCompact]}>
-                <Text style={[styles.blockText, HAS_HANZI.test(block) && styles.blockTextHanzi]}>{localPattern(block, props.locale)}</Text>
-              </View>
-            </View>
-          ))}
+          {alt.split(CLAUSE_BREAK).flatMap((clause, c) =>
+            clause
+              .replace(/^\+\s*/, '')
+              .split(' + ')
+              .map((block, i) => (
+                <View key={`${c}-${i}-${block}`} style={styles.patternPiece}>
+                  {i > 0 && <Text style={styles.plus}>+</Text>}
+                  {i === 0 && c > 0 && <Text style={styles.comma}>，</Text>}
+                  <View style={[styles.block, HAS_HANZI.test(block) && styles.blockHanzi, props.compact && styles.blockCompact]}>
+                    <Text style={[styles.blockText, HAS_HANZI.test(block) && styles.blockTextHanzi]}>{localPattern(block, props.locale)}</Text>
+                  </View>
+                </View>
+              )),
+          )}
         </View>
       ))}
     </View>
@@ -146,6 +159,7 @@ const styles = StyleSheet.create({
   pattern: { gap: 8 },
   patternRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 8 },
   patternPiece: { flexDirection: 'row', alignItems: 'center' },
+  comma: { color: UI.muted, fontSize: 17, fontWeight: '800', marginRight: 2, fontFamily: FONT.hanzi },
   plus: { color: UI.muted, fontSize: 15, fontWeight: '700', marginHorizontal: 6 },
   block: { borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6 },
   blockCompact: { paddingHorizontal: 8, paddingVertical: 4 },
@@ -153,6 +167,12 @@ const styles = StyleSheet.create({
   blockText: { fontSize: 15, fontWeight: '700', color: UI.ink },
   blockTextHanzi: { fontFamily: FONT.hanzi, color: UI.goldInk, fontWeight: '800' },
   rule: { fontSize: 16, lineHeight: 24, color: UI.ink },
+  items: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  item: { borderRadius: 999, borderWidth: 1.5, borderColor: UI.line, paddingHorizontal: 10, paddingVertical: 3 },
+  itemFocus: { backgroundColor: UI.goldSoft, borderColor: UI.goldInk },
+  itemText: { fontFamily: FONT.hanzi, fontSize: 15, fontWeight: '700', color: UI.muted },
+  itemTextFocus: { color: UI.goldInk },
+  exampleFocus: { backgroundColor: UI.goldSoft, marginHorizontal: -14, paddingHorizontal: 14 },
   examples: { backgroundColor: UI.surface, borderWidth: 2, borderColor: UI.line, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 6 },
   example: { paddingVertical: 6 },
   exampleDivider: { borderTopWidth: 1, borderTopColor: UI.line },

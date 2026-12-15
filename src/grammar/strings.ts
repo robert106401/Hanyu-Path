@@ -14,8 +14,6 @@ const STRINGS = {
   inMistakeBook: { en: 'In your mistake book', id: 'Di buku kesalahanmu' },
   missedQuestions: { en: '{n} questions', id: '{n} soal' },
   practise: { en: 'Practise this point · {n} questions', id: 'Latih poin ini · {n} soal' },
-  lockedHint: { en: 'You can practise this once your lessons have taught it.', id: 'Kamu bisa melatih ini setelah dipelajari di pelajaranmu.' },
-  noQuestions: { en: 'This point is practised all through your lessons.', id: 'Poin ini dilatih di sepanjang pelajaranmu.' },
   inBook: { en: 'In your grammar book', id: 'Di buku tata bahasamu' },
   back: { en: 'Back', id: 'Kembali' },
   close: { en: 'Close', id: 'Tutup' },

@@ -158,7 +158,7 @@ function PointRow(props: { row: Row; first: boolean; locale: Locale; onPress: ()
   );
 }
 
-/** StatusMark is a row's right edge: a red "needs work" pill, a green tick, or a lock for a point not reached yet. */
+/** StatusMark is a row's right edge: a red "needs work" pill, a green tick, or a lock for a point the lessons have not reached. */
 function StatusMark(props: { status: PointStatus; label: string }) {
   const ui = useUiPalette();
   if (props.status === PointStatus.NeedsWork)

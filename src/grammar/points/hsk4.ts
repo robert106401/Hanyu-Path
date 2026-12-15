@@ -10,11 +10,11 @@ export const HSK4_POINTS: readonly PointText[] = [
     '各 means "each", 各种 "all kinds of", 任何 "any" (usually with 都), and 此 is a formal "this".',
     '各 berarti "masing-masing", 各种 "berbagai", 任何 "apa pun" (biasanya dengan 都), dan 此 "ini" yang formal.',
   ]),
-  p(247, ['Measure words: 袋, 棵, 台, 幅', 'Kata penggolong: 袋, 棵, 台, 幅'], 'number + 打 / 袋 / 棵 / 台 / 幅 + noun', [
+  p(247, ['Measure words: 打, 袋, 棵, 台, 幅', 'Kata penggolong: 打, 袋, 棵, 台, 幅'], 'number + 打 / 袋 / 棵 / 台 / 幅 + noun', [
     '打 is a dozen, 袋 a bag, 棵 a tree or plant, 台 a machine and 幅 a picture.',
     '打 berarti selusin, 袋 sekantong, 棵 untuk pohon atau tanaman, 台 untuk mesin dan 幅 untuk lukisan.',
   ]),
-  p(248, ['A whole table of: 一桌子', 'Satu meja penuh: 一桌子'], '一 + 桌子 / 屋子 / 脸 / 手 + (的) + noun', [
+  p(248, ['A whole table of: 一桌子, 一脸…', 'Satu meja penuh: 一桌子, 一脸…'], '一 + 桌子 / 屋子 / 脸 / 手 + (的) + noun', [
     'A noun like 桌子 or 脸 after 一 means "a whole … full of": 一桌子饭菜.',
     'Kata benda seperti 桌子 atau 脸 setelah 一 berarti "satu … penuh": 一桌子饭菜.',
   ]),
@@ -50,7 +50,7 @@ export const HSK4_POINTS: readonly PointText[] = [
     '也许 means "maybe", and 恐怕 means "I\'m afraid" for a guess you do not like.',
     '也许 berarti "mungkin", dan 恐怕 berarti "jangan-jangan" untuk dugaan yang tidak menyenangkan.',
   ]),
-  p(257, ['Mood words: 竟然, 到底, 千万', 'Kata suasana: 竟然, 到底, 千万'], '竟然 / 到底 / 难道 / 千万 / 确实 / 只好 / 差点儿 + …', [
+  p(257, ['Mood words: 竟然, 到底, 千万…', 'Kata suasana: 竟然, 到底, 千万…'], '竟然 / 到底 / 难道 / 千万 / 确实 / 只好 / 差点儿 + …', [
     '竟然 shows surprise, 到底 and 究竟 press a question, 千万 means "be sure to", 只好 "have no choice but" and 差点儿 "almost".',
     '竟然 menunjukkan heran, 到底 dan 究竟 menekan pertanyaan, 千万 berarti "jangan sampai / harus", 只好 "terpaksa" dan 差点儿 "hampir".',
   ]),
@@ -58,9 +58,9 @@ export const HSK4_POINTS: readonly PointText[] = [
     '自 means "since / from", 当…时 "when", 随着 "along with", and 等 "once / when".',
     '自 berarti "sejak / dari", 当…时 "ketika", 随着 "seiring", dan 等 "setelah / begitu".',
   ]),
-  p(259, ['Formal 把 and who does it: 将, 由', '把 formal dan pelakunya: 将, 由'], '将 + thing + verb · 由 + person + verb', [
-    '将 works like a written 把, and 由 names who is responsible.',
-    '将 berfungsi seperti 把 dalam tulisan, dan 由 menyebut siapa yang bertanggung jawab.',
+  p(259, ['Who does it, to what: 将, 由, 叫, 让', 'Pelaku dan sasaran: 将, 由, 叫, 让'], '将 + thing + verb · 由 / 叫 / 让 + doer + verb', [
+    '将 works like a written 把 and brings in the thing acted on; 由 names who is responsible; 叫 and 让 work like a spoken 被 and bring in the doer.',
+    '将 berfungsi seperti 把 dalam tulisan dan menyebut sasaran; 由 menyebut siapa yang bertanggung jawab; 叫 dan 让 berfungsi seperti 被 dalam percakapan dan menyebut pelakunya.',
   ]),
   p(260, ['Because of: 由于', 'Karena: 由于'], '由于 + reason，result', [
     '由于 is a more formal "because of".',

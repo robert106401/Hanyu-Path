@@ -32,6 +32,7 @@ npx tsc --noEmit
 npm run check:content        # 词级别、先教后用、题目结构、听力选项读音、场景词
 npm run check:exams          # 改了模拟考时
 npx tsx scripts/audit-syllabus.ts   # 全课程跨级、覆盖、语法编号
+npm run check:grammar        # 语法手册：每点有例句、不超级、子项全覆盖
 ```
 
 界面自动走一遍（两种屏幕 390×844、375×667，`errs` 和 `offscreen` 都为空）的做法见 [hsk5-6-writing-guide.md](../hsk5-6-writing-guide.md) 第 4 节。

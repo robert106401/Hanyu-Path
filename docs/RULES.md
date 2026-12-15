@@ -23,7 +23,7 @@
 内容规范
 - [content-rules/README.md](content-rules/README.md)：内容总则和目录。
 - [content-rules/syllabus.md](content-rules/syllabus.md)：2025 大纲、零超纲、级别不交叉、先教后用、专有名词。
-- [content-rules/grammar.md](content-rules/grammar.md)：语法手册、语法卡、课与语法条目的链接。
+- [content-rules/grammar.md](content-rules/grammar.md)：语法手册、语法卡、课与语法条目的链接。检查脚本 `scripts/check-grammar-book.ts`（`npm run check:grammar`，必须 0 issues）。
 - [content-rules/lessons.md](content-rules/lessons.md)：单元和课的结构、题型、打乱顺序、小屏限制。
 - [content-rules/tracks.md](content-rules/tracks.md)：生活/职场/留学专线、场景词。
 - [test-rules.md](test-rules.md)：定级和跳级测试每种题怎么呈现（英文）。
