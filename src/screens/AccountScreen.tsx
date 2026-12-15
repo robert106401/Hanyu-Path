@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { accounts, AccountStatus, SyncState, useAccount, type AccountUser, type AuthError } from '../account/account';
@@ -17,10 +17,14 @@ import { MenuGroup, MenuRow } from '../components/MenuList';
 import { LevelBar } from '../celebration/LevelBar';
 import { Button, ButtonTone, ScreenHeader, useCardShape } from '../components/ui';
 import { useThemeStyle } from '../appearance/store';
-import type { Locale } from '../content/types';
+import type { Gloss, Locale } from '../content/types';
 import type { Progress } from '../state/progress';
 import type { LineId } from '../content/lines';
 import { passedLessons } from '../state/course';
+import type { Moment } from '../state/achievements';
+import { versionLine } from '../appVersion';
+import { TestTools } from './account/TestTools';
+import { startOver, TAPS_TO_UNLOCK, unlockTestTools, useTestToolsUnlocked } from '../state/testTools';
 import { currentHskLevel, LineMap } from './lines/LineHome';
 import { linesSummary, MY_LINES_TITLE, MyLines } from './lines/MyLines';
 import { COLORS, ThemeStyle, UI } from '../theme';
@@ -28,11 +32,11 @@ import { InviteSheet, PeopleMark } from '../sharing/InviteSheet';
 import { st } from '../sharing/strings';
 
 /** MeSheet is the sheet open over the Me tab: the sign-up / sign-in form, a signed-in learner's account settings, or inviting friends. */
-const MeSheet = { Auth: 'auth', Settings: 'settings', Invite: 'invite' } as const;
+const MeSheet = { Auth: 'auth', Settings: 'settings', Invite: 'invite', StartOver: 'startOver' } as const;
 type MeSheet = (typeof MeSheet)[keyof typeof MeSheet];
 
 /** MePage is the part of Me on screen: the overview, or one of the topics its rows open. */
-const MePage = { Overview: 'overview', Achievements: 'achievements', Lines: 'lines', Appearance: 'appearance' } as const;
+const MePage = { Overview: 'overview', Achievements: 'achievements', Lines: 'lines', Appearance: 'appearance', Testing: 'testing' } as const;
 type MePage = (typeof MePage)[keyof typeof MePage];
 
 /**
@@ -55,6 +59,10 @@ export function AccountScreen(props: {
   onFriends: (count: number) => void;
   /** onHideProgress keeps an invited learner's progress out of (or back in) their inviter's list. */
   onHideProgress: (hidden: boolean) => void;
+  /** onTestProgress swaps in progress built by the hidden testing tools. */
+  onTestProgress: (progress: Progress) => void;
+  /** onCelebrate plays celebration screens from the testing tools. */
+  onCelebrate: (moments: readonly Moment[]) => void;
 }) {
   const { account } = useAccount();
   const [mapOpen, setMapOpen] = useState(false);
@@ -65,6 +73,13 @@ export function AccountScreen(props: {
   const [sheet, setSheet] = useState<MeSheet | null>(null);
   const appearance = useAppearanceSummary(locale);
   const friends = props.progress.feats.friends;
+  const testTools = useTestToolsUnlocked();
+  const taps = useRef({ count: 0, at: 0 });
+  const tapSignature = () => {
+    const now = Date.now();
+    taps.current = { count: now - taps.current.at < 1000 ? taps.current.count + 1 : 1, at: now };
+    if (taps.current.count >= TAPS_TO_UNLOCK) unlockTestTools();
+  };
   return (
     <View style={styles.flex}>
       <QuestionTop locale={locale} onBack={page === MePage.Overview ? props.onBack : () => setPage(MePage.Overview)} />
@@ -111,7 +126,22 @@ export function AccountScreen(props: {
                 />
               )}
             </MenuGroup>
-            <BrandSignature />
+            {testTools && (
+              <MenuGroup>
+                <MenuRow
+                  first
+                  icon={<WrenchMark />}
+                  title={TEST_COPY.row[locale]}
+                  detail={TEST_COPY.rowDetail[locale]}
+                  onPress={() => setPage(MePage.Testing)}
+                />
+              </MenuGroup>
+            )}
+            {/* Tapping the signature a few times in a row reveals the testing tools. */}
+            <Pressable accessibilityElementsHidden onPress={tapSignature} style={styles.signature}>
+              <BrandSignature />
+              <Text style={styles.version}>{versionLine(locale)}</Text>
+            </Pressable>
           </>
         )}
         {page === MePage.Achievements && (
@@ -124,6 +154,16 @@ export function AccountScreen(props: {
           <MyLines line={line} goals={goals} locale={locale} onGoals={props.onGoals} onOpen={props.onLine} onMap={() => setMapOpen(true)} />
         )}
         {page === MePage.Appearance && <ThemePicker locale={locale} />}
+        {page === MePage.Testing && (
+          <TestTools
+            progress={props.progress}
+            signedIn={user !== null}
+            onProgress={props.onTestProgress}
+            onCelebrate={props.onCelebrate}
+            onStartOver={() => setSheet(MeSheet.StartOver)}
+            onHidden={() => setPage(MePage.Overview)}
+          />
+        )}
       </ScrollView>
       {/* The sign-in sheet closes itself by disappearing once someone is signed in; settings need someone signed in. */}
       {sheet === MeSheet.Auth && !user && <AuthSheet locale={locale} google onClose={() => setSheet(null)} />}
@@ -136,6 +176,7 @@ export function AccountScreen(props: {
           onClose={() => setSheet(null)}
         />
       )}
+      {sheet === MeSheet.StartOver && <StartOverSheet locale={locale} signedIn={user !== null} onClose={() => setSheet(null)} />}
       {sheet === MeSheet.Invite && (
         <InviteSheet
           progress={props.progress}
@@ -321,6 +362,68 @@ function AccountSheet(props: {
 }
 
 
+/** TEST_COPY is the wording of the hidden testing tools on Me. */
+const TEST_COPY = {
+  row: { en: 'Testing tools', id: 'Alat uji coba' },
+  rowDetail: { en: 'Progress presets, celebrations, start over', id: 'Preset kemajuan, perayaan, mulai dari awal' },
+  title: { en: 'Start over on this device?', id: 'Mulai dari awal di perangkat ini?' },
+  body: {
+    en: 'This removes your progress, settings and choices saved on this device, signs you out, and opens the app as if for the first time.',
+    id: 'Ini menghapus kemajuan, pengaturan, dan pilihan yang tersimpan di perangkat ini, mengeluarkanmu dari akun, lalu membuka aplikasi seperti pertama kali.',
+  },
+  cloud: {
+    en: 'Your account and its synced progress are not deleted. Sign in again to get them back.',
+    id: 'Akun dan kemajuan yang tersinkron tidak dihapus. Masuk lagi untuk mendapatkannya kembali.',
+  },
+  guest: {
+    en: 'You are a guest, so this progress cannot be recovered.',
+    id: 'Kamu masih tamu, jadi kemajuan ini tidak bisa dikembalikan.',
+  },
+  confirm: { en: 'Clear and start over', id: 'Hapus dan mulai lagi' },
+} satisfies Record<string, Gloss>;
+
+/** StartOverSheet asks once more before the testing reset wipes this device and restarts the app. */
+function StartOverSheet(props: { locale: Locale; signedIn: boolean; onClose: () => void }) {
+  const { locale } = props;
+  const [busy, setBusy] = useState(false);
+  return (
+    <BottomSheet locale={locale} onClose={props.onClose}>
+      <Text style={styles.title} accessibilityRole="header">
+        {TEST_COPY.title[locale]}
+      </Text>
+      <Text style={styles.sheetBody}>{TEST_COPY.body[locale]}</Text>
+      <Text style={styles.sheetBody}>{(props.signedIn ? TEST_COPY.cloud : TEST_COPY.guest)[locale]}</Text>
+      <Button
+        label={TEST_COPY.confirm[locale]}
+        tone={ButtonTone.Bad}
+        disabled={busy}
+        onPress={() => {
+          setBusy(true);
+          void startOver(locale, props.signedIn);
+        }}
+      />
+      <View style={styles.links}>
+        <Link label={at(locale, 'cancel')} tone="muted" onPress={props.onClose} />
+      </View>
+    </BottomSheet>
+  );
+}
+
+/** WrenchMark is the testing tools row's icon. */
+function WrenchMark() {
+  return (
+    <Svg width={20} height={20} viewBox="0 0 24 24">
+      <Path
+        d="M14.7 6.3a4 4 0 005 5L21 13a6 6 0 01-7.6 1.4L6.5 21.3a2 2 0 01-2.8-2.8l6.9-6.9A6 6 0 0112 4l1.7-1.3a4 4 0 001 3.6z"
+        stroke={UI.primaryEdge}
+        strokeWidth={1.7}
+        fill="none"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
 /** PaletteMark is the Appearance row's icon: a painter's palette. */
 function PaletteMark() {
   return (
@@ -415,6 +518,9 @@ const styles = StyleSheet.create({
   whoBox: { gap: 2, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   who: { fontSize: 16, fontWeight: '700', color: UI.ink },
   links: { alignItems: 'center', gap: 12, paddingTop: 4 },
+  signature: { alignItems: 'center', gap: 2 },
+  version: { fontSize: 12, color: UI.muted },
+  sheetBody: { fontSize: 15, lineHeight: 21, color: UI.ink },
   toggle: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   toggleText: { flex: 1, fontSize: 14.5, lineHeight: 20, color: UI.ink },
   danger: { gap: 10, padding: 14, borderRadius: 16, backgroundColor: UI.badSoft },

@@ -75,6 +75,17 @@ function markSeen(page: IntroPage): void {
   listeners.forEach((notify) => notify());
 }
 
+/** showIntrosAgain forgets which page intros were closed, so each shows once more (a testing tool on Me). */
+export function showIntrosAgain(): void {
+  seen = new Set();
+  try {
+    globalThis.localStorage?.removeItem(KEY);
+  } catch {
+    // Private modes may block storage.
+  }
+  listeners.forEach((notify) => notify());
+}
+
 const useSeen = () =>
   useSyncExternalStore(
     (notify) => {

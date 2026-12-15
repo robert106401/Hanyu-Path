@@ -491,6 +491,8 @@ function Main() {
               onShared={() => apply({ type: 'shared' })}
               onFriends={(count) => apply({ type: 'friendsCounted', count, now: new Date() })}
               onHideProgress={(hidden) => apply({ type: 'referralHidden', hidden })}
+              onTestProgress={(next) => apply({ type: 'replacedForTesting', progress: next })}
+              onCelebrate={(moments) => setRoute({ screen: 'celebrate', moments, tab: Tab.Learn })}
             />
           )}
           <TabIntro tab={tab} locale={progress.locale} />

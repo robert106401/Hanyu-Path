@@ -117,7 +117,9 @@ export type ProgressAction =
   /** friendsCounted records how many friends have joined through the learner's link, awarding the friend badges. */
   | { type: 'friendsCounted'; count: number; now: Date }
   | { type: 'examFinished'; paperId: string; attempt: ExamAttempt }
-  | { type: 'talkWaitlistJoined' };
+  | { type: 'talkWaitlistJoined' }
+  /** replacedForTesting swaps in progress built by the hidden testing tools on Me (a preset, or a day moved on). */
+  | { type: 'replacedForTesting'; progress: Progress };
 
 const STORAGE_KEY = 'hanyu.progress.v1';
 
@@ -190,6 +192,8 @@ function applyAction(state: Progress, action: ProgressAction): Progress {
   switch (action.type) {
     case 'localeChanged':
       return { ...state, locale: action.locale };
+    case 'replacedForTesting':
+      return action.progress;
     case 'lineChanged':
       return { ...state, line: action.line };
     case 'startChosen':
