@@ -135,7 +135,7 @@ Hui 12-16 定：**Codex 或任何出图工具做设计，都要按规范来，�
 | App 图标、网页图标 | `assets/`、`public/` | 按 Expo/平台要求（`app.json`）；只用 `scripts/brand-icons.ts` 从 logo A1 生成，不另画、不 AI 生成 | §3.2、[image-spec.md](image-spec.md) §2.1 |
 | 启动画面 | `assets/splash-icon.png`、`app.json`、`public/index.html` | 底色 `#FBFAF7`，居中品牌图标约 96 点，原生不放文字；PNG ≤40 KB | [image-spec.md](image-spec.md) §2.2 |
 | 介绍页配图 | `assets/art/intro/` | 640×500 WebP，≤32 KB，不透明浅底、代码裁 16 点圆角；只占示意图区，带数据的站数字保留 | [image-spec.md](image-spec.md) §2.3 |
-| 分享卡背景 | `assets/art/share/` | 1080×1920 WebP，≤80 KB，route 深底/proof 浅底，抽象线路母题不画人；中间 60% 和上下品牌栏留给文字，对比度 ≥4.5:1 | [image-spec.md](image-spec.md) §2.4 |
+| 分享卡 | `src/sharing/render.web.ts`（`assets/art/share/` 暂不用） | 一张卡一个底色（route 夜色/proof 纸色）、只用所属线路一种强调色、其余中性色、不用彩色大色块和背景图，文字对比度 ≥4.5:1 | [image-spec.md](image-spec.md) §2.4 |
 | Explore 课程卡封面 | `assets/art/explore/` | 横幅 640×320 WebP ≤24 KB（按班型 3 张 + Express Line 1 张）；顾问小图 192×192 ≤12 KB | [image-spec.md](image-spec.md) §2.5 |
 | 以后的新类型 | 待定 | **开工前先写规格行**（尺寸、格式、体积、构图、留给文字的位置、深浅主题），Hui 认可后补进本表和 image-spec.md | — |
 
