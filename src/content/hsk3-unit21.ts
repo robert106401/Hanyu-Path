@@ -253,7 +253,7 @@ export const HSK3_UNIT21: Unit = {
           speaker: Character.Li,
           prompt: say(['你', '觉得', '北京', '的', '冬天', '怎么样', '？'], 'What do you think of winter in Beijing?', 'Bagaimana menurutmu musim dingin di Beijing?'),
           options: [
-            say(['虽然', '很', '冷', '，', '可是', '很', '漂亮', '。'], "It's cold, but it's beautiful.", 'Meskipun dingin, tetapi indah.'),
+            say(['虽然', '很', '冷', '，', '可是', '很', '漂亮', '。'], "It's cold, but it's beautiful.", 'Dingin, tetapi indah.'),
             say(['我', '把', '礼物', '放', '在', '桌子', '上', '了', '。'], 'I put the present on the table.', 'Saya menaruh hadiahnya di atas meja.'),
             say(['只要', '多', '练', '，', '就', '能', '学', '好', '。'], 'As long as you practise a lot, you can learn it well.', 'Asalkan banyak berlatih, pasti bisa menguasainya.'),
           ],
