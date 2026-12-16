@@ -251,7 +251,7 @@ export const WORK_C_SHOP: Unit = {
           options: [
             { reply: WECHAT_A },
             {
-              reply: say(['只', '能', '用', '现金', '。'], 'Cash only.', 'Hanya tunai.'),
+              reply: say(['只能', '用', '现金', '。'], 'Cash only.', 'Hanya tunai.'),
               reaction: say(['可是', '你们', '门口', '写', '着', '可以', '用', '微信', '啊', '。'], 'But the sign at your door says WeChat is fine.', 'Tapi di pintu kalian tertulis bisa pakai WeChat.'),
             },
             {

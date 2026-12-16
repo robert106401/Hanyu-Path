@@ -14,7 +14,7 @@ Hui 12-15 定：项目有一个专职设计审核线程（“专职审核设计�
 - 页面和组件：`App.tsx`、`src/` 下所有 `.tsx`（练习题插画 `src/components/scenes/` 归内容审核和 [art-guide.md](art-guide.md)）；
 - 主题与样式：`src/palette.ts`、`src/theme.ts`、`src/look*.ts`、`src/webFonts*.ts`、`src/components/`、`src/appearance/`、`src/brand/`、`src/celebration/`、`src/sharing/`；
 - 界面文案：`src/i18n.ts`、各处 `strings.ts`；声音反馈：`src/playback.ts`、`src/sfx*.ts`；
-- 网页外壳和图标：`public/`、`app.json`、`assets/` 里的图标、启动图、品牌图；
+- 网页外壳和视觉资源：`public/`、`app.json`、`assets/` 下的图标、启动图、品牌图、徽章和以后新增的各类图片（Codex 出的图同样要审，规格见 [design-system.md](design-system.md) §3.3）。单词配图 `assets/art/words/` 和音效 `assets/sfx/` 除外；
 - 规范本身：`docs/design-*.md`。
 
 学习内容（词、句、题、答案）归内容审核（[content-rules/review.md](content-rules/review.md)）。一个 PR 两边都改，就两边都要过。拿不准就送审。
@@ -56,6 +56,7 @@ Hui 12-15 定：项目有一个专职设计审核线程（“专职审核设计�
 
 - **违反规范**：违反 design-system.md 已写的规则或 §2 第 2 条的硬标准。意见写明规则出处（文件+章节）和改法，作者必须改。
 - **规范没覆盖，需要定**：规范里没有、但会影响全 App 一致性的问题。写清：问题、截图、可选做法、审核线程的建议。**交 Hui 定，定了写进 design-system.md**，再按新规则改。
+  - Hui 12-16 定的做法：**逐个案例讨论，每个案例必须附截图**；Hui 对具体案例拍板后，由审核线程总结成通用规则（“以后都这样做”+这个案例当例子）写进规范。不先拍脑袋写抽象规则让 Hui 套。
 - **建议**：不算错，可以更好。作者可以采纳，也可以说明理由不改。
 
 ## 6. 流程（自动触发，不靠人提醒）
@@ -67,8 +68,9 @@ Hui 12-15 定：项目有一个专职设计审核线程（“专职审核设计�
 5. 没有问题：审核线程给 PR 加标签 `design-review-passed`，检查变绿。有问题：不加标签，作者按意见改完再推。
 6. **每次推新提交，标签自动去掉**，下一轮重新审最新提交。
 7. **检查没变绿的 PR 不能合并。** 只有审核线程能加 `design-review-passed`，其他线程不要自己加。
-8. 设计审核通过不等于 Hui 同意：界面和设计改动仍按 [RULES.md](RULES.md) 的流程先给 Hui 看。审核线程把截图附在 PR 上，方便 Hui 一次看完。
-9. 新规则：审核中发现的“需要定”问题，Hui 定了之后，审核线程在同一天把规则写进 design-system.md（[RULES.md](RULES.md) 的长期要求），并在机器能查的情况下加进 `check-design.ts`。
+8. **设计审核线程自己的 PR 不自己放行**：由内容审核线程复核后加 `design-review-passed`；内容审核线程自己的修复，由本线程做第二审后加 `content-review-passed`。规则写在 [content-rules/review.md](content-rules/review.md) §6 第 7 条（Hui 12-16 定）。
+9. 设计审核通过不等于 Hui 同意：界面和设计改动仍按 [RULES.md](RULES.md) 的流程先给 Hui 看。审核线程把截图附在 PR 上，方便 Hui 一次看完。
+10. 新规则：审核中发现的“需要定”问题，Hui 定了之后，审核线程在同一天把规则写进 design-system.md（[RULES.md](RULES.md) 的长期要求），并在机器能查的情况下加进 `check-design.ts`。
 
 ## 7. 存量问题
 

@@ -1,3 +1,4 @@
+import { Cover } from './explore/Cover';
 import { useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { ActionCard, PRIMARY_TONE } from '../components/ActionCard';
@@ -80,6 +81,7 @@ export function ExploreScreen(props: { locale: Locale; section: ExploreSection }
           <>
             <PathwayList locale={locale} />
             <ActionCard
+              artwork={<Cover kind="advisor" />}
               tag={COPY.adviceTag[locale]}
               title={COPY.adviceTitle[locale]}
               body={COPY.adviceBody[locale]}
