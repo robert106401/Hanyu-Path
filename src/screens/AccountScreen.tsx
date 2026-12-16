@@ -22,7 +22,7 @@ import type { Progress } from '../state/progress';
 import type { LineId } from '../content/lines';
 import { passedLessons } from '../state/course';
 import type { Moment } from '../state/achievements';
-import { versionLine } from '../appVersion';
+import { ReleaseNotes, RELEASE_COPY, releaseRowDetail } from '../release/ReleaseNotes';
 import { TestTools } from './account/TestTools';
 import { startOver, TAPS_TO_UNLOCK, unlockTestTools, useTestToolsUnlocked } from '../state/testTools';
 import { currentHskLevel, LineMap } from './lines/LineHome';
@@ -36,7 +36,7 @@ const MeSheet = { Auth: 'auth', Settings: 'settings', Invite: 'invite', StartOve
 type MeSheet = (typeof MeSheet)[keyof typeof MeSheet];
 
 /** MePage is the part of Me on screen: the overview, or one of the topics its rows open. */
-const MePage = { Overview: 'overview', Achievements: 'achievements', Lines: 'lines', Appearance: 'appearance', Testing: 'testing' } as const;
+const MePage = { Overview: 'overview', Achievements: 'achievements', Lines: 'lines', Appearance: 'appearance', Release: 'release', Testing: 'testing' } as const;
 type MePage = (typeof MePage)[keyof typeof MePage];
 
 /**
@@ -126,6 +126,15 @@ export function AccountScreen(props: {
                 />
               )}
             </MenuGroup>
+            <MenuGroup>
+              <MenuRow
+                first
+                icon={<InfoMark />}
+                title={RELEASE_COPY.title[locale]}
+                detail={releaseRowDetail(locale)}
+                onPress={() => setPage(MePage.Release)}
+              />
+            </MenuGroup>
             {testTools && (
               <MenuGroup>
                 <MenuRow
@@ -140,7 +149,6 @@ export function AccountScreen(props: {
             {/* Tapping the signature a few times in a row reveals the testing tools. */}
             <Pressable accessibilityElementsHidden onPress={tapSignature} style={styles.signature}>
               <BrandSignature />
-              <Text style={styles.version}>{versionLine(locale)}</Text>
             </Pressable>
           </>
         )}
@@ -154,6 +162,7 @@ export function AccountScreen(props: {
           <MyLines line={line} goals={goals} locale={locale} onGoals={props.onGoals} onOpen={props.onLine} onMap={() => setMapOpen(true)} />
         )}
         {page === MePage.Appearance && <ThemePicker locale={locale} />}
+        {page === MePage.Release && <ReleaseNotes locale={locale} />}
         {page === MePage.Testing && (
           <TestTools
             progress={props.progress}
@@ -424,6 +433,16 @@ function WrenchMark() {
   );
 }
 
+/** InfoMark is the Software version row's icon: an "i" in a circle. */
+function InfoMark() {
+  return (
+    <Svg width={20} height={20} viewBox="0 0 24 24">
+      <Circle cx={12} cy={12} r={9} stroke={UI.primaryEdge} strokeWidth={1.7} fill="none" />
+      <Path d="M12 11v6M12 7.5v.01" stroke={UI.primaryEdge} strokeWidth={2} strokeLinecap="round" fill="none" />
+    </Svg>
+  );
+}
+
 /** PaletteMark is the Appearance row's icon: a painter's palette. */
 function PaletteMark() {
   return (
@@ -519,7 +538,6 @@ const styles = StyleSheet.create({
   who: { fontSize: 16, fontWeight: '700', color: UI.ink },
   links: { alignItems: 'center', gap: 12, paddingTop: 4 },
   signature: { alignItems: 'center', gap: 2 },
-  version: { fontSize: 12, color: UI.muted },
   sheetBody: { fontSize: 15, lineHeight: 21, color: UI.ink },
   toggle: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   toggleText: { flex: 1, fontSize: 14.5, lineHeight: 20, color: UI.ink },
