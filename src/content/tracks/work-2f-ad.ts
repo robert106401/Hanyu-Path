@@ -141,7 +141,7 @@ export const WORK_2F_AD: Unit = {
             { reply: YES_HOW },
             {
               reply: say(['我', '已经', '是', '助理', '了', '。'], "I'm already an assistant.", 'Saya kan sudah jadi asisten.'),
-              reaction: say(['你', '只', '在', '这儿', '工作', '一', '个', '月', '，', '这', '次', '是', '正式', '的', '。'], "You're only here for a month. This one is a proper job.", 'Kamu di sini cuma sebulan. Yang ini pekerjaan tetap.'),
+              reaction: say(['你', '只_zhi', '在', '这儿', '工作', '一', '个', '月', '，', '这', '次', '是', '正式', '的', '。'], "You're only here for a month. This one is a proper job.", 'Kamu di sini cuma sebulan. Yang ini pekerjaan tetap.'),
             },
             {
               reply: say(['工资', '多少', '？'], "What's the pay?", 'Gajinya berapa?'),

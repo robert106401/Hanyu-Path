@@ -75,6 +75,7 @@
 - 标签页标题统一用 `ScreenHeader`。
 - 选项的翻译答题前不显示，Check 后才显示（全局共用组件）。
 - 生词卡：例句里所教的词用 `UI.goldInk` 突出，并且总带拼音；New word / HSK 标签用大号 `Chip`。
+- 轻声提示（Hui 12-15 定，样张 `/mnt/project-files/neutral-tone/neutral-tone-mockup.png`）：句子拼音里实际读轻声、和单念不同的音节，下面加一个小红点；点一下弹底部半屏说明卡，上下对照“单念（HSK 大纲）”和“在这句里”两种读法，写明依据，英/印尼文；不点不打扰。只在有依据的词上出现（依据规则见 [content-rules/syllabus.md](content-rules/syllabus.md)“拼音”）。
 - 拼音按词对齐（词内连写，拼音在对应词正上方）；按级别递减：HSK 1–2 全显示，HSK 3 题目显示选项不显示，HSK 4+ 点一下才显示；专线按单元级别同样处理（`levelOfItem`）。测试和模拟考的拼音另见各自规则。
 - 琥珀色只代表专线场景词；价格、时间等用灰色。金色文字用 `UI.goldInk`。
 - 不放没有信息作用的装饰：一个元素如果不帮用户答题、理解或操作，就去掉（例：题面旁的单字头像圈、重复的图标/标签）。
@@ -132,7 +133,7 @@ Hui 12-16 定：**Codex 或任何出图工具做设计，都要按规范来，�
 
 | 资源 | 位置 | 规格 | 依据 |
 | --- | --- | --- | --- |
-| 单词配图 | `assets/art/words/` | 480×360 WebP，≤24 KB，画满不透明 | [art-guide.md](art-guide.md) §2 |
+| 单词配图 | `assets/art/words/` | 400×300 WebP，≤23 KB，画满不透明 | [art-guide.md](art-guide.md) §2 |
 | 成就徽章 | `assets/art/badges/` | 256×256 WebP，透明背景，≤12 KB，已获得+锁定各一张 | [art-guide.md](art-guide.md) §6 |
 | App 图标、网页图标 | `assets/`、`public/` | 按 Expo/平台要求（`app.json`）；只用 `scripts/brand-icons.ts` 从 logo A1 生成，不另画、不 AI 生成 | §3.2、[image-spec.md](image-spec.md) §2.1 |
 | 启动画面 | `assets/splash-icon.png`、`app.json`、`public/index.html` | 底色 `#FBFAF7`，居中：品牌图标约 96 点 + 产品名 + 英印双语口号；PNG 由代码排字，≤60 KB | [image-spec.md](image-spec.md) §2.2 |

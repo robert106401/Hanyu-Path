@@ -24,6 +24,11 @@
 - **HSK 3 起情景回答先听后看。**
 - **写作题**：HSK 5 短文 ≥100 字，HSK 6 ≥150 字，都要写范文。
 
+## 翻译用语
+
+- 印尼文里“量词”统一叫 **kata satuan**，不用 kata bilangan。KBBI 里 kata bilangan 是“数词”（numeralia），用来指量词是错的。例：个 = (kata satuan)，两 = dua (sebelum kata satuan)。（内容审核第 1 轮发现。）
+- 新发现的术语统一写在这里，一条一个。
+
 ## 打乱顺序不能泄露答案
 
 - 配对、搭配题：左右两列不许有任何一行正好对上。

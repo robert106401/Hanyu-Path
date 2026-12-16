@@ -3,7 +3,7 @@ import type { WordEntry } from '../types';
 /** HSK4_U39_WORDS is the vocabulary of HSK 4 unit 39 (farewell); every word is 2025 level 4. */
 export const HSK4_U39_WORDS = {
   留: { hanzi: '留', pinyin: 'liú', level: 4, gloss: { en: 'to stay; to keep', id: 'tinggal; menahan' } },
-  留下: { hanzi: '留下', pinyin: 'liúxià', level: 4, gloss: { en: 'to leave behind; to stay on', id: 'meninggalkan (kesan); tetap tinggal' } },
+  留下: { hanzi: '留下', pinyin: 'liúxia', level: 4, gloss: { en: 'to leave behind; to stay on', id: 'meninggalkan (kesan); tetap tinggal' } },
   再说: { hanzi: '再说', pinyin: 'zàishuō', level: 4, gloss: { en: 'talk about it later; besides', id: 'bicarakan nanti; lagi pula' } },
   感谢: { hanzi: '感谢', pinyin: 'gǎnxiè', level: 4, gloss: { en: 'to thank; gratitude', id: 'berterima kasih' } },
   友谊: { hanzi: '友谊', pinyin: 'yǒuyì', level: 4, gloss: { en: 'friendship', id: 'persahabatan' } },

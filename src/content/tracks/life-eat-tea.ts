@@ -165,7 +165,7 @@ export const LIFE_EAT_TEA: Unit = {
           prompt: WHAT,
           options: [
             { reply: ONE_BOBA },
-            { reply: say(['我', '要', '一', '个', '米饭', '。'], "I'll have a bowl of rice.", 'Saya pesan satu nasi.'), reaction: say(['对不起', '，', '我们', '这儿', '只', '有', '喝', '的', '。'], "Sorry, we only have drinks here.", 'Maaf, di sini hanya ada minuman.') },
+            { reply: say(['我', '要', '一', '个', '米饭', '。'], "I'll have a bowl of rice.", 'Saya pesan satu nasi.'), reaction: say(['对不起', '，', '我们', '这儿', '只_zhi', '有', '喝', '的', '。'], "Sorry, we only have drinks here.", 'Maaf, di sini hanya ada minuman.') },
             { reply: say(['不', '要', '冰', '。'], 'No ice.', 'Tanpa es.'), reaction: say(['好', '，', '你', '想', '喝', '什么', '？'], 'OK… what would you like to drink?', 'Oke… mau minum apa?') },
           ],
           answer: 0,

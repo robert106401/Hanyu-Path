@@ -42,7 +42,7 @@ Docs: https://docs.expo.dev/eas/index.md
 
 ## Word pictures (images)
 
-Word pictures can be image files instead of the SVG scenes. Follow `docs/art-guide.md`: put 480×360 WebP files (≤ 24 KB) named as in `docs/art-list.csv` into `assets/art/words/`, then run `npm run art:sync` and `npm run check:content`. Never edit `data/art-ids.json` or `src/art/wordImages.ts` by hand.
+Word pictures can be image files instead of the SVG scenes. Follow `docs/art-guide.md`: put 400×300 WebP files (≤ 23 KB) named as in `docs/art-list.csv` into `assets/art/words/`, then run `npm run art:sync` and `npm run check:content`. Never edit `data/art-ids.json` or `src/art/wordImages.ts` by hand.
 
 ## Rules (read before any change)
 
@@ -55,6 +55,6 @@ Every PR that changes screens, components, theme, UI copy or icons goes through 
 
 Before changing the grammar book, grammar cards or their examples, read `docs/content-rules/grammar.md` and run `npm run check:grammar` (must report 0 issues).
 
-**Content review gate:** any PR that changes learning content (`src/content/`, `src/exam/`, `src/grammar/`, `src/partners/`, `data/`, `assets/art/`, content docs) is blocked by the `content-review` check until the content review thread has reviewed its latest commit and added the label `content-review-passed`. Every new push removes the label. Never merge while that check is red, and never add the label yourself. See `docs/content-rules/review.md`.
+**Content review gate:** any PR that changes learning content (`src/content/`, `src/exam/`, `src/grammar/`, `src/partners/`, `data/`, `assets/art/words/`, content docs) is blocked by the `content-review` check until the content review thread has reviewed its latest commit and added the label `content-review-passed`. Every new push removes the label. Never merge while that check is red, and never add the label yourself. See `docs/content-rules/review.md`.
 
 Hui's standing rule: whenever a change or a problem Hui raises about a page is not covered by these rules, add the new rule to the right file in the same change. When Hui sets a new rule, add it the same day.

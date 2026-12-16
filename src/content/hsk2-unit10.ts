@@ -217,7 +217,7 @@ export const HSK2_UNIT10: Unit = {
           answer: 0,
         },
         { kind: K.ChooseHanzi, word: '回去', options: ['回去', '回来', '上去'] },
-        { kind: K.Tone, word: '上去', options: ['shāngqu', 'shàngqu', 'shǎngqu'] },
+        { kind: K.Tone, word: '上去', options: ['shāngqù', 'shàngqù', 'shǎngqù'] },
         {
           kind: K.Speak,
           sentence: say(
@@ -302,7 +302,7 @@ export const HSK2_UNIT10: Unit = {
           ],
           answer: 0,
         },
-        { kind: K.Tone, word: '起来', options: ['qīlai', 'qílai', 'qǐlai'] },
+        { kind: K.Tone, word: '起来', options: ['qīlái', 'qílái', 'qǐlái'] },
         {
           kind: K.Speak,
           sentence: say(

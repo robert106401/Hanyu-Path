@@ -594,7 +594,7 @@ export const HSK4_UNIT29: Unit = {
           ],
           answer: 1,
         },
-        { kind: K.Tone, word: '熟悉', options: ['shúxī', 'shùxī', 'shúxí'] },
+        { kind: K.Tone, word: '熟悉', options: ['shúxi', 'shùxi', 'shūxi'] },
         {
           kind: K.Speak,
           sentence: say(

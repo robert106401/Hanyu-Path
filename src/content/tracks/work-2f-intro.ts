@@ -12,7 +12,7 @@ const SMART = say(
 );
 const COME_IN = say(['请', '进', '！'], 'Come in!', 'Silakan masuk!');
 const HELLO = say(['周经理', '您', '好', '！', '我', '是', '来', '面试', '的', '黛薇', '。'], "Hello, Ms Zhou! I'm Dewi, here for the interview.", 'Selamat pagi, Bu Zhou! Saya Dewi, datang untuk wawancara.');
-const SIT = say(['请', '坐', '。', '路', '上', '顺利', '吗', '？'], 'Please sit down. Did you get here all right?', 'Silakan duduk. Perjalanannya lancar?');
+const SIT = say(['请', '坐', '。', '路上', '顺利', '吗', '？'], 'Please sit down. Did you get here all right?', 'Silakan duduk. Perjalanannya lancar?');
 const SMOOTH = say(['很', '顺利', '，', '谢谢', '。', '我', '提前', '二', '十', '分钟', '就', '到', '了', '。'], 'Fine, thank you. I got here twenty minutes early.', 'Lancar, terima kasih. Saya sudah sampai dua puluh menit lebih awal.');
 const INTRODUCE = say(
   ['请', '你', '先', '简单', '介绍', '一下', '自己', '，', '一', '分钟', '左右', '。'],

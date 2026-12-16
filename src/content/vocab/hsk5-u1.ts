@@ -17,7 +17,7 @@ export const HSK5_U1_WORDS = {
   毕竟: { hanzi: '毕竟', pinyin: 'bìjìng', level: 5, gloss: { en: 'after all', id: 'bagaimanapun juga' } },
   勇气: { hanzi: '勇气', pinyin: 'yǒngqì', level: 5, gloss: { en: 'courage', id: 'keberanian' } },
   总部: { hanzi: '总部', pinyin: 'zǒngbù', level: 5, gloss: { en: 'headquarters', id: 'kantor pusat' } },
-  合同: { hanzi: '合同', pinyin: 'hétong', level: 5, gloss: { en: 'contract', id: 'kontrak' } },
+  合同: { hanzi: '合同', pinyin: 'hétóng', level: 5, gloss: { en: 'contract', id: 'kontrak' } },
   签: { hanzi: '签', pinyin: 'qiān', level: 5, gloss: { en: 'to sign', id: 'menandatangani' } },
   待遇: { hanzi: '待遇', pinyin: 'dàiyù', level: 5, gloss: { en: 'pay and benefits', id: 'gaji dan tunjangan' } },
   期待: { hanzi: '期待', pinyin: 'qīdài', level: 5, gloss: { en: 'to look forward to', id: 'menantikan' } },

@@ -35,7 +35,7 @@ export const HSK4_U25_WORDS = {
   不光: { hanzi: '不光', pinyin: 'bùguāng', level: 4, gloss: { en: 'not only (spoken)', id: 'bukan hanya (lisan)' } },
   不仅: { hanzi: '不仅', pinyin: 'bùjǐn', level: 4, gloss: { en: 'not only', id: 'tidak hanya' } },
   实际: { hanzi: '实际', pinyin: 'shíjì', level: 4, gloss: { en: 'practical; reality', id: 'praktis; kenyataan' } },
-  实际上: { hanzi: '实际上', pinyin: 'shíjìshang', level: 4, gloss: { en: 'in fact', id: 'sebenarnya' } },
+  实际上: { hanzi: '实际上', pinyin: 'shíjìshàng', level: 4, gloss: { en: 'in fact', id: 'sebenarnya' } },
   然而: { hanzi: '然而', pinyin: "rán'ér", level: 4, gloss: { en: 'however', id: 'namun' } },
   调查: { hanzi: '调查', pinyin: 'diàochá', level: 4, gloss: { en: 'survey; to investigate', id: 'survei; menyelidiki' } },
   倍: { hanzi: '倍', pinyin: 'bèi', level: 4, gloss: { en: 'times (as much)', id: 'kali lipat' } },

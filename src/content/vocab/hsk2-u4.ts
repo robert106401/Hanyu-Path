@@ -22,7 +22,7 @@ export const HSK2_U4_WORDS = {
   门口: { hanzi: '门口', pinyin: 'ménkǒu', level: 2, gloss: { en: 'doorway; entrance', id: 'depan pintu' } },
   左: { hanzi: '左', pinyin: 'zuǒ', level: 2, gloss: { en: 'left', id: 'kiri' } },
   右: { hanzi: '右', pinyin: 'yòu', level: 2, gloss: { en: 'right', id: 'kanan' } },
-  左边: { hanzi: '左边', pinyin: 'zuǒbiān', level: 2, gloss: { en: 'left side', id: 'sebelah kiri' } },
-  右边: { hanzi: '右边', pinyin: 'yòubiān', level: 2, gloss: { en: 'right side', id: 'sebelah kanan' } },
+  左边: { hanzi: '左边', pinyin: 'zuǒbian', level: 2, gloss: { en: 'left side', id: 'sebelah kiri' } },
+  右边: { hanzi: '右边', pinyin: 'yòubian', level: 2, gloss: { en: 'right side', id: 'sebelah kanan' } },
   拿: { hanzi: '拿', pinyin: 'ná', level: 2, gloss: { en: 'to take; to hold', id: 'mengambil; memegang' } },
 } as const satisfies Record<string, WordEntry>;

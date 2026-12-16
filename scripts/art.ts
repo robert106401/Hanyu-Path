@@ -19,7 +19,7 @@ const BADGE_DIR = 'assets/art/badges';
 const BADGE_REGISTRY_FILE = 'src/art/badgeImages.ts';
 
 /** ART_SPEC is the one image format every word picture uses; docs/art-guide.md explains why. */
-export const ART_SPEC = { width: 480, height: 360, maxBytes: 24 * 1024, ext: 'webp' } as const;
+export const ART_SPEC = { width: 400, height: 300, maxBytes: 23 * 1024, ext: 'webp' } as const;
 
 /** BADGE_SPEC is the format of badge images: square, transparent, small enough for a grid of 22. */
 export const BADGE_SPEC = { width: 256, height: 256, maxBytes: 12 * 1024, ext: 'webp' } as const;
@@ -152,7 +152,7 @@ function buildArt() {
     }
     const bytes = statSync(path).size;
     if (bytes > ART_SPEC.maxBytes)
-      errors.push(`${path}: ${Math.round(bytes / 1024)} KB, the limit is ${ART_SPEC.maxBytes / 1024} KB`);
+      errors.push(`${path}: ${bytes} bytes, the limit is ${ART_SPEC.maxBytes} bytes (${ART_SPEC.maxBytes / 1024} KB)`);
     const size = webpSize(readFileSync(path));
     if (!size) errors.push(`${path}: not a WebP file`);
     else if (size.width !== ART_SPEC.width || size.height !== ART_SPEC.height)

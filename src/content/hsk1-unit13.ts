@@ -43,7 +43,7 @@ export const HSK1_UNIT13: Unit = {
             pattern: 'describer + (的) + noun',
             rule: {
               en: 'In Chinese the describing part always comes before the noun, the opposite of Indonesian. A noun can sit right in front: 中国歌, 中国菜. A phrase such as 很好听 needs 的: 很好听的歌. Number + measure word also come first: 两个朋友.',
-              id: 'Dalam bahasa Mandarin, bagian penjelas selalu di depan kata benda, kebalikan dari bahasa Indonesia. Kata benda bisa langsung di depan: 中国歌 (lagu Tiongkok), 中国菜. Frasa seperti 很好听 memakai 的: 很好听的歌. Angka + kata bilangan juga di depan: 两个朋友.',
+              id: 'Dalam bahasa Mandarin, bagian penjelas selalu di depan kata benda, kebalikan dari bahasa Indonesia. Kata benda bisa langsung di depan: 中国歌 (lagu Tiongkok), 中国菜. Frasa seperti 很好听 memakai 的: 很好听的歌. Angka + kata satuan juga di depan: 两个朋友.',
             },
             examples: [
               say(['我', '喜欢', '中国', '歌', '。'], 'I like Chinese songs.', 'Saya suka lagu Tiongkok.'),
