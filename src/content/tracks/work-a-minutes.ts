@@ -216,7 +216,7 @@ export const WORK_A_MINUTES: Unit = {
             },
             {
               reply: say(['还', '没有', '，', '我', '不', '知道', '怎么', '写', '。'], "Not yet. I don't know how to write them.", 'Belum, saya tidak tahu cara menulisnya.'),
-              reaction: say(['很', '简单', '，', '写', '清楚', '谁', '，', '做', '什么', '，', '什么', '时候', '。'], "It's simple: write who, what and when.", 'Gampang, tulis jelas siapa, apa, dan kapan.'),
+              reaction: say(['很', '简单', '，', '写', '清楚', '谁', '、', '做', '什么', '、', '什么', '时候', '。'], "It's simple: write who, what and when.", 'Gampang, tulis jelas siapa, apa, dan kapan.'),
             },
           ],
           answer: 0,
