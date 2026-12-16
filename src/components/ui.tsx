@@ -226,7 +226,7 @@ export function SpeakButton(props: { text: string; size?: number; slow?: boolean
 export function SceneHanzi(props: { sentence: Sentence }) {
   return props.sentence.tokens.map((t, i) => {
     const w = isWordId(t) ? getWord(t) : null;
-    if (!w?.scene) return t === '，' || t === '。' || t === '？' || t === '！' ? t : (w?.hanzi ?? t);
+    if (!w?.scene) return w?.hanzi ?? t;
     return (
       <Text key={i} style={styles.sceneWord}>
         {w.hanzi}

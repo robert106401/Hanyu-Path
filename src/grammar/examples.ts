@@ -85,7 +85,7 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
     say(['两', '千', '五', '百'], 'Two thousand five hundred', 'Dua ribu lima ratus'),
     say(['我', '有', '两', '个', '姐姐', '。'], 'I have two older sisters.', 'Aku punya dua kakak perempuan.'),
     say(['我', '学', '了', '半', '个', '小时', '汉语', '。'], 'I studied Chinese for half an hour.', 'Aku belajar bahasa Mandarin setengah jam.'),
-    say(['一', '，', '二', '，', '三', '，', '四', '，', '五', '，', '六', '，', '七', '，', '八', '，', '九', '，', '十'], 'One, two, three … ten', 'Satu, dua, tiga … sepuluh'),
+    say(['一', '、', '二', '、', '三', '、', '四', '、', '五', '、', '六', '、', '七', '、', '八', '、', '九', '、', '十'], 'One, two, three … ten', 'Satu, dua, tiga … sepuluh'),
   ],
   12: [
     say(['我', '买', '了', '三', '本', '书', '。'], 'I bought three books.', 'Aku membeli tiga buku.'),
@@ -550,8 +550,8 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
     say(['快', '一点儿'], 'A bit faster', 'Lebih cepat sedikit'),
   ],
   111: [
-    say(['我', '买', '了', '苹果', '，', '鸡蛋', '，', '牛奶', '什么', '的', '。'], 'I bought apples, eggs, milk and so on.', 'Aku membeli apel, telur, susu, dan lain-lain.'),
-    say(['晚上', '我', '喜欢', '游泳', '，', '跑步', '什么', '的', '。'], 'In the evening I like swimming, running and so on.', 'Malam hari aku suka berenang, lari, dan sebagainya.'),
+    say(['我', '买', '了', '苹果', '、', '鸡蛋', '、', '牛奶', '什么', '的', '。'], 'I bought apples, eggs, milk and so on.', 'Aku membeli apel, telur, susu, dan lain-lain.'),
+    say(['晚上', '我', '喜欢', '游泳', '、', '跑步', '什么', '的', '。'], 'In the evening I like swimming, running and so on.', 'Malam hari aku suka berenang, lari, dan sebagainya.'),
   ],
   112: [
     say(['太', '晚', '了', '，', '还是', '明天', '再', '去', '吧', '。'], 'It\'s too late; better go tomorrow.', 'Sudah terlalu malam, lebih baik besok saja.'),
@@ -1317,7 +1317,7 @@ export const SYLLABUS_EXAMPLES: Readonly<Record<number, readonly Sentence[]>> = 
     say(['天气', '不', '好', '，', '加上', '路上', '堵车', '，', '我们', '迟到', '了', '。'], 'The weather was bad, and on top of that there was traffic, so we were late.', 'Cuacanya buruk, ditambah lagi jalannya macet, jadi kami terlambat.'),
   ],
   266: [
-    say(['我', '买', '了', '苹果', '，', '香蕉', '，', '西瓜', '等', '水果', '。'], 'I bought apples, bananas, watermelons and other fruit.', 'Aku membeli apel, pisang, semangka, dan buah lainnya.'),
+    say(['我', '买', '了', '苹果', '、', '香蕉', '、', '西瓜', '等', '水果', '。'], 'I bought apples, bananas, watermelons and other fruit.', 'Aku membeli apel, pisang, semangka, dan buah lainnya.'),
     say(['参加', '者', '请', '八', '点', '前', '到', '。'], 'Participants, please arrive before eight.', 'Para peserta diharap datang sebelum jam delapan.'),
     say(['这', '是', '我们', '公司', '的', '成功', '之', '路', '。'], 'This is our company\'s road to success.', 'Inilah jalan sukses perusahaan kami.'),
     say(['你', '放心', '，', '我', '一定', '按时', '完成', '就是', '。'], 'Don\'t worry; I\'ll definitely finish on time, that\'s all.', 'Tenang saja, aku pasti selesai tepat waktu.'),

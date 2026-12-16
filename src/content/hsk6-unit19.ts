@@ -160,7 +160,7 @@ const FLOODS: Passage = {
     },
     {
       sentence: say(
-        ['家', '里', '最好', '准备', '一些', '喝', '的', '水', '，', '药', '和', '手机', '。'],
+        ['家', '里', '最好', '准备', '一些', '喝', '的', '水', '、', '药', '和', '手机', '。'],
         'It is best to keep some drinking water, medicine and a phone power supply at home.',
         'Sebaiknya siapkan air minum, obat, dan sumber listrik ponsel di rumah.',
       ),
@@ -1765,7 +1765,7 @@ export const HSK6_UNIT19: Unit = {
               'Menurutku kita tidak bisa menghalangi topan, tetapi bisa bersiap lebih awal.',
             ),
             say(
-              ['第', '一', '，', '家', '里', '要', '准备', '喝', '的', '水', '，', '药', '和', '手机', '。'],
+              ['第', '一', '，', '家', '里', '要', '准备', '喝', '的', '水', '、', '药', '和', '手机', '。'],
               'First, keep drinking water, medicine and a phone power supply at home.',
               'Pertama, siapkan air minum, obat, dan sumber listrik ponsel di rumah.',
             ),

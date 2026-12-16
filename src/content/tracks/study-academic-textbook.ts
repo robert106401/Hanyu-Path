@@ -18,7 +18,7 @@ const PAGE: Material = {
   rows: [
     { words: say(['程序', '就是', '让', '计算机', '一', '步', '一', '步', '做', '事', '的', '方法'], 'A program is a way of making a computer do things step by step', 'Program adalah cara membuat komputer mengerjakan sesuatu langkah demi langkah'), side: '3.1' },
     { words: say(['举例', '，', '做', '菜', '的', '时候', '先', '洗', '菜', '，', '再', '切', '菜', '，', '最后', '炒', '菜'], 'Example: when cooking, first wash, then chop, then stir-fry', 'Contoh: saat memasak, cuci sayur dulu, lalu potong, terakhir tumis'), side: '3.2' },
-    { words: say(['图', '三', '，', '程序', '的', '三', '个', '部分', '，', '输入', '，', '处理', '，', '给', '出', '结果'], 'Figure 3: the three parts of a program: input, processing, result', 'Gambar 3: tiga bagian program: masukan, pemrosesan, hasil'), side: '3.3' },
+    { words: say(['图', '三', '，', '程序', '的', '三', '个', '部分', '，', '输入', '、', '处理', '、', '给', '出', '结果'], 'Figure 3: the three parts of a program: input, processing, result', 'Gambar 3: tiga bagian program: masukan, pemrosesan, hasil'), side: '3.3' },
     { words: say(['本', '单元', '重点', '，', '每', '一', '步', '都', '要', '清楚', '，', '顺序', '不', '能', '错'], 'Key point: every step must be clear and the order must be right', 'Poin penting: setiap langkah harus jelas, urutannya tidak boleh salah'), side: '3.4' },
   ],
 };

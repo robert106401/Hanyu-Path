@@ -10,7 +10,7 @@ import { WORDS, type WordId } from '../src/content/words';
 import { syllabusLevel } from './hsk-level';
 
 const [draftPath, outPath] = process.argv.slice(2);
-const PUNCT = new Set(['，', '。', '？', '！']);
+const PUNCT = new Set(['，', '、', '。', '？', '！']);
 const SPEAKERS = Object.fromEntries(Object.keys(Character).map((k) => [k, k]));
 const byHanzi = new Map<string, WordId[]>();
 for (const [id, w] of Object.entries(WORDS)) byHanzi.set(w.hanzi, [...(byHanzi.get(w.hanzi) ?? []), id as WordId]);

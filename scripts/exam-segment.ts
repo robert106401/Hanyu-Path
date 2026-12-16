@@ -8,7 +8,7 @@ import { syllabusLevel } from './hsk-level';
 
 const [levelArg, file] = process.argv.slice(2);
 const level = Number(levelArg);
-const PUNCT = new Set(['，', '。', '？', '！', '：']);
+const PUNCT = new Set(['，', '、', '。', '？', '！', '：']);
 const byHanzi = new Map<string, WordId[]>();
 for (const [id, w] of Object.entries(WORDS)) byHanzi.set(w.hanzi, [...(byHanzi.get(w.hanzi) ?? []), id as WordId]);
 
