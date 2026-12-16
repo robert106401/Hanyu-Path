@@ -38,7 +38,7 @@ const TAXI: Passage = {
       sentence: say(
         ['王', '老师', '，', '您', '是', '怎么', '来', '的', '？'],
         'Teacher Wang, how did you get here?',
-        'Guru Wang, Ibu datang naik apa?',
+        'Pak Wang, Bapak datang naik apa?',
       ),
     },
     {
@@ -47,7 +47,7 @@ const TAXI: Passage = {
     },
     {
       speaker: Character.Rina,
-      sentence: say(['您', '要', '喝', '茶', '吗', '？'], 'Would you like some tea?', 'Ibu mau minum teh?'),
+      sentence: say(['您', '要', '喝', '茶', '吗', '？'], 'Would you like some tea?', 'Bapak mau minum teh?'),
     },
     {
       speaker: Character.Wang,
@@ -362,7 +362,7 @@ export const HSK2_UNIT13: Unit = {
             options: [
               say(['坐', '飞机'], 'By plane', 'Naik pesawat'),
               say(['坐', '出租车'], 'By taxi', 'Naik taksi'),
-              say(['开车'], 'She drove', 'Menyetir sendiri'),
+              say(['开车'], 'He drove', 'Menyetir sendiri'),
               say(['走路'], 'On foot', 'Jalan kaki'),
             ],
             answer: 1,

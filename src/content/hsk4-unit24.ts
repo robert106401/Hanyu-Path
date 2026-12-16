@@ -309,7 +309,7 @@ export const HSK4_UNIT24: Unit = {
           prompt: say(['你', '的', '作文', '写', '得', '不', '错', '，', '可是', '这', '句', '的', '说法', '不', '对', '。'], 'Your essay is good, but this sentence is phrased wrongly.', 'Karanganmu bagus, tapi kalimat ini cara mengatakannya salah.'),
           options: [
             say(['我', '不', '喜欢', '汉字', '。'], 'I don’t like Chinese characters.', 'Saya tidak suka hanzi.'),
-            say(['谢谢', '老师', '，', '我', '马上', '改', '。'], 'Thank you, I will correct it right away.', 'Terima kasih, Bu Guru, saya segera memperbaikinya.'),
+            say(['谢谢', '老师', '，', '我', '马上', '改', '。'], 'Thank you, I will correct it right away.', 'Terima kasih, Pak Guru, saya segera memperbaikinya.'),
             say(['今天', '星期', '五', '。'], 'Today is Friday.', 'Hari ini hari Jumat.'),
           ],
           answer: 1,
