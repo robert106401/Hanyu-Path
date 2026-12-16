@@ -19,7 +19,7 @@ const BADGE_DIR = 'assets/art/badges';
 const BADGE_REGISTRY_FILE = 'src/art/badgeImages.ts';
 
 /** ART_SPEC is the one image format every word picture uses; docs/art-guide.md explains why. */
-export const ART_SPEC = { width: 480, height: 360, maxBytes: 24 * 1024, ext: 'webp' } as const;
+export const ART_SPEC = { width: 400, height: 300, maxBytes: 23 * 1024, ext: 'webp' } as const;
 
 /** BADGE_SPEC is the format of badge images: square, transparent, small enough for a grid of 22. */
 export const BADGE_SPEC = { width: 256, height: 256, maxBytes: 12 * 1024, ext: 'webp' } as const;

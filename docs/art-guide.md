@@ -25,19 +25,24 @@ App 里每个生词都配一张图。现在有两套：代码画的 SVG（`src/c
 
 ## 2. 图片规格
 
+**12-16 Hui 定**：单词插画仍全部打包。改用 400×300 WebP q70 后，App 包中 2,777 张单词插画的总占用从约 45 MB 降至约 25 MB（按 1,024² 字节折算）。显示宽度约 200 点时，2 倍屏上仍清楚。
+
 | 项目 | 要求 | 原因 |
 | --- | --- | --- |
 | 格式 | WebP（`.webp`） | 三端都支持，体积最小 |
-| 尺寸 | **480 × 360 像素**，横版 4:3 | App 里图最大显示约 200 点宽，2 倍屏清晰；再大只是多占空间和流量 |
-| 体积 | **每张不超过 24 KB**，一般 10–20 KB（WebP 质量 75–80） | 2,000 多张图都要装进 App，网页按需下载也要省流量（12-15 Hui 要求）；超出 `check:content` 会报错 |
+| 尺寸 | **400 × 300 像素**，横版 4:3 | App 里图最大显示约 200 点宽，2 倍屏清晰；再大只是多占空间和流量 |
+| 体积 | **每张不超过 23 KB**（23,552 字节），质量 70，编码 effort 5 | 本批中位数 9,252 字节，最大 22,848 字节，上限向上取整到整 KB。超限时 `art:sync` 和 `check:content` 都会报错 |
 | 背景 | 画满整张，不透明，不要白边 | App 会把四角裁成圆角（约 4%），重要内容离边缘至少 18 px |
 | 文字 | 图里**不要放文字**（汉字、拼音、英文都不要） | 题目常常是“看图选词”，图里有字等于给答案；而且要同时服务英文和印尼文用户 |
 
-转换示例（任选其一）：
+转换示例（使用已安装 Sharp 的环境，输入为横版 4:3 原图，按 Lanczos3 缩放）：
 
-```bash
-cwebp -q 80 -resize 480 360 原图.png -o assets/art/words/zou-lu-walk.webp
-magick 原图.png -resize 480x360^ -gravity center -extent 480x360 -quality 80 assets/art/words/zou-lu-walk.webp
+```js
+const sharp = require('sharp');
+sharp('原图.png')
+  .resize(400, 300, { kernel: sharp.kernel.lanczos3 })
+  .webp({ quality: 70, effort: 5 })
+  .toFile('assets/art/words/zou-lu-walk.webp');
 ```
 
 ## 3. 风格要求
@@ -64,7 +69,7 @@ magick 原图.png -resize 480x360^ -gravity center -extent 480x360 -quality 80 a
 
 `check:content` 会因为这些情况失败：
 
-- 图片不是 WebP、不是 480×360、超过 24 KB；
+- 图片不是 WebP、不是 400×300、超过 23 KB；
 - 文件名对不上任何词（拼错了，或者不在清单里）；
 - 加了或删了图片但没跑 `npm run art:sync`。
 
