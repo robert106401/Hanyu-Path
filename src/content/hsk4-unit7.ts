@@ -211,7 +211,7 @@ export const HSK4_UNIT7: Unit = {
           speaker: Character.Rina,
           prompt: say(['你', '一', '天', '吃', '几', '顿', '饭', '？'], 'How many meals do you eat a day?', 'Sehari kamu makan berapa kali?'),
           options: [
-            say(['三', '顿', '，', '早餐', '，', '午餐', '和', '晚餐', '。'], 'Three: breakfast, lunch and dinner.', 'Tiga kali: sarapan, makan siang, dan makan malam.'),
+            say(['三', '顿', '，', '早餐', '、', '午餐', '和', '晚餐', '。'], 'Three: breakfast, lunch and dinner.', 'Tiga kali: sarapan, makan siang, dan makan malam.'),
             say(['我', '要', '一', '份', '。'], "I'd like one portion.", 'Saya mau satu porsi.'),
             say(['厨师', '很', '忙', '。'], 'The chef is very busy.', 'Kokinya sangat sibuk.'),
           ],

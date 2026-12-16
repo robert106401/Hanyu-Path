@@ -21,7 +21,7 @@ export function sentencePinyin(s: Sentence): string {
 }
 
 /** PINYIN_PUNCT renders Chinese punctuation the way it is written in a pinyin line. */
-const PINYIN_PUNCT: Record<Punct, string> = { '，': ',', '。': '.', '？': '?', '！': '!' };
+const PINYIN_PUNCT: Record<Punct, string> = { '，': ',', '、': ',', '。': '.', '？': '?', '！': '!' };
 
 /** shuffled returns a new array in random order. */
 export function shuffled<T>(items: readonly T[]): T[] {

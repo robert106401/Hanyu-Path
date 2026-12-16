@@ -33,7 +33,7 @@ export type WordEntry = {
 export const SCENE_WORDS_PER_UNIT = 6;
 
 /** Punct lists the punctuation tokens allowed inside a sentence. */
-export const Punct = ['，', '。', '？', '！'] as const;
+export const Punct = ['，', '、', '。', '？', '！'] as const;
 export type Punct = (typeof Punct)[number];
 
 /** Token is one segment of a sentence: a known word or punctuation. */
