@@ -128,8 +128,8 @@ export const HSK3_UNIT16: Unit = {
             title: { en: '〔三级 166〕 刚 / 刚刚 + verb', id: '〔三级 166〕 刚 / 刚刚 + kata kerja' },
             pattern: '刚 / 刚刚 + verb',
             rule: {
-              en: '刚 and 刚刚 go before a verb and mean the action happened only a moment ago: 我刚到 "I have just arrived". 刚刚 sounds a little more "just now". Do not add 了 after the verb for this meaning.',
-              id: '刚 dan 刚刚 diletakkan sebelum kata kerja dan berarti tindakan itu baru saja terjadi: 我刚到 "Saya baru saja tiba". 刚刚 terasa lebih "barusan". Untuk arti ini jangan tambahkan 了 setelah kata kerja.',
+              en: '刚 and 刚刚 go before a verb and mean the action happened only a moment ago: 我刚到 "I have just arrived". 刚刚 sounds a little more "just now". Do not end the sentence with 了 here: say 我刚到, not 我刚到了.',
+              id: '刚 dan 刚刚 diletakkan sebelum kata kerja dan berarti tindakan itu baru saja terjadi: 我刚到 "Saya baru saja tiba". 刚刚 terasa lebih "barusan". Jangan akhiri kalimat dengan 了 di sini: katakan 我刚到, bukan 我刚到了.',
             },
             examples: [
               say(['李明', '刚', '下班', '。'], 'Li Ming has just finished work.', 'Li Ming baru saja pulang kerja.'),
