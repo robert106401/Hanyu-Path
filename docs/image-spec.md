@@ -46,9 +46,11 @@
 - 文件：`assets/icon.png` 1024×1024 不透明不带圆角；Android 三张按 Expo 要求；网页 `public/` 下各尺寸。PNG 尽量压缩（无损优化）。
 
 ### 2.2 启动画面
-- 用 `expo-splash-screen` 插件在 `app.json` 配置（项目现在没装这个依赖：先按 Expo SDK 58 官方文档确认用法，新增依赖要在 PR 里写明并经 Hui 确认后才合并）：底色 `#FBFAF7`（Standard 纸色），中间放 `assets/splash-icon.png`（圆角深色品牌图标），显示宽度约 96 点。不放口号、文字、插画、动画、进度条（原生启动图是一张固定图片，不能按语言换文字）。
-- 网页加载页（`public/index.html` 的 `#root` 里那段）和原生启动画面一致：同底色、同图标、同大小；网页加载页现有的中英印尼口号行保留，这是两者唯一的差别。
-- `splash-icon.png` 由 `brand-icons.ts` 生成，透明背景，1024×1024 以内，≤ 40 KB。
+12-16 Hui 定：启动画面放 **图标 + 产品名 + 英印双语口号**，原生和网页一样。
+- 从上到下居中：圆角深色品牌图标（约 96 点）→ 产品名 “Mandarin Lines”（与 `BrandLockup` 同字体字重，墨色 `#22212A`）→ 口号 “Your path, your way. · Jalurmu, pilihanmu.”（小号，灰色 `#6C6875`）。口号只用这一种写法（原生启动图是一张固定图片，不能按语言切换，所以英文和印尼文都放）。不放中文口号、插画、动画、进度条。
+- 底色 `#FBFAF7`（Standard 纸色）。
+- 原生：用 `expo-splash-screen` 插件在 `app.json` 配置（项目现在没装这个依赖：先按 Expo SDK 58 官方文档确认用法，新增依赖要在 PR 里写明并经 Hui 确认后才合并）。图片 `assets/splash-icon.png` 由 `scripts/brand-icons.ts` 用代码和字体排出图标+文字（不手画、不 AI 生成），透明背景，显示宽度约 240 点，≤ 60 KB。
+- 网页：`public/index.html` 的 `#root` 加载页用同样的三行、同样的大小和颜色（HTML 文字，不用图片）。
 
 ### 2.3 首次打开介绍页配图
 - 位置：`src/screens/onboarding/IntroStep.tsx` 每一站上方的示意图区（现在是 320×250 的代码图）。品牌页（线路图）不换。
