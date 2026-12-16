@@ -42,7 +42,7 @@ Docs: https://docs.expo.dev/eas/index.md
 
 ## Word pictures (images)
 
-Word pictures can be image files instead of the SVG scenes. Follow `docs/art-guide.md`: put 400×300 WebP files (≤ 23 KB) named as in `docs/art-list.csv` into `assets/art/words/`, then run `npm run art:sync` and `npm run check:content`. Never edit `data/art-ids.json` or `src/art/wordImages.ts` by hand.
+Word pictures can be image files instead of the SVG scenes. Follow `docs/art-guide.md`: put 400×300 WebP files (≤ 23 KB) named as in `docs/art-list.csv` into `assets/art/words/`, then run `npm run art:sync` and `npm run check:content`. Never edit `data/art-ids.json`, `src/art/wordImages.web.ts` (web, bundled) or `src/art/wordImages.ts` (phone apps, loaded from mandarinlines.com because an OTA update holds at most 1,000 files) by hand.
 
 ## Rules (read before any change)
 
