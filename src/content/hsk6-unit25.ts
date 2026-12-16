@@ -269,9 +269,9 @@ const INTERVIEW: Passage = {
   ],
 };
 
-/** LAB is Rina asking Li Ming about his lab work, the unit's listening dialogue. */
+/** LAB is Rina asking a researcher friend about their lab work (Li Ming works in an office, so not him), the unit's listening dialogue. */
 const LAB: Passage = {
-  title: { en: "Li Ming's lab", id: 'Laboratorium Li Ming' },
+  title: { en: "A friend's lab", id: 'Laboratorium seorang teman' },
   lines: [
     {
       speaker: Character.Rina,
@@ -282,7 +282,7 @@ const LAB: Passage = {
       ),
     },
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         ['我们', '在', '研究', '细胞', '，', '想', '知道', '一', '种', '蛋白质', '是', '怎么', '合成', '的', '。'],
         'We study cells. We want to know how a certain protein is synthesised.',
@@ -298,7 +298,7 @@ const LAB: Passage = {
       ),
     },
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         [
           '先',
@@ -334,7 +334,7 @@ const LAB: Passage = {
       ),
     },
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         [
           '上',
@@ -367,7 +367,7 @@ const LAB: Passage = {
       ),
     },
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         ['如果', '成功', '了', '，', '有些', '遗传', '的', '疾病', '可能', '得以', '更', '早', '地', '发现', '。'],
         'If it succeeds, some inherited diseases may be detected earlier.',
@@ -429,7 +429,7 @@ const FOSSIL: Passage = {
 
 /**
  * HSK6_UNIT25 visits a Beijing laboratory: Rina interviews a team of young
- * scientists breeding a new kind of rice, and Li Ming explains his own lab work.
+ * scientists breeding a new kind of rice, and a researcher friend explains their lab work.
  * It uses 2025 levels 1–5 plus the level-6 words of units 23–25 only.
  * Grammar: 〔六级 427〕 所. All text is original.
  */
@@ -1273,7 +1273,7 @@ export const HSK6_UNIT25: Unit = {
     },
     {
       id: 'hsk6-u25-l6',
-      title: { en: "Listening: Li Ming's lab", id: 'Mendengar: laboratorium Li Ming' },
+      title: { en: "Listening: a friend's lab", id: 'Mendengar: laboratorium seorang teman' },
       teaches: [],
       exercises: [
         {
@@ -1281,9 +1281,9 @@ export const HSK6_UNIT25: Unit = {
           passage: LAB,
           question: {
             prompt: say(
-              ['李明', '在', '实验室', '里', '研究', '什么', '？'],
-              'What does Li Ming research in the lab?',
-              'Apa yang diteliti Li Ming di laboratorium?',
+              ['丽娜', '的', '朋友', '在', '实验室', '里', '研究', '什么', '？'],
+              "What does Rina's friend research in the lab?",
+              'Apa yang diteliti teman Rina di laboratorium?',
             ),
             options: [
               say(['化石'], 'Fossils', 'Fosil'),
@@ -1307,7 +1307,7 @@ export const HSK6_UNIT25: Unit = {
             options: [
               say(['他们', '的', '推测', '得到', '了', '证实'], 'Their guess was confirmed', 'Dugaan mereka terbukti'),
               say(['实验', '失败', '了'], 'The experiment failed', 'Eksperimennya gagal'),
-              say(['李明', '换', '了', '教授'], 'Li Ming changed supervisors', 'Li Ming berganti pembimbing'),
+              say(['朋友', '换', '了', '教授'], 'The friend changed supervisors', 'Temannya berganti pembimbing'),
               say(['机器', '坏', '了'], 'The machine broke', 'Mesinnya rusak'),
             ],
             answer: 0,

@@ -37,15 +37,15 @@ const CALL: Passage = {
   ],
 };
 
-/** STORY — My brother finds his way. */
+/** STORY — A classmate finds his way (not Rina's brother, who is only now choosing a school). */
 const STORY: Passage = {
-  title: { en: 'My brother finds his way', id: 'Adikku menemukan jalannya' },
+  title: { en: 'My classmate finds his way', id: 'Temanku menemukan jalannya' },
   lines: [
-    { sentence: say(['弟弟', '高中', '毕业', '以后', '，', '没有', '升', '大学', '，', '去', '了', '一', '所', '职业', '学校', '。'], 'After high school, my brother didn’t go on to university but went to a vocational school.', 'Setelah lulus SMA, adikku tidak melanjutkan kuliah, tetapi masuk sekolah kejuruan.') },
+    { sentence: say(['我', '有', '一', '个', '同学', '，', '高中', '毕业', '以后', '没有', '升', '大学', '，', '去', '了', '一', '所', '职业', '学校', '。'], 'One of my classmates didn’t go on to university after high school but went to a vocational school.', 'Seorang teman sekelasku tidak melanjutkan kuliah setelah lulus SMA, tetapi masuk sekolah kejuruan.') },
     { sentence: say(['他', '每', '天', '在', '学校', '动手', '实践', '，', '学', '得', '很', '认真', '。'], 'He practised hands-on at school every day and studied hard.', 'Setiap hari dia praktik di sekolah dan belajar dengan sungguh-sungguh.') },
     { sentence: say(['第', '二', '年', '，', '学校', '安排', '他', '去', '一', '家', '公司', '实习', '。'], 'In the second year, the school arranged an internship for him at a company.', 'Tahun kedua, sekolah mengatur dia magang di sebuah perusahaan.') },
     { sentence: say(['一', '位', '工程师', '耐心', '地', '指导', '他', '，', '他', '进', '步', '得', '很', '快', '。'], 'An engineer guided him patiently, and he made quick progress.', 'Seorang insinyur membimbingnya dengan sabar, dan dia cepat maju.') },
-    { sentence: say(['毕业', '以后', '，', '他', '马上', '就业', '了', '，', '爸爸', '妈妈', '也', '放心', '了', '。'], 'After graduating he got a job right away, and our parents stopped worrying.', 'Setelah lulus dia langsung bekerja, dan orang tua kami pun lega.') },
+    { sentence: say(['毕业', '以后', '，', '他', '马上', '就业', '了', '，', '他', '的', '父母', '也', '放心', '了', '。'], 'After graduating he got a job right away, and his parents stopped worrying.', 'Setelah lulus dia langsung bekerja, dan orang tuanya pun lega.') },
   ],
 };
 
@@ -77,7 +77,7 @@ export const HSK5_UNIT13: Unit = {
         { kind: K.ChooseMeaning, word: '录取', options: ['录取', '报到', '综合'] },
         { kind: K.NewWord, word: '报到', example: say(['新', '生', '九', '月', '一', '号', '到', '学校', '报到', '。'], 'New students register at school on 1 September.', 'Mahasiswa baru mendaftar ulang di kampus tanggal 1 September.') },
         { kind: K.Listen, word: '报到', options: ['报到', '报名', '保护'] },
-        { kind: K.NewWord, word: '升', example: say(['弟弟', '明年', '要', '升', '高中', '了', '。'], 'My brother goes up to high school next year.', 'Adikku tahun depan naik ke SMA.') },
+        { kind: K.NewWord, word: '升', example: say(['他', '儿子', '明年', '要', '升', '高中', '了', '。'], 'His son goes up to high school next year.', 'Anak laki-lakinya tahun depan naik ke SMA.') },
         { kind: K.NewWord, word: '综合', example: say(['我们', '要', '综合', '考虑', '各个', '方面', '的', '意见', '。'], 'We need to consider the opinions from every side together.', 'Kita harus mempertimbangkan pendapat dari semua pihak secara menyeluruh.') },
         { kind: K.Listen, word: '综合', options: ['综合', '总是', '重视'] },
         { kind: K.Collocate, pairs: [['按时', '报到'], ['录取', '通知'], ['综合', '考虑'], ['语文', '老师']] },

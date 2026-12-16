@@ -24,11 +24,11 @@ const HSK4_U12_TALK: Passage = {
   title: { en: 'Booking a room', id: 'Memesan kamar' },
   lines: [
     { speaker: Character.Rina, sentence: say(['您', '好', '，', '我', '想', '订', '房间', '，', '七', '月', '四', '号', '入住', '。'], 'Hello, I\'d like to book a room, checking in on 4 July.', 'Halo, saya ingin memesan kamar, check-in tanggal 4 Juli.') },
-    { speaker: Character.Wang, sentence: say(['好', '的', '，', '你们', '几', '个', '人', '？', '住', '几', '天', '？'], 'All right. How many of you, and how many nights?', 'Baik, berapa orang? Menginap berapa hari?') },
+    { speaker: Character.Staff, sentence: say(['好', '的', '，', '你们', '几', '个', '人', '？', '住', '几', '天', '？'], 'All right. How many of you, and how many nights?', 'Baik, berapa orang? Menginap berapa hari?') },
     { speaker: Character.Rina, sentence: say(['四', '个', '人', '，', '住', '五', '天', '。'], 'Four people, five nights.', 'Empat orang, lima hari.') },
-    { speaker: Character.Wang, sentence: say(['请', '把', '你们', '的', '名字', '和', '日期', '填写', '在', '这里', '。'], 'Please fill in your names and dates here.', 'Silakan isi nama dan tanggal kalian di sini.') },
+    { speaker: Character.Staff, sentence: say(['请', '把', '你们', '的', '名字', '和', '日期', '填写', '在', '这里', '。'], 'Please fill in your names and dates here.', 'Silakan isi nama dan tanggal kalian di sini.') },
     { speaker: Character.Rina, sentence: say(['好', '的', '。', '请问', '附近', '有', '什么', '景点', '吗', '？'], 'OK. Are there any sights nearby?', 'Baik. Apakah ada tempat wisata di dekat sini?') },
-    { speaker: Character.Wang, sentence: say(['有', '，', '旁边', '有', '一', '个', '很', '大', '的', '景区', '，', '你们', '可以', '找', '一', '个', '导游', '。'], 'Yes, there\'s a big scenic area right next door. You could get a guide.', 'Ada, di sebelah ada kawasan wisata besar, kalian bisa mencari pemandu.') },
+    { speaker: Character.Staff, sentence: say(['有', '，', '旁边', '有', '一', '个', '很', '大', '的', '景区', '，', '你们', '可以', '找', '一', '个', '导游', '。'], 'Yes, there\'s a big scenic area right next door. You could get a guide.', 'Ada, di sebelah ada kawasan wisata besar, kalian bisa mencari pemandu.') },
     { speaker: Character.Rina, sentence: say(['太', '好', '了', '，', '谢谢', '您', '！'], 'Great, thank you!', 'Bagus sekali, terima kasih!') },
   ],
 };

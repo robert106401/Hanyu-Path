@@ -197,17 +197,11 @@ const LETTER: Passage = {
           '读',
           '研究生',
           '，',
-          '学习',
-          '更',
-          '多',
-          '的',
-          '文学',
-          '和',
-          '翻译',
+          '学习', '新闻', '，', '把', '文章', '写', '得', '更', '好',
           '。',
         ],
-        "Now I have a new wish: to study for a master's in China and learn more literature and translation.",
-        'Kini aku punya keinginan baru: kuliah S2 di Tiongkok dan belajar lebih banyak sastra dan penerjemahan.',
+        "Now I have a new wish: to study journalism for a master's in China and write better articles.",
+        'Kini aku punya keinginan baru: kuliah S2 jurnalistik di Tiongkok agar tulisanku makin baik.',
       ),
     },
     {
@@ -344,9 +338,9 @@ const TALK: Passage = {
     {
       speaker: Character.Rina,
       sentence: say(
-        ['我', '决定', '申请', '去', '北京', '读', '研究生', '，', '学', '翻译', '。'],
-        "I've decided to apply to study translation for a master's in Beijing.",
-        'Saya memutuskan mendaftar S2 penerjemahan di Beijing.',
+        ['我', '决定', '申请', '去', '北京', '读', '研究生', '，', '学', '新闻', '。'],
+        "I've decided to apply to study journalism for a master's in Beijing.",
+        'Saya memutuskan mendaftar S2 jurnalistik di Beijing.',
       ),
     },
     {
@@ -1310,7 +1304,7 @@ export const HSK5_UNIT39: Unit = {
             ),
             options: [
               say(['经济'], 'Economics', 'Ekonomi'),
-              say(['翻译'], 'Translation', 'Penerjemahan'),
+              say(['新闻'], 'Journalism', 'Jurnalistik'),
               say(['历史'], 'History', 'Sejarah'),
               say(['中医'], 'Chinese medicine', 'Pengobatan Tiongkok'),
             ],
