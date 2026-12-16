@@ -43,12 +43,11 @@ const svg = (s: IconSpec): string => {
 };
 
 // The station stays centred. Only scale the existing mark, including its bleed.
-const margin = process.env.ICON_SAMPLE === 'B' ? 0.90 : 0.95;
+const margin = 0.95;
 
 const SPECS: readonly IconSpec[] = [
   // iOS and the stores round the corners themselves, so the main icon is a full square.
   { file: 'assets/icon.png', size: 1024, shape: 'square', inset: margin },
-  { file: 'assets/splash-icon.png', size: 512, shape: 'rounded', inset: margin },
   { file: 'assets/favicon.png', size: 48, shape: 'rounded' },
   // Android masks the adaptive icon to its own shape; the station sits inside the safe middle two thirds.
   { file: 'assets/android-icon-foreground.png', size: 512, shape: 'square', inset: margin },
@@ -80,8 +79,17 @@ async function render() {
     512,
     true,
   );
+  // Use the same system typography and layout as the HTML loading screen at 2×.
+  const splash = await browser.newPage({ viewport: { width: 240, height: 152 }, deviceScaleFactor: 2 });
+  await splash.setContent(`
+    <body style="margin:0;display:flex;flex-direction:column;align-items:center;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+      ${svg({ file: '', size: 96, shape: 'rounded', inset: margin })}
+      <span style="margin-top:14px;font-size:16px;line-height:22px;font-weight:700;letter-spacing:-0.2px;color:#22212A">Mandarin Lines</span>
+      <span style="margin-top:4px;font-size:11px;line-height:16px;white-space:nowrap;color:#6C6875">Your path, your way. · Jalurmu, pilihanmu.</span>
+    </body>`);
+  await splash.screenshot({ path: 'assets/splash-icon.png', omitBackground: true });
   await browser.close();
-  console.log(`wrote ${SPECS.length + 1} PNGs and 2 SVGs`);
+  console.log(`wrote ${SPECS.length + 2} PNGs and 2 SVGs`);
 }
 
 void render();
