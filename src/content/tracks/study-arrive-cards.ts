@@ -128,7 +128,7 @@ export const STUDY_ARRIVE_CARDS: Unit = {
           setting: OverhearSetting.VoiceMessage,
           speaker: Character.Friend,
           audio: say(
-            ['里兹基', '，', '办', '卡', '的', '时候', '，', '护照', '只', '给', '银行', '的', '工作', '人员', '，', '别', '给', '不', '认识', '的', '人', '。'],
+            ['里兹基', '，', '办', '卡', '的', '时候', '，', '护照', '只_zhi', '给', '银行', '的', '工作', '人员', '，', '别', '给', '不', '认识', '的', '人', '。'],
             "Rizky, when you get your cards, only give your passport to the bank staff, never to people you don't know.",
             'Rizky, waktu membuat kartu, paspor hanya diberikan ke petugas bank, jangan ke orang yang tidak dikenal.',
           ),
@@ -285,7 +285,7 @@ export const STUDY_ARRIVE_CARDS: Unit = {
         },
         {
           kind: K.Build,
-          sentence: say(['护照', '只', '给', '银行', '的', '工作', '人员', '。'], 'Only give your passport to the bank staff.', 'Paspor hanya diberikan ke petugas bank.'),
+          sentence: say(['护照', '只_zhi', '给', '银行', '的', '工作', '人员', '。'], 'Only give your passport to the bank staff.', 'Paspor hanya diberikan ke petugas bank.'),
           distractors: ['实名', '号码'],
         },
         { kind: K.Speak, sentence: say(['请问', '，', '办', '手机', '卡', '要', '带', '什么', '证件', '？'], 'Excuse me, which ID do I need to get a SIM card?', 'Permisi, untuk kartu SIM perlu dokumen apa?') },

@@ -172,7 +172,7 @@ export const WORK_2F_TERMS: Unit = {
             { reply: WILLING },
             {
               reply: say(['我', '不', '加班', '，', '下班', '以后', '我', '很', '忙', '。'], "I don't do overtime. I'm busy after work.", 'Saya tidak lembur, sesudah jam kerja saya sibuk.'),
-              reaction: say(['不', '是', '每', '天', '，', '只', '是', '有', '时候', '。'], "It's not every day, only sometimes.", 'Bukan setiap hari, hanya kadang-kadang.'),
+              reaction: say(['不', '是', '每', '天', '，', '只_zhi', '是', '有', '时候', '。'], "It's not every day, only sometimes.", 'Bukan setiap hari, hanya kadang-kadang.'),
             },
             {
               reply: say(['没有', '问题', '，', '我', '每', '天', '加班', '到', '十', '二', '点', '！'], "No problem, I'll stay till midnight every day!", 'Tidak masalah, saya lembur sampai jam dua belas malam setiap hari!'),

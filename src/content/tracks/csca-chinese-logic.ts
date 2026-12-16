@@ -103,7 +103,7 @@ const COMPUTER = [
     "Namun, komputer sama sekali tidak bisa berpikir sendiri.",
   ),
   say(
-    ["它", "只", "能", "按照", "人", "写", "好", "的", "程序", "工作", "。"],
+    ["它", '只_zhi', "能", "按照", "人", "写", "好", "的", "程序", "工作", "。"],
     "They can only work by the programs people have written.",
     "Komputer hanya bisa bekerja menurut program yang ditulis manusia.",
   ),

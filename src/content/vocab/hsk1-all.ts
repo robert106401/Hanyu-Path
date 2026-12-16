@@ -307,7 +307,7 @@ export const HSK1_ALL_WORDS = {
   这些: { hanzi: '这些', pinyin: 'zhèxiē', level: 1, gloss: { en: 'these', id: 'ini semua' } },
   真: { hanzi: '真', pinyin: 'zhēn', level: 1, gloss: { en: 'so; truly (exclaiming)', id: 'sungguh' } },
   正在: { hanzi: '正在', pinyin: 'zhèngzài', level: 1, gloss: { en: 'in the middle of (doing)', id: 'sedang' } },
-  只: { hanzi: '只', pinyin: 'zhǐ', level: 1, gloss: { en: 'only', id: 'hanya' } },
+  只: { hanzi: '只', pinyin: 'zhī', level: 1, gloss: { en: '(measure word for animals)', id: '(kata satuan untuk hewan)' } },
   知道: { hanzi: '知道', pinyin: 'zhīdào', level: 1, gloss: { en: 'to know (a fact)', id: 'tahu' } },
   中国: { hanzi: '中国', pinyin: 'Zhōngguó', level: 1, gloss: { en: 'China', id: 'Tiongkok' } },
   中文: { hanzi: '中文', pinyin: 'Zhōngwén', level: 1, gloss: { en: 'Chinese (language)', id: 'bahasa Mandarin' } },

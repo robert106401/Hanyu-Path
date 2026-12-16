@@ -103,7 +103,7 @@ const PROFILE: Passage = {
           '一向',
           '不',
           '喜欢',
-          '只',
+          '只_zhi',
           '让',
           '职员',
           '服从',
@@ -1340,7 +1340,7 @@ export const HSK6_UNIT15: Unit = {
                 'Dia tetap mengunjungi pabrik setiap bulan dan makan bersama para pekerja.',
               ),
               say(
-                ['她', '一向', '不', '喜欢', '只', '让', '职员', '服从', '上级', '。'],
+                ['她', '一向', '不', '喜欢', '只_zhi', '让', '职员', '服从', '上级', '。'],
                 'She has never liked staff simply obeying superiors.',
                 'Dia sejak dulu tidak suka pegawai hanya menaati atasan.',
               ),

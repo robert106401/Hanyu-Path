@@ -35,7 +35,7 @@ const PAY: Material = {
   rows: [
     { words: say(['扫', '收款码', '，', '可以', '用', '微信'], 'Scan the shop QR code, WeChat accepted', 'Pindai kode QR toko, bisa pakai WeChat'), side: 'QR' },
     { words: say(['刷', '银行卡'], 'Pay by bank card', 'Bayar dengan kartu bank'), side: 'VISA' },
-    { words: say(['现金', '，', '只', '收', '印尼盾'], 'Cash, rupiah only', 'Tunai, hanya rupiah'), side: 'Rp' },
+    { words: say(['现金', '，', '只_zhi', '收', '印尼盾'], 'Cash, rupiah only', 'Tunai, hanya rupiah'), side: 'Rp' },
   ],
 };
 
@@ -153,7 +153,7 @@ export const WORK_C_SHOP: Unit = {
           setting: OverhearSetting.VoiceMessage,
           speaker: Character.Staff,
           audio: say(
-            ['普图', '，', '今天', '来', '了', '很', '多', '中国', '客人', '，', '咖啡', '只', '剩', '十', '袋', '了', '，', '我', '下午', '再', '拿', '二', '十', '袋', '过来', '。'],
+            ['普图', '，', '今天', '来', '了', '很', '多', '中国', '客人', '，', '咖啡', '只_zhi', '剩', '十', '袋', '了', '，', '我', '下午', '再', '拿', '二', '十', '袋', '过来', '。'],
             "Putu, lots of Chinese guests came in today and there are only ten bags of coffee left. I'll bring twenty more bags this afternoon.",
             'Putu, hari ini banyak tamu Tiongkok datang, kopi tinggal sepuluh bungkus. Sore ini saya bawa dua puluh bungkus lagi.',
           ),
@@ -313,7 +313,7 @@ export const WORK_C_SHOP: Unit = {
         {
           kind: K.Spot,
           material: PAY,
-          question: say(['客人', '只', '有', '中国', '的', '钱', '，', '哪', '个', '不', '能', '用', '？'], 'A guest only has Chinese money. Which way will not work?', 'Tamu hanya punya uang Tiongkok. Cara mana yang tidak bisa?'),
+          question: say(['客人', '只_zhi', '有', '中国', '的', '钱', '，', '哪', '个', '不', '能', '用', '？'], 'A guest only has Chinese money. Which way will not work?', 'Tamu hanya punya uang Tiongkok. Cara mana yang tidak bisa?'),
           answer: 2,
         },
         {

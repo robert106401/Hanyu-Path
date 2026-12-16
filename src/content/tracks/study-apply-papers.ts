@@ -139,7 +139,7 @@ export const STUDY_APPLY_PAPERS: Unit = {
             { reply: say(['好', '的', '。', '护照', '也', '要', '翻译', '吗', '？'], 'OK. Does the passport need translating too?', 'Baik. Apakah paspor juga perlu diterjemahkan?') },
             {
               reply: say(['翻译', '太', '贵', '了', '，', '我', '不', '交', '了', '。'], "Translation's too expensive, I won't hand it in.", 'Terjemahan terlalu mahal, saya tidak serahkan.'),
-              reaction: say(['别', '着急', '，', '只', '有', '两', '份', '要', '翻译', '。'], "Don't worry, only two documents need translating.", 'Jangan khawatir, hanya dua dokumen yang perlu diterjemahkan.'),
+              reaction: say(['别', '着急', '，', '只_zhi', '有', '两', '份', '要', '翻译', '。'], "Don't worry, only two documents need translating.", 'Jangan khawatir, hanya dua dokumen yang perlu diterjemahkan.'),
             },
             {
               reply: say(['我', '的', '照片', '很', '好看', '。'], 'My photo looks nice.', 'Foto saya bagus.'),

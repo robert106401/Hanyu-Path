@@ -177,7 +177,7 @@ export const WORK_C_COMPLAINT: Unit = {
             { reply: SORRY },
             {
               reply: say(['那', '是', '客房部', '的', '问题', '。'], "That's housekeeping's problem.", 'Itu masalah tata graha.'),
-              reaction: say(['我', '不', '管', '是', '哪', '个', '部', '的', '，', '我', '只', '想', '睡觉', '！'], "I don't care which department it is. I just want to sleep!", 'Saya tidak peduli bagian mana, saya cuma mau tidur!'),
+              reaction: say(['我', '不', '管', '是', '哪', '个', '部', '的', '，', '我', '只_zhi', '想', '睡觉', '！'], "I don't care which department it is. I just want to sleep!", 'Saya tidak peduli bagian mana, saya cuma mau tidur!'),
             },
             {
               reply: say(['音乐', '十', '二', '点', '就', '停', '了', '。'], 'The music stops at twelve.', 'Musiknya berhenti jam dua belas.'),

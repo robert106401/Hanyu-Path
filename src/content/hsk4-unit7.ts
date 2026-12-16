@@ -230,7 +230,7 @@ export const HSK4_UNIT7: Unit = {
       teaches: ['干杯', '葡萄酒', '白酒', '倒', '满', '热闹'],
       exercises: [
         { kind: K.NewWord, word: '干杯', example: say(['来', '，', '大家', '干杯', '！'], 'Come on, cheers, everyone!', 'Ayo, semuanya bersulang!') },
-        { kind: K.NewWord, word: '葡萄酒', example: say(['我', '只', '喝', '一点儿', '葡萄酒', '。'], "I'll only have a little wine.", 'Saya hanya minum sedikit anggur.') },
+        { kind: K.NewWord, word: '葡萄酒', example: say(['我', '只_zhi', '喝', '一点儿', '葡萄酒', '。'], "I'll only have a little wine.", 'Saya hanya minum sedikit anggur.') },
         { kind: K.NewWord, word: '白酒', example: say(['白酒', '很', '辣', '，', '我', '不', '喝', '。'], "Baijiu burns, so I don't drink it.", 'Arak putih sangat keras, saya tidak minum.') },
         { kind: K.ChooseMeaning, word: '干杯', options: ['干杯', '白酒', '热闹'] },
         { kind: K.NewWord, word: '倒', example: say(['我', '给', '你', '倒', '一', '杯', '茶', '。'], "I'll pour you a cup of tea.", 'Saya tuangkan kamu secangkir teh.') },

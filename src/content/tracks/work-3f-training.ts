@@ -184,7 +184,7 @@ export const WORK_3F_TRAINING: Unit = {
             },
             {
               reply: say(['我', '觉得', '戴', '不', '戴', '都', '可以', '。'], "I think it doesn't matter whether they wear one.", 'Menurut saya pakai atau tidak sama saja.'),
-              reaction: say(['你', '只', '要', '翻译', '，', '别', '加', '你', '的', '意见', '。'], 'Just translate. Do not add your own opinion.', 'Kamu cukup menerjemahkan, jangan tambahkan pendapatmu.'),
+              reaction: say(['你', '只_zhi', '要', '翻译', '，', '别', '加', '你', '的', '意见', '。'], 'Just translate. Do not add your own opinion.', 'Kamu cukup menerjemahkan, jangan tambahkan pendapatmu.'),
             },
           ],
           answer: 0,

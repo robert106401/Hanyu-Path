@@ -233,7 +233,7 @@ export const STUDY_ARRIVE_ENROL: Unit = {
             { reply: say(['谢谢', '周老师', '！', '如果', '丢', '了', '怎么', '办', '？'], 'Thank you, Ms Zhou! What if I lose it?', 'Terima kasih, Bu Zhou! Kalau hilang bagaimana?') },
             {
               reply: say(['我', '可以', '要', '两', '张', '吗', '？'], 'Can I have two?', 'Boleh minta dua?'),
-              reaction: say(['一', '个', '人', '只', '有', '一', '张', '，', '别', '丢', '了', '。'], "It's one per person. Don't lose it.", 'Satu orang hanya satu kartu, jangan sampai hilang.'),
+              reaction: say(['一', '个', '人', '只_zhi', '有', '一', '张', '，', '别', '丢', '了', '。'], "It's one per person. Don't lose it.", 'Satu orang hanya satu kartu, jangan sampai hilang.'),
             },
           ],
           answer: 1,
