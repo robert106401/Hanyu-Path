@@ -190,7 +190,7 @@ export const WORK_B_SAFETY: Unit = {
           options: [
             { reply: FETCH },
             {
-              reply: say(['我', '只', '进去', '一', '分钟', '，', '没关系', '吧', '？'], "I'm only going in for a minute, that's fine, right?", 'Saya cuma masuk semenit, tidak apa-apa kan?'),
+              reply: say(['我', '只_zhi', '进去', '一', '分钟', '，', '没关系', '吧', '？'], "I'm only going in for a minute, that's fine, right?", 'Saya cuma masuk semenit, tidak apa-apa kan?'),
               reaction: say(['一', '分钟', '也', '不', '行', '！', '眼睛', '坏', '了', '怎么', '办', '？'], "Not even for a minute! What if you hurt your eyes?", 'Semenit pun tidak boleh! Kalau matamu rusak bagaimana?'),
             },
             {

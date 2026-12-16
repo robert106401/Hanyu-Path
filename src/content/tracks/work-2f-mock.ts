@@ -89,7 +89,7 @@ export const WORK_2F_MOCK: Unit = {
             { reply: WILL_COME },
             {
               reply: say(['星期', '三', '我', '可能', '没有', '时间', '。'], "I might not have time on Wednesday.", 'Rabu mungkin saya tidak ada waktu.'),
-              reaction: say(['那', '你', '什么', '时候', '有', '时间', '？', '张经理', '只', '有', '星期', '三', '在', '。'], 'Then when are you free? Manager Zhang is only in on Wednesday.', 'Lalu kapan kamu ada waktu? Manajer Zhang hanya ada hari Rabu.'),
+              reaction: say(['那', '你', '什么', '时候', '有', '时间', '？', '张经理', '只_zhi', '有', '星期', '三', '在', '。'], 'Then when are you free? Manager Zhang is only in on Wednesday.', 'Lalu kapan kamu ada waktu? Manajer Zhang hanya ada hari Rabu.'),
             },
             {
               reply: say(['还', '要', '面试', '？', '为什么', '？'], 'Another interview? Why?', 'Wawancara lagi? Kenapa?'),

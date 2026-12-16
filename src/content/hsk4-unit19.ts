@@ -251,7 +251,7 @@ export const HSK4_UNIT19: Unit = {
         {
           kind: K.NewWord,
           word: '当时',
-          example: say(['当时', '她', '只', '有', '十', '岁', '。'], 'She was only ten at the time.', 'Waktu itu dia baru sepuluh tahun.'),
+          example: say(['当时', '她', '只_zhi', '有', '十', '岁', '。'], 'She was only ten at the time.', 'Waktu itu dia baru sepuluh tahun.'),
         },
         {
           kind: K.NewWord,
@@ -298,7 +298,7 @@ export const HSK4_UNIT19: Unit = {
         {
           kind: K.Build,
           sentence: say(
-            ['当时', '她', '只', '有', '十', '岁', '。'],
+            ['当时', '她', '只_zhi', '有', '十', '岁', '。'],
             'She was only ten at the time.',
             'Waktu itu dia baru sepuluh tahun.',
           ),

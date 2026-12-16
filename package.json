@@ -49,6 +49,7 @@
     "check:weak": "tsx scripts/check-weak.ts",
     "check:design": "tsx scripts/check-design.ts",
     "check:release": "tsx scripts/check-release.ts",
+    "check:neutral": "tsx scripts/check-neutral-tone.ts",
     "art:sync": "tsx scripts/art.ts sync",
     "art:missing": "tsx scripts/art.ts missing"
   },

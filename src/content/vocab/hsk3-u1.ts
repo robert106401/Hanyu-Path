@@ -141,7 +141,7 @@ export const HSK3_U1_WORDS = {
   },
   聪明: {
     hanzi: "聪明",
-    pinyin: "cōngming",
+    pinyin: "cōngmíng",
     level: 3,
     gloss: { en: "clever", id: "pintar" },
   },

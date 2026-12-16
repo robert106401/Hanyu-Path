@@ -61,7 +61,7 @@ export const HSK3_UNIT11: Unit = {
         {
           kind: K.NewWord,
           word: '汽车',
-          example: say(['路', '上', '汽车', '很', '多', '。'], 'There are lots of cars on the road.', 'Di jalan banyak mobil.'),
+          example: say(['路上', '汽车', '很', '多', '。'], 'There are lots of cars on the road.', 'Di jalan banyak mobil.'),
         },
         {
           kind: K.NewWord,
@@ -440,7 +440,7 @@ export const HSK3_UNIT11: Unit = {
         {
           kind: K.Respond,
           speaker: Character.Rina,
-          prompt: say(['路', '上', '汽车', '多', '吗', '？'], 'Are there many cars on the road?', 'Di jalan banyak mobil?'),
+          prompt: say(['路上', '汽车', '多', '吗', '？'], 'Are there many cars on the road?', 'Di jalan banyak mobil?'),
           options: [
             say(['很', '多', '，', '骑', '车', '的', '时候', '要', '看', '红绿灯', '。'], 'Lots. When you ride, watch the traffic lights.', 'Banyak, waktu naik sepeda harus lihat lampu lalu lintas.'),
             say(['我', '有', '两', '个', '哥哥', '。'], 'I have two older brothers.', 'Saya punya dua kakak laki-laki.'),

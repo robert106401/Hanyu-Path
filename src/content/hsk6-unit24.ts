@@ -739,7 +739,7 @@ export const HSK6_UNIT24: Unit = {
             'She reads the news online every evening.',
             'Setiap malam dia membaca berita di internet.',
           ),
-          collocations: [say(['在', '网', '上'], 'online', 'di internet')],
+          collocations: [say(['在', '网上'], 'online', 'di internet')],
         },
         {
           kind: K.NewWord,

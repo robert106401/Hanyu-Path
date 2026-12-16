@@ -22,13 +22,17 @@ for (const [, level, word, pinyin] of rows('data/syllabus-2025/vocab.csv')) {
 const properNouns = new Map(rows('data/syllabus-2025/proper-nouns.csv').map(([, band, word, kind]) => [word, `${band}·${kind}`]));
 
 const flat = (p: string) => p.normalize('NFC').toLowerCase().replace(/[\s'’·-]/g, '');
-const readings = (p: string) => [flat(p.replace(/[（(]r?[)）]/g, '')), flat(p.replace(/[（(](r?)[)）]/g, '$1'))];
+// 大纲 lists alternative readings with “/” (谁 shéi/shuí).
+const readings = (p: string) =>
+  p.split('/').flatMap((r) => [flat(r.replace(/[（(]r?[)）]/g, '')), flat(r.replace(/[（(](r?)[)）]/g, '$1'))]);
+// Readings the word list does not carry but a grammar point does.
+const FROM_GRAMMAR: Record<string, string> = { 了_liao: '四级语法点 296 动词+得/不+了' };
 
 const diffs: string[] = [];
 const named: string[] = [];
 for (const [id, w] of Object.entries(WORDS)) {
   const listed = official.get(w.hanzi);
-  if (listed && !listed.some((e) => readings(e.split(':')[1]).includes(flat(w.pinyin)))) {
+  if (listed && !(id in FROM_GRAMMAR) && !listed.some((e) => readings(e.split(':')[1]).includes(flat(w.pinyin)))) {
     diffs.push(`- ${id}（课程 HSK ${w.level}）课程 ${w.pinyin} ｜ 大纲 ${listed.join(' / ')}`);
   }
   const noun = properNouns.get(w.hanzi);

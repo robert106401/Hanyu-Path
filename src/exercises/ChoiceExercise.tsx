@@ -83,7 +83,7 @@ export function ChoiceExercise(props: Props) {
                   {hanzi && c.picture}
                   <View style={styles.flexShrink}>
                     {!hanzi && c.sub && c.sentence ? (
-                      <RubyLine sentence={c.sentence} size={compact ? 16 : 18} color={tone.ink} />
+                      <RubyLine sentence={c.sentence} size={compact ? 16 : 18} color={tone.ink} inAnswer />
                     ) : (
                       <>
                         {c.sub && <Text style={[styles.sub, hanzi && styles.center]}>{c.sub}</Text>}

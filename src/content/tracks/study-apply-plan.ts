@@ -151,7 +151,7 @@ export const STUDY_APPLY_PLAN: Unit = {
         {
           kind: K.Respond,
           speaker: Character.Ayu,
-          prompt: say(['我', '的', '学习', '计划', '只', '有', '一', '句', '，', '可以', '吗', '？'], 'My study plan is only one sentence. Is that OK?', 'Rencana studiku cuma satu kalimat. Boleh?'),
+          prompt: say(['我', '的', '学习', '计划', '只_zhi', '有', '一', '句', '，', '可以', '吗', '？'], 'My study plan is only one sentence. Is that OK?', 'Rencana studiku cuma satu kalimat. Boleh?'),
           options: [
             say(['不够', '，', '你', '还', '要', '写', '原因', '和', '将来', '的', '计划', '。'], "Not enough. You also need your reasons and your plans.", 'Tidak cukup, kamu juga harus menulis alasan dan rencanamu.'),
             say(['你', '的', '护照', '在', '哪儿', '？'], "Where's your passport?", 'Paspormu di mana?'),

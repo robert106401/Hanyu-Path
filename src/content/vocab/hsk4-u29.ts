@@ -26,7 +26,7 @@ export const HSK4_U29_WORDS = {
   指: { hanzi: '指', pinyin: 'zhǐ', level: 4, gloss: { en: 'to point at', id: 'menunjuk' } },
   指出: { hanzi: '指出', pinyin: 'zhǐchū', level: 4, gloss: { en: 'to point out', id: 'menunjukkan; menyebutkan' } },
   接着: { hanzi: '接着', pinyin: 'jiēzhe', level: 4, gloss: { en: 'next; then; to carry on', id: 'lalu; selanjutnya' } },
-  熟悉: { hanzi: '熟悉', pinyin: 'shúxī', level: 4, gloss: { en: 'familiar; to get to know well', id: 'akrab; mengenal baik' } },
+  熟悉: { hanzi: '熟悉', pinyin: 'shúxi', level: 4, gloss: { en: 'familiar; to get to know well', id: 'akrab; mengenal baik' } },
   适应: { hanzi: '适应', pinyin: 'shìyìng', level: 4, gloss: { en: 'to adapt; to get used to', id: 'menyesuaikan diri' } },
   之前: { hanzi: '之前', pinyin: 'zhīqián', level: 4, gloss: { en: 'before (a time)', id: 'sebelum' } },
   之后: { hanzi: '之后', pinyin: 'zhīhòu', level: 4, gloss: { en: 'after (a time)', id: 'sesudah; setelah' } },

@@ -188,7 +188,7 @@ export const HSK1_UNIT2: Unit = {
             pattern: '有 + number + 个 + noun',
             rule: {
               en: 'Chinese puts a measure word between a number and a noun; 个 is the most common one. Before a measure word, "two" is 两, not 二. To say you do not have something, use 没有 (never 不有).',
-              id: 'Bahasa Mandarin memakai kata bilangan di antara angka dan kata benda; 个 yang paling umum. Sebelum kata bilangan, "dua" adalah 两, bukan 二. Untuk mengatakan tidak punya, gunakan 没有 (bukan 不有).',
+              id: 'Bahasa Mandarin memakai kata satuan di antara angka dan kata benda; 个 yang paling umum. Sebelum kata satuan, "dua" adalah 两, bukan 二. Untuk mengatakan tidak punya, gunakan 没有 (bukan 不有).',
             },
             examples: [
               say(['我', '有', '两', '个', '哥哥', '。'], 'I have two older brothers.', 'Saya punya dua kakak laki-laki.'),

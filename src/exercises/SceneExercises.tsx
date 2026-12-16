@@ -252,6 +252,7 @@ export function SpotExercise(props: Graded & { locale: Locale; material: Materia
                         weight="800"
                         color={light ? '#fff' : undefined}
                         pinyinColor={light ? '#B9C3D6' : undefined}
+                        inAnswer
                       />
                     )}
                   </View>
