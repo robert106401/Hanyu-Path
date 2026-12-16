@@ -126,7 +126,7 @@ export function WordsScreen(props: {
   const revealShelf = (e: LayoutChangeEvent) => shelfRow.current?.scrollTo({ x: Math.max(0, e.nativeEvent.layout.x - CONTENT_PAD), animated: false });
 
   const pool: readonly Omit<WordBlock, 'learned' | 'confirming' | 'shown'>[] = searching
-    ? searchAll(view.query).map((g) => ({ id: g.key, tag: '', title: g.name[locale], words: g.words, known: learned, levelTags: false }))
+    ? searchAll(view.query).map((g) => ({ id: g.key, tag: '', title: g.name[locale], words: g.words, known: learned, levelTags: g.words.some((w) => getWord(w).scene) }))
     : shelf.units.map((u) => ({
         id: u.unit.id,
         tag: u.tag[locale],
@@ -412,7 +412,8 @@ function WordCardBody(props: WordCardProps & { light?: LightUp }) {
       style={[props.style, confirming && styles.confirmCard]}
     >
       <View>
-        <Animated.View style={[styles.art, notYet && styles.faded, light?.dim]}>
+        {/* A word's tag sits above its picture, never on it, so the drawing is always seen whole. */}
+        <Animated.View style={[styles.art, (w.scene || props.levelTag) && styles.artTagged, notYet && styles.faded, light?.dim]}>
           <WordPicture word={props.id} width={76} />
           <View style={styles.corner}>
             {notYet && <LockIcon />}
@@ -605,6 +606,8 @@ const styles = StyleSheet.create({
   chevronOpen: { transform: [{ rotate: '90deg' }] },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GRID_GAP, padding: BLOCK_PAD, paddingTop: 0 },
   art: { height: 68, alignItems: 'center', justifyContent: 'center', backgroundColor: UI.bg, borderBottomWidth: 1, borderBottomColor: UI.line },
+  /** artTagged makes room for the tag row above the picture: tag 5–20, picture 23–80. */
+  artTagged: { height: 86, justifyContent: 'flex-end', paddingBottom: 6 },
   corner: { position: 'absolute', top: 6, right: 6 },
   lightIcon: { width: 12, height: 12 },
   lightLayer: { position: 'absolute', left: 0, top: 0, width: 12, height: 12, alignItems: 'center', justifyContent: 'center' },

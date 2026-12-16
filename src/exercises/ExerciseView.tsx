@@ -398,6 +398,8 @@ function NewWordCard(props: {
           {!w.scene && <Chip label={`HSK ${w.level}`} large />}
           {w.scene && <SceneWordTag locale={props.locale} large />}
         </View>
+        {/* Everything that marks a scene word sits above the card, so the card itself reads like any other word's. */}
+        {w.scene && <Text style={styles.sceneExplain}>{SCENE_WORD_COPY.explain[props.locale]}</Text>}
         <View style={[styles.wordCard, cardShape]}>
           <View style={[styles.wordTop, side && picture && styles.wordTopSide]}>
             {picture && (
@@ -413,9 +415,6 @@ function NewWordCard(props: {
               <Text style={styles.cardHanzi}>{w.hanzi}</Text>
               <Animated.View entering={fadeIn(REVEAL.meaning)}>
                 <Text style={[styles.cardMeaning, side && picture && styles.cardMeaningSide]}>{w.gloss[props.locale]}</Text>
-                {w.scene && (
-                  <Text style={styles.sceneExplain}>{SCENE_WORD_COPY.explain[props.locale]}</Text>
-                )}
               </Animated.View>
               <Animated.View entering={fadeIn(REVEAL.meaning)} style={styles.cardButtons}>
                 <SpeakButton text={w.hanzi} size={42} />
@@ -453,7 +452,7 @@ const REVEAL = { pinyin: 140, meaning: 240, example: 360, more: 440 };
 
 const styles = StyleSheet.create({
   wordWithTag: { alignItems: 'flex-start', gap: 4 },
-  sceneExplain: { color: SCENE_INK.ink, fontSize: 13, lineHeight: 18, textAlign: 'center', marginTop: 4, paddingHorizontal: 16 },
+  sceneExplain: { color: SCENE_INK.ink, fontSize: 13, lineHeight: 18, marginTop: -2, marginBottom: 8, paddingHorizontal: 4 },
   flexShrink: { flexShrink: 1 },
   showText: { fontSize: 15, fontWeight: '800', color: COLORS.sky, paddingVertical: 8 },
   collocations: { marginTop: 12, gap: 8 },
