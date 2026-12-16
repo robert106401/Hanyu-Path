@@ -7,7 +7,7 @@ import { FIGURE_PAPER } from '../exam/csca/figures';
 import { CSCA_SUBJECTS } from '../exam/csca/papers';
 import { MathText } from '../exam/csca/MathText';
 import { ct } from '../exam/csca/strings';
-import { CscaSource, PaperLanguage, type CscaOption, type CscaPaper, type CscaQuestion, type Figure } from '../exam/csca/types';
+import { CscaSource, PaperLanguage, type Bi, type CscaOption, type CscaPaper, type CscaQuestion, type Figure } from '../exam/csca/types';
 import type { ExamAttempt } from '../state/progress';
 import { COLORS, FONT, UI } from '../theme';
 import { clockText, QuestionStrip } from './ExamScreen';
@@ -300,6 +300,24 @@ function QuestionView(props: { paper: CscaPaper; index: number; language: PaperL
           />
         ))}
       </View>
+      {reveal && q.explanation && <ExplanationBox text={q.explanation[language]} language={language} official={paper.source === CscaSource.OfficialSample} />}
+    </View>
+  );
+}
+
+/** EXPLANATION_LABEL heads the worked solution in the paper's own language. */
+const EXPLANATION_LABEL: Bi = { zh: '解析', en: 'Explanation' };
+
+/** OURS_NOTE tells the reader that an official sample's explanation was written by us, not CSC. */
+const OURS_NOTE: Bi = { zh: '解析由本站编写，不属于官方样题。', en: 'Written by us; not part of the official sample.' };
+
+/** ExplanationBox shows a question's worked solution under its options in review, in the paper's language. */
+function ExplanationBox(props: { text: string; language: PaperLanguage; official: boolean }) {
+  return (
+    <View style={styles.explanation}>
+      <Text style={styles.label}>{EXPLANATION_LABEL[props.language]}</Text>
+      <MathText text={props.text} size={15} color={UI.ink} />
+      {props.official && <Text style={styles.oursNote}>{OURS_NOTE[props.language]}</Text>}
     </View>
   );
 }
@@ -385,6 +403,8 @@ const styles = StyleSheet.create({
   stem: { flexDirection: 'row', gap: 6, alignItems: 'flex-start' },
   number: { fontSize: 17, lineHeight: 26, fontWeight: '900', color: UI.ink },
   options: { gap: 10 },
+  explanation: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, padding: 14, gap: 8 },
+  oursNote: { fontSize: 12.5, color: UI.muted },
   option: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1.5, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10, minHeight: 52 },
   optionBody: { flex: 1, gap: 6 },
   badge: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },

@@ -1,7 +1,7 @@
 /**
  * check-csca checks every CSCA practice paper (npm run check:csca): four options per
  * question, an answer key in range, both paper languages filled in, balanced markup that
- * MathText can read, figures that exist, and paper ids the exam-stats function accepts.
+ * MathText can read, an explanation per question naming the key's letter, figures that exist, and paper ids the exam-stats function accepts.
  */
 import { existsSync } from 'node:fs';
 import { PaperLanguage, type Bi, type CscaPaper, type Figure } from '../src/exam/csca/types';
@@ -58,6 +58,14 @@ for (const paper of CSCA_PAPERS) {
     checkFigure(where, q.figure);
     if (q.options.length !== 4) issues.push(`${where}: ${q.options.length} options, not 4`);
     if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) issues.push(`${where}: answer out of range`);
+    if (!q.explanation) issues.push(`${where}: no explanation`);
+    if (q.explanation) {
+      checkBi(`${where} explanation`, q.explanation);
+      // The explanation must name the same letter as the key, so a slip in either shows up.
+      const letter = 'ABCD'[q.answer];
+      if (!q.explanation.zh.includes(`选 ${letter}`)) issues.push(`${where}: Chinese explanation does not end on 选 ${letter}`);
+      if (!q.explanation.en.includes(`Answer ${letter}`)) issues.push(`${where}: English explanation does not say Answer ${letter}`);
+    }
     q.options.forEach((o, j) => {
       checkFigure(`${where}${'ABCD'[j]}`, o.figure);
       if (!o.figure) checkBi(`${where}${'ABCD'[j]}`, o.text);

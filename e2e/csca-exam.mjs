@@ -57,6 +57,9 @@ for (const [subject, nth] of L.subjects.flatMap((s) => [[s, 0], [s, 1]])) {
   await shot(`${tag}-report`);
   await click('3'); await sleep(400);
   await shot(`${tag}-review-3`);
+  // Scroll to the explanation under the options.
+  await p.evaluate(() => document.querySelectorAll('div').forEach((d) => { if (d.scrollHeight > d.clientHeight + 4) d.scrollTop = d.scrollHeight; })); await sleep(200);
+  await shot(`${tag}-review-3-explained`);
   await p.evaluate(() => document.querySelector('[role=button]')?.click()); await sleep(300);
   await click(L.done); await sleep(600);
 }

@@ -35,8 +35,12 @@ export type Figure = { src: ImageSourcePropType; pt: number; ratio: number; en?:
 /** CscaOption is one of a question's four options: text, a picture, or both. */
 export type CscaOption = { text: Bi; figure?: Figure };
 
-/** CscaQuestion is one single-choice question: stem, optional figure, four options and the right one. */
-export type CscaQuestion = { stem: Bi; figure?: Figure; options: readonly CscaOption[]; answer: number };
+/**
+ * CscaQuestion is one single-choice question: stem, optional figure, four options and the
+ * right one. `explanation` is our worked solution, shown in review; CSC publishes only the
+ * answer key, so on official samples it is ours and labelled so.
+ */
+export type CscaQuestion = { stem: Bi; figure?: Figure; options: readonly CscaOption[]; answer: number; explanation?: Bi };
 
 /**
  * CscaPaper is one practice paper. `minutes` keeps the real test's pace (60 minutes for 48
