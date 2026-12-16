@@ -344,7 +344,7 @@ export const HSK4_UNIT40: Unit = {
         { kind: K.Study, passage: U40_TEXT },
         { kind: K.ReadPassage, passage: U40_TEXT, question: { prompt: say(['第', '二', '学期', '丽娜', '住', '在', '哪儿', '？'], 'Where did Rina live in the second term?', 'Di mana Rina tinggal pada semester kedua?'), options: [say(['李明', '家'], 'At Li Ming\'s', 'Di rumah Li Ming'),
           say(['在', '学校', '外面', '租', '的', '房子'], 'In a flat she rented off campus', 'Di rumah sewa di luar kampus'),
-          say(['王', '老师', '家'], 'At Teacher Wang\'s', 'Di rumah Bu Wang'),
+          say(['王', '老师', '家'], 'At Teacher Wang\'s', 'Di rumah Pak Wang'),
           say(['公司'], 'At the company', 'Di kantor')], answer: 1 }, part: { index: 1, of: 3 } },
         { kind: K.ReadPassage, passage: U40_TEXT, question: { prompt: say(['丽娜', '在', '中文', '比赛', '中', '怎么样', '？'], 'How did Rina do in the Chinese contest?', 'Bagaimana hasil Rina di lomba bahasa Mandarin?'), options: [say(['获得', '了', '第', '一', '名'], 'Won first place', 'Juara satu'),
           say(['没有', '参加'], 'Didn\'t take part', 'Tidak ikut'),
