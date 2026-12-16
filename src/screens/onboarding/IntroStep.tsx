@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
+import { introImages } from '../../art/introImages';
+import { Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
 import Svg, { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { useUiPalette } from '../../appearance/store';
 import { BrandLockup } from '../../brand/Brand';
@@ -197,7 +198,9 @@ export function IntroStep(props: {
         </View>
         {SLIDES.map((s) => (
           <View key={s.id} style={[styles.slide, { width, height }]}>
-            <View style={styles.art}>{s.art(locale, ui)}</View>
+            <View style={styles.art}>
+              <StationPicture slide={s} locale={locale} ui={ui} />
+            </View>
             <Text style={[styles.kicker, { color: s.color === colorOf(LineId.Hsk) ? HSK_INK : s.color }]}>{s.kicker[locale]}</Text>
             <Text style={styles.title} accessibilityRole="header">
               {s.title[locale]}
@@ -210,6 +213,22 @@ export function IntroStep(props: {
         <Route page={page} ui={ui} onStop={goTo} />
         <Button label={last ? INTRO_COPY.start[locale] : INTRO_COPY.next[locale]} onPress={() => (last ? props.onDone() : goTo(page + 1))} />
       </View>
+    </View>
+  );
+}
+
+// The two review builds share the same artwork and never replace a data slide.
+function StationPicture({ slide, locale, ui }: ArtProps & { slide: Slide }) {
+  const source = introImages[slide.id];
+  const [failed, setFailed] = useState(false);
+  const [height, setHeight] = useState(0);
+  if (!source || failed) return slide.art(locale, ui);
+  const stacked = process.env.EXPO_PUBLIC_INTRO_SAMPLE === 'B';
+  const h = Math.min(250, height * (stacked ? 0.4 : 1));
+  return (
+    <View style={styles.picture} onLayout={e => setHeight(e.nativeEvent.layout.height)}>
+      {h > 0 && <Image source={source} style={{ height: h, width: h * 1.28, borderRadius: 16 }} onError={() => setFailed(true)} />}
+      {stacked && <View style={styles.diagram}>{slide.art(locale, ui)}</View>}
     </View>
   );
 }
@@ -646,6 +665,8 @@ const styles = StyleSheet.create({
   slogan: { fontFamily: FONT.hanzi, fontSize: 34, lineHeight: 44, fontWeight: '700', color: UI.ink, paddingHorizontal: 4 },
   sloganGloss: { fontSize: 20, lineHeight: 26, fontWeight: '700', color: UI.ink, marginTop: 2, paddingHorizontal: 4 },
   value: { fontSize: 15.5, lineHeight: 23, color: UI.muted, marginTop: 10, paddingHorizontal: 4, minHeight: 88 },
+  picture: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8 },
+  diagram: { flex: 1, width: '100%' },
   slide: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 },
   // The illustration takes whatever height is left and scales to fit it.
   art: { flex: 1, minHeight: 150, maxHeight: 360, marginBottom: 20, justifyContent: 'center' },
