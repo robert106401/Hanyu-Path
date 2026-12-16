@@ -1,3 +1,4 @@
+import { shareImageUri } from '../art/shareImages';
 import { BRAND_COLORS, ICON_RADIUS, iconTransform, markParts } from '../brand/mark';
 import { LINES } from '../content/lines';
 import type { Locale } from '../content/types';
@@ -674,6 +675,17 @@ export async function drawCard(card: ShareCard, format: CardFormat, style: CardS
   const height = size.h / scale;
   ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, GRID, height);
+  if (card.kind !== ShareKind.Invite) {
+    try {
+      const image = new Image();
+      image.src = shareImageUri(style);
+      await image.decode();
+      const top = (image.naturalHeight - size.h) / 2;
+      ctx.drawImage(image, 0, top, size.w, size.h, 0, 0, GRID, height);
+    } catch {
+      // Offline or unavailable artwork keeps the original solid fill.
+    }
+  }
   const pen = new Pen(ctx, height, palette);
   const story = format === CardFormat.Story;
   const nick = name.trim();
