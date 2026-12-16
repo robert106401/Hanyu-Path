@@ -50,7 +50,7 @@ export function ExamsScreen(props: Props) {
   const [shelf, setShelf] = useState<ExamShelf>(props.shelf);
   return (
     <View style={styles.screen}>
-      <ScreenHeader title={et(props.locale, 'mockExams')} subtitle={et(props.locale, 'mockExamsHint')} />
+      <ScreenHeader title={et(props.locale, 'mockExams')} subtitle={shelf === CSCA_SHELF ? ct(props.locale, 'shelfHint') : et(props.locale, 'mockExamsHint')} />
       <ShelfTabs selected={shelf} exams={props.exams} locale={props.locale} onSelect={setShelf} />
       <ScrollView contentContainerStyle={styles.body}>
         {shelf === CSCA_SHELF ? (
@@ -138,7 +138,6 @@ function CscaExams(props: { locale: Locale; exams: Progress['exams']; onStart: (
   const { locale } = props;
   return (
     <View style={styles.shelf}>
-      <Text style={styles.levelLine}>{ct(locale, 'shelfHint')}</Text>
       {Object.values(CscaSubject).map((subject) => {
         const info = CSCA_SUBJECTS[subject];
         const papers = cscaPapersOf(subject);

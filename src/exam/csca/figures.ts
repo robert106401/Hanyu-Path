@@ -1,6 +1,12 @@
 import type { Figure } from './types';
 
 /**
+ * FIGURE_PAPER is the white a paper's picture sits on in every theme. The pictures are black
+ * line drawings cut from the printed paper, so on a dark card they would disappear.
+ */
+export const FIGURE_PAPER = '#FFFFFF';
+
+/**
  * FIGURES holds every picture of the CSCA papers, cut from the official PDFs without the
  * watermark: the file, its printed width in points and its width-to-height ratio.
  */

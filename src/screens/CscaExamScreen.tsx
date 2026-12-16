@@ -3,6 +3,7 @@ import { Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } f
 import { Text } from '../components/Text';
 import { Button, ButtonTone } from '../components/ui';
 import type { Locale } from '../content/types';
+import { FIGURE_PAPER } from '../exam/csca/figures';
 import { CSCA_SUBJECTS } from '../exam/csca/papers';
 import { MathText } from '../exam/csca/MathText';
 import { ct } from '../exam/csca/strings';
@@ -150,7 +151,6 @@ export function CscaExamScreen(props: Props) {
             <View style={styles.flex}>
               <Button
                 label={ct(locale, 'next')}
-                tone={ButtonTone.Quiet}
                 disabled={stage.open === paper.questions.length - 1}
                 onPress={() => dispatch({ type: 'reviewed', question: Math.min(paper.questions.length - 1, (stage.open ?? 0) + 1) })}
               />
@@ -389,7 +389,7 @@ const styles = StyleSheet.create({
   optionBody: { flex: 1, gap: 6 },
   badge: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   badgeText: { fontSize: 14, fontWeight: '900' },
-  figure: { alignSelf: 'flex-start', backgroundColor: '#fff', borderRadius: 10, padding: 8 },
+  figure: { alignSelf: 'flex-start', backgroundColor: FIGURE_PAPER, borderRadius: 10, borderWidth: 1, borderColor: UI.line, padding: 8 },
   scoreCard: { alignItems: 'center', backgroundColor: UI.surface, borderRadius: 16, borderWidth: 1, borderColor: UI.line, paddingVertical: 18, gap: 2 },
   scoreValue: { fontSize: 40, fontWeight: '900', color: UI.ink, fontVariant: ['tabular-nums'] },
   scoreText: { fontSize: 15, color: UI.muted, fontWeight: '700' },
