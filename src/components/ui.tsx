@@ -12,6 +12,8 @@ import { PinyinMode, useReading } from './readingMode';
 import { Text } from './Text';
 import { SCENE_INK } from './SceneWordTag';
 import { getWord, isWordId, type WordId } from '../content/words';
+import { neutralTonesOf, type NeutralTone } from '../content/neutralTone';
+import { NeutralToneSheet } from './NeutralToneSheet';
 
 /** ButtonTone selects the colour scheme of a Button. */
 export const ButtonTone = { Primary: 'primary', Good: 'good', Bad: 'bad', Quiet: 'quiet', Reward: 'reward' } as const;
@@ -247,12 +249,22 @@ export function RubyLine(props: {
   focus?: WordId;
   /** onlyFocusPinyin leaves the other words bare, for levels that hide pinyin. */
   onlyFocusPinyin?: boolean;
+  /**
+   * inAnswer is set when the line is an answer option: the light reading still shows, but the
+   * neutral-tone dot is left off so a tap always picks the answer.
+   */
+  inAnswer?: boolean;
+  locale?: Locale;
 }) {
-  const cells: { pinyin: string; hanzi: ReactNode[]; focus: boolean }[] = [];
+  const reading = useReading();
+  const [explained, setExplained] = useState<NeutralTone | null>(null);
+  const light = neutralTonesOf(props.sentence.tokens);
+  const cells: { pinyin: string; hanzi: ReactNode[]; focus: boolean; tone?: NeutralTone }[] = [];
   props.sentence.tokens.forEach((t, i) => {
     const w = isWordId(t) ? getWord(t) : null;
     const focus = t === props.focus;
-    const pinyin = w && (focus || !props.onlyFocusPinyin) ? w.pinyin : '';
+    const shown = w && (focus || !props.onlyFocusPinyin);
+    const pinyin = shown ? (light[i]?.pinyin ?? w.pinyin) : '';
     const hanzi = w?.scene && !focus ? (
       <Text key={i} style={styles.sceneWord}>
         {w.hanzi}
@@ -262,7 +274,7 @@ export function RubyLine(props: {
     );
     const last = cells[cells.length - 1];
     if (!w && last) last.hanzi.push(hanzi);
-    else cells.push({ pinyin, hanzi: [hanzi], focus });
+    else cells.push({ pinyin, hanzi: [hanzi], focus, tone: shown && !props.inAnswer && !reading.test ? light[i] : undefined });
   });
   const hanziStyle = [
     styles.hanzi,
@@ -270,22 +282,54 @@ export function RubyLine(props: {
     props.color ? { color: props.color } : null,
     props.weight ? { fontWeight: props.weight } : null,
   ];
+  const locale = props.locale ?? reading.locale ?? 'en';
+  // A line with a neutral-tone dot gives every word the dot's row, so pinyin and hanzi stay level.
+  const dotted = cells.some((c) => c.tone);
   return (
     <View style={styles.ruby}>
-      {cells.map((c, i) => (
-        <View key={i} style={styles.rubyCell}>
+      {cells.map((c, i) => {
+        const pinyin = (
           <Text style={[styles.rubyPinyin, props.pinyinColor ? { color: props.pinyinColor } : null, c.focus && styles.focus]}>
             {c.pinyin || ' '}
           </Text>
-          <Text style={[hanziStyle, c.focus && styles.focus]}>{c.hanzi}</Text>
-        </View>
-      ))}
+        );
+        const hanzi = <Text style={[hanziStyle, c.focus && styles.focus]}>{c.hanzi}</Text>;
+        const tone = c.tone;
+        if (!tone)
+          return (
+            <View key={i} style={styles.rubyCell}>
+              {pinyin}
+              {dotted && <View style={styles.dotRow} />}
+              {hanzi}
+            </View>
+          );
+        return (
+          <Pressable
+            key={i}
+            style={styles.rubyCell}
+            hitSlop={8}
+            onPress={() => setExplained(tone)}
+            accessibilityRole="button"
+            accessibilityLabel={`${c.pinyin}, ${NEUTRAL_LABEL[locale]}`}
+          >
+            {pinyin}
+            <View style={styles.dotRow}>
+              <View style={styles.lightDot} />
+            </View>
+            {hanzi}
+          </Pressable>
+        );
+      })}
+      {explained && <NeutralToneSheet tone={explained} locale={locale} onClose={() => setExplained(null)} />}
     </View>
   );
 }
 
+/** NEUTRAL_LABEL is what a screen reader says for a syllable marked with a neutral-tone dot. */
+const NEUTRAL_LABEL = { en: 'neutral tone here, tap for why', id: 'nada netral di sini, ketuk untuk penjelasan' } as const;
+
 /** HanziLine shows hanzi with pinyin above, word by word when given the sentence; tap levels hide the pinyin until tapped. */
-export function HanziLine(props: { hanzi: string; pinyin: string; size?: number; sentence?: Sentence; focus?: WordId }) {
+export function HanziLine(props: { hanzi: string; pinyin: string; size?: number; sentence?: Sentence; focus?: WordId; locale?: Locale }) {
   const size = props.size ?? 26;
   const { pinyin } = useReading();
   const hidden = pinyin === PinyinMode.Tap;
@@ -299,7 +343,7 @@ export function HanziLine(props: { hanzi: string; pinyin: string; size?: number;
   if (props.sentence && (!hidden || revealed || props.focus))
     return (
       <Pressable disabled={!hidden} onPress={() => setRevealed(!revealed)} accessibilityLabel={props.pinyin}>
-        <RubyLine sentence={props.sentence} size={size} focus={props.focus} onlyFocusPinyin={hidden && !revealed} />
+        <RubyLine sentence={props.sentence} size={size} focus={props.focus} onlyFocusPinyin={hidden && !revealed} locale={props.locale} />
       </Pressable>
     );
   return (
@@ -319,7 +363,7 @@ export function SentenceView(props: { sentence: Sentence; locale?: Locale; size?
     <View style={styles.sentence}>
       <SpeakButton text={text} size={40} />
       <View style={styles.flexShrink}>
-        <HanziLine hanzi={text} pinyin={sentencePinyin(props.sentence)} size={props.size ?? 22} sentence={props.sentence} focus={props.focus} />
+        <HanziLine hanzi={text} pinyin={sentencePinyin(props.sentence)} size={props.size ?? 22} sentence={props.sentence} focus={props.focus} locale={props.locale} />
         {props.locale && <Text style={styles.gloss}>{props.sentence.gloss[props.locale]}</Text>}
       </View>
     </View>
@@ -426,6 +470,9 @@ const styles = StyleSheet.create({
   pinyin: { color: UI.muted, fontSize: 15, fontWeight: '700' },
   ruby: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', columnGap: 3 },
   rubyCell: { alignItems: 'center' },
+  /** lightDot sits under a syllable read in the neutral tone (design-system.md §3 轻声提示). */
+  lightDot: { width: 5, height: 5, borderRadius: 3, backgroundColor: COLORS.red },
+  dotRow: { height: 7, justifyContent: 'center' },
   focus: { color: UI.goldInk, fontWeight: '900' },
   rubyPinyin: { color: UI.muted, fontSize: 13, fontWeight: '700', lineHeight: 17 },
   hanzi: { fontFamily: FONT.hanzi, fontWeight: '700', color: UI.ink },
