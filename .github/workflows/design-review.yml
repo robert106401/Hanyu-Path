@@ -30,9 +30,10 @@ jobs:
         run: |
           set -euo pipefail
           # Paths that decide how the app looks and behaves (keep in sync with design-review.md §1).
-          pattern='^(App\.tsx|src/.*\.tsx|src/(palette|theme|look[^/]*|webFonts[^/]*|i18n|playback|sfx[^/]*)\.ts|src/components/|src/appearance/|src/brand/|src/celebration/|src/sharing/|src/.*/strings\.ts|public/|assets/(brand/|icon|splash|favicon|android-icon)|app\.json|docs/design-)'
+          pattern='^(App\.tsx|src/.*\.tsx|src/(palette|theme|look[^/]*|webFonts[^/]*|i18n|playback|sfx[^/]*)\.ts|src/components/|src/appearance/|src/brand/|src/celebration/|src/sharing/|src/.*/strings\.ts|public/|assets/|app\.json|docs/design-)'
           # Illustrations inside exercises are art, reviewed with content (docs/art-guide.md).
-          art='^src/components/scenes/'
+          # Word pictures follow docs/art-guide.md and merge on passing checks (Hui 12-15); sounds are not visual.
+          art='^(src/components/scenes/|assets/art/words/|assets/sfx/)'
           files=$(gh api "repos/$REPO/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename')
           changed=$(printf '%s\n' "$files" | grep -E "$pattern" | grep -vE "$art" || true)
           if [ -z "$changed" ]; then

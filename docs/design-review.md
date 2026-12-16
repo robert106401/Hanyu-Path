@@ -14,7 +14,7 @@ Hui 12-15 定：项目有一个专职设计审核线程（“专职审核设计�
 - 页面和组件：`App.tsx`、`src/` 下所有 `.tsx`（练习题插画 `src/components/scenes/` 归内容审核和 [art-guide.md](art-guide.md)）；
 - 主题与样式：`src/palette.ts`、`src/theme.ts`、`src/look*.ts`、`src/webFonts*.ts`、`src/components/`、`src/appearance/`、`src/brand/`、`src/celebration/`、`src/sharing/`；
 - 界面文案：`src/i18n.ts`、各处 `strings.ts`；声音反馈：`src/playback.ts`、`src/sfx*.ts`；
-- 网页外壳和图标：`public/`、`app.json`、`assets/` 里的图标、启动图、品牌图；
+- 网页外壳和视觉资源：`public/`、`app.json`、`assets/` 下的图标、启动图、品牌图、徽章和以后新增的各类图片（Codex 出的图同样要审，规格见 [design-system.md](design-system.md) §3.3）。单词配图 `assets/art/words/` 和音效 `assets/sfx/` 除外；
 - 规范本身：`docs/design-*.md`。
 
 学习内容（词、句、题、答案）归内容审核（[content-rules/review.md](content-rules/review.md)）。一个 PR 两边都改，就两边都要过。拿不准就送审。
