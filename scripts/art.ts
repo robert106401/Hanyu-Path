@@ -152,7 +152,7 @@ function buildArt() {
     }
     const bytes = statSync(path).size;
     if (bytes > ART_SPEC.maxBytes)
-      errors.push(`${path}: ${Math.round(bytes / 1024)} KB, the limit is ${ART_SPEC.maxBytes / 1024} KB`);
+      errors.push(`${path}: ${bytes} bytes, the limit is ${ART_SPEC.maxBytes} bytes (${ART_SPEC.maxBytes / 1024} KB)`);
     const size = webpSize(readFileSync(path));
     if (!size) errors.push(`${path}: not a WebP file`);
     else if (size.width !== ART_SPEC.width || size.height !== ART_SPEC.height)
