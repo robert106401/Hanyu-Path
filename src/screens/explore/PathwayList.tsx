@@ -1,3 +1,4 @@
+import { Cover } from './Cover';
 import { useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 import { ChipRow } from '../../components/ChipRow';
@@ -95,7 +96,10 @@ export function PathwayList(props: { locale: Locale }) {
   const focuses: readonly FocusFilter[] = [ALL, PrepFocus.Humanities, PrepFocus.Stem];
   return (
     <View style={styles.list}>
-      <Text style={styles.body}>{COPY.intro[locale]}</Text>
+      <View style={styles.summary}>
+        <Cover kind="express" />
+        <Text style={[styles.body, styles.intro]}>{COPY.intro[locale]}</Text>
+      </View>
       {PREP_PROGRAMS.length > 0 && (
         <>
           <ChipRow
@@ -178,6 +182,8 @@ function ProgramCard(props: { program: PrepProgram; locale: Locale }) {
 const styles = StyleSheet.create({
   body: { fontSize: 14, lineHeight: 20, color: UI.muted },
   meta: { fontSize: 12, color: UI.muted },
+  summary: { flexDirection: 'row', gap: 10, alignItems: 'center' },
+  intro: { flex: 1 },
   list: { gap: 10 },
   program: {
     borderRadius: 16,
