@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { UI } from '../theme';
 import { Text } from './Text';
@@ -18,6 +19,7 @@ export const PRIMARY_TONE: ActionCardTone = {
  */
 export function ActionCard(props: {
   tag: string;
+  artwork?: ReactNode;
   title: string;
   body: string;
   note?: string;
@@ -28,12 +30,13 @@ export function ActionCard(props: {
   const { tone } = props;
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole='button'
       accessibilityLabel={`${props.title} · ${props.action}`}
       onPress={props.onPress}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
       <View style={styles.main}>
+        {props.artwork}
         <View style={[styles.tag, { backgroundColor: tone.soft }]}>
           <Text style={[styles.tagText, { color: tone.ink }]}>{props.tag}</Text>
         </View>
