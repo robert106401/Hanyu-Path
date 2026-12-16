@@ -321,7 +321,7 @@ export function ExamScreen(props: Props) {
  * jumps to that question. While the recording waits for an answer, the current segment drains
  * as the answer time runs out: the only countdown, so it never crowds the page or the footer.
  */
-function QuestionStrip(props: {
+export function QuestionStrip(props: {
   pages: readonly { no: number; done: boolean; missed: boolean }[];
   current: number;
   countdown?: { share: number; urgent: boolean } | null;
@@ -360,7 +360,7 @@ function exampleRange(pages: readonly Question[], example: Question): string {
 }
 
 /** clockText shows remaining time as m:ss. */
-function clockText(ms: number): string {
+export function clockText(ms: number): string {
   const seconds = Math.ceil(ms / 1000);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }

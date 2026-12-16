@@ -24,10 +24,10 @@ const INTROS: Record<IntroPage, { title: Gloss; body: Gloss }> = {
     },
   },
   exams: {
-    title: { en: 'Practise the real HSK', id: 'Latihan HSK yang sebenarnya' },
+    title: { en: 'Practise the real exams', id: 'Latihan ujian yang sebenarnya' },
     body: {
-      en: 'Full mock papers in the new HSK format, timed like the real test. Take one when you finish a level: your score, history and weak spots stay on each paper.',
-      id: 'Simulasi lengkap format HSK baru, dengan waktu seperti ujian asli. Kerjakan setelah menyelesaikan satu level: nilai, riwayat, dan titik lemah tersimpan di setiap paket.',
+      en: 'Timed mock papers for the new HSK and the CSCA. Take one when you finish a level: your score, history and weak spots stay on each paper.',
+      id: 'Simulasi berwaktu untuk HSK baru dan CSCA. Kerjakan setelah menyelesaikan satu level: nilai, riwayat, dan titik lemah tersimpan di setiap paket.',
     },
   },
   explore: {

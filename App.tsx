@@ -15,7 +15,9 @@ import type { ExamPaper } from './src/exam/types';
 import { AccountScreen } from './src/screens/AccountScreen';
 import { CelebrationScreen, playMomentSound } from './src/screens/CelebrationScreen';
 import { ExamScreen } from './src/screens/ExamScreen';
-import { ExamsScreen, type ExamShelf } from './src/screens/ExamsScreen';
+import { CSCA_SHELF, ExamsScreen, type ExamShelf } from './src/screens/ExamsScreen';
+import { CscaExamScreen } from './src/screens/CscaExamScreen';
+import type { CscaPaper } from './src/exam/csca/types';
 import { reportHandIn } from './src/exam/stats';
 import { ExploreScreen, ExploreSection } from './src/screens/ExploreScreen';
 import { TalkScreen } from './src/screens/TalkScreen';
@@ -71,6 +73,7 @@ type Route =
   /** celebrate plays what a session earned, then goes on to the next lesson when the learner chose it, or home. */
   | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab; next?: Lesson; changes?: Changes }
   | { screen: 'exam'; paper: ExamPaper; attempt: number }
+  | { screen: 'cscaExam'; paper: CscaPaper; attempt: number }
   | { screen: 'test'; spec: TestSpec; attempt: number }
   | { screen: 'placement' }
   | { screen: 'firstRun' }
@@ -359,6 +362,22 @@ function Main() {
       );
     }
 
+    if (route.screen === 'cscaExam') {
+      return (
+        <CscaExamScreen
+          key={`${route.paper.id}-${route.attempt}`}
+          paper={route.paper}
+          locale={progress.locale}
+          onExit={() => setRoute({ screen: 'home', tab: Tab.Exams, shelf: CSCA_SHELF })}
+          onRetry={() => setRoute({ screen: 'cscaExam', paper: route.paper, attempt: Date.now() })}
+          onHandedIn={(attempt) => {
+            apply({ type: 'examFinished', paperId: route.paper.id, attempt });
+            reportHandIn(route.paper.id, attempt.total);
+          }}
+        />
+      );
+    }
+
     if (route.screen === 'exam') {
       return (
         <ExamScreen
@@ -483,6 +502,7 @@ function Main() {
               course={progress}
               shelf={route.shelf ?? currentLevel(progress)}
               onStart={(paper) => setRoute({ screen: 'exam', paper, attempt: Date.now() })}
+              onStartCsca={(paper) => setRoute({ screen: 'cscaExam', paper, attempt: Date.now() })}
             />
           )}
           {tab === Tab.Explore && (

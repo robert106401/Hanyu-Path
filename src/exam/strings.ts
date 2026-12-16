@@ -6,8 +6,6 @@ const STRINGS = {
   tabExams: { en: 'Exams', id: 'Ujian' },
   startPaper: { en: 'Start', id: 'Mulai' },
   soon: { en: 'Soon', id: 'Segera' },
-  cscaSoon: { en: 'CSCA practice papers coming soon', id: 'Simulasi CSCA segera hadir' },
-  cscaHint: { en: 'Four subjects, in the official format.', id: 'Empat mata uji, format resmi.' },
   lastScore: { en: 'Last {score}/{max}', id: 'Terakhir {score}/{max}' },
   bestOf: { en: 'Best {score} of {n} tries', id: 'Terbaik {score} dari {n} kali' },
   history: { en: 'History', id: 'Riwayat' },

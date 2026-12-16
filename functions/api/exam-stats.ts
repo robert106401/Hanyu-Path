@@ -22,8 +22,8 @@ type Env = { STATS?: D1 };
 type Context = { request: Request; env: Env };
 type Row = { paper: string; n: number; total: number };
 
-/** PAPER_ID matches the app's paper ids, e.g. hsk2-set1. */
-const PAPER_ID = /^hsk[1-6]-set[1-9]$/;
+/** PAPER_ID matches the app's paper ids, e.g. hsk2-set1 or csca-maths-sample. */
+const PAPER_ID = /^(hsk[1-6]-set[1-9]|csca-[a-z]+-(sample|set[1-9]))$/;
 /** MAX_TOTAL bounds a hand-in's total: every level scores out of at most 300. */
 const MAX_TOTAL = 300;
 
