@@ -130,7 +130,7 @@ Hui 12-16 定：**Codex 或任何出图工具做设计，都要按规范来，�
 
 | 资源 | 位置 | 规格 | 依据 |
 | --- | --- | --- | --- |
-| 单词配图 | `assets/art/words/` | 480×360 WebP，≤24 KB，画满不透明 | [art-guide.md](art-guide.md) §2 |
+| 单词配图 | `assets/art/words/` | 400×300 WebP，≤23 KB，画满不透明 | [art-guide.md](art-guide.md) §2 |
 | 成就徽章 | `assets/art/badges/` | 256×256 WebP，透明背景，≤12 KB，已获得+锁定各一张 | [art-guide.md](art-guide.md) §6 |
 | App 图标、网页图标 | `assets/`、`public/` | 按 Expo/平台要求（`app.json`）；只用 `scripts/brand-icons.ts` 从 logo A1 生成，不另画、不 AI 生成 | §3.2、[image-spec.md](image-spec.md) §2.1 |
 | 启动画面 | `assets/splash-icon.png`、`app.json`、`public/index.html` | 底色 `#FBFAF7`，居中：品牌图标约 96 点 + 产品名 + 英印双语口号；PNG 由代码排字，≤60 KB | [image-spec.md](image-spec.md) §2.2 |
