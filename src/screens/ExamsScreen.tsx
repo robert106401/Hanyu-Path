@@ -7,7 +7,10 @@ import { Button, ButtonTone, Press3D, ScreenHeader } from '../components/ui';
 import { useThemeStyle } from '../appearance/store';
 import { COURSE } from '../content/course';
 import { CSCA } from '../content/lines';
-import { Locale, type Gloss, type HskLevel } from '../content/types';
+import { Locale, type HskLevel } from '../content/types';
+import { CSCA_PAPERS, CSCA_SUBJECTS, cscaPapersOf } from '../exam/csca/papers';
+import { ct } from '../exam/csca/strings';
+import { CscaSubject, type CscaPaper } from '../exam/csca/types';
 import { hasExams, papersOf } from '../exam/papers';
 import { EXAM_SPECS } from '../exam/spec';
 import { MIN_SHOWN, useExamStats } from '../exam/stats';
@@ -16,6 +19,7 @@ import type { ExamPaper } from '../exam/types';
 import { unitPassed, type CourseProgress } from '../state/course';
 import type { ExamAttempt, Progress } from '../state/progress';
 import { COLORS, UI, FONT, ThemeStyle } from '../theme';
+import { SourceTag } from './CscaExamScreen';
 
 /** LEVELS lists the HSK levels the course covers; each gets a shelf, with or without papers yet. */
 const LEVELS: readonly HskLevel[] = [...new Set(COURSE.map((u) => u.level))];
@@ -34,6 +38,7 @@ type Props = {
   /** shelf is the tab to open on: the level of the paper just left, or else the learner's current level. */
   shelf: ExamShelf;
   onStart: (paper: ExamPaper) => void;
+  onStartCsca: (paper: CscaPaper) => void;
 };
 
 /**
@@ -49,7 +54,7 @@ export function ExamsScreen(props: Props) {
       <ShelfTabs selected={shelf} exams={props.exams} locale={props.locale} onSelect={setShelf} />
       <ScrollView contentContainerStyle={styles.body}>
         {shelf === CSCA_SHELF ? (
-          <CscaExams locale={props.locale} />
+          <CscaExams locale={props.locale} exams={props.exams} onStart={props.onStartCsca} />
         ) : (
           <LevelExams key={shelf} level={shelf} locale={props.locale} course={props.course} exams={props.exams} onStart={props.onStart} />
         )}
@@ -57,9 +62,6 @@ export function ExamsScreen(props: Props) {
     </View>
   );
 }
-
-/** takenCount counts a level's papers the learner has handed in at least once. */
-const takenCount = (level: HskLevel, exams: Progress['exams']): number => papersOf(level).filter((p) => (exams[p.id] ?? []).length > 0).length;
 
 /** ShelfTabs is the HSK 1–6 · CSCA switch; each level tab counts the papers taken out of those offered. */
 function ShelfTabs(props: { selected: ExamShelf; exams: Progress['exams']; locale: Locale; onSelect: (shelf: ExamShelf) => void }) {
@@ -73,8 +75,9 @@ function ShelfTabs(props: { selected: ExamShelf; exams: Progress['exams']; local
         const colors = s === CSCA_SHELF ? { bg: CSCA.color, edge: CSCA.edge, soft: CSCA.soft } : themeOf(s);
         const filled = on && solid;
         const label = s === CSCA_SHELF ? 'CSCA' : `HSK ${s}`;
-        const total = s === CSCA_SHELF ? 0 : papersOf(s).length;
-        const count = s === CSCA_SHELF || total === 0 ? et(props.locale, 'soon') : `${takenCount(s, props.exams)}/${total}`;
+        const papers = s === CSCA_SHELF ? CSCA_PAPERS : papersOf(s);
+        const taken = papers.filter((p) => (props.exams[p.id] ?? []).length > 0).length;
+        const count = papers.length === 0 ? et(props.locale, 'soon') : `${taken}/${papers.length}`;
         return (
           <Pressable
             key={s}
@@ -127,29 +130,64 @@ function LevelExams(props: { level: HskLevel; locale: Locale; course: CourseProg
   );
 }
 
-/** CSCA_SUBJECTS lists the four CSCA subjects; practice papers for them come later. */
-const CSCA_SUBJECTS: readonly { glyph: string; name: Gloss }[] = [
-  { glyph: '中', name: { en: 'Chinese', id: 'Mandarin' } },
-  { glyph: '数', name: { en: 'Maths', id: 'Matematika' } },
-  { glyph: '物', name: { en: 'Physics', id: 'Fisika' } },
-  { glyph: '化', name: { en: 'Chemistry', id: 'Kimia' } },
-];
-
-/** CscaExams is the CSCA shelf until its papers exist: one quiet coming-soon card naming the four subjects. */
-function CscaExams(props: { locale: Locale }) {
+/**
+ * CscaExams is the CSCA shelf: the four tests in CSC's order, each with the real test's length
+ * and its practice papers. A subject without papers yet says so in one quiet line.
+ */
+function CscaExams(props: { locale: Locale; exams: Progress['exams']; onStart: (paper: CscaPaper) => void }) {
+  const { locale } = props;
   return (
-    <View style={[styles.csca, { backgroundColor: CSCA.soft, borderColor: CSCA.color }]}>
-      <Text style={[styles.cscaTitle, { color: CSCA.edge }]}>{et(props.locale, 'cscaSoon')}</Text>
-      <Text style={styles.meta}>{et(props.locale, 'cscaHint')}</Text>
-      <View style={styles.cscaRow}>
-        {CSCA_SUBJECTS.map((p) => (
-          <View key={p.glyph} style={styles.cscaSubject}>
-            <Text style={[styles.cscaGlyph, { color: CSCA.edge }]}>{p.glyph}</Text>
-            <Text numberOfLines={1} style={styles.cscaName}>
-              {p.name[props.locale]}
-            </Text>
+    <View style={styles.shelf}>
+      <Text style={styles.levelLine}>{ct(locale, 'shelfHint')}</Text>
+      {Object.values(CscaSubject).map((subject) => {
+        const info = CSCA_SUBJECTS[subject];
+        const papers = cscaPapersOf(subject);
+        return (
+          <View key={subject} style={styles.cscaGroup}>
+            <View style={styles.cscaHead}>
+              <Text style={[styles.cscaGlyph, { color: CSCA.edge }]}>{info.glyph}</Text>
+              <View style={styles.flex}>
+                <Text style={styles.paperName}>
+                  {info.zh} <Text style={styles.meta}>{info.name[locale]}</Text>
+                </Text>
+                <Text style={styles.meta}>{ct(locale, 'realSize', { q: info.questions, m: info.minutes })}</Text>
+              </View>
+            </View>
+            {papers.length === 0 && <Text style={styles.soonLine}>{ct(locale, 'chineseSoon')}</Text>}
+            {papers.map((paper) => (
+              <CscaPaperCard key={paper.id} paper={paper} locale={locale} attempts={props.exams[paper.id] ?? []} onStart={props.onStart} />
+            ))}
           </View>
-        ))}
+        );
+      })}
+    </View>
+  );
+}
+
+/** CscaPaperCard is one CSCA paper: whose questions it holds, its length, Start, and the last score once taken. */
+function CscaPaperCard(props: { paper: CscaPaper; locale: Locale; attempts: readonly ExamAttempt[]; onStart: (paper: CscaPaper) => void }) {
+  const { paper, locale, attempts } = props;
+  const refined = useThemeStyle() === ThemeStyle.Refined;
+  const last = attempts[attempts.length - 1];
+  return (
+    <View style={styles.paper}>
+      <View style={styles.row}>
+        <View style={[styles.flex, styles.cscaInfo]}>
+          <SourceTag paper={paper} locale={locale} />
+          <Text style={styles.meta}>
+            {ct(locale, 'paperSize', { q: paper.questions.length, m: paper.minutes })}
+            {last ? ` · ${ct(locale, 'lastScore', { score: last.total, max: last.max })}` : ''}
+          </Text>
+        </View>
+        <Press3D
+          label={`${et(locale, 'startPaper')} ${CSCA_SUBJECTS[paper.subject].name[locale]}`}
+          onPress={() => props.onStart(paper)}
+          bg={refined ? UI.primary : CSCA.color}
+          edge={refined ? UI.primaryEdge : CSCA.edge}
+          radius={refined ? undefined : 14}
+        >
+          <Text style={styles.start}>{last ? et(locale, 'retake') : et(locale, 'startPaper')}</Text>
+        </Press3D>
       </View>
     </View>
   );
@@ -431,11 +469,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   scoreText: { fontSize: 13, fontWeight: '700', color: UI.ink },
-  csca: { borderRadius: 16, borderWidth: 1.5, padding: 16, gap: 6, alignItems: 'center' },
-  cscaTitle: { fontSize: 17, fontWeight: '700' },
-  cscaRow: { flexDirection: 'row', gap: 8, marginTop: 6, alignSelf: 'stretch' },
-  cscaSubject: { flex: 1, alignItems: 'center', gap: 2, backgroundColor: UI.surface, borderRadius: 12, paddingVertical: 8 },
-  cscaName: { fontSize: 11.5, fontWeight: '600', color: UI.muted },
+  cscaGroup: { gap: 8 },
+  cscaHead: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 },
+  cscaInfo: { gap: 6 },
   cscaGlyph: {
     fontSize: 24,
     fontWeight: '700',
