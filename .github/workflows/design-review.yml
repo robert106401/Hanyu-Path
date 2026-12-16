@@ -56,12 +56,19 @@ jobs:
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
           ACTION: ${{ github.event.action }}
+          PUSHED_AT: ${{ github.event.pull_request.updated_at }}
         run: |
           set -euo pipefail
           if [ "$ACTION" = "synchronize" ]; then
-            gh api -X DELETE "repos/$REPO/issues/$PR/labels/design-review-passed" >/dev/null 2>&1 || true
-            echo "::error::New commits: waiting for design review of the latest commit."
-            exit 1
+            # Drop the label only if it was given before this push: a reviewer may have passed the
+            # new commit while this run was still queued.
+            labeled_at=$(gh api "repos/$REPO/issues/$PR/events?per_page=100" --paginate \
+              --jq '[.[] | select(.event == "labeled" and .label.name == "design-review-passed") | .created_at] | last // ""' | tail -n 1)
+            if [ -z "$labeled_at" ] || [[ "$labeled_at" < "$PUSHED_AT" ]]; then
+              gh api -X DELETE "repos/$REPO/issues/$PR/labels/design-review-passed" >/dev/null 2>&1 || true
+              echo "::error::New commits: waiting for design review of the latest commit."
+              exit 1
+            fi
           fi
           labels=$(gh api "repos/$REPO/issues/$PR/labels" --jq '.[].name')
           if printf '%s\n' "$labels" | grep -qx 'design-review-passed'; then
