@@ -10,12 +10,17 @@ import { UperLink, uperUrl } from '../partners/uper';
 import { UI } from '../theme';
 import { PathwayList } from './explore/PathwayList';
 import { UperCourses } from './explore/UperCourses';
+import type { CheckResult } from '../partners/studyAdvice';
+import type { LearnerFacts } from './explore/ScholarshipCheck';
+import { AdvicePage, LibraryPage, STUDY_IN_CHINA, StudyHub, StudyPage, useStudyLibrary } from './explore/StudyInChina';
 
 /**
- * ExploreSection names Explore's parts: online courses, Express Line programmes (university
+ * ExploreSection names Explore's parts: Study in China (scholarship check, UPER's personal report,
+ * the study library), online courses, Express Line programmes (university
  * foundation years and study-in-China pathways, usually 3–6 months in China).
  */
 export const ExploreSection = {
+  Study: 'study',
   Courses: 'courses',
   Express: 'express',
 } as const;
@@ -23,8 +28,8 @@ export type ExploreSection = (typeof ExploreSection)[keyof typeof ExploreSection
 
 const COPY = {
   subtitle: {
-    en: 'Online classes and study-in-China programmes from our partners.',
-    id: 'Kelas online dan program kuliah di Tiongkok dari mitra kami.',
+    en: 'Plan your studies in China, with classes and programmes from our partners.',
+    id: 'Rencanakan kuliah di Tiongkok, dengan kelas dan program dari mitra kami.',
   },
   courses: { en: 'Courses', id: 'Kursus' },
   express: { en: 'Express Line', id: 'Jalur Ekspres' },
@@ -44,6 +49,7 @@ const COPY = {
 } as const satisfies Record<string, Gloss>;
 
 const SECTION_LABEL: Record<ExploreSection, Gloss> = {
+  study: STUDY_IN_CHINA,
   courses: COPY.courses,
   express: COPY.express,
 };
@@ -53,9 +59,34 @@ const SECTION_LABEL: Record<ExploreSection, Gloss> = {
  * Education's live online classes; Express Line gathers intensive programmes that take learners
  * to China. Videos live under Review, beside word review and the mistake book.
  */
-export function ExploreScreen(props: { locale: Locale; section: ExploreSection }) {
+export function ExploreScreen(props: {
+  locale: Locale;
+  section: ExploreSection;
+  /** page opens a Study in China sub-page straight away, such as a library shelf from the check's report. */
+  page?: StudyPage;
+  facts: LearnerFacts;
+  lastCheck: CheckResult | null;
+  onCheck: () => void;
+  onReport: () => void;
+}) {
   const { locale } = props;
   const [section, setSection] = useState(props.section);
+  const [page, setPage] = useState<StudyPage>(props.page ?? StudyPage.Hub);
+  const library = useStudyLibrary();
+  if (section === ExploreSection.Study && page !== StudyPage.Hub) {
+    const back = () => setPage(StudyPage.Hub);
+    return (
+      <View style={styles.screen}>
+        <ScrollView contentContainerStyle={styles.body}>
+          {page === StudyPage.Advice ? (
+            <AdvicePage locale={locale} facts={props.facts} onBack={back} />
+          ) : (
+            <LibraryPage locale={locale} kind={page} library={library} onBack={back} />
+          )}
+        </ScrollView>
+      </View>
+    );
+  }
   return (
     <View style={styles.screen}>
       <ScreenHeader title={EXPLORE_LABEL[locale]} subtitle={COPY.subtitle[locale]} />
@@ -76,6 +107,16 @@ export function ExploreScreen(props: { locale: Locale; section: ExploreSection }
         })}
       </View>
       <ScrollView contentContainerStyle={styles.body}>
+        {section === ExploreSection.Study && (
+          <StudyHub
+            locale={locale}
+            library={library}
+            lastCheck={props.lastCheck}
+            onCheck={props.onCheck}
+            onReport={props.onReport}
+            onOpen={setPage}
+          />
+        )}
         {section === ExploreSection.Courses && <UperCourses locale={locale} />}
         {section === ExploreSection.Express && (
           <>

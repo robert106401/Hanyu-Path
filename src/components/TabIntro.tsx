@@ -31,10 +31,10 @@ const INTROS: Record<IntroPage, { title: Gloss; body: Gloss }> = {
     },
   },
   explore: {
-    title: { en: 'Learn with a real teacher', id: 'Belajar dengan guru sungguhan' },
+    title: { en: 'Where your Chinese can take you', id: 'Ke mana Mandarin-mu bisa membawamu' },
     body: {
-      en: 'Live online classes from our official partner, matched to your HSK level. The app stays free; join a class whenever you want a teacher.',
-      id: 'Kelas online langsung dari mitra resmi kami, sesuai level HSK-mu. Aplikasinya tetap gratis; ikut kelas kapan pun kamu ingin belajar dengan guru.',
+      en: 'Check your chances of a scholarship, plan your studies in China, and join live classes with our official partner.',
+      id: 'Cek peluang beasiswamu, rencanakan kuliah di Tiongkok, dan ikut kelas live bersama mitra resmi kami.',
     },
   },
 };

@@ -21,6 +21,10 @@ import type { CscaPaper } from './src/exam/csca/types';
 import { reportHandIn } from './src/exam/stats';
 import { ExploreScreen, ExploreSection } from './src/screens/ExploreScreen';
 import { TalkScreen } from './src/screens/TalkScreen';
+import { CheckReport, learnerFacts, ScholarshipCheck } from './src/screens/explore/ScholarshipCheck';
+import { StudyPage, useStudyLibrary } from './src/screens/explore/StudyInChina';
+import { chineseBandFor, LibraryKind, type CheckResult } from './src/partners/studyAdvice';
+import { LineId } from './src/content/lines';
 import { VideosScreen } from './src/screens/VideosScreen';
 import { grammarPoint } from './src/grammar/book';
 import { GrammarDetail } from './src/grammar/GrammarDetail';
@@ -63,7 +67,9 @@ const invite = takeInvite();
 /** Route is the screen currently shown; a session knows whether it is a lesson or a mistake review. */
 type Route =
   /** changes is what the session just finished changed, for the screen it returns to to show once. */
-  | { screen: 'home'; tab: Tab; section?: ExploreSection; shelf?: ExamShelf; point?: number; changes?: Changes }
+  | { screen: 'home'; tab: Tab; section?: ExploreSection; studyPage?: StudyPage; shelf?: ExamShelf; point?: number; changes?: Changes }
+  /** scholarshipCheck runs Explore's free self-check, or shows the report of a finished one. */
+  | { screen: 'scholarshipCheck'; result: CheckResult | null; attempt: number }
   | { screen: 'lesson'; lesson: Lesson; attempt: number }
   | { screen: 'review'; items: readonly SessionItem[]; attempt: number }
   /** grammarPractice drills one grammar book point and comes back to its page. */
@@ -119,6 +125,7 @@ function Main() {
   const [firstRunPending, setFirstRunPending] = useState(landing !== null);
   const goHome = (tab: Tab, changes?: Changes) => setRoute(firstRunPending ? { screen: 'firstRun' } : { screen: 'home', tab, changes });
   const today = () => localDay(new Date());
+  const studyLibrary = useStudyLibrary();
 
   // Signing in merges cloud progress and signing out clears it; adopt each new revision once, during render.
   const session = useAccount();
@@ -256,6 +263,42 @@ function Main() {
 
     // A learner who chose goals before placement existed is asked their level once, on its own.
     if (!progress.placed) return placement(() => undefined);
+
+    if (route.screen === 'scholarshipCheck') {
+      const facts = learnerFacts(progress);
+      const toStudy = (studyPage?: StudyPage) => setRoute({ screen: 'home', tab: Tab.Explore, section: ExploreSection.Study, studyPage });
+      if (!route.result)
+        return (
+          <ScholarshipCheck
+            key={route.attempt}
+            locale={progress.locale}
+            facts={facts}
+            band={chineseBandFor(facts.passedLevel)}
+            onLeave={() => toStudy()}
+            onDone={(result) => {
+              apply({ type: 'scholarshipChecked', result });
+              setRoute({ screen: 'scholarshipCheck', result, attempt: route.attempt });
+            }}
+          />
+        );
+      return (
+        <CheckReport
+          locale={progress.locale}
+          result={route.result}
+          facts={facts}
+          library={studyLibrary}
+          onClose={() => toStudy()}
+          onRetake={() => setRoute({ screen: 'scholarshipCheck', result: null, attempt: Date.now() })}
+          onHsk={() => {
+            apply({ type: 'lineChanged', line: LineId.Hsk });
+            setRoute({ screen: 'home', tab: Tab.Learn });
+          }}
+          onCsca={() => setRoute({ screen: 'home', tab: Tab.Exams, shelf: CSCA_SHELF })}
+          onScholarships={() => toStudy(LibraryKind.Scholarships)}
+          onAdvice={() => toStudy(StudyPage.Advice)}
+        />
+      );
+    }
 
     if (route.screen === 'celebrate') {
       const tab = route.tab;
@@ -414,7 +457,7 @@ function Main() {
     }
 
     const tab = route.tab;
-    const section = route.section ?? ExploreSection.Courses;
+    const section = route.section ?? ExploreSection.Study;
     const due = dueWords(progress.deck, new Date()).length;
     // A grammar book page covers the Review page (and the bar) while the list keeps its place underneath.
     const openPoint = tab === Tab.Grammar && route.point ? grammarPoint(route.point) : undefined;
@@ -429,7 +472,7 @@ function Main() {
               onLocale={(locale) => apply({ type: 'localeChanged', locale })}
               onLine={(line) => apply({ type: 'lineChanged', line })}
               onStart={(lesson) => startLesson(lesson)}
-              onExplore={() => setRoute({ screen: 'home', tab: Tab.Explore, section: ExploreSection.Express })}
+              onExplore={() => setRoute({ screen: 'home', tab: Tab.Explore, section: ExploreSection.Study })}
               onMe={
                 session.account.status === AccountStatus.Off
                   ? undefined
@@ -506,7 +549,16 @@ function Main() {
             />
           )}
           {tab === Tab.Explore && (
-            <ExploreScreen key={section} section={section} locale={progress.locale} />
+            <ExploreScreen
+              key={`${section}-${route.studyPage ?? ''}`}
+              section={section}
+              page={route.studyPage}
+              locale={progress.locale}
+              facts={learnerFacts(progress)}
+              lastCheck={progress.scholarshipCheck}
+              onCheck={() => setRoute({ screen: 'scholarshipCheck', result: null, attempt: Date.now() })}
+              onReport={() => setRoute({ screen: 'scholarshipCheck', result: progress.scholarshipCheck, attempt: Date.now() })}
+            />
           )}
           {tab === Tab.Me && (
             <AccountScreen

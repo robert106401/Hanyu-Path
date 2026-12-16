@@ -35,6 +35,7 @@
 - [story-bible.md](story-bible.md)：人物、固定事实、各级剧情线。
 - [csca/README.md](csca/README.md)：CSCA 官方大纲和样题（仓库内部参考，禁止外传原文）；核对结论 [csca/syllabus-check.md](csca/syllabus-check.md)。
 - [hsk5-6-writing-guide.md](hsk5-6-writing-guide.md)：HSK 5–6 写课约定和验收。
+- [study-advice.md](study-advice.md)：留学咨询（奖学金自测、UPER 定制报告、留学资料库）的分工、不编造规则、给 UPER 后台的数据接口草案。
 
 各级单元分工（hsk1-plan.md … hsk4-plan.md、work-*-plan.md、study-plan*.md）是当时的工作计划，记录每个单元教哪些词和语法；通用规则以上面的规范为准。
 
