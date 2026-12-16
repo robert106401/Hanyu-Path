@@ -1,3 +1,4 @@
+import { Cover } from './Cover';
 import { useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 import { ChipRow } from '../../components/ChipRow';
@@ -95,6 +96,7 @@ export function PathwayList(props: { locale: Locale }) {
   const focuses: readonly FocusFilter[] = [ALL, PrepFocus.Humanities, PrepFocus.Stem];
   return (
     <View style={styles.list}>
+      <Cover kind="express" />
       <Text style={styles.body}>{COPY.intro[locale]}</Text>
       {PREP_PROGRAMS.length > 0 && (
         <>

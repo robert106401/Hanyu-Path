@@ -1,3 +1,4 @@
+import { Cover } from './Cover';
 import { useState } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 import { ChipRow } from '../../components/ChipRow';
@@ -148,6 +149,7 @@ function ClassCard(props: { item: UperClass; locale: Locale }) {
       onPress={() => void Linking.openURL(uperClassUrl(c, locale))}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
+      <Cover kind={c.size} />
       <View style={styles.cardTop}>
         <Text style={styles.level}>HSK {c.level}</Text>
         <Text style={styles.size}>{SIZE_LABEL[c.size][locale]}</Text>
