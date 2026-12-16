@@ -81,8 +81,8 @@ const COPY = {
   adviceCta: { en: 'How it works', id: 'Cara kerjanya' },
   keep: { en: 'Keep this report', id: 'Simpan laporan ini' },
   keepBody: {
-    en: 'It is saved on this phone. Sign in to keep it with your account on any device.',
-    id: 'Laporan ini tersimpan di ponsel ini. Masuk agar tersimpan di akunmu dan bisa dibuka di perangkat mana pun.',
+    en: 'It is saved on this device. Sign in to keep it with your account on any device.',
+    id: 'Laporan ini tersimpan di perangkat ini. Masuk agar tersimpan di akunmu dan bisa dibuka di perangkat mana pun.',
   },
   signIn: { en: 'Sign in to keep it', id: 'Masuk untuk menyimpan' },
   kept: {
