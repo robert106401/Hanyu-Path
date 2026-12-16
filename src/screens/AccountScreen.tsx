@@ -31,6 +31,9 @@ import { linesSummary, MY_LINES_TITLE, MyLines } from './lines/MyLines';
 import { COLORS, ThemeStyle, UI } from '../theme';
 import { InviteSheet, PeopleMark } from '../sharing/InviteSheet';
 import { st } from '../sharing/strings';
+import { usageData, useUsageDataEnabled } from '../analytics/usageData';
+import { PRIVACY_COPY, privacyRowDetail, PrivacyPage } from './account/PrivacyPage';
+import { EventName } from '../analytics/events';
 
 /** MeSheet is the sheet open over the Me tab: the sign-up / sign-in form, a signed-in learner's account settings, or inviting friends. */
 const MeSheet = { Auth: 'auth', Settings: 'settings', Invite: 'invite', StartOver: 'startOver' } as const;
@@ -44,6 +47,7 @@ const MePage = {
   Lines: 'lines',
   Appearance: 'appearance',
   Release: 'release',
+  Privacy: 'privacy',
   Testing: 'testing',
 } as const;
 type MePage = (typeof MePage)[keyof typeof MePage];
@@ -75,7 +79,12 @@ export function AccountScreen(props: {
 }) {
   const { account } = useAccount();
   const [mapOpen, setMapOpen] = useState(false);
-  const [page, setPage] = useState<MePage>(MePage.Overview);
+  const [page, setPageState] = useState<MePage>(MePage.Overview);
+  // Me's pages are counted as views, like tabs (docs/analytics.md).
+  const setPage = (next: MePage) => {
+    if (next !== MePage.Overview) usageData.track({ name: EventName.View, item: `me.${next}` });
+    setPageState(next);
+  };
   const passed = passedLessons(props.progress);
   const { locale, line, goals } = props.progress;
   const user = account.status === AccountStatus.SignedIn ? account.user : null;
@@ -83,6 +92,7 @@ export function AccountScreen(props: {
   const appearance = useAppearanceSummary(locale);
   const friends = props.progress.feats.friends;
   const testTools = useTestToolsUnlocked();
+  const usageOn = useUsageDataEnabled();
   const taps = useRef({ count: 0, at: 0 });
   const tapSignature = () => {
     const now = Date.now();
@@ -149,6 +159,12 @@ export function AccountScreen(props: {
                 detail={releaseRowDetail(locale)}
                 onPress={() => setPage(MePage.Release)}
               />
+              <MenuRow
+                icon={<ShieldMark />}
+                title={PRIVACY_COPY.title[locale]}
+                detail={privacyRowDetail(usageOn, locale)}
+                onPress={() => setPage(MePage.Privacy)}
+              />
             </MenuGroup>
             {testTools && (
               <MenuGroup>
@@ -186,6 +202,7 @@ export function AccountScreen(props: {
         )}
         {page === MePage.Appearance && <ThemePicker locale={locale} />}
         {page === MePage.Release && <ReleaseNotes locale={locale} />}
+        {page === MePage.Privacy && <PrivacyPage locale={locale} />}
         {page === MePage.Testing && (
           <TestTools
             progress={props.progress}
@@ -478,6 +495,16 @@ function InfoMark() {
     <Svg width={20} height={20} viewBox="0 0 24 24">
       <Circle cx={12} cy={12} r={9} stroke={UI.primaryEdge} strokeWidth={1.7} fill="none" />
       <Path d="M12 11v6M12 7.5v.01" stroke={UI.primaryEdge} strokeWidth={2} strokeLinecap="round" fill="none" />
+    </Svg>
+  );
+}
+
+/** ShieldMark is the Privacy row's icon: a shield with a tick. */
+function ShieldMark() {
+  return (
+    <Svg width={20} height={20} viewBox="0 0 24 24">
+      <Path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" stroke={UI.primaryEdge} strokeWidth={1.7} strokeLinejoin="round" fill="none" />
+      <Path d="M8.8 12.2l2.2 2.2 4.2-4.4" stroke={UI.primaryEdge} strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" fill="none" />
     </Svg>
   );
 }

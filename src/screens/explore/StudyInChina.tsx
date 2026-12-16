@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Linking, Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Pressable, StyleSheet, Switch, View } from 'react-native';
 import { ActionCard, PRIMARY_TONE } from '../../components/ActionCard';
 import { ChipRow } from '../../components/ChipRow';
 import { NavButton, NavKind } from '../../components/NavButton';
@@ -12,6 +12,8 @@ import { SAMPLE_STUDY_LIBRARY } from '../../partners/studyAdviceSample';
 import { STUDY_LIBRARY } from '../../partners/studyAdvice';
 import { UI } from '../../theme';
 import type { LearnerFacts } from './ScholarshipCheck';
+import { openOutbound } from '../../analytics/usageData';
+import { Outbound } from '../../analytics/events';
 
 const COPY = {
   checkTag: { en: 'Free · 5 questions · instant report', id: 'Gratis · 5 pertanyaan · laporan langsung' },
@@ -270,7 +272,7 @@ export function AdvicePage(props: { locale: Locale; facts: LearnerFacts; onBack:
         <Switch value={share} onValueChange={setShare} accessibilityLabel={COPY.share[locale]} />
       </View>
       <View style={styles.cta}>
-        <Button label={COPY.book[locale]} onPress={() => void Linking.openURL(uperWhatsApp(message))} />
+        <Button label={COPY.book[locale]} onPress={() => openOutbound(Outbound.UperWhatsApp, uperWhatsApp(message))} />
       </View>
       <Text style={styles.footer}>{COPY.priceNote[locale]}</Text>
     </View>
@@ -406,7 +408,7 @@ function CardFoot(props: { locale: Locale; url: string; label: string; checked?:
   return (
     <View style={styles.foot}>
       <Text style={styles.meta}>{props.checked ? fill(COPY.checked[props.locale], { d: dayLabel(props.checked, props.locale) }) : ''}</Text>
-      <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(props.url)} hitSlop={8}>
+      <Pressable accessibilityRole="link" onPress={() => openOutbound(Outbound.StudyLibrary, props.url)} hitSlop={8}>
         <Text style={styles.link}>{props.label} →</Text>
       </Pressable>
     </View>

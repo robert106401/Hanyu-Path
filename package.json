@@ -53,6 +53,7 @@
     "check:release": "tsx scripts/check-release.ts",
     "check:neutral": "tsx scripts/check-neutral-tone.ts",
     "check:speaking": "tsx scripts/check-speaking.ts",
+    "check:usage": "tsx scripts/check-usage-data.ts",
     "art:sync": "tsx scripts/art.ts sync",
     "art:missing": "tsx scripts/art.ts missing"
   },
