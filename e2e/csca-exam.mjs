@@ -4,6 +4,7 @@ import { mkdirSync } from 'node:fs';
 // Opens Exams › CSCA, then each CSCA paper: intro, every question (Chinese, then a few in
 // English), hands in with some answers, opens the report and one reviewed question.
 // Fails on page errors or when a question or option sticks out past the screen.
+// Optional: THEME=malam for the night theme, VIEW=375x667 for a small phone.
 const out = process.argv[2] ?? '/tmp/e2e/csca/';
 const locale = process.argv[3] ?? 'en';
 mkdirSync(out, { recursive: true });
@@ -14,7 +15,8 @@ const L = {
 }[locale];
 const today = new Date().toISOString().slice(0, 10);
 const b = await chromium.launch();
-const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: Number(process.env.DPR ?? 2) });
+const [vw, vh] = (process.env.VIEW ?? '390x844').split('x').map(Number);
+const p = await b.newPage({ viewport: { width: vw, height: vh }, deviceScaleFactor: Number(process.env.DPR ?? 2) });
 const errs = [];
 p.on('pageerror', (e) => errs.push('pageerror ' + e.message));
 await p.goto('http://localhost:8088/');
@@ -22,6 +24,7 @@ await p.evaluate(([v]) => localStorage.setItem('hanyu.progress.v1', JSON.stringi
   locale, line: 'hsk', goals: ['hsk'], xp: 120, placed: true, completed: ['hsk1-u1-l1'], skipped: [],
   streak: { days: 1, lastDay: today }, mistakes: {}, deck: {}, exams: {},
 }]);
+if (process.env.THEME) await p.evaluate((t) => localStorage.setItem('hanyu.theme', t), process.env.THEME);
 await p.reload(); await sleep(1500);
 const shot = async (name) => { await p.screenshot({ path: `${out}${name}.png` }); };
 const click = (txt, { prefix = false } = {}) => p.evaluate(([txt, prefix]) => {
