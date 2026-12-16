@@ -100,6 +100,8 @@
   - 换题提示只给“选项完全一样、只换了题号”的情况（见 §2 动效）。
   - 交卷后的答案回顾里不显示任何示例；题目列表上方有吸顶的筛选“All 40 / Wrong 32”（共用 `FilterChip`），没作答的算错题；只看错题时，没有错题的部分和大标题整段隐藏，全对时显示“No wrong answers”。
 
+- 会员与收费（Hui 12-16 定）：入口在 Me 页菜单第一行 Membership，进二级全屏页（`src/screens/account/MembershipPage.tsx`）。User Trial 期间全部功能免费开放，页面顶部是种子用户招募卡（游客主按钮“Sign in to join”，已登录显示“已是种子用户”），下面是三档计划卡 Free / Plus / Pro，每张都标“Open now”，价格写明是计划价、用灰色。以后上线付费时：升级提示只在用户碰到付费功能时出现，绝不打断一节课，用底部半屏面板，不用全屏弹窗；等级和价格以方案文档为准（https://claude.ai/artifact/LLwwopetruJNG171xDXboE）。
+
 ## 3.1 导航结构（Hui 已定，现状）
 
 - 底栏 5 个，顺序 Learn · Talk · Explore · Review · Exams，**Explore 居中**（未来的重要营收模块，要显眼）。Review 一格包含 Words / Grammar / Videos / Mistakes。
