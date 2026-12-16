@@ -110,6 +110,8 @@
 
 - 会员与收费（Hui 12-16 定）：入口在 Me 页菜单第一行 Membership，进二级全屏页（`src/screens/account/MembershipPage.tsx`）。User Trial 期间全部功能不限量开放（Hui 12-16：文案说“全部功能已解锁、不限量”，不说“免费”，免得和 Free 套餐混淆；欢迎反馈，WhatsApp 测试群链接有了才显示按钮），页面顶部是种子用户招募卡（游客主按钮“Sign in to join”，已登录显示“已是种子用户”），下面是三档计划的对比表（Hui 12-16 在两版中选定：手机上用一张表，每行一个权益、三档各一窄列，打勾或写数量；点列名切换顶部显示的档位和价格），价格写明是计划价。权益规则只写在 `src/membership/plans.ts`，页面和功能判断都从那里读。三档用“分量”区分而不用色相：Free 中性灰、Plus 主色、Pro 实心墨色；不用红/青绿/蓝/紫/琥珀这些线路色，免得被当成某条线。还没做出来的功能所在的档标“Coming soon”，不标“Open now”。以后上线付费时：升级提示只在用户碰到付费功能时出现，绝不打断一节课，用底部半屏面板，不用全屏弹窗；等级和价格以方案文档为准（https://claude.ai/artifact/LLwwopetruJNG171xDXboE）。
 
+- 留学咨询（Hui 12-16 定，详见 [study-advice.md](study-advice.md)）：Explore 第一个分区 Study in China，一页三层，按“先免费自测 → 再找顾问 → 随时查资料”的顺序排：奖学金自测卡（主入口）→ UPER 定制报告卡 → “Find and compare”三行（奖学金、院校与专业、招生资讯）。自测走一题一屏的全屏流程（共用 `StepFrame`，每步可返回），报告页 ✕ 关闭；报告里“还差什么”的每一条都要连到 App 里能马上做的事（继续 HSK、CSCA 模拟考、看奖学金）。合作方交付的服务（咨询报告）只做说明+预约导流，价格由合作方告知，App 不写价格。学习数据发给合作方前要学习者自己打开开关（默认关）。合作方提供的数据每条显示“Checked 日期”和官方链接；没数据时显示“即将上线”，示例数据只在 `?preview=study` 预览里出现且每条标 Sample。
+
 ## 3.1 导航结构（Hui 已定，现状）
 
 - 底栏 5 个，顺序 Learn · Talk · Explore · Review · Exams，**Explore 居中**（未来的重要营收模块，要显眼）。Review 一格包含 Words / Grammar / Videos / Mistakes。

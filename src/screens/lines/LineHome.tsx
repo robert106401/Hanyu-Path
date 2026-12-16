@@ -39,7 +39,10 @@ const LINE_COPY = {
   forkWork: { en: 'Work line is open', id: 'Jalur kerja sudah terbuka' },
   forkStudy: { en: 'Study in China line is open', id: 'Jalur kuliah di Tiongkok sudah terbuka' },
   campus: { en: 'Haichuan University · Hangzhou', id: 'Universitas Haichuan · Hangzhou' },
-  exploreTitle: { en: 'Express Line: 3–6 months of Chinese in China before your degree', id: 'Jalur Ekspres: 3–6 bulan belajar Mandarin di Tiongkok sebelum kuliah' },
+  exploreTitle: {
+    en: 'Free scholarship check, universities, scholarships and advisors',
+    id: 'Cek beasiswa gratis, universitas, beasiswa, dan konsultan',
+  },
   exploreLink: { en: 'Open in', id: 'Buka di' },
   story: { en: "Rizky and Ayu's year", id: 'Setahun Rizky dan Ayu' },
   cscaTitle: { en: 'CSCA · China Scholastic Competency Assessment', id: 'CSCA · Tes Kompetensi Akademik Tiongkok' },
@@ -768,8 +771,8 @@ export function ExamHall(props: LineHomeProps) {
 }
 
 /**
- * ExploreLink is the campus home's one line pointing to Explore's Express Line, where pathway
- * programmes and study advice live, so Learn stays about lessons.
+ * ExploreLink is the campus home's one line pointing to Explore's Study in China, where the
+ * scholarship check, UPER's advice and the study library live, so Learn stays about lessons.
  */
 function ExploreLink(props: { line: Line; locale: Locale; onPress: () => void }) {
   return (
