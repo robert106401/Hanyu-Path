@@ -45,3 +45,4 @@
 - 改到界面的 PR 必须先过设计审核（检查 `design-review` 变绿，见 [design-review.md](design-review.md)）。
 - 只改文档的 PR：检查通过可以直接合并（改到内容规范的同样要过内容审核），合并后简短汇报。
 - 合并要批量做，一批只推一次 main，避免 Cloudflare 构建排队。
+- **版本号和更新说明（12-16 定）**：Me › Software version 页显示当前版本和每次发布的更新说明（`src/release/notes.ts`，最新在最上，英文+印尼文）。每批用户能看到的改动上线时，合并人在这一批里加一条发布记录，并把 `app.json` 和 `package.json` 的 version 升到同一个号：有新功能或新内容升第二位（1.1.0 → 1.2.0），只修问题升第三位（1.2.0 → 1.2.1）。说明用学习者看得懂的话写，一条一句，不写 PR 号和技术细节。`npm run check:release` 检查版本号一致、顺序和两种语言。
