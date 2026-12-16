@@ -166,7 +166,7 @@ export const HSK1_UNIT14: Unit = {
           kind: K.NewWord,
           word: '生病',
           example: say(
-            ['李明', '生病', '，', '今天', '不', '来', '学校', '。'],
+            ['李明', '生病', '了', '，', '今天', '不', '来', '学校', '。'],
             "Li Ming is ill, so he isn't coming to school today.",
             'Li Ming sakit, jadi hari ini tidak datang ke sekolah.',
           ),
@@ -184,7 +184,7 @@ export const HSK1_UNIT14: Unit = {
             say(['他', '是', '中国', '人', '。'], 'He is Chinese.', 'Dia orang Tiongkok.'),
             say(['他', '喜欢', '喝', '茶', '。'], 'He likes drinking tea.', 'Dia suka minum teh.'),
             say(
-              ['他', '生病', '，', '今天', '不', '来', '。'],
+              ['他', '生病', '了', '，', '今天', '不', '来', '。'],
               "He's ill, so he isn't coming today.",
               'Dia sakit, jadi hari ini tidak datang.',
             ),
@@ -209,7 +209,7 @@ export const HSK1_UNIT14: Unit = {
           prompt: say(['喂', '，', '你', '有', '什么', '事', '？'], "Hello, what's up?", 'Halo, ada apa?'),
           options: [
             say(
-              ['我', '生病', '，', '明天', '不', '来', '学校', '。'],
+              ['我', '生病', '了', '，', '明天', '不', '来', '学校', '。'],
               "I'm ill, so I won't come to school tomorrow.",
               'Saya sakit, jadi besok tidak datang ke sekolah.',
             ),
@@ -445,7 +445,7 @@ export const HSK1_UNIT14: Unit = {
         {
           kind: K.Speak,
           sentence: say(
-            ['喂', '，', '我', '生病', '，', '明天', '不', '来', '学校', '。'],
+            ['喂', '，', '我', '生病', '了', '，', '明天', '不', '来', '学校', '。'],
             "Hello, I'm ill, so I won't come to school tomorrow.",
             'Halo, saya sakit, jadi besok tidak datang ke sekolah.',
           ),
