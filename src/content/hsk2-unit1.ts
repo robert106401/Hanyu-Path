@@ -46,7 +46,7 @@ export const HSK2_UNIT1: Unit = {
           card: {
             title: {
               en: '〔二级 145〕 Number + measure word as an order',
-              id: '〔二级 145〕 Angka + kata bilangan sebagai urutan',
+              id: '〔二级 145〕 Angka + kata satuan sebagai urutan',
             },
             pattern: '二班 · 三号',
             rule: {
