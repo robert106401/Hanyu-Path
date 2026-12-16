@@ -50,6 +50,13 @@ export const NEUTRAL_TONES: readonly NeutralTone[] = [
   { words: ['这', '个'], light: 1, pinyin: 'ge', why: GE_LIGHT, evidence: { kind: ToneSource.Syllabus, level: 1, entry: '这个 zhège' } },
   { words: ['那', '个'], light: 1, pinyin: 'ge', why: GE_LIGHT, evidence: { kind: ToneSource.Syllabus, level: 1, entry: '那个 nàge' } },
   { words: ['哪', '个'], light: 1, pinyin: 'ge', why: GE_LIGHT, evidence: { kind: ToneSource.Syllabus, level: 1, entry: '哪个 nǎge' } },
+  {
+    words: ['说', '不', '定'],
+    light: 1,
+    pinyin: 'bu',
+    why: { en: '不 is light in the middle of 说不定 (maybe).', id: '不 dibaca ringan di tengah 说不定 (mungkin).' },
+    evidence: { kind: ToneSource.Syllabus, level: 5, entry: '说不定 shuōbudìng' },
+  },
 ];
 
 /** neutralTonesOf gives, for each token of a sentence, the neutral reading it has there, if any. */
