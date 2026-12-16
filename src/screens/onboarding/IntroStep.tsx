@@ -505,8 +505,22 @@ function SkillsArt({ locale, ui }: ArtProps) {
 
 function TalkPicture({ locale, ui }: ArtProps) {
   const [failed, setFailed] = useState(false);
+  const [height, setHeight] = useState(0);
   if (failed) return <TalkArt locale={locale} ui={ui} />;
-  return <Image source={introImages.talk} style={styles.talkPicture} onError={() => setFailed(true)} />;
+  return (
+    <View
+      style={styles.talkPicture}
+      onLayout={({ nativeEvent: { layout } }) => setHeight(Math.min(250, layout.height, layout.width * 500 / 640))}
+    >
+      {height > 0 && (
+        <Image
+          source={introImages.talk}
+          style={{ height, width: height * 640 / 500, borderRadius: 16 }}
+          onError={() => setFailed(true)}
+        />
+      )}
+    </View>
+  );
 }
 
 /** TALK_ART_COPY is the wording of the AI talk page's illustration. */
@@ -653,7 +667,7 @@ const styles = StyleSheet.create({
   slogan: { fontFamily: FONT.hanzi, fontSize: 34, lineHeight: 44, fontWeight: '700', color: UI.ink, paddingHorizontal: 4 },
   sloganGloss: { fontSize: 20, lineHeight: 26, fontWeight: '700', color: UI.ink, marginTop: 2, paddingHorizontal: 4 },
   value: { fontSize: 15.5, lineHeight: 23, color: UI.muted, marginTop: 10, paddingHorizontal: 4, minHeight: 88 },
-  talkPicture: { height: '100%', maxHeight: 250, aspectRatio: 640 / 500, alignSelf: 'center', borderRadius: 16 },
+  talkPicture: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   slide: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 },
   // The illustration takes whatever height is left and scales to fit it.
   art: { flex: 1, minHeight: 150, maxHeight: 360, marginBottom: 20, justifyContent: 'center' },
