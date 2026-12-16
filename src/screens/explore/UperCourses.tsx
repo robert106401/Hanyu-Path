@@ -1,3 +1,4 @@
+import { Cover } from './Cover';
 import { useState } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 import { ChipRow } from '../../components/ChipRow';
@@ -148,16 +149,21 @@ function ClassCard(props: { item: UperClass; locale: Locale }) {
       onPress={() => void Linking.openURL(uperClassUrl(c, locale))}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
-      <View style={styles.cardTop}>
-        <Text style={styles.level}>HSK {c.level}</Text>
-        <Text style={styles.size}>{SIZE_LABEL[c.size][locale]}</Text>
+      <View style={styles.summary}>
+        <Cover kind={c.size} />
+        <View style={styles.details}>
+          <View style={styles.cardTop}>
+            <Text style={styles.level}>HSK {c.level}</Text>
+            <Text style={styles.size}>{SIZE_LABEL[c.size][locale]}</Text>
+          </View>
+          <Text style={styles.when}>{c.starts ? fill(COPY.starts[locale], { d: dayLabel(c.starts, locale) }) : COPY.flexible[locale]}</Text>
+          {when && <Text style={styles.meta}>{when} WIB</Text>}
+          <Text style={styles.meta}>
+            {fill(COPY.lessons[locale], { n: c.lessons })}
+            {c.teacherFromChina ? ` · ${COPY.teacher[locale]}` : ''}
+          </Text>
+        </View>
       </View>
-      <Text style={styles.when}>{c.starts ? fill(COPY.starts[locale], { d: dayLabel(c.starts, locale) }) : COPY.flexible[locale]}</Text>
-      {when && <Text style={styles.meta}>{when} WIB</Text>}
-      <Text style={styles.meta}>
-        {fill(COPY.lessons[locale], { n: c.lessons })}
-        {c.teacherFromChina ? ` · ${COPY.teacher[locale]}` : ''}
-      </Text>
       <View style={styles.cardFoot}>
         <View>
           <Text style={styles.price}>{rupiah(c.price)}</Text>
@@ -191,10 +197,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: UI.line,
     backgroundColor: UI.surface,
-    padding: 12,
-    gap: 3,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
   },
   pressed: { opacity: 0.85 },
+  summary: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  details: { flex: 1 },
   cardTop: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
   level: { fontSize: 17, fontWeight: '800', color: UI.ink },
   size: { fontSize: 13, fontWeight: '700', color: UI.muted },
@@ -204,7 +212,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 6,
+    marginTop: 2,
   },
   price: { fontSize: 15, fontWeight: '800', color: UI.ink },
   view: { fontSize: 14, fontWeight: '800', color: UI.primaryEdge },
