@@ -51,6 +51,8 @@ All project rules start at `docs/RULES.md` (in Chinese). They come in two parts:
 - **Design rules** — `docs/design-system.md`: how screens look and behave. When to use a bottom sheet (`src/components/Sheet.tsx`) or a full-screen page (`src/components/NavButton.tsx`), the motion rules (`src/components/motion.ts`: no springs or bounces), and the visual rules Hui has set.
 - **Content rules** — `docs/content-rules/`: what is taught and how it is written. The 2025 HSK syllabus with no out-of-level words, grammar, lesson and exercise structure, scene words on the life/work/study lines, plus the linked guides for tests, mock exams, word pictures and the story bible.
 
+Every PR that changes screens, components, theme, UI copy or icons goes through the design review gate (`docs/design-review.md`): run `npm run check:design` before pushing (it checks only the lines your branch adds; errors must be fixed). The PR shows a failing `design-review` check until the design review thread has reviewed it and added the label `design-review-passed`; never add that label yourself.
+
 Before changing the grammar book, grammar cards or their examples, read `docs/content-rules/grammar.md` and run `npm run check:grammar` (must report 0 issues).
 
 **Content review gate:** any PR that changes learning content (`src/content/`, `src/exam/`, `src/grammar/`, `src/partners/`, `data/`, `assets/art/`, content docs) is blocked by the `content-review` check until the content review thread has reviewed its latest commit and added the label `content-review-passed`. Every new push removes the label. Never merge while that check is red, and never add the label yourself. See `docs/content-rules/review.md`.

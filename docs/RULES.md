@@ -18,7 +18,8 @@
 ## 全部规则文件
 
 设计规范
-- [design-system.md](design-system.md)：半屏面板与全屏页、动效、已定的视觉与交互规则（含拼音、选项翻译、琥珀色、不用单字头像）。
+- [design-system.md](design-system.md)：总原则、半屏面板与全屏页、动效、已定的视觉与交互规则（含拼音、选项翻译、琥珀色、不用单字头像）、规范路线图。
+- [design-review.md](design-review.md)：设计审核关口：改界面的 PR 怎么自动审、依据、结论分类、存量问题。机器检查 `npm run check:design`。
 
 内容规范
 - [content-rules/README.md](content-rules/README.md)：内容总则和目录。
@@ -40,5 +41,6 @@
 - **内容审核关口（12-15 定，优先于下面各条）：任何新内容或内容改动，合并前必须经专职审核线程审核通过。** 审核自动触发：改到内容文件的 PR 会被 GitHub 检查 `content-review` 拦住，审核线程每小时自动审，通过后加标签 `content-review-passed` 放行。检查没变绿不能合并。详见 [content-rules/review.md](content-rules/review.md)。
 - HSK 3–6 新课：检查（含内容审核）全部通过就攒一批合并上线，上线后汇报，不必每批等 Hui 预览。
 - 专线内容、界面和设计改动：先给 Hui 看（截图或预览），他同意再上线。
+- 改到界面的 PR 必须先过设计审核（检查 `design-review` 变绿，见 [design-review.md](design-review.md)）。
 - 只改文档的 PR：检查通过可以直接合并（改到内容规范的同样要过内容审核），合并后简短汇报。
 - 合并要批量做，一批只推一次 main，避免 Cloudflare 构建排队。
