@@ -22,9 +22,9 @@ const PASSAGE: Passage = {
     },
     {
       sentence: say(
-        ['她', '坐', '飞机', '坐', '了', '七', '个', '小时', '，', '晚上', '十', '点', '到', '了', '北京', '。'],
-        'She was on the plane for seven hours and reached Beijing at ten at night.',
-        'Dia naik pesawat tujuh jam dan tiba di Beijing jam sepuluh malam.',
+        ['她', '坐', '飞机', '坐', '了', '七', '个', '小时', '，', '晚上', '十', '一', '点', '到', '了', '北京', '。'],
+        'She was on the plane for seven hours and reached Beijing at eleven at night.',
+        'Dia naik pesawat tujuh jam dan tiba di Beijing jam sebelas malam.',
       ),
     },
     {

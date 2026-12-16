@@ -10,7 +10,7 @@ import { CSCA } from '../content/lines';
 import { Locale, type HskLevel } from '../content/types';
 import { CSCA_PAPERS, CSCA_SUBJECTS, cscaPapersOf } from '../exam/csca/papers';
 import { ct } from '../exam/csca/strings';
-import { CscaSubject, type CscaPaper } from '../exam/csca/types';
+import { CscaSource, CscaSubject, type CscaPaper } from '../exam/csca/types';
 import { hasExams, papersOf } from '../exam/papers';
 import { EXAM_SPECS } from '../exam/spec';
 import { MIN_SHOWN, useExamStats } from '../exam/stats';
@@ -179,7 +179,7 @@ function CscaPaperCard(props: { paper: CscaPaper; locale: Locale; attempts: read
           </Text>
         </View>
         <Press3D
-          label={`${et(locale, 'startPaper')} ${CSCA_SUBJECTS[paper.subject].name[locale]}`}
+          label={`${et(locale, 'startPaper')} ${CSCA_SUBJECTS[paper.subject].name[locale]} · ${ct(locale, paper.source === CscaSource.OfficialSample ? 'officialSample' : 'original')}`}
           onPress={() => props.onStart(paper)}
           bg={refined ? UI.primary : CSCA.color}
           edge={refined ? UI.primaryEdge : CSCA.edge}

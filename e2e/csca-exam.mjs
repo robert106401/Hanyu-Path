@@ -32,42 +32,52 @@ const click = (txt, { prefix = false } = {}) => p.evaluate(([txt, prefix]) => {
     .filter((e) => (prefix ? e.innerText.trim().startsWith(txt) : e.innerText.trim() === txt || e.getAttribute('aria-label') === txt) && e.getAttribute('aria-disabled') !== 'true');
   els[0]?.click(); return !!els[0];
 }, [txt, prefix]);
-const open = (name) => p.evaluate((s) => [...document.querySelectorAll('[role=button]')].find((e) => (e.getAttribute('aria-label') ?? '').endsWith(s))?.click(), name);
+// open taps the Start button of a subject's nth paper (0 = official sample, 1 = our first set).
+const open = (name, nth = 0) => p.evaluate(([s, n]) => [...document.querySelectorAll('[role=button]')].filter((e) => (e.getAttribute('aria-label') ?? '').includes(` ${s} · `))[n]?.click(), [name, nth]);
 const wide = () => p.evaluate(() => [...document.querySelectorAll('[role=radio]')].some((e) => e.getBoundingClientRect().right > window.innerWidth + 1));
 
 await click(L.exams); await sleep(700);
 await click('CSCA'); await sleep(500);
 await shot('00-shelf');
 await p.evaluate(() => window.scrollTo(0, 10000));
-for (const subject of L.subjects) {
-  await open(subject);
+for (const [subject, nth] of L.subjects.flatMap((s) => [[s, 0], [s, 1]])) {
+  const tag = `${subject}${nth ? '-set1' : ''}`;
+  await open(subject, nth);
   await sleep(600);
-  await shot(`${subject}-00-intro`);
+  await shot(`${tag}-00-intro`);
   await click(L.start); await sleep(500);
   for (let i = 1; i <= 20; i++) {
-    if (await wide()) errs.push(`${subject} Q${i}: an option is wider than the screen`);
-    await shot(`${subject}-zh-${String(i).padStart(2, '0')}`);
+    if (await wide()) errs.push(`${tag} Q${i}: an option is wider than the screen`);
+    await shot(`${tag}-zh-${String(i).padStart(2, '0')}`);
     if (i % 3) await p.evaluate((n) => { const o = [...document.querySelectorAll('[role=radio]')]; o[n % o.length]?.click(); }, i);
     await sleep(150);
     if (i < 20) { await click(L.next); await sleep(250); }
   }
   await click(L.handIn); await sleep(600);
-  await shot(`${subject}-report`);
+  await shot(`${tag}-report`);
   await click('3'); await sleep(400);
-  await shot(`${subject}-review-3`);
+  await shot(`${tag}-review-3`);
+  // Scroll to the explanation under the options.
+  await p.evaluate(() => document.querySelectorAll('div').forEach((d) => { if (d.scrollHeight > d.clientHeight + 4) d.scrollTop = d.scrollHeight; })); await sleep(200);
+  await shot(`${tag}-review-3-explained`);
   await p.evaluate(() => document.querySelector('[role=button]')?.click()); await sleep(300);
   await click(L.done); await sleep(600);
 }
-// The English paper of physics, for its figures and long options.
-await open(L.subjects[1]);
-await sleep(500);
-await click('English'); await sleep(200);
-await shot(`${L.subjects[1]}-en-intro`);
-await click(L.start); await sleep(500);
-for (let i = 1; i <= 20; i++) {
-  if (await wide()) errs.push(`Physics EN Q${i}: an option is wider than the screen`);
-  await shot(`${L.subjects[1]}-en-${String(i).padStart(2, '0')}`);
-  if (i < 20) { await click(L.next); await sleep(200); }
+// The English papers: the physics sample for its figures, and our sets for their long options.
+for (const [subject, nth] of [[L.subjects[1], 0], ...L.subjects.map((s) => [s, 1])]) {
+  const tag = `${subject}${nth ? '-set1' : ''}`;
+  await open(subject, nth);
+  await sleep(500);
+  await click('English'); await sleep(200);
+  await shot(`${tag}-en-intro`);
+  await click(L.start); await sleep(500);
+  for (let i = 1; i <= 20; i++) {
+    if (await wide()) errs.push(`${tag} EN Q${i}: an option is wider than the screen`);
+    await shot(`${tag}-en-${String(i).padStart(2, '0')}`);
+    if (i < 20) { await click(L.next); await sleep(200); }
+  }
+  await click(L.handIn); await sleep(600);
+  await click(L.done); await sleep(600);
 }
 await b.close();
 if (errs.length) { console.error(errs.join('\n')); process.exit(1); }

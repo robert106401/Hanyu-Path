@@ -1,4 +1,13 @@
-import type { Bi, CscaOption, CscaQuestion, Figure } from './types';
+import type { Bi, CscaOption, CscaPaper, CscaQuestion, Figure } from './types';
+
+/**
+ * explained gives a paper with one worked solution per question, in order. Explanations live
+ * in their own files so an official sample's file stays the paper word for word.
+ */
+export function explained(paper: CscaPaper, explanations: readonly (readonly [string, string])[]): CscaPaper {
+  if (explanations.length !== paper.questions.length) throw new Error(`${paper.id}: ${explanations.length} explanations for ${paper.questions.length} questions`);
+  return { ...paper, questions: paper.questions.map((q, i) => ({ ...q, explanation: bi(explanations[i]) })) };
+}
 
 /** Letter is how answer keys print the right option. */
 export type Letter = 'A' | 'B' | 'C' | 'D';
