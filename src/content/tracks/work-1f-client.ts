@@ -33,7 +33,7 @@ const LATE_FLIGHT = say(
   'The flight was late. I kept you waiting a long time.',
   'Pesawatnya terlambat. Kalian jadi menunggu lama.',
 );
-const NOT_AT_ALL = say(['没关系', '。', '林总', '，', '路', '上', '累', '不', '累', '？'], "That's fine. Mr Lin, was the journey tiring?", 'Tidak apa-apa. Pak Lin, perjalanannya melelahkan?');
+const NOT_AT_ALL = say(['没关系', '。', '林总', '，', '路上', '累', '不', '累', '？'], "That's fine. Mr Lin, was the journey tiring?", 'Tidak apa-apa. Pak Lin, perjalanannya melelahkan?');
 const HOT = say(['雅加达', '今天', '真', '热', '啊', '！'], "Jakarta's really hot today!", 'Jakarta panas sekali hari ini!');
 const SHOW_HIM = say(['黛薇', '，', '你', '带', '林总', '去', '展厅', '看', '看', '。'], 'Dewi, take Mr Lin to see the showroom.', 'Dewi, ajak Pak Lin melihat ruang pamer.');
 const THIS_WAY = say(['好', '的', '。', '林总', '，', '这边', '请', '。'], 'Of course. Mr Lin, this way please.', 'Baik. Pak Lin, silakan lewat sini.');

@@ -456,7 +456,7 @@ const FACTORY: Passage = {
     {
       speaker: Character.Rina,
       sentence: say(
-        ['当然', '高兴', '了', '，', '我', '觉得', '对', '付', '污染', '，', '一定', '要', '坚决', '。'],
+        ['当然', '高兴', '了', '，', '我', '觉得', '应对', '污染', '，', '一定', '要', '坚决', '。'],
         "Of course I'm happy. I think we have to be firm in dealing with pollution.",
         'Tentu senang. Menurutku menghadapi pencemaran harus tegas.',
       ),
@@ -1489,7 +1489,7 @@ export const HSK6_UNIT21: Unit = {
         {
           kind: K.Speak,
           sentence: say(
-            ['我', '觉得', '对', '付', '污染', '，', '一定', '要', '坚决', '。'],
+            ['我', '觉得', '应对', '污染', '，', '一定', '要', '坚决', '。'],
             'I think we have to be firm in dealing with pollution.',
             'Menurutku menghadapi pencemaran harus tegas.',
           ),

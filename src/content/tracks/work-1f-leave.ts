@@ -95,7 +95,7 @@ export const WORK_1F_LEAVE: Unit = {
           history: [],
           prompt: say(['黛薇', '，', '九', '点', '了', '，', '你', '怎么', '还', '没有', '来', '？'], "Dewi, it's nine. Why aren't you here yet?", 'Dewi, sudah jam sembilan. Kenapa kamu belum datang?'),
           options: [
-            { reply: say(['对不起', '，', '路', '上', '车', '太', '多', '了', '，', '我', '晚', '二', '十', '分钟', '到', '。'], "Sorry, the traffic is bad. I'll be twenty minutes late.", 'Maaf, jalanan macet. Saya terlambat dua puluh menit.') },
+            { reply: say(['对不起', '，', '路上', '车', '太', '多', '了', '，', '我', '晚', '二', '十', '分钟', '到', '。'], "Sorry, the traffic is bad. I'll be twenty minutes late.", 'Maaf, jalanan macet. Saya terlambat dua puluh menit.') },
             {
               reply: say(['我', '在', '家', '。'], "I'm at home.", 'Saya di rumah.'),
               reaction: say(['你', '在', '家', '？', '今天', '不', '上班', '吗', '？'], "At home? Aren't you working today?", 'Di rumah? Hari ini tidak masuk kerja?'),

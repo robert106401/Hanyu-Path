@@ -1541,7 +1541,7 @@ export const HSK6_UNIT33: Unit = {
           kind: K.Compose,
           word: '怀念',
           model: say(
-            ['我', '常常', '怀念', '小时候', '在', '乡', '下', '的', '日子', '。'],
+            ['我', '常常', '怀念', '小时候', '在', '农村', '的', '日子', '。'],
             'I often miss my childhood days in the countryside.',
             'Aku sering merindukan masa kecilku di desa.',
           ),

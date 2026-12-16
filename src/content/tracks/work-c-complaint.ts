@@ -299,7 +299,7 @@ export const WORK_C_COMPLAINT: Unit = {
           speaker: Character.Tourist,
           prompt: say(['没关系', '，', '谢谢', '你', '昨天', '晚上', '的', '帮助', '。'], "That's all right. Thanks for your help last night.", 'Tidak apa-apa. Terima kasih atas bantuanmu semalam.'),
           options: [
-            say(['不客气', '，', '欢迎', '您', '再', '来', '巴厘岛', '！', '路', '上', '小心', '。'], "You're welcome. Do come back to Bali! Safe travels.", 'Sama-sama, silakan datang lagi ke Bali! Hati-hati di jalan.'),
+            say(['不客气', '，', '欢迎', '您', '再', '来', '巴厘岛', '！', '路上', '小心', '。'], "You're welcome. Do come back to Bali! Safe travels.", 'Sama-sama, silakan datang lagi ke Bali! Hati-hati di jalan.'),
             say(['饮料', '的', '钱', '您', '还是', '付', '了', '吧', '。'], 'Pay for the drinks anyway.', 'Bayar saja minumannya.'),
             say(['我', '昨天', '晚上', '不', '在', '。'], "I wasn't here last night.", 'Saya semalam tidak ada.'),
           ],

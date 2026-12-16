@@ -56,7 +56,7 @@ const TEN_O_CLOCK = say(
   'Pesawat tamu mendarat jam sepuluh. Kita berangkat dari kantor jam sepuluh. Bagaimana?',
 );
 const DISAGREE = say(
-  ['我', '不', '太', '同意', '。', '路', '上', '要', '一', '个', '小时', '，', '九', '点', '出发', '比较', '好', '。'],
+  ['我', '不', '太', '同意', '。', '路上', '要', '一', '个', '小时', '，', '九', '点', '出发', '比较', '好', '。'],
   "I don't quite agree. The drive takes an hour, so leaving at nine is better.",
   'Saya kurang setuju. Perjalanannya satu jam, jadi lebih baik berangkat jam sembilan.',
 );
