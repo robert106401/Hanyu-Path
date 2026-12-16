@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
 import Svg, { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
+import { introImages } from '../../art/introImages';
 import { useUiPalette } from '../../appearance/store';
 import { BrandLockup } from '../../brand/Brand';
 import { themeOf } from '../../components/levelTheme';
@@ -125,7 +126,7 @@ const SLIDES: readonly Slide[] = [
       en: 'Role-play real scenes out loud. The AI answers at your level and checks every tone. Stuck? Ask “how do I say…” in English or Bahasa Indonesia, mid-conversation.',
       id: 'Main peran dalam situasi nyata dengan suara. AI menjawab sesuai levelmu dan mengecek setiap nada. Bingung? Tanya “bagaimana bilang…” dalam bahasa Indonesia atau Inggris, di tengah obrolan.',
     },
-    art: (locale, ui) => <TalkArt locale={locale} ui={ui} />,
+    art: (locale, ui) => <TalkPicture locale={locale} ui={ui} />,
   },
   {
     id: 'china',
@@ -502,6 +503,26 @@ function SkillsArt({ locale, ui }: ArtProps) {
   );
 }
 
+function TalkPicture({ locale, ui }: ArtProps) {
+  const [failed, setFailed] = useState(false);
+  const [height, setHeight] = useState(0);
+  if (failed) return <TalkArt locale={locale} ui={ui} />;
+  return (
+    <View
+      style={styles.talkPicture}
+      onLayout={({ nativeEvent: { layout } }) => setHeight(Math.min(250, layout.height, layout.width * 500 / 640))}
+    >
+      {height > 0 && (
+        <Image
+          source={introImages.talk}
+          style={{ height, width: height * 640 / 500, borderRadius: 16 }}
+          onError={() => setFailed(true)}
+        />
+      )}
+    </View>
+  );
+}
+
 /** TALK_ART_COPY is the wording of the AI talk page's illustration. */
 const TALK_ART_COPY = {
   scene: { en: 'Pharmacy · HSK 3', id: 'Apotek · HSK 3' },
@@ -646,6 +667,7 @@ const styles = StyleSheet.create({
   slogan: { fontFamily: FONT.hanzi, fontSize: 34, lineHeight: 44, fontWeight: '700', color: UI.ink, paddingHorizontal: 4 },
   sloganGloss: { fontSize: 20, lineHeight: 26, fontWeight: '700', color: UI.ink, marginTop: 2, paddingHorizontal: 4 },
   value: { fontSize: 15.5, lineHeight: 23, color: UI.muted, marginTop: 10, paddingHorizontal: 4, minHeight: 88 },
+  talkPicture: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   slide: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 },
   // The illustration takes whatever height is left and scales to fit it.
   art: { flex: 1, minHeight: 150, maxHeight: 360, marginBottom: 20, justifyContent: 'center' },
