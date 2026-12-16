@@ -110,7 +110,7 @@
 ## 3.2 品牌露出（Hui 已定）
 
 - 产品名 Mandarin Lines；logo 是“中”字换乘站（A1）。
-- 主口号“你的路，你来走。”（Your path, your way. / Jalurmu, pilihanmu.）用在介绍页、线路图、商店图、落地页；用户自己发声的地方（分享卡、成就页）用变体“我的路，我来走。”（My path, my way. / Jalurku, pilihanku.）。
+- 主口号“你的路，你来走。”（Your path, your way. / Jalurmu, pilihanmu.）用在介绍页、线路图、商店图、落地页、启动画面（启动画面只用英印双语一行，见 [image-spec.md](image-spec.md) §2.2）；用户自己发声的地方（分享卡、成就页）用变体“我的路，我来走。”（My path, my way. / Jalurku, pilihanku.）。
 - 品牌感靠突出给学习者的真正价值和独特路径，不靠把名字放大（Hui 对分享卡的意见）。
 - 介绍页第一屏突出品牌和价值，后面逐页递进讲主要特点；数字从课程数据计算，不写用户数、好评等无法核实的话。
 
@@ -122,7 +122,7 @@ Hui 12-16 定：**Codex 或任何出图工具做设计，都要按规范来，�
 - **风格**：成熟、不幼稚、不卡哇伊（儿童主题除外）；不要大头小身子、豆豆眼、腮红、星星闪光、Q 版动物；人物成人比例。插画定稿风格是“现代编辑插画”：干净大色块、简洁形体、轻微纸张颗粒、少量柔和阴影，配色克制、全套同一色板（[art-guide.md](art-guide.md) §3）。代码画的扁平图标风和代码画的编辑插画风 Hui 都否定过。
 - **人物与场景**：贴近东南亚（印尼优先）的成年学习者，人物设定以 [story-bible.md](story-bible.md) 为准，同一人物每张图长得一样；不只画中国大陆街景，不用刻板印象。
 - **品牌**：logo、口号只按 §3.2 使用，不改形、不换色、不自创口号或标语；品牌感靠表现学习者的价值和路线，不靠把名字放大。
-- **文字**：图里不放文字，界面文字由 App 叠加（要同时服务英文和印尼文）。确需文字的品牌图（如商店图）先给 Hui 看。
+- **文字**：图里不放文字，界面文字由 App 叠加（要同时服务英文和印尼文）。确需文字的品牌图（如商店图）先给 Hui 看。例外：启动画面放产品名和英印双语口号（Hui 12-16 定，由代码排字，见 [image-spec.md](image-spec.md) §2.2）。
 - **体积**：越小越好，显示清楚就行（印尼移动网络贵、不稳定）。默认 WebP；每类图的尺寸和体积上限写在下表，超出检查要报错。
 - **一张图一个意思**，主体清楚、背景简洁，小尺寸也能一眼看懂。
 
@@ -133,9 +133,9 @@ Hui 12-16 定：**Codex 或任何出图工具做设计，都要按规范来，�
 | 单词配图 | `assets/art/words/` | 480×360 WebP，≤24 KB，画满不透明 | [art-guide.md](art-guide.md) §2 |
 | 成就徽章 | `assets/art/badges/` | 256×256 WebP，透明背景，≤12 KB，已获得+锁定各一张 | [art-guide.md](art-guide.md) §6 |
 | App 图标、网页图标 | `assets/`、`public/` | 按 Expo/平台要求（`app.json`）；只用 `scripts/brand-icons.ts` 从 logo A1 生成，不另画、不 AI 生成 | §3.2、[image-spec.md](image-spec.md) §2.1 |
-| 启动画面 | `assets/splash-icon.png`、`app.json`、`public/index.html` | 底色 `#FBFAF7`，居中品牌图标约 96 点，原生不放文字；PNG ≤40 KB | [image-spec.md](image-spec.md) §2.2 |
+| 启动画面 | `assets/splash-icon.png`、`app.json`、`public/index.html` | 底色 `#FBFAF7`，居中：品牌图标约 96 点 + 产品名 + 英印双语口号；PNG 由代码排字，≤60 KB | [image-spec.md](image-spec.md) §2.2 |
 | 介绍页配图 | `assets/art/intro/` | 640×500 WebP，≤32 KB，不透明浅底、代码裁 16 点圆角；只占示意图区，带数据的站数字保留 | [image-spec.md](image-spec.md) §2.3 |
-| 分享卡背景 | `assets/art/share/` | 1080×1920 WebP，≤80 KB，route 深底/proof 浅底，抽象线路母题不画人；中间 60% 和上下品牌栏留给文字，对比度 ≥4.5:1 | [image-spec.md](image-spec.md) §2.4 |
+| 分享卡 | `src/sharing/render.web.ts`（`assets/art/share/` 暂不用） | 一张卡一个底色（route 夜色/proof 纸色）、只用所属线路一种强调色、其余中性色、不用彩色大色块和背景图，文字对比度 ≥4.5:1 | [image-spec.md](image-spec.md) §2.4 |
 | Explore 课程卡封面 | `assets/art/explore/` | 横幅 640×320 WebP ≤24 KB（按班型 3 张 + Express Line 1 张）；顾问小图 192×192 ≤12 KB | [image-spec.md](image-spec.md) §2.5 |
 | 以后的新类型 | 待定 | **开工前先写规格行**（尺寸、格式、体积、构图、留给文字的位置、深浅主题），Hui 认可后补进本表和 image-spec.md | — |
 
