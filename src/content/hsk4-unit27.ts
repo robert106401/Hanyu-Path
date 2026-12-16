@@ -182,7 +182,7 @@ export const HSK4_UNIT27: Unit = {
           kind: K.NewWord,
           word: '毕业生',
           example: say(
-            ['这', '家', '公司', '只', '招聘', '毕业生', '。'],
+            ['这', '家', '公司', '只_zhi', '招聘', '毕业生', '。'],
             'This company only hires graduates.',
             'Perusahaan ini hanya merekrut lulusan.',
           ),
@@ -211,7 +211,7 @@ export const HSK4_UNIT27: Unit = {
           prompt: say(['你', '什么', '时候', '毕业', '？'], 'When will you graduate?', 'Kapan kamu lulus?'),
           options: [
             say(
-              ['这', '家', '公司', '只', '招聘', '毕业生', '。'],
+              ['这', '家', '公司', '只_zhi', '招聘', '毕业生', '。'],
               'This company only hires graduates.',
               'Perusahaan ini hanya merekrut lulusan.',
             ),

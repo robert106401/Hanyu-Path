@@ -240,7 +240,7 @@ export const WORK_A_EMAIL: Unit = {
             { reply: say(['啊', '，', '我', '忘', '了', '放', '，', '马上', '再', '发', '一', '封', '。'], "Oh, I forgot to put it in. I'll send another one right away.", 'Aduh, saya lupa melampirkan, segera saya kirim satu lagi.') },
             {
               reply: say(['没关系', '，', '林总', '会', '自己', '找', '的', '。'], "Never mind, Mr Lin will find it himself.", 'Tidak apa-apa, Pak Lin akan cari sendiri.'),
-              reaction: say(['他', '去', '哪儿', '找', '？', '日程', '只', '在', '我们', '这儿', '。'], "Where would he look? Only we have the agenda.", 'Dia mau cari di mana? Agendanya cuma ada di kita.'),
+              reaction: say(['他', '去', '哪儿', '找', '？', '日程', '只_zhi', '在', '我们', '这儿', '。'], "Where would he look? Only we have the agenda.", 'Dia mau cari di mana? Agendanya cuma ada di kita.'),
             },
             {
               reply: say(['日程', '不', '重要', '，', '时间', '写', '了', '就', '行', '。'], "The agenda doesn't matter; the time is written, that's enough.", 'Agenda tidak penting, yang penting waktunya sudah ditulis.'),

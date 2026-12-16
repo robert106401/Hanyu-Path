@@ -272,7 +272,7 @@ export const HSK1_UNIT8: Unit = {
             pattern: 'number + 点/分 (clock time) · number + 个小时 / 分钟 (how long)',
             rule: {
               en: '点 and 分 tell you what time it is. 小时 and 分钟 tell you how long something lasts. Hours are counted with 个 (一个小时); minutes need no measure word (十分钟).',
-              id: '点 dan 分 menyebut pukul berapa. 小时 dan 分钟 menyebut berapa lama. Jam dihitung dengan 个 (一个小时); menit tidak memakai kata bilangan (十分钟).',
+              id: '点 dan 分 menyebut pukul berapa. 小时 dan 分钟 menyebut berapa lama. Jam dihitung dengan 个 (一个小时); menit tidak memakai kata satuan (十分钟).',
             },
             examples: [
               say(['现在', '两', '点', '十', '分', '。'], 'It is 2:10 now.', 'Sekarang pukul 2.10.'),

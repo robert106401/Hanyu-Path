@@ -15,7 +15,7 @@ export const WORK_2F_WORDS = {
   印尼文: { hanzi: '印尼文', pinyin: 'Yìnníwén', level: 4, scene: true, gloss: { en: 'Indonesian (language)', id: 'bahasa Indonesia' } },
   头巾: { hanzi: '头巾', pinyin: 'tóujīn', level: 4, scene: true, gloss: { en: 'headscarf; hijab', id: 'jilbab; hijab' } },
   跳槽: { hanzi: '跳槽', pinyin: 'tiàocáo', level: 4, scene: true, gloss: { en: 'to change jobs (job-hop)', id: 'pindah kerja (kutu loncat)' } },
-  格式: { hanzi: '格式', pinyin: 'géshì', level: 4, scene: true, gloss: { en: 'format; layout', id: 'format' } },
+  格式: { hanzi: '格式', pinyin: 'géshi', level: 4, scene: true, gloss: { en: 'format; layout', id: 'format' } },
   月薪: { hanzi: '月薪', pinyin: 'yuèxīn', level: 4, scene: true, gloss: { en: 'monthly salary', id: 'gaji bulanan' } },
   双休: { hanzi: '双休', pinyin: 'shuāngxiū', level: 4, scene: true, gloss: { en: 'two days off a week', id: 'libur dua hari seminggu' } },
   复试: { hanzi: '复试', pinyin: 'fùshì', level: 4, scene: true, gloss: { en: 'second-round interview', id: 'wawancara tahap kedua' } },

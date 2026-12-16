@@ -151,7 +151,7 @@ const LOOKBACK: Passage = {
           '。',
         ],
         'Teacher Wang published a first book, and its true stories moved many readers to tears.',
-        'Pak/Bu Wang menerbitkan buku pertama, dan kisah nyatanya membuat banyak pembaca terharu sampai menangis.',
+        'Pak Wang menerbitkan buku pertama, dan kisah nyatanya membuat banyak pembaca terharu sampai menangis.',
       ),
     },
     {
@@ -810,7 +810,7 @@ export const HSK5_UNIT40: Unit = {
             prompt: say(
               ['王', '老师', '的', '书', '怎么样', '？'],
               "What about Teacher Wang's book?",
-              'Bagaimana buku Pak/Bu Wang?',
+              'Bagaimana buku Pak Wang?',
             ),
             options: [
               say(['只有', '电子版'], 'Only an e-book exists', 'Hanya ada versi elektronik'),

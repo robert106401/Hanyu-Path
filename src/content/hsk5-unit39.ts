@@ -323,14 +323,14 @@ const LETTER: Passage = {
 
 /** TALK is Rina telling Teacher Wang about her decision, the unit's listening dialogue. */
 const TALK: Passage = {
-  title: { en: 'Telling Teacher Wang', id: 'Memberi tahu Pak/Bu Wang' },
+  title: { en: 'Telling Teacher Wang', id: 'Memberi tahu Pak Wang' },
   lines: [
     {
       speaker: Character.Rina,
       sentence: say(
         ['王', '老师', '，', '我', '有', '一', '个', '好', '消息', '想', '告诉', '您', '。'],
         'Teacher Wang, I have some good news to tell you.',
-        'Pak/Bu Wang, saya punya kabar baik.',
+        'Pak Wang, saya punya kabar baik.',
       ),
     },
     {
@@ -1154,7 +1154,7 @@ export const HSK5_UNIT39: Unit = {
             options: [
               say(['她', '自己', '申请', '的'], 'She applied for it', 'Dia sendiri yang melamar'),
               say(['偶然', '有', '了', '这个', '机会'], 'By chance', 'Kebetulan'),
-              say(['王', '老师', '介绍', '的'], 'Teacher Wang introduced her', 'Diperkenalkan Pak/Bu Wang'),
+              say(['王', '老师', '介绍', '的'], 'Teacher Wang introduced her', 'Diperkenalkan Pak Wang'),
               say(['读者', '让', '她', '写', '的'], 'Readers asked her to', 'Pembaca memintanya'),
             ],
             answer: 1,
@@ -1296,7 +1296,7 @@ export const HSK5_UNIT39: Unit = {
     },
     {
       id: 'hsk5-u39-l6',
-      title: { en: 'Listening: telling Teacher Wang', id: 'Mendengar: memberi tahu Pak/Bu Wang' },
+      title: { en: 'Listening: telling Teacher Wang', id: 'Mendengar: memberi tahu Pak Wang' },
       teaches: [],
       exercises: [
         {
@@ -1381,7 +1381,7 @@ export const HSK5_UNIT39: Unit = {
             say(
               ['她', '把', '去', '中国', '读书', '的', '决定', '告诉', '了', '王', '老师', '。'],
               'She told Teacher Wang about her decision to study in China.',
-              'Dia memberi tahu Pak/Bu Wang keputusannya kuliah di Tiongkok.',
+              'Dia memberi tahu Pak Wang keputusannya kuliah di Tiongkok.',
             ),
             say(
               ['她', '拥抱', '了', '妈妈', '，', '准备', '出发', '。'],
@@ -1412,7 +1412,7 @@ export const HSK5_UNIT39: Unit = {
             say(
               ['王', '老师', '，', '您', '好', '！', '好久', '没有', '给', '您', '写', '信', '了', '。'],
               "Dear Teacher Wang, it's been a long time since I last wrote.",
-              'Pak/Bu Wang, apa kabar? Sudah lama saya tidak menulis surat.',
+              'Pak Wang, apa kabar? Sudah lama saya tidak menulis surat.',
             ),
             say(
               ['我', '想', '告诉', '您', '，', '我', '决定', '去', '中国', '读', '研究生', '了', '。'],

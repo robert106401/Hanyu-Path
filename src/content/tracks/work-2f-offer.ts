@@ -242,7 +242,7 @@ export const WORK_2F_OFFER: Unit = {
             },
             {
               reply: say(['我', '以前', '的', '工牌', '呢', '？'], 'Where is my old badge?', 'Kartu saya yang lama mana?'),
-              reaction: say(['以前', '你', '只', '工作', '一', '个', '月', '，', '没有', '工牌', '。'], 'Before, you were only here for a month, so you had no badge.', 'Dulu kamu cuma sebulan di sini, jadi tidak punya kartu.'),
+              reaction: say(['以前', '你', '只_zhi', '工作', '一', '个', '月', '，', '没有', '工牌', '。'], 'Before, you were only here for a month, so you had no badge.', 'Dulu kamu cuma sebulan di sini, jadi tidak punya kartu.'),
             },
           ],
           answer: 0,

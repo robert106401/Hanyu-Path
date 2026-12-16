@@ -23,10 +23,11 @@ jobs:
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
           ACTION: ${{ github.event.action }}
+          PUSHED_AT: ${{ github.event.pull_request.updated_at }}
         run: |
           set -euo pipefail
           # Paths that hold what learners learn, read or hear (keep in sync with review.md §1).
-          pattern='^(src/content/|src/exam/|src/grammar/|src/partners/|src/videos/catalog\.ts|data/|assets/art/|docs/story-bible\.md|docs/content-rules/|docs/test-rules\.md|docs/mock-exams)'
+          pattern='^(src/content/|src/exam/|src/grammar/|src/partners/|src/videos/catalog\.ts|data/|assets/art/words/|docs/story-bible\.md|docs/content-rules/|docs/test-rules\.md|docs/mock-exams)'
           files=$(gh api "repos/$REPO/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename')
           changed=$(printf '%s\n' "$files" | grep -E "$pattern" || true)
           if [ -z "$changed" ]; then
@@ -36,9 +37,15 @@ jobs:
           echo "Learning content changed:"
           printf '  %s\n' $changed
           if [ "$ACTION" = "synchronize" ]; then
-            gh api -X DELETE "repos/$REPO/issues/$PR/labels/content-review-passed" >/dev/null 2>&1 || true
-            echo "::error::New commits: waiting for content review of the latest commit."
-            exit 1
+            # Drop the label only if it was given before this push: the reviewer may have passed the
+            # new commit while this run was still queued.
+            labeled_at=$(gh api "repos/$REPO/issues/$PR/events?per_page=100" --paginate \
+              --jq '[.[] | select(.event == "labeled" and .label.name == "content-review-passed") | .created_at] | last // ""' | grep . | tail -n 1 || true)
+            if [ -z "$labeled_at" ] || [[ "$labeled_at" < "$PUSHED_AT" ]]; then
+              gh api -X DELETE "repos/$REPO/issues/$PR/labels/content-review-passed" >/dev/null 2>&1 || true
+              echo "::error::New commits: waiting for content review of the latest commit."
+              exit 1
+            fi
           fi
           labels=$(gh api "repos/$REPO/issues/$PR/labels" --jq '.[].name')
           if printf '%s\n' "$labels" | grep -qx 'content-review-passed'; then

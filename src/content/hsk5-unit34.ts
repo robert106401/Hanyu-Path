@@ -33,7 +33,7 @@ const TALK: Passage = {
           '？',
         ],
         'Teacher Wang, congratulations on your first book! Why did you want to write it?',
-        'Pak/Bu Wang, selamat atas terbitnya buku pertama Anda! Mengapa Anda ingin menulis buku ini?',
+        'Pak Wang, selamat atas terbitnya buku pertama Anda! Mengapa Anda ingin menulis buku ini?',
       ),
     },
     {
@@ -284,7 +284,7 @@ const SHOP: Passage = {
       sentence: say(
         ['王', '老师', '的', '新', '书', '，', '听说', '这', '家', '书店', '有', '。'],
         "Teacher Wang's new book. I hear this shop has it.",
-        'Buku baru Pak/Bu Wang. Katanya toko ini punya.',
+        'Buku baru Pak Wang. Katanya toko ini punya.',
       ),
     },
     {
@@ -460,7 +460,7 @@ const BRUSH: Passage = {
           '。',
         ],
         'Rina told Teacher Wang the story, and it went into the book.',
-        'Rina menceritakan kisah itu kepada Pak/Bu Wang, dan kisah itu dimasukkan ke dalam buku.',
+        'Rina menceritakan kisah itu kepada Pak Wang, dan kisah itu dimasukkan ke dalam buku.',
       ),
     },
   ],
@@ -696,7 +696,7 @@ export const HSK5_UNIT34: Unit = {
           example: say(
             ['王', '老师', '讲', '故事', '讲', '得', '很', '生动', '。'],
             'Teacher Wang tells stories very vividly.',
-            'Pak/Bu Wang bercerita dengan sangat hidup.',
+            'Pak Wang bercerita dengan sangat hidup.',
           ),
         },
         {
@@ -791,7 +791,7 @@ export const HSK5_UNIT34: Unit = {
           sentence: say(
             ['王', '老师', '把', '人物', '写', '得', '非常', '生动', '。'],
             'Teacher Wang writes the characters very vividly.',
-            'Pak/Bu Wang menggambarkan tokoh dengan sangat hidup.',
+            'Pak Wang menggambarkan tokoh dengan sangat hidup.',
           ),
           distractors: ['令', '情感'],
         },
@@ -1213,7 +1213,7 @@ export const HSK5_UNIT34: Unit = {
               say(
                 ['王', '老师', '忙', '得', '忘', '了', '吃', '饭', '。'],
                 'Teacher Wang was so busy that eating was forgotten.',
-                'Pak/Bu Wang sangat sibuk sampai lupa makan.',
+                'Pak Wang sangat sibuk sampai lupa makan.',
               ),
             ],
           },
@@ -1225,7 +1225,7 @@ export const HSK5_UNIT34: Unit = {
             prompt: say(
               ['王', '老师', '为什么', '想', '写', '这', '本', '书', '？'],
               'Why did Teacher Wang want to write the book?',
-              'Mengapa Pak/Bu Wang ingin menulis buku ini?',
+              'Mengapa Pak Wang ingin menulis buku ini?',
             ),
             options: [
               say(['想', '当', '有名', '的', '作家'], 'To become a famous writer', 'Ingin menjadi penulis terkenal'),
@@ -1259,7 +1259,7 @@ export const HSK5_UNIT34: Unit = {
               say(
                 ['都', '是', '王', '老师', '想象', '的'],
                 'Teacher Wang imagined them all',
-                'Semuanya hasil imajinasi Pak/Bu Wang',
+                'Semuanya hasil imajinasi Pak Wang',
               ),
               say(
                 ['每', '个', '故事', '写', '一', '个', '完整', '的', '家庭'],
@@ -1288,7 +1288,7 @@ export const HSK5_UNIT34: Unit = {
             options: [
               say(['一', '本', '古', '老', '的', '书'], 'An ancient book', 'Sebuah buku kuno'),
               say(['一', '部', '纪录片'], 'A documentary', 'Sebuah film dokumenter'),
-              say(['王', '老师', '自己', '的', '家'], "Teacher Wang's own family", 'Keluarga Pak/Bu Wang sendiri'),
+              say(['王', '老师', '自己', '的', '家'], "Teacher Wang's own family", 'Keluarga Pak Wang sendiri'),
               say(
                 ['一', '个', '学生', '奶奶', '的', '回忆'],
                 "A student's grandmother's memories",
@@ -1327,7 +1327,7 @@ export const HSK5_UNIT34: Unit = {
               say(
                 ['王', '老师', '在', '雅加达', '教', '了', '十', '年', '书'],
                 'Teacher Wang taught in Jakarta for ten years',
-                'Pak/Bu Wang mengajar di Jakarta sepuluh tahun',
+                'Pak Wang mengajar di Jakarta sepuluh tahun',
               ),
             ],
             answer: 0,
@@ -1409,10 +1409,10 @@ export const HSK5_UNIT34: Unit = {
             prompt: say(
               ['王', '老师', '的', '书', '为什么', '叫', '这个', '标题', '？'],
               "Why does Teacher Wang's book have this title?",
-              'Mengapa buku Pak/Bu Wang berjudul begitu?',
+              'Mengapa buku Pak Wang berjudul begitu?',
             ),
             options: [
-              say(['王', '老师', '很', '喜欢', '坐', '船'], 'Teacher Wang loves boats', 'Pak/Bu Wang suka naik perahu'),
+              say(['王', '老师', '很', '喜欢', '坐', '船'], 'Teacher Wang loves boats', 'Pak Wang suka naik perahu'),
               say(
                 ['第', '一', '个', '故事', '从', '一', '条', '船', '开始'],
                 'The first story begins with a boat',
@@ -1477,17 +1477,17 @@ export const HSK5_UNIT34: Unit = {
             say(
               ['王', '老师', '在', '雅加达', '教', '了', '三', '十', '年', '中文', '。'],
               'Teacher Wang taught Chinese in Jakarta for thirty years.',
-              'Pak/Bu Wang mengajar bahasa Mandarin di Jakarta tiga puluh tahun.',
+              'Pak Wang mengajar bahasa Mandarin di Jakarta tiga puluh tahun.',
             ),
             say(
               ['学生', '们', '给', '王', '老师', '讲', '了', '很', '多', '家', '里', '的', '故事', '。'],
               'The students told Teacher Wang many family stories.',
-              'Murid-murid menceritakan banyak kisah keluarga kepada Pak/Bu Wang.',
+              'Murid-murid menceritakan banyak kisah keluarga kepada Pak Wang.',
             ),
             say(
               ['王', '老师', '决定', '把', '这些', '故事', '写', '进', '一', '本', '书', '里', '。'],
               'Teacher Wang decided to turn them into a book.',
-              'Pak/Bu Wang memutuskan menulis kisah-kisah itu menjadi buku.',
+              'Pak Wang memutuskan menulis kisah-kisah itu menjadi buku.',
             ),
             say(
               ['书', '出版', '了', '，', '很', '多', '读者', '感动', '得', '流', '下', '了', '泪水', '。'],

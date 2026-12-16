@@ -199,7 +199,7 @@ export const WORK_B_REPAIR: Unit = {
             },
             {
               reply: say(['我', '刚', '来', '，', '不', '是', '我', '弄', '坏', '的', '。'], "I've only just got here. I didn't break it.", 'Saya baru datang, bukan saya yang merusak.'),
-              reaction: say(['别', '着急', '，', '没有', '人', '说', '是', '你', '，', '我', '只', '问', '时间', '。'], 'Relax, nobody is blaming you. I only asked when.', 'Tenang, tidak ada yang menyalahkanmu, saya cuma tanya waktunya.'),
+              reaction: say(['别', '着急', '，', '没有', '人', '说', '是', '你', '，', '我', '只_zhi', '问', '时间', '。'], 'Relax, nobody is blaming you. I only asked when.', 'Tenang, tidak ada yang menyalahkanmu, saya cuma tanya waktunya.'),
             },
           ],
           answer: 0,

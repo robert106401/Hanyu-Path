@@ -20,7 +20,7 @@ export const HSK6_U34_WORDS = {
   含义: { hanzi: '含义', pinyin: 'hányì', level: 6, gloss: { en: 'meaning; implication', id: 'makna; arti tersirat' } },
   好不: { hanzi: '好不', pinyin: 'hǎobù', level: 6, gloss: { en: 'how very; so (exclamation)', id: 'betapa; sungguh' } },
   即便: { hanzi: '即便', pinyin: 'jíbiàn', level: 6, gloss: { en: 'even if', id: 'sekalipun; meskipun' } },
-  教训: { hanzi: '教训', pinyin: 'jiàoxun', level: 6, gloss: { en: 'lesson (learned); to lecture', id: 'pelajaran; menegur' } },
+  教训: { hanzi: '教训', pinyin: 'jiàoxùn', level: 6, gloss: { en: 'lesson (learned); to lecture', id: 'pelajaran; menegur' } },
   看不起: { hanzi: '看不起', pinyin: 'kànbuqǐ', level: 6, gloss: { en: 'to look down on', id: 'meremehkan' } },
   看得起: { hanzi: '看得起', pinyin: 'kàndeqǐ', level: 6, gloss: { en: 'to think highly of', id: 'menghargai; memandang tinggi' } },
   肯: { hanzi: '肯', pinyin: 'kěn', level: 6, gloss: { en: 'to be willing to', id: 'mau; bersedia' } },

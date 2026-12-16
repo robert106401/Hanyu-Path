@@ -67,9 +67,10 @@ Hui 12-15 定：项目有一个专职设计审核线程（“专职审核设计�
 4. **自动审核**：审核线程有一个定时任务，找出所有改到界面、最新提交还没审过的打开的 PR，逐个审：读 diff，跑截图，按 §3 逐项看，在 PR 上留审核意见（违反规范 / 需要定 / 建议），每条附规范出处。
 5. 没有问题：审核线程给 PR 加标签 `design-review-passed`，检查变绿。有问题：不加标签，作者按意见改完再推。
 6. **每次推新提交，标签自动去掉**，下一轮重新审最新提交。
-7. **检查没变绿的 PR 不能合并。** 只有审核线程能加 `design-review-passed`，其他线程不要自己加。审核线程自己开的 PR（如改规范）不自审：等 Hui 看过同意后才加标签。
-8. 设计审核通过不等于 Hui 同意：界面和设计改动仍按 [RULES.md](RULES.md) 的流程先给 Hui 看。审核线程把截图附在 PR 上，方便 Hui 一次看完。
-9. 新规则：审核中发现的“需要定”问题，Hui 定了之后，审核线程在同一天把规则写进 design-system.md（[RULES.md](RULES.md) 的长期要求），并在机器能查的情况下加进 `check-design.ts`。
+7. **检查没变绿的 PR 不能合并。** 只有审核线程能加 `design-review-passed`，其他线程不要自己加。
+8. **设计审核线程自己的 PR 不自己放行**：由内容审核线程复核后加 `design-review-passed`；内容审核线程自己的修复，由本线程做第二审后加 `content-review-passed`。规则写在 [content-rules/review.md](content-rules/review.md) §6 第 7 条（Hui 12-16 定）。
+9. 设计审核通过不等于 Hui 同意：界面和设计改动仍按 [RULES.md](RULES.md) 的流程先给 Hui 看。审核线程把截图附在 PR 上，方便 Hui 一次看完。
+10. 新规则：审核中发现的“需要定”问题，Hui 定了之后，审核线程在同一天把规则写进 design-system.md（[RULES.md](RULES.md) 的长期要求），并在机器能查的情况下加进 `check-design.ts`。
 
 ## 7. 存量问题
 

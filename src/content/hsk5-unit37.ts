@@ -310,7 +310,7 @@ const EVE: Passage = {
       sentence: say(
         ['正在', '吃', '呢', '，', '王', '老师', '请', '我', '去', '家', '里', '过_guo', '除夕', '。'],
         "We're eating now; Teacher Wang invited me over for New Year's Eve.",
-        'Sedang makan; Pak/Bu Wang mengundangku merayakan malam Tahun Baru di rumah.',
+        'Sedang makan; Pak Wang mengundangku merayakan malam Tahun Baru di rumah.',
       ),
     },
     {
@@ -318,7 +318,7 @@ const EVE: Passage = {
       sentence: say(
         ['太', '好', '了', '，', '请', '你', '帮', '我', '谢谢', '王', '老师', '。'],
         'Great. Please thank Teacher Wang for me.',
-        'Bagus, sampaikan terima kasihku kepada Pak/Bu Wang.',
+        'Bagus, sampaikan terima kasihku kepada Pak Wang.',
       ),
     },
     {
@@ -326,7 +326,7 @@ const EVE: Passage = {
       sentence: say(
         ['王', '老师', '说', '了', '，', '什么', '麻烦', '不', '麻烦', '的', '，', '大家', '都', '是', '熟人', '。'],
         "Teacher Wang says it's no trouble at all; we all know each other.",
-        'Kata Pak/Bu Wang, tidak merepotkan sama sekali, kita semua kenalan.',
+        'Kata Pak Wang, tidak merepotkan sama sekali, kita semua kenalan.',
       ),
     },
     {
@@ -359,7 +359,7 @@ const EVE: Passage = {
           '。',
         ],
         'My sign is the dragon. Teacher Wang even gave me a red envelope as New Year money.',
-        'Shioku naga. Pak/Bu Wang bahkan memberiku angpau sebagai uang Tahun Baru.',
+        'Shioku naga. Pak Wang bahkan memberiku angpau sebagai uang Tahun Baru.',
       ),
     },
     {
@@ -832,7 +832,7 @@ export const HSK5_UNIT37: Unit = {
           example: say(
             ['王', '老师', '说话', '总是', '很', '亲切', '。'],
             'Teacher Wang always speaks warmly.',
-            'Pak/Bu Wang selalu berbicara dengan ramah.',
+            'Pak Wang selalu berbicara dengan ramah.',
           ),
         },
         { kind: K.ChooseMeaning, word: '亲切', options: ['亲切', '真诚', '熟人'] },
@@ -1387,7 +1387,7 @@ export const HSK5_UNIT37: Unit = {
             options: [
               say(['在', '自己', '家'], 'At her own home', 'Di rumahnya sendiri'),
               say(['在', '饭馆'], 'At a restaurant', 'Di restoran'),
-              say(['在', '王', '老师', '家'], "At Teacher Wang's home", 'Di rumah Pak/Bu Wang'),
+              say(['在', '王', '老师', '家'], "At Teacher Wang's home", 'Di rumah Pak Wang'),
               say(['在', '北京'], 'In Beijing', 'Di Beijing'),
             ],
             answer: 2,
@@ -1401,7 +1401,7 @@ export const HSK5_UNIT37: Unit = {
             prompt: say(
               ['王', '老师', '给', '了', '丽娜', '什么', '？'],
               'What did Teacher Wang give Rina?',
-              'Apa yang diberikan Pak/Bu Wang kepada Rina?',
+              'Apa yang diberikan Pak Wang kepada Rina?',
             ),
             options: [
               say(['一', '本', '书'], 'A book', 'Sebuah buku'),

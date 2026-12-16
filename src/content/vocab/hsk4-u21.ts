@@ -13,7 +13,7 @@ export const HSK4_U21_WORDS = {
   证明: { hanzi: '证明', pinyin: 'zhèngmíng', level: 4, gloss: { en: 'to prove; proof; certificate', id: 'membuktikan; bukti; surat keterangan' } },
   会员: { hanzi: '会员', pinyin: 'huìyuán', level: 4, gloss: { en: 'member', id: 'anggota; member' } },
   费: { hanzi: '费', pinyin: 'fèi', level: 4, gloss: { en: 'fee; charge (电费 electricity bill)', id: 'biaya (电费 tagihan listrik)' } },
-  费用: { hanzi: '费用', pinyin: 'fèiyòng', level: 4, gloss: { en: 'cost; expenses', id: 'biaya; ongkos' } },
+  费用: { hanzi: '费用', pinyin: 'fèiyong', level: 4, gloss: { en: 'cost; expenses', id: 'biaya; ongkos' } },
   寄: { hanzi: '寄', pinyin: 'jì', level: 4, gloss: { en: 'to send by post', id: 'mengirim (lewat pos)' } },
   数: { hanzi: '数', pinyin: 'shǔ', level: 4, gloss: { en: 'to count', id: 'menghitung' } },
   数量: { hanzi: '数量', pinyin: 'shùliàng', level: 4, gloss: { en: 'quantity; amount', id: 'jumlah' } },

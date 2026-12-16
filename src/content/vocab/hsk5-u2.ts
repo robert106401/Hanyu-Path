@@ -20,7 +20,7 @@ export const HSK5_U2_WORDS = {
   阳台: { hanzi: '阳台', pinyin: 'yángtái', level: 5, gloss: { en: 'balcony', id: 'balkon' } },
   空间: { hanzi: '空间', pinyin: 'kōngjiān', level: 5, gloss: { en: 'space; room', id: 'ruang' } },
   舒适: { hanzi: '舒适', pinyin: 'shūshì', level: 5, gloss: { en: 'comfortable; cosy', id: 'nyaman' } },
-  位置: { hanzi: '位置', pinyin: 'wèizhi', level: 5, gloss: { en: 'location; position', id: 'lokasi; posisi' } },
+  位置: { hanzi: '位置', pinyin: 'wèizhì', level: 5, gloss: { en: 'location; position', id: 'lokasi; posisi' } },
   装修: { hanzi: '装修', pinyin: 'zhuāngxiū', level: 5, gloss: { en: 'to renovate; to do up', id: 'merenovasi' } },
   装饰: {
     hanzi: '装饰',
