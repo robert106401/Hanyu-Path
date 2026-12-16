@@ -25,7 +25,7 @@ const HSK4_U10_TALK: Passage = {
   lines: [
     { speaker: Character.Rina, sentence: say(['您', '好', '，', '我们', '想', '看', '看', '这个', '出租', '的', '房子', '。'], 'Hello, we\'d like to see this flat for rent.', 'Halo, kami ingin melihat apartemen yang disewakan ini.') },
     { speaker: Character.Wang, sentence: say(['丽娜', '，', '你们', '也', '在', '找', '房子', '吗', '？'], 'Rina, are you looking for a flat too?', 'Rina, kalian juga sedang cari apartemen?') },
-    { speaker: Character.Rina, sentence: say(['王', '老师', '！', '这', '是', '您', '的', '房子', '吗', '？'], 'Teacher Wang! Is this your flat?', 'Guru Wang! Ini apartemen Ibu?') },
+    { speaker: Character.Rina, sentence: say(['王', '老师', '！', '这', '是', '您', '的', '房子', '吗', '？'], 'Teacher Wang! Is this your flat?', 'Pak Wang! Ini apartemen Bapak?') },
     { speaker: Character.Wang, sentence: say(['不', '是', '，', '是', '我', '朋友', '的', '。', '房租', '一', '个', '月', '三', '千', '块', '。'], 'No, it\'s my friend\'s. The rent is three thousand a month.', 'Bukan, punya teman saya. Sewanya tiga ribu sebulan.') },
     { speaker: Character.Rina, sentence: say(['房间', '够', '大', '吗', '？', '我们', '有', '三', '个', '人', '。'], 'Are the rooms big enough? There are three of us.', 'Kamarnya cukup besar? Kami bertiga.') },
     { speaker: Character.Wang, sentence: say(['够', '了', '，', '有', '三', '个', '房间', '，', '还', '有', '一', '个', '小', '院子', '。'], 'Yes, there are three bedrooms and a small yard.', 'Cukup, ada tiga kamar dan halaman kecil.') },
