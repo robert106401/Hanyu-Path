@@ -349,8 +349,8 @@ export const CSCA_CHINESE_LOGIC: Unit = {
               id: "Membaca logika paragraf",
             },
             body: {
-              en: "Third-party guides to the CSCA Chinese outline list question types where you choose words to build a paragraph (选词成段) and complete sentences (补全语句). Both check whether you follow the logic between sentences. Humanities and science texts lean on the same few signals: result (因此, 于是), contrast (然而, 但是), addition (而且, 此外), examples (例如) and steps (首先, 其次, 最后). The items here are our own practice; check the official CSCA notice for the current format.",
-              id: "Panduan pihak ketiga tentang kisi-kisi bahasa Mandarin CSCA menyebut jenis soal memilih kata untuk menyusun paragraf (选词成段) dan melengkapi kalimat (补全语句). Keduanya menguji apakah kamu bisa mengikuti logika antarkalimat. Teks humaniora dan sains memakai sinyal yang sama: akibat (因此, 于是), pertentangan (然而, 但是), tambahan (而且, 此外), contoh (例如), dan urutan langkah (首先, 其次, 最后). Soal di sini latihan buatan kami; cek pengumuman resmi CSCA untuk format terbaru.",
+              en: "The official CSCA Chinese syllabus lists question types where you choose words to build a paragraph (选词成段) and complete sentences (补全语句). Both check whether you follow the logic between sentences. Humanities and science texts lean on the same few signals: result (因此, 于是), contrast (然而, 但是), addition (而且, 此外), examples (例如) and steps (首先, 其次, 最后). The items here are our own practice; check the official CSCA notice for the current format.",
+              id: "Silabus resmi bahasa Mandarin CSCA menyebut jenis soal memilih kata untuk menyusun paragraf (选词成段) dan melengkapi kalimat (补全语句). Keduanya menguji apakah kamu bisa mengikuti logika antarkalimat. Teks humaniora dan sains memakai sinyal yang sama: akibat (因此, 于是), pertentangan (然而, 但是), tambahan (而且, 此外), contoh (例如), dan urutan langkah (首先, 其次, 最后). Soal di sini latihan buatan kami; cek pengumuman resmi CSCA untuk format terbaru.",
             },
             example: say(
               [
