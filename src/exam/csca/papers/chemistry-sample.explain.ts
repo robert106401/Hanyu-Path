@@ -20,8 +20,8 @@ export const CHEMISTRY_SAMPLE_EXPLAINED: readonly (readonly [string, string])[] 
     'The original solution holds 90 g × 10% = 9 g of KCl. After adding 10 g there are 19 g of solute in 100 g of solution, a mass fraction of \\frac{19}{100} = 19%. Answer C.',
   ],
   [
-    '同系物结构相似，分子组成相差一个或若干个 CH_2。C_2H_4 是乙烯（烯烃），C_3H_6 按丙烯理解，比乙烯多一个 CH_2，是它的同系物。C_2H_6、C_3H_8 是烷烃，C_2H_2 是炔烃。选 C。',
-    'Homologues have the same kind of structure and differ by one or more CH_2 groups. C_2H_4 is ethene, an alkene; C_3H_6, read as propene, has one more CH_2 and is its homologue. C_2H_6 and C_3H_8 are alkanes, and C_2H_2 is an alkyne. Answer C.',
+    '同系物结构相似，分子组成相差一个或若干个 CH_2。C_2H_4 是乙烯（烯烃），C_3H_6 也可能是环丙烷，本题按丙烯理解，比乙烯多一个 CH_2，是它的同系物。C_2H_6、C_3H_8 是烷烃，C_2H_2 是炔烃。选 C。',
+    'Homologues have the same kind of structure and differ by one or more CH_2 groups. C_2H_4 is ethene, an alkene; C_3H_6 could also be cyclopropane, but read here as propene, has one more CH_2 and is its homologue. C_2H_6 and C_3H_8 are alkanes, and C_2H_2 is an alkyne. Answer C.',
   ],
   [
     'CO + CuO → Cu + CO_2（加热）。6.4 g Cu 是 \\frac{6.4}{64} = 0.1 mol，生成 0.1 mol CO_2，标准状况下体积为 0.1 × 22.4 L = 2.24 L，选 D。',

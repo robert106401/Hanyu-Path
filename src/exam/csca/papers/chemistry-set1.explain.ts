@@ -26,7 +26,7 @@ export const CHEMISTRY_SET1_EXPLAINED: readonly (readonly [string, string])[] = 
     'A: iron is more reactive than copper and displaces it from CuSO_4, so A is correct. B: iron and hydrochloric acid give FeCl_2, not FeCl_3. C: copper is below hydrogen and does not react with hydrochloric acid. D: it is not balanced; it should be 2Na + 2H_2O = 2NaOH + H_2↑. Answer A.',
   ],
   [
-    '使湿润的红色石蕊试纸变蓝的气体溶于水显碱性。NH_3 与水生成 NH_3·H_2O，显碱性，选 B。HCl、CO_2 的水溶液显酸性；Cl_2 与水生成酸和次氯酸，不会使红色石蕊变蓝。',
+    '使湿润的红色石蕊试纸变蓝的气体溶于水显碱性。NH_3 与水生成 NH_3·H_2O，显碱性，选 B。HCl、CO_2 的水溶液显酸性；Cl_2 与水生成盐酸和次氯酸，不会使红色石蕊变蓝。',
     'A gas that turns moist red litmus blue must give a basic solution. NH_3 forms NH_3·H_2O in water, which is basic. Answer B. HCl and CO_2 give acidic solutions; Cl_2 gives acids with water and will not turn red litmus blue.',
   ],
   [
