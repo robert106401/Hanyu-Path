@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { type CSSAnimationProperties } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
@@ -14,7 +14,7 @@ import { SCENE_INK } from './SceneWordTag';
 import { getWord, isWordId, type WordId } from '../content/words';
 import { neutralTonesOf, type NeutralTone } from '../content/neutralTone';
 import { NeutralToneSheet, NeutralToneTip } from './NeutralToneSheet';
-import { Intro, markIntroSeen, useIntroSeen } from '../state/introsSeen';
+import { Intro, markIntroSeen, useIntroOwner, useIntroSeen } from '../state/introsSeen';
 
 /** ButtonTone selects the colour scheme of a Button. */
 export const ButtonTone = { Primary: 'primary', Good: 'good', Bad: 'bad', Quiet: 'quiet', Reward: 'reward' } as const;
@@ -260,6 +260,7 @@ export function RubyLine(props: {
   const reading = useReading();
   const [explained, setExplained] = useState<NeutralTone | null>(null);
   const tipSeen = useIntroSeen(Intro.NeutralTone);
+  const lineId = useId();
   const [tipX, setTipX] = useState<number | null>(null);
   const light = neutralTonesOf(props.sentence.tokens);
   const cells: { pinyin: string; hanzi: ReactNode[]; focus: boolean; tone?: NeutralTone }[] = [];
@@ -288,8 +289,11 @@ export function RubyLine(props: {
   const locale = props.locale ?? reading.locale ?? 'en';
   // A line with a neutral-tone dot gives every word the dot's row, so pinyin and hanzi stay level.
   const dotted = cells.some((c) => c.tone);
-  // The first dot a learner ever meets pulses and carries a one-time tip under it.
-  const tipCell = tipSeen ? -1 : cells.findIndex((c) => c.tone);
+  // The first dot a learner ever meets pulses and carries a one-time tip under it; when several
+  // lines on a screen have dots, only the first one mounted shows the tip.
+  const firstDot = cells.findIndex((c) => c.tone);
+  const ownsTip = useIntroOwner(Intro.NeutralTone, lineId, !tipSeen && firstDot >= 0);
+  const tipCell = ownsTip && !tipSeen ? firstDot : -1;
   const line = (
     <View style={styles.ruby}>
       {cells.map((c, i) => {

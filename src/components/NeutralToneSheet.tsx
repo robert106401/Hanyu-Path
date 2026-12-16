@@ -15,8 +15,8 @@ const STRINGS = {
   here: { en: 'In this sentence', id: 'Dalam kalimat ini' },
   tipTitle: { en: 'Red dot = neutral tone', id: 'Titik merah = nada netral' },
   tipBody: {
-    en: 'Here this syllable is read light, not as it is on its own. Tap the word to see why.',
-    id: 'Di sini suku kata ini dibaca ringan, tidak seperti saat dibaca sendiri. Ketuk katanya untuk melihat alasannya.',
+    en: 'Read light here, unlike on its own. Tap the word to see why.',
+    id: 'Di sini dibaca ringan. Ketuk katanya untuk tahu alasannya.',
   },
   gotIt: { en: 'Got it', id: 'Mengerti' },
 } as const satisfies Record<string, Gloss>;
