@@ -30,9 +30,10 @@ jobs:
         run: |
           set -euo pipefail
           # Paths that decide how the app looks and behaves (keep in sync with design-review.md §1).
-          pattern='^(App\.tsx|src/.*\.tsx|src/(palette|theme|look[^/]*|webFonts[^/]*|i18n|playback|sfx[^/]*)\.ts|src/components/|src/appearance/|src/brand/|src/celebration/|src/sharing/|src/.*/strings\.ts|public/|assets/(brand/|icon|splash|favicon|android-icon)|app\.json|docs/design-)'
+          pattern='^(App\.tsx|src/.*\.tsx|src/(palette|theme|look[^/]*|webFonts[^/]*|i18n|playback|sfx[^/]*)\.ts|src/components/|src/appearance/|src/brand/|src/celebration/|src/sharing/|src/.*/strings\.ts|public/|assets/|app\.json|docs/design-)'
           # Illustrations inside exercises are art, reviewed with content (docs/art-guide.md).
-          art='^src/components/scenes/'
+          # Word pictures follow docs/art-guide.md and merge on passing checks (Hui 12-15); sounds are not visual.
+          art='^(src/components/scenes/|assets/art/words/|assets/sfx/)'
           files=$(gh api "repos/$REPO/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename')
           changed=$(printf '%s\n' "$files" | grep -E "$pattern" | grep -vE "$art" || true)
           if [ -z "$changed" ]; then
@@ -55,12 +56,19 @@ jobs:
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
           ACTION: ${{ github.event.action }}
+          PUSHED_AT: ${{ github.event.pull_request.updated_at }}
         run: |
           set -euo pipefail
           if [ "$ACTION" = "synchronize" ]; then
-            gh api -X DELETE "repos/$REPO/issues/$PR/labels/design-review-passed" >/dev/null 2>&1 || true
-            echo "::error::New commits: waiting for design review of the latest commit."
-            exit 1
+            # Drop the label only if it was given before this push: a reviewer may have passed the
+            # new commit while this run was still queued.
+            labeled_at=$(gh api "repos/$REPO/issues/$PR/events?per_page=100" --paginate \
+              --jq '[.[] | select(.event == "labeled" and .label.name == "design-review-passed") | .created_at] | last // ""' | tail -n 1)
+            if [ -z "$labeled_at" ] || [[ "$labeled_at" < "$PUSHED_AT" ]]; then
+              gh api -X DELETE "repos/$REPO/issues/$PR/labels/design-review-passed" >/dev/null 2>&1 || true
+              echo "::error::New commits: waiting for design review of the latest commit."
+              exit 1
+            fi
           fi
           labels=$(gh api "repos/$REPO/issues/$PR/labels" --jq '.[].name')
           if printf '%s\n' "$labels" | grep -qx 'design-review-passed'; then
