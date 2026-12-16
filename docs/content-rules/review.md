@@ -50,7 +50,7 @@ Hui 12-15 定：项目有一个专职内容审核线程（“专职审核课程�
 Hui 12-15 定：只要内容有变化，审核就自动执行。
 
 1. 作者写完内容，先跑完自动检查（[README.md](README.md) “每次写课都要跑的检查”，再加 `npx tsx scripts/audit-pinyin.ts`），全部通过，然后照常开 PR。**不需要通知任何人。**
-2. **自动拦住**：GitHub 检查 `content-review`（`.github/workflows/content-review.yml`）发现 PR 改到内容文件，就显示失败“等待内容审核”。内容文件指：`src/content/`、`src/exam/`、`src/grammar/`、`src/partners/`、`src/videos/catalog.ts`、`data/`、`assets/art/`、`docs/story-bible.md`、`docs/content-rules/`、`docs/test-rules.md`、`docs/mock-exams*`。
+2. **自动拦住**：GitHub 检查 `content-review`（`.github/workflows/content-review.yml`）发现 PR 改到内容文件，就显示失败“等待内容审核”。内容文件指：`src/content/`、`src/exam/`、`src/grammar/`、`src/partners/`、`src/videos/catalog.ts`、`data/`、`assets/art/words/`（单词配图；界面插画归设计审核）、`docs/story-bible.md`、`docs/content-rules/`、`docs/test-rules.md`、`docs/mock-exams*`。
 3. **自动审核**：审核线程有一个每小时运行的定时任务，找出所有改到内容文件、最新提交还没审过的打开的 PR，逐个审核：读 diff 和改到的整课内容，按第 3 节逐项审，在 PR 里留审核意见（确定错误 / 待定问题 / 表达建议），每条附依据。
 4. 没有问题：审核线程给 PR 加标签 `content-review-passed`，检查变绿。有问题：不加标签，作者按意见改完再推。
 5. **每次推新提交，标签自动去掉**，下一轮定时任务重新审最新提交。所以合并时看到的绿灯，一定对应审过的那一版。

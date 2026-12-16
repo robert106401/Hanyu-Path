@@ -27,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           # Paths that hold what learners learn, read or hear (keep in sync with review.md §1).
-          pattern='^(src/content/|src/exam/|src/grammar/|src/partners/|src/videos/catalog\.ts|data/|assets/art/|docs/story-bible\.md|docs/content-rules/|docs/test-rules\.md|docs/mock-exams)'
+          pattern='^(src/content/|src/exam/|src/grammar/|src/partners/|src/videos/catalog\.ts|data/|assets/art/words/|docs/story-bible\.md|docs/content-rules/|docs/test-rules\.md|docs/mock-exams)'
           files=$(gh api "repos/$REPO/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename')
           changed=$(printf '%s\n' "$files" | grep -E "$pattern" || true)
           if [ -z "$changed" ]; then
