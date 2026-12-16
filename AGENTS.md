@@ -55,4 +55,6 @@ Every PR that changes screens, components, theme, UI copy or icons goes through 
 
 Before changing the grammar book, grammar cards or their examples, read `docs/content-rules/grammar.md` and run `npm run check:grammar` (must report 0 issues).
 
+**Content review gate:** any PR that changes learning content (`src/content/`, `src/exam/`, `src/grammar/`, `src/partners/`, `data/`, `assets/art/`, content docs) is blocked by the `content-review` check until the content review thread has reviewed its latest commit and added the label `content-review-passed`. Every new push removes the label. Never merge while that check is red, and never add the label yourself. See `docs/content-rules/review.md`.
+
 Hui's standing rule: whenever a change or a problem Hui raises about a page is not covered by these rules, add the new rule to the right file in the same change. When Hui sets a new rule, add it the same day.
