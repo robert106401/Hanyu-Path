@@ -257,7 +257,7 @@ export const WORK_B_SHIFT: Unit = {
             { reply: say(['等', '白天', '的', '同事', '来', '了', '，', '跟', '他', '说', '清楚', '再', '走', '。'], "Wait for the day-shift colleague, tell him everything, then go.", 'Menunggu rekan sif pagi datang, menjelaskan semuanya, baru pulang.') },
             {
               reply: say(['把', '本子', '放', '在', '桌子', '上', '就', '可以', '走', '了', '。'], 'Leave the book on the table and I can go.', 'Taruh buku di meja, lalu boleh pulang.'),
-              reaction: say(['只', '放', '本子', '不', '行', '，', '要', '跟', '他', '说', '清楚', '。'], "Just leaving the book isn't enough. You have to tell him.", 'Cuma menaruh buku tidak cukup, harus dijelaskan ke dia.'),
+              reaction: say(['只_zhi', '放', '本子', '不', '行', '，', '要', '跟', '他', '说', '清楚', '。'], "Just leaving the book isn't enough. You have to tell him.", 'Cuma menaruh buku tidak cukup, harus dijelaskan ke dia.'),
             },
             {
               reply: say(['八', '点', '一', '到', '就', '走', '，', '这', '是', '规定', '。'], "I go the moment it's eight. That's the rule.", 'Begitu jam delapan langsung pulang, itu aturannya.'),
