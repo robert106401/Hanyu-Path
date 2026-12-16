@@ -171,7 +171,7 @@ export const STUDY_ARRIVE_ENROL: Unit = {
           history: [],
           prompt: say(['里兹基', '，', '欢迎', '！', '护照', '和', '照片', '都', '带', '了', '吗', '？'], 'Welcome, Rizky! Have you brought your passport and photos?', 'Selamat datang, Rizky! Paspor dan fotonya sudah dibawa?'),
           options: [
-            { reply: say(['带', '了', '。', '这', '是', '护照', '，', '照片', '和', '学校', '的', '通知', '。'], "Yes. Here are my passport, photos and the university's notice.", 'Sudah. Ini paspor, foto, dan surat dari kampus.') },
+            { reply: say(['带', '了', '。', '这', '是', '护照', '、', '照片', '和', '学校', '的', '通知', '。'], "Yes. Here are my passport, photos and the university's notice.", 'Sudah. Ini paspor, foto, dan surat dari kampus.') },
             {
               reply: say(['周老师', '好', '，', '我', '很', '好', '。'], "Hello Ms Zhou, I'm fine.", 'Halo Bu Zhou, saya baik.'),
               reaction: say(['好', '。', '那', '你', '的', '护照', '和', '照片', '呢', '？'], 'Good. And your passport and photos?', 'Baik. Lalu paspor dan fotomu?'),

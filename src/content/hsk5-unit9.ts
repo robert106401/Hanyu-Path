@@ -69,7 +69,7 @@ const POLICE: Passage = {
     {
       speaker: Character.Rina,
       sentence: say(
-        ['有', '一些', '现金', '，', '两', '张', '银行卡', '，', '还', '有', '我', '的', '身份证', '。'],
+        ['有', '一些', '现金', '、', '两', '张', '银行卡', '，', '还', '有', '我', '的', '身份证', '。'],
         'Some cash, two bank cards and my ID card.',
         'Ada uang tunai, dua kartu bank, dan KTP saya.',
       ),

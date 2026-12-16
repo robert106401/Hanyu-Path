@@ -29,7 +29,7 @@ const FLAT_AD: Material = {
       side: '5 min',
     },
     {
-      words: say(['有', '空调', '，', '洗衣机', '和', '冰箱'], 'Air conditioning, washing machine and fridge', 'Ada AC, mesin cuci, dan kulkas'),
+      words: say(['有', '空调', '、', '洗衣机', '和', '冰箱'], 'Air conditioning, washing machine and fridge', 'Ada AC, mesin cuci, dan kulkas'),
       side: '✓',
     },
   ],

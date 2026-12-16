@@ -341,7 +341,7 @@ const NEIGHBOUR: Passage = {
     {
       speaker: Character.Rina,
       sentence: say(
-        ['写', '教育', '方面', '的', '问题', '，', '比如', '补习', '，', '近视', '和', '升学', '压力', '。'],
+        ['写', '教育', '方面', '的', '问题', '，', '比如', '补习', '、', '近视', '和', '升学', '压力', '。'],
         'Hot topics in education, like tutoring, short sight and the pressure to get into good schools.',
         'Topik hangat pendidikan, misalnya les, rabun jauh, dan tekanan melanjutkan sekolah.',
       ),

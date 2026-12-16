@@ -27,7 +27,7 @@ const PASSAGE: Passage = {
       sentence: say(
         ['老师', '，', '黑板', '上', '的', '字', '我', '看', '不', '清楚', '。'],
         "Teacher, I can't see the words on the blackboard clearly.",
-        'Bu Guru, saya tidak bisa melihat tulisan di papan tulis dengan jelas.',
+        'Pak Guru, saya tidak bisa melihat tulisan di papan tulis dengan jelas.',
       ),
     },
     {
@@ -43,7 +43,7 @@ const PASSAGE: Passage = {
       sentence: say(
         ['老师', '，', '这个', '句子', '是', '什么', '意思', '？', '我', '听', '不', '懂', '。'],
         "Teacher, what does this sentence mean? I don't understand it.",
-        'Bu Guru, kalimat ini artinya apa? Saya tidak mengerti.',
+        'Pak Guru, kalimat ini artinya apa? Saya tidak mengerti.',
       ),
     },
     {

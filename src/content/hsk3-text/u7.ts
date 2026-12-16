@@ -33,9 +33,9 @@ const PASSAGE: Passage = {
     {
       speaker: Character.Rina,
       sentence: say(
-        ['鸡', '吧', '。', '我', '还', '想', '喝', '饮料', '或者', '矿泉水', '。'],
-        "Chicken. I'd also like a soft drink or mineral water.",
-        'Ayam saja. Aku juga mau minuman atau air mineral.',
+        ['我', '吃', '鸡', '。', '我', '还', '想', '喝', '饮料', '或者', '矿泉水', '。'],
+        "I'll have chicken. I'd also like a soft drink or mineral water.",
+        'Aku makan ayam. Aku juga mau minuman atau air mineral.',
       ),
     },
     {

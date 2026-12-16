@@ -19,7 +19,7 @@ const PERMIT: Material = {
     { words: say(['入学', '以后', '三', '十', '天', '以内', '办', '好'], 'Done within 30 days of enrolling', 'Selesai dalam 30 hari setelah daftar ulang'), side: '30' },
     { words: say(['先', '体检', '，', '再', '办', '居留证'], 'Health check first, then the residence permit', 'Cek kesehatan dulu, lalu izin tinggal') },
     { words: say(['体检', '那', '天', '要', '空腹'], 'Do not eat before the health check', 'Jangan makan sebelum cek kesehatan'), side: '8:00' },
-    { words: say(['带', '护照', '，', '照片', '和', '学生', '证'], 'Bring your passport, photos and student card', 'Bawa paspor, foto, dan kartu mahasiswa') },
+    { words: say(['带', '护照', '、', '照片', '和', '学生', '证'], 'Bring your passport, photos and student card', 'Bawa paspor, foto, dan kartu mahasiswa') },
   ],
 };
 

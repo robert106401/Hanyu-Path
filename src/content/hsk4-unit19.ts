@@ -105,7 +105,7 @@ export const HSK4_UNIT19: Unit = {
             say(['他们', '俩', '是', '好', '朋友', '。'], 'The two of them are good friends.', 'Mereka berdua bersahabat.'),
             say(['我', '的', '父母', '在', '家', '。'], 'My parents are at home.', 'Orang tua saya di rumah.'),
             say(
-              ['四', '口', '人', '，', '父母', '，', '哥哥', '和', '我', '。'],
+              ['四', '口', '人', '，', '父母', '、', '哥哥', '和', '我', '。'],
               'Four: my parents, my older brother and me.',
               'Empat orang: orang tua, kakak laki-laki, dan saya.',
             ),

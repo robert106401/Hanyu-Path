@@ -28,7 +28,7 @@ const U23_TALK: Passage = {
     { speaker: Character.Wang, sentence: say(['太', '好', '了', '！', '你们', '准备', '得', '怎么样', '了', '？'], 'Great! How are your preparations going?', 'Bagus! Bagaimana persiapan kalian?') },
     { speaker: Character.Rina, sentence: say(['我们', '每', '天', '练习', '一', '个', '小时', '，', '可是', '我', '还是', '有点儿', '担心', '。'], 'We practise an hour every day, but I\'m still a bit worried.', 'Kami berlatih satu jam setiap hari, tapi aku masih agak khawatir.') },
     { speaker: Character.Wang, sentence: say(['别', '担心', '，', '不管', '结果', '怎么样', '，', '参加', '就', '很', '好', '。'], 'Don\'t worry. Whatever the result, taking part is great.', 'Jangan khawatir. Apa pun hasilnya, ikut saja sudah bagus.') },
-    { speaker: Character.Rina, sentence: say(['谢谢', '老师', '，', '我们', '一定', '努力', '。'], 'Thank you, Teacher. We\'ll do our best.', 'Terima kasih, Bu. Kami pasti berusaha.') },
+    { speaker: Character.Rina, sentence: say(['谢谢', '老师', '，', '我们', '一定', '努力', '。'], 'Thank you, Teacher. We\'ll do our best.', 'Terima kasih, Pak. Kami pasti berusaha.') },
   ],
 };
 /**

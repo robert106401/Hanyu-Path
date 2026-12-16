@@ -309,7 +309,7 @@ export const HSK4_UNIT24: Unit = {
           prompt: say(['你', '的', '作文', '写', '得', '不', '错', '，', '可是', '这', '句', '的', '说法', '不', '对', '。'], 'Your essay is good, but this sentence is phrased wrongly.', 'Karanganmu bagus, tapi kalimat ini cara mengatakannya salah.'),
           options: [
             say(['我', '不', '喜欢', '汉字', '。'], 'I don’t like Chinese characters.', 'Saya tidak suka hanzi.'),
-            say(['谢谢', '老师', '，', '我', '马上', '改', '。'], 'Thank you, I will correct it right away.', 'Terima kasih, Bu Guru, saya segera memperbaikinya.'),
+            say(['谢谢', '老师', '，', '我', '马上', '改', '。'], 'Thank you, I will correct it right away.', 'Terima kasih, Pak Guru, saya segera memperbaikinya.'),
             say(['今天', '星期', '五', '。'], 'Today is Friday.', 'Hari ini hari Jumat.'),
           ],
           answer: 1,
@@ -347,7 +347,7 @@ export const HSK4_UNIT24: Unit = {
         {
           kind: K.NewWord,
           word: '等_deng2',
-          example: say(['图书馆', '里', '有', '小说', '，', '杂志', '等', '很', '多', '书', '。'], 'The library has novels, magazines and many other kinds of books.', 'Perpustakaan punya novel, majalah, dan banyak buku lainnya.'),
+          example: say(['图书馆', '里', '有', '小说', '、', '杂志', '等', '很', '多', '书', '。'], 'The library has novels, magazines and many other kinds of books.', 'Perpustakaan punya novel, majalah, dan banyak buku lainnya.'),
         },
         {
           kind: K.NewWord,
@@ -365,7 +365,7 @@ export const HSK4_UNIT24: Unit = {
               id: '等 (děng) setelah daftar berarti "dan sebagainya". 者 setelah kata kerja membentuk "orang yang melakukannya": 报名者 "pendaftar". 之 adalah 的 yang formal: 之一 "salah satu". 就是 (sering dengan 了) di akhir berarti "lakukan saja, itu saja".',
             },
             examples: [
-              say(['我', '喜欢', '看', '小说', '，', '杂志', '等', '。'], 'I like reading novels, magazines and so on.', 'Saya suka membaca novel, majalah, dan sebagainya.'),
+              say(['我', '喜欢', '看', '小说', '、', '杂志', '等', '。'], 'I like reading novels, magazines and so on.', 'Saya suka membaca novel, majalah, dan sebagainya.'),
               say(['这', '是', '我', '最', '喜欢', '的', '作品', '之', '一', '。'], 'This is one of my favourite works.', 'Ini salah satu karya favorit saya.'),
               say(['有', '问题', '问', '我', '就是', '了', '。'], 'If you have a question, just ask me.', 'Kalau ada pertanyaan, tanya saya saja.'),
             ],
@@ -376,7 +376,7 @@ export const HSK4_UNIT24: Unit = {
           speaker: Character.Wang,
           prompt: say(
             [
-              '丽娜', '很', '喜欢', '读', '书', '。', '她', '看', '小说', '，', '杂志', '等', '。', '上', '个', '月', '，', '她', '把', '一', '本', '中国', '小说', '翻译', '给',
+              '丽娜', '很', '喜欢', '读', '书', '。', '她', '看', '小说', '、', '杂志', '等', '。', '上', '个', '月', '，', '她', '把', '一', '本', '中国', '小说', '翻译', '给',
               '家', '人', '看', '。', '大家', '都', '说', '很', '有趣', '。', '丽娜', '翻译', '了', '什么', '？',
             ],
             'Rina loves reading. She reads novels, magazines and so on. Last month she translated a Chinese novel for her family to read. Everyone said it was very interesting. What did Rina translate?',
