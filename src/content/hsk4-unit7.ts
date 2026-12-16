@@ -282,11 +282,12 @@ export const HSK4_UNIT7: Unit = {
     {
       id: 'hsk4-u7-l5',
       title: { en: 'Too much to finish', id: 'Terlalu banyak untuk dihabiskan' },
-      teaches: ['盒子', '盒', '袋子', '塑料', '刀'],
+      teaches: ['盒子', '盒', '了_liao', '袋子', '塑料', '刀'],
       exercises: [
         { kind: K.NewWord, word: '盒子', example: say(['这', '个', '盒子', '里', '是', '什么', '？'], "What's in this box?", 'Apa isi kotak ini?') },
         { kind: K.NewWord, word: '盒', example: say(['我', '买', '了', '一', '盒', '巧克力', '。'], 'I bought a box of chocolates.', 'Saya membeli sekotak cokelat.') },
         { kind: K.ChooseMeaning, word: '盒子', options: ['盒子', '袋子', '刀'] },
+        { kind: K.NewWord, word: '了_liao', example: say(['一', '盒', '巧克力', '，', '我', '一', '个', '人', '吃', '不', '了_liao', '。'], "I can't finish a whole box of chocolates by myself.", 'Sekotak cokelat, aku tidak sanggup menghabiskannya sendirian.') },
         {
           kind: K.Grammar,
           card: {

@@ -35,7 +35,7 @@ export const HSK5_U22_WORDS = {
   说不定: { hanzi: '说不定', pinyin: 'shuōbudìng', level: 5, gloss: { en: "perhaps; maybe", id: "mungkin saja" } },
   损失: { hanzi: '损失', pinyin: 'sǔnshī', level: 5, gloss: { en: "loss; to lose", id: "kerugian; merugi" } },
   天空: { hanzi: '天空', pinyin: 'tiānkōng', level: 5, gloss: { en: "the sky", id: "langit" } },
-  天上: { hanzi: '天上', pinyin: 'tiānshang', level: 5, gloss: { en: "up in the sky", id: "di langit" } },
+  天上: { hanzi: '天上', pinyin: 'tiānshàng', level: 5, gloss: { en: "up in the sky", id: "di langit" } },
   雾: { hanzi: '雾', pinyin: 'wù', level: 5, gloss: { en: "fog", id: "kabut" } },
   现象: { hanzi: '现象', pinyin: 'xiànxiàng', level: 5, gloss: { en: "phenomenon", id: "fenomena; gejala" } },
   响声: { hanzi: '响声', pinyin: 'xiǎngshēng', level: 5, gloss: { en: "loud sound; noise", id: "bunyi keras" } },

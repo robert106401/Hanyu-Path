@@ -13,7 +13,7 @@ export const HSK6_U1_WORDS = {
   期限: { hanzi: '期限', pinyin: 'qīxiàn', level: 6, gloss: { en: 'time limit', id: 'batas waktu' } },
   延期: { hanzi: '延期', pinyin: 'yánqī', level: 6, gloss: { en: 'to postpone; to extend', id: 'menunda; memperpanjang' } },
   得知: { hanzi: '得知', pinyin: 'dézhī', level: 6, gloss: { en: 'to learn of; to find out', id: 'mengetahui; mendapat kabar' } },
-  不料: { hanzi: '不料', pinyin: 'bùliào', level: 6, gloss: { en: 'unexpectedly; to one’s surprise', id: 'tak disangka' } },
+  不料: { hanzi: '不料', pinyin: 'búliào', level: 6, gloss: { en: 'unexpectedly; to one’s surprise', id: 'tak disangka' } },
   答复: { hanzi: '答复', pinyin: 'dáfù', level: 6, gloss: { en: 'formal reply; to reply', id: 'jawaban resmi; menjawab' } },
   优异: { hanzi: '优异', pinyin: 'yōuyì', level: 6, gloss: { en: 'outstanding', id: 'sangat unggul' } },
   荣誉: { hanzi: '荣誉', pinyin: 'róngyù', level: 6, gloss: { en: 'honour', id: 'kehormatan' } },

@@ -35,7 +35,7 @@ export const HSK6_U44_WORDS = {
   日后: { hanzi: '日后', pinyin: 'rìhòu', level: 6, gloss: { en: 'in the future', id: 'di kemudian hari' } },
   时光: { hanzi: '时光', pinyin: 'shíguāng', level: 6, gloss: { en: 'time; days', id: 'masa; waktu' } },
   岁月: { hanzi: '岁月', pinyin: 'suìyuè', level: 6, gloss: { en: 'years; time', id: 'tahun-tahun; masa' } },
-  痛快: { hanzi: '痛快', pinyin: 'tòngkuai', level: 6, gloss: { en: 'delighted; to one\'s heart\'s content', id: 'puas; lega' } },
+  痛快: { hanzi: '痛快', pinyin: 'tòngkuài', level: 6, gloss: { en: 'delighted; to one\'s heart\'s content', id: 'puas; lega' } },
   往后: { hanzi: '往后', pinyin: 'wǎnghòu', level: 6, gloss: { en: 'from now on', id: 'ke depannya' } },
   先前: { hanzi: '先前', pinyin: 'xiānqián', level: 6, gloss: { en: 'before; previously', id: 'sebelumnya' } },
   向往: { hanzi: '向往', pinyin: 'xiàngwǎng', level: 6, gloss: { en: 'to yearn for', id: 'mendambakan' } },

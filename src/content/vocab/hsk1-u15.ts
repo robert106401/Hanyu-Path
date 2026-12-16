@@ -35,7 +35,7 @@ export const HSK1_U15_WORDS = {
 
   小朋友: {
     hanzi: '小朋友',
-    pinyin: 'xiǎopéngyou',
+    pinyin: 'xiǎopéngyǒu',
     level: 1,
     gloss: { en: 'kid (friendly way to say)', id: 'adik kecil (sapaan anak)' },
   },

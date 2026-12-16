@@ -346,6 +346,18 @@ export const HSK4_U7_SCENES: Partial<Record<WordId, () => ReactNode>> = {
       <Word x={80} y={112} text="1" size={14} color={COLORS.red} />
     </G>
   ),
+  // 吃不了: more bowls than one person can finish.
+  了_liao: () => (
+    <G>
+      <Card color={COLORS.goldSoft} />
+      {[0, 1, 2].map((i) => (
+        <Bowl key={i} x={8 + i * 50} y={58} rice />
+      ))}
+      <Bowl x={33} y={30} rice />
+      <Bowl x={83} y={30} rice />
+      <Path d="M118 14 l24 24 M142 14 l-24 24" stroke={COLORS.red} strokeWidth={5} strokeLinecap="round" />
+    </G>
+  ),
   袋子: () => (
     <G>
       <Card color={COLORS.jadeSoft} />

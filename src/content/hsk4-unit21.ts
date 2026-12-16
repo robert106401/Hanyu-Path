@@ -251,7 +251,7 @@ export const HSK4_UNIT21: Unit = {
           ],
           answer: 2,
         },
-        { kind: K.Tone, word: '费用', options: ['fèiyòng', 'fēiyòng', 'fèiyóng'] },
+        { kind: K.Tone, word: '费用', options: ['fèiyong', 'fēiyong', 'féiyong'] },
         {
           kind: K.Speak,
           sentence: say(['办理', '这', '张', '卡', '没有', '费用', '。'], 'There is no charge for opening this card.', 'Membuat kartu ini tidak ada biayanya.'),

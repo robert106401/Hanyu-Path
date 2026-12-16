@@ -278,7 +278,7 @@ export const HSK4_UNIT8: Unit = {
           answer: 0,
         },
         { kind: K.ChooseHanzi, word: '及时', options: ['及时', '严重', '流'] },
-        { kind: K.Tone, word: '血', options: ['xuè', 'xuē', 'xuě'] },
+        { kind: K.Tone, word: '血', options: ['xiě', 'xiē', 'xié'] },
         { kind: K.Speak, sentence: say(['别', '担心', '，', '你', '的', '病', '不', '严重', '。'], "Don't worry, your illness isn't serious.", 'Jangan khawatir, penyakitmu tidak parah.') },
         { kind: K.Write, word: '卫生', char: '卫' },
         { kind: K.Match, words: ['血', '流', '严重', '及时', '卫生'] },

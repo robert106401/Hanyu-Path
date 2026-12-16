@@ -22,7 +22,7 @@ export const HSK1_CORE_WORDS = {
   吗: { hanzi: '吗', pinyin: 'ma', level: 1, gloss: { en: '(yes/no question)', id: '(partikel tanya)' } },
   呢: { hanzi: '呢', pinyin: 'ne', level: 1, gloss: { en: 'and …? (follow-up)', id: 'bagaimana dengan …?' } },
 
-  学生: { hanzi: '学生', pinyin: 'xuésheng', level: 1, gloss: { en: 'student', id: 'pelajar' } },
+  学生: { hanzi: '学生', pinyin: 'xuéshēng', level: 1, gloss: { en: 'student', id: 'pelajar' } },
   人: { hanzi: '人', pinyin: 'rén', level: 1, gloss: { en: 'person', id: 'orang' } },
   中国: { hanzi: '中国', pinyin: 'Zhōngguó', level: 1, gloss: { en: 'China', id: 'Tiongkok' } },
   不: { hanzi: '不', pinyin: 'bù', level: 1, gloss: { en: 'not', id: 'tidak' } },

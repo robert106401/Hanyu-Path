@@ -41,8 +41,8 @@ export const HSK1_UNIT14: Unit = {
             title: { en: '〔一级 27〕 喂 on the phone', id: '〔一级 27〕 喂 di telepon' },
             pattern: '喂，+ greeting or question',
             rule: {
-              en: '喂 (wéi) is what you say when you answer or start a phone call, like "Hello?". Put it first, then a comma. Face to face, say 你好 instead.',
-              id: '喂 (wéi) diucapkan saat menjawab atau memulai telepon, seperti "Halo?". Letakkan di depan, lalu koma. Saat bertatap muka, ucapkan 你好.',
+              en: '喂 (wèi) is what you say when you answer or start a phone call, like "Hello?". Put it first, then a comma. Face to face, say 你好 instead.',
+              id: '喂 (wèi) diucapkan saat menjawab atau memulai telepon, seperti "Halo?". Letakkan di depan, lalu koma. Saat bertatap muka, ucapkan 你好.',
             },
             examples: [
               say(['喂', '，', '你好', '！'], 'Hello?', 'Halo?'),
