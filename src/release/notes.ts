@@ -1,13 +1,40 @@
 import type { Gloss } from '../content/types';
 
-/** Release is one published version of the app and what changed in it, in learners' words. */
+/** NoteKind says what sort of change a release note is, shown as a coloured label beside it. */
+export const NoteKind = {
+  /** New is something learners can do that they could not before. */
+  New: 'new',
+  /** Content is new lessons, words, exams or pictures. */
+  Content: 'content',
+  /** Smarter is the app choosing better for the learner: what to practise, where to start. */
+  Smarter: 'smarter',
+  /** Improved is something that already existed and is now easier or nicer to use. */
+  Improved: 'improved',
+  /** Fixed is a problem that no longer happens. */
+  Fixed: 'fixed',
+} as const;
+export type NoteKind = (typeof NoteKind)[keyof typeof NoteKind];
+
+/** ReleaseNote is one change in a release, in learners' words. */
+export type ReleaseNote = { kind: NoteKind; text: Gloss };
+
+/** Highlight is one of a release's most valuable changes, with why it matters to the learner. */
+export type Highlight = ReleaseNote & { why: Gloss };
+
+/** Release is one published version of the app and what changed in it. */
 export type Release = {
   /** version matches "version" in app.json when this release is the newest. */
   version: string;
   /** date is the day it went live, as YYYY-MM-DD. */
   date: string;
-  notes: readonly Gloss[];
+  /** highlights are the one to three changes that matter most, most valuable first. */
+  highlights: readonly Highlight[];
+  /** notes are the other changes, most valuable first. */
+  notes: readonly ReleaseNote[];
 };
+
+/** MAX_HIGHLIGHTS keeps each release's highlights to the few that truly stand out. */
+export const MAX_HIGHLIGHTS = 3;
 
 /**
  * RELEASES is the app's release history, newest first, shown under Me › Software version.
@@ -19,60 +46,135 @@ export const RELEASES: readonly Release[] = [
   {
     version: '1.1.0',
     date: '2026-12-16',
-    notes: [
+    highlights: [
       {
-        en: 'Me › Software version shows which version you have and what changed in each release.',
-        id: 'Saya › Versi aplikasi menunjukkan versi yang kamu pakai dan apa yang berubah di tiap rilis.',
+        kind: NoteKind.New,
+        text: { en: 'What’s new, in Me › Software version', id: 'Yang baru, di Saya › Versi aplikasi' },
+        why: {
+          en: 'See how the app gets better for you with each update, and which changes matter most.',
+          id: 'Lihat bagaimana aplikasi makin baik untukmu di tiap pembaruan, dan perubahan mana yang paling penting.',
+        },
       },
     ],
+    notes: [],
   },
   {
     version: '1.0.0',
     date: '2026-12-15',
+    highlights: [
+      {
+        kind: NoteKind.Content,
+        text: { en: 'Pictures for over 2,700 words', id: 'Gambar untuk lebih dari 2.700 kata' },
+        why: {
+          en: 'A word you can see is easier to remember than a word you only read.',
+          id: 'Kata yang bisa kamu lihat lebih mudah diingat daripada kata yang hanya kamu baca.',
+        },
+      },
+      {
+        kind: NoteKind.Smarter,
+        text: { en: 'Weak spots practice', id: 'Latihan titik lemah' },
+        why: {
+          en: 'The app finds the grammar and question types you miss most and gives you short 10-question rounds on them, so your time goes where it helps.',
+          id: 'Aplikasi menemukan tata bahasa dan jenis soal yang paling sering salah, lalu memberi latihan singkat 10 soal, jadi waktumu terpakai di tempat yang tepat.',
+        },
+      },
+      {
+        kind: NoteKind.Improved,
+        text: { en: 'Mock exams that feel like the real test', id: 'Ujian simulasi yang terasa seperti tes asli' },
+        why: {
+          en: 'Sample questions first, a timer for listening, then a review of only what you got wrong: fewer surprises on exam day.',
+          id: 'Contoh soal dulu, waktu untuk menyimak, lalu ulasan hanya untuk yang salah: lebih sedikit kejutan di hari ujian.',
+        },
+      },
+    ],
     notes: [
-      { en: 'Illustrations for HSK 1–4 words and all three lines, plus concrete HSK 5–6 words.', id: 'Ilustrasi untuk kata HSK 1–4 dan ketiga jalur, serta kata konkret HSK 5–6.' },
-      { en: 'Grammar book follows the 2025 syllabus point by point, with clearer examples.', id: 'Buku tata bahasa mengikuti silabus 2025 poin demi poin, dengan contoh yang lebih jelas.' },
-      { en: 'Mock exams: example pages, listening countdown, and review of wrong answers only.', id: 'Ujian simulasi: halaman contoh, hitung mundur menyimak, dan tinjau jawaban salah saja.' },
-      { en: 'Weak spots on the Mistakes page, with 10-question practice rounds.', id: 'Titik lemah di halaman Kesalahan, dengan latihan 10 soal.' },
-      { en: 'Me fits on one screen; achievements, lines and appearance are one tap away.', id: 'Halaman Saya muat satu layar; pencapaian, jalur, dan tampilan cukup satu ketukan.' },
-      { en: 'Calmer motion and small touches when you answer, finish and level up.', id: 'Gerakan lebih tenang dan sentuhan kecil saat menjawab, selesai, dan naik level.' },
-      { en: 'Splash screen with name and slogan, calmer share cards, Explore pictures.', id: 'Layar pembuka dengan nama dan slogan, kartu bagikan lebih tenang, gambar di Jelajah.' },
-      { en: 'Works on iPhone and Android through Expo Go, from the same code as the web.', id: 'Bisa di iPhone dan Android lewat Expo Go, dari kode yang sama dengan web.' },
+      { kind: NoteKind.Content, text: { en: 'Every grammar point now has examples that show exactly how it works.', id: 'Setiap poin tata bahasa kini punya contoh yang menunjukkan cara pakainya dengan jelas.' } },
+      { kind: NoteKind.New, text: { en: 'Learn on your phone as well as the web, with the same progress.', id: 'Belajar di ponsel maupun di web, dengan kemajuan yang sama.' } },
+      { kind: NoteKind.Improved, text: { en: 'Your progress, achievements and settings are easier to find on Me.', id: 'Kemajuan, pencapaian, dan pengaturanmu lebih mudah ditemukan di Saya.' } },
+      { kind: NoteKind.Improved, text: { en: 'Smoother, calmer screens, with small rewards when you get answers right.', id: 'Layar lebih halus dan tenang, dengan hadiah kecil saat jawabanmu benar.' } },
     ],
   },
   {
     version: '0.4.0',
     date: '2026-12-14',
+    highlights: [
+      {
+        kind: NoteKind.Content,
+        text: { en: 'HSK 5 and HSK 6, with mock exams', id: 'HSK 5 dan HSK 6, dengan ujian simulasi' },
+        why: {
+          en: 'One app takes you from your first word all the way to the advanced exam.',
+          id: 'Satu aplikasi membawamu dari kata pertama sampai ujian tingkat lanjut.',
+        },
+      },
+      {
+        kind: NoteKind.New,
+        text: { en: 'Grammar book with every HSK 1–6 point', id: 'Buku tata bahasa dengan semua poin HSK 1–6' },
+        why: {
+          en: 'When a sentence confuses you, look the point up in seconds.',
+          id: 'Saat sebuah kalimat membingungkan, cari poinnya dalam hitungan detik.',
+        },
+      },
+    ],
     notes: [
-      { en: 'New name: Mandarin Lines, at mandarinlines.com.', id: 'Nama baru: Mandarin Lines, di mandarinlines.com.' },
-      { en: 'HSK 5 and HSK 6 courses, with mock exams for both.', id: 'Kursus HSK 5 dan HSK 6, dengan ujian simulasi untuk keduanya.' },
-      { en: 'Grammar book with every HSK 1–6 grammar point.', id: 'Buku tata bahasa dengan semua poin tata bahasa HSK 1–6.' },
-      { en: 'More Daily life, Work and Study in China units.', id: 'Lebih banyak unit Kehidupan sehari-hari, Kerja, dan Studi di Tiongkok.' },
-      { en: 'Sign in or continue as a guest right after the intro; five tabs with Explore in the middle.', id: 'Masuk atau lanjut sebagai tamu setelah pengantar; lima tab dengan Jelajah di tengah.' },
+      { kind: NoteKind.Content, text: { en: 'More real-life lessons for daily life, work and studying in China.', id: 'Lebih banyak pelajaran untuk kehidupan sehari-hari, kerja, dan kuliah di Tiongkok.' } },
+      { kind: NoteKind.New, text: { en: 'Save your progress with an account, or start right away as a guest.', id: 'Simpan kemajuanmu dengan akun, atau langsung mulai sebagai tamu.' } },
+      { kind: NoteKind.New, text: { en: 'New name, Mandarin Lines: find us at mandarinlines.com.', id: 'Nama baru, Mandarin Lines: temukan kami di mandarinlines.com.' } },
     ],
   },
   {
     version: '0.3.0',
     date: '2026-12-13',
+    highlights: [
+      {
+        kind: NoteKind.Content,
+        text: { en: 'Daily life, Work and Study in China lines', id: 'Jalur Kehidupan sehari-hari, Kerja, dan Studi di Tiongkok' },
+        why: {
+          en: 'Chinese you can use this week: at the shop, at work or on campus, not just in the exam.',
+          id: 'Bahasa Mandarin yang bisa kamu pakai minggu ini: di toko, di kantor, atau di kampus, bukan hanya di ujian.',
+        },
+      },
+      {
+        kind: NoteKind.Smarter,
+        text: { en: 'Start at your level', id: 'Mulai dari levelmu' },
+        why: {
+          en: 'Already know some Chinese? A short test lets you skip what you know.',
+          id: 'Sudah bisa sedikit Mandarin? Tes singkat membuatmu bisa melewati yang sudah kamu tahu.',
+        },
+      },
+    ],
     notes: [
-      { en: 'Daily life, Work and Study in China lines, with a line map.', id: 'Jalur Kehidupan sehari-hari, Kerja, dan Studi di Tiongkok, dengan peta jalur.' },
-      { en: 'Level test, and skipping ahead with a short test.', id: 'Tes level, dan lompat ke depan dengan tes singkat.' },
-      { en: 'Share cards for your progress.', id: 'Kartu bagikan untuk kemajuanmu.' },
-      { en: 'Online courses from UPER Education in Explore.', id: 'Kursus daring dari UPER Education di Jelajah.' },
+      { kind: NoteKind.New, text: { en: 'Find online Chinese courses from UPER Education in Explore.', id: 'Temukan kursus Mandarin daring dari UPER Education di Jelajah.' } },
+      { kind: NoteKind.New, text: { en: 'Share your progress with friends.', id: 'Bagikan kemajuanmu ke teman.' } },
     ],
   },
   {
     version: '0.2.0',
     date: '2026-12-13',
+    highlights: [
+      {
+        kind: NoteKind.Content,
+        text: { en: 'Complete HSK 1–4 courses', id: 'Kursus HSK 1–4 lengkap' },
+        why: {
+          en: 'Every word and grammar point follows the new 2025 HSK syllabus, so you learn what the exam asks.',
+          id: 'Setiap kata dan poin tata bahasa mengikuti silabus HSK 2025 yang baru, jadi kamu belajar yang diujikan.',
+        },
+      },
+    ],
     notes: [
-      { en: 'HSK 1–4 courses on the 2025 syllabus.', id: 'Kursus HSK 1–4 sesuai silabus 2025.' },
-      { en: 'HSK 1 and HSK 2 mock exams.', id: 'Ujian simulasi HSK 1 dan HSK 2.' },
-      { en: 'Achievements, badges and day streaks; several looks to choose from.', id: 'Pencapaian, lencana, dan hari beruntun; beberapa tampilan untuk dipilih.' },
+      { kind: NoteKind.Content, text: { en: 'Practise with HSK 1 and HSK 2 mock exams.', id: 'Berlatih dengan ujian simulasi HSK 1 dan HSK 2.' } },
+      { kind: NoteKind.New, text: { en: 'Badges and daily streaks to keep you going, and looks to make the app your own.', id: 'Lencana dan hari beruntun supaya kamu tetap semangat, dan tampilan pilihan sesuai seleramu.' } },
     ],
   },
   {
     version: '0.1.0',
     date: '2026-12-12',
-    notes: [{ en: 'First playable lesson: HSK 1 Unit 1 on the web.', id: 'Pelajaran pertama yang bisa dimainkan: HSK 1 Unit 1 di web.' }],
+    highlights: [
+      {
+        kind: NoteKind.New,
+        text: { en: 'Your first Chinese lesson', id: 'Pelajaran Mandarin pertamamu' },
+        why: { en: 'Start right in the browser, with nothing to install.', id: 'Mulai langsung di browser, tanpa perlu memasang apa pun.' },
+      },
+    ],
+    notes: [],
   },
 ];
