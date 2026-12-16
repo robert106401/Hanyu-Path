@@ -1,4 +1,5 @@
 import { BRAND_COLORS, ICON_RADIUS, iconTransform, markParts } from '../brand/mark';
+import { STANDARD_UI } from '../palette';
 import { LINES } from '../content/lines';
 import type { Locale } from '../content/types';
 import { SHARE_URL } from '../share.shared';
@@ -15,7 +16,7 @@ const INNER = GRID - PAD * 2;
 const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", sans-serif';
 const SERIF = '"Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", STSong, serif';
 
-const HSK_RED = '#E5534B';
+const [HSK_RED, LIFE_GREEN, WORK_BLUE, STUDY_PURPLE] = BRAND_COLORS.lines;
 const SMALL = 9;
 const BODY = 12;
 
@@ -23,13 +24,13 @@ type Palette = { bg: string; ink: string; muted: string; accent: string; line: s
 
 function paletteFor(card: ShareCard, route: boolean): Palette {
   const id = card.kind === ShareKind.Unit ? card.unit.id : '';
-  const accent = id.startsWith('life-') ? '#14A08A'
-    : id.startsWith('work-') ? '#3D5A99'
-    : id.startsWith('study-') ? '#7B4FA6'
+  const accent = id.startsWith('life-') ? LIFE_GREEN
+    : id.startsWith('work-') ? WORK_BLUE
+    : id.startsWith('study-') ? STUDY_PURPLE
     : HSK_RED;
   return route
-    ? { bg: '#17161D', ink: '#FFFFFF', muted: '#C6C6CB', line: '#85858D', accent }
-    : { bg: '#FBFAF7', ink: '#22212A', muted: '#6C6875', line: '#CECED2', accent };
+    ? { bg: BRAND_COLORS.night, ink: BRAND_COLORS.station, muted: STANDARD_UI.line, line: STANDARD_UI.muted, accent }
+    : { bg: STANDARD_UI.bg, ink: STANDARD_UI.ink, muted: STANDARD_UI.muted, line: STANDARD_UI.lineEdge, accent };
 }
 
 /** Pen wraps a canvas context with the few drawing moves a card needs, all in grid units. */
@@ -311,17 +312,15 @@ const goalOf = (id: string, locale: Locale) => UNIT_GOALS[id]?.[locale];
 
 function proofUnit(pen: Pen, card: UnitCard, story: boolean, locale: Locale, name: string) {
   const kickerText = st(locale, 'unitChip', { level: card.unit.level, n: card.number });
-  const layout = () => {
+  const boxTop = (() => {
     kicker(pen, kickerText, name, locale);
-    let y = headline(pen, st(locale, 'proofUnit', { goal: card.goal[locale] }), 50, {
+    const y = headline(pen, st(locale, 'proofUnit', { goal: card.goal[locale] }), 50, {
       size: story ? 32 : 25,
       maxLines: story ? 4 : 3,
       min: story ? 22 : 18,
     });
-    y += story ? 26 : 18;
-    return y;
-  };
-  const boxTop = layout();
+    return y + (story ? 26 : 18);
+  })();
   const boxH = story ? 96 : 82;
   pen.box(PAD, boxTop, INNER, boxH, 15, pen.ink.bg, pen.ink.line);
   tag(pen, `${zh(ZH.canSay)} · ${st(locale, 'tagSay')}`, PAD + 12, boxTop);
@@ -348,15 +347,14 @@ function proofLevel(pen: Pen, card: LevelCard, story: boolean, locale: Locale, n
   const facts = [card.minutes > 0 ? st(locale, 'levelTime', { time: studyTime(locale, card.minutes) }) : '', st(locale, 'levelFacts', { words: number(locale, words), units })]
     .filter(Boolean)
     .join(' · ');
-  const layout = () => {
+  const boxTop = (() => {
     kicker(pen, st(locale, 'levelChip'), name, locale);
     let y = headline(pen, title, 50, { size: story ? 32 : 26, maxLines: 2 });
     const lines = pen.wrap(facts, INNER, 12, 500).slice(0, 2);
     lines.forEach((line, i) => pen.text(line, PAD, y + 22 + i * 16, { size: BODY, weight: 500, color: pen.ink.muted }));
     y += 22 + (lines.length - 1) * 16 + (story ? 26 : 18);
     return y;
-  };
-  const boxTop = layout();
+  })();
   const goals = card.goals.slice(0, story ? 6 : 4).map((g) => g[locale]);
   const boxH = 22 + Math.ceil(goals.length / 2) * 22;
   pen.box(PAD, boxTop, INNER, boxH, 15, pen.ink.bg, pen.ink.line);
@@ -376,15 +374,14 @@ function proofStreak(pen: Pen, card: StreakCard, story: boolean, locale: Locale,
     card.units > 0 ? st(locale, 'gotUnits', { n: card.units }) : '',
     card.goal ? st(locale, 'gotGoal', { goal: card.goal[locale] }) : '',
   ].filter(Boolean);
-  const layout = () => {
+  const boxTop = (() => {
     kicker(pen, st(locale, 'streakChip'), name, locale);
     const y = headline(pen, st(locale, 'proofStreak', { days: number(locale, card.days) }), 50, {
       size: story ? 34 : 28,
       maxLines: 2,
     });
     return y + (story ? 26 : 18);
-  };
-  const boxTop = layout();
+  })();
   const boxH = got.length > 0 ? 22 + got.length * 22 : 0;
   let y = boxTop;
   if (boxH > 0) {
