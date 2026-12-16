@@ -24,6 +24,7 @@ import { passedLessons } from '../state/course';
 import type { Moment } from '../state/achievements';
 import { ReleaseNotes, RELEASE_COPY, releaseRowDetail } from '../release/ReleaseNotes';
 import { TestTools } from './account/TestTools';
+import { MEMBERSHIP_ROW_DETAIL, MEMBERSHIP_TITLE, MembershipPage } from './account/MembershipPage';
 import { startOver, TAPS_TO_UNLOCK, unlockTestTools, useTestToolsUnlocked } from '../state/testTools';
 import { currentHskLevel, LineMap } from './lines/LineHome';
 import { linesSummary, MY_LINES_TITLE, MyLines } from './lines/MyLines';
@@ -36,7 +37,15 @@ const MeSheet = { Auth: 'auth', Settings: 'settings', Invite: 'invite', StartOve
 type MeSheet = (typeof MeSheet)[keyof typeof MeSheet];
 
 /** MePage is the part of Me on screen: the overview, or one of the topics its rows open. */
-const MePage = { Overview: 'overview', Achievements: 'achievements', Lines: 'lines', Appearance: 'appearance', Release: 'release', Testing: 'testing' } as const;
+const MePage = {
+  Overview: 'overview',
+  Membership: 'membership',
+  Achievements: 'achievements',
+  Lines: 'lines',
+  Appearance: 'appearance',
+  Release: 'release',
+  Testing: 'testing',
+} as const;
 type MePage = (typeof MePage)[keyof typeof MePage];
 
 /**
@@ -106,6 +115,12 @@ export function AccountScreen(props: {
             <MenuGroup>
               <MenuRow
                 first
+                icon={<TicketMark />}
+                title={MEMBERSHIP_TITLE[locale]}
+                detail={MEMBERSHIP_ROW_DETAIL[locale]}
+                onPress={() => setPage(MePage.Membership)}
+              />
+              <MenuRow
                 icon={<BrandGlyph size={18} />}
                 title={MY_LINES_TITLE[locale]}
                 detail={linesSummary(line, goals, locale)}
@@ -151,6 +166,14 @@ export function AccountScreen(props: {
               <BrandSignature />
             </Pressable>
           </>
+        )}
+        {page === MePage.Membership && (
+          <MembershipPage
+            locale={locale}
+            signedIn={user !== null}
+            onSignIn={() => setSheet(MeSheet.Auth)}
+            onInvite={() => setSheet(MeSheet.Invite)}
+          />
         )}
         {page === MePage.Achievements && (
           <>
@@ -429,6 +452,22 @@ function WrenchMark() {
         fill="none"
         strokeLinejoin="round"
       />
+    </Svg>
+  );
+}
+
+/** TicketMark is the Membership row's icon: a ticket, as for a ride on the lines. */
+function TicketMark() {
+  return (
+    <Svg width={20} height={20} viewBox="0 0 24 24">
+      <Path
+        d="M4 7h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4V7z"
+        stroke={UI.primaryEdge}
+        strokeWidth={1.7}
+        fill="none"
+        strokeLinejoin="round"
+      />
+      <Path d="M14 7v10" stroke={UI.primaryEdge} strokeWidth={1.7} strokeDasharray="2 2" />
     </Svg>
   );
 }
