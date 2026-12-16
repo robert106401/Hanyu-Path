@@ -1,7 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { introImages } from '../../art/introImages';
 import { Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
 import Svg, { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
+import { introImages } from '../../art/introImages';
 import { useUiPalette } from '../../appearance/store';
 import { BrandLockup } from '../../brand/Brand';
 import { themeOf } from '../../components/levelTheme';
@@ -126,7 +126,7 @@ const SLIDES: readonly Slide[] = [
       en: 'Role-play real scenes out loud. The AI answers at your level and checks every tone. Stuck? Ask “how do I say…” in English or Bahasa Indonesia, mid-conversation.',
       id: 'Main peran dalam situasi nyata dengan suara. AI menjawab sesuai levelmu dan mengecek setiap nada. Bingung? Tanya “bagaimana bilang…” dalam bahasa Indonesia atau Inggris, di tengah obrolan.',
     },
-    art: (locale, ui) => <TalkArt locale={locale} ui={ui} />,
+    art: (locale, ui) => <TalkPicture locale={locale} ui={ui} />,
   },
   {
     id: 'china',
@@ -198,9 +198,7 @@ export function IntroStep(props: {
         </View>
         {SLIDES.map((s) => (
           <View key={s.id} style={[styles.slide, { width, height }]}>
-            <View style={styles.art}>
-              <StationPicture slide={s} locale={locale} ui={ui} />
-            </View>
+            <View style={styles.art}>{s.art(locale, ui)}</View>
             <Text style={[styles.kicker, { color: s.color === colorOf(LineId.Hsk) ? HSK_INK : s.color }]}>{s.kicker[locale]}</Text>
             <Text style={styles.title} accessibilityRole="header">
               {s.title[locale]}
@@ -213,22 +211,6 @@ export function IntroStep(props: {
         <Route page={page} ui={ui} onStop={goTo} />
         <Button label={last ? INTRO_COPY.start[locale] : INTRO_COPY.next[locale]} onPress={() => (last ? props.onDone() : goTo(page + 1))} />
       </View>
-    </View>
-  );
-}
-
-// The two review builds share the same artwork and never replace a data slide.
-function StationPicture({ slide, locale, ui }: ArtProps & { slide: Slide }) {
-  const source = introImages[slide.id];
-  const [failed, setFailed] = useState(false);
-  const [height, setHeight] = useState(0);
-  if (!source || failed) return slide.art(locale, ui);
-  const stacked = process.env.EXPO_PUBLIC_INTRO_SAMPLE === 'B';
-  const h = Math.min(250, height * (stacked ? 0.4 : 1));
-  return (
-    <View style={styles.picture} onLayout={e => setHeight(e.nativeEvent.layout.height)}>
-      {h > 0 && <Image source={source} style={{ height: h, width: h * 1.28, borderRadius: 16 }} onError={() => setFailed(true)} />}
-      {stacked && <View style={styles.diagram}>{slide.art(locale, ui)}</View>}
     </View>
   );
 }
@@ -521,6 +503,12 @@ function SkillsArt({ locale, ui }: ArtProps) {
   );
 }
 
+function TalkPicture({ locale, ui }: ArtProps) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <TalkArt locale={locale} ui={ui} />;
+  return <Image source={introImages.talk} style={styles.talkPicture} onError={() => setFailed(true)} />;
+}
+
 /** TALK_ART_COPY is the wording of the AI talk page's illustration. */
 const TALK_ART_COPY = {
   scene: { en: 'Pharmacy · HSK 3', id: 'Apotek · HSK 3' },
@@ -665,8 +653,7 @@ const styles = StyleSheet.create({
   slogan: { fontFamily: FONT.hanzi, fontSize: 34, lineHeight: 44, fontWeight: '700', color: UI.ink, paddingHorizontal: 4 },
   sloganGloss: { fontSize: 20, lineHeight: 26, fontWeight: '700', color: UI.ink, marginTop: 2, paddingHorizontal: 4 },
   value: { fontSize: 15.5, lineHeight: 23, color: UI.muted, marginTop: 10, paddingHorizontal: 4, minHeight: 88 },
-  picture: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8 },
-  diagram: { flex: 1, width: '100%' },
+  talkPicture: { height: '100%', maxHeight: 250, aspectRatio: 640 / 500, alignSelf: 'center', borderRadius: 16 },
   slide: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 },
   // The illustration takes whatever height is left and scales to fit it.
   art: { flex: 1, minHeight: 150, maxHeight: 360, marginBottom: 20, justifyContent: 'center' },
