@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { HskLevel } from '../content/types';
+import type { HskLevel, Locale } from '../content/types';
 
 /**
  * PinyinMode is how much pinyin a screen shows. Pinyin is a crutch that is
@@ -21,8 +21,10 @@ export const pinyinModeFor = (level: HskLevel): PinyinMode => {
  * ReadingSettings is what every reading surface needs to know about the lesson it sits in.
  * test marks a placement or jump test, where prompts drop the hints a lesson gives: the
  * character beside the prompt, the play button on a word to read, and the word pictures.
+ * locale is the learner's interface language, for explanations a line opens by itself (the
+ * neutral-tone sheet); screens without it fall back to English.
  */
-export type ReadingSettings = { level: HskLevel; pinyin: PinyinMode; test?: boolean };
+export type ReadingSettings = { level: HskLevel; pinyin: PinyinMode; test?: boolean; locale?: Locale };
 
 /** testReadingFor is how a test at a level reads: pinyin for HSK 1–2, as on the HSK 1–2 papers, and none from HSK 3. */
 export const testReadingFor = (level: HskLevel): ReadingSettings => ({

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { MenuGroup, MenuRow } from '../../components/MenuList';
-import { showIntrosAgain } from '../../components/TabIntro';
+import { showIntrosAgain } from '../../state/introsSeen';
 import { Text } from '../../components/Text';
 import { ScreenHeader } from '../../components/ui';
 import type { Gloss, Locale } from '../../content/types';
