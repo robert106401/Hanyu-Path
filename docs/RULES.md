@@ -19,6 +19,7 @@
 
 设计规范
 - [design-system.md](design-system.md)：总原则、半屏面板与全屏页、动效、已定的视觉与交互规则（含拼音、选项翻译、琥珀色、不用单字头像）、规范路线图。
+- [image-spec.md](image-spec.md)：单词配图以外的图片（App 图标、启动画面、介绍页配图、分享卡背景、Explore 封面）每类的尺寸、体积、构图、颜色和交付审核方式；Codex 出图只按它做。
 - [design-review.md](design-review.md)：设计审核关口：改界面的 PR 怎么自动审、依据、结论分类、存量问题。机器检查 `npm run check:design`。
 
 内容规范
