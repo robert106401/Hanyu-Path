@@ -1,38 +1,43 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { Text } from '../../components/Text';
-import { Button, Chip, ScreenHeader, useCardShape } from '../../components/ui';
+import { Button, ButtonTone, Chip, ScreenHeader, useCardShape } from '../../components/ui';
 import type { Gloss, Locale } from '../../content/types';
 import { COLORS, UI } from '../../theme';
 import { Link } from './AuthPanel';
+import { ALL, FEATURES, Feature, FEATURE_ORDER, PlanId, quotaText, type Allowance } from '../../membership/plans';
 
 /** MEMBERSHIP_COPY is the wording of the Me page's membership page and its row. */
 const MEMBERSHIP_COPY = {
   title: { en: 'Membership', id: 'Keanggotaan' },
-  rowDetail: { en: 'User Trial · everything is free', id: 'User Trial · semuanya gratis' },
+  rowDetail: { en: 'User Trial · all features unlocked', id: 'User Trial · semua fitur terbuka' },
   trial: { en: 'User Trial', id: 'User Trial' },
-  head: { en: 'We are looking for founding testers', id: 'Kami mencari penguji perdana' },
+  head: { en: 'Every feature is unlocked during the User Trial', id: 'Semua fitur terbuka selama User Trial' },
   body: {
-    en: 'During the User Trial, all of Mandarin Lines is open and free: every course, every line, mock exams and videos. Learn what you like and tell us what to improve.',
-    id: 'Selama User Trial, semua isi Mandarin Lines terbuka dan gratis: semua kursus, semua jalur, simulasi ujian, dan video. Belajarlah sesukamu dan beri tahu kami apa yang perlu diperbaiki.',
+    en: 'We are recruiting founding testers. Until the trial ends there are no limits: everything in Free, Plus and Pro is open to everyone, at no cost.',
+    id: 'Kami sedang merekrut penguji perdana. Sampai uji coba berakhir tidak ada batasan: semua isi paket Gratis, Plus, dan Pro terbuka untuk semua orang, tanpa biaya.',
   },
-  joined: { en: 'You are a founding tester. Everything is unlocked.', id: 'Kamu penguji perdana. Semuanya sudah terbuka.' },
+  feedback: {
+    en: 'We welcome every idea and suggestion. A WhatsApp group for testers is coming soon.',
+    id: 'Kami menantikan setiap ide dan saran. Grup WhatsApp untuk penguji segera hadir.',
+  },
+  feedbackGroup: { en: 'We welcome every idea and suggestion.', id: 'Kami menantikan setiap ide dan saran.' },
+  joined: { en: 'You are a founding tester. Every feature is unlocked.', id: 'Kamu penguji perdana. Semua fitur sudah terbuka.' },
   join: { en: 'Sign in to join', id: 'Masuk untuk bergabung' },
   joinNote: {
     en: 'Signing in keeps your progress safe when paid plans begin.',
     id: 'Dengan masuk, kemajuanmu tetap aman saat paket berbayar dimulai.',
   },
   invite: { en: 'Invite friends to test', id: 'Ajak teman ikut uji coba' },
+  group: { en: 'Join the WhatsApp tester group', id: 'Gabung grup WhatsApp penguji' },
   plansHead: { en: 'Plans after the trial', id: 'Paket setelah uji coba' },
   plansNote: {
-    en: 'Planned prices. We will tell you before anything changes.',
-    id: 'Harga rencana. Kami akan memberi tahu sebelum ada perubahan.',
+    en: 'These plans and planned prices start when the trial ends. We will tell you before anything changes.',
+    id: 'Paket dan harga rencana ini berlaku setelah uji coba berakhir. Kami akan memberi tahu sebelum ada perubahan.',
   },
-  openNow: { en: 'Open now', id: 'Terbuka sekarang' },
+  openNow: { en: 'Unlocked now', id: 'Terbuka sekarang' },
   soon: { en: 'Coming soon', id: 'Segera hadir' },
-  everything: { en: 'Everything in {plan}', id: 'Semua isi {plan}' },
-  taste: { en: 'And a taste of', id: 'Dan bisa mencoba' },
   pickHint: { en: 'Tap a plan to see its price', id: 'Ketuk paket untuk melihat harganya' },
 } satisfies Record<string, Gloss>;
 
@@ -42,19 +47,15 @@ export const MEMBERSHIP_TITLE = MEMBERSHIP_COPY.title;
 /** MEMBERSHIP_ROW_DETAIL is the line under the membership row on Me. */
 export const MEMBERSHIP_ROW_DETAIL = MEMBERSHIP_COPY.rowDetail;
 
-/** PlanId names the three planned membership levels, lowest first. */
-const PlanId = { Free: 0, Plus: 1, Pro: 2 } as const;
-type PlanId = (typeof PlanId)[keyof typeof PlanId];
-
 /** Tone is a pair of themed colours: a fill and the ink drawn on it. */
 type Tone = { fill: string; ink: string };
 
 /**
- * Plan is one planned level: its name, planned price, what it adds to the level below, whether it
+ * Plan is one planned level: its name, planned price, whether it
  * is open during the User Trial, and its colours: the band at the head of its card, and the tone
  * its benefits keep wherever they appear (marks, chips, ticks).
  */
-type Plan = { id: PlanId; name: Gloss; price: Gloss; adds: Gloss; open: boolean; band: Tone & { sub: string }; tone: Tone };
+type Plan = { id: PlanId; name: Gloss; price: Gloss; open: boolean; band: Tone & { sub: string }; tone: Tone };
 
 /**
  * PLANS are the three planned levels as Hui set them on 2026-12-16. The levels step up in weight
@@ -67,7 +68,6 @@ const PLANS: readonly Plan[] = [
     id: PlanId.Free,
     name: { en: 'Free', id: 'Gratis' },
     price: { en: 'Rp 0', id: 'Rp 0' },
-    adds: { en: 'Free includes', id: 'Gratis mencakup' },
     open: true,
     band: { fill: UI.line, ink: UI.ink, sub: UI.muted },
     tone: { fill: UI.line, ink: UI.ink },
@@ -76,7 +76,6 @@ const PLANS: readonly Plan[] = [
     id: PlanId.Plus,
     name: { en: 'Plus', id: 'Plus' },
     price: { en: 'Rp 49.000 a month · Rp 399.000 a year', id: 'Rp 49.000 per bulan · Rp 399.000 per tahun' },
-    adds: { en: 'Plus adds', id: 'Plus menambahkan' },
     open: true,
     band: { fill: UI.primarySoft, ink: UI.primaryEdge, sub: UI.ink },
     tone: { fill: UI.primarySoft, ink: UI.primaryEdge },
@@ -85,97 +84,53 @@ const PLANS: readonly Plan[] = [
     id: PlanId.Pro,
     name: { en: 'Pro', id: 'Pro' },
     price: { en: 'Rp 129.000 a month', id: 'Rp 129.000 per bulan' },
-    adds: { en: 'Pro adds', id: 'Pro menambahkan' },
     open: false,
     band: { fill: UI.ink, ink: UI.surface, sub: UI.surface },
     tone: { fill: UI.ink, ink: UI.surface },
   },
 ];
 
-/** INCLUDED marks a benefit a level has in full; a Gloss says how much of it the level has; null means none. */
-const INCLUDED = true;
-type Amount = typeof INCLUDED | Gloss | null;
-
 /**
- * Benefit is one thing membership gives: a one-character mark, its description, a short name for
- * the chips of higher levels, the level that first unlocks it (which gives its colour), and how
- * much of it each level has, lowest level first.
+ * Benefit is how the page shows one feature: a one-character mark and its description. How much of it each level has comes from the membership rules.
  */
-type Benefit = { mark: string; title: Gloss; short: Gloss; from: PlanId; amounts: readonly [Amount, Amount, Amount] };
+type Benefit = { feature: Feature; mark: string; title: Gloss };
 
-/** BENEFITS are listed in the order the levels unlock them, so the stack and the table read the same way. */
-const BENEFITS: readonly Benefit[] = [
-  {
-    mark: '课',
-    title: { en: 'The full HSK 1–6 course', id: 'Kursus HSK 1–6 lengkap' },
-    short: { en: 'HSK 1–6', id: 'HSK 1–6' },
-    from: PlanId.Free,
-    amounts: [INCLUDED, INCLUDED, INCLUDED],
-  },
-  {
-    mark: '生',
-    title: { en: 'The Daily life line', id: 'Jalur Hidup sehari-hari' },
-    short: { en: 'Daily life', id: 'Hidup sehari-hari' },
-    from: PlanId.Free,
-    amounts: [INCLUDED, INCLUDED, INCLUDED],
-  },
-  {
-    mark: '线',
-    title: { en: 'The Work and Study lines', id: 'Jalur Kerja dan Kuliah' },
-    short: { en: 'Work & Study', id: 'Kerja & Kuliah' },
-    from: PlanId.Plus,
-    amounts: [{ en: '1st stop', id: 'Stasiun 1' }, INCLUDED, INCLUDED],
-  },
-  {
+/** BENEFIT_WORDS gives each feature its mark and wording. */
+const BENEFIT_WORDS: Readonly<Record<Feature, Omit<Benefit, 'feature'>>> = {
+  [Feature.HskCourse]: { mark: '课', title: { en: 'The full HSK 1–6 course', id: 'Kursus HSK 1–6 lengkap' } },
+  [Feature.DailyLife]: { mark: '生', title: { en: 'The Daily life line', id: 'Jalur Hidup sehari-hari' } },
+  [Feature.WorkStudy]: { mark: '线', title: { en: 'The Work and Study lines', id: 'Jalur Kerja dan Kuliah' } },
+  [Feature.MockExams]: {
     mark: '考',
     title: { en: 'Mock exams with a full report', id: 'Simulasi ujian dengan laporan lengkap' },
-    short: { en: 'Mock exams', id: 'Simulasi ujian' },
-    from: PlanId.Plus,
-    amounts: [{ en: '1 a level', id: '1 per level' }, INCLUDED, INCLUDED],
   },
-  {
-    mark: '视',
-    title: { en: 'Videos', id: 'Video' },
-    short: { en: 'Videos', id: 'Video' },
-    from: PlanId.Plus,
-    amounts: [{ en: '3 a series', id: '3 per seri' }, INCLUDED, INCLUDED],
-  },
-  {
-    mark: '练',
-    title: { en: 'Weak-spot drills', id: 'Latihan titik lemah' },
-    short: { en: 'Drills', id: 'Latihan' },
-    from: PlanId.Plus,
-    amounts: [{ en: '1 a day', id: '1 sehari' }, INCLUDED, INCLUDED],
-  },
-  {
+  [Feature.Videos]: { mark: '视', title: { en: 'Videos', id: 'Video' } },
+  [Feature.WeakDrills]: { mark: '练', title: { en: 'Weak-spot drills', id: 'Latihan titik lemah' } },
+  [Feature.AiSpeaking]: {
     mark: '说',
     title: { en: 'AI speaking practice (coming soon)', id: 'Latihan bicara dengan AI (segera hadir)' },
-    short: { en: 'AI speaking', id: 'Bicara dengan AI' },
-    from: PlanId.Pro,
-    amounts: [{ en: '1 try', id: '1 kali' }, { en: '60 min a month', id: '60 mnt sebulan' }, { en: '15 min a day', id: '15 mnt sehari' }],
   },
-  {
+  [Feature.Pronunciation]: {
     mark: '音',
     title: { en: 'Detailed pronunciation scores', id: 'Skor pelafalan terperinci' },
-    short: { en: 'Pronunciation', id: 'Pelafalan' },
-    from: PlanId.Pro,
-    amounts: [{ en: '1 a day', id: '1 sehari' }, { en: '30 a day', id: '30 sehari' }, { en: '60 a day', id: '60 sehari' }],
   },
-  {
-    mark: '报',
-    title: { en: 'Weekly study report', id: 'Laporan belajar mingguan' },
-    short: { en: 'Weekly report', id: 'Laporan mingguan' },
-    from: PlanId.Pro,
-    amounts: [null, null, INCLUDED],
-  },
-];
+  [Feature.WeeklyReport]: { mark: '报', title: { en: 'Weekly study report', id: 'Laporan belajar mingguan' } },
+};
 
-/** PlansLayout is how the planned levels are drawn: cards that stack level on level, or one table with a column per level. */
-const PlansLayout = { Stack: 'stack', Table: 'table' } as const;
-type PlansLayout = (typeof PlansLayout)[keyof typeof PlansLayout];
+/** BENEFITS are the features in the order the levels unlock them, so the stack and the table read the same way. */
+const BENEFITS: readonly Benefit[] = FEATURE_ORDER.map((feature) => ({ feature, ...BENEFIT_WORDS[feature] }));
 
-/** PLANS_LAYOUT is the layout shown; both are kept until Hui picks one. */
-const PLANS_LAYOUT: PlansLayout = PlansLayout.Stack;
+/** fromOf is the level that unlocks a benefit in full, whose colour it takes. */
+const fromOf = (b: Benefit) => FEATURES[b.feature].from;
+
+/** allowanceOf is how much of a benefit a level has. */
+const allowanceOf = (b: Benefit, plan: PlanId): Allowance => FEATURES[b.feature].allowances[plan];
+
+/**
+ * TESTER_GROUP_URL is the WhatsApp group where founding testers give feedback. Hui is setting it
+ * up; until the link is filled in, the join button stays hidden.
+ */
+const TESTER_GROUP_URL = '';
 
 /**
  * MembershipPage is the Me page's membership topic. While the User Trial runs it recruits founding
@@ -204,6 +159,10 @@ export function MembershipPage(props: { locale: Locale; signedIn: boolean; onSig
             <Text style={styles.note}>{MEMBERSHIP_COPY.joinNote[locale]}</Text>
           </>
         )}
+        <Text style={styles.feedback}>{(TESTER_GROUP_URL === '' ? MEMBERSHIP_COPY.feedback : MEMBERSHIP_COPY.feedbackGroup)[locale]}</Text>
+        {TESTER_GROUP_URL !== '' && (
+          <Button label={MEMBERSHIP_COPY.group[locale]} tone={ButtonTone.Quiet} onPress={() => void Linking.openURL(TESTER_GROUP_URL)} />
+        )}
         <View style={styles.links}>
           <Link label={MEMBERSHIP_COPY.invite[locale]} onPress={props.onInvite} />
         </View>
@@ -214,83 +173,8 @@ export function MembershipPage(props: { locale: Locale; signedIn: boolean; onSig
         </Text>
         <Text style={styles.note}>{MEMBERSHIP_COPY.plansNote[locale]}</Text>
       </View>
-      {PLANS_LAYOUT === PlansLayout.Stack ? <PlanStack locale={locale} /> : <PlanTable locale={locale} />}
+      <PlanTable locale={locale} />
     </>
-  );
-}
-
-/**
- * PlanStack draws the levels as cards that build on each other: each card first shows, as chips in
- * their own colours, everything it carries over from the levels below, then what it adds in its colour.
- */
-function PlanStack(props: { locale: Locale }) {
-  const { locale } = props;
-  const cardShape = useCardShape();
-  return (
-    <View>
-      {PLANS.map((plan) => {
-        const under = PLANS[plan.id - 1];
-        return (
-          <View key={plan.id}>
-            {under && (
-              <View style={styles.joint}>
-                <Text style={styles.jointText}>+</Text>
-              </View>
-            )}
-            <View style={[styles.plan, cardShape]}>
-              <PlanBand plan={plan} locale={locale} />
-              <View style={styles.planBody}>
-                {under && (
-                  <View style={styles.carried}>
-                    <Text style={styles.label}>{MEMBERSHIP_COPY.everything[locale].replace('{plan}', under.name[locale])}</Text>
-                    <View style={styles.pills}>
-                      {BENEFITS.filter((b) => b.from < plan.id).map((b) => (
-                        <View key={b.mark} style={[styles.pill, { backgroundColor: PLANS[b.from].tone.fill }]}>
-                          <Text style={[styles.pillText, { color: PLANS[b.from].tone.ink }]}>{b.short[locale]}</Text>
-                        </View>
-                      ))}
-                    </View>
-                  </View>
-                )}
-                <Text style={[styles.label, styles.labelStrong]}>{plan.adds[locale]}</Text>
-                {BENEFITS.filter((b) => b.from === plan.id).map((b) => (
-                  <View key={b.mark} style={styles.benefit}>
-                    <BenefitMark benefit={b} />
-                    <View style={styles.benefitText}>
-                      <Text style={styles.benefitTitle}>{b.title[locale]}</Text>
-                      <AmountLine amount={b.amounts[plan.id]} locale={locale} />
-                    </View>
-                  </View>
-                ))}
-                {plan.id === PlanId.Free && <Taste locale={locale} />}
-              </View>
-            </View>
-          </View>
-        );
-      })}
-    </View>
-  );
-}
-
-/** Taste lists, under the free plan, how much of each paid benefit a free learner can still try. */
-function Taste(props: { locale: Locale }) {
-  const { locale } = props;
-  const tries = BENEFITS.flatMap((b) => {
-    const amount = b.amounts[PlanId.Free];
-    if (b.from === PlanId.Free || amount === null || amount === INCLUDED) return [];
-    return [`${b.short[locale]} · ${amount[locale]}`];
-  });
-  return (
-    <View style={styles.taste}>
-      <Text style={styles.label}>{MEMBERSHIP_COPY.taste[locale]}</Text>
-      <View style={styles.pills}>
-        {tries.map((t) => (
-          <View key={t} style={[styles.pill, styles.pillQuiet]}>
-            <Text style={[styles.pillText, styles.pillQuietText]}>{t}</Text>
-          </View>
-        ))}
-      </View>
-    </View>
   );
 }
 
@@ -306,12 +190,6 @@ function PlanBand(props: { plan: Plan; locale: Locale }) {
       <Chip label={(plan.open ? MEMBERSHIP_COPY.openNow : MEMBERSHIP_COPY.soon)[locale]} bg={UI.surface} ink={UI.ink} />
     </View>
   );
-}
-
-/** AmountLine says how much of a benefit a plan has, when it is not simply all of it. */
-function AmountLine(props: { amount: Amount; locale: Locale }) {
-  if (props.amount === INCLUDED || props.amount === null) return null;
-  return <Text style={styles.amount}>{props.amount[props.locale]}</Text>;
 }
 
 /**
@@ -342,14 +220,14 @@ function PlanTable(props: { locale: Locale }) {
           ))}
         </View>
         {BENEFITS.map((b, i) => (
-          <View key={b.mark} style={[styles.row, i > 0 && styles.rowLine]}>
+          <View key={b.feature} style={[styles.row, i > 0 && styles.rowLine]}>
             <View style={[styles.rowTitle, styles.rowHead]}>
-              <BenefitMark benefit={b} small />
+              <BenefitMark benefit={b} />
               <Text style={styles.rowText}>{b.title[locale]}</Text>
             </View>
             {PLANS.map((p) => (
               <View key={p.id} style={[styles.cell, p.id === picked && styles.pickedCell]}>
-                <AmountCell amount={b.amounts[p.id]} tone={p.tone} locale={locale} />
+                <AmountCell amount={allowanceOf(b, p.id)} tone={p.tone} locale={locale} />
               </View>
             ))}
           </View>
@@ -360,18 +238,18 @@ function PlanTable(props: { locale: Locale }) {
 }
 
 /** AmountCell is one cell of the plan table: a tick, how much, or a dash for none. */
-function AmountCell(props: { amount: Amount; tone: Tone; locale: Locale }) {
-  if (props.amount === INCLUDED) return <TickDot tone={props.tone} />;
+function AmountCell(props: { amount: Allowance; tone: Tone; locale: Locale }) {
+  if (props.amount === ALL) return <TickDot tone={props.tone} />;
   if (props.amount === null) return <Text style={styles.none}>–</Text>;
-  return <Text style={styles.cellText}>{props.amount[props.locale]}</Text>;
+  return <Text style={styles.cellText}>{quotaText(props.amount, props.locale)}</Text>;
 }
 
 /** BenefitMark is a benefit's one-character mark, in the colour of the level that first unlocks it. */
-function BenefitMark(props: { benefit: Benefit; small?: boolean }) {
-  const plan = PLANS[props.benefit.from];
+function BenefitMark(props: { benefit: Benefit }) {
+  const plan = PLANS[fromOf(props.benefit)];
   return (
-    <View style={[styles.mark, props.small && styles.markSmall, { backgroundColor: plan.tone.fill }]}>
-      <Text style={[styles.markText, props.small && styles.markTextSmall, { color: plan.tone.ink }]}>{props.benefit.mark}</Text>
+    <View style={[styles.mark, { backgroundColor: plan.tone.fill }]}>
+      <Text style={[styles.markText, { color: plan.tone.ink }]}>{props.benefit.mark}</Text>
     </View>
   );
 }
@@ -412,47 +290,20 @@ const styles = StyleSheet.create({
   joined: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: 12, backgroundColor: UI.surface },
   joinedText: { flex: 1, fontSize: 14.5, lineHeight: 20, fontWeight: '700', color: UI.ink },
   note: { fontSize: 13, lineHeight: 18, color: UI.muted },
+  feedback: { fontSize: 14, lineHeight: 20, color: UI.ink },
   links: { alignItems: 'center', paddingTop: 2 },
   plansHead: { gap: 2, paddingTop: 6, paddingHorizontal: 4 },
   sectionTitle: { fontSize: 18, fontWeight: '800', color: UI.ink },
-  joint: {
-    alignSelf: 'center',
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    marginVertical: 6,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: UI.surface,
-    borderWidth: 1.5,
-    borderColor: UI.line,
-  },
-  jointText: { fontSize: 17, lineHeight: 20, fontWeight: '700', color: UI.muted },
   plan: { borderRadius: 18, borderWidth: 2, backgroundColor: UI.surface, overflow: 'hidden' },
   band: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingVertical: 12 },
   bandText: { flex: 1, gap: 2 },
   planName: { fontSize: 20, fontWeight: '800' },
   price: { fontSize: 13.5 },
-  planBody: { gap: 10, padding: 16, paddingTop: 14 },
-  carried: { gap: 8, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: UI.line },
   label: { fontSize: 13, fontWeight: '700', color: UI.muted },
-  labelStrong: { color: UI.ink },
   pickedCell: { backgroundColor: UI.skySoft },
   tickDot: { width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
-  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  pill: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
-  pillText: { fontSize: 12.5, fontWeight: '600' },
-  pillQuiet: { borderWidth: 1, borderColor: UI.line },
-  pillQuietText: { color: UI.muted },
-  taste: { gap: 8, paddingTop: 12, borderTopWidth: 1, borderTopColor: UI.line },
-  benefit: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  benefitText: { flex: 1, gap: 1 },
-  benefitTitle: { fontSize: 14.5, lineHeight: 20, color: UI.ink },
-  amount: { fontSize: 12.5, color: UI.muted },
-  mark: { width: 34, height: 34, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
-  markSmall: { width: 26, height: 26, borderRadius: 7 },
-  markText: { fontSize: 17, fontWeight: '700' },
-  markTextSmall: { fontSize: 13.5 },
+  mark: { width: 26, height: 26, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
+  markText: { fontSize: 13.5, fontWeight: '700' },
   table: { paddingHorizontal: 12, paddingBottom: 8 },
   row: { flexDirection: 'row', alignItems: 'stretch' },
   rowLine: { borderTopWidth: 1, borderTopColor: UI.line },

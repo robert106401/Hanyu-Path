@@ -101,7 +101,7 @@
   - 换题提示只给“选项完全一样、只换了题号”的情况（见 §2 动效）。
   - 交卷后的答案回顾里不显示任何示例；题目列表上方有吸顶的筛选“All 40 / Wrong 32”（共用 `FilterChip`），没作答的算错题；只看错题时，没有错题的部分和大标题整段隐藏，全对时显示“No wrong answers”。
 
-- 会员与收费（Hui 12-16 定）：入口在 Me 页菜单第一行 Membership，进二级全屏页（`src/screens/account/MembershipPage.tsx`）。User Trial 期间全部功能免费开放，页面顶部是种子用户招募卡（游客主按钮“Sign in to join”，已登录显示“已是种子用户”），下面是三档计划 Free / Plus / Pro，逐级叠加呈现（高一档先写“包含上一档全部”，再只列新增），价格写明是计划价。三档用“分量”区分而不用色相：Free 中性灰、Plus 主色、Pro 实心墨色；不用红/青绿/蓝/紫/琥珀这些线路色，免得被当成某条线。还没做出来的功能所在的档标“Coming soon”，不标“Open now”。以后上线付费时：升级提示只在用户碰到付费功能时出现，绝不打断一节课，用底部半屏面板，不用全屏弹窗；等级和价格以方案文档为准（https://claude.ai/artifact/LLwwopetruJNG171xDXboE）。
+- 会员与收费（Hui 12-16 定）：入口在 Me 页菜单第一行 Membership，进二级全屏页（`src/screens/account/MembershipPage.tsx`）。User Trial 期间全部功能不限量开放（Hui 12-16：文案说“全部功能已解锁、不限量”，不说“免费”，免得和 Free 套餐混淆；欢迎反馈，WhatsApp 测试群链接有了才显示按钮），页面顶部是种子用户招募卡（游客主按钮“Sign in to join”，已登录显示“已是种子用户”），下面是三档计划的对比表（Hui 12-16 在两版中选定：手机上用一张表，每行一个权益、三档各一窄列，打勾或写数量；点列名切换顶部显示的档位和价格），价格写明是计划价。权益规则只写在 `src/membership/plans.ts`，页面和功能判断都从那里读。三档用“分量”区分而不用色相：Free 中性灰、Plus 主色、Pro 实心墨色；不用红/青绿/蓝/紫/琥珀这些线路色，免得被当成某条线。还没做出来的功能所在的档标“Coming soon”，不标“Open now”。以后上线付费时：升级提示只在用户碰到付费功能时出现，绝不打断一节课，用底部半屏面板，不用全屏弹窗；等级和价格以方案文档为准（https://claude.ai/artifact/LLwwopetruJNG171xDXboE）。
 
 ## 3.1 导航结构（Hui 已定，现状）
 

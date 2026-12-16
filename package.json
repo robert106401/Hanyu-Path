@@ -48,6 +48,7 @@
     "check:grammar": "tsx scripts/check-grammar-book.ts",
     "check:weak": "tsx scripts/check-weak.ts",
     "check:design": "tsx scripts/check-design.ts",
+    "check:membership": "tsx scripts/check-membership.ts",
     "art:sync": "tsx scripts/art.ts sync",
     "art:missing": "tsx scripts/art.ts missing"
   },
