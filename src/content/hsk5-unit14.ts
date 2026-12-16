@@ -32,7 +32,7 @@ const PLAN: Passage = {
     { speaker: Character.Rina, sentence: say(['好', '啊', '。', '讲座', '大概', '多', '长', '时间', '？'], 'Sure. About how long is the talk?', 'Boleh. Ceramahnya kira-kira berapa lama?') },
     { speaker: Character.Wang, sentence: say(['二', '十', '分钟', '左右', '，', '讲', '完', '以后', '学生', '们', '还', '会', '向', '你', '提问', '。'], 'About twenty minutes; afterwards the students will ask you questions.', 'Sekitar dua puluh menit, setelah itu mahasiswa akan bertanya.') },
     { speaker: Character.Rina, sentence: say(['没有', '问题', '。', '晚会', '还', '有', '什么', '节目', '？'], 'No problem. What else is on the programme?', 'Tidak masalah. Ada acara apa lagi?') },
-    { speaker: Character.Wang, sentence: say(['有', '集体', '舞蹈', '，', '书法', '表演', '，', '还', '有', '学生', '的', '中文', '演讲', '。'], 'There’s a group dance, calligraphy and students’ Chinese speeches.', 'Ada tarian bersama, pertunjukan kaligrafi, dan pidato bahasa Mandarin mahasiswa.') },
+    { speaker: Character.Wang, sentence: say(['有', '集体', '舞蹈', '、', '书法', '表演', '，', '还', '有', '学生', '的', '中文', '演讲', '。'], 'There’s a group dance, calligraphy and students’ Chinese speeches.', 'Ada tarian bersama, pertunjukan kaligrafi, dan pidato bahasa Mandarin mahasiswa.') },
     { speaker: Character.Rina, sentence: say(['听', '起来', '丰富多彩', '呀', '，', '我', '一定', '早', '一点儿', '到', '。'], 'Sounds rich and varied! I’ll be sure to come early.', 'Kedengarannya meriah sekali, aku pasti datang lebih awal.') },
     { speaker: Character.Wang, sentence: say(['好', '，', '那', '天', '下午', '四', '点', '在', '学校', '门口', '集合', '，', '我们', '一起', '进去', '。'], 'Good. We’ll meet at the school gate at four that afternoon and go in together.', 'Baik, hari itu jam empat sore kita berkumpul di gerbang kampus dan masuk bersama.') },
   ],
