@@ -244,7 +244,7 @@ export const WORK_A_MINUTES: Unit = {
           speaker: Character.Manager,
           prompt: say(['我', '刚才', '说', '宾馆', '太', '贵', '的', '那', '句', '，', '纪要', '里', '不', '用', '写', '。'], "What I said about the hotel being too expensive, you don't need to put that in the minutes.", 'Yang tadi saya bilang hotelnya terlalu mahal, tidak perlu ditulis di notulen.'),
           options: [
-            say(['好', '的', '，', '纪要', '里', '只', '写', '决定', '和', '任务', '。'], 'Sure, the minutes only have decisions and tasks.', 'Baik, notulen hanya berisi keputusan dan tugas.'),
+            say(['好', '的', '，', '纪要', '里', '只_zhi', '写', '决定', '和', '任务', '。'], 'Sure, the minutes only have decisions and tasks.', 'Baik, notulen hanya berisi keputusan dan tugas.'),
             say(['可是', '大家', '都', '听', '到', '了', '，', '我', '要', '写', '。'], 'But everyone heard it; I have to write it.', 'Tapi semua sudah dengar, saya harus menulisnya.'),
             say(['宾馆', '在', '雅加达', '。'], 'The hotel is in Jakarta.', 'Hotelnya di Jakarta.'),
           ],

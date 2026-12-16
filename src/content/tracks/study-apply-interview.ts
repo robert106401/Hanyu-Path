@@ -137,7 +137,7 @@ export const STUDY_APPLY_INTERVIEW: Unit = {
           options: [
             { reply: say(['能', '。', '我', '性格', '热情', '，', '也', '喜欢', '交', '朋友', '。'], "Yes. I'm outgoing and I like making friends.", 'Bisa. Saya ramah dan suka berteman.') },
             {
-              reply: say(['不', '能', '，', '我', '只', '吃', '印度尼西亚', '菜', '。'], 'No, I only eat Indonesian food.', 'Tidak, saya hanya makan masakan Indonesia.'),
+              reply: say(['不', '能', '，', '我', '只_zhi', '吃', '印度尼西亚', '菜', '。'], 'No, I only eat Indonesian food.', 'Tidak, saya hanya makan masakan Indonesia.'),
               reaction: say(['学校', '有', '清真', '食堂', '，', '别', '担心', '。'], "The university has a halal canteen, don't worry.", 'Kampus punya kantin halal, jangan khawatir.'),
             },
             {

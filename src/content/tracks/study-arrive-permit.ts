@@ -263,7 +263,7 @@ export const STUDY_ARRIVE_PERMIT: Unit = {
           prompt: say(['你', '今天', '早上', '吃', '东西', '了', '吗', '？'], 'Did you eat anything this morning?', 'Tadi pagi sudah makan sesuatu?'),
           options: [
             say(['我', '是', '学生', '。'], "I'm a student.", 'Saya mahasiswa.'),
-            say(['没有', '，', '只', '喝', '了', '一点儿', '水', '。'], 'No, I only had a little water.', 'Belum, hanya minum sedikit air.'),
+            say(['没有', '，', '只_zhi', '喝', '了', '一点儿', '水', '。'], 'No, I only had a little water.', 'Belum, hanya minum sedikit air.'),
             say(['我', '的', '体重', '很', '正常', '。'], 'My weight is normal.', 'Berat badan saya normal.'),
           ],
           answer: 1,

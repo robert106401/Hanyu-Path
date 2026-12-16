@@ -37,7 +37,7 @@ const LIFE: Material = {
 };
 
 const DUMPLINGS = say(
-  ['谢谢', '刘师傅', '！', '不过', '我', '只', '吃', '清真', '的', '，', '我们', '去', '二', '号', '食堂', '，', '好', '吗', '？'],
+  ['谢谢', '刘师傅', '！', '不过', '我', '只_zhi', '吃', '清真', '的', '，', '我们', '去', '二', '号', '食堂', '，', '好', '吗', '？'],
   "Thanks, Master Liu! But I only eat halal. Shall we go to canteen no. 2?",
   'Terima kasih, Pak Liu! Tapi saya cuma makan yang halal. Kita ke kantin no. 2, mau?',
 );
@@ -183,7 +183,7 @@ export const WORK_B_LIFE: Unit = {
             },
             {
               reply: say(['好', '啊', '，', '什么', '肉', '都', '可以', '。'], 'Sure, any meat is fine.', 'Boleh, daging apa saja bisa.'),
-              reaction: say(['你', '不', '是', '只', '吃', '清真', '的', '吗', '？', '饺子', '里', '有', '猪肉', '啊', '。'], "Don't you only eat halal? The dumplings have pork in them.", 'Bukannya kamu cuma makan yang halal? Pangsitnya isi babi lho.'),
+              reaction: say(['你', '不', '是', '只_zhi', '吃', '清真', '的', '吗', '？', '饺子', '里', '有', '猪肉', '啊', '。'], "Don't you only eat halal? The dumplings have pork in them.", 'Bukannya kamu cuma makan yang halal? Pangsitnya isi babi lho.'),
             },
           ],
           answer: 0,

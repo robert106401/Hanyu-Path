@@ -274,7 +274,7 @@ export const WORK_A_DOCS: Unit = {
           kind: K.Chat,
           speaker: Character.Manager,
           history: [],
-          prompt: say(['工厂', '的', '照片', '太', '多', '了', '，', '林总', '只', '要', '五', '张', '。'], 'There are too many factory photos; Mr Lin only wants five.', 'Foto pabriknya terlalu banyak, Pak Lin cuma perlu lima.'),
+          prompt: say(['工厂', '的', '照片', '太', '多', '了', '，', '林总', '只_zhi', '要', '五', '张', '。'], 'There are too many factory photos; Mr Lin only wants five.', 'Foto pabriknya terlalu banyak, Pak Lin cuma perlu lima.'),
           options: [
             { reply: say(['明白', '，', '我', '选', '五', '张', '最', '清楚', '的', '，', '先', '给', '您', '看', '一下', '。'], "Understood. I'll pick the five clearest and show you first.", 'Mengerti, saya pilih lima yang paling jelas, saya tunjukkan dulu ke Bapak.') },
             {

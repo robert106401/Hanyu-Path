@@ -224,7 +224,7 @@ export const HSK4_UNIT37: Unit = {
           speaker: Character.Rina,
           prompt: say(['你', '的', '书包', '轻', '不', '轻', '？'], 'Is your schoolbag light?', 'Apakah tasmu ringan?'),
           options: [
-            say(['很', '轻', '，', '里面', '只', '有', '一', '本', '书', '。'], "Very light, there's only one book in it.", 'Ringan sekali, isinya cuma satu buku.'),
+            say(['很', '轻', '，', '里面', '只_zhi', '有', '一', '本', '书', '。'], "Very light, there's only one book in it.", 'Ringan sekali, isinya cuma satu buku.'),
             say(['我', '的', '头发', '很', '细', '。'], 'My hair is fine.', 'Rambut saya halus.'),
             say(['我', '穿', '了', '外套', '。'], 'I put on a coat.', 'Saya memakai jaket.'),
           ],

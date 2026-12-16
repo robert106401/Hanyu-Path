@@ -133,7 +133,7 @@ export const WORK_B_SHIFT: Unit = {
           setting: OverhearSetting.VoiceMessage,
           speaker: Character.Foreman,
           audio: say(
-            ['晚上', '的', '班', '注意', '，', '外面', '下', '大', '雨', '，', '巡检', '的', '时候', '路', '上', '小心', '，', '有', '问题', '马上', '给', '我', '打', '电话', '。'],
+            ['晚上', '的', '班', '注意', '，', '外面', '下', '大', '雨', '，', '巡检', '的', '时候', '路上', '小心', '，', '有', '问题', '马上', '给', '我', '打', '电话', '。'],
             'Night shift, note: it is pouring outside. Be careful on your inspection rounds, and call me straight away if anything is wrong.',
             'Sif malam, perhatian: di luar hujan deras. Hati-hati di jalan waktu patroli, kalau ada masalah langsung telepon saya.',
           ),

@@ -256,7 +256,7 @@ export const WORK_3F_REVIEW: Unit = {
           history: [],
           prompt: say(['黛薇', '，', '听说', '你', '的', '绩效', '很', '好', '，', '你', '是', '怎么', '做', '到', '的', '？'], "Dewi, I hear your rating was great. How did you do it?", 'Dewi, katanya kinerjamu bagus sekali. Bagaimana caranya?'),
           options: [
-            { reply: say(['哪里', '哪里', '，', '你', '也', '帮', '了', '我', '很', '多', '。', '我', '只', '是', '每', '天', '认真', '写', '计划', '。'], "Oh, not really, you helped me a lot too. I just write a plan carefully every day.", 'Ah, biasa saja, kamu juga banyak membantu saya. Saya cuma menulis rencana dengan serius setiap hari.') },
+            { reply: say(['哪里', '哪里', '，', '你', '也', '帮', '了', '我', '很', '多', '。', '我', '只_zhi', '是', '每', '天', '认真', '写', '计划', '。'], "Oh, not really, you helped me a lot too. I just write a plan carefully every day.", 'Ah, biasa saja, kamu juga banyak membantu saya. Saya cuma menulis rencana dengan serius setiap hari.') },
             {
               reply: say(['因为', '我', '比', '你', '聪明', '。'], "Because I'm smarter than you.", 'Karena saya lebih pintar darimu.'),
               reaction: say(['你', '怎么', '这么', '说话', '啊', '？'], 'How can you talk like that?', 'Kok bicaranya begitu?'),
