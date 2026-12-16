@@ -67,7 +67,7 @@ export const MATHS_SET1: CscaPaper = {
     q('抛物线 y^2 = 8x 的焦点坐标是(　　).', 'The focus of the parabola y^2 = 8x is (　　).', ['(4, 0)', '(0, 2)', '(2, 0)', '(−2, 0)'], 'C'),
     q(
       '直线 3x + 4y − 5 = 0 与圆 x^2 + y^2 = 1 的位置关系是(　　).',
-      'How is the line 3x + 4y − 5 = 0 placed relative to the circle x^2 + y^2 = 1? (　　).',
+      'What is the positional relationship between the line 3x + 4y − 5 = 0 and the circle x^2 + y^2 = 1? (　　).',
       [
         ['相交', 'They intersect at two points'],
         ['相切', 'They are tangent'],

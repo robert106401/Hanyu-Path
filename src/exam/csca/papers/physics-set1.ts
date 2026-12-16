@@ -50,7 +50,7 @@ export const PHYSICS_SET1: CscaPaper = {
     ),
     q(
       '起重机在 10 s 内把质量为 500 kg 的货物匀速提升 4 m，g = 10 m/s^2，则起重机对货物做功的功率是(　　).',
-      'A crane lifts a 500 kg load at constant speed through 4 m in 10 s, and g = 10 m/s^2. The power of the crane on the load is (　　).',
+      'A crane lifts a 500 kg load at constant speed through 4 m in 10 s, and g = 10 m/s^2. The power the crane delivers to the load is (　　).',
       ['200 W', '500 W', '20000 W', '2000 W'],
       'D',
     ),

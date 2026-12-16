@@ -12,7 +12,7 @@ export const CHEMISTRY_SET1: CscaPaper = {
   subject: CscaSubject.Chemistry,
   source: CscaSource.Original,
   minutes: 25,
-  note: { zh: '原子量：C: 12　O: 16　Na: 23　Cl: 35.5', en: 'Atomic mass: C: 12　O: 16　Na: 23　Cl: 35.5' },
+  note: { zh: '原子量：H: 1　C: 12　O: 16　Na: 23　Cl: 35.5', en: 'Atomic mass: H: 1　C: 12　O: 16　Na: 23　Cl: 35.5' },
   questions: [
     q(
       '下列物质属于纯净物的是(　　).',
@@ -26,14 +26,14 @@ export const CHEMISTRY_SET1: CscaPaper = {
       'C',
     ),
     q('4.4 g CO_2 的物质的量是(　　).', 'The amount of substance in 4.4 g of CO_2 is (　　).', ['0.2 mol', '0.1 mol', '1 mol', '4.4 mol'], 'B'),
-    q('标准状况下，11.2 L O_2 的质量是(　　).', 'At standard conditions, the mass of 11.2 L of O_2 is (　　).', ['32 g', '8 g', '11.2 g', '16 g'], 'D'),
+    q('标准状况下，11.2 L O_2 的质量是(　　).', 'At STP, the mass of 11.2 L of O_2 is (　　).', ['32 g', '8 g', '11.2 g', '16 g'], 'D'),
     q(
       '配制 500 mL 0.2 mol·L^{−1} 的 NaCl 溶液，需要 NaCl 的质量是(　　).',
       'To prepare 500 mL of 0.2 mol·L^{−1} NaCl solution, the mass of NaCl needed is (　　).',
       ['5.85 g', '11.7 g', '2.925 g', '58.5 g'],
       'A',
     ),
-    q('常温下，将 pH = 3 的盐酸稀释 10 倍，所得溶液的 pH 是(　　).', 'At room temperature, hydrochloric acid with pH = 3 is diluted 10 times. The pH of the diluted solution is (　　).', ['2', '3', '4', '7'], 'C'),
+    q('常温下，将 pH = 3 的盐酸稀释 10 倍，所得溶液的 pH 是(　　).', 'At room temperature, hydrochloric acid with pH = 3 is diluted tenfold. The pH of the diluted solution is (　　).', ['2', '3', '4', '7'], 'C'),
     q(
       '同温同压下，相同体积的 H_2 和 O_2 的质量之比是(　　).',
       'At the same temperature and pressure, the mass ratio of equal volumes of H_2 and O_2 is (　　).',
