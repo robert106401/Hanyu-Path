@@ -1,11 +1,14 @@
 import type { Gloss } from '../../content/types';
 import { CHEMISTRY_SAMPLE } from './papers/chemistry-sample';
+import { CHEMISTRY_SET1 } from './papers/chemistry-set1';
 import { MATHS_SAMPLE } from './papers/maths-sample';
+import { MATHS_SET1 } from './papers/maths-set1';
 import { PHYSICS_SAMPLE } from './papers/physics-sample';
+import { PHYSICS_SET1 } from './papers/physics-set1';
 import { CscaSubject, type CscaPaper } from './types';
 
 /** CSCA_PAPERS lists every CSCA practice paper, in shelf order. */
-export const CSCA_PAPERS: readonly CscaPaper[] = [MATHS_SAMPLE, PHYSICS_SAMPLE, CHEMISTRY_SAMPLE];
+export const CSCA_PAPERS: readonly CscaPaper[] = [MATHS_SAMPLE, MATHS_SET1, PHYSICS_SAMPLE, PHYSICS_SET1, CHEMISTRY_SAMPLE, CHEMISTRY_SET1];
 
 /** CscaSubjectInfo is how a subject is named on the shelf, with the real test's length. */
 type CscaSubjectInfo = { zh: string; name: Gloss; glyph: string; questions: number; minutes: number };
