@@ -44,6 +44,29 @@ export const MAX_HIGHLIGHTS = 3;
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: '1.2.0',
+    date: '2026-12-16',
+    highlights: [
+      {
+        kind: NoteKind.New,
+        text: { en: 'Free scholarship check, in Explore › Study in China', id: 'Cek beasiswa gratis, di Jelajah › Kuliah di Tiongkok' },
+        why: {
+          en: 'Answer five questions and see right away what you still need to study in China, with a direct way to work on each step.',
+          id: 'Jawab lima pertanyaan dan langsung lihat apa yang masih kamu perlukan untuk kuliah di Tiongkok, lengkap dengan cara mengerjakan tiap langkahnya.',
+        },
+      },
+    ],
+    notes: [
+      {
+        kind: NoteKind.New,
+        text: {
+          en: 'Book a personal study-in-China report with advisors from our official partner, UPER Education',
+          id: 'Pesan laporan pribadi kuliah di Tiongkok bersama konsultan mitra resmi kami, UPER Education',
+        },
+      },
+    ],
+  },
+  {
     version: '1.1.0',
     date: '2026-12-16',
     highlights: [

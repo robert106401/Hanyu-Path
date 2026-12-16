@@ -47,7 +47,7 @@ const COPY = {
   chineseTodo: { en: 'Reach HSK 4', id: 'Capai HSK 4' },
   chineseTodoBody: {
     en: 'Degrees taught in Chinese often ask for HSK 4 or higher. UPER’s advisors confirm each university’s rule.',
-    id: 'Kuliah berbahasa Mandarin sering meminta HSK 4 atau lebih. Konsultan UPER memastikan aturan tiap universitas.',
+    id: 'Program kuliah berbahasa Mandarin sering mensyaratkan HSK 4 atau lebih tinggi. Konsultan UPER memastikan aturan tiap universitas.',
   },
   chineseDone: { en: 'Your Chinese is on track', id: 'Mandarin-mu sudah sesuai jalur' },
   chineseDoneBody: {
@@ -81,8 +81,8 @@ const COPY = {
   adviceCta: { en: 'How it works', id: 'Cara kerjanya' },
   keep: { en: 'Keep this report', id: 'Simpan laporan ini' },
   keepBody: {
-    en: 'Sign in to keep your report and see it change as your Chinese grows.',
-    id: 'Masuk untuk menyimpan laporanmu dan melihatnya berubah seiring kemajuan Mandarin-mu.',
+    en: 'It is saved on this phone. Sign in to keep it with your account on any device.',
+    id: 'Laporan ini tersimpan di ponsel ini. Masuk agar tersimpan di akunmu dan bisa dibuka di perangkat mana pun.',
   },
   signIn: { en: 'Sign in to keep it', id: 'Masuk untuk menyimpan' },
   kept: {
@@ -314,7 +314,7 @@ const styles = StyleSheet.create({
   },
   optionOn: { borderColor: UI.primary, backgroundColor: UI.primarySoft },
   optionText: { flex: 1, fontSize: 16, fontWeight: '600', color: UI.ink },
-  tick: { width: 22, height: 22, borderRadius: 11, borderWidth: 1.5, borderColor: UI.lineEdge, alignItems: 'center', justifyContent: 'center' },
+  tick: { width: 22, height: 22, borderRadius: 11, borderWidth: 1.5, borderColor: UI.muted, alignItems: 'center', justifyContent: 'center' },
   tickOn: { backgroundColor: UI.primary, borderColor: UI.primary },
   draft: { marginTop: 16, fontSize: 12, color: UI.muted, textAlign: 'center' },
   page: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
@@ -338,7 +338,7 @@ const styles = StyleSheet.create({
   link: { fontSize: 14, fontWeight: '700', color: UI.primaryEdge },
   sectionHead: { marginTop: 24, marginBottom: 4, fontSize: 13, fontWeight: '700', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.4 },
   step: { flexDirection: 'row', gap: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: UI.line },
-  mark: { marginTop: 2, width: 20, height: 20, borderRadius: 10, borderWidth: 1.5, borderColor: UI.lineEdge, alignItems: 'center', justifyContent: 'center' },
+  mark: { marginTop: 2, width: 20, height: 20, borderRadius: 10, borderWidth: 1.5, borderColor: UI.muted, alignItems: 'center', justifyContent: 'center' },
   markDone: { backgroundColor: UI.primary, borderColor: UI.primary },
   stepTitle: { fontSize: 16, fontWeight: '700', color: UI.ink },
   stepBody: { fontSize: 14, lineHeight: 20, color: UI.muted },

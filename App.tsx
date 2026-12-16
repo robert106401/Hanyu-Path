@@ -125,8 +125,6 @@ function Main() {
   const [firstRunPending, setFirstRunPending] = useState(landing !== null);
   const goHome = (tab: Tab, changes?: Changes) => setRoute(firstRunPending ? { screen: 'firstRun' } : { screen: 'home', tab, changes });
   const today = () => localDay(new Date());
-  // The last scholarship check is kept for the session so Explore can show its report again.
-  const [lastCheck, setLastCheck] = useState<CheckResult | null>(null);
   const studyLibrary = useStudyLibrary();
 
   // Signing in merges cloud progress and signing out clears it; adopt each new revision once, during render.
@@ -278,7 +276,7 @@ function Main() {
             band={chineseBandFor(facts.passedLevel)}
             onLeave={() => toStudy()}
             onDone={(result) => {
-              setLastCheck(result);
+              apply({ type: 'scholarshipChecked', result });
               setRoute({ screen: 'scholarshipCheck', result, attempt: route.attempt });
             }}
           />
@@ -557,9 +555,9 @@ function Main() {
               page={route.studyPage}
               locale={progress.locale}
               facts={learnerFacts(progress)}
-              lastCheck={lastCheck}
+              lastCheck={progress.scholarshipCheck}
               onCheck={() => setRoute({ screen: 'scholarshipCheck', result: null, attempt: Date.now() })}
-              onReport={() => setRoute({ screen: 'scholarshipCheck', result: lastCheck, attempt: Date.now() })}
+              onReport={() => setRoute({ screen: 'scholarshipCheck', result: progress.scholarshipCheck, attempt: Date.now() })}
             />
           )}
           {tab === Tab.Me && (

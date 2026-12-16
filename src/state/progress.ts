@@ -1,3 +1,4 @@
+import { isQuestionId, type CheckResult } from '../partners/studyAdvice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { COURSE } from '../content/course';
 import { LineId } from '../content/lines';
@@ -43,6 +44,8 @@ export type Progress = {
   referral: Referral | null;
   /** talkWaitlist is set once the learner asks to be told when AI speaking practice on the Talk tab opens. */
   talkWaitlist: boolean;
+  /** scholarshipCheck is the learner's latest Explore scholarship self-check, kept so its report can be opened again; null until taken. */
+  scholarshipCheck: CheckResult | null;
 };
 
 /** TagTally is how often questions with one tag were answered right and wrong on one day. */
@@ -118,6 +121,8 @@ export type ProgressAction =
   | { type: 'friendsCounted'; count: number; now: Date }
   | { type: 'examFinished'; paperId: string; attempt: ExamAttempt }
   | { type: 'talkWaitlistJoined' }
+  /** scholarshipChecked keeps the self-check just finished, replacing any earlier one. */
+  | { type: 'scholarshipChecked'; result: CheckResult }
   /** replacedForTesting swaps in progress built by the hidden testing tools on Me (a preset, or a day moved on). */
   | { type: 'replacedForTesting'; progress: Progress };
 
@@ -142,6 +147,7 @@ const INITIAL: Progress = {
   tallies: {},
   referral: null,
   talkWaitlist: false,
+  scholarshipCheck: null,
 };
 
 /** localDay returns the learner's local calendar day as YYYY-MM-DD. */
@@ -200,6 +206,8 @@ function applyAction(state: Progress, action: ProgressAction): Progress {
       return { ...state, placed: true };
     case 'talkWaitlistJoined':
       return { ...state, talkWaitlist: true };
+    case 'scholarshipChecked':
+      return { ...state, scholarshipCheck: action.result };
     case 'levelReopened':
       return { ...state, placed: false, tested: false, skipped: [] };
     case 'levelChosen':
@@ -328,6 +336,15 @@ function parseReferral(raw: unknown): Referral | null {
   return { code: data.code, hidden: data.hidden === true };
 }
 
+/** parseCheck keeps a stored self-check only when it has a time and answers that are all strings. */
+function parseCheck(raw: unknown): CheckResult | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const { answers, at } = raw as { answers?: unknown; at?: unknown };
+  if (typeof at !== 'string' || !answers || typeof answers !== 'object') return null;
+  const kept = Object.fromEntries(Object.entries(answers).filter(([k, v]) => isQuestionId(k) && typeof v === 'string'));
+  return { answers: kept, at };
+}
+
 /** parseProgress reads stored progress JSON, dropping anything malformed; it is shared by device and cloud storage. */
 export function parseProgress(raw: string | null): Progress {
   if (!raw) return INITIAL;
@@ -352,6 +369,7 @@ export function parseProgress(raw: string | null): Progress {
       tallies: parseTallies(data.tallies),
       referral: parseReferral(data.referral),
       talkWaitlist: data.talkWaitlist === true,
+      scholarshipCheck: parseCheck(data.scholarshipCheck),
     };
     return parseFeats(data.feats, base);
   } catch {
@@ -464,5 +482,12 @@ export function mergeProgress(device: Progress, cloud: Progress): Progress {
     tallies,
     referral: device.referral ?? cloud.referral,
     talkWaitlist: device.talkWaitlist || cloud.talkWaitlist,
+    // The later self-check wins, whichever side took it.
+    scholarshipCheck:
+      device.scholarshipCheck && cloud.scholarshipCheck
+        ? device.scholarshipCheck.at >= cloud.scholarshipCheck.at
+          ? device.scholarshipCheck
+          : cloud.scholarshipCheck
+        : (device.scholarshipCheck ?? cloud.scholarshipCheck),
   };
 }

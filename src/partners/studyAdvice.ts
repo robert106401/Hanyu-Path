@@ -22,6 +22,9 @@ export const QuestionId = {
 } as const;
 export type QuestionId = (typeof QuestionId)[keyof typeof QuestionId];
 
+/** isQuestionId says whether a stored key names a self-check question. */
+export const isQuestionId = (key: string): key is QuestionId => (Object.values(QuestionId) as string[]).includes(key);
+
 /** Degree is what a learner wants to study in China, the first thing every scholarship asks. */
 export const Degree = {
   Bachelor: 'bachelor',

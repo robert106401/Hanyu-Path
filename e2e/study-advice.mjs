@@ -75,6 +75,14 @@ for (const locale of ['en', 'id']) {
   await click(p, c.back);
   await sleep(300);
   await p.screenshot({ path: `${out}5-hub-after-${locale}.png` });
+  // The finished check is kept in progress, so after a reload the hub still offers its report.
+  await p.reload();
+  await sleep(1500);
+  await click(p, c.explore);
+  await click(p, locale === 'en' ? 'Got it' : 'Mengerti').catch(() => undefined);
+  if (!(await p.evaluate((t) => document.body.innerText.includes(t), c.report))) errs.push(`${locale}: report not kept after reload`);
+  const kept = await p.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}').scholarshipCheck?.answers?.degree, KEY);
+  if (kept !== 'bachelor') errs.push(`${locale}: stored check missing`);
   await click(p, c.schol);
   await sleep(300);
   await p.screenshot({ path: `${out}6-scholarships-${locale}.png` });

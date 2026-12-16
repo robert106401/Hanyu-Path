@@ -51,8 +51,8 @@ export const SAMPLE_STUDY_LIBRARY: StudyLibrary = {
       name: { en: 'Haichuan University', id: 'Universitas Haichuan' },
       city: { en: 'Hangzhou', id: 'Hangzhou' },
       majors: [
-        { en: 'International trade', id: 'Perdagangan internasional' },
-        { en: 'Mechanical engineering', id: 'Teknik mesin' },
+        { en: 'Economics', id: 'Ekonomi' },
+        { en: 'Computer science', id: 'Ilmu komputer' },
         { en: 'Chinese language', id: 'Bahasa Mandarin' },
       ],
       teaching: { en: 'Taught in Chinese', id: 'Diajarkan dalam bahasa Mandarin' },
