@@ -20,7 +20,7 @@ export const SPEAKER_NAME: Record<Character, string> = {
   [Character.Manager]: '经理',
   [Character.Colleague]: '同事',
   [Character.Waiter]: '服务员',
-  [Character.Staff]: '店员',
+  [Character.Staff]: '工作人员',
   [Character.Friend]: '朋友',
   [Character.Client]: '林总',
   [Character.Recruiter]: '周经理',

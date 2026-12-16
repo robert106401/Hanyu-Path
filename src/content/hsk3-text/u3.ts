@@ -25,9 +25,9 @@ const PASSAGE: Passage = {
     {
       speaker: Character.Rina,
       sentence: say(
-        ['你', '的', '中文', '水平', '为什么', '提高', '得', '那么', '快', '？'],
-        'Why has your Chinese improved so fast?',
-        'Kenapa bahasa Mandarinmu cepat sekali meningkat?',
+        ['你', '的', '外语', '水平', '为什么', '提高', '得', '那么', '快', '？'],
+        'Why has your foreign language (Indonesian) improved so fast?',
+        'Kenapa bahasa asingmu (bahasa Indonesia) cepat sekali meningkat?',
       ),
     },
     {
@@ -134,9 +134,9 @@ export const HSK3_U3_TEXT: Lesson = {
             'Nilai matematika Rina sangat bagus',
           ),
           say(
-            ['李明', '的', '中文', '水平', '不', '高'],
-            "Li Ming's Chinese isn't very good",
-            'Bahasa Mandarin Li Ming tidak bagus',
+            ['李明', '的', '外语', '水平', '不', '高'],
+            "Li Ming's foreign language isn't very good",
+            'Bahasa asing Li Ming tidak bagus',
           ),
           say(
             ['丽娜', '的', '弟弟', '今天', '迟到', '了'],

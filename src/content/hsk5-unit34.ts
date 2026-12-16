@@ -271,12 +271,12 @@ const TALK: Passage = {
   ],
 };
 
-/** SHOP is Rina and Li Ming talking about the book in a bookshop, the unit's listening dialogue. */
+/** SHOP is Rina and a friend in a Jakarta bookshop (Li Ming is in Beijing at this point), the unit's listening dialogue. */
 const SHOP: Passage = {
   title: { en: 'In the bookshop', id: 'Di toko buku' },
   lines: [
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(['你', '在', '找', '什么', '书', '？'], 'What book are you looking for?', 'Kamu cari buku apa?'),
     },
     {
@@ -288,7 +288,7 @@ const SHOP: Passage = {
       ),
     },
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         ['是', '那', '本', '讲', '两', '国', '人民', '故事', '的', '书', '吗', '？', '标题', '是', '什么', '？'],
         "The one with stories about people of the two countries? What's the title?",
@@ -324,7 +324,7 @@ const SHOP: Passage = {
       ),
     },
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         ['我', '在', '网上', '看', '到', '，', '很', '多', '读者', '说', '这', '本', '书', '令', '人', '难忘', '。'],
         'I saw online that many readers say the book is unforgettable.',
@@ -340,7 +340,7 @@ const SHOP: Passage = {
       ),
     },
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         ['你', '妈妈', '也', '喜欢', '文学', '吗', '？'],
         'Does your mum like literature too?',
@@ -356,7 +356,7 @@ const SHOP: Passage = {
       ),
     },
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         [
           '找',
