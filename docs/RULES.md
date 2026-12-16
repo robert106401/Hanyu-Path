@@ -33,6 +33,7 @@
 - [mock-exams.md](mock-exams.md)：模拟考与官方结构对照、卷面呈现规则；另有 [mock-exams-hsk4.md](mock-exams-hsk4.md)、[mock-exams-hsk5-6.md](mock-exams-hsk5-6.md)。
 - [art-guide.md](art-guide.md)：单词配图和徽章图片的规格、风格、提交方式。
 - [story-bible.md](story-bible.md)：人物、固定事实、各级剧情线。
+- [csca/README.md](csca/README.md)：CSCA 官方大纲和样题（仓库内部参考，禁止外传原文）；核对结论 [csca/syllabus-check.md](csca/syllabus-check.md)。
 - [hsk5-6-writing-guide.md](hsk5-6-writing-guide.md)：HSK 5–6 写课约定和验收。
 
 各级单元分工（hsk1-plan.md … hsk4-plan.md、work-*-plan.md、study-plan*.md）是当时的工作计划，记录每个单元教哪些词和语法；通用规则以上面的规范为准。

@@ -305,8 +305,8 @@ export const CSCA_CHINESE_WORDS: Unit = {
               id: "Memilih di antara kata yang mirip arti",
             },
             body: {
-              en: "Third-party guides to the CSCA Chinese outline list question types such as filling a gap with the right word (选词填空) and telling close words apart (辨析词语). Close words often share a meaning but not a grammar: 改变 takes an object (改变计划), while 变化 usually stands on its own (天气变化). So learn words in pairs, together with the words they usually go with. The items here are our own practice; check the official CSCA notice for the real format.",
-              id: "Panduan pihak ketiga tentang kisi-kisi bahasa Mandarin CSCA menyebut jenis soal seperti mengisi celah dengan kata yang tepat (选词填空) dan membedakan kata yang mirip arti (辨析词语). Kata yang mirip sering sama artinya tetapi beda tata bahasanya: 改变 diikuti objek (改变计划), sedangkan 变化 biasanya berdiri sendiri (天气变化). Jadi pelajari kata berpasangan, bersama kata yang biasa menyertainya. Soal di sini latihan buatan kami; cek pengumuman resmi CSCA untuk format yang sebenarnya.",
+              en: "The official CSCA Chinese syllabus lists question types such as filling a gap with the right word (选词填空) and telling close words apart (辨析词语). Close words often share a meaning but not a grammar: 改变 takes an object (改变计划), while 变化 usually stands on its own (天气变化). So learn words in pairs, together with the words they usually go with. The items here are our own practice; check the official CSCA notice for the real format.",
+              id: "Silabus resmi bahasa Mandarin CSCA menyebut jenis soal seperti mengisi celah dengan kata yang tepat (选词填空) dan membedakan kata yang mirip arti (辨析词语). Kata yang mirip sering sama artinya tetapi beda tata bahasanya: 改变 diikuti objek (改变计划), sedangkan 变化 biasanya berdiri sendiri (天气变化). Jadi pelajari kata berpasangan, bersama kata yang biasa menyertainya. Soal di sini latihan buatan kami; cek pengumuman resmi CSCA untuk format yang sebenarnya.",
             },
             example: say(
               [
