@@ -76,6 +76,7 @@
 - 轻声提示（Hui 12-15 定，样张 `/mnt/project-files/neutral-tone/neutral-tone-mockup.png`）：句子拼音里实际读轻声、和单念不同的音节，下面加一个小红点；点一下弹底部半屏说明卡，上下对照“单念（HSK 大纲）”和“在这句里”两种读法，写明依据，英/印尼文；不点不打扰。只在有依据的词上出现（依据规则见 [content-rules/syllabus.md](content-rules/syllabus.md)“拼音”）。
   - 实现：`RubyLine`（src/components/ui.tsx）自动处理，数据在 `src/content/neutralTone.ts`，说明卡是 `NeutralToneSheet`（共用 `Sheet`，不放 Got it/Close 底部按钮）。小点固定用红色 `COLORS.red`（各主题都一样，Hui 认可的样张是红点）；有小点的句子整行拼音和汉字之间留出同样的小点空隙，各词保持对齐。
   - 句子拼音写实际读法；拼音隐藏时（HSK 4+ 点开前）不显示小点。
+  - 第一次出现（Hui 12-16 定，要明显）：用户第一次遇到小红点时，小点外圈慢慢闪，句子正下方出一个红框说明气泡，箭头指着小点：“Red dot = neutral tone / 这里这个音节读轻，点一下看原因”，右上角 Got it。点 Got it 或点那个词都算看过，之后不再出现（和各标签页首次介绍共用 `src/state/introsSeen.ts`，Me › 测试工具“重新显示介绍”可复原）。气泡放在正文流里，不浮在上面，不能盖住答案选项。
   - 答案选项里不放小点（点选项永远是选答案），只写实际读法；定级/跳级测试也不放小点（测试不给提示）。
 - 拼音按词对齐（词内连写，拼音在对应词正上方）；按级别递减：HSK 1–2 全显示，HSK 3 题目显示选项不显示，HSK 4+ 点一下才显示；专线按单元级别同样处理（`levelOfItem`）。测试和模拟考的拼音另见各自规则。
 - 琥珀色只代表专线场景词；价格、时间等用灰色。金色文字用 `UI.goldInk`。

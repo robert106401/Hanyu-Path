@@ -13,7 +13,8 @@ import { Text } from './Text';
 import { SCENE_INK } from './SceneWordTag';
 import { getWord, isWordId, type WordId } from '../content/words';
 import { neutralTonesOf, type NeutralTone } from '../content/neutralTone';
-import { NeutralToneSheet } from './NeutralToneSheet';
+import { NeutralToneSheet, NeutralToneTip } from './NeutralToneSheet';
+import { Intro, markIntroSeen, useIntroSeen } from '../state/introsSeen';
 
 /** ButtonTone selects the colour scheme of a Button. */
 export const ButtonTone = { Primary: 'primary', Good: 'good', Bad: 'bad', Quiet: 'quiet', Reward: 'reward' } as const;
@@ -258,6 +259,8 @@ export function RubyLine(props: {
 }) {
   const reading = useReading();
   const [explained, setExplained] = useState<NeutralTone | null>(null);
+  const tipSeen = useIntroSeen(Intro.NeutralTone);
+  const [tipX, setTipX] = useState<number | null>(null);
   const light = neutralTonesOf(props.sentence.tokens);
   const cells: { pinyin: string; hanzi: ReactNode[]; focus: boolean; tone?: NeutralTone }[] = [];
   props.sentence.tokens.forEach((t, i) => {
@@ -285,7 +288,9 @@ export function RubyLine(props: {
   const locale = props.locale ?? reading.locale ?? 'en';
   // A line with a neutral-tone dot gives every word the dot's row, so pinyin and hanzi stay level.
   const dotted = cells.some((c) => c.tone);
-  return (
+  // The first dot a learner ever meets pulses and carries a one-time tip under it.
+  const tipCell = tipSeen ? -1 : cells.findIndex((c) => c.tone);
+  const line = (
     <View style={styles.ruby}>
       {cells.map((c, i) => {
         const pinyin = (
@@ -308,12 +313,17 @@ export function RubyLine(props: {
             key={i}
             style={styles.rubyCell}
             hitSlop={8}
-            onPress={() => setExplained(tone)}
+            onPress={() => {
+              markIntroSeen(Intro.NeutralTone);
+              setExplained(tone);
+            }}
+            onLayout={i === tipCell ? (e) => setTipX(e.nativeEvent.layout.x + e.nativeEvent.layout.width / 2) : undefined}
             accessibilityRole="button"
             accessibilityLabel={`${c.pinyin}, ${NEUTRAL_LABEL[locale]}`}
           >
             {pinyin}
             <View style={styles.dotRow}>
+              {i === tipCell && <Animated.View style={[styles.dotHalo, DOT_HALO]} />}
               <View style={styles.lightDot} />
             </View>
             {hanzi}
@@ -323,7 +333,17 @@ export function RubyLine(props: {
       {explained && <NeutralToneSheet tone={explained} locale={locale} onClose={() => setExplained(null)} />}
     </View>
   );
+  if (tipCell < 0) return line;
+  return (
+    <View>
+      {line}
+      {tipX !== null && <NeutralToneTip locale={locale} arrowX={tipX} />}
+    </View>
+  );
 }
+
+/** DOT_HALO pulses a soft ring out of the first neutral-tone dot, like the playing speaker's halo. */
+const DOT_HALO: CSSAnimationProperties = { animationName: HALO_PULSE, animationDuration: '1400ms', animationIterationCount: 'infinite' };
 
 /** NEUTRAL_LABEL is what a screen reader says for a syllable marked with a neutral-tone dot. */
 const NEUTRAL_LABEL = { en: 'neutral tone here, tap for why', id: 'nada netral di sini, ketuk untuk penjelasan' } as const;
@@ -472,7 +492,15 @@ const styles = StyleSheet.create({
   rubyCell: { alignItems: 'center' },
   /** lightDot sits under a syllable read in the neutral tone (design-system.md §3 轻声提示). */
   lightDot: { width: 5, height: 5, borderRadius: 3, backgroundColor: COLORS.red },
-  dotRow: { height: 7, justifyContent: 'center' },
+  dotRow: { height: 7, alignItems: 'center', justifyContent: 'center' },
+  /** dotHalo rings the first dot a learner meets until its tip is closed. */
+  dotHalo: {
+    position: 'absolute',
+    width: 15,
+    height: 15,
+    borderRadius: 8,
+    backgroundColor: COLORS.red,
+  },
   focus: { color: UI.goldInk, fontWeight: '900' },
   rubyPinyin: { color: UI.muted, fontSize: 13, fontWeight: '700', lineHeight: 17 },
   hanzi: { fontFamily: FONT.hanzi, fontWeight: '700', color: UI.ink },
