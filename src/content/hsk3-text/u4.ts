@@ -15,9 +15,9 @@ const PASSAGE: Passage = {
     },
     {
       sentence: say(
-        ['我', '参加', '了', '一', '百', '米', '跑步', '比赛', '，', '李明', '参加', '了', '羽毛球', '比赛', '。'],
-        'I ran in the 100-metre race, and Li Ming played in the badminton match.',
-        'Aku ikut lomba lari seratus meter, dan Li Ming ikut pertandingan bulu tangkis.',
+        ['我', '参加', '了', '一', '百', '米', '跑步', '比赛', '，', '李明', '参加', '了', '网球', '比赛', '。'],
+        'I ran in the 100-metre race, and Li Ming played in the tennis match.',
+        'Aku ikut lomba lari seratus meter, dan Li Ming ikut pertandingan tenis.',
       ),
     },
     {
@@ -58,8 +58,8 @@ const PASSAGE: Passage = {
     {
       sentence: say(
         ['比赛', '结束', '了', '，', '校长', '说', '我们', '都', '是', '好', '运动员', '。'],
-        'When the races were over, the head teacher said we were all good athletes.',
-        'Setelah lomba selesai, kepala sekolah bilang kami semua atlet yang baik.',
+        'When the races were over, the head of school said we were all good athletes.',
+        'Setelah lomba selesai, rektor bilang kami semua atlet yang baik.',
       ),
     },
   ],
@@ -83,9 +83,9 @@ export const HSK3_U4_TEXT: Lesson = {
           'Li Ming ikut lomba apa?',
         ),
         options: [
-          say(['网球', '比赛'], 'Tennis', 'Tenis'),
-          say(['一', '百', '米', '跑步', '比赛'], 'The 100-metre race', 'Lari seratus meter'),
           say(['羽毛球', '比赛'], 'Badminton', 'Bulu tangkis'),
+          say(['一', '百', '米', '跑步', '比赛'], 'The 100-metre race', 'Lari seratus meter'),
+          say(['网球', '比赛'], 'Tennis', 'Tenis'),
           say(['跳', '高', '比赛'], 'The high jump', 'Lompat tinggi'),
         ],
         answer: 2,
@@ -123,7 +123,7 @@ export const HSK3_U4_TEXT: Lesson = {
             'Rina came first in the race',
             'Rina juara satu lomba lari',
           ),
-          say(['校长', '参加', '了', '比赛'], 'The head teacher took part', 'Kepala sekolah ikut lomba'),
+          say(['校长', '参加', '了', '比赛'], 'The head of school took part', 'Rektor ikut lomba'),
           say(['运动会', '在', '下', '个', '星期'], 'Sports day is next week', 'Hari olahraga minggu depan'),
         ],
         answer: 1,
