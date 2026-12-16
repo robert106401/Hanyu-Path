@@ -21,9 +21,9 @@ const sceneSources = new Map(
   }),
 );
 
-/** illustrated lists the words with a painted illustration (src/art/wordImages.ts), which the exam shows first. */
+/** illustrated lists the words with a painted illustration (src/art/wordImages.web.ts), which the exam shows first. */
 const illustrated = new Set(
-  [...readFileSync('src/art/wordImages.ts', 'utf8').matchAll(/^ {2}'?([^\s:']+)'?: require\(/gm)].map((m) => m[1]),
+  [...readFileSync('src/art/wordImages.web.ts', 'utf8').matchAll(/^ {2}'?([^\s:']+)'?: require\(/gm)].map((m) => m[1]),
 );
 
 /** HANZI_IN_DRAWING finds hanzi written into a drawing, as a text child or a label/title/text prop. */
