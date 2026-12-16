@@ -167,7 +167,7 @@ export function SessionScreen(props: Props) {
 
       <View style={styles.body}>
         <Animated.View key={session.position} entering={FadeInRight.duration(260)} style={styles.body}>
-          <ReadingProvider value={readingFor(item.key)}>
+          <ReadingProvider value={{ ...readingFor(item.key), locale }}>
             <ExerciseView
               exercise={item.exercise}
               locale={locale}

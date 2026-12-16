@@ -1,14 +1,12 @@
-import { useSyncExternalStore } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import type { Gloss, Locale } from '../content/types';
 import { FROSTED, UI } from '../theme';
 import { Text } from './Text';
 import { isReviewTab, Tab } from './TabBar';
+import { Intro, markIntroSeen, useIntroSeen } from '../state/introsSeen';
 
-/** IntroPage is a part of the app that explains itself once, the first time the learner opens it. */
-const IntroPage = { Learn: 'learn', Review: 'review', Exams: 'exams', Explore: 'explore' } as const;
-type IntroPage = (typeof IntroPage)[keyof typeof IntroPage];
+type IntroPage = typeof Intro.Learn | typeof Intro.Review | typeof Intro.Exams | typeof Intro.Explore;
 
 const INTROS: Record<IntroPage, { title: Gloss; body: Gloss }> = {
   learn: {
@@ -44,56 +42,12 @@ const INTROS: Record<IntroPage, { title: Gloss; body: Gloss }> = {
 const GOT_IT: Gloss = { en: 'Got it', id: 'Mengerti' };
 
 const pageOf = (tab: Tab): IntroPage | null => {
-  if (isReviewTab(tab)) return IntroPage.Review;
-  if (tab === Tab.Learn) return IntroPage.Learn;
-  if (tab === Tab.Exams) return IntroPage.Exams;
-  if (tab === Tab.Explore) return IntroPage.Explore;
+  if (isReviewTab(tab)) return Intro.Review;
+  if (tab === Tab.Learn) return Intro.Learn;
+  if (tab === Tab.Exams) return Intro.Exams;
+  if (tab === Tab.Explore) return Intro.Explore;
   return null;
 };
-
-const KEY = 'mandarinlines.introsSeen';
-
-const readSeen = (): ReadonlySet<string> => {
-  try {
-    return new Set(JSON.parse(globalThis.localStorage?.getItem(KEY) ?? '[]') as string[]);
-  } catch {
-    return new Set();
-  }
-};
-
-let seen = readSeen();
-const listeners = new Set<() => void>();
-
-/** markSeen closes a page's intro for good on this device; without storage it stays closed for this visit. */
-function markSeen(page: IntroPage): void {
-  seen = new Set([...seen, page]);
-  try {
-    globalThis.localStorage?.setItem(KEY, JSON.stringify([...seen]));
-  } catch {
-    // Private modes may block storage.
-  }
-  listeners.forEach((notify) => notify());
-}
-
-/** showIntrosAgain forgets which page intros were closed, so each shows once more (a testing tool on Me). */
-export function showIntrosAgain(): void {
-  seen = new Set();
-  try {
-    globalThis.localStorage?.removeItem(KEY);
-  } catch {
-    // Private modes may block storage.
-  }
-  listeners.forEach((notify) => notify());
-}
-
-const useSeen = () =>
-  useSyncExternalStore(
-    (notify) => {
-      listeners.add(notify);
-      return () => listeners.delete(notify);
-    },
-    () => seen,
-  );
 
 /**
  * TabIntro floats a one-line explanation of a main tab above the bottom bar the first time the
@@ -101,9 +55,9 @@ const useSeen = () =>
  * without a long tutorial up front. It decides on its own whether to show.
  */
 export function TabIntro(props: { tab: Tab; locale: Locale }) {
-  const done = useSeen();
   const page = pageOf(props.tab);
-  if (!page || done.has(page)) return null;
+  const done = useIntroSeen(page ?? Intro.Learn);
+  if (!page || done) return null;
   const intro = INTROS[page];
   return (
     <Animated.View key={page} entering={FadeInDown.delay(300)} style={[styles.card, FROSTED]} accessibilityRole="summary">
@@ -111,7 +65,7 @@ export function TabIntro(props: { tab: Tab; locale: Locale }) {
         <Text style={styles.title}>{intro.title[props.locale]}</Text>
         <Text style={styles.body}>{intro.body[props.locale]}</Text>
       </View>
-      <Pressable accessibilityRole="button" onPress={() => markSeen(page)} style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
+      <Pressable accessibilityRole="button" onPress={() => markIntroSeen(page)} style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
         <Text style={styles.buttonText}>{GOT_IT[props.locale]}</Text>
       </Pressable>
     </Animated.View>
