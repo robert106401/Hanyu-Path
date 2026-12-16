@@ -51,6 +51,7 @@
     "check:membership": "tsx scripts/check-membership.ts",
     "check:release": "tsx scripts/check-release.ts",
     "check:neutral": "tsx scripts/check-neutral-tone.ts",
+    "check:speaking": "tsx scripts/check-speaking.ts",
     "art:sync": "tsx scripts/art.ts sync",
     "art:missing": "tsx scripts/art.ts missing"
   },

@@ -101,6 +101,7 @@ const STRINGS = {
   listening: { en: 'Listening…', id: 'Mendengarkan…' },
   weHeard: { en: 'We heard', id: 'Yang terdengar' },
   tryAgainSpeak: { en: 'Listen to the model and try again', id: 'Dengarkan contohnya lalu coba lagi' },
+  swappedSpeak: { en: 'Watch the order: {right}, not {wrong}', id: 'Perhatikan urutannya: {right}, bukan {wrong}' },
   skipSpeaking: { en: "Can't speak now", id: 'Tidak bisa bicara sekarang' },
   micUnavailable: {
     en: 'Speaking practice needs a microphone, which is not available here. You can skip this one.',

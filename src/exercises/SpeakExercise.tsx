@@ -6,7 +6,7 @@ import { Speaker } from '../components/characters';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Button, ButtonTone, HanziLine, Press3D, SpeakButton } from '../components/ui';
-import { PASS_SCORE, pronunciationScore } from '../content/pronunciation';
+import { checkReading, PASS_SCORE, type Reading } from '../content/pronunciation';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import { Character, type Locale, type Sentence } from '../content/types';
 import { t } from '../i18n';
@@ -26,7 +26,7 @@ const MAX_TRIES = 3;
 
 /** SpeakState is the phase of one speaking exercise. */
 type SpeakState =
-  | { kind: 'idle'; tries: number; last: { heard: string; score: number } | null }
+  | { kind: 'idle'; tries: number; last: (Reading & { heard: string }) | null }
   | { kind: 'listening'; tries: number; partial: string; hearing: boolean }
   | { kind: 'failed'; tries: number };
 
@@ -67,9 +67,9 @@ export function SpeakExercise(props: Props) {
       },
       onError: () => setState({ kind: 'failed', tries }),
       onFinal: (heard) => {
-        const score = pronunciationScore(target, heard);
-        setState({ kind: 'idle', tries, last: { heard, score } });
-        if (score >= PASS_SCORE) props.onGraded(true);
+        const reading = checkReading(target, heard);
+        setState({ kind: 'idle', tries, last: { ...reading, heard } });
+        if (reading.score >= PASS_SCORE) props.onGraded(true);
       },
     });
   };
@@ -134,7 +134,12 @@ export function SpeakExercise(props: Props) {
             <View style={styles.flexShrink}>
               <Text style={styles.resultLabel}>{t(locale, 'weHeard')}</Text>
               <Text style={styles.heard}>{last.heard || '…'}</Text>
-              {last.score < PASS_SCORE && !outOfTries && <Text style={styles.gloss}>{t(locale, 'tryAgainSpeak')}</Text>}
+              {last.swapped && (
+                <Text style={styles.gloss}>
+                  {t(locale, 'swappedSpeak').replace('{right}', last.swapped).replace('{wrong}', [...last.swapped].reverse().join(''))}
+                </Text>
+              )}
+              {!last.swapped && last.score < PASS_SCORE && !outOfTries && <Text style={styles.gloss}>{t(locale, 'tryAgainSpeak')}</Text>}
             </View>
           </View>
         )}
