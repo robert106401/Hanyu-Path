@@ -1,0 +1,49 @@
+# Content review gate (docs/content-rules/review.md).
+# A PR that changes learning content shows a failing "content-review" check until the
+# content review thread has reviewed its latest commit and added the label
+# `content-review-passed`. A new push removes the label, so every change is reviewed again.
+name: content-review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
+
+permissions:
+  pull-requests: write
+  issues: write
+  contents: read
+
+jobs:
+  content-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check review status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          ACTION: ${{ github.event.action }}
+        run: |
+          set -euo pipefail
+          # Paths that hold what learners learn, read or hear (keep in sync with review.md §1).
+          pattern='^(src/content/|src/exam/|src/grammar/|src/partners/|src/videos/catalog\.ts|data/|assets/art/|docs/story-bible\.md|docs/content-rules/|docs/test-rules\.md|docs/mock-exams)'
+          files=$(gh api "repos/$REPO/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename')
+          changed=$(printf '%s\n' "$files" | grep -E "$pattern" || true)
+          if [ -z "$changed" ]; then
+            echo "No learning content changed: no content review needed."
+            exit 0
+          fi
+          echo "Learning content changed:"
+          printf '  %s\n' $changed
+          if [ "$ACTION" = "synchronize" ]; then
+            gh api -X DELETE "repos/$REPO/issues/$PR/labels/content-review-passed" >/dev/null 2>&1 || true
+            echo "::error::New commits: waiting for content review of the latest commit."
+            exit 1
+          fi
+          labels=$(gh api "repos/$REPO/issues/$PR/labels" --jq '.[].name')
+          if printf '%s\n' "$labels" | grep -qx 'content-review-passed'; then
+            echo "Content review passed."
+            exit 0
+          fi
+          echo "::error::Waiting for content review (docs/content-rules/review.md)."
+          exit 1
