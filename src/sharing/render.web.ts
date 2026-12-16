@@ -1,4 +1,3 @@
-import { shareImageUri } from '../art/shareImages';
 import { BRAND_COLORS, ICON_RADIUS, iconTransform, markParts } from '../brand/mark';
 import { LINES } from '../content/lines';
 import type { Locale } from '../content/types';
@@ -16,29 +15,22 @@ const INNER = GRID - PAD * 2;
 const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", sans-serif';
 const SERIF = '"Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", STSong, serif';
 
-const HSK_RED = '#E5483B';
-const CHECK = '#25A866';
+const HSK_RED = '#E5534B';
+const SMALL = 9;
+const BODY = 12;
 
-/**
- * Palette is one card's colours. Proof cards are paper with a coloured band at the
- * top; route cards are dark so the bright line colours carry the picture.
- */
-type Palette = { bg: string; band: string; ink: string; muted: string; accent: string; onBand: string; tile: string; line: string };
+type Palette = { bg: string; ink: string; muted: string; accent: string; line: string };
 
-const PROOF: Record<ShareCard['kind'], Palette> = {
-  unit: { bg: '#FBFAF7', band: HSK_RED, ink: '#22212A', muted: '#6C6875', accent: HSK_RED, onBand: '#FFFFFF', tile: '#FFFFFF', line: '#E8E4DC' },
-  hsk: { bg: '#FBFAF7', band: '#1D2130', ink: '#22212A', muted: '#6C6875', accent: '#C9962B', onBand: '#FFFFFF', tile: '#FFFFFF', line: '#E8E4DC' },
-  streak: { bg: '#FBFAF7', band: '#E58A1F', ink: '#22212A', muted: '#6C6875', accent: '#E58A1F', onBand: '#FFFFFF', tile: '#FFFFFF', line: '#E8E4DC' },
-  // Invitations are always drawn as a route; this entry only keeps the table complete.
-  invite: { bg: '#FBFAF7', band: '#1D2130', ink: '#22212A', muted: '#6C6875', accent: '#25A866', onBand: '#FFFFFF', tile: '#FFFFFF', line: '#E8E4DC' },
-};
-
-const ROUTE: Record<ShareCard['kind'], Palette> = {
-  unit: { bg: '#14161F', band: '#14161F', ink: '#F3F1EC', muted: 'rgba(243,241,236,0.62)', accent: '#FF6B5E', onBand: '#F3F1EC', tile: 'rgba(255,255,255,0.07)', line: 'rgba(255,255,255,0.12)' },
-  hsk: { bg: '#0F1118', band: '#0F1118', ink: '#F3F1EC', muted: 'rgba(243,241,236,0.62)', accent: '#E8C478', onBand: '#F3F1EC', tile: 'rgba(255,255,255,0.07)', line: 'rgba(255,255,255,0.12)' },
-  streak: { bg: '#14161F', band: '#14161F', ink: '#F3F1EC', muted: 'rgba(243,241,236,0.62)', accent: '#F2A541', onBand: '#F3F1EC', tile: 'rgba(255,255,255,0.07)', line: 'rgba(255,255,255,0.12)' },
-  invite: { bg: '#14161F', band: '#14161F', ink: '#F3F1EC', muted: 'rgba(243,241,236,0.62)', accent: '#5FD19A', onBand: '#F3F1EC', tile: 'rgba(255,255,255,0.07)', line: 'rgba(255,255,255,0.12)' },
-};
+function paletteFor(card: ShareCard, route: boolean): Palette {
+  const id = card.kind === ShareKind.Unit ? card.unit.id : '';
+  const accent = id.startsWith('life-') ? '#14A08A'
+    : id.startsWith('work-') ? '#3D5A99'
+    : id.startsWith('study-') ? '#7B4FA6'
+    : HSK_RED;
+  return route
+    ? { bg: '#17161D', ink: '#FFFFFF', muted: '#C6C6CB', line: '#85858D', accent }
+    : { bg: '#FBFAF7', ink: '#22212A', muted: '#6C6875', line: '#CECED2', accent };
+}
 
 /** Pen wraps a canvas context with the few drawing moves a card needs, all in grid units. */
 class Pen {
@@ -48,16 +40,20 @@ class Pen {
     readonly ink: Palette,
   ) {}
 
+  // Each card has one fitted headline size plus body and caption.
+  titleSize = 20;
+
   font(size: number, weight: number, family = SANS, spacing = 0) {
     this.ctx.font = `${weight} ${size}px ${family}`;
     if ('letterSpacing' in this.ctx) this.ctx.letterSpacing = `${spacing}px`;
   }
 
-  text(value: string, x: number, y: number, o: { size: number; weight?: number; color?: string; family?: string; align?: CanvasTextAlign; spacing?: number }) {
+  text(value: string, x: number, y: number, o: { size: number; maxWidth?: number; weight?: number; color?: string; family?: string; align?: CanvasTextAlign; spacing?: number }) {
     this.font(o.size, o.weight ?? 400, o.family, o.spacing);
     this.ctx.fillStyle = o.color ?? this.ink.ink;
     this.ctx.textAlign = o.align ?? 'left';
-    this.ctx.fillText(value, x, y);
+    const available = o.align === 'right' ? x - PAD : o.align === 'center' ? INNER : GRID - PAD - x;
+    this.ctx.fillText(value, x, y, o.maxWidth ?? available);
   }
 
   width(value: string, size: number, weight: number, family = SANS, spacing = 0): number {
@@ -65,10 +61,30 @@ class Pen {
     return this.ctx.measureText(value).width;
   }
 
+  /** Keep a level or streak together and colour only the result, never its caption. */
+  title(line: string, y: number, emphasize = false) {
+    const size = this.titleSize;
+    const options = { size, weight: 800, spacing: -0.3 };
+    const result = line.match(/HSK\s\d|[\d.,]+\s(?:days|hari)/);
+    const color = this.ink.accent === HSK_RED ? HSK_RED : this.ink.ink;
+    if (!result || result.index === undefined) {
+      this.text(line, PAD, y, { ...options, color: emphasize ? color : this.ink.ink });
+      return;
+    }
+    const before = line.slice(0, result.index);
+    const after = line.slice(result.index + result[0].length);
+    let x = PAD;
+    for (const part of [before, result[0], after]) {
+      if (!part) continue;
+      this.text(part, x, y, { ...options, color: part === result[0] ? color : this.ink.ink });
+      x += this.width(part, size, 800, SANS, options.spacing);
+    }
+  }
+
   /** wrap breaks text into lines that fit a width: at spaces for Latin text, between any characters for Chinese. */
   wrap(value: string, max: number, size: number, weight: number, family = SANS): string[] {
     const cjk = /[㐀-鿿]/.test(value);
-    const parts = cjk ? [...value] : value.split(' ');
+    const parts = cjk ? [...value] : value.replace(/(HSK|[\d.,]+) (\d|days|hari)\b/g, '$1\u00A0$2').split(' ');
     const glue = cjk ? '' : ' ';
     const lines: string[] = [];
     let line = '';
@@ -84,14 +100,9 @@ class Pen {
     return line ? [...lines, line] : lines;
   }
 
-  box(x: number, y: number, w: number, h: number, r: number, fill: string, stroke?: string, shadow = false) {
+  box(x: number, y: number, w: number, h: number, r: number, fill: string, stroke?: string) {
     const { ctx } = this;
     ctx.save();
-    if (shadow) {
-      ctx.shadowColor = 'rgba(30,25,15,0.14)';
-      ctx.shadowBlur = 16;
-      ctx.shadowOffsetY = 5;
-    }
     ctx.beginPath();
     ctx.roundRect(x, y, w, h, r);
     ctx.fillStyle = fill;
@@ -122,7 +133,7 @@ class Pen {
     const { ctx } = this;
     ctx.beginPath();
     draw(ctx);
-    ctx.setLineDash(dotted ? [0.1, width * 1.9] : []);
+    ctx.setLineDash(dotted ? [width, width * 2] : []);
     ctx.strokeStyle = color;
     ctx.lineWidth = width;
     ctx.lineCap = 'round';
@@ -131,10 +142,10 @@ class Pen {
     ctx.setLineDash([]);
   }
 
-  /** check draws a green tick in a circle. */
+  /** check draws a neutral tick in a circle. */
   check(x: number, y: number) {
-    this.dot(x, y, 7, CHECK);
-    this.path('#FFFFFF', 1.8, (c) => {
+    this.dot(x, y, 7, this.ink.ink);
+    this.path(this.ink.bg, 1.8, (c) => {
       c.moveTo(x - 3, y);
       c.lineTo(x - 0.8, y + 2.4);
       c.lineTo(x + 3.2, y - 2.4);
@@ -191,14 +202,13 @@ function mark(pen: Pen, x: number, y: number, size: number) {
 }
 
 /** kicker draws the brand mark and a small caps line at the top, with the learner's nickname at the right if they added one. */
-function kicker(pen: Pen, label: string, color: string, name: string, locale: Locale) {
+function kicker(pen: Pen, label: string, name: string, locale: Locale) {
   mark(pen, PAD, 23, 16);
   const byline = name ? st(locale, 'byName', { name }) : '';
-  const room = INNER - 22 - (byline ? pen.width(byline, 10, 600) + 10 : 0);
-  let size = 10.5;
-  while (size > 8 && pen.width(label.toUpperCase(), size, 800, SANS, 1.2) > room) size -= 0.5;
-  pen.text(label.toUpperCase(), PAD + 22, 35, { size, weight: 800, color, spacing: 1.2 });
-  if (byline) pen.text(byline, GRID - PAD, 35, { size: 10, weight: 600, color, align: 'right' });
+  const right = Math.min(90, pen.width(byline, SMALL, 600));
+  const room = INNER - 22 - (byline ? right + 10 : 0);
+  pen.text(label.toUpperCase(), PAD + 22, 35, { size: SMALL, weight: 800, spacing: 1.2, maxWidth: room });
+  if (byline) pen.text(byline, GRID - PAD, 35, { size: SMALL, weight: 600, align: 'right', maxWidth: right });
 }
 
 /** footer signs every card the same way: the learner's slogan at the left, the call to action and site at the right. */
@@ -208,41 +218,38 @@ function footer(pen: Pen, locale: Locale, cta: string, rule: boolean) {
     c.moveTo(PAD, y - 38);
     c.lineTo(GRID - PAD, y - 38);
   });
-  pen.text(zh(ZH.cardSlogan), PAD, y - 15, { size: 13.5, weight: 700, family: SERIF });
-  pen.text(st(locale, 'cardSlogan'), PAD, y, { size: 10, color: pen.ink.muted });
-  pen.text(cta, GRID - PAD, y - 15, { size: 10.5, weight: 800, align: 'right' });
-  pen.text(new URL(SHARE_URL).host, GRID - PAD, y, { size: 9.5, color: pen.ink.muted, align: 'right' });
+  pen.text(zh(ZH.cardSlogan), PAD, y - 15, { size: SMALL, weight: 700, family: SERIF });
+  pen.text(st(locale, 'cardSlogan'), PAD, y, { size: SMALL, color: pen.ink.muted });
+  pen.text(cta, GRID - PAD, y - 15, { size: SMALL, weight: 800, align: 'right' });
+  pen.text(new URL(SHARE_URL).host, GRID - PAD, y, { size: SMALL, color: pen.ink.muted, align: 'right' });
 }
 
 /** headline draws big bold text, shrinking until it fits in at most maxLines; returns the last baseline. */
-function headline(pen: Pen, value: string, top: number, o: { size: number; color: string; maxLines: number; min?: number }): number {
+function headline(pen: Pen, value: string, top: number, o: { size: number; maxLines: number; min?: number }): number {
   let size = o.size;
-  // "HSK 4" never breaks across lines.
-  value = value.replace(/HSK (\d)/g, 'HSK\u00A0$1');
   let lines = pen.wrap(value, INNER, size, 800);
   while (lines.length > o.maxLines && size > (o.min ?? 18)) {
     size -= 1;
     lines = pen.wrap(value, INNER, size, 800);
   }
+  pen.titleSize = size;
   const lead = size * 1.12;
-  lines.forEach((line, i) => pen.text(line, PAD, top + size * 0.85 + i * lead, { size, weight: 800, color: o.color, spacing: -0.3 }));
+  lines.forEach((line, i) => pen.title(line, top + size * 0.85 + i * lead));
   return top + size * 0.85 + (lines.length - 1) * lead;
 }
 
-/** fitZh draws a Chinese line as large as fits the width given; returns the baseline. */
-function fitZh(pen: Pen, value: string, x: number, top: number, start: number, max: number, color?: string): number {
-  let size = start;
-  while (size > 14 && pen.width(value, size, 700, SANS, 1) > max) size -= 1;
-  pen.text(value, x, top + size, { size, weight: 700, spacing: 1, color });
+function fitZh(pen: Pen, value: string, x: number, top: number, max: number): number {
+  const size = pen.width(value, pen.titleSize, 700, SANS, 1) <= max * 1.1 ? pen.titleSize : BODY;
+  pen.text(value, x, top + size, { size, weight: 700, spacing: 1, maxWidth: max });
   return top + size;
 }
 
-/** tag draws a small dark pill that names what the box under it proves. */
-function tag(pen: Pen, label: string, x: number, y: number, fill: string) {
+/** tag draws a neutral label that names what the box under it proves. */
+function tag(pen: Pen, label: string, x: number, y: number) {
   const text = label.toUpperCase();
-  const w = pen.width(text, 8.5, 800, SANS, 0.8) + 14;
-  pen.box(x, y - 8, w, 16, 8, fill);
-  pen.text(text, x + 7, y + 3, { size: 8.5, weight: 800, color: '#FFFFFF', spacing: 0.8 });
+  const w = pen.width(text, SMALL, 800, SANS, 0.8) + 14;
+  pen.box(x, y - 8, w, 16, 8, pen.ink.bg, pen.ink.line);
+  pen.text(text, x + 7, y + 3, { size: SMALL, weight: 800, color: pen.ink.ink, spacing: 0.8 });
 }
 
 /** checks lays out ticked lines in one or two columns; returns the bottom edge. */
@@ -253,9 +260,8 @@ function checks(pen: Pen, items: readonly string[], x: number, y: number, w: num
     const cx = x + (i % columns) * (colW + 10);
     const cy = y + Math.floor(i / columns) * 22;
     pen.check(cx + 7, cy + 7);
-    let size = 12;
-    while (size > 9 && pen.width(item, size, 700) > colW - 20) size -= 0.5;
-    pen.text(item, cx + 20, cy + 11, { size, weight: 700 });
+    const size = pen.width(item, BODY, 700) <= colW - 20 ? BODY : SMALL;
+    pen.text(item, cx + 20, cy + 11, { size, weight: 700, maxWidth: colW - 20 });
     bottom = cy + 16;
   });
   return bottom;
@@ -268,8 +274,8 @@ function tiles(pen: Pen, locale: Locale, items: readonly CardStat[], y: number) 
   items.forEach((s, i) => {
     const x = PAD + i * (w + gap);
     pen.box(x, y, w, 44, 11, 'transparent', pen.ink.line);
-    pen.text(number(locale, s.value), x + w / 2, y + 22, { size: 17, weight: 800, align: 'center' });
-    pen.text(st(locale, s.label).toUpperCase(), x + w / 2, y + 35, { size: 8.5, weight: 700, align: 'center', color: pen.ink.muted, spacing: 0.4 });
+    pen.text(number(locale, s.value), x + w / 2, y + 22, { size: BODY, weight: 800, align: 'center' });
+    pen.text(st(locale, s.label).toUpperCase(), x + w / 2, y + 35, { size: SMALL, weight: 700, align: 'center', color: pen.ink.muted, spacing: 0.4 });
   });
 }
 
@@ -279,18 +285,18 @@ function strip(pen: Pen, locale: Locale, at: number, of: number, level: number, 
   pen.path(pen.ink.line, 4, (c) => {
     c.moveTo(x(0), y);
     c.lineTo(x(of - 1), y);
-  });
+  }, true);
   pen.path(pen.ink.accent, 4, (c) => {
     c.moveTo(x(0), y);
     c.lineTo(x(at - 1), y);
   });
   for (let i = 0; i < of; i++) {
     if (i < at - 1) pen.dot(x(i), y, 3.5, pen.ink.accent);
-    if (i > at - 1) pen.dot(x(i), y, 3, '#FFFFFF', '#D9D4CA', 1.5);
+    if (i > at - 1) pen.dot(x(i), y, 3, pen.ink.bg, pen.ink.line, 1.5);
   }
-  pen.dot(x(at - 1), y, 7, '#FFFFFF', pen.ink.accent, 3);
-  pen.text(st(locale, 'unitOf', { n: at, of }), PAD, y + 20, { size: 9.5, weight: 700, color: pen.ink.accent });
-  pen.text(st(locale, 'levelEnd', { level }), GRID - PAD, y + 20, { size: 9.5, weight: 700, color: pen.ink.muted, align: 'right' });
+  pen.dot(x(at - 1), y, 7, pen.ink.bg, pen.ink.accent, 3);
+  pen.text(st(locale, 'unitOf', { n: at, of }), PAD, y + 20, { size: SMALL, weight: 700, color: pen.ink.ink });
+  pen.text(st(locale, 'levelEnd', { level }), GRID - PAD, y + 20, { size: SMALL, weight: 700, color: pen.ink.muted, align: 'right' });
 }
 
 type UnitCard = Extract<ShareCard, { kind: 'unit' }>;
@@ -303,36 +309,26 @@ const goalOf = (id: string, locale: Locale) => UNIT_GOALS[id]?.[locale];
 
 /* ---------------- Proof: what I can do now ---------------- */
 
-/** band fills the coloured top of a proof card down to y. */
-function band(pen: Pen, y: number) {
-  pen.ctx.fillStyle = pen.ink.band;
-  pen.ctx.fillRect(0, 0, GRID, y);
-}
-
 function proofUnit(pen: Pen, card: UnitCard, story: boolean, locale: Locale, name: string) {
   const kickerText = st(locale, 'unitChip', { level: card.unit.level, n: card.number });
-  // Lay out once off-screen to learn where the band should end, then draw for real.
-  const layout = (draw: boolean) => {
-    if (draw) kicker(pen, kickerText, pen.ink.onBand, name, locale);
-    let y = headline(draw ? pen : scratchPen(pen), st(locale, 'proofUnit', { goal: card.goal[locale] }), 50, {
+  const layout = () => {
+    kicker(pen, kickerText, name, locale);
+    let y = headline(pen, st(locale, 'proofUnit', { goal: card.goal[locale] }), 50, {
       size: story ? 32 : 25,
-      color: pen.ink.onBand,
       maxLines: story ? 4 : 3,
       min: story ? 22 : 18,
     });
     y += story ? 26 : 18;
     return y;
   };
-  const boxTop = layout(false);
-  const boxH = story ? 96 : 80;
-  band(pen, boxTop + boxH / 2);
-  layout(true);
-  pen.box(PAD, boxTop, INNER, boxH, 15, pen.ink.tile, undefined, true);
-  tag(pen, `${zh(ZH.canSay)} · ${st(locale, 'tagSay')}`, PAD + 12, boxTop, pen.ink.ink);
-  pen.text(card.line.pinyin, PAD + 14, boxTop + 24, { size: 10.5, color: pen.ink.muted });
-  const zhBase = fitZh(pen, card.line.zh, PAD + 14, boxTop + 26, story ? 26 : 22, INNER - 28);
-  const gloss = pen.wrap(card.line.gloss[locale], INNER - 28, 11, 400)[0] ?? '';
-  pen.text(gloss, PAD + 14, zhBase + (story ? 20 : 17), { size: 11, color: pen.ink.muted });
+  const boxTop = layout();
+  const boxH = story ? 96 : 82;
+  pen.box(PAD, boxTop, INNER, boxH, 15, pen.ink.bg, pen.ink.line);
+  tag(pen, `${zh(ZH.canSay)} · ${st(locale, 'tagSay')}`, PAD + 12, boxTop);
+  pen.text(card.line.pinyin, PAD + 14, boxTop + 24, { size: SMALL, color: pen.ink.muted });
+  const zhBase = fitZh(pen, card.line.zh, PAD + 14, boxTop + 26, INNER - 28);
+  const gloss = card.line.gloss[locale];
+  pen.text(gloss, PAD + 14, zhBase + (story ? 20 : 17), { size: SMALL, color: pen.ink.muted, maxWidth: INNER - 28 });
   if (!story) return;
   let y = boxTop + boxH + 18;
   tiles(pen, locale, card.stats, y);
@@ -352,28 +348,25 @@ function proofLevel(pen: Pen, card: LevelCard, story: boolean, locale: Locale, n
   const facts = [card.minutes > 0 ? st(locale, 'levelTime', { time: studyTime(locale, card.minutes) }) : '', st(locale, 'levelFacts', { words: number(locale, words), units })]
     .filter(Boolean)
     .join(' · ');
-  const layout = (draw: boolean) => {
-    const p = draw ? pen : scratchPen(pen);
-    if (draw) kicker(pen, st(locale, 'levelChip'), '#E8C478', name, locale);
-    let y = headline(p, title, 50, { size: story ? 32 : 26, color: pen.ink.onBand, maxLines: 2 });
-    const lines = p.wrap(facts, INNER, 12, 500).slice(0, 2);
-    lines.forEach((line, i) => p.text(line, PAD, y + 22 + i * 16, { size: 12, weight: 500, color: 'rgba(255,255,255,0.78)' }));
+  const layout = () => {
+    kicker(pen, st(locale, 'levelChip'), name, locale);
+    let y = headline(pen, title, 50, { size: story ? 32 : 26, maxLines: 2 });
+    const lines = pen.wrap(facts, INNER, 12, 500).slice(0, 2);
+    lines.forEach((line, i) => pen.text(line, PAD, y + 22 + i * 16, { size: BODY, weight: 500, color: pen.ink.muted }));
     y += 22 + (lines.length - 1) * 16 + (story ? 26 : 18);
     return y;
   };
-  const boxTop = layout(false);
+  const boxTop = layout();
   const goals = card.goals.slice(0, story ? 6 : 4).map((g) => g[locale]);
   const boxH = 22 + Math.ceil(goals.length / 2) * 22;
-  band(pen, boxTop + boxH / 2 + 10);
-  layout(true);
-  pen.box(PAD, boxTop, INNER, boxH, 15, pen.ink.tile, undefined, true);
-  tag(pen, st(locale, 'tagCan'), PAD + 12, boxTop, pen.ink.accent);
+  pen.box(PAD, boxTop, INNER, boxH, 15, pen.ink.bg, pen.ink.line);
+  tag(pen, st(locale, 'tagCan'), PAD + 12, boxTop);
   checks(pen, goals, PAD + 12, boxTop + 15, INNER - 24, 2);
   if (!story) return;
   tiles(pen, locale, card.stats, boxTop + boxH + 22);
   const line = levelLine(card);
-  const base = fitZh(pen, line, PAD, boxTop + boxH + 96, 26, INNER);
-  if (!card.byTest) pen.text(st(locale, 'levelGloss', { level: card.level }), PAD, base + 22, { size: 12, color: pen.ink.muted });
+  const base = fitZh(pen, line, PAD, boxTop + boxH + 96, INNER);
+  if (!card.byTest) pen.text(st(locale, 'levelGloss', { level: card.level }), PAD, base + 22, { size: BODY, color: pen.ink.muted });
 }
 
 function proofStreak(pen: Pen, card: StreakCard, story: boolean, locale: Locale, name: string) {
@@ -383,28 +376,25 @@ function proofStreak(pen: Pen, card: StreakCard, story: boolean, locale: Locale,
     card.units > 0 ? st(locale, 'gotUnits', { n: card.units }) : '',
     card.goal ? st(locale, 'gotGoal', { goal: card.goal[locale] }) : '',
   ].filter(Boolean);
-  const layout = (draw: boolean) => {
-    if (draw) kicker(pen, st(locale, 'streakChip'), pen.ink.onBand, name, locale);
-    const y = headline(draw ? pen : scratchPen(pen), st(locale, 'proofStreak', { days: number(locale, card.days) }), 50, {
+  const layout = () => {
+    kicker(pen, st(locale, 'streakChip'), name, locale);
+    const y = headline(pen, st(locale, 'proofStreak', { days: number(locale, card.days) }), 50, {
       size: story ? 34 : 28,
-      color: pen.ink.onBand,
       maxLines: 2,
     });
     return y + (story ? 26 : 18);
   };
-  const boxTop = layout(false);
+  const boxTop = layout();
   const boxH = got.length > 0 ? 22 + got.length * 22 : 0;
-  band(pen, boxTop + (boxH > 0 ? boxH / 2 : 0) + 10);
-  layout(true);
   let y = boxTop;
   if (boxH > 0) {
-    pen.box(PAD, boxTop, INNER, boxH, 15, pen.ink.tile, undefined, true);
-    tag(pen, st(locale, 'tagGot'), PAD + 12, boxTop, pen.ink.ink);
+    pen.box(PAD, boxTop, INNER, boxH, 15, pen.ink.bg, pen.ink.line);
+    tag(pen, st(locale, 'tagGot'), PAD + 12, boxTop);
     checks(pen, got, PAD + 12, boxTop + 15, INNER - 24, 1);
     y += boxH;
   }
   if (!story) return;
-  y = fitZh(pen, `${zh(ZH.streak)} ${card.days} ${zh(ZH.streakEnd)}`, PAD, y + 22, 22, INNER);
+  y = fitZh(pen, `${zh(ZH.streak)} ${card.days} ${zh(ZH.streakEnd)}`, PAD, y + 22, INNER);
   calendar(pen, card.days, y + 16, pen.ink.accent);
 }
 
@@ -429,29 +419,28 @@ function levelLine(card: LevelCard): string {
 /* ---------------- Route: the path I walked ---------------- */
 
 /** fork fans the branch lines out from a point to the right edge, labelled, as the roads still open. */
-function fork(pen: Pen, locale: Locale, x: number, y: number, h: number, extra?: { label: string; color: string }) {
-  const roads = [...LINES.map((l) => ({ label: l.name[locale], color: l.color })), ...(extra ? [extra] : [])];
+function fork(pen: Pen, locale: Locale, x: number, y: number, h: number, extra?: string) {
+  const roads = [...LINES.map((l) => l.name[locale]), ...(extra ? [extra] : [])];
   const end = GRID - PAD;
   roads.forEach((road, i) => {
     const ty = y - h + (i * h) / Math.max(roads.length - 1, 1);
-    pen.path(road.color, 4, (c) => {
+    pen.path(pen.ink.line, 2, (c) => {
       c.moveTo(x, y);
       c.bezierCurveTo(x + (end - x) * 0.45, y, x + (end - x) * 0.45, ty, end, ty);
     }, true);
-    pen.text(road.label, end, ty - 7, { size: 9, weight: 800, color: lighten(road.color), align: 'right' });
+    const labelWidth = pen.width(road, SMALL, 800);
+    pen.box(end - labelWidth - 2, ty - 16, labelWidth + 3, 11, 0, pen.ink.bg);
+    pen.text(road, end, ty - 7, { size: SMALL, weight: 800, color: pen.ink.muted, align: 'right' });
   });
 }
-
-/** lighten lifts the darker line colours so their labels read on a dark card. */
-const lighten = (color: string) => ({ '#3D5A99': '#8FA8E8', '#8A5CD6': '#B48CF0' })[color] ?? color;
 
 /** RouteStop is one station on a route card. */
 type RouteStop = { title: string; sub: string; state: 'done' | 'now' | 'next' };
 
-/** stops draws stations down a vertical line; the current one glows and carries the learner's sentence. */
+/** stops draws stations down a vertical line; the current one carries the learner's sentence. */
 function stops(pen: Pen, locale: Locale, list: readonly RouteStop[], top: number, gap: number, sentence: string | null): number {
   const x = PAD + 8;
-  const color = HSK_RED;
+  const color = pen.ink.accent;
   let y = top;
   const ys = list.map((s) => {
     const at = y;
@@ -460,7 +449,7 @@ function stops(pen: Pen, locale: Locale, list: readonly RouteStop[], top: number
   });
   list.forEach((s, i) => {
     if (i === list.length - 1) return;
-    pen.path(color, 5, (c) => {
+    pen.path(list[i + 1].state === 'next' ? pen.ink.line : color, 5, (c) => {
       c.moveTo(x, ys[i]);
       c.lineTo(x, ys[i + 1]);
     }, list[i + 1].state === 'next');
@@ -469,26 +458,22 @@ function stops(pen: Pen, locale: Locale, list: readonly RouteStop[], top: number
     const sy = ys[i];
     if (s.state === 'done') pen.dot(x, sy, 6, color, pen.ink.bg, 2.5);
     if (s.state === 'now') {
-      pen.dot(x, sy, 15, 'rgba(229,72,59,0.28)');
       pen.dot(x, sy, 9, pen.ink.bg, color, 4);
     }
-    if (s.state === 'next') pen.dot(x, sy, 6, pen.ink.bg, 'rgba(229,72,59,0.6)', 2.5, [2, 2.5]);
-    const alpha = s.state === 'next' ? 0.55 : 1;
-    pen.ctx.globalAlpha = alpha;
-    pen.text(s.title, x + 20, sy + 1, { size: 12.5, weight: 800 });
+    if (s.state === 'next') pen.dot(x, sy, 6, pen.ink.bg, pen.ink.line, 2.5, [2, 2.5]);
+    pen.text(s.title, x + 20, sy + 1, { size: BODY, weight: 800 });
     if (s.state === 'now') {
-      const w = pen.width(s.title, 12.5, 800);
+      const w = pen.width(s.title, BODY, 800);
       const pill = st(locale, 'here').toUpperCase();
-      const pw = pen.width(pill, 8, 900, SANS, 0.6) + 10;
+      const pw = pen.width(pill, SMALL, 900, SANS, 0.6) + 10;
       if (x + 20 + w + 8 + pw < GRID - PAD) {
-        pen.box(x + 20 + w + 7, sy - 9, pw, 13, 4, color);
-        pen.text(pill, x + 20 + w + 12, sy + 1, { size: 8, weight: 900, color: '#14161F', spacing: 0.6 });
+        pen.box(x + 20 + w + 7, sy - 9, pw, 13, 4, pen.ink.bg, pen.ink.line);
+        pen.text(pill, x + 20 + w + 12, sy + 1, { size: SMALL, weight: 900, color: pen.ink.ink, spacing: 0.6 });
       }
     }
     const sub = s.state === 'now' && sentence ? sentence : s.sub;
-    if (s.state === 'now' && sentence) fitZh(pen, sub, x + 20, sy + 3, 16, GRID - PAD - x - 20);
-    if (!(s.state === 'now' && sentence)) pen.text(sub, x + 20, sy + 15, { size: 10, color: pen.ink.muted });
-    pen.ctx.globalAlpha = 1;
+    if (s.state === 'now' && sentence) fitZh(pen, sub, x + 20, sy + 3, GRID - PAD - x - 20);
+    if (!(s.state === 'now' && sentence)) pen.text(sub, x + 20, sy + 15, { size: SMALL, color: pen.ink.muted });
   });
   return ys[ys.length - 1];
 }
@@ -498,18 +483,20 @@ function routeHeadline(pen: Pen, first: string, second: string, top: number, siz
   let s = size;
   const count = (n: number) => (first ? pen.wrap(first, INNER, n, 800).length : 0) + pen.wrap(second, INNER, n, 800).length;
   while (count(s) > maxLines && s > 16) s -= 1;
+  pen.titleSize = s;
   const lead = s * 1.15;
   let y = top + s * 0.85;
-  const lines = [...(first ? pen.wrap(first, INNER, s, 800).map((l) => [l, pen.ink.ink] as const) : []), ...pen.wrap(second, INNER, s, 800).map((l) => [l, pen.ink.accent] as const)];
-  lines.forEach(([line, color], i) => {
+  const opening = first ? pen.wrap(first, INNER, s, 800) : [];
+  const lines = [...opening, ...pen.wrap(second, INNER, s, 800)];
+  lines.forEach((line, i) => {
     if (i > 0) y += lead;
-    pen.text(line, PAD, y, { size: s, weight: 800, color, spacing: -0.3 });
+    pen.title(line, y, !!first && i >= opening.length);
   });
   return y;
 }
 
 function routeUnit(pen: Pen, card: UnitCard, story: boolean, locale: Locale, name: string) {
-  kicker(pen, `${st(locale, 'routeKicker')} · HSK ${card.unit.level}`, pen.ink.accent, name, locale);
+  kicker(pen, `${st(locale, 'routeKicker')} · HSK ${card.unit.level}`, name, locale);
   const now = st(locale, 'routeNow', { goal: card.goal[locale] });
   let y = routeHeadline(pen, card.fromZero ? st(locale, 'routeZero') : '', now, 50, story ? 25 : 20, story ? 4 : 3);
   const units = levelUnits(card.unit.level);
@@ -525,10 +512,10 @@ function routeUnit(pen: Pen, card: UnitCard, story: boolean, locale: Locale, nam
   ];
   y = stops(pen, locale, list, y + (story ? 34 : 24), story ? 44 : 30, story ? card.line.zh : null);
   if (!story) return;
-  const origin = Math.min(y + 80, pen.height - 72);
-  const rise = Math.min(56, origin - y - 30);
-  if (rise < 24) return;
-  pen.path('rgba(229,72,59,0.6)', 5, (c) => {
+  const origin = Math.min(y + 100, pen.height - 72);
+  const rise = Math.min(70, origin - y - 30);
+  if (rise < 54) return;
+  pen.path(pen.ink.line, 5, (c) => {
     c.moveTo(PAD + 8, y + 26);
     c.lineTo(PAD + 8, origin);
   }, true);
@@ -536,44 +523,46 @@ function routeUnit(pen: Pen, card: UnitCard, story: boolean, locale: Locale, nam
 }
 
 function routeLevel(pen: Pen, card: LevelCard, story: boolean, locale: Locale, name: string) {
-  kicker(pen, st(locale, 'levelChip'), pen.ink.accent, name, locale);
+  kicker(pen, st(locale, 'levelChip'), name, locale);
   const big = story ? 30 : 24;
   let y = 50 + big * 0.85;
   if (card.minutes > 0) {
     pen.text('0 →', PAD, y, { size: big, weight: 800 });
     pen.text(`HSK ${card.level}`, PAD + pen.width('0 → ', big, 800), y, { size: big, weight: 800, color: pen.ink.accent });
-    y = routeHeadline(pen, '', st(locale, 'routeLevelTime', { time: studyTime(locale, card.minutes) }), y + 6, big * 0.75, 2);
+    pen.titleSize = big;
+    y += 20;
+    pen.text(st(locale, 'routeLevelTime', { time: studyTime(locale, card.minutes) }), PAD, y, { size: BODY, weight: 800 });
   }
   if (card.minutes === 0) y = routeHeadline(pen, '', st(locale, 'proofLevelTest', { level: card.level }), 50, big, 2);
-  // The finished red line runs in from the left to the level's gold station; every road on from it is still open.
-  const h = story ? 176 : 96;
+  // The completed line runs in from the left to the level's station; every road on from it is still open.
+  const h = story ? 176 : Math.min(96, 218 - y);
   const base = y + h + (story ? 28 : 16);
   const station = PAD + (story ? 104 : 90);
-  pen.path(HSK_RED, 6, (c) => {
+  pen.path(pen.ink.accent, 6, (c) => {
     c.moveTo(PAD, base);
     c.lineTo(station, base);
   });
-  [0, 0.33, 0.66].forEach((t) => pen.dot(PAD + t * (station - PAD), base, 4.5, HSK_RED, pen.ink.bg, 2.5));
-  const next = card.next ? { label: `HSK ${card.next}`, color: HSK_RED } : undefined;
+  [0, 0.33, 0.66].forEach((t) => pen.dot(PAD + t * (station - PAD), base, 4.5, pen.ink.accent, pen.ink.bg, 2.5));
+  const next = card.next ? `HSK ${card.next}` : undefined;
   fork(pen, locale, station, base, h - 8, next);
-  pen.dot(station, base, 11, pen.ink.accent, pen.ink.bg, 3);
-  pen.text(String(card.level), station, base + 4, { size: 11, weight: 900, color: pen.ink.bg, align: 'center' });
+  pen.dot(station, base, 11, pen.ink.bg, pen.ink.accent, 3);
+  pen.text(String(card.level), station, base + 4, { size: SMALL, weight: 900, color: pen.ink.ink, align: 'center' });
   if (!story) return;
   const words = card.stats.find((s) => s.label === 'words')?.value ?? 0;
   const units = card.stats.find((s) => s.label === 'units')?.value ?? 0;
   const boxTop = base + 30;
-  pen.box(PAD, boxTop, INNER, 56, 12, pen.ink.tile);
+  pen.box(PAD, boxTop, INNER, 56, 12, pen.ink.bg, pen.ink.line);
   const line = levelLine(card);
-  fitZh(pen, line, PAD + 12, boxTop + 8, 16, INNER - 24);
-  pen.text(st(locale, 'levelFacts', { words: number(locale, words), units }), PAD + 12, boxTop + 44, { size: 11, color: pen.ink.muted });
+  fitZh(pen, line, PAD + 12, boxTop + 4, INNER - 24);
+  pen.text(st(locale, 'levelFacts', { words: number(locale, words), units }), PAD + 12, boxTop + 44, { size: SMALL, color: pen.ink.muted });
 }
 
 function routeStreak(pen: Pen, card: StreakCard, story: boolean, locale: Locale, name: string) {
-  kicker(pen, st(locale, 'streakChip'), pen.ink.accent, name, locale);
+  kicker(pen, st(locale, 'streakChip'), name, locale);
   const y = routeHeadline(pen, '', st(locale, 'routeStreak', { days: number(locale, card.days) }), 50, story ? 26 : 21, 3);
   // A winding road: right, down, left, down, right to today, then dotted on to tomorrow.
   const top = y + (story ? 44 : 32);
-  const row = story ? 62 : 30;
+  const row = story ? 62 : Math.min(30, (pen.height - 95 - top) / 2);
   const l = PAD + 6;
   const r = GRID - PAD - 6;
   const today = PAD + INNER * 0.6;
@@ -590,25 +579,24 @@ function routeStreak(pen: Pen, card: StreakCard, story: boolean, locale: Locale,
     c.quadraticCurveTo(l, top + row * 2, l + 12, top + row * 2);
     c.lineTo(today, top + row * 2);
   });
-  pen.path(color, 6, (c) => {
+  pen.path(pen.ink.line, 4, (c) => {
     c.moveTo(today + 14, top + row * 2);
     c.lineTo(r, top + row * 2);
   }, true);
   pen.dot(l, top, 6, color);
-  pen.dot(today, top + row * 2, 15, 'rgba(242,165,65,0.25)');
   pen.dot(today, top + row * 2, 9, pen.ink.bg, color, 4);
-  pen.text(st(locale, 'day', { n: 1 }), l, top - 12, { size: 10, weight: 800 });
-  pen.text(st(locale, 'day', { n: number(locale, card.days) }), today, top + row * 2 + 28, { size: 10.5, weight: 800, color, align: 'center' });
+  pen.text(st(locale, 'day', { n: 1 }), l, top - 12, { size: SMALL, weight: 800 });
+  pen.text(st(locale, 'day', { n: number(locale, card.days) }), today, top + row * 2 + 28, { size: SMALL, weight: 800, align: 'center' });
   if (!story) return;
   const words = card.stats.find((s) => s.label === 'words')?.value ?? 0;
   const boxTop = top + row * 2 + 46;
   const facts = [words > 0 ? `${number(locale, words)} ${st(locale, 'words')}` : '', card.units > 0 ? `${card.units} ${st(locale, 'units')}` : ''].filter(Boolean).join(' · ');
   const goal = card.goal ? st(locale, 'gotGoal', { goal: card.goal[locale] }) : '';
   const boxH = 40 + (facts ? 16 : 0) + (goal ? 16 : 0);
-  pen.box(PAD, boxTop, INNER, boxH, 12, pen.ink.tile);
-  let by = fitZh(pen, `${zh(ZH.streak)} ${card.days} ${zh(ZH.streakEnd)}`, PAD + 12, boxTop + 8, 16, INNER - 24);
-  if (facts) pen.text(facts, PAD + 12, (by += 18), { size: 11, color: pen.ink.muted });
-  if (goal) pen.text(goal, PAD + 12, (by += 16), { size: 11, weight: 700, color });
+  pen.box(PAD, boxTop, INNER, boxH, 12, pen.ink.bg, pen.ink.line);
+  let by = fitZh(pen, `${zh(ZH.streak)} ${card.days} ${zh(ZH.streakEnd)}`, PAD + 12, boxTop + 4, INNER - 24);
+  if (facts) pen.text(facts, PAD + 12, (by += 18), { size: SMALL, color: pen.ink.muted });
+  if (goal) pen.text(goal, PAD + 12, (by += 16), { size: SMALL, weight: 700 });
 }
 
 /**
@@ -616,7 +604,7 @@ function routeStreak(pen: Pen, card: StreakCard, story: boolean, locale: Locale,
  * own stretch of the HSK line with "I'm here", the other lines branching off, and the daily cost.
  */
 function routeInvite(pen: Pen, card: InviteCard, story: boolean, locale: Locale, name: string) {
-  kicker(pen, st(locale, 'routeKicker'), pen.ink.accent, name, locale);
+  kicker(pen, st(locale, 'routeKicker'), name, locale);
   let y = routeHeadline(pen, st(locale, 'inviteHead'), st(locale, 'inviteValue'), 50, story ? 27 : 19, story ? 6 : 3);
   const behind = card.done.slice(story ? -2 : -1);
   const done = behind.map((u) => ({ title: u.title[locale], sub: capital(goalOf(u.id, locale) ?? ''), state: 'done' as const }));
@@ -628,28 +616,22 @@ function routeInvite(pen: Pen, card: InviteCard, story: boolean, locale: Locale,
   // The other lines branch off below the learner when there is room; the daily-cost box always follows.
   const origin = Math.min(y + 130, pen.height - 200);
   const rise = Math.min(96, origin - y - 40);
-  const branches = rise >= 24;
+  const branches = rise >= 54;
   if (branches) {
-    pen.path('rgba(229,72,59,0.6)', 5, (c) => {
+    pen.path(pen.ink.line, 5, (c) => {
       c.moveTo(PAD + 8, y + 26);
       c.lineTo(PAD + 8, origin);
     }, true);
     fork(pen, locale, PAD + 8, origin, rise);
   }
   const boxTop = Math.min(branches ? origin + 36 : y + 48, pen.height - 120);
-  pen.box(PAD, boxTop, INNER, 54, 12, pen.ink.tile);
-  pen.text(st(locale, 'inviteDaily'), PAD + 14, boxTop + 23, { size: 14, weight: 800 });
-  pen.text(st(locale, 'free'), PAD + 14, boxTop + 41, { size: 11.5, color: pen.ink.muted });
+  pen.box(PAD, boxTop, INNER, 54, 12, pen.ink.bg, pen.ink.line);
+  pen.text(st(locale, 'inviteDaily'), PAD + 14, boxTop + 23, { size: BODY, weight: 800 });
+  pen.text(st(locale, 'free'), PAD + 14, boxTop + 41, { size: SMALL, color: pen.ink.muted });
 }
 
 /** capital starts a can-do phrase with a capital letter for use as a list item. */
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-
-/** scratchPen measures and lays out without touching the visible canvas. */
-function scratchPen(pen: Pen): Pen {
-  const ctx = document.createElement('canvas').getContext('2d');
-  return ctx ? new Pen(ctx, pen.height, pen.ink) : pen;
-}
 
 /** CTA is the short call to action under the site address, matched to what the friend will do first. */
 function ctaOf(card: ShareCard, locale: Locale): string {
@@ -671,21 +653,10 @@ export async function drawCard(card: ShareCard, format: CardFormat, style: CardS
   const scale = size.w / GRID;
   ctx.scale(scale, scale);
   const route = style === CardStyle.Route;
-  const palette = (route || card.kind === ShareKind.Invite ? ROUTE : PROOF)[card.kind];
+  const palette = paletteFor(card, route);
   const height = size.h / scale;
   ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, GRID, height);
-  if (card.kind !== ShareKind.Invite) {
-    try {
-      const image = new Image();
-      image.src = shareImageUri(style);
-      await image.decode();
-      const top = (image.naturalHeight - size.h) / 2;
-      ctx.drawImage(image, 0, top, size.w, size.h, 0, 0, GRID, height);
-    } catch {
-      // Offline or unavailable artwork keeps the original solid fill.
-    }
-  }
   const pen = new Pen(ctx, height, palette);
   const story = format === CardFormat.Story;
   const nick = name.trim();
