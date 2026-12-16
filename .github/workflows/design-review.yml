@@ -1,0 +1,71 @@
+# Design review gate (docs/design-review.md).
+# A PR that changes what learners see or touch shows a failing "design-review" check until the
+# design review thread has reviewed its latest commit and added the label `design-review-passed`.
+# A new push removes the label, so every change is reviewed again. The same job also runs the
+# machine check (scripts/check-design.ts) on the lines the PR adds.
+name: design-review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
+
+permissions:
+  pull-requests: write
+  issues: write
+  contents: read
+
+jobs:
+  design-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Find changed screen files
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          # Paths that decide how the app looks and behaves (keep in sync with design-review.md §1).
+          pattern='^(App\.tsx|src/.*\.tsx|src/(palette|theme|look[^/]*|webFonts[^/]*|i18n|playback|sfx[^/]*)\.ts|src/components/|src/appearance/|src/brand/|src/celebration/|src/sharing/|src/.*/strings\.ts|public/|assets/(brand/|icon|splash|favicon|android-icon)|app\.json|docs/design-)'
+          # Illustrations inside exercises are art, reviewed with content (docs/art-guide.md).
+          art='^src/components/scenes/'
+          files=$(gh api "repos/$REPO/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename')
+          changed=$(printf '%s\n' "$files" | grep -E "$pattern" | grep -vE "$art" || true)
+          if [ -z "$changed" ]; then
+            echo "No screen or design files changed: no design review needed."
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "Screen or design files changed:"
+          printf '  %s\n' $changed
+          echo "needed=true" >> "$GITHUB_OUTPUT"
+      - name: Machine check (scripts/check-design.ts)
+        if: steps.scope.outputs.needed == 'true'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: npx --yes tsx@4 scripts/check-design.ts "$BASE"
+      - name: Check review status
+        if: steps.scope.outputs.needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          ACTION: ${{ github.event.action }}
+        run: |
+          set -euo pipefail
+          if [ "$ACTION" = "synchronize" ]; then
+            gh api -X DELETE "repos/$REPO/issues/$PR/labels/design-review-passed" >/dev/null 2>&1 || true
+            echo "::error::New commits: waiting for design review of the latest commit."
+            exit 1
+          fi
+          labels=$(gh api "repos/$REPO/issues/$PR/labels" --jq '.[].name')
+          if printf '%s\n' "$labels" | grep -qx 'design-review-passed'; then
+            echo "Design review passed."
+            exit 0
+          fi
+          echo "::error::Waiting for design review (docs/design-review.md)."
+          exit 1

@@ -92,10 +92,23 @@ export function recordingOf(paper: ExamPaper, section: number, plan: ListeningPl
 export type Recording = { stop: () => void; skip: () => void };
 
 /**
+ * CuePhase is what a cue is doing once its announcement is read: a play of the item
+ * (1 of 2, 2 of 2), or the silence left to answer, so the screen can tell the learner
+ * how long they have before the recording moves on.
+ */
+export type CuePhase = { kind: 'play'; n: number; of: number } | { kind: 'gap'; ms: number };
+
+/**
  * playRecording runs the cues in order, calling onCue as each starts and
  * onEnd once the last one finishes. Stopping silences it at the next line.
  */
-export function playRecording(cues: readonly Cue[], plan: ListeningPlan, onCue: (index: number) => void, onEnd: () => void): Recording {
+export function playRecording(
+  cues: readonly Cue[],
+  plan: ListeningPlan,
+  onCue: (index: number) => void,
+  onEnd: () => void,
+  onPhase: (phase: CuePhase) => void = () => undefined,
+): Recording {
   let stopped = false;
   let current = -1;
   let skipped = -1;
@@ -125,13 +138,17 @@ export function playRecording(cues: readonly Cue[], plan: ListeningPlan, onCue: 
       current = index;
       onCue(index);
       await say(cue.announce, index);
-      for (let n = 0; n < (cue.play.length > 0 ? plan.plays : 0) && live(index); n++) {
+      const plays = cue.play.length > 0 ? plan.plays : 0;
+      for (let n = 0; n < plays && live(index); n++) {
         if (n > 0) await wait(plan.repeatGapMs);
+        onPhase({ kind: 'play', n: n + 1, of: plays });
         await say(cue.play, index);
       }
       await say(cue.after, index);
       if (stopped) return;
-      if (live(index)) await wait(cue.pauseMs);
+      if (!live(index)) continue;
+      onPhase({ kind: 'gap', ms: cue.pauseMs });
+      await wait(cue.pauseMs);
     }
     if (!stopped) onEnd();
   };
