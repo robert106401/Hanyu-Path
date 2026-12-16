@@ -6,12 +6,20 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "plugins": [
+      ["expo-splash-screen", {
+        "backgroundColor": "#FBFAF7",
+        "image": "./assets/splash-icon.png",
+        "imageWidth": 96,
+        "resizeMode": "contain"
+      }]
+    ],
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#FFF9F2",
+        "backgroundColor": "#17161D",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"

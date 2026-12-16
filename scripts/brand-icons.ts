@@ -42,17 +42,20 @@ const svg = (s: IconSpec): string => {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${s.size}" height="${s.size}"><defs>${clip}${hole}<clipPath id="m"><rect width="100" height="100"/></clipPath></defs>${bg}<g clip-path="url(#${clip ? 'c' : 'm'})"><g transform="${shrink}"><g transform="translate(${at.x} ${at.y}) scale(${at.scale})">${lines}</g></g></g></svg>`;
 };
 
+// The station stays centred. Only scale the existing mark, including its bleed.
+const margin = process.env.ICON_SAMPLE === 'B' ? 0.90 : 0.95;
+
 const SPECS: readonly IconSpec[] = [
   // iOS and the stores round the corners themselves, so the main icon is a full square.
-  { file: 'assets/icon.png', size: 1024, shape: 'square' },
-  { file: 'assets/splash-icon.png', size: 1024, shape: 'rounded' },
+  { file: 'assets/icon.png', size: 1024, shape: 'square', inset: margin },
+  { file: 'assets/splash-icon.png', size: 512, shape: 'rounded', inset: margin },
   { file: 'assets/favicon.png', size: 48, shape: 'rounded' },
   // Android masks the adaptive icon to its own shape; the station sits inside the safe middle two thirds.
-  { file: 'assets/android-icon-foreground.png', size: 512, shape: 'square' },
-  { file: 'assets/android-icon-monochrome.png', size: 432, shape: 'none', mono: true },
-  { file: 'public/apple-touch-icon.png', size: 180, shape: 'square' },
-  { file: 'public/icon-192.png', size: 192, shape: 'rounded' },
-  { file: 'public/icon-512.png', size: 512, shape: 'rounded' },
+  { file: 'assets/android-icon-foreground.png', size: 512, shape: 'square', inset: margin },
+  { file: 'assets/android-icon-monochrome.png', size: 432, shape: 'none', mono: true, inset: margin },
+  { file: 'public/apple-touch-icon.png', size: 180, shape: 'square', inset: margin },
+  { file: 'public/icon-192.png', size: 192, shape: 'rounded', inset: margin },
+  { file: 'public/icon-512.png', size: 512, shape: 'rounded', inset: margin },
   { file: 'public/icon-maskable-512.png', size: 512, shape: 'square', inset: 0.8 },
 ];
 
@@ -63,7 +66,7 @@ writeFileSync('assets/brand/icon.svg', svg({ file: '', size: 1024, shape: 'round
 async function render() {
   const require = createRequire(`${process.execPath.replace(/bin\/node$/, 'lib/node_modules/')}`);
   const { chromium } = require('playwright') as typeof import('playwright');
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   const page = await browser.newPage();
   const shoot = async (file: string, markup: string, size: number, opaque: boolean) => {
     await page.setViewportSize({ width: size, height: size });
