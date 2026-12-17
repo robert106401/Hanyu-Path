@@ -12,7 +12,7 @@ import { Character, type Locale, type Sentence } from '../content/types';
 import { t } from '../i18n';
 import { inAppBrowserName } from '../inAppBrowser';
 import { getRecognizer } from '../speech';
-import { COLORS, UI, FONT } from '../theme';
+import { COLORS, UI, FONT, SPACE } from '../theme';
 import { EASE_OUT } from '../components/motion';
 
 /** Created once per page; null where the device has no speech recognition at all. */
@@ -180,12 +180,12 @@ function MicRing(props: { swell: SharedValue<number>; hearing: boolean }) {
 
 const styles = StyleSheet.create({
   ring: { position: 'absolute', top: -6, left: -8, right: -8, bottom: -6, borderRadius: 32, backgroundColor: UI.primarySoft, borderWidth: 1.5, borderColor: UI.primary },
-  speaker: { marginBottom: 24 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  speaker: { marginBottom: SPACE.xxl },
+  row: { flexDirection: 'row', alignItems: 'center', gap: SPACE.md },
   flexShrink: { flexShrink: 1 },
-  gloss: { fontSize: 14, fontWeight: '700', color: UI.muted, marginTop: 2 },
-  center: { alignItems: 'center', gap: 16 },
-  mic: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 26, paddingVertical: 16 },
+  gloss: { fontSize: 14, fontWeight: '700', color: UI.muted, marginTop: SPACE.xxs },
+  center: { alignItems: 'center', gap: SPACE.lg },
+  mic: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 26, paddingVertical: SPACE.lg },
   micText: { color: '#fff', fontSize: 17, fontWeight: '900' },
   heard: { fontFamily: FONT.hanzi, fontSize: 22, fontWeight: '700' },
   result: {

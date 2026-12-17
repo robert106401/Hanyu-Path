@@ -10,7 +10,7 @@ import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
 import { inAppBrowserName } from '../inAppBrowser';
 import { getRecognizer } from '../speech';
-import { COLORS, FONT, UI, RADIUS } from '../theme';
+import { COLORS, FONT, UI, RADIUS, SPACE } from '../theme';
 import { ChoiceExercise, ChoiceLayout } from './ChoiceExercise';
 
 type Graded = { locale: Locale; graded: boolean; onGraded: (correct: boolean) => void };
@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
     padding: 14,
     gap: 10,
   },
-  questionHead: { gap: 4 },
+  questionHead: { gap: SPACE.xs },
   partRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   partText: { fontSize: 12, fontWeight: '800', color: COLORS.sky },
   dots: { flexDirection: 'row', gap: 5 },
@@ -330,13 +330,13 @@ const styles = StyleSheet.create({
   questionPinyin: { fontSize: 13, color: UI.muted, fontWeight: '700' },
   question: { fontFamily: FONT.hanzi, fontSize: 17, fontWeight: '700', lineHeight: 26 },
   player: { alignItems: 'center', gap: 10 },
-  speakers: { flexDirection: 'row', gap: 28, paddingTop: 4 },
-  wave: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 36 },
+  speakers: { flexDirection: 'row', gap: 28, paddingTop: SPACE.xs },
+  wave: { flexDirection: 'row', alignItems: 'center', gap: SPACE.xs, height: 36 },
   bar: { width: 5, borderRadius: 3, backgroundColor: COLORS.sky },
-  controls: { flexDirection: 'row', justifyContent: 'center', gap: 12 },
+  controls: { flexDirection: 'row', justifyContent: 'center', gap: SPACE.md },
   playButton: { width: 64, height: 44, alignItems: 'center', justifyContent: 'center' },
   playIcon: { color: '#fff', fontSize: 17, fontWeight: '900' },
-  control: { height: 44, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' },
+  control: { height: 44, paddingHorizontal: SPACE.lg, alignItems: 'center', justifyContent: 'center' },
   controlText: { fontSize: 15, fontWeight: '800', color: UI.ink },
   hidden: {
     fontSize: 13,
@@ -350,8 +350,8 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   label: { fontSize: 12, fontWeight: '900', color: UI.muted, letterSpacing: 0.5 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { backgroundColor: UI.plumSoft, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.sm },
+  chip: { backgroundColor: UI.plumSoft, borderRadius: 10, paddingHorizontal: 10, paddingVertical: SPACE.xs },
   chipDone: { backgroundColor: UI.goodSoft },
   chipText: { fontFamily: FONT.hanzi, fontSize: 15, fontWeight: '700', color: COLORS.plum },
   chipTextDone: { color: UI.goodInk },

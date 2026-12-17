@@ -4,7 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { speakChinese } from '../audio';
 import { AudioHelp, dismissAudioHelp, hideVolumeHint, openAudioHelp, useAudioHelp, useVolumeHint } from '../audioHelp';
 import type { Gloss, Locale } from '../content/types';
-import { COLORS, UI } from '../theme';
+import { COLORS, UI, SPACE } from '../theme';
 import { Text } from './Text';
 import { Button, ButtonTone } from './ui';
 import { EASE_OUT, SHEET_IN } from './motion';
@@ -118,7 +118,7 @@ export function VolumeHint(props: { locale: Locale }) {
 }
 
 const styles = StyleSheet.create({
-  hintSlot: { position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center', paddingTop: 12, paddingHorizontal: 12 },
+  hintSlot: { position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center', paddingTop: SPACE.md, paddingHorizontal: SPACE.md },
   hint: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
     borderColor: UI.line,
     paddingVertical: 10,
     paddingLeft: 14,
-    paddingRight: 8,
+    paddingRight: SPACE.sm,
     shadowColor: '#000',
     shadowOpacity: 0.14,
     shadowRadius: 14,
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
   hintText: { flex: 1 },
   hintTitle: { fontSize: 14, fontWeight: '800', color: UI.ink },
   hintBody: { fontSize: 13, lineHeight: 19, color: UI.muted },
-  hintMore: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, backgroundColor: UI.bg },
+  hintMore: { paddingHorizontal: SPACE.md, paddingVertical: SPACE.sm, borderRadius: 10, backgroundColor: UI.bg },
   hintMoreText: { fontSize: 14, fontWeight: '800', color: COLORS.sky },
   overlay: { flex: 1, justifyContent: 'flex-end' },
   dim: { flex: 1, backgroundColor: 'rgba(34,33,42,0.42)' },
@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
     backgroundColor: UI.bg,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    paddingHorizontal: 20,
+    paddingHorizontal: SPACE.xl,
     paddingTop: 10,
     paddingBottom: 18,
     gap: 10,
@@ -157,12 +157,12 @@ const styles = StyleSheet.create({
     maxWidth: 520,
     alignSelf: 'center',
   },
-  grab: { width: 40, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, alignSelf: 'center', marginBottom: 2 },
+  grab: { width: 40, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, alignSelf: 'center', marginBottom: SPACE.xxs },
   title: { fontSize: 17, fontWeight: '800', color: UI.ink },
   intro: { fontSize: 14, lineHeight: 20, color: UI.muted },
   step: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   badge: { width: 22, height: 22, borderRadius: 11, backgroundColor: UI.surface, borderWidth: 1, borderColor: UI.line, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
   badgeText: { fontSize: 12, fontWeight: '800', color: UI.ink },
   stepText: { flex: 1, fontSize: 14, lineHeight: 21, color: UI.ink },
-  actions: { gap: 8, marginTop: 4 },
+  actions: { gap: SPACE.sm, marginTop: SPACE.xs },
 });

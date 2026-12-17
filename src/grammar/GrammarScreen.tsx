@@ -5,7 +5,7 @@ import { useUiPalette } from '../appearance/store';
 import { FilterChip, SearchBox, ShelfTab } from '../components/ShelfControls';
 import { Text } from '../components/Text';
 import type { HskLevel, Locale } from '../content/types';
-import { COLORS, FONT, UI, RADIUS } from '../theme';
+import { COLORS, FONT, UI, RADIUS, SPACE } from '../theme';
 import { GRAMMAR_BOOK, matchesQuery, pointStatus, PointStatus, type GrammarPoint, type LearnerRecord } from './book';
 import { CATEGORY_NAMES, gt, localPattern, type GrammarStringKey } from './strings';
 import { GrammarCategory } from './syllabus';
@@ -187,26 +187,26 @@ function StatusMark(props: { status: PointStatus; label: string }) {
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
   body: { flex: 1 },
-  content: { padding: 16, paddingTop: 12, gap: 12, paddingBottom: 32 },
+  content: { padding: SPACE.lg, paddingTop: SPACE.md, gap: SPACE.md, paddingBottom: SPACE.xxxl },
   toolRow: { flexDirection: 'row' },
-  shelves: { gap: 6, paddingVertical: 2 },
+  shelves: { gap: 6, paddingVertical: SPACE.xxs },
   filters: { flexDirection: 'row', gap: 6 },
-  empty: { textAlign: 'center', color: UI.muted, fontSize: 14, fontWeight: '700', paddingVertical: 24 },
+  empty: { textAlign: 'center', color: UI.muted, fontSize: 14, fontWeight: '700', paddingVertical: SPACE.xxl },
   section: { gap: 6 },
-  sectionHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', paddingHorizontal: 4, paddingTop: 4 },
+  sectionHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', paddingHorizontal: SPACE.xs, paddingTop: SPACE.xs },
   sectionTitle: { fontSize: 13, fontWeight: '800', color: UI.muted },
   sectionZh: { fontFamily: FONT.hanzi, fontSize: 13, color: UI.muted },
   sectionCount: { fontSize: 13, fontWeight: '700', color: UI.muted },
   list: { backgroundColor: UI.surface, borderWidth: 2, borderColor: UI.line, borderRadius: RADIUS.lg, overflow: 'hidden' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 11 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: SPACE.md, paddingHorizontal: 14, paddingVertical: 11 },
   rowDivider: { borderTopWidth: 1, borderTopColor: UI.line },
   rowPressed: { backgroundColor: UI.locked },
-  rowText: { flex: 1, gap: 2 },
+  rowText: { flex: 1, gap: SPACE.xxs },
   rowTitle: { fontSize: 15, fontWeight: '800', color: UI.ink },
   rowPattern: { fontFamily: FONT.hanzi, fontSize: 13, color: UI.muted },
   dim: { opacity: 0.55 },
   needsWork: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: UI.badSoft, borderRadius: RADIUS.pill, paddingHorizontal: 9, paddingVertical: 3 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: COLORS.bad },
   needsWorkText: { fontSize: 12, fontWeight: '800', color: UI.badInk },
-  lock: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  lock: { flexDirection: 'row', alignItems: 'center', gap: SPACE.xs },
 });

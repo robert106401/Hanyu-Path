@@ -12,7 +12,7 @@ import { getWord, type WordId } from '../content/words';
 import { t, type StringKey } from '../i18n';
 import { tracesWithFinger } from '../pointer';
 import { playSound, SoundEffect } from '../sfx';
-import { COLORS, UI, FONT, RADIUS } from '../theme';
+import { COLORS, UI, FONT, RADIUS, SPACE } from '../theme';
 
 type Point = readonly [number, number];
 
@@ -299,9 +299,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'center',
-    gap: 12,
-    marginBottom: 16,
-    paddingVertical: 8,
+    gap: SPACE.md,
+    marginBottom: SPACE.lg,
+    paddingVertical: SPACE.sm,
     paddingLeft: 10,
     paddingRight: 18,
     borderRadius: 18,
@@ -315,7 +315,7 @@ const styles = StyleSheet.create({
   hanzi: { fontFamily: FONT.hanzi, fontSize: 26, lineHeight: 32, fontWeight: '700', color: UI.lockedEdge },
   target: { color: UI.primaryInk },
   meaning: { fontSize: 15, fontWeight: '700', color: UI.muted, flexShrink: 1 },
-  center: { alignItems: 'center', gap: 12 },
+  center: { alignItems: 'center', gap: SPACE.md },
   canvas: { backgroundColor: UI.surface, borderRadius: RADIUS.xl, borderWidth: 3, borderColor: UI.primary, overflow: 'hidden' },
   hint: { fontSize: 14, fontWeight: '700', color: UI.muted, textAlign: 'center', minHeight: 20 },
   missHint: { color: COLORS.red },

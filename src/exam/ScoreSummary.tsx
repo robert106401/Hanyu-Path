@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { CountUp } from '../components/CountUp';
 import { Text } from '../components/Text';
 import type { Locale } from '../content/types';
-import { FONT, UI } from '../theme';
+import { FONT, UI, SPACE } from '../theme';
 import { et } from './strings';
 
 /** ScorePart is one card of a score report: a part's Chinese name, its score and a line under it. */
@@ -39,10 +39,10 @@ export function ScoreSummary(props: { paperTitle: string; parts: readonly ScoreP
 }
 
 const styles = StyleSheet.create({
-  top: { gap: 16 },
+  top: { gap: SPACE.lg },
   title: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
   subtitle: { fontSize: 15, color: UI.muted, fontFamily: FONT.hanzi, marginTop: -10 },
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.sm },
   card: { flexGrow: 1, minWidth: 90, alignItems: 'center', backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, padding: 10 },
   totalCard: { backgroundColor: UI.primary, borderColor: UI.primaryEdge },
   name: { fontWeight: '900', fontFamily: FONT.hanzi },

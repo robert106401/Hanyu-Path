@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { UI } from '../theme';
+import { UI, SPACE } from '../theme';
 import { Text } from './Text';
 import { useCardShape } from './ui';
 
@@ -37,12 +37,12 @@ export function MenuRow(props: { icon?: ReactNode; title: string; detail: string
 }
 
 const styles = StyleSheet.create({
-  group: { borderRadius: 22, borderWidth: 2, borderBottomWidth: 4, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: 16 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 },
+  group: { borderRadius: 22, borderWidth: 2, borderBottomWidth: 4, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: SPACE.lg },
+  row: { flexDirection: 'row', alignItems: 'center', gap: SPACE.md, paddingVertical: 14 },
   divided: { borderTopWidth: 1, borderTopColor: UI.line },
   pressed: { opacity: 0.7 },
   icon: { width: 36, height: 36, borderRadius: 18, backgroundColor: UI.primarySoft, alignItems: 'center', justifyContent: 'center' },
-  text: { flex: 1, gap: 2 },
+  text: { flex: 1, gap: SPACE.xxs },
   title: { fontSize: 15, fontWeight: '700', color: UI.ink },
   detail: { fontSize: 13, color: UI.muted },
 });

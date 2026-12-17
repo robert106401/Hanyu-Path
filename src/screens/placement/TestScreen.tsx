@@ -15,7 +15,7 @@ import { t } from '../../i18n';
 import { playSound, SoundEffect } from '../../sfx';
 import type { Progress } from '../../state/progress';
 import { startTest, testReducer, type TestSpec } from '../../state/testRun';
-import { COLORS, UI, RADIUS } from '../../theme';
+import { COLORS, UI, RADIUS, SPACE } from '../../theme';
 import { pt } from './copy';
 import { TestResult } from './TestResult';
 import { SETTLE, SHEET_IN } from '../../components/motion';
@@ -139,17 +139,17 @@ function Bar(props: { value: number }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingTop: 10 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: SPACE.md, paddingTop: 10 },
   close: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.6 },
   track: { flex: 1, height: 10, borderRadius: 5, backgroundColor: UI.locked, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 5, backgroundColor: UI.primary },
-  dontKnow: { paddingHorizontal: 10, paddingVertical: 8, borderRadius: 10, borderWidth: 1, borderColor: UI.lineEdge, backgroundColor: UI.surface },
+  dontKnow: { paddingHorizontal: 10, paddingVertical: SPACE.sm, borderRadius: 10, borderWidth: 1, borderColor: UI.lineEdge, backgroundColor: UI.surface },
   dontKnowText: { fontSize: 13, fontWeight: '700', color: UI.muted },
   hidden: { opacity: 0 },
-  labelRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 6, paddingHorizontal: 20, paddingTop: 6 },
+  labelRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 6, paddingHorizontal: SPACE.xl, paddingTop: 6 },
   promise: { width: '100%', fontSize: 13, color: UI.muted, lineHeight: 18 },
-  label: { borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: 4, backgroundColor: UI.skySoft },
+  label: { borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: SPACE.xs, backgroundColor: UI.skySoft },
   labelText: { fontSize: 12, fontWeight: '700', color: COLORS.skyEdge },
   body: { flex: 1 },
   sheet: {
@@ -157,10 +157,10 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    paddingHorizontal: 20,
-    paddingTop: 16,
+    paddingHorizontal: SPACE.xl,
+    paddingTop: SPACE.lg,
     paddingBottom: 18,
-    gap: 12,
+    gap: SPACE.md,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
   },

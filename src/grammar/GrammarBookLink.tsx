@@ -4,7 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { Sheet } from '../components/Sheet';
 import { Text } from '../components/Text';
 import type { GrammarCard, Locale } from '../content/types';
-import { COLORS, UI } from '../theme';
+import { COLORS, UI, SPACE } from '../theme';
 import { cardFocus, cardPoints, grammarPoint, type GrammarPoint } from './book';
 import { GrammarPointBody } from './GrammarDetail';
 import { gt } from './strings';
@@ -55,7 +55,7 @@ function PointLink(props: { point: GrammarPoint; focus: readonly string[]; named
 }
 
 const styles = StyleSheet.create({
-  link: { flexDirection: 'row', alignItems: 'center', gap: 8, borderTopWidth: 1, borderTopColor: UI.line, paddingHorizontal: 18, paddingVertical: 12 },
+  link: { flexDirection: 'row', alignItems: 'center', gap: SPACE.sm, borderTopWidth: 1, borderTopColor: UI.line, paddingHorizontal: 18, paddingVertical: SPACE.md },
   pressed: { backgroundColor: UI.goodSoft },
   label: { flex: 1, fontSize: 15, fontWeight: '800', color: UI.goodInk },
 });

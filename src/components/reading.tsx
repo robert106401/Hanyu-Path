@@ -5,7 +5,7 @@ import { isWordToken, sentenceText } from '../content/sentence';
 import { Character, type Line, type Locale, type Passage, type Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
-import { COLORS, FONT, UI, RADIUS } from '../theme';
+import { COLORS, FONT, UI, RADIUS, SPACE } from '../theme';
 import { Text } from './Text';
 import { PinyinMode, useReading } from './readingMode';
 import { SpeakButton } from './ui';
@@ -270,10 +270,10 @@ const styles = StyleSheet.create({
     borderColor: UI.line,
     borderBottomWidth: 4,
     borderRadius: 18,
-    paddingHorizontal: 16,
+    paddingHorizontal: SPACE.lg,
     paddingTop: 14,
     paddingBottom: 10,
-    gap: 8,
+    gap: SPACE.sm,
   },
   articleTitle: { fontSize: 13, fontWeight: '800', color: UI.muted, letterSpacing: 0.4 },
   lines: { gap: 10 },
@@ -283,19 +283,19 @@ const styles = StyleSheet.create({
   flow: { fontFamily: FONT.hanzi, color: UI.ink },
   newWord: { textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: COLORS.plum },
   picked: { backgroundColor: UI.goldSoft, color: UI.ink },
-  ruby: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 4 },
+  ruby: { flexDirection: 'row', flexWrap: 'wrap', rowGap: SPACE.xs },
   rubyCell: { alignItems: 'center', paddingHorizontal: 1 },
   rubyPinyin: { fontSize: 11, color: UI.muted, fontWeight: '700', minHeight: 14 },
   rubyHanzi: { fontFamily: FONT.hanzi, color: UI.ink, lineHeight: 28 },
-  translation: { fontSize: 13, color: UI.muted, fontWeight: '600', marginTop: 2, lineHeight: 19 },
-  hint: { fontSize: 12, color: UI.muted, fontWeight: '700', textAlign: 'center', paddingTop: 2 },
+  translation: { fontSize: 13, color: UI.muted, fontWeight: '600', marginTop: SPACE.xxs, lineHeight: 19 },
+  hint: { fontSize: 12, color: UI.muted, fontWeight: '700', textAlign: 'center', paddingTop: SPACE.xxs },
   wordCard: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
     backgroundColor: UI.bg,
     borderRadius: RADIUS.md,
-    padding: 8,
+    padding: SPACE.sm,
   },
   wordCardHanzi: { fontFamily: FONT.hanzi, fontSize: 22, fontWeight: '700' },
   wordCardPinyin: { fontSize: 15, fontWeight: '800', color: UI.primaryInk },

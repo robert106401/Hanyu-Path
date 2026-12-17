@@ -7,7 +7,7 @@ import { playbackKey, useBeat, useIsPlaying } from '../playback';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import type { Locale, Sentence } from '../content/types';
 import { useThemeStyle } from '../appearance/store';
-import { COLORS, UI, FONT, ThemeStyle, RADIUS } from '../theme';
+import { COLORS, UI, FONT, ThemeStyle, RADIUS, SPACE } from '../theme';
 import { PinyinMode, useReading } from './readingMode';
 import { Text } from './Text';
 import { SCENE_INK } from './SceneWordTag';
@@ -490,13 +490,13 @@ const styles = StyleSheet.create({
   },
   tapHanzi: { textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: UI.lineEdge },
   buttonSlot: { alignSelf: 'stretch' },
-  button: { height: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
+  button: { height: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: SPACE.xl },
   buttonText: { fontSize: 17, fontWeight: '900', letterSpacing: 0.8, textTransform: 'uppercase' },
   press3d: { overflow: 'hidden' },
   sentence: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   flexShrink: { flexShrink: 1 },
   pinyin: { color: UI.muted, fontSize: 15, fontWeight: '700' },
-  ruby: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', columnGap: 2 },
+  ruby: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', columnGap: SPACE.xxs },
   rubyCell: { alignItems: 'center' },
   /** lightDot sits under a syllable read in the neutral tone (design-system.md §3 轻声提示). */
   lightDot: { width: 5, height: 5, borderRadius: 3, backgroundColor: COLORS.red },
@@ -512,7 +512,7 @@ const styles = StyleSheet.create({
   focus: { color: UI.goldInk, fontWeight: '900' },
   rubyPinyin: { color: UI.muted, fontSize: 13, fontWeight: '600', lineHeight: 17 },
   hanzi: { fontFamily: FONT.hanzi, fontWeight: '700', color: UI.ink },
-  gloss: { color: UI.muted, fontSize: 15, marginTop: 2 },
+  gloss: { color: UI.muted, fontSize: 15, marginTop: SPACE.xxs },
   bubbleRow: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
   tail: {
     width: 16,
@@ -531,15 +531,15 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: UI.line,
     borderRadius: 18,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingHorizontal: SPACE.lg,
+    paddingVertical: SPACE.md,
   },
-  screenHeader: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 10, gap: 4 },
+  screenHeader: { paddingHorizontal: SPACE.xl, paddingTop: SPACE.lg, paddingBottom: 10, gap: SPACE.xs },
   screenHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 36 },
   screenTitle: { flex: 1, fontSize: 26, lineHeight: 34, fontWeight: '900' },
   screenSubtitle: { fontSize: 14, lineHeight: 20, color: UI.muted, fontWeight: '600' },
-  title: { fontSize: 22, lineHeight: 30, fontWeight: '900', marginBottom: 16 },
-  chip: { borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: 4, alignSelf: 'flex-start' },
+  title: { fontSize: 22, lineHeight: 30, fontWeight: '900', marginBottom: SPACE.lg },
+  chip: { borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: SPACE.xs, alignSelf: 'flex-start' },
   chipText: { fontSize: 12, fontWeight: '900', letterSpacing: 0.5, textTransform: 'uppercase' },
   chipLarge: { paddingHorizontal: 14, paddingVertical: 6 },
   chipTextLarge: { fontSize: 15 },

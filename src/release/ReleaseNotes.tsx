@@ -3,7 +3,7 @@ import { APP_VERSION, buildLine, shortDate } from '../appVersion';
 import { Text } from '../components/Text';
 import { ScreenHeader, useCardShape } from '../components/ui';
 import type { Gloss, Locale } from '../content/types';
-import { UI, RADIUS } from '../theme';
+import { UI, RADIUS, SPACE } from '../theme';
 import { NoteKind, RELEASES, type ReleaseNote } from './notes';
 
 /** RELEASE_COPY is the wording of the Software version page and its row on Me. */
@@ -107,14 +107,14 @@ export function ReleaseNotes(props: { locale: Locale }) {
 }
 
 const styles = StyleSheet.create({
-  card: { borderWidth: 1.5, borderColor: UI.line, borderRadius: RADIUS.lg, backgroundColor: UI.surface, padding: 16, gap: 2, alignItems: 'center' },
+  card: { borderWidth: 1.5, borderColor: UI.line, borderRadius: RADIUS.lg, backgroundColor: UI.surface, padding: SPACE.lg, gap: SPACE.xxs, alignItems: 'center' },
   brand: { fontSize: 13, fontWeight: '700', color: UI.muted },
   version: { fontSize: 32, fontWeight: '800', color: UI.ink },
   build: { fontSize: 12, color: UI.muted },
   muted: { fontSize: 13, color: UI.muted },
   section: { fontSize: 17, fontWeight: '800', color: UI.ink, marginTop: 6 },
   release: { gap: 10 },
-  divided: { borderTopWidth: 1, borderTopColor: UI.line, paddingTop: 16, marginTop: 4 },
+  divided: { borderTopWidth: 1, borderTopColor: UI.line, paddingTop: SPACE.lg, marginTop: SPACE.xs },
   head: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   number: { fontSize: 17, fontWeight: '800', color: UI.ink },
   highlight: { borderWidth: 1, borderColor: UI.line, borderRadius: RADIUS.lg, backgroundColor: UI.surface, padding: 14, gap: 6, alignItems: 'flex-start' },
@@ -124,8 +124,8 @@ const styles = StyleSheet.create({
   majorLabel: { backgroundColor: UI.ink },
   majorLabelText: { color: UI.surface },
   majorText: { fontSize: 17, lineHeight: 25, fontWeight: '800', color: UI.ink },
-  label: { borderRadius: RADIUS.pill, paddingHorizontal: 8, paddingVertical: 2 },
+  label: { borderRadius: RADIUS.pill, paddingHorizontal: SPACE.sm, paddingVertical: SPACE.xxs },
   labelText: { fontSize: 11, fontWeight: '600', color: UI.ink },
-  note: { gap: 4, alignItems: 'flex-start', paddingHorizontal: 4, marginTop: 4 },
+  note: { gap: SPACE.xs, alignItems: 'flex-start', paddingHorizontal: SPACE.xs, marginTop: SPACE.xs },
   noteText: { fontSize: 14, lineHeight: 20, color: UI.ink },
 });

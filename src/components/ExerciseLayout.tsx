@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { UI } from '../theme';
+import { UI, SPACE } from '../theme';
 import { Title } from './ui';
 
 /**
@@ -36,15 +36,15 @@ export const FOOTER_HEIGHT = 85;
 const styles = StyleSheet.create({
   wrap: { flex: 1 },
   scroll: { flex: 1 },
-  content: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 8, paddingBottom: 16 },
+  content: { flexGrow: 1, paddingHorizontal: SPACE.xl, paddingTop: SPACE.sm, paddingBottom: SPACE.lg },
   // A little more room below than above, so the content sits just over the optical centre.
   spacer: { flexGrow: 2, minHeight: 4 },
   spacerBottom: { flexGrow: 3, minHeight: 8 },
   footer: {
     minHeight: FOOTER_HEIGHT,
-    paddingHorizontal: 20,
-    paddingTop: 12,
-    paddingBottom: 16,
+    paddingHorizontal: SPACE.xl,
+    paddingTop: SPACE.md,
+    paddingBottom: SPACE.lg,
     borderTopWidth: 2,
     borderTopColor: UI.line,
   },

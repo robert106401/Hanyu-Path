@@ -4,7 +4,7 @@ import { ToneSource, type NeutralTone, type ToneEvidence } from '../content/neut
 import type { Gloss, Locale } from '../content/types';
 import { getWord } from '../content/words';
 import { Intro, markIntroSeen } from '../state/introsSeen';
-import { COLORS, UI, RADIUS } from '../theme';
+import { COLORS, UI, RADIUS, SPACE } from '../theme';
 import { Sheet } from './Sheet';
 import { Text } from './Text';
 import { SpeakButton } from './ui';
@@ -105,11 +105,11 @@ export function NeutralToneTip(props: { locale: Locale; arrowX: number }) {
 
 const styles = StyleSheet.create({
   tip: {
-    marginTop: 12,
+    marginTop: SPACE.md,
     alignSelf: 'stretch',
     minWidth: 230,
     gap: 6,
-    padding: 12,
+    padding: SPACE.md,
     borderRadius: 14,
     borderWidth: 1.5,
     borderColor: COLORS.red,
@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: SPACE.md,
     padding: 14,
     borderRadius: 14,
     borderWidth: 1,
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
     backgroundColor: UI.surface,
   },
   here: { borderColor: UI.primaryLine },
-  text: { flex: 1, gap: 2 },
+  text: { flex: 1, gap: SPACE.xxs },
   reading: { fontSize: 20, fontWeight: '700', color: UI.ink },
   hanzi: { fontSize: 20, fontWeight: '400', color: UI.ink },
   caption: { fontSize: 14, lineHeight: 20, color: UI.muted },

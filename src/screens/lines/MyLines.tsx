@@ -4,7 +4,7 @@ import { Text } from '../../components/Text';
 import { useCardShape } from '../../components/ui';
 import { LineId, LINES } from '../../content/lines';
 import type { Gloss, Locale } from '../../content/types';
-import { COLORS, UI, RADIUS } from '../../theme';
+import { COLORS, UI, RADIUS, SPACE } from '../../theme';
 import { colorOf, MapButton } from './LineHome';
 
 /** MY_LINES_COPY is the wording of the Me page's learning-lines card. */
@@ -98,14 +98,14 @@ export function MyLines(props: {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   pressed: { opacity: 0.85 },
-  card: { borderWidth: 1.5, borderColor: UI.line, borderRadius: RADIUS.lg, backgroundColor: UI.surface, padding: 14, gap: 8 },
+  card: { borderWidth: 1.5, borderColor: UI.line, borderRadius: RADIUS.lg, backgroundColor: UI.surface, padding: 14, gap: SPACE.sm },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   title: { fontSize: 17, fontWeight: '800', color: UI.ink },
   hint: { fontSize: 13, color: UI.muted, lineHeight: 18 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10, borderTopWidth: 1, borderTopColor: UI.line, paddingTop: 8 },
-  open: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 2 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, borderTopWidth: 1, borderTopColor: UI.line, paddingTop: SPACE.sm },
+  open: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: SPACE.xxs },
   bar: { width: 6, height: 28, borderRadius: 3 },
   name: { fontSize: 15, fontWeight: '700', color: UI.ink },
   current: { fontSize: 12, fontWeight: '800', marginTop: 1 },
-  star: { padding: 4 },
+  star: { padding: SPACE.xs },
 });

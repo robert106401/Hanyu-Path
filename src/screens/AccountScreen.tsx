@@ -28,7 +28,7 @@ import { MEMBERSHIP_ROW_DETAIL, MEMBERSHIP_TITLE, MembershipPage } from './accou
 import { startOver, TAPS_TO_UNLOCK, unlockTestTools, useTestToolsUnlocked } from '../state/testTools';
 import { currentHskLevel, LineMap } from './lines/LineHome';
 import { linesSummary, MY_LINES_TITLE, MyLines } from './lines/MyLines';
-import { COLORS, ThemeStyle, UI, RADIUS } from '../theme';
+import { COLORS, ThemeStyle, UI, RADIUS, SPACE } from '../theme';
 import { InviteSheet, PeopleMark } from '../sharing/InviteSheet';
 import { st } from '../sharing/strings';
 import { usageData, useUsageDataEnabled } from '../analytics/usageData';
@@ -549,8 +549,8 @@ function GearMark() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  center: { alignItems: 'center', justifyContent: 'center', gap: 12, paddingVertical: 24 },
-  page: { padding: 16, paddingBottom: 28, gap: 14, maxWidth: 480, width: '100%', alignSelf: 'center' },
+  center: { alignItems: 'center', justifyContent: 'center', gap: SPACE.md, paddingVertical: SPACE.xxl },
+  page: { padding: SPACE.lg, paddingBottom: 28, gap: 14, maxWidth: 480, width: '100%', alignSelf: 'center' },
   hero: {
     borderRadius: RADIUS.xxl,
     borderWidth: 2,
@@ -564,10 +564,10 @@ const styles = StyleSheet.create({
   bubbleBig: { width: 150, height: 150, right: -30, top: -70 },
   bubbleSmall: { width: 70, height: 70, left: 40, top: 30 },
   bannerGlyph: { position: 'absolute', right: 22, top: 6, fontSize: 52, fontWeight: '900', color: 'rgba(255,255,255,.22)' },
-  heroBody: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 16, paddingTop: 16 },
+  heroBody: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: SPACE.lg, paddingTop: SPACE.lg },
   heroBodyUnderBanner: { alignItems: 'flex-start', marginTop: -40, paddingTop: 0 },
   heroNamesUnderBanner: { marginTop: 44 },
-  heroLevel: { padding: 16, paddingTop: 12 },
+  heroLevel: { padding: SPACE.lg, paddingTop: SPACE.md },
   heroText: { flex: 1, gap: 3 },
   title: { fontSize: 22, fontWeight: '800', color: UI.ink },
   muted: { fontSize: 14, color: UI.muted },
@@ -592,18 +592,18 @@ const styles = StyleSheet.create({
   localNote: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   localDot: { width: 7, height: 7, borderRadius: RADIUS.xs, backgroundColor: COLORS.gold },
   localText: { flex: 1, fontSize: 13, lineHeight: 18, color: UI.muted },
-  gear: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start', marginTop: 2 },
+  gear: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start', marginTop: SPACE.xxs },
   authHint: { fontSize: 15, fontWeight: '700', color: UI.primaryInk },
   pressed: { opacity: 0.7 },
   centered: { alignSelf: 'center', marginTop: 0 },
-  sync: { alignSelf: 'flex-start', borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: 3, marginTop: 2 },
+  sync: { alignSelf: 'flex-start', borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: 3, marginTop: SPACE.xxs },
   syncText: { fontSize: 12, fontWeight: '700' },
-  whoBox: { gap: 2, padding: 14, borderRadius: RADIUS.md, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
+  whoBox: { gap: SPACE.xxs, padding: 14, borderRadius: RADIUS.md, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   who: { fontSize: 15, fontWeight: '700', color: UI.ink },
-  links: { alignItems: 'center', gap: 12, paddingTop: 4 },
-  signature: { alignItems: 'center', gap: 2 },
+  links: { alignItems: 'center', gap: SPACE.md, paddingTop: SPACE.xs },
+  signature: { alignItems: 'center', gap: SPACE.xxs },
   sheetBody: { fontSize: 15, lineHeight: 21, color: UI.ink },
-  toggle: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: RADIUS.md, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
+  toggle: { flexDirection: 'row', alignItems: 'center', gap: SPACE.md, padding: 14, borderRadius: RADIUS.md, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   toggleText: { flex: 1, fontSize: 14, lineHeight: 20, color: UI.ink },
   danger: { gap: 10, padding: 14, borderRadius: RADIUS.lg, backgroundColor: UI.badSoft },
   dangerText: { fontSize: 14, fontWeight: '600', color: UI.badInk },

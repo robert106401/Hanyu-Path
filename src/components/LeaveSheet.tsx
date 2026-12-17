@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import type { Locale } from '../content/types';
-import { UI } from '../theme';
+import { UI, SPACE } from '../theme';
 import { Sheet, SheetKind } from './Sheet';
 import { Text } from './Text';
 import { Button, ButtonTone } from './ui';
@@ -42,6 +42,6 @@ export function LeaveSheet(props: {
 }
 
 const styles = StyleSheet.create({
-  body: { fontSize: 15, lineHeight: 22, color: UI.muted, paddingBottom: 12 },
-  buttons: { gap: 8 },
+  body: { fontSize: 15, lineHeight: 22, color: UI.muted, paddingBottom: SPACE.md },
+  buttons: { gap: SPACE.sm },
 });

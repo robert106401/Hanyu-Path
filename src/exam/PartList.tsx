@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../components/Text';
 import type { Locale } from '../content/types';
-import { UI, FONT, RADIUS } from '../theme';
+import { UI, FONT, RADIUS, SPACE } from '../theme';
 import { EXAM_SPECS } from './spec';
 import { et, PART_LABELS, PART_NUMERALS, sectionName } from './strings';
 import type { ExamLevel } from './types';
@@ -34,12 +34,12 @@ export function PartList(props: { level: ExamLevel; locale: Locale }) {
 }
 
 const styles = StyleSheet.create({
-  list: { alignSelf: 'stretch', backgroundColor: UI.surface, borderRadius: RADIUS.lg, borderWidth: 1, borderColor: UI.line, paddingHorizontal: 18, paddingVertical: 16, gap: 18 },
+  list: { alignSelf: 'stretch', backgroundColor: UI.surface, borderRadius: RADIUS.lg, borderWidth: 1, borderColor: UI.line, paddingHorizontal: 18, paddingVertical: SPACE.lg, gap: 18 },
   heading: { fontSize: 13, fontWeight: '600', color: UI.muted, letterSpacing: 0.3 },
-  section: { gap: 8 },
+  section: { gap: SPACE.sm },
   sectionName: { fontSize: 15, fontWeight: '600', color: UI.ink, fontFamily: FONT.hanzi },
   gloss: { fontSize: 12, fontWeight: '400', color: UI.muted, fontFamily: FONT.ui },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 2 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: SPACE.xxs },
   num: { fontSize: 12, fontWeight: '400', color: UI.muted, fontFamily: FONT.hanzi, width: 56 },
   name: { flex: 1, fontSize: 14, fontWeight: '400', color: UI.ink },
   count: { fontSize: 13, fontWeight: '400', color: UI.muted, fontVariant: ['tabular-nums'] },

@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { UI } from '../theme';
+import { UI, SPACE } from '../theme';
 import { FilterChip } from './ShelfControls';
 import { Text } from './Text';
 
@@ -24,7 +24,7 @@ export function ChipRow<T extends string | number>(props: {
 }
 
 const styles = StyleSheet.create({
-  filter: { gap: 6, marginTop: 4 },
+  filter: { gap: 6, marginTop: SPACE.xs },
   filterLabel: { fontSize: 12, fontWeight: '700', color: UI.muted },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.sm },
 });

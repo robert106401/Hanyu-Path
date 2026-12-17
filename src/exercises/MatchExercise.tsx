@@ -10,7 +10,7 @@ import type { Locale } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
 import { playSound, SoundEffect } from '../sfx';
-import { COLORS, UI, FONT } from '../theme';
+import { COLORS, UI, FONT, SPACE } from '../theme';
 import { EASE_OUT } from '../components/motion';
 
 const Side = { Hanzi: 'hanzi', Meaning: 'meaning' } as const;
@@ -125,8 +125,8 @@ export function MatchExercise(props: Props) {
 const styles = StyleSheet.create({
   grid: { flexDirection: 'row', gap: 14 },
   gone: { opacity: 0 },
-  col: { flex: 1, gap: 12 },
-  cell: { minHeight: 56, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
+  col: { flex: 1, gap: SPACE.md },
+  cell: { minHeight: 56, alignItems: 'center', justifyContent: 'center', paddingHorizontal: SPACE.sm },
   hanzi: { fontSize: 26, fontFamily: FONT.hanzi, fontWeight: '600' },
   meaning: { fontSize: 15, fontWeight: '700', textAlign: 'center' },
 });

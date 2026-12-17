@@ -5,7 +5,7 @@ import { Image, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from '../components/Text';
 import type { Gloss, Locale } from '../content/types';
-import { UI, RADIUS } from '../theme';
+import { UI, RADIUS, SPACE } from '../theme';
 import { runningTime, SERIES_NAME, VIDEOS, type VideoItem } from './catalog';
 import { VideoPlayer } from './VideoPlayer';
 
@@ -83,7 +83,7 @@ function VideoCard(props: { video: VideoItem; locale: Locale; onPlay: () => void
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: 12 },
+  wrap: { gap: SPACE.md },
   card: { borderRadius: RADIUS.lg, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
   pressed: { opacity: 0.85 },
   posterBox: { width: '100%', aspectRatio: 16 / 9, backgroundColor: '#111' },
@@ -110,10 +110,10 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     backgroundColor: 'rgba(0,0,0,0.65)',
     paddingHorizontal: 6,
-    paddingVertical: 2,
+    paddingVertical: SPACE.xxs,
   },
   timeText: { color: '#fff', fontSize: 12, fontWeight: '700' },
-  info: { padding: 12, gap: 3 },
+  info: { padding: SPACE.md, gap: 3 },
   series: { fontSize: 12, fontWeight: '800', color: UI.primaryInk },
   title: { fontSize: 15, fontWeight: '800', color: UI.ink },
   summary: { fontSize: 13, lineHeight: 18, color: UI.muted },

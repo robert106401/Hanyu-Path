@@ -13,7 +13,7 @@ import { sentencePinyin, sentenceText } from '../content/sentence';
 import { Character, ExerciseKind as K, type Exercise, type Locale, type Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
-import { COLORS, UI, FONT, RADIUS } from '../theme';
+import { COLORS, UI, FONT, RADIUS, SPACE } from '../theme';
 import { BuildExercise } from './BuildExercise';
 import { ChoiceExercise, ChoiceLayout } from './ChoiceExercise';
 import { MatchExercise } from './MatchExercise';
@@ -451,13 +451,13 @@ function NewWordCard(props: {
 const REVEAL = { pinyin: 140, meaning: 240, example: 360, more: 440 };
 
 const styles = StyleSheet.create({
-  wordWithTag: { alignItems: 'flex-start', gap: 4 },
-  sceneExplain: { color: SCENE_INK.ink, fontSize: 13, lineHeight: 18, marginTop: -2, marginBottom: 8, paddingHorizontal: 4 },
+  wordWithTag: { alignItems: 'flex-start', gap: SPACE.xs },
+  sceneExplain: { color: SCENE_INK.ink, fontSize: 13, lineHeight: 18, marginTop: -2, marginBottom: SPACE.sm, paddingHorizontal: SPACE.xs },
   flexShrink: { flexShrink: 1 },
-  showText: { fontSize: 15, fontWeight: '800', color: COLORS.sky, paddingVertical: 8 },
-  collocations: { marginTop: 12, gap: 8 },
+  showText: { fontSize: 15, fontWeight: '800', color: COLORS.sky, paddingVertical: SPACE.sm },
+  collocations: { marginTop: SPACE.md, gap: SPACE.sm },
   collocLabel: { fontSize: 12, fontWeight: '900', color: UI.muted, letterSpacing: 0.5 },
-  collocRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  collocRow: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.sm },
   collocChip: {
     backgroundColor: UI.surface,
     borderWidth: 2,
@@ -468,12 +468,12 @@ const styles = StyleSheet.create({
   },
   collocHanzi: { fontFamily: FONT.hanzi, fontSize: 17, fontWeight: '700' },
   collocGloss: { fontSize: 12, fontWeight: '600', color: UI.muted },
-  bubbleWord: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  testWord: { alignItems: 'center', paddingVertical: 12 },
+  bubbleWord: { flexDirection: 'row', alignItems: 'center', gap: SPACE.md },
+  testWord: { alignItems: 'center', paddingVertical: SPACE.md },
   bubbleHanzi: { fontFamily: FONT.hanzi, fontSize: 30, fontWeight: '700' },
   muted: { color: UI.muted, fontSize: 15, fontWeight: '600' },
-  listen: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 16, paddingVertical: 8 },
-  chips: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10 },
+  listen: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: SPACE.lg, paddingVertical: SPACE.sm },
+  chips: { flexDirection: 'row', alignItems: 'center', gap: SPACE.sm, marginBottom: 10 },
   wordCard: {
     backgroundColor: UI.surface,
     borderRadius: 28,
@@ -483,23 +483,23 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   wordTop: { alignItems: 'center', paddingBottom: 14 },
-  wordTopSide: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 12, gap: 12 },
-  picture: { alignSelf: 'stretch', alignItems: 'center', backgroundColor: UI.bg, paddingVertical: 8, marginBottom: 8 },
+  wordTopSide: { flexDirection: 'row', alignItems: 'center', paddingVertical: SPACE.md, paddingHorizontal: SPACE.md, gap: SPACE.md },
+  picture: { alignSelf: 'stretch', alignItems: 'center', backgroundColor: UI.bg, paddingVertical: SPACE.sm, marginBottom: SPACE.sm },
   pictureSide: { alignSelf: 'auto', backgroundColor: 'transparent', paddingVertical: 0, marginBottom: 0 },
-  wordText: { alignItems: 'center', paddingTop: 6, paddingHorizontal: 16 },
+  wordText: { alignItems: 'center', paddingTop: 6, paddingHorizontal: SPACE.lg },
   wordTextSide: { flex: 1, alignItems: 'flex-start', paddingTop: 0, paddingHorizontal: 0 },
   cardPinyin: { fontSize: 17, lineHeight: 24, color: UI.primaryInk, fontWeight: '800' },
   cardHanzi: { fontSize: 40, lineHeight: 52, fontFamily: FONT.hanzi, fontWeight: '700' },
   cardMeaning: { fontSize: 17, lineHeight: 23, fontWeight: '700', textAlign: 'center', marginBottom: 10 },
   cardMeaningSide: { textAlign: 'left' },
-  cardButtons: { flexDirection: 'row', gap: 12, alignItems: 'flex-end' },
-  cardExample: { alignSelf: 'stretch', borderTopWidth: 1.5, borderTopColor: UI.line, paddingHorizontal: 16, paddingVertical: 12 },
+  cardButtons: { flexDirection: 'row', gap: SPACE.md, alignItems: 'flex-end' },
+  cardExample: { alignSelf: 'stretch', borderTopWidth: 1.5, borderTopColor: UI.line, paddingHorizontal: SPACE.lg, paddingVertical: SPACE.md },
   grammar: { borderRadius: RADIUS.xxl, borderWidth: 2, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
-  grammarHead: { backgroundColor: COLORS.sky, padding: 18, gap: 4 },
+  grammarHead: { backgroundColor: COLORS.sky, padding: 18, gap: SPACE.xs },
   grammarKicker: { color: '#DDF0FF', fontSize: 13, fontWeight: '900', letterSpacing: 1, textTransform: 'uppercase' },
   grammarTitle: { color: '#fff', fontSize: 22, lineHeight: 30, fontWeight: '900' },
-  grammarBody: { padding: 18, gap: 16 },
-  pattern: { backgroundColor: UI.skySoft, borderRadius: 14, paddingVertical: 12, alignItems: 'center' },
+  grammarBody: { padding: 18, gap: SPACE.lg },
+  pattern: { backgroundColor: UI.skySoft, borderRadius: 14, paddingVertical: SPACE.md, alignItems: 'center' },
   patternText: { fontFamily: FONT.hanzi, fontSize: 24, fontWeight: '800', color: COLORS.skyEdge },
   rule: { fontSize: 15, lineHeight: 24 },
   examples: { gap: 14 },

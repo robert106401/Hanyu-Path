@@ -11,7 +11,7 @@ import { inOrder, isWordToken, shuffledAvoiding } from '../content/sentence';
 import { Character, type Locale, type Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
-import { COLORS, UI, FONT } from '../theme';
+import { COLORS, UI, FONT, SPACE } from '../theme';
 
 type Props = {
   sentence: Sentence;
@@ -395,13 +395,13 @@ function Tile(props: { word: WordId; onPress: () => void; disabled: boolean; ton
 }
 
 const styles = StyleSheet.create({
-  speaker: { marginBottom: 16 },
+  speaker: { marginBottom: SPACE.lg },
   prompt: { fontSize: 20, fontWeight: '700' },
-  testPrompt: { marginBottom: 16 },
-  answerArea: { minHeight: 140, marginBottom: 24, zIndex: 1 },
+  testPrompt: { marginBottom: SPACE.lg },
+  answerArea: { minHeight: 140, marginBottom: SPACE.xxl, zIndex: 1 },
   answerShort: { minHeight: 64, marginBottom: 10 },
   rule: { position: 'absolute', left: 0, right: 0, top: 0, height: 2, backgroundColor: UI.line },
-  answerLine: { flexDirection: 'row', flexWrap: 'wrap', columnGap: LINE_GAP, rowGap: 6, paddingTop: 2 },
+  answerLine: { flexDirection: 'row', flexWrap: 'wrap', columnGap: LINE_GAP, rowGap: 6, paddingTop: SPACE.xxs },
   bank: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center' },
   // The answer area sits above the bank so tiles gliding up are never covered; a dragged bank tile lifts the bank instead.
   under: { zIndex: 0 },
@@ -410,7 +410,7 @@ const styles = StyleSheet.create({
   dragging: { zIndex: 10, opacity: 0.92 },
   joinCard: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: 14, borderWidth: 1.5, borderBottomWidth: 3, borderColor: COLORS.jade, backgroundColor: UI.goodSoft },
   joinRule: { position: 'absolute', left: 0, right: 0, bottom: -2, height: 2, backgroundColor: COLORS.jade },
-  tile: { paddingHorizontal: 12, paddingVertical: 4, alignItems: 'center' },
+  tile: { paddingHorizontal: SPACE.md, paddingVertical: SPACE.xs, alignItems: 'center' },
   tilePinyin: { fontSize: 12, color: UI.muted, fontWeight: '700' },
   tileText: { fontSize: 24, fontFamily: FONT.hanzi, fontWeight: '600' },
 });

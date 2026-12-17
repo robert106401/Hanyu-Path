@@ -6,7 +6,7 @@ import { Section } from '../components/Section';
 import { Text } from '../components/Text';
 import type { Locale } from '../content/types';
 import type { WordId } from '../content/words';
-import { COLORS, ThemeStyle, UI, RADIUS } from '../theme';
+import { COLORS, ThemeStyle, UI, RADIUS, SPACE } from '../theme';
 import { PictureStyle, setPictureStyle, usePictureStyle } from './pictureStyle';
 import { setTheme, standardColour, THEMES_SUPPORTED, useThemeId } from './store';
 import { APPEARANCE_STRINGS, ThemeId, THEMES, type Theme } from './themes';
@@ -239,7 +239,7 @@ function Tick() {
 }
 
 const styles = StyleSheet.create({
-  group: { gap: 8 },
+  group: { gap: SPACE.sm },
   groupLabel: { fontSize: 13, fontWeight: '800', color: UI.muted },
   row: { flexDirection: 'row', gap: 10 },
   option: {
@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
   },
   optionOn: { borderColor: UI.primary, borderWidth: 2 },
   picture: { height: 88, backgroundColor: UI.bg, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 1, borderBottomColor: UI.line },
-  optionText: { paddingHorizontal: 10, paddingVertical: 8, gap: 2 },
+  optionText: { paddingHorizontal: 10, paddingVertical: SPACE.sm, gap: SPACE.xxs },
   tickSlot: { position: 'absolute', top: 8, right: 8 },
   optionLabel: { fontSize: 15, fontWeight: '800' },
   optionHint: { fontSize: 12, lineHeight: 16, color: UI.muted },
@@ -265,12 +265,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(0,0,0,.08)',
   },
-  previewHead: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  previewHead: { flexDirection: 'row', alignItems: 'center', gap: SPACE.xs },
   previewDot: { width: 7, height: 7, borderRadius: RADIUS.xs },
   previewLine: { height: 4, borderRadius: 2 },
-  previewCard: { flex: 1, borderRadius: 5, borderWidth: 1, padding: 5, gap: 4 },
+  previewCard: { flex: 1, borderRadius: 5, borderWidth: 1, padding: 5, gap: SPACE.xs },
   previewButton: { height: 11 },
-  swatches: { flexDirection: 'row', gap: 8 },
+  swatches: { flexDirection: 'row', gap: SPACE.sm },
   swatch: {
     flex: 1,
     alignItems: 'center',

@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../components/Text';
 import { Button, ButtonTone, ScreenHeader } from '../components/ui';
 import type { Gloss, Locale } from '../content/types';
-import { COLORS, UI, RADIUS } from '../theme';
+import { COLORS, UI, RADIUS, SPACE } from '../theme';
 
 /** TALK_LABEL names the bottom-bar tab for spoken practice with the AI. */
 export const TALK_LABEL: Record<Locale, string> = { en: 'Talk', id: 'Bicara' };
@@ -273,39 +273,39 @@ function HelpPreview(props: { locale: Locale }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  body: { padding: 16, paddingTop: 4, paddingBottom: 40, gap: 12 },
+  body: { padding: SPACE.lg, paddingTop: SPACE.xs, paddingBottom: 40, gap: SPACE.md },
   card: {
     borderRadius: RADIUS.lg,
     borderWidth: 1,
     borderColor: UI.line,
     backgroundColor: UI.surface,
     padding: 14,
-    gap: 8,
+    gap: SPACE.sm,
   },
-  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: SPACE.sm },
   title: { fontSize: 17, fontWeight: '800', color: UI.ink, flexShrink: 1 },
   soon: { borderRadius: RADIUS.pill, borderWidth: 1, borderColor: UI.line, paddingHorizontal: 10, paddingVertical: 3 },
   soonText: { fontSize: 12, fontWeight: '700', color: UI.muted },
   nowCard: { borderColor: UI.primaryLine },
-  actions: { gap: 10, marginTop: 4 },
+  actions: { gap: 10, marginTop: SPACE.xs },
   notified: { fontSize: 14, fontWeight: '700', color: UI.goodInk, textAlign: 'center', paddingVertical: 6 },
   text: { fontSize: 14, lineHeight: 20, color: UI.muted },
   examples: { fontSize: 13, fontWeight: '700', color: UI.ink },
-  checks: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 2 },
-  checksLabel: { fontSize: 12, color: UI.muted, marginRight: 2 },
-  check: { borderRadius: RADIUS.pill, backgroundColor: UI.primarySoft, paddingHorizontal: 8, paddingVertical: 2 },
+  checks: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: SPACE.xxs },
+  checksLabel: { fontSize: 12, color: UI.muted, marginRight: SPACE.xxs },
+  check: { borderRadius: RADIUS.pill, backgroundColor: UI.primarySoft, paddingHorizontal: SPACE.sm, paddingVertical: SPACE.xxs },
   checkText: { fontSize: 12, fontWeight: '700', color: UI.primaryInk },
-  preview: { borderRadius: RADIUS.md, backgroundColor: UI.bg, borderWidth: 1, borderColor: UI.line, padding: 12, gap: 8 },
-  chars: { flexDirection: 'row', flexWrap: 'wrap', gap: 2 },
+  preview: { borderRadius: RADIUS.md, backgroundColor: UI.bg, borderWidth: 1, borderColor: UI.line, padding: SPACE.md, gap: SPACE.sm },
+  chars: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.xxs },
   charBox: { borderRadius: 6, paddingHorizontal: 3, paddingVertical: 1 },
   char: { fontSize: 24, fontWeight: '600' },
-  legend: { flexDirection: 'row', gap: 12 },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  legend: { flexDirection: 'row', gap: SPACE.md },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: SPACE.xs },
   dot: { width: 8, height: 8, borderRadius: 4 },
   note: { fontSize: 12, color: UI.muted },
   noteInk: { fontSize: 12, fontWeight: '700', color: UI.ink },
   right: { textAlign: 'right' },
-  bubbleRow: { alignItems: 'flex-start', gap: 2 },
+  bubbleRow: { alignItems: 'flex-start', gap: SPACE.xxs },
   bubbleRowMine: { alignItems: 'flex-end' },
   who: { fontSize: 11, color: UI.muted },
   bubble: {

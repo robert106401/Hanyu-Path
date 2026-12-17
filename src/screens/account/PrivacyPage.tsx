@@ -3,7 +3,7 @@ import { usageData, useUsageDataEnabled } from '../../analytics/usageData';
 import { Text } from '../../components/Text';
 import { ScreenHeader, useCardShape } from '../../components/ui';
 import type { Gloss, Locale } from '../../content/types';
-import { UI, RADIUS } from '../../theme';
+import { UI, RADIUS, SPACE } from '../../theme';
 import { Toggle } from '../../components/Toggle';
 
 /** PRIVACY_COPY is the wording of the Privacy page and its row on Me. */
@@ -69,16 +69,16 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: SPACE.md,
     borderWidth: 1.5,
     borderColor: UI.line,
     borderRadius: RADIUS.lg,
     backgroundColor: UI.surface,
-    padding: 16,
+    padding: SPACE.lg,
   },
-  flex: { flex: 1, gap: 4 },
+  flex: { flex: 1, gap: SPACE.xs },
   rowTitle: { fontSize: 15, fontWeight: '700', color: UI.ink },
-  part: { gap: 4, paddingHorizontal: 4 },
+  part: { gap: SPACE.xs, paddingHorizontal: SPACE.xs },
   head: { fontSize: 15, fontWeight: '700', color: UI.ink },
   body: { fontSize: 14, lineHeight: 20, color: UI.muted },
 });

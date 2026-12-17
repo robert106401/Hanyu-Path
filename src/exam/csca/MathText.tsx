@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type TextStyle } from 'react-native';
 import { Text } from '../../components/Text';
+import { SPACE } from '../../palette';
 
 /**
  * Node is one piece of parsed MathText: plain text, a raised or lowered group, a
@@ -183,8 +184,8 @@ function groups(list: readonly Atom[]): ReactNode[] {
 const styles = StyleSheet.create({
   line: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
   row: { flexDirection: 'row', alignItems: 'center' },
-  frac: { alignItems: 'center', marginHorizontal: 2, paddingVertical: 2 },
+  frac: { alignItems: 'center', marginHorizontal: SPACE.xxs, paddingVertical: SPACE.xxs },
   bar: { height: 1, alignSelf: 'stretch', marginVertical: 1 },
-  radicand: { borderTopWidth: 1, marginTop: 2, paddingLeft: 1 },
+  radicand: { borderTopWidth: 1, marginTop: SPACE.xxs, paddingLeft: 1 },
   vec: { alignItems: 'center' },
 });

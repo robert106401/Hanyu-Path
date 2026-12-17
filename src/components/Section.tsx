@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { UI } from '../theme';
+import { UI, SPACE } from '../theme';
 import { Text } from './Text';
 import { useCardShape } from './ui';
 
@@ -19,8 +19,8 @@ export function Section(props: { title: string; count?: string; children: ReactN
 
 const styles = StyleSheet.create({
   section: {
-    gap: 12,
-    padding: 16,
+    gap: SPACE.md,
+    padding: SPACE.lg,
     borderRadius: 22,
     borderWidth: 2,
     borderBottomWidth: 4,

@@ -4,7 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { at, type AccountStringKey } from '../../account/strings';
 import { Text } from '../../components/Text';
 import type { Locale } from '../../content/types';
-import { UI } from '../../theme';
+import { UI, SPACE } from '../../theme';
 import { AuthOptions, AuthSheet, Link } from '../account/AuthPanel';
 import { QuestionTop } from './parts';
 import { PathPass } from './PathPass';
@@ -58,14 +58,14 @@ export function AccountStep(props: { locale: Locale; top: ReactNode; onBack: () 
 
 const styles = StyleSheet.create({
   frame: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center', backgroundColor: UI.bg },
-  body: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 24, gap: 10 },
+  body: { flexGrow: 1, paddingHorizontal: SPACE.xl, paddingTop: SPACE.md, paddingBottom: SPACE.xxl, gap: 10 },
   title: { fontSize: 28, lineHeight: 34, fontWeight: '700', color: UI.ink, marginTop: 14 },
   hint: { fontSize: 15, lineHeight: 21, color: UI.muted },
-  perks: { marginTop: 8, borderRadius: 14, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: 16 },
-  perk: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 13 },
+  perks: { marginTop: SPACE.sm, borderRadius: 14, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: SPACE.lg },
+  perk: { flexDirection: 'row', alignItems: 'center', gap: SPACE.md, paddingVertical: 13 },
   perkRule: { borderTopWidth: 1, borderTopColor: UI.line },
   perkText: { flex: 1, fontSize: 14, lineHeight: 20, color: UI.ink },
-  footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 18, gap: 10, borderTopWidth: 1, borderTopColor: UI.line },
-  guest: { alignItems: 'center', gap: 4, paddingTop: 6, borderTopWidth: 1, borderTopColor: UI.line, marginTop: 4 },
+  footer: { paddingHorizontal: SPACE.xl, paddingTop: SPACE.md, paddingBottom: 18, gap: 10, borderTopWidth: 1, borderTopColor: UI.line },
+  guest: { alignItems: 'center', gap: SPACE.xs, paddingTop: 6, borderTopWidth: 1, borderTopColor: UI.line, marginTop: SPACE.xs },
   fine: { fontSize: 13, lineHeight: 17, color: UI.muted, textAlign: 'center' },
 });

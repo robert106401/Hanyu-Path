@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 import { useThemeStyle } from '../appearance/store';
 import { Character } from '../content/types';
-import { COLORS, FONT, ThemeStyle, UI } from '../theme';
+import { COLORS, FONT, ThemeStyle, UI, SPACE } from '../theme';
 import { Text } from './Text';
 import { SpeechBubble } from './ui';
 
@@ -257,7 +257,7 @@ export function FamilyArt(props: { member: FamilyMember }) {
 }
 
 const styles = StyleSheet.create({
-  speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
+  speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: SPACE.xs },
   alone: { alignItems: 'center' },
   box: { alignItems: 'center', justifyContent: 'center' },
   disc: { alignItems: 'center', justifyContent: 'center' },
