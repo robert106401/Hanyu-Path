@@ -1,6 +1,6 @@
 // Checks the release notes under Me › Software version: the newest release carries the version in
 // app.json and package.json, versions only go up and dates never go back, and every release has one
-// to three highlights, and every line is written in every interface language.
+// to three highlights, a new first number (2.0.0) carries a major line and nothing else does, and every line is written in every interface language.
 // Run: npm run check:release
 import { readFileSync } from 'node:fs';
 import { MAX_HIGHLIGHTS, RELEASES } from '../src/release/notes';
@@ -28,8 +28,13 @@ RELEASES.forEach((r, i) => {
   if (r.highlights.length > MAX_HIGHLIGHTS) problems.push(`${r.version}: at most ${MAX_HIGHLIGHTS} highlights`);
   const texts = [...r.highlights.flatMap((h) => [h.text, h.why]), ...r.notes.map((n) => n.text)];
   for (const t of texts) if (!t.en.trim() || !t.id.trim()) problems.push(`${r.version}: "${t.en || t.id}" is missing English or Indonesian`);
+  if (r.major && (!r.major.en.trim() || !r.major.id.trim())) problems.push(`${r.version}: the major line is missing English or Indonesian`);
   const older = RELEASES[i + 1];
   if (!older) return;
+  // 1.0.0 came before major lines existed; the rule starts at 2.0.0.
+  const milestone = parts(r.version)[0] > parts(older.version)[0] && parts(r.version)[0] >= 2;
+  if (milestone && !r.major) problems.push(`${r.version} starts a new first number, so it needs a major line`);
+  if (!milestone && r.major) problems.push(`${r.version} has a major line, but only a new first number (such as 2.0.0) is a major update`);
   if (!newer(r.version, older.version)) problems.push(`${r.version} is listed above ${older.version} but is not newer`);
   if (r.date < older.date) problems.push(`${r.version} (${r.date}) is dated before ${older.version} (${older.date})`);
 });
