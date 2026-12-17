@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
   patternPiece: { flexDirection: 'row', alignItems: 'center' },
   comma: { color: UI.muted, fontSize: 17, fontWeight: '800', marginRight: SPACE.xxs, fontFamily: FONT.hanzi },
   plus: { color: UI.muted, fontSize: 15, fontWeight: '700', marginHorizontal: 6 },
-  block: { borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6 },
+  block: { borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface, borderRadius: RADIUS.md, paddingHorizontal: 10, paddingVertical: 6 },
   blockCompact: { paddingHorizontal: SPACE.sm, paddingVertical: SPACE.xs },
   blockHanzi: { backgroundColor: UI.goldSoft, borderColor: UI.goldSoft },
   blockText: { fontSize: 15, fontWeight: '700', color: UI.ink },

@@ -4,7 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { Text } from '../../components/Text';
 import { LINES, type LineId } from '../../content/lines';
 import type { Gloss, Locale } from '../../content/types';
-import { COLORS, FONT, UI, SPACE } from '../../theme';
+import { COLORS, FONT, UI, SPACE, RADIUS } from '../../theme';
 import { currentHskLevel, levelDone, MetroMap, SLOGAN } from '../lines/LineHome';
 import { StepFrame, type StepCount } from './parts';
 
@@ -89,11 +89,11 @@ const styles = StyleSheet.create({
     padding: SPACE.md,
     borderWidth: 1.5,
     borderColor: UI.line,
-    borderRadius: 14,
+    borderRadius: RADIUS.lg,
     backgroundColor: UI.surface,
   },
   bar: { width: 6, alignSelf: 'stretch', borderRadius: 3 },
-  icon: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.skyEdge },
+  icon: { width: 36, height: 36, borderRadius: RADIUS.md, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.skyEdge },
   rowTitle: { fontSize: 15, fontWeight: '800', color: UI.ink },
   rowDetail: { fontSize: 13, color: UI.muted, marginTop: 1, fontFamily: FONT.ui },
 });

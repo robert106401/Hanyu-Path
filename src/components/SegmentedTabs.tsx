@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { UI, SPACE } from '../theme';
+import { UI, SPACE, RADIUS } from '../theme';
 import { Text } from './Text';
 
 /** Segment is one tab: a stable id, its name, and optional marks before (a line's colour dot) and after (a goal star). */
@@ -43,7 +43,7 @@ export function SegmentedTabs<Id extends string>(props: { segments: readonly Seg
 const TOUCH_SLOP = { top: 4, bottom: 4 };
 
 const styles = StyleSheet.create({
-  track: { flexDirection: 'row', gap: SPACE.xxs, padding: SPACE.xs, borderRadius: 14, backgroundColor: UI.line },
+  track: { flexDirection: 'row', gap: SPACE.xxs, padding: SPACE.xs, borderRadius: RADIUS.lg, backgroundColor: UI.line },
   segment: {
     // Segments size to their names, so five lines fit a phone without cutting a short name like CSCA.
     flexGrow: 1,
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     minHeight: 36,
     paddingVertical: SPACE.sm,
     paddingHorizontal: 3,
-    borderRadius: 10,
+    borderRadius: RADIUS.md,
   },
   segmentOn: { backgroundColor: UI.surface, shadowColor: UI.ink, shadowOpacity: 0.12, shadowRadius: 3, shadowOffset: { width: 0, height: 1 } },
   pressed: { opacity: 0.85 },

@@ -12,7 +12,7 @@ import { Character, type Locale, type Sentence } from '../content/types';
 import { t } from '../i18n';
 import { inAppBrowserName } from '../inAppBrowser';
 import { getRecognizer } from '../speech';
-import { COLORS, UI, FONT, SPACE } from '../theme';
+import { COLORS, UI, FONT, SPACE, RADIUS } from '../theme';
 import { EASE_OUT } from '../components/motion';
 
 /** Created once per page; null where the device has no speech recognition at all. */
@@ -195,10 +195,10 @@ const styles = StyleSheet.create({
     gap: 14,
     backgroundColor: UI.surface,
     borderWidth: 2,
-    borderRadius: 18,
+    borderRadius: RADIUS.xl,
     padding: 14,
   },
   score: { fontSize: 30, fontWeight: '900', minWidth: 76, textAlign: 'center' },
-  resultLabel: { fontSize: 12, fontWeight: '900', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.5 },
+  resultLabel: { fontSize: 13, fontWeight: '900', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.5 },
   note: { fontSize: 15, fontWeight: '700', color: UI.muted, textAlign: 'center', lineHeight: 22 },
 });

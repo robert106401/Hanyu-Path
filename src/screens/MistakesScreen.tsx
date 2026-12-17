@@ -317,7 +317,7 @@ const styles = StyleSheet.create({
   spotDivided: { borderTopWidth: 1, borderTopColor: UI.line },
   pressed: { backgroundColor: UI.locked },
   flex: { flex: 1 },
-  category: { fontSize: 12, fontWeight: '700', color: UI.muted },
+  category: { fontSize: 13, fontWeight: '700', color: UI.muted },
   spotName: { fontSize: 15, fontWeight: '800', marginTop: 1 },
   spotStats: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: SPACE.sm },
   bar: { flex: 1, height: 5, borderRadius: 3, backgroundColor: UI.locked, overflow: 'hidden' },

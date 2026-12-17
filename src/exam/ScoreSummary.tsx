@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { CountUp } from '../components/CountUp';
 import { Text } from '../components/Text';
 import type { Locale } from '../content/types';
-import { FONT, UI, SPACE } from '../theme';
+import { FONT, UI, SPACE, RADIUS } from '../theme';
 import { et } from './strings';
 
 /** ScorePart is one card of a score report: a part's Chinese name, its score and a line under it. */
@@ -43,11 +43,11 @@ const styles = StyleSheet.create({
   title: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
   subtitle: { fontSize: 15, color: UI.muted, fontFamily: FONT.hanzi, marginTop: -10 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.sm },
-  card: { flexGrow: 1, minWidth: 90, alignItems: 'center', backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, padding: 10 },
+  card: { flexGrow: 1, minWidth: 90, alignItems: 'center', backgroundColor: UI.surface, borderRadius: RADIUS.lg, borderWidth: 1, borderColor: UI.line, padding: 10 },
   totalCard: { backgroundColor: UI.primary, borderColor: UI.primaryEdge },
   name: { fontWeight: '900', fontFamily: FONT.hanzi },
   value: { fontSize: 30, fontWeight: '900' },
-  sub: { fontSize: 12, color: UI.muted },
+  sub: { fontSize: 13, color: UI.muted },
   onPrimary: { color: '#fff' },
   note: { fontSize: 14, color: UI.muted, lineHeight: 20 },
 });

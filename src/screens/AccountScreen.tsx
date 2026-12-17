@@ -597,7 +597,7 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.7 },
   centered: { alignSelf: 'center', marginTop: 0 },
   sync: { alignSelf: 'flex-start', borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: 3, marginTop: SPACE.xxs },
-  syncText: { fontSize: 12, fontWeight: '700' },
+  syncText: { fontSize: 13, fontWeight: '700' },
   whoBox: { gap: SPACE.xxs, padding: 14, borderRadius: RADIUS.md, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   who: { fontSize: 15, fontWeight: '700', color: UI.ink },
   links: { alignItems: 'center', gap: SPACE.md, paddingTop: SPACE.xs },

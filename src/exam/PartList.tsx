@@ -38,9 +38,9 @@ const styles = StyleSheet.create({
   heading: { fontSize: 13, fontWeight: '600', color: UI.muted, letterSpacing: 0.3 },
   section: { gap: SPACE.sm },
   sectionName: { fontSize: 15, fontWeight: '600', color: UI.ink, fontFamily: FONT.hanzi },
-  gloss: { fontSize: 12, fontWeight: '400', color: UI.muted, fontFamily: FONT.ui },
+  gloss: { fontSize: 13, fontWeight: '400', color: UI.muted, fontFamily: FONT.ui },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: SPACE.xxs },
-  num: { fontSize: 12, fontWeight: '400', color: UI.muted, fontFamily: FONT.hanzi, width: 56 },
+  num: { fontSize: 13, fontWeight: '400', color: UI.muted, fontFamily: FONT.hanzi, width: 56 },
   name: { flex: 1, fontSize: 14, fontWeight: '400', color: UI.ink },
   count: { fontSize: 13, fontWeight: '400', color: UI.muted, fontVariant: ['tabular-nums'] },
 });

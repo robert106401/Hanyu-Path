@@ -304,7 +304,7 @@ const styles = StyleSheet.create({
     paddingVertical: SPACE.sm,
     paddingLeft: 10,
     paddingRight: 18,
-    borderRadius: 18,
+    borderRadius: RADIUS.xl,
     borderWidth: 2,
     borderColor: UI.line,
     backgroundColor: UI.surface,

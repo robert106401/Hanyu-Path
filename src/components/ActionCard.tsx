@@ -71,10 +71,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 3,
   },
-  tagText: { fontSize: 12, fontWeight: '700' },
+  tagText: { fontSize: 13, fontWeight: '700' },
   title: { fontSize: 17, fontWeight: '800', color: UI.ink },
   body: { fontSize: 14, lineHeight: 20, color: UI.muted },
-  note: { fontSize: 12, color: UI.muted },
+  note: { fontSize: 13, color: UI.muted },
   foot: {
     flexDirection: 'row',
     alignItems: 'center',

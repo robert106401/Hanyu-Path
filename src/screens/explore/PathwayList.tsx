@@ -183,7 +183,7 @@ function ProgramCard(props: { program: PrepProgram; locale: Locale }) {
 
 const styles = StyleSheet.create({
   body: { fontSize: 14, lineHeight: 20, color: UI.muted },
-  meta: { fontSize: 12, color: UI.muted },
+  meta: { fontSize: 13, color: UI.muted },
   summary: { flexDirection: 'row', gap: 10, alignItems: 'center' },
   intro: { flex: 1 },
   list: { gap: 10 },
@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACE.sm,
     paddingVertical: SPACE.xs,
   },
-  factText: { fontSize: 12, fontWeight: '600', color: UI.ink },
+  factText: { fontSize: 13, fontWeight: '600', color: UI.ink },
   checked: { fontSize: 11, color: UI.muted, textAlign: 'right' },
   none: {
     fontSize: 14,
@@ -228,7 +228,7 @@ const styles = StyleSheet.create({
     paddingVertical: SPACE.xxl,
   },
   footer: {
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 17,
     color: UI.muted,
     textAlign: 'center',

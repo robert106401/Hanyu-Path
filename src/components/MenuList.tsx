@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { UI, SPACE } from '../theme';
+import { UI, SPACE, RADIUS } from '../theme';
 import { Text } from './Text';
 import { useCardShape } from './ui';
 
@@ -37,7 +37,7 @@ export function MenuRow(props: { icon?: ReactNode; title: string; detail: string
 }
 
 const styles = StyleSheet.create({
-  group: { borderRadius: 22, borderWidth: 2, borderBottomWidth: 4, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: SPACE.lg },
+  group: { borderRadius: RADIUS.xxl, borderWidth: 2, borderBottomWidth: 4, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: SPACE.lg },
   row: { flexDirection: 'row', alignItems: 'center', gap: SPACE.md, paddingVertical: 14 },
   divided: { borderTopWidth: 1, borderTopColor: UI.line },
   pressed: { opacity: 0.7 },

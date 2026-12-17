@@ -132,7 +132,7 @@ function Way(props: { title: string; hint: string; primary?: boolean; onPress: (
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: UI.bg, width: '100%', maxWidth: 560, alignSelf: 'center' },
   hint: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: UI.goldSoft, paddingHorizontal: SPACE.lg, paddingVertical: SPACE.sm },
-  hintText: { flex: 1, fontSize: 12, lineHeight: 17, color: UI.goldInk },
+  hintText: { flex: 1, fontSize: 13, lineHeight: 17, color: UI.goldInk },
   hintLink: { fontSize: 13, fontWeight: '800', color: UI.goldInk },
   body: { paddingHorizontal: SPACE.xl, paddingTop: 14, paddingBottom: SPACE.md, gap: 22 },
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
   play: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#FCE7E4', alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1 },
   sentenceZh: { fontSize: 24, fontWeight: '700', color: UI.ink, fontFamily: SERIF },
-  sentenceSub: { fontSize: 12, color: UI.muted, marginTop: SPACE.xxs },
+  sentenceSub: { fontSize: 13, color: UI.muted, marginTop: SPACE.xxs },
   pitch: { gap: 6 },
   slogan: { fontSize: 34, lineHeight: 44, fontWeight: '700', color: UI.ink, fontFamily: SERIF },
   sloganSub: { fontSize: 13, color: UI.muted, fontFamily: SERIF },

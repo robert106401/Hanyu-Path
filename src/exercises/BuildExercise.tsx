@@ -11,7 +11,7 @@ import { inOrder, isWordToken, shuffledAvoiding } from '../content/sentence';
 import { Character, type Locale, type Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
-import { COLORS, UI, FONT, SPACE } from '../theme';
+import { COLORS, UI, FONT, SPACE, RADIUS } from '../theme';
 
 type Props = {
   sentence: Sentence;
@@ -408,9 +408,9 @@ const styles = StyleSheet.create({
   over: { zIndex: 2 },
   away: { position: 'absolute', top: 0, left: 0, opacity: 0 },
   dragging: { zIndex: 10, opacity: 0.92 },
-  joinCard: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: 14, borderWidth: 1.5, borderBottomWidth: 3, borderColor: COLORS.jade, backgroundColor: UI.goodSoft },
+  joinCard: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: RADIUS.lg, borderWidth: 1.5, borderBottomWidth: 3, borderColor: COLORS.jade, backgroundColor: UI.goodSoft },
   joinRule: { position: 'absolute', left: 0, right: 0, bottom: -2, height: 2, backgroundColor: COLORS.jade },
   tile: { paddingHorizontal: SPACE.md, paddingVertical: SPACE.xs, alignItems: 'center' },
-  tilePinyin: { fontSize: 12, color: UI.muted, fontWeight: '700' },
+  tilePinyin: { fontSize: 13, color: UI.muted, fontWeight: '700' },
   tileText: { fontSize: 24, fontFamily: FONT.hanzi, fontWeight: '600' },
 });

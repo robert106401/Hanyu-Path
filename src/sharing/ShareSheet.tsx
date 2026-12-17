@@ -202,8 +202,8 @@ const styles = StyleSheet.create({
   previewSlot: { height: PREVIEW_HEIGHT, alignItems: 'center', justifyContent: 'center', marginVertical: SPACE.xxs },
   preview: { borderRadius: RADIUS.md, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, shadowColor: '#000', shadowOpacity: 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
   placeholder: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: UI.line },
-  placeholderText: { fontSize: 12, color: UI.muted, textAlign: 'center', paddingHorizontal: SPACE.sm },
-  segment: { flex: 1, flexDirection: 'row', backgroundColor: UI.locked, borderRadius: 10, padding: 3 },
+  placeholderText: { fontSize: 13, color: UI.muted, textAlign: 'center', paddingHorizontal: SPACE.sm },
+  segment: { flex: 1, flexDirection: 'row', backgroundColor: UI.locked, borderRadius: RADIUS.md, padding: 3 },
   segmentItem: { flex: 1, alignItems: 'center', paddingVertical: 7, borderRadius: RADIUS.sm },
   segmentOn: { backgroundColor: UI.surface },
   segmentText: { fontSize: 13, fontWeight: '700', color: UI.muted },
@@ -221,5 +221,5 @@ const styles = StyleSheet.create({
   },
   row: { flexDirection: 'row', gap: 10 },
   half: { flex: 1 },
-  tip: { fontSize: 12, lineHeight: 17, color: UI.muted, textAlign: 'center', minHeight: 34 },
+  tip: { fontSize: 13, lineHeight: 17, color: UI.muted, textAlign: 'center', minHeight: 34 },
 });

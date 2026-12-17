@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 10 },
   option: {
     flex: 1,
-    borderRadius: 14,
+    borderRadius: RADIUS.lg,
     borderWidth: 1.5,
     borderColor: UI.line,
     backgroundColor: UI.surface,
@@ -255,11 +255,11 @@ const styles = StyleSheet.create({
   optionText: { paddingHorizontal: 10, paddingVertical: SPACE.sm, gap: SPACE.xxs },
   tickSlot: { position: 'absolute', top: 8, right: 8 },
   optionLabel: { fontSize: 15, fontWeight: '800' },
-  optionHint: { fontSize: 12, lineHeight: 16, color: UI.muted },
+  optionHint: { fontSize: 13, lineHeight: 16, color: UI.muted },
   preview: {
     width: 76,
     height: 70,
-    borderRadius: 9,
+    borderRadius: RADIUS.sm,
     padding: 6,
     gap: 5,
     borderWidth: 1,
@@ -268,7 +268,7 @@ const styles = StyleSheet.create({
   previewHead: { flexDirection: 'row', alignItems: 'center', gap: SPACE.xs },
   previewDot: { width: 7, height: 7, borderRadius: RADIUS.xs },
   previewLine: { height: 4, borderRadius: 2 },
-  previewCard: { flex: 1, borderRadius: 5, borderWidth: 1, padding: 5, gap: SPACE.xs },
+  previewCard: { flex: 1, borderRadius: RADIUS.xs, borderWidth: 1, padding: 5, gap: SPACE.xs },
   previewButton: { height: 11 },
   swatches: { flexDirection: 'row', gap: SPACE.sm },
   swatch: {
@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     paddingVertical: 10,
-    borderRadius: 14,
+    borderRadius: RADIUS.lg,
     borderWidth: 1.5,
     borderColor: UI.line,
     backgroundColor: UI.surface,
@@ -284,6 +284,6 @@ const styles = StyleSheet.create({
   disc: { width: 30, height: 30, borderRadius: 15, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(0,0,0,.1)' },
   discHalf: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 12 },
   discDot: { position: 'absolute', right: 5, top: 5, width: 8, height: 8, borderRadius: 4 },
-  swatchLabel: { fontSize: 12, fontWeight: '700', color: UI.muted },
+  swatchLabel: { fontSize: 13, fontWeight: '700', color: UI.muted },
   tick: { width: 18, height: 18, borderRadius: 9, backgroundColor: UI.primary, alignItems: 'center', justifyContent: 'center' },
 });

@@ -106,6 +106,6 @@ const styles = StyleSheet.create({
   open: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: SPACE.xxs },
   bar: { width: 6, height: 28, borderRadius: 3 },
   name: { fontSize: 15, fontWeight: '700', color: UI.ink },
-  current: { fontSize: 12, fontWeight: '800', marginTop: 1 },
+  current: { fontSize: 13, fontWeight: '800', marginTop: 1 },
   star: { padding: SPACE.xs },
 });

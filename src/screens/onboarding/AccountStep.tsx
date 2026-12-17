@@ -4,7 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { at, type AccountStringKey } from '../../account/strings';
 import { Text } from '../../components/Text';
 import type { Locale } from '../../content/types';
-import { UI, SPACE } from '../../theme';
+import { UI, SPACE, RADIUS } from '../../theme';
 import { AuthOptions, AuthSheet, Link } from '../account/AuthPanel';
 import { QuestionTop } from './parts';
 import { PathPass } from './PathPass';
@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
   body: { flexGrow: 1, paddingHorizontal: SPACE.xl, paddingTop: SPACE.md, paddingBottom: SPACE.xxl, gap: 10 },
   title: { fontSize: 28, lineHeight: 34, fontWeight: '700', color: UI.ink, marginTop: 14 },
   hint: { fontSize: 15, lineHeight: 21, color: UI.muted },
-  perks: { marginTop: SPACE.sm, borderRadius: 14, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: SPACE.lg },
+  perks: { marginTop: SPACE.sm, borderRadius: RADIUS.lg, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: SPACE.lg },
   perk: { flexDirection: 'row', alignItems: 'center', gap: SPACE.md, paddingVertical: 13 },
   perkRule: { borderTopWidth: 1, borderTopColor: UI.line },
   perkText: { flex: 1, fontSize: 14, lineHeight: 20, color: UI.ink },
