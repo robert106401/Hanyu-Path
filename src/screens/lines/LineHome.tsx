@@ -375,25 +375,14 @@ export function LifeTown(props: LineHomeProps) {
   const section = line.sections[district];
   return (
     <View style={styles.flex}>
-      <View style={styles.tabs}>
-        {line.sections.map((s, i) => {
-          const on = i === district;
-          return (
-            <Pressable
-              key={s.id}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: on }}
-              accessibilityLabel={s.name[locale]}
-              onPress={() => setDistrict(i)}
-              style={[styles.tab, on && { borderColor: line.color, backgroundColor: lineSoft(line.id, line.soft) }]}
-            >
-              <Text style={styles.tabIcon}>{s.icon}</Text>
-              <Text numberOfLines={1} style={[styles.tabText, on && { color: lineInk(line.id, line.edge) }]}>
-                {s.name[locale]}
-              </Text>
-            </Pressable>
-          );
-        })}
+      <View style={styles.districts}>
+        <StationStrip
+          color={line.color}
+          ink={lineInk(line.id, line.edge)}
+          stations={line.sections.map((s, i) => stationOf(s.id, String(i + 1), s.name[locale], [s], completed))}
+          selected={district}
+          onSelect={setDistrict}
+        />
       </View>
       <ScrollView key={section.id} contentContainerStyle={styles.scroll}>
         <Street section={section} index={district} line={line} />
@@ -792,17 +781,7 @@ const styles = StyleSheet.create({
   fork: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1.5, borderRadius: 16, padding: 12, marginTop: 8, marginBottom: 8 },
   forkTitle: { fontSize: 15, fontWeight: '800' },
   forkHint: { fontSize: 13, color: UI.muted, marginTop: 1 },
-  tabs: { flexDirection: 'row', gap: 6, paddingHorizontal: 12, paddingVertical: 10, borderBottomWidth: 1.5, borderBottomColor: UI.line },
-  tab: {
-    flex: 1,
-    alignItems: 'center',
-    borderWidth: 1.5,
-    borderColor: UI.line,
-    borderRadius: 12,
-    paddingVertical: 5,
-    backgroundColor: UI.surface,
-  },
-  tabIcon: { fontSize: 15 },
+  districts: { paddingHorizontal: 8, paddingBottom: 10, borderBottomWidth: 1.5, borderBottomColor: UI.line },
   tabText: { fontSize: 11, fontWeight: '800', color: UI.muted },
   street: { borderRadius: 18, overflow: 'hidden', paddingTop: 6 },
   scroll: { padding: 16, paddingBottom: 48, gap: 12 },
