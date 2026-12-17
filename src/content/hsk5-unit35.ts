@@ -1236,7 +1236,7 @@ export const HSK5_UNIT35: Unit = {
                 'Kemampuannya jauh lebih lemah dari lawannya',
               ),
               say(
-                ['在', '印度尼西亚', '，', '很', '少', '人', '看', '羽毛球'],
+                ['在', '印度尼西亚', '，', '很', '少', '有', '人', '看', '羽毛球'],
                 'Few people in Indonesia watch badminton',
                 'Di Indonesia sedikit orang menonton bulu tangkis',
               ),

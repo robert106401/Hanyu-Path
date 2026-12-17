@@ -410,7 +410,7 @@ export const HSK4_UNIT5: Unit = {
         {
           kind: K.NewWord,
           word: '现金',
-          example: say(['现在', '很', '少', '人', '用', '现金', '。'], 'Very few people use cash these days.', 'Sekarang sedikit sekali orang yang memakai uang tunai.'),
+          example: say(['现在', '很', '少', '有', '人', '用', '现金', '。'], 'Very few people use cash these days.', 'Sekarang sedikit sekali orang yang memakai uang tunai.'),
         },
         { kind: K.ChooseMeaning, word: '现金', options: ['现金', '零钱', '付'] },
         { kind: K.NewWord, word: '零钱', example: say(['你', '有', '零钱', '吗', '？'], 'Do you have any small change?', 'Kamu punya uang receh?') },

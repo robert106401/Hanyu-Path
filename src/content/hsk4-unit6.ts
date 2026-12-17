@@ -357,7 +357,7 @@ export const HSK4_UNIT6: Unit = {
             },
             examples: [
               say(['没有', '人', '不', '喜欢', '北京', '的', '小吃', '。'], "There is nobody who doesn't like Beijing's snacks.", 'Tidak ada orang yang tidak suka jajanan Beijing.'),
-              say(['中国', '人', '没有', '不', '喝', '茶', '的', '。'], "There is no Chinese person who doesn't drink tea.", 'Tidak ada orang Tiongkok yang tidak minum teh.'),
+              say(['我们', '家', '没有', '不', '喝', '茶', '的', '。'], "There is nobody in our family who doesn't drink tea.", 'Di keluarga kami tidak ada yang tidak minum teh.'),
             ],
           },
         },
