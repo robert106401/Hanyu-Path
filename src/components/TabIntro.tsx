@@ -4,7 +4,7 @@ import type { Gloss, Locale } from '../content/types';
 import { FROSTED, UI } from '../theme';
 import { Text } from './Text';
 import { isReviewTab, Tab } from './TabBar';
-import { Intro, markIntroSeen, useTabIntroDue } from '../state/introsSeen';
+import { Intro, markIntroSeen, useIntroSeen } from '../state/introsSeen';
 
 type IntroPage = typeof Intro.Learn | typeof Intro.Review | typeof Intro.Exams | typeof Intro.Explore;
 
@@ -52,13 +52,12 @@ const pageOf = (tab: Tab): IntroPage | null => {
 /**
  * TabIntro floats a one-line explanation of a main tab above the bottom bar the first time the
  * learner opens it, so features such as the mistake book or mock-paper history are found
- * without a long tutorial up front. It decides on its own whether to show: once the learner has
- * closed one tab's card, the other tabs' cards wait for the next visit.
+ * without a long tutorial up front. It decides on its own whether to show.
  */
 export function TabIntro(props: { tab: Tab; locale: Locale }) {
   const page = pageOf(props.tab);
-  const due = useTabIntroDue(page ?? Intro.Learn);
-  if (!page || !due) return null;
+  const done = useIntroSeen(page ?? Intro.Learn);
+  if (!page || done) return null;
   const intro = INTROS[page];
   return (
     <Animated.View key={page} entering={FadeInDown.delay(300)} style={[styles.card, FROSTED]} accessibilityRole="summary">

@@ -37,22 +37,13 @@ const save = (next: ReadonlySet<string>) => {
   listeners.forEach((notify) => notify());
 };
 
-/** TAB_INTROS are the main tabs' intro cards, which share one slot per visit (docs/design-system.md, G10). */
-const TAB_INTROS: readonly Intro[] = [Intro.Learn, Intro.Review, Intro.Exams, Intro.Explore];
-
-/** tabIntroClosed is the tab intro the learner closed since the app was opened; the other tabs' cards wait for the next visit. */
-let tabIntroClosed: Intro | null = null;
-
 /** markIntroSeen closes an intro for good on this device. */
 export function markIntroSeen(intro: Intro): void {
-  if (seen.has(intro)) return;
-  if (TAB_INTROS.includes(intro)) tabIntroClosed = intro;
-  save(new Set([...seen, intro]));
+  if (!seen.has(intro)) save(new Set([...seen, intro]));
 }
 
 /** showIntrosAgain forgets which intros were closed, so each shows once more (a testing tool on Me). */
 export function showIntrosAgain(): void {
-  tabIntroClosed = null;
   save(new Set());
 }
 
@@ -66,15 +57,6 @@ export function useIntroSeen(intro: Intro): boolean {
     () => seen,
   );
   return all.has(intro);
-}
-
-/**
- * useTabIntroDue tells whether a main tab's intro card should show now: it was never closed, and no other
- * tab's card was closed since the app was opened, so a new learner meets one card per visit instead of four.
- */
-export function useTabIntroDue(intro: Intro): boolean {
-  const closed = useIntroSeen(intro);
-  return !closed && tabIntroClosed === null;
 }
 
 /** owners holds, per intro, the one place on screen that shows it, so a screen never shows the same tip twice. */
