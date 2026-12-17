@@ -207,9 +207,9 @@ export const HSK4_UNIT32: Unit = {
           kind: K.NewWord,
           word: '性',
           example: say(
-            ['这', '种', '工作', '男', '女', '都', '可以', '做', '，', '不', '分', '性', '。'],
-            "Both men and women can do this kind of work; sex doesn't matter.",
-            'Pekerjaan ini bisa dilakukan pria maupun wanita, tidak dibedakan jenis kelaminnya.',
+            ['大家', '都', '知道', '学习', '中文', '的', '重要', '性', '。'],
+            'Everyone knows the importance of learning Chinese.',
+            'Semua orang tahu pentingnya belajar bahasa Mandarin.',
           ),
         },
         { kind: K.ChooseHanzi, word: '性别', options: ['性别', '特别', '性格'] },
