@@ -15,7 +15,7 @@ const HSK4_U14_TEXT: Passage = {
     { sentence: say(['晚上', '，', '我们', '躺', '在', '草地', '上', '看', '星星', '。'], 'In the evening we lay on the grass looking at the stars.', 'Malam harinya kami berbaring di rumput melihat bintang.') },
     { sentence: say(['在', '城市', '里', '很', '难看', '到', '这么', '多', '星星', '，', '大自然', '是', '多么', '美丽', '啊', '！'], 'It\'s hard to see so many stars in the city. How beautiful nature is!', 'Di kota sulit melihat bintang sebanyak ini. Betapa indahnya alam!') },
     { sentence: say(['这', '一', '个', '星期', '，', '我', '拍', '了', '三', '百', '多', '张', '照片', '。'], 'This week I took over three hundred photos.', 'Minggu ini aku mengambil lebih dari tiga ratus foto.') },
-    { sentence: say(['看', '着', '这些', '照片', '，', '我', '觉得', '云南', '的', '美景', '使', '我', '一定', '忘', '不', '了_liao', '。'], 'Looking at these photos, I feel Yunnan\'s beauty is something I\'ll never forget.', 'Melihat foto-foto ini, aku merasa keindahan Yunnan tidak akan pernah kulupakan.') },
+    { sentence: say(['看', '着', '这些', '照片', '，', '我', '知道', '云南', '的', '美景', '我', '一定', '忘', '不', '了_liao', '。'], 'Looking at these photos, I know I\'ll never forget Yunnan\'s beauty.', 'Melihat foto-foto ini, aku tahu keindahan Yunnan tidak akan pernah kulupakan.') },
   ],
 };
 
@@ -246,8 +246,8 @@ export const HSK4_UNIT14: Unit = {
           word: '老虎',
           example: say(
             ['动物园', '里', '有', '老虎', '。'],
-            'There are two tigers at the zoo.',
-            'Di kebun binatang ada dua ekor harimau.',
+            'There are tigers at the zoo.',
+            'Di kebun binatang ada harimau.',
           ),
         },
         {
