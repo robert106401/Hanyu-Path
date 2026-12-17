@@ -22,16 +22,16 @@ import { EventName, Outbound } from '../analytics/events';
  * foundation years and study-in-China pathways, usually 3–6 months in China).
  */
 export const ExploreSection = {
-  Study: 'study',
   Courses: 'courses',
   Express: 'express',
+  Study: 'study',
 } as const;
 export type ExploreSection = (typeof ExploreSection)[keyof typeof ExploreSection];
 
 const COPY = {
   subtitle: {
-    en: 'Plan your studies in China, with classes and programmes from our partners.',
-    id: 'Rencanakan kuliah di Tiongkok, dengan kelas dan program dari mitra kami.',
+    en: 'Online classes, study-in-China programmes and advice from our partners.',
+    id: 'Kelas online, program dan konsultasi kuliah di Tiongkok dari mitra kami.',
   },
   courses: { en: 'Courses', id: 'Kursus' },
   express: { en: 'Express Line', id: 'Jalur Ekspres' },
