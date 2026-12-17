@@ -47,6 +47,6 @@ const styles = StyleSheet.create({
   labelCompact: { fontSize: 11 },
   pillLarge: { paddingHorizontal: 14, paddingVertical: 5 },
   labelLarge: { fontSize: 14 },
-  label: { color: SCENE_INK.ink, fontSize: 12, fontWeight: '900', letterSpacing: 0.3 },
+  label: { color: SCENE_INK.ink, fontSize: 13, fontWeight: '900', letterSpacing: 0.3 },
   explain: { color: SCENE_INK.ink, fontSize: 13, lineHeight: 18, textAlign: 'center', maxWidth: 300 },
 });

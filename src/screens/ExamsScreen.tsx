@@ -335,7 +335,7 @@ const styles = StyleSheet.create({
   },
   paper: {
     backgroundColor: UI.surface,
-    borderRadius: 14,
+    borderRadius: RADIUS.lg,
     borderWidth: 1,
     borderColor: UI.line,
     paddingHorizontal: SPACE.lg,
@@ -376,7 +376,7 @@ const styles = StyleSheet.create({
   grab: { width: 40, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, alignSelf: 'center' },
   sheetTitle: { fontSize: 17, fontWeight: '700', color: UI.ink },
   sheetList: { gap: SPACE.md },
-  attempt: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, paddingHorizontal: SPACE.lg, paddingVertical: 14, gap: 10 },
+  attempt: { backgroundColor: UI.surface, borderRadius: RADIUS.lg, borderWidth: 1, borderColor: UI.line, paddingHorizontal: SPACE.lg, paddingVertical: 14, gap: 10 },
   attemptHead: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   dateRight: { textAlign: 'right' },
   attemptTotal: { fontSize: 17, fontWeight: '700', color: UI.ink },

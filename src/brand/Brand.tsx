@@ -102,7 +102,7 @@ export function BrandLockup() {
 
 const styles = StyleSheet.create({
   signature: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, paddingVertical: 10 },
-  signatureText: { fontSize: 12, color: UI.muted },
+  signatureText: { fontSize: 13, color: UI.muted },
   lockup: { flexDirection: 'row', alignItems: 'center', gap: SPACE.sm },
   lockupText: { fontSize: 16, fontWeight: '700', color: UI.ink, letterSpacing: -0.2 },
 });

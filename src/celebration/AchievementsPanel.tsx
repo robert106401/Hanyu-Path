@@ -13,7 +13,7 @@ import {
   unitComplete,
 } from '../state/achievements';
 import type { Progress } from '../state/progress';
-import { COLORS, UI, SPACE } from '../theme';
+import { COLORS, UI, SPACE, RADIUS } from '../theme';
 import { BadgeSeal, BADGE_TONES, levelTone, Medal, Trophy } from './art';
 import { ct } from './strings';
 
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderBottomWidth: 4,
     borderColor: UI.line,
-    borderRadius: 18,
+    borderRadius: RADIUS.xl,
     backgroundColor: UI.surface,
   },
   statIcon: { height: 30, alignItems: 'center', justifyContent: 'center' },
@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
   medals: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.sm },
   statNote: { fontSize: 11, color: UI.muted, textAlign: 'center', marginTop: SPACE.xxs },
   pressed: { opacity: 0.85 },
-  summary: { gap: SPACE.md, padding: SPACE.lg, borderRadius: 22, borderWidth: 2, borderBottomWidth: 4, borderColor: UI.line, backgroundColor: UI.surface },
+  summary: { gap: SPACE.md, padding: SPACE.lg, borderRadius: RADIUS.xxl, borderWidth: 2, borderBottomWidth: 4, borderColor: UI.line, backgroundColor: UI.surface },
   summaryHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   summaryTitle: { fontSize: 17, fontWeight: '900' },
   seeAll: { fontSize: 14, fontWeight: '700', color: UI.primaryInk },
@@ -225,5 +225,5 @@ const styles = StyleSheet.create({
   counts: { flexDirection: 'row', borderTopWidth: 1, borderTopColor: UI.line, paddingTop: 10 },
   count: { flex: 1, alignItems: 'center', gap: 1 },
   countValue: { fontSize: 15, fontWeight: '800', color: UI.ink },
-  countLabel: { fontSize: 12, color: UI.muted },
+  countLabel: { fontSize: 13, color: UI.muted },
 });

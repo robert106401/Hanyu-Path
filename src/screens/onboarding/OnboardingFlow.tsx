@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACE.lg,
     paddingVertical: SPACE.md,
     minHeight: 84,
-    borderRadius: 14,
+    borderRadius: RADIUS.lg,
     borderWidth: 1,
     borderColor: UI.line,
     backgroundColor: UI.surface,

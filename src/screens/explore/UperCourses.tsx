@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
   badgeText: { fontSize: 11, fontWeight: '700', color: UI.primaryInk },
   body: { fontSize: 14, lineHeight: 20, color: UI.muted },
   card: {
-    borderRadius: 14,
+    borderRadius: RADIUS.lg,
     borderWidth: 1,
     borderColor: UI.line,
     backgroundColor: UI.surface,
@@ -230,7 +230,7 @@ const styles = StyleSheet.create({
   size: { fontSize: 13, fontWeight: '700', color: UI.muted },
   // Teachers from China are what sets these classes apart (Hui 12-17), so it is a tag, not a line of small print.
   teacher: { alignSelf: 'flex-start', marginTop: 3, borderRadius: RADIUS.pill, borderWidth: 1, borderColor: UI.primary, paddingHorizontal: SPACE.sm, paddingVertical: 1, backgroundColor: UI.primarySoft },
-  teacherText: { fontSize: 12, fontWeight: '800', color: UI.ink },
+  teacherText: { fontSize: 13, fontWeight: '800', color: UI.ink },
   when: { fontSize: 14, fontWeight: '700', color: UI.ink, marginTop: SPACE.xxs },
   meta: { fontSize: 13, color: UI.muted },
   cardFoot: {
@@ -241,8 +241,8 @@ const styles = StyleSheet.create({
   },
   price: { fontSize: 15, fontWeight: '800', color: UI.ink },
   saving: { flexDirection: 'row', alignItems: 'baseline', gap: 6, flexWrap: 'wrap', marginTop: 1 },
-  standardPrice: { fontSize: 12, color: UI.muted, textDecorationLine: 'line-through' },
-  save: { fontSize: 12, fontWeight: '800', color: UI.goldInk },
+  standardPrice: { fontSize: 13, color: UI.muted, textDecorationLine: 'line-through' },
+  save: { fontSize: 13, fontWeight: '800', color: UI.goldInk },
   view: { fontSize: 14, fontWeight: '800', color: UI.primaryInk },
   linkRow: { paddingVertical: SPACE.xs },
   link: { fontSize: 14, fontWeight: '700', color: UI.primaryInk },
@@ -253,5 +253,5 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     paddingVertical: SPACE.lg,
   },
-  note: { fontSize: 12, lineHeight: 17, color: UI.muted },
+  note: { fontSize: 13, lineHeight: 17, color: UI.muted },
 });

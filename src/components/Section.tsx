@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { UI, SPACE } from '../theme';
+import { UI, SPACE, RADIUS } from '../theme';
 import { Text } from './Text';
 import { useCardShape } from './ui';
 
@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
   section: {
     gap: SPACE.md,
     padding: SPACE.lg,
-    borderRadius: 22,
+    borderRadius: RADIUS.xxl,
     borderWidth: 2,
     borderBottomWidth: 4,
     borderColor: UI.line,

@@ -20,7 +20,7 @@ import {
   type CheckResult,
   type StudyLibrary,
 } from '../../partners/studyAdvice';
-import { UI, SPACE } from '../../theme';
+import { UI, SPACE, RADIUS } from '../../theme';
 import { AuthSheet } from '../account/AuthPanel';
 import { StepFrame } from '../onboarding/parts';
 
@@ -305,7 +305,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACE.md,
-    borderRadius: 14,
+    borderRadius: RADIUS.lg,
     borderWidth: 1.5,
     borderColor: UI.line,
     backgroundColor: UI.surface,
@@ -316,7 +316,7 @@ const styles = StyleSheet.create({
   optionText: { flex: 1, fontSize: 15, fontWeight: '600', color: UI.ink },
   tick: { width: 22, height: 22, borderRadius: 11, borderWidth: 1.5, borderColor: UI.muted, alignItems: 'center', justifyContent: 'center' },
   tickOn: { backgroundColor: UI.primary, borderColor: UI.primary },
-  draft: { marginTop: SPACE.lg, fontSize: 12, color: UI.muted, textAlign: 'center' },
+  draft: { marginTop: SPACE.lg, fontSize: 13, color: UI.muted, textAlign: 'center' },
   page: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
   top: { paddingHorizontal: SPACE.sm, paddingTop: 6 },
   body: { paddingHorizontal: SPACE.xl, paddingBottom: 40 },
@@ -324,10 +324,10 @@ const styles = StyleSheet.create({
   meta: { marginTop: SPACE.xxs, fontSize: 13, color: UI.muted },
   draftNote: {
     marginTop: SPACE.md,
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 17,
     color: UI.muted,
-    borderRadius: 10,
+    borderRadius: RADIUS.md,
     borderWidth: 1,
     borderStyle: 'dashed',
     borderColor: UI.lineEdge,

@@ -533,7 +533,7 @@ const styles = StyleSheet.create({
     backgroundColor: UI.surface,
     borderWidth: 2,
     borderColor: UI.line,
-    borderRadius: 18,
+    borderRadius: RADIUS.xl,
     paddingHorizontal: SPACE.lg,
     paddingVertical: SPACE.md,
   },
@@ -543,7 +543,7 @@ const styles = StyleSheet.create({
   screenSubtitle: { fontSize: 14, lineHeight: 20, color: UI.muted, fontWeight: '600' },
   title: { fontSize: 22, lineHeight: 30, fontWeight: '900', marginBottom: SPACE.lg },
   chip: { borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: SPACE.xs, alignSelf: 'flex-start' },
-  chipText: { fontSize: 12, fontWeight: '900', letterSpacing: 0.5, textTransform: 'uppercase' },
+  chipText: { fontSize: 13, fontWeight: '900', letterSpacing: 0.5, textTransform: 'uppercase' },
   chipLarge: { paddingHorizontal: 14, paddingVertical: 6 },
   chipTextLarge: { fontSize: 15 },
   coin: {

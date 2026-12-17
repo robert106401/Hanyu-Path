@@ -4,7 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { speakChinese } from '../audio';
 import { AudioHelp, dismissAudioHelp, hideVolumeHint, openAudioHelp, useAudioHelp, useVolumeHint } from '../audioHelp';
 import type { Gloss, Locale } from '../content/types';
-import { COLORS, UI, SPACE } from '../theme';
+import { COLORS, UI, SPACE, RADIUS } from '../theme';
 import { Text } from './Text';
 import { Button, ButtonTone } from './ui';
 import { EASE_OUT } from './motion';
@@ -139,13 +139,13 @@ const styles = StyleSheet.create({
   hintText: { flex: 1 },
   hintTitle: { fontSize: 14, fontWeight: '800', color: UI.ink },
   hintBody: { fontSize: 13, lineHeight: 19, color: UI.muted },
-  hintMore: { paddingHorizontal: SPACE.md, paddingVertical: SPACE.sm, borderRadius: 10, backgroundColor: UI.bg },
+  hintMore: { paddingHorizontal: SPACE.md, paddingVertical: SPACE.sm, borderRadius: RADIUS.md, backgroundColor: UI.bg },
   hintMoreText: { fontSize: 14, fontWeight: '800', color: COLORS.sky },
   body: { gap: 10 },
   intro: { fontSize: 14, lineHeight: 20, color: UI.muted },
   step: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   badge: { width: 22, height: 22, borderRadius: 11, backgroundColor: UI.surface, borderWidth: 1, borderColor: UI.line, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
-  badgeText: { fontSize: 12, fontWeight: '800', color: UI.ink },
+  badgeText: { fontSize: 13, fontWeight: '800', color: UI.ink },
   stepText: { flex: 1, fontSize: 14, lineHeight: 21, color: UI.ink },
   actions: { gap: SPACE.sm, marginTop: SPACE.xs },
 });

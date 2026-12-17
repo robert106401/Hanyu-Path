@@ -7,7 +7,7 @@ import { SentenceView, SpeakButton } from '../../components/ui';
 import { unitNumber } from '../../content/course';
 import type { Locale, Unit } from '../../content/types';
 import { getWord, type WordId } from '../../content/words';
-import { UI, SPACE } from '../../theme';
+import { UI, SPACE, RADIUS } from '../../theme';
 import { pt } from '../placement/copy';
 import { exampleOf, wordHome } from './wordShelves';
 
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
   pinyin: { fontSize: 15, color: UI.muted },
   hanzi: { fontSize: 34, fontWeight: '800', color: UI.ink },
   meaning: { fontSize: 15, color: UI.ink },
-  level: { fontSize: 12, fontWeight: '700', color: UI.muted },
-  example: { borderRadius: 14, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, padding: SPACE.md },
+  level: { fontSize: 13, fontWeight: '700', color: UI.muted },
+  example: { borderRadius: RADIUS.lg, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, padding: SPACE.md },
   where: { fontSize: 14, lineHeight: 20, color: UI.muted },
 });

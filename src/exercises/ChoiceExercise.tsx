@@ -8,7 +8,7 @@ import { Text } from '../components/Text';
 import { Button, Press3D, RubyLine } from '../components/ui';
 import { shuffled } from '../content/sentence';
 import type { Sentence } from '../content/types';
-import { COLORS, UI, FONT, SPACE } from '../theme';
+import { COLORS, UI, FONT, SPACE, RADIUS } from '../theme';
 
 /** Choice is one tappable answer: a main line plus an optional small line (pinyin or translation). */
 /**
@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
   gridCell: { flexGrow: 1, flexBasis: 100, maxWidth: 190 },
   listCard: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: SPACE.md, paddingHorizontal: 14 },
   hanziCard: { alignItems: 'center', justifyContent: 'center', paddingVertical: SPACE.md, minHeight: 96 },
-  index: { width: 30, height: 30, borderRadius: 9, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  index: { width: 30, height: 30, borderRadius: RADIUS.sm, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   indexText: { fontSize: 14, fontWeight: '900' },
   flexShrink: { flexShrink: 1 },
   main: { fontSize: 17, fontWeight: '700' },

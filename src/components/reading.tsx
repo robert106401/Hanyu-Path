@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: UI.line,
     borderBottomWidth: 4,
-    borderRadius: 18,
+    borderRadius: RADIUS.xl,
     paddingHorizontal: SPACE.lg,
     paddingTop: 14,
     paddingBottom: 10,
@@ -291,7 +291,7 @@ const styles = StyleSheet.create({
   rubyPinyin: { fontSize: 11, color: UI.muted, fontWeight: '700', minHeight: 14 },
   rubyHanzi: { fontFamily: FONT.hanzi, color: UI.ink, lineHeight: 28 },
   translation: { fontSize: 13, color: UI.muted, fontWeight: '600', marginTop: SPACE.xxs, lineHeight: 19 },
-  hint: { fontSize: 12, color: UI.muted, fontWeight: '700', textAlign: 'center', paddingTop: SPACE.xxs },
+  hint: { fontSize: 13, color: UI.muted, fontWeight: '700', textAlign: 'center', paddingTop: SPACE.xxs },
   wordCard: {
     flexDirection: 'row',
     alignItems: 'center',

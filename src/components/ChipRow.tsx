@@ -25,6 +25,6 @@ export function ChipRow<T extends string | number>(props: {
 
 const styles = StyleSheet.create({
   filter: { gap: 6, marginTop: SPACE.xs },
-  filterLabel: { fontSize: 12, fontWeight: '700', color: UI.muted },
+  filterLabel: { fontSize: 13, fontWeight: '700', color: UI.muted },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.sm },
 });

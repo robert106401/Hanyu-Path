@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { exploreImages } from '../../art/exploreImages';
+import { RADIUS } from '../../theme';
 
 export function Cover({ kind }: { kind: keyof typeof exploreImages }) {
   const [failed, setFailed] = useState(false);
@@ -14,7 +15,7 @@ export function Cover({ kind }: { kind: keyof typeof exploreImages }) {
 }
 
 const styles = StyleSheet.create({
-  image: { width: '100%', height: '100%', borderRadius: 14 },
-  thumb: { width: 72, height: 72, borderRadius: 14 },
-  small: { width: 96, height: 96, borderRadius: 14 },
+  image: { width: '100%', height: '100%', borderRadius: RADIUS.lg },
+  thumb: { width: 72, height: 72, borderRadius: RADIUS.lg },
+  small: { width: 96, height: 96, borderRadius: RADIUS.lg },
 });

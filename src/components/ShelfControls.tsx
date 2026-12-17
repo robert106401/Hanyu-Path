@@ -119,6 +119,6 @@ const styles = StyleSheet.create({
   filter: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: RADIUS.pill, paddingHorizontal: SPACE.md, minHeight: 36, backgroundColor: UI.locked },
   filterOn: { backgroundColor: UI.primarySoft },
   filterText: { fontSize: 13, fontWeight: '800', color: UI.muted },
-  filterCount: { fontSize: 12, fontWeight: '700', color: UI.muted, opacity: 0.8 },
+  filterCount: { fontSize: 13, fontWeight: '700', color: UI.muted, opacity: 0.8 },
   filterTextOn: { color: UI.primaryInk, opacity: 1 },
 });

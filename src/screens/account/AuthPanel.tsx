@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   hint: { fontSize: 14, lineHeight: 20, color: UI.muted },
   orRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   rule: { flex: 1, height: 1, backgroundColor: UI.line },
-  or: { fontSize: 12, fontWeight: '700', color: UI.muted, textTransform: 'uppercase' },
+  or: { fontSize: 13, fontWeight: '700', color: UI.muted, textTransform: 'uppercase' },
   input: {
     height: 50,
     borderWidth: 1.5,
@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: UI.ink,
   },
-  notice: { fontSize: 14, fontWeight: '600', paddingHorizontal: SPACE.md, paddingVertical: SPACE.sm, borderRadius: 10 },
+  notice: { fontSize: 14, fontWeight: '600', paddingHorizontal: SPACE.md, paddingVertical: SPACE.sm, borderRadius: RADIUS.md },
   noticeOk: { color: UI.goodInk, backgroundColor: UI.goodSoft },
   noticeBad: { color: UI.badInk, backgroundColor: UI.badSoft },
   links: { alignItems: 'center', gap: SPACE.md, paddingTop: SPACE.xxs },

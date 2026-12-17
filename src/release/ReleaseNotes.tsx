@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   card: { borderWidth: 1.5, borderColor: UI.line, borderRadius: RADIUS.lg, backgroundColor: UI.surface, padding: SPACE.lg, gap: SPACE.xxs, alignItems: 'center' },
   brand: { fontSize: 13, fontWeight: '700', color: UI.muted },
   version: { fontSize: 32, fontWeight: '800', color: UI.ink },
-  build: { fontSize: 12, color: UI.muted },
+  build: { fontSize: 13, color: UI.muted },
   muted: { fontSize: 13, color: UI.muted },
   section: { fontSize: 17, fontWeight: '800', color: UI.ink, marginTop: 6 },
   release: { gap: 10 },
