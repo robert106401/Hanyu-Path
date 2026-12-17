@@ -10,7 +10,7 @@ const units = skipping ? COURSE.filter((u) => u.level === 2).slice(0, 2) : [...T
 const lessons = units.flatMap((u) => u.lessons);
 const now = Date.now();
 const deck: Record<string, unknown> = {};
-const known = skipped.flatMap((u) => u.lessons.flatMap((l) => l.teaches)).filter((_, i) => i % 2 === 0);
+const known = skipped.flatMap((u) => u.lessons.flatMap((l) => l.teaches)).filter((_, i) => process.env.NONE_KNOWN !== '1' && i % 2 === 0);
 [...known, ...lessons.flatMap((l) => l.teaches)].forEach((w, i) => {
   const c = createEmptyCard(new Date(now));
   deck[w] = { ...c, due: new Date(now + ((i % 7) - 1) * 86400000).toISOString(), last_review: new Date(now - 86400000).toISOString() };

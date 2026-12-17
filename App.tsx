@@ -53,7 +53,8 @@ import {
 } from './src/state/progress';
 import { momentsBetween, type Moment } from './src/state/achievements';
 import { changesBetween, type Changes } from './src/state/changes';
-import { buildConfirm, buildReview, dueWords, wordOfSrsKey } from './src/state/srs';
+import { buildConfirm, buildReview, CHECK_UNIT_MAX, CONFIRM_PER_REVIEW, dueWords, wordOfSrsKey } from './src/state/srs';
+import { skippedChecks, type SkippedCheck } from './src/screens/words/wordShelves';
 import { startWeakRound, weakRound, weakSpots, type WeakRoundStart } from './src/state/weakSpots';
 import { grammarTag, typeTag, type Tag } from './src/content/grammarTags';
 import { COLORS, UI } from './src/theme';
@@ -78,7 +79,8 @@ type Route =
   | { screen: 'review'; items: readonly SessionItem[]; attempt: number }
   /** grammarPractice drills one grammar book point and comes back to its page. */
   | { screen: 'grammarPractice'; point: number; items: readonly SessionItem[]; attempt: number }
-  | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
+  /** checking groups the skipped words this review checks by unit, for the results' report. */
+  | { screen: 'srs'; items: readonly SessionItem[]; checking: readonly SkippedCheck[]; attempt: number }
   | { screen: 'weak'; round: WeakRoundStart; attempt: number }
   /** celebrate plays what a session earned, then goes on to the next lesson when the learner chose it, or home. */
   | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab; next?: Lesson; changes?: Changes }
@@ -470,6 +472,7 @@ function Main() {
           key={`srs-${route.attempt}`}
           items={route.items}
           mode={SessionMode.Srs}
+          checking={route.checking}
           locale={progress.locale}
           totalXp={progress.xp}
           onExit={() => go({ screen: 'home', tab: Tab.Words })}
@@ -529,8 +532,15 @@ function Main() {
               deck={progress.deck}
               toConfirm={wordsToConfirm(progress)}
               locale={progress.locale}
-              onReview={() => go({ screen: 'srs', items: buildReview(progress.deck, new Date(), wordsToConfirm(progress)), attempt: Date.now() })}
-              onConfirm={(words) => go({ screen: 'srs', items: buildConfirm(progress.deck, words), attempt: Date.now() })}
+              onReview={() => {
+                const skipped = wordsToConfirm(progress);
+                const checking = skippedChecks(skipped.slice(0, CONFIRM_PER_REVIEW), skipped);
+                go({ screen: 'srs', items: buildReview(progress.deck, new Date(), skipped), checking, attempt: Date.now() });
+              }}
+              onConfirm={(words) => {
+                const checking = skippedChecks(words.slice(0, CHECK_UNIT_MAX), wordsToConfirm(progress));
+                go({ screen: 'srs', items: buildConfirm(progress.deck, words), checking, attempt: Date.now() });
+              }}
             />
           )}
           {tab === Tab.Grammar && (

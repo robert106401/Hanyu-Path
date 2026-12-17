@@ -94,7 +94,7 @@ export function learnedWords(completed: readonly string[], deck: Deck = {}): Rea
   return new Set([...taught, ...Object.keys(deck).filter((w): w is WordId => w in WORDS)]);
 }
 
-/** WordStatus is where a word stands for the learner: learned, waiting to be confirmed after a test, or not reached yet. */
+/** WordStatus is where a word stands for the learner: learned, skipped at the start and not checked yet, or not reached yet. */
 export const WordStatus = { Learned: 'learned', ToConfirm: 'confirm', NotYet: 'notYet' } as const;
 export type WordStatus = (typeof WordStatus)[keyof typeof WordStatus];
 
@@ -103,6 +103,37 @@ export const wordStatus = (word: WordId, known: ReadonlySet<WordId>, toConfirm: 
   if (known.has(word)) return WordStatus.Learned;
   return toConfirm.has(word) ? WordStatus.ToConfirm : WordStatus.NotYet;
 };
+
+/** SkippedCheck is one skipped unit's part in a quick check: the words checked now and how many stay unchecked after it. */
+export type SkippedCheck = { level: number; number: number; title: Gloss; checking: readonly WordId[]; left: number };
+
+/**
+ * skippedChecks groups the words a session checks by the skipped unit that teaches them, so the review bar can say where
+ * they come from and the results can say what is left in each unit. unchecked is every skipped word not checked yet.
+ */
+export function skippedChecks(checking: readonly WordId[], unchecked: readonly WordId[]): SkippedCheck[] {
+  const now = new Set(checking);
+  const open = new Set(unchecked);
+  return COURSE.flatMap((unit) => {
+    // A word taught in two units belongs to the first, where it was skipped first.
+    const words = taught(unit).filter((w) => open.delete(w));
+    const mine = words.filter((w) => now.has(w));
+    if (mine.length === 0) return [];
+    return [{ level: unit.level, number: unitNumber(unit) ?? 0, title: unit.title, checking: mine, left: words.length - mine.length }];
+  });
+}
+
+/** unitTag names a skipped unit the way the Words page does: "HSK 1 · U12". */
+export const unitTag = (c: Pick<SkippedCheck, 'level' | 'number'>): string => `HSK ${c.level} · U${c.number}`;
+
+/** unitSpan names the units a check covers in a few characters: "HSK 1 · U1–U2", or "HSK 1 · U15 – HSK 2 · U1" across levels. */
+export function unitSpan(checks: readonly SkippedCheck[]): string {
+  const first = checks[0];
+  const last = checks[checks.length - 1];
+  if (!first || !last || first === last) return first ? unitTag(first) : '';
+  if (first.level === last.level) return `HSK ${first.level} · U${first.number}–U${last.number}`;
+  return `${unitTag(first)} – ${unitTag(last)}`;
+}
 
 /** WordHome is where a word is first taught: its unit, the lesson and the lesson's number in the unit. */
 export type WordHome = { unit: Unit; lesson: Lesson; number: number };
