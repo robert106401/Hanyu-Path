@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Svg, { Circle, G, Line as SvgLine, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { BrandGlyph } from '../../brand/Brand';
 import { Text } from '../../components/Text';
+import { StationStrip, type Station } from '../../components/StationStrip';
 import { SegmentedTabs } from '../../components/SegmentedTabs';
 import { useCardShape } from '../../components/ui';
 import { EXPLORE_LABEL } from '../../components/TabBar';
@@ -572,7 +573,8 @@ export function WorkTower(props: LineHomeProps) {
     <ScrollView contentContainerStyle={styles.scroll}>
       <Text style={[styles.company, { color: lineInk(line.id, line.edge) }]}>{LINE_COPY.company[locale]}</Text>
       <StationStrip
-        line={line}
+        color={line.color}
+        ink={lineInk(line.id, line.edge)}
         stations={stations}
         selected={section.pack ? floors.length : floors.indexOf(section)}
         onSelect={(i) => (i < floors.length ? setFloor(line.sections.indexOf(floors[i])) : openPacks())}
@@ -628,7 +630,8 @@ export function CampusMap(props: LineHomeProps & { onExplore: () => void; onCsca
     <ScrollView contentContainerStyle={styles.scroll}>
       <Text style={[styles.company, { color: lineInk(line.id, line.edge) }]}>{LINE_COPY.campus[locale]}</Text>
       <StationStrip
-        line={line}
+        color={line.color}
+        ink={lineInk(line.id, line.edge)}
         stations={line.sections.map((sec) => stationOf(sec.id, sec.icon, sec.name[locale], [sec], completed))}
         selected={place}
         onSelect={setPlace}
@@ -644,58 +647,11 @@ export function CampusMap(props: LineHomeProps & { onExplore: () => void; onCsca
   );
 }
 
-/** Station is one stop on a line's home strip: its mark in the dot, its name, and its progress. */
-type Station = { key: string; mark: string; name: string; done: number; total: number };
-
 /** stationOf sums a group of sections into one station, so a floor of role packs shows as a single stop. */
 const stationOf = (key: string, mark: string, name: string, sections: readonly LineSection[], completed: readonly string[]): Station => {
   const built = sections.flatMap((s) => s.stops).filter((st) => st.unit);
   return { key, mark, name, done: built.filter((st) => st.unit && unitDone(st.unit, completed)).length, total: built.length };
 };
-
-/**
- * StationStrip is a line's home navigator: the line's stations on one track, each with its progress.
- * Tapping a station shows its units below, so one control does what a picture and tabs did. The
- * study, work and daily-life lines all use it, so every line's home reads the same way.
- */
-function StationStrip(props: { line: Line; stations: readonly Station[]; selected: number; onSelect: (i: number) => void }) {
-  const { line, stations } = props;
-  const inset = `${50 / stations.length}%` as const;
-  return (
-    <View style={styles.strip} accessibilityRole="tablist">
-      <View style={[styles.stripTrack, { backgroundColor: line.color, left: inset, right: inset }]} />
-      {stations.map((st, i) => {
-        const on = i === props.selected;
-        const finished = st.total > 0 && st.done === st.total;
-        return (
-          <Pressable
-            key={st.key}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: on }}
-            accessibilityLabel={st.name}
-            onPress={() => props.onSelect(i)}
-            style={({ pressed }) => [styles.station, pressed && styles.pressed]}
-          >
-            <View
-              style={[
-                styles.stationDot,
-                { borderColor: line.color },
-                (on || finished) && { backgroundColor: line.color },
-                on && styles.stationDotOn,
-              ]}
-            >
-              <Text style={[styles.stationNo, { color: on || finished ? '#fff' : lineInk(line.id, line.edge) }]}>{finished && !on ? '✓' : st.mark}</Text>
-            </View>
-            <Text numberOfLines={2} style={[styles.stationName, on && { color: lineInk(line.id, line.edge) }]}>
-              {st.name}
-            </Text>
-            <Text style={styles.stationCount}>{st.total > 0 ? `${st.done}/${st.total}` : '…'}</Text>
-          </Pressable>
-        );
-      })}
-    </View>
-  );
-}
 
 /** CscaLink points the campus home to the CSCA line, where the entrance test is prepared. */
 function CscaLink(props: { locale: Locale; onPress: () => void }) {
@@ -884,14 +840,6 @@ const styles = StyleSheet.create({
   lessonTitle: { flex: 1, fontSize: 15, fontWeight: '700' },
   again: { fontSize: 13, fontWeight: '700', color: UI.muted },
   company: { textAlign: 'center', fontSize: 13, fontWeight: '900', letterSpacing: 0.5 },
-  strip: { flexDirection: 'row', paddingTop: 6 },
-  stripTrack: { position: 'absolute', top: 24, height: 6, borderRadius: 3 },
-  station: { flex: 1, alignItems: 'center', gap: 4 },
-  stationDot: { width: 34, height: 34, borderRadius: 17, borderWidth: 4, backgroundColor: UI.surface, alignItems: 'center', justifyContent: 'center' },
-  stationDotOn: { width: 40, height: 40, borderRadius: 20, marginVertical: -3, borderColor: '#fff', shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
-  stationNo: { fontSize: 14, fontWeight: '900' },
-  stationName: { fontSize: 13, fontWeight: '800', color: UI.muted, textAlign: 'center' },
-  stationCount: { fontSize: 11, fontWeight: '700', color: UI.muted },
   subjects: { flexDirection: 'row', gap: 8 },
   subject: { flex: 1, alignItems: 'center', gap: 2, borderWidth: 1.5, borderRadius: 14, paddingVertical: 10, backgroundColor: UI.surface },
   subjectGlyph: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },

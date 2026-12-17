@@ -15,7 +15,7 @@ import { Locale, type Gloss, type HskLevel, type Lesson, type Unit } from '../co
 import { themeOf } from '../components/levelTheme';
 import { LOCALE_LABELS, t } from '../i18n';
 import type { Progress } from '../state/progress';
-import { COLORS, UI, FONT, ThemeStyle } from '../theme';
+import { COLORS, lineInk, UI, FONT, ThemeStyle } from '../theme';
 import { useHomeLayout, useThemeStyle, useUiPalette } from '../appearance/store';
 import { HomeLayout } from '../appearance/themes';
 import { getWord } from '../content/words';
@@ -26,7 +26,8 @@ import { JumpSheet } from './placement/JumpSheet';
 import { pt } from './placement/copy';
 import { at } from '../account/strings';
 import { AccountAvatar } from './account/AccountAvatar';
-import { CampusMap, ExamHall, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
+import { CampusMap, colorOf, ExamHall, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
+import { StationStrip } from '../components/StationStrip';
 import { EASE_OUT, fadeIn, popIn } from '../components/motion';
 
 /** NodeState is a lesson stop's look; it is the lesson's place in the course (done, tested out, next, locked). */
@@ -244,7 +245,7 @@ export function PathScreen(props: Props) {
       {line === LineId.Csca && <ExamHall line={CSCA} completed={passed} locale={locale} onStart={props.onStart} />}
       {line === LineId.Hsk && (
       <>
-      <LevelTabs
+      <LevelNav
         selected={level}
         reached={reached}
         unitsDone={(lv) => COURSE.filter((u) => u.level === lv && unitFinished(props.progress, u)).length}
@@ -519,11 +520,46 @@ const LevelPath = memo(function LevelPath(props: {
 });
 
 /**
- * LevelTabs switches the home path between HSK levels. Each tab carries the level's unit
- * progress as a thin bar and count; levels not reached yet carry a lock badge on the corner,
- * finished or skipped ones a tick badge, so the label itself stays centred.
+ * LevelStations switches the home path between HSK levels in the Standard and Night looks: the six
+ * levels are stations on the HSK line, drawn with the same strip as every other line's stages, in
+ * the line's one colour. A level not reached yet is grey; one tested out of says so under its name.
  */
-function LevelTabs(props: {
+function LevelStations(props: LevelNavProps) {
+  const stations = LEVELS.map((lv) => {
+    const total = COURSE.filter((u) => u.level === lv).length;
+    const done = props.unitsDone(lv) + props.unitsSkipped(lv);
+    const skipped = done < total && props.testedOut(lv);
+    return {
+      key: `hsk-${lv}`,
+      mark: String(lv),
+      name: `HSK ${lv}`,
+      done: skipped ? total : done,
+      total,
+      locked: lv > props.reached,
+      note: skipped ? pt(props.locale, 'skippedTag') : undefined,
+    };
+  });
+  return (
+    <View style={styles.levelStations}>
+      <StationStrip
+        color={colorOf(LineId.Hsk)}
+        ink={lineInk(LineId.Hsk, COLORS.redEdge)}
+        stations={stations}
+        selected={LEVELS.indexOf(props.selected)}
+        onSelect={(i) => props.onSelect(LEVELS[i])}
+      />
+    </View>
+  );
+}
+
+/** LevelNav picks the level navigator for the look in use: stations for Standard and Night, the chunky tabs for Kids. */
+function LevelNav(props: LevelNavProps) {
+  const refined = useThemeStyle() === ThemeStyle.Refined;
+  return refined ? <LevelStations {...props} /> : <LevelTabs {...props} />;
+}
+
+/** LevelNavProps is what either HSK level navigator needs: where the learner is and how far each level has got. */
+type LevelNavProps = {
   selected: HskLevel;
   reached: HskLevel;
   unitsDone: (level: HskLevel) => number;
@@ -533,10 +569,15 @@ function LevelTabs(props: {
   testedOut: (level: HskLevel) => boolean;
   locale: Locale;
   onSelect: (level: HskLevel) => void;
-}) {
+};
+
+/**
+ * LevelTabs switches the home path between HSK levels in the Kids look. Each tab carries the level's unit
+ * progress as a thin bar and count; levels not reached yet carry a lock badge on the corner,
+ * finished or skipped ones a tick badge, so the label itself stays centred.
+ */
+function LevelTabs(props: LevelNavProps) {
   const ui = useUiPalette();
-  // The refined look outlines the chosen level instead of filling it, so the bar stays calm.
-  const solid = useThemeStyle() !== ThemeStyle.Refined;
   return (
     <View style={styles.levelTabs}>
       {LEVELS.map((lv) => {
@@ -547,8 +588,7 @@ function LevelTabs(props: {
         const done = props.unitsDone(lv);
         const tested = props.unitsSkipped(lv);
         const skipped = done < total && props.testedOut(lv);
-        const filled = on && solid;
-        const ink = filled ? '#fff' : locked ? ui.lockedEdge : theme.edge;
+        const ink = on ? '#fff' : locked ? ui.lockedEdge : theme.edge;
         return (
           <Pressable
             key={lv}
@@ -559,9 +599,7 @@ function LevelTabs(props: {
             onPress={() => props.onSelect(lv)}
             style={[
               styles.levelTab,
-              { borderColor: on ? theme.edge : UI.line, backgroundColor: filled ? theme.bg : UI.surface },
-              !solid && styles.levelTabFlat,
-              on && !solid && { backgroundColor: theme.soft },
+              { borderColor: on ? theme.edge : UI.line, backgroundColor: on ? theme.bg : UI.surface },
             ]}
           >
             <Text numberOfLines={1} style={[styles.levelTabText, { color: ink }]}>HSK {lv}</Text>
@@ -575,16 +613,16 @@ function LevelTabs(props: {
                 <CheckIcon color="#fff" size={10} />
               </View>
             )}
-            <View style={[styles.levelTabTrack, { backgroundColor: filled ? '#ffffff55' : UI.line }]}>
-              <View style={[styles.levelTabFill, { width: `${(done / total) * 100}%`, backgroundColor: filled ? '#fff' : theme.bg }]} />
+            <View style={[styles.levelTabTrack, { backgroundColor: on ? '#ffffff55' : UI.line }]}>
+              <View style={[styles.levelTabFill, { width: `${(done / total) * 100}%`, backgroundColor: on ? '#fff' : theme.bg }]} />
               <View
                 style={[
                   styles.levelTabFill,
-                  { width: `${(tested / total) * 100}%`, backgroundColor: filled ? '#fff' : theme.bg, opacity: 0.4 },
+                  { width: `${(tested / total) * 100}%`, backgroundColor: on ? '#fff' : theme.bg, opacity: 0.4 },
                 ]}
               />
             </View>
-            <Text style={[styles.levelTabCount, { color: filled ? '#fff' : UI.muted }]}>
+            <Text style={[styles.levelTabCount, { color: on ? '#fff' : UI.muted }]}>
               {skipped ? pt(props.locale, 'skippedTag') : `${done + tested}/${total}`}
             </Text>
           </Pressable>
@@ -1013,6 +1051,7 @@ const styles = StyleSheet.create({
   switchOn: { backgroundColor: COLORS.sky },
   switchText: { fontWeight: '900', color: UI.muted, fontSize: 14 },
   scroll: { padding: 16, paddingBottom: 48 },
+  levelStations: { paddingHorizontal: 8, paddingBottom: 10, backgroundColor: UI.bg, borderBottomWidth: 2, borderBottomColor: UI.line },
   levelTabs: {
     flexDirection: 'row',
     gap: 8,
@@ -1033,7 +1072,6 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderBottomWidth: 4,
   },
-  levelTabFlat: { borderWidth: 1.5, borderBottomWidth: 1.5 },
   // The status badge sits on the tab's top-right corner so the "HSK n" label stays centred.
   levelTabBadge: {
     position: 'absolute',
