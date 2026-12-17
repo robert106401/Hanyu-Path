@@ -59,8 +59,8 @@ export const LIFE_FRIENDS_PHONE: Unit = {
   level: 3,
   title: { en: 'Lost your phone', id: 'Ponsel hilang' },
   scene: {
-    en: 'Your phone is gone after a taxi ride: borrow a phone, call your number and describe it at lost and found',
-    id: 'Ponselmu hilang setelah naik taksi: pinjam ponsel, telepon nomormu, dan jelaskan ciri-cirinya di bagian barang temuan',
+    en: 'Your phone is gone: borrow a phone and call your number (it turns up in a taxi), or describe it at the metro lost and found',
+    id: 'Ponselmu hilang: pinjam ponsel dan telepon nomormu (ternyata tertinggal di taksi), atau jelaskan ciri-cirinya di bagian barang temuan stasiun MRT',
   },
   goal: {
     en: 'I can ask to borrow a phone, explain that I lost mine and describe it so I can get it back.',
@@ -263,7 +263,7 @@ export const LIFE_FRIENDS_PHONE: Unit = {
           kind: K.Chat,
           speaker: Character.Staff,
           history: [],
-          prompt: say(['你', '怎么', '知道', '这', '个', '手机', '是', '你', '的', '？'], 'How do I know this phone is yours?', 'Bagaimana saya tahu ponsel ini milikmu?'),
+          prompt: say(['你', '怎么', '知道', '这', '个', '手机', '是', '你', '的', '？'], 'How do you know this phone is yours?', 'Bagaimana kamu tahu ponsel ini milikmu?'),
           options: [
             { reply: say(['因为', '我', '很', '着急', '。'], "Because I'm worried.", 'Karena saya panik.'), reaction: say(['别', '着急', '，', '手机', '里', '有', '什么', '？'], "Don't worry. What's on the phone?", 'Jangan panik. Di dalam ponselnya ada apa?') },
             { reply: say(['我', '可以', '打开', '，', '里面', '有', '我', '和', '妈妈', '的', '照片', '。'], 'I can unlock it; there are photos of me and my mum.', 'Saya bisa membukanya, ada foto saya dan ibu saya.') },
