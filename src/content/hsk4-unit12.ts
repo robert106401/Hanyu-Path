@@ -9,7 +9,7 @@ const HSK4_U12_TEXT: Passage = {
     { sentence: say(['暑假', '快', '到', '了', '，', '我', '和', '李明', '还', '有', '两', '个', '同学', '打算', '一起', '去', '旅行', '。'], 'The summer holiday is coming, and Li Ming, two classmates and I plan to travel together.', 'Libur musim panas sudah dekat, aku, Li Ming, dan dua teman berencana jalan-jalan bersama.') },
     { sentence: say(['可是', '去', '哪儿', '呢', '？', '大家', '想', '去', '的', '地方', '都', '不', '一样', '。'], 'But where? Everyone wanted to go somewhere different.', 'Tapi ke mana? Semua ingin ke tempat yang berbeda.') },
     { sentence: say(['有', '人', '想', '去', '东部', '的', '海', '边', '度假', '，', '有', '人', '想', '去', '北部', '的', '城市', '玩', '。'], 'Some wanted a beach holiday in the east, others wanted to visit cities in the north.', 'Ada yang ingin berlibur ke pantai di timur, ada yang ingin ke kota-kota di utara.') },
-    { sentence: say(['我', '还', '没有', '去', '过_guo', '西南', '，', '于是', '我', '说', '想', '去', '南部', '看', '看', '大', '山', '。'], 'I\'d never been to the southwest, so I said I wanted to see the mountains in the south.', 'Aku belum pernah ke barat daya, jadi aku bilang ingin melihat pegunungan di selatan.') },
+    { sentence: say(['我', '还', '没有', '去', '过_guo', '南部', '，', '于是', '我', '说', '想', '去', '那儿', '看', '看', '大', '山', '。'], 'I\'d never been to the south, so I said I wanted to see the mountains there.', 'Aku belum pernah ke selatan, jadi aku bilang ingin melihat pegunungan di sana.') },
     { sentence: say(['最后', '大家', '同意', '了', '，', '目的地', '就', '这么', '定', '了', '。'], 'In the end everyone agreed, and that settled the destination.', 'Akhirnya semua setuju, tujuan pun ditetapkan.') },
     { sentence: say(['李明', '在', '网上', '查', '了', '很', '多', '资料', '，', '我', '来', '订', '旅馆', '。'], 'Li Ming looked up lots of information online, and I booked the hotel.', 'Li Ming mencari banyak informasi di internet, dan aku yang memesan hotel.') },
     { sentence: say(['暑假', '的', '时候', '人', '很', '多', '，', '所以', '我们', '提前', '一', '个', '月', '就', '订', '好', '了', '。'], 'It\'s busy in the summer, so we booked a month ahead.', 'Saat libur musim panas ramai, jadi kami sudah memesan sebulan sebelumnya.') },
@@ -594,7 +594,7 @@ export const HSK4_UNIT12: Unit = {
             prompt: say(['丽娜', '为什么', '想', '去', '南部', '？'], 'Why did Rina want to go south?', 'Mengapa Rina ingin ke selatan?'),
             options: [
               say(['那里', '的', '旅馆', '便宜'], 'The hotels there are cheap', 'Hotel di sana murah'),
-              say(['她', '没有', '去', '过_guo', '西南'], 'She had never been to the southwest', 'Dia belum pernah ke barat daya'),
+              say(['她', '没有', '去', '过_guo', '南部'], 'She had never been to the south', 'Dia belum pernah ke selatan'),
               say(['她', '想', '去', '海', '边'], 'She wanted to go to the beach', 'Dia ingin ke pantai'),
               say(['李明', '的', '家', '在', '那里'], 'Li Ming\'s home is there', 'Rumah Li Ming di sana'),
             ],
