@@ -6,7 +6,7 @@ import { CscaSource, CscaSubject, type CscaPaper } from '../types';
  * CHEMISTRY_SAMPLE is CSC's official CSCA chemistry sample (docs/csca/official/sample-chemistry.pdf),
  * every question, figure and the answer key word for word in both its Chinese and English
  * versions, slips included (question 8 names element Y, then A). Hui chose (12-16) to offer
- * it as a mock labelled 官方样题原题.
+ * it as a mock labelled 官方样题.
  */
 export const CHEMISTRY_SAMPLE: CscaPaper = {
   id: 'csca-chemistry-sample',
