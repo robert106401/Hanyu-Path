@@ -35,7 +35,8 @@
 - [story-bible.md](story-bible.md)：人物、固定事实、各级剧情线。
 - [csca/README.md](csca/README.md)：CSCA 官方大纲和样题（仓库内部参考，禁止外传原文）；核对结论 [csca/syllabus-check.md](csca/syllabus-check.md)。
 - [hsk5-6-writing-guide.md](hsk5-6-writing-guide.md)：HSK 5–6 写课约定和验收。
-- [study-advice.md](study-advice.md)：留学咨询（奖学金自测、UPER 定制报告、留学资料库）的分工、不编造规则、给 UPER 后台的数据接口草案。
+- [study-advice.md](study-advice.md)：留学咨询（奖学金自测、UPER 定制报告、留学资料库）的分工、不编造规则、UPER 数据接口。
+- [uper-data.md](uper-data.md)：UPER 数据表（课程表+留学资料库）每列规则、读取方式、怎么打开。
 
 使用数据
 - [analytics.md](analytics.md)：后台看哪些指标、每个事件什么时候记、隐私说明和开关、新增入口要同时加事件、外链用 `openOutbound`。检查脚本 `npm run check:usage`。
@@ -43,6 +44,8 @@
 各级单元分工（hsk1-plan.md … hsk4-plan.md、work-*-plan.md、study-plan*.md）是当时的工作计划，记录每个单元教哪些词和语法；通用规则以上面的规范为准。
 
 ## 改动流程（Hui 已定）
+
+- **Git 分支、同步 GitHub、推送前检查、开 PR**：见 [contributing.md](contributing.md)（Codex 和所有开发者都照做）。
 
 - **内容审核关口（12-15 定，优先于下面各条）：任何新内容或内容改动，合并前必须经专职审核线程审核通过。** 审核自动触发：改到内容文件的 PR 会被 GitHub 检查 `content-review` 拦住，审核线程每小时自动审，通过后加标签 `content-review-passed` 放行。检查没变绿不能合并。详见 [content-rules/review.md](content-rules/review.md)。
 - HSK 3–6 新课：检查（含内容审核）全部通过就攒一批合并上线，上线后汇报，不必每批等 Hui 预览。

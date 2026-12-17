@@ -1,44 +1,47 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+# Mandarin Lines — instructions for coding agents
 
-## Expo has changed — do not trust your training data
+Mandarin Lines is a Duolingo-style Chinese course (HSK 1–6 plus life, work and study tracks) for overseas learners. One Expo (React Native + TypeScript) codebase builds the website (mandarinlines.com) and the iPhone and Android apps.
 
-Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
+**Read `docs/contributing.md` before starting any task.** It is the full team workflow (in Chinese). The short version:
 
-1. Read the major version of the `expo` package in `package.json`.
-2. Fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`
-3. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
+## Git workflow (must follow)
 
-## Commands
+Several developers work in this repository at the same time: Hui, Codex on Hui's Mac, and Claude sessions in the cloud.
 
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
+1. Start every task from the latest main: `git checkout main && git pull origin main`.
+2. Create one new branch per task: `git checkout -b codex/<topic>` (lowercase, hyphens). Branches named `claude/...` belong to Claude sessions: never check them out to edit or push to them.
+3. Never commit on main, never push to main, never merge a pull request. Hui or the coordinator merges in batches and bumps the version number; do not edit `src/release/notes.ts` or the version in `app.json` / `package.json`.
+4. Commit in small steps with a one-line message; stage only the files you changed (no `git add -A`).
+5. Push your branch the same day (`git push -u origin codex/<topic>`), even unfinished work. When the task is done and the checks pass, open a pull request into main describing what changed, why, which checks ran, with before/after screenshots for any visual change.
+6. When main moves on: `git fetch origin && git merge origin/main` on a branch you already pushed (no force-push); `git rebase origin/main` only for a branch never pushed. For conflicts in generated files, take main's version and regenerate (`npm run art:sync`, `npx tsx scripts/gen-strokes.ts`).
+
+## Checks before every push
 
 ```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
-npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
+npx tsc --noEmit          # must be clean
+npm run check:content     # must be clean
 ```
 
-Run lint and typecheck before declaring any task done.
+Also run the area checks your change touches (`check:design` for any screen change, `check:grammar`, `check:exams`, `check:placement`, `check:share`, `check:platform` / `check:native`, `check:usage`, `check:uper-feed`, `npx tsx scripts/audit-syllabus.ts`); see `docs/contributing.md` §3. Never report a task as done with a failing check.
 
-## Navigation & Routing
+## Scope
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+- Change only the files your task needs. Do not reformat, reorder or rename other code; do not run prettier or lint fixers over the repository.
+- Do not add or upgrade dependencies unless the task asks for it; then use `npx expo install <package>` and explain why in the PR.
+- Never commit secrets, `.env*` files, service-account keys, Apple certificates, `node_modules/`, `dist/` or `.expo/`.
 
-## Building with EAS
+## One codebase for web and phones
 
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
-Docs: https://docs.expo.dev/eas/index.md
+- Website, iPhone and Android all ship from main. Screens follow the website.
+- Platform differences live only in paired files: `name.web.ts(x)` for the website and `name.ts(x)` for the phone apps, with the same exports. Screens import `name` and never branch on `Platform.OS`.
+- There is no Expo Router: navigation is plain React state in `App.tsx`, screens are in `src/screens/`, exercises in `src/exercises/`, course data in `src/content/`.
 
-## Rules
+## Content rules (hard)
 
-- If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
-- Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+- Use only the **2025 HSK syllabus** (`data/hsk-levels-2025.json`, `data/hsk-grammar-2025.md`). HSK units have zero words or grammar above their level, HSK N uses only levels 1–N, and units never re-teach each other's words. Never use the 2021 lists.
+- Life, work and study track units may teach at most 6 marked "scene words" per unit: only words the 2025 syllabus lists at no level 1–6 and that cannot be split into listed words. Everything else stays within the unit's level.
+- Chinese shown in the interface also stays within the learner's level. All content is original.
+- The full content rules are in `docs/content-rules/`. Read the plan for the area you touch first: `docs/hsk*-plan.md`, `docs/hsk5-6-writing-guide.md`, `docs/story-bible.md`, `docs/work-*-plan.md`, `docs/study-plan*.md`.
 
 ## Word pictures (images)
 
@@ -59,4 +62,24 @@ Before changing the grammar book, grammar cards or their examples, read `docs/co
 
 **Usage data:** the app records anonymous usage events for the admin dashboard at /admin (`docs/analytics.md`). A new entry point or action worth measuring gets an event in the same change, and links that leave the app open with `openOutbound`, never `Linking.openURL`. Run `npm run check:usage` after touching `functions/api/events.ts` or `server/`.
 
+**UPER data:** Explore's classes and study library come from UPER Education's data sheet through `src/partners/uperFeed.ts` (`docs/uper-data.md`). Change column rules in that doc and the guide sent to UPER together, and run `npm run check:uper-feed`.
+
 Hui's standing rule: whenever a change or a problem Hui raises about a page is not covered by these rules, add the new rule to the right file in the same change. When Hui sets a new rule, add it the same day.
+
+## Expo has changed — do not trust your training data
+
+Expo ships breaking changes every SDK release. Before writing code that touches an Expo, EAS or React Native API:
+
+1. Read the major version of the `expo` package in `package.json`.
+2. Fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`
+3. For anything else, fetch https://docs.expo.dev/llms.txt and follow its links; never answer from memory.
+
+```bash
+npx expo install <package>  # instead of npm/yarn add: resolves SDK-compatible versions
+npx expo start --web        # dev server for the website
+npx expo start              # dev server for Expo Go on a phone
+npx expo-doctor             # diagnose dependency and config issues
+```
+
+- `ios/` and `android/` are generated (Continuous Native Generation). Never create, edit or commit them; configure native behaviour in `app.json` and config plugins.
+- Expo Go only includes its bundled native modules. A library with native code needs a development build, so ask before adding one.
