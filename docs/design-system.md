@@ -116,6 +116,7 @@
 
 - 底栏 5 个，顺序 Learn · Talk · Explore · Review · Exams，**Explore 居中**（未来的重要营收模块，要显眼）。Review 一格包含 Words / Grammar / Videos / Mistakes。
 - **Me 不在底栏**：从首页顶栏左侧“头像+连续天数+经验”整块进入（游客显示空头像）。打开 Me 时底栏不高亮任何一格，Me 顶部 ‹ 回 Learn。
+- 开关（12-17 设计审核定）：一律用共用组件 `src/components/Toggle.tsx`，不直接用 React Native 的 `Switch`。开时轨道 `UI.primary`、关时 `UI.muted`（在卡片上对比度 ≥3:1，夜间主题也看得见），圆点 `UI.surface`，颜色跟主题走。例：Me › Privacy 的使用数据开关、留学咨询“发送学习数据”开关。
 - 首页顶部常驻线路切换（`LineSwitch`，HSK 与各专线并列，选为目标的线带小星），线路图从顶栏 Map 按钮打开。
 - 首次打开的顺序：介绍页（品牌+产品价值）→ 登录前门（Google / 邮箱 / 游客）→ 学习目的（可多选）→ 选级别 → 线路图 → 首页。登录页之前的介绍页不放“Already have an account? Sign in”。
 

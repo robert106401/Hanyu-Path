@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { ActionCard, PRIMARY_TONE } from '../../components/ActionCard';
 import { ChipRow } from '../../components/ChipRow';
 import { NavButton, NavKind } from '../../components/NavButton';
@@ -14,6 +14,7 @@ import { UI } from '../../theme';
 import type { LearnerFacts } from './ScholarshipCheck';
 import { openOutbound } from '../../analytics/usageData';
 import { Outbound } from '../../analytics/events';
+import { Toggle } from '../../components/Toggle';
 
 const COPY = {
   checkTag: { en: 'Free · 5 questions · instant report', id: 'Gratis · 5 pertanyaan · laporan langsung' },
@@ -269,7 +270,7 @@ export function AdvicePage(props: { locale: Locale; facts: LearnerFacts; onBack:
           <Text style={styles.rowTitle}>{COPY.share[locale]}</Text>
           <Text style={styles.rowDetail}>{COPY.shareBody[locale]}</Text>
         </View>
-        <Switch value={share} onValueChange={setShare} accessibilityLabel={COPY.share[locale]} />
+        <Toggle value={share} onChange={setShare} label={COPY.share[locale]} />
       </View>
       <View style={styles.cta}>
         <Button label={COPY.book[locale]} onPress={() => openOutbound(Outbound.UperWhatsApp, uperWhatsApp(message))} />

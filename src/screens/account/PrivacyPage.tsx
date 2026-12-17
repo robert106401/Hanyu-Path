@@ -1,9 +1,10 @@
-import { StyleSheet, Switch, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { usageData, useUsageDataEnabled } from '../../analytics/usageData';
 import { Text } from '../../components/Text';
 import { ScreenHeader, useCardShape } from '../../components/ui';
 import type { Gloss, Locale } from '../../content/types';
 import { UI } from '../../theme';
+import { Toggle } from '../../components/Toggle';
 
 /** PRIVACY_COPY is the wording of the Privacy page and its row on Me. */
 export const PRIVACY_COPY = {
@@ -50,7 +51,7 @@ export function PrivacyPage(props: { locale: Locale }) {
           <Text style={styles.rowTitle}>{PRIVACY_COPY.toggle[locale]}</Text>
           <Text style={styles.body}>{PRIVACY_COPY.toggleBody[locale]}</Text>
         </View>
-        <Switch value={on} onValueChange={usageData.setEnabled} accessibilityLabel={PRIVACY_COPY.toggle[locale]} />
+        <Toggle value={on} onChange={usageData.setEnabled} label={PRIVACY_COPY.toggle[locale]} />
       </View>
       {(['collect', 'never', 'account'] as const).map((part) => (
         <View key={part} style={styles.part}>

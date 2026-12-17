@@ -1,4 +1,3 @@
-// @ts-check
 /**
  * admin.js runs the usage dashboard at mandarinlines.com/admin. It signs the admin in with Google
  * through Firebase Auth (loaded only on this page), asks /api/admin/dashboard for the metrics, and

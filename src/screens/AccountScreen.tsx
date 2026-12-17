@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { accounts, AccountStatus, SyncState, useAccount, type AccountUser, type AuthError } from '../account/account';
 import { at, errorText, type AccountStringKey } from '../account/strings';
@@ -34,6 +34,7 @@ import { st } from '../sharing/strings';
 import { usageData, useUsageDataEnabled } from '../analytics/usageData';
 import { PRIVACY_COPY, privacyRowDetail, PrivacyPage } from './account/PrivacyPage';
 import { EventName } from '../analytics/events';
+import { Toggle } from '../components/Toggle';
 
 /** MeSheet is the sheet open over the Me tab: the sign-up / sign-in form, a signed-in learner's account settings, or inviting friends. */
 const MeSheet = { Auth: 'auth', Settings: 'settings', Invite: 'invite', StartOver: 'startOver' } as const;
@@ -376,12 +377,7 @@ function AccountSheet(props: {
       {props.referral && (
         <View style={styles.toggle}>
           <Text style={styles.toggleText}>{st(locale, 'shareMine')}</Text>
-          <Switch
-            value={!props.referral.hidden}
-            onValueChange={(on) => props.onHideProgress(!on)}
-            trackColor={{ true: UI.primary, false: UI.lineEdge }}
-            accessibilityLabel={st(locale, 'shareMine')}
-          />
+          <Toggle value={!props.referral.hidden} onChange={(on) => props.onHideProgress(!on)} label={st(locale, 'shareMine')} />
         </View>
       )}
       <Button
