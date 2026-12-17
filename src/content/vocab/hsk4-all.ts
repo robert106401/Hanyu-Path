@@ -862,7 +862,7 @@ export const HSK4_ALL_WORDS = {
   男性: { hanzi: '男性', pinyin: 'nánxìng', level: 4, gloss: { en: 'male (formal)', id: 'laki-laki' } },
   女性: { hanzi: '女性', pinyin: 'nǚxìng', level: 4, gloss: { en: 'female (formal)', id: 'perempuan' } },
   性别: { hanzi: '性别', pinyin: 'xìngbié', level: 4, gloss: { en: 'gender', id: 'jenis kelamin' } },
-  性: { hanzi: '性', pinyin: 'xìng', level: 4, gloss: { en: 'nature; sex', id: 'sifat; jenis kelamin' } },
+  性: { hanzi: '性', pinyin: 'xìng', level: 4, gloss: { en: '-ness, -ity (suffix: 重要性 importance)', id: 'akhiran sifat (重要性 kepentingan)' } },
   各位: { hanzi: '各位', pinyin: 'gèwèi', level: 4, gloss: { en: 'everyone (polite)', id: 'hadirin sekalian' } },
   各: { hanzi: '各', pinyin: 'gè', level: 4, gloss: { en: 'each', id: 'masing-masing' } },
   各个: { hanzi: '各个', pinyin: 'gègè', level: 4, gloss: { en: 'each; every one', id: 'setiap' } },
