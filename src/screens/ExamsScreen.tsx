@@ -144,7 +144,6 @@ function CscaExams(props: { locale: Locale; exams: Progress['exams']; onStart: (
         return (
           <View key={subject} style={styles.cscaGroup}>
             <View style={styles.cscaHead}>
-              <Text style={[styles.cscaGlyph, { color: CSCA.edge }]}>{info.glyph}</Text>
               <View style={styles.flex}>
                 <Text style={styles.paperName}>
                   {info.zh} <Text style={styles.meta}>{info.name[locale]}</Text>
@@ -394,11 +393,4 @@ const styles = StyleSheet.create({
   cscaGroup: { gap: 8 },
   cscaHead: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 },
   cscaInfo: { gap: 6 },
-  cscaGlyph: {
-    fontSize: 24,
-    fontWeight: '700',
-    fontFamily: FONT.hanzi,
-    width: 32,
-    textAlign: 'center',
-  },
 });
