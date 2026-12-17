@@ -5,6 +5,10 @@ import type { Gloss, Locale } from '../../content/types';
 const STRINGS = {
   officialSample: { en: 'Official sample · 官方样题原题', id: 'Contoh resmi · 官方样题原题' },
   original: { en: 'Practice paper · unofficial', id: 'Latihan · tidak resmi' },
+  sampleTitle: { en: 'Official sample', id: 'Contoh resmi' },
+  practiceTitle: { en: 'Practice paper {n}', id: 'Latihan {n}' },
+  sampleTag: { en: '官方样题原题', id: '官方样题原题' },
+  originalTag: { en: 'Unofficial', id: 'Tidak resmi' },
   sampleSource: {
     en: 'The original questions and answer key CSC published as its sample, unchanged.',
     id: 'Soal dan kunci jawaban asli yang diterbitkan CSC sebagai contoh, tanpa diubah.',

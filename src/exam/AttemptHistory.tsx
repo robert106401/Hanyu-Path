@@ -19,7 +19,15 @@ export type AttemptColors = { fill: string; track: string };
  * score and the best. Tapping it opens every attempt with its part scores, so the card itself
  * stays light however often the paper was taken. Every mock paper card uses it (design-system.md).
  */
-export function AttemptsLine(props: { title: string; attempts: readonly ExamAttempt[]; parts: readonly AttemptPart[]; colors: AttemptColors; locale: Locale }) {
+export function AttemptsLine(props: {
+  title: string;
+  attempts: readonly ExamAttempt[];
+  parts: readonly AttemptPart[];
+  colors: AttemptColors;
+  /** average is every learner's mean total, once enough have handed in; it shows only here, after the learner's own try. */
+  average?: number;
+  locale: Locale;
+}) {
   const [open, setOpen] = useState(false);
   const { attempts, locale } = props;
   const last = attempts[attempts.length - 1];
@@ -37,11 +45,32 @@ export function AttemptsLine(props: { title: string; attempts: readonly ExamAtte
               <Text style={styles.bestText}>{et(locale, 'bestOf', { score: best.total, n: attempts.length })}</Text>
             </View>
           )}
+          {props.average !== undefined && (
+            <View style={styles.compare}>
+              <CompareBar label={et(locale, 'you')} score={last.total} max={last.max} fill={props.colors.fill} track={props.colors.track} />
+              <CompareBar label={et(locale, 'everyone')} score={props.average} max={last.max} fill={UI.muted} track={UI.line} />
+            </View>
+          )}
         </View>
         <Text style={styles.historyLink}>{et(locale, attempts.length > 1 ? 'history' : 'details')} ›</Text>
       </Pressable>
       {open && <HistorySheet {...props} best={best} onClose={() => setOpen(false)} />}
     </>
+  );
+}
+
+/** CompareBar is one row of the record's comparison: who, a bar of the score out of full marks, and the score. */
+function CompareBar(props: { label: string; score: number; max: number; fill: string; track: string }) {
+  return (
+    <View style={styles.compareRow}>
+      <Text numberOfLines={1} style={styles.compareLabel}>
+        {props.label}
+      </Text>
+      <View style={[styles.compareTrack, { backgroundColor: props.track }]}>
+        <View style={[styles.compareFill, { width: `${(props.score / props.max) * 100}%`, backgroundColor: props.fill }]} />
+      </View>
+      <Text style={styles.compareScore}>{props.score}</Text>
+    </View>
   );
 }
 
@@ -109,6 +138,12 @@ const styles = StyleSheet.create({
   meta: { fontSize: 13, color: UI.muted, fontWeight: '500' },
   record: { flexDirection: 'row', alignItems: 'center', borderTopWidth: 1.5, borderStyle: 'dashed', borderColor: UI.line, paddingTop: 10, gap: 10 },
   lastText: { fontSize: 14, fontWeight: '700', color: UI.ink },
+  compare: { gap: 5, marginTop: 8 },
+  compareRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  compareLabel: { width: 76, fontSize: 12, fontWeight: '600', color: UI.muted },
+  compareTrack: { flex: 1, height: 6, borderRadius: 3, overflow: 'hidden' },
+  compareFill: { height: '100%', borderRadius: 3 },
+  compareScore: { width: 30, textAlign: 'right', fontSize: 12.5, fontWeight: '700', color: UI.ink, fontVariant: ['tabular-nums'] },
   best: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   bestText: { fontSize: 14, fontWeight: '700', color: UI.goldInk },
   historyLink: { fontSize: 13.5, fontWeight: '700', color: UI.muted },

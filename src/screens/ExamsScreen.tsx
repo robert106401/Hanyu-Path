@@ -13,7 +13,7 @@ import { CscaSource, CscaSubject, type CscaPaper } from '../exam/csca/types';
 import { AttemptsLine } from '../exam/AttemptHistory';
 import { hasExams, papersOf } from '../exam/papers';
 import { EXAM_SPECS } from '../exam/spec';
-import { MIN_SHOWN, useExamStats } from '../exam/stats';
+import { CrowdLine, useCrowdAverage } from '../exam/CrowdLine';
 import { et, sectionName } from '../exam/strings';
 import type { ExamPaper } from '../exam/types';
 import { unitPassed, type CourseProgress } from '../state/course';
@@ -162,36 +162,47 @@ function CscaExams(props: { locale: Locale; exams: Progress['exams']; onStart: (
   );
 }
 
-/** CscaPaperCard is one CSCA paper: whose questions it holds, its length, Start, and once taken the same record line as an HSK paper. */
+/**
+ * CscaPaperCard is one CSCA paper, laid out like an HSK paper card (Hui, 12-17): its name and
+ * whose questions it holds, its length, how many took it, Start, and once taken the record line.
+ */
 function CscaPaperCard(props: { paper: CscaPaper; locale: Locale; attempts: readonly ExamAttempt[]; onStart: (paper: CscaPaper) => void }) {
   const { paper, locale, attempts } = props;
   const refined = useThemeStyle() === ThemeStyle.Refined;
-  const last = attempts[attempts.length - 1];
+  const official = paper.source === CscaSource.OfficialSample;
+  const title = official ? ct(locale, 'sampleTitle') : ct(locale, 'practiceTitle', { n: Number(/set(\d+)$/.exec(paper.id)?.[1] ?? 1) });
+  const max = paper.questions.length;
+  const average = useCrowdAverage(paper.id);
   return (
     <View style={styles.paper}>
       <View style={styles.row}>
-        <View style={[styles.flex, styles.cscaInfo]}>
-          <SourceTag paper={paper} locale={locale} />
-          <Text style={styles.meta}>
-            {ct(locale, 'paperSize', { q: paper.questions.length, m: paper.minutes })}
-          </Text>
+        <View style={styles.flex}>
+          <View style={styles.nameRow}>
+            <Text numberOfLines={1} style={styles.paperName}>
+              {title}
+            </Text>
+            <SourceTag paper={paper} locale={locale} short />
+          </View>
+          <Text style={styles.meta}>{ct(locale, 'paperSize', { q: max, m: paper.minutes })}</Text>
+          <CrowdLine paperId={paper.id} locale={locale} />
         </View>
         <Press3D
-          label={`${et(locale, 'startPaper')} ${CSCA_SUBJECTS[paper.subject].name[locale]} · ${ct(locale, paper.source === CscaSource.OfficialSample ? 'officialSample' : 'original')}`}
+          label={`${et(locale, 'startPaper')} ${CSCA_SUBJECTS[paper.subject].name[locale]} · ${title}`}
           onPress={() => props.onStart(paper)}
           bg={refined ? UI.primary : CSCA.color}
           edge={refined ? UI.primaryEdge : CSCA.edge}
           radius={refined ? undefined : 14}
         >
-          <Text style={styles.start}>{last ? et(locale, 'retake') : et(locale, 'startPaper')}</Text>
+          <Text style={styles.start}>{attempts.length > 0 ? et(locale, 'retake') : et(locale, 'startPaper')}</Text>
         </Press3D>
       </View>
-      {last && (
+      {attempts.length > 0 && (
         <AttemptsLine
           title={cscaPaperTitle(paper)}
           attempts={attempts}
-          parts={[{ name: CSCA_RIGHT, max: paper.questions.length }]}
+          parts={[{ name: CSCA_RIGHT, max }]}
           colors={{ fill: CSCA.color, track: CSCA.soft }}
+          average={average}
           locale={locale}
         />
       )}
@@ -209,7 +220,7 @@ function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly
   const theme = themeOf(paper.level);
   const refined = useThemeStyle() === ThemeStyle.Refined;
   const best = attempts.reduce<ExamAttempt | null>((b, a) => (!b || a.total > b.total ? a : b), null);
-  const crowd = useExamStats()[paper.id];
+  const average = useCrowdAverage(paper.id);
   return (
     <View style={styles.paper}>
       <View style={styles.row}>
@@ -225,14 +236,7 @@ function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly
               m: spec.totalMinutes,
             })}
           </Text>
-          {crowd && crowd.n >= MIN_SHOWN && (
-            <Text style={styles.crowd}>
-              {et(locale, 'practised', {
-                n: crowd.n.toLocaleString(locale === Locale.Id ? 'id-ID' : 'en-US'),
-                avg: crowd.avg,
-              })}
-            </Text>
-          )}
+          <CrowdLine paperId={paper.id} locale={locale} />
         </View>
         <Press3D
           label={`${et(locale, 'startPaper')} ${et(locale, 'set')} ${paper.set}`}
@@ -266,6 +270,7 @@ function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly
           attempts={attempts}
           parts={spec.sections.map((s) => ({ name: sectionName(s.kind, paper.level).zh, max: 100 }))}
           colors={{ fill: theme.bg, track: levelTint(paper.level) }}
+          average={average}
           locale={locale}
         />
       )}
@@ -320,7 +325,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT.ui,
   },
   sectionMeta: { fontSize: 11.5, color: UI.muted, fontWeight: '500' },
-  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  nameRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 4 },
   soonLine: {
     fontSize: 14,
     fontWeight: '500',
@@ -349,7 +354,6 @@ const styles = StyleSheet.create({
   },
   best: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   bestText: { fontSize: 14, fontWeight: '700', color: UI.goldInk },
-  crowd: { fontSize: 12.5, color: UI.goldInk, fontWeight: '600' },
   scores: { gap: 18 },
   lastText: { fontSize: 14, fontWeight: '700', color: UI.ink },
   historyLink: { fontSize: 13.5, fontWeight: '700', color: UI.muted },
@@ -392,5 +396,4 @@ const styles = StyleSheet.create({
   scoreText: { fontSize: 13, fontWeight: '700', color: UI.ink },
   cscaGroup: { gap: 8 },
   cscaHead: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 },
-  cscaInfo: { gap: 6 },
 });
