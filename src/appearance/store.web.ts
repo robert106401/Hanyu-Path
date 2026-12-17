@@ -27,7 +27,9 @@ const css = (id: ThemeId): string => {
   const palette = theme.palette;
   const blur = theme.blur;
   const tints = (theme.levelTints ?? []).map((tint, i) => `--hp-level-tint-${i + 1}:${tint};`).join('');
-  const vars = Object.values(UiToken).map((token) => `${cssVar(token)}:${palette[token]};`).join('') + tints;
+  const lineSofts = Object.entries(theme.lineSofts ?? {}).map(([line, soft]) => `--hp-line-soft-${line}:${soft};`).join('');
+  const lineInks = Object.entries(theme.lineInks ?? {}).map(([line, ink]) => `--hp-line-ink-${line}:${ink};`).join('');
+  const vars = Object.values(UiToken).map((token) => `${cssVar(token)}:${palette[token]};`).join('') + tints + lineSofts + lineInks;
   return (
     `:root{${vars}--hp-blur:${blur};--hp-font:${theme.font};color-scheme:${theme.dark ? 'dark' : 'light'};}` +
     `html,body{background:${theme.backdrop};}` +

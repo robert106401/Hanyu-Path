@@ -40,6 +40,10 @@ export type Theme = {
   font: string;
   /** levelTints repaints the pale HSK 1–4 section colours where the classic ones would clash. */
   levelTints?: readonly [string, string, string, string];
+  /** lineSofts repaints each learning line's pale colour (by line id) where the light one would glare and hide light text. */
+  lineSofts?: Readonly<Record<string, string>>;
+  /** lineInks repaints each learning line's text colour (by line id) so it reads on a dark surface. */
+  lineInks?: Readonly<Record<string, string>>;
   swatch: readonly [string, string, string];
 };
 
@@ -136,6 +140,8 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
     style: ThemeStyle.Refined,
     font: FONT_SYSTEM,
     levelTints: ['#2E1D33', '#15302A', '#172A44', '#261E44'],
+    lineSofts: { life: '#15332F', work: '#1C2748', study: '#2A2148', csca: '#2B2F1C' },
+    lineInks: { life: '#5FD3BF', work: '#9DB4EE', study: '#C3A2EA', csca: '#C6D27A' },
     swatch: ['#12142A', '#25A866', '#3DDCFF'],
   },
 };

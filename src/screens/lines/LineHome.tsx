@@ -11,7 +11,7 @@ import { getWord } from '../../content/words';
 import { COURSE } from '../../content/course';
 import { CSCA, LIFE, LineId, LINES, lineOf, STUDY, WORK, type Line, type LineSection, type LineStop } from '../../content/lines';
 import type { Gloss, HskLevel, Lesson, Locale, Unit } from '../../content/types';
-import { COLORS, FONT, UI } from '../../theme';
+import { COLORS, FONT, lineInk, lineSoft, UI } from '../../theme';
 
 /** LINE_COPY holds the wording of the line chip, the line map and the branch-line homes. */
 const LINE_COPY = {
@@ -330,15 +330,15 @@ export function ForkSign(props: { line: Line; locale: Locale; onPress: () => voi
       accessibilityRole="button"
       accessibilityLabel={copy[props.locale]}
       onPress={props.onPress}
-      style={({ pressed }) => [styles.fork, { borderColor: props.line.color, backgroundColor: props.line.soft }, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.fork, { borderColor: props.line.color, backgroundColor: lineSoft(props.line.id, props.line.soft) }, pressed && styles.pressed]}
     >
       <Svg width={34} height={34} viewBox="0 0 34 34">
-        <Path d="M10 32V8" stroke={props.line.edge} strokeWidth={3} strokeLinecap="round" />
+        <Path d="M10 32V8" stroke={lineInk(props.line.id, props.line.edge)} strokeWidth={3} strokeLinecap="round" />
         <Path d="M10 6h16l5 5-5 5H10z" fill={props.line.color} />
-        <Path d="M10 18h-6l-3 4 3 4h6z" fill={props.line.edge} opacity={0.5} />
+        <Path d="M10 18h-6l-3 4 3 4h6z" fill={lineInk(props.line.id, props.line.edge)} opacity={0.5} />
       </Svg>
       <View style={styles.flex}>
-        <Text style={[styles.forkTitle, { color: props.line.edge }]}>{copy[props.locale]}</Text>
+        <Text style={[styles.forkTitle, { color: lineInk(props.line.id, props.line.edge) }]}>{copy[props.locale]}</Text>
         <Text style={styles.forkHint}>{LINE_COPY.forkHint[props.locale]}</Text>
       </View>
     </Pressable>
@@ -355,8 +355,8 @@ type LineHomeProps = { line: Line; completed: readonly string[]; locale: Locale;
 function EarlyNote(props: { line: Line; completed: readonly string[]; locale: Locale }) {
   if (levelDone(props.line.opensAfter, props.completed)) return null;
   return (
-    <View style={[styles.early, { backgroundColor: props.line.soft }]}>
-      <Text style={[styles.earlyText, { color: props.line.edge }]}>
+    <View style={[styles.early, { backgroundColor: lineSoft(props.line.id, props.line.soft) }]}>
+      <Text style={[styles.earlyText, { color: lineInk(props.line.id, props.line.edge) }]}>
         {LINE_COPY.early[props.locale]} {props.line.opensAfter}. {LINE_COPY.earlyTail[props.locale]}
       </Text>
     </View>
@@ -384,10 +384,10 @@ export function LifeTown(props: LineHomeProps) {
               accessibilityState={{ selected: on }}
               accessibilityLabel={s.name[locale]}
               onPress={() => setDistrict(i)}
-              style={[styles.tab, on && { borderColor: line.color, backgroundColor: line.soft }]}
+              style={[styles.tab, on && { borderColor: line.color, backgroundColor: lineSoft(line.id, line.soft) }]}
             >
               <Text style={styles.tabIcon}>{s.icon}</Text>
-              <Text numberOfLines={1} style={[styles.tabText, on && { color: line.edge }]}>
+              <Text numberOfLines={1} style={[styles.tabText, on && { color: lineInk(line.id, line.edge) }]}>
                 {s.name[locale]}
               </Text>
             </Pressable>
@@ -418,7 +418,7 @@ function Street(props: { section: LineSection; index: number; line: Line }) {
   const colors = STREET_COLORS[props.index % STREET_COLORS.length];
   const heights = [74, 96, 64, 86];
   return (
-    <View style={[styles.street, { backgroundColor: props.line.soft }]}>
+    <View style={[styles.street, { backgroundColor: lineSoft(props.line.id, props.line.soft) }]}>
       <Svg width="100%" height={128} viewBox="0 0 340 128">
         <Rect x={0} y={112} width={340} height={16} fill={props.line.color} opacity={0.25} />
         {props.section.stops.map((st, i) => {
@@ -492,8 +492,8 @@ function StopCard(props: LineHomeProps & { stop: LineStop; state: StopState }) {
         onPress={() => setExpanded((e) => !e)}
         style={styles.stopHead}
       >
-        <View style={[styles.stopIcon, { backgroundColor: soon ? UI.locked : state === StopState.Done ? line.color : line.soft }]}>
-          <Text style={[styles.stopEmblem, { color: state === StopState.Done ? '#fff' : soon ? UI.muted : line.edge }]}>
+        <View style={[styles.stopIcon, { backgroundColor: soon ? UI.locked : state === StopState.Done ? line.color : lineSoft(line.id, line.soft) }]}>
+          <Text style={[styles.stopEmblem, { color: state === StopState.Done ? '#fff' : soon ? UI.muted : lineInk(line.id, line.edge) }]}>
             {unit?.emblem ?? '·'}
           </Text>
         </View>
@@ -514,8 +514,8 @@ function StopCard(props: LineHomeProps & { stop: LineStop; state: StopState }) {
       {unit && expanded && (
         <View style={styles.stopBody}>
           {unit.goal && (
-            <View style={[styles.goal, { backgroundColor: line.soft }]}>
-              <Text style={[styles.goalLabel, { color: line.edge }]}>{LINE_COPY.goal[locale]}</Text>
+            <View style={[styles.goal, { backgroundColor: lineSoft(line.id, line.soft) }]}>
+              <Text style={[styles.goalLabel, { color: lineInk(line.id, line.edge) }]}>{LINE_COPY.goal[locale]}</Text>
               <Text style={styles.goalText}>{unit.goal[locale]}</Text>
             </View>
           )}
@@ -531,10 +531,10 @@ function StopCard(props: LineHomeProps & { stop: LineStop; state: StopState }) {
                 accessibilityLabel={lesson.title[locale]}
                 disabled={locked}
                 onPress={() => props.onStart(lesson)}
-                style={({ pressed }) => [styles.lesson, current && { borderColor: line.color, backgroundColor: line.soft }, pressed && styles.pressed]}
+                style={({ pressed }) => [styles.lesson, current && { borderColor: line.color, backgroundColor: lineSoft(line.id, line.soft) }, pressed && styles.pressed]}
               >
                 <View style={[styles.lessonNo, finished && { backgroundColor: line.color, borderColor: line.color }, current && { borderColor: line.color }]}>
-                  <Text style={[styles.lessonNoText, finished && { color: '#fff' }, current && { color: line.edge }]}>{finished ? '✓' : i + 1}</Text>
+                  <Text style={[styles.lessonNoText, finished && { color: '#fff' }, current && { color: lineInk(line.id, line.edge) }]}>{finished ? '✓' : i + 1}</Text>
                 </View>
                 <Text numberOfLines={1} style={[styles.lessonTitle, locked && { color: UI.muted }]}>
                   {lesson.title[locale]}
@@ -570,7 +570,7 @@ export function WorkTower(props: LineHomeProps) {
   const openPacks = () => setFloor(line.sections.indexOf(packs[Math.max(0, packs.findIndex((s) => s.stops.some((st) => st.unit && !unitDone(st.unit, completed))))]));
   return (
     <ScrollView contentContainerStyle={styles.scroll}>
-      <Text style={[styles.company, { color: line.edge }]}>{LINE_COPY.company[locale]}</Text>
+      <Text style={[styles.company, { color: lineInk(line.id, line.edge) }]}>{LINE_COPY.company[locale]}</Text>
       <StationStrip
         line={line}
         stations={stations}
@@ -591,10 +591,10 @@ export function WorkTower(props: LineHomeProps) {
                 accessibilityState={{ selected: on }}
                 accessibilityLabel={s.name[locale]}
                 onPress={() => setFloor(i)}
-                style={[styles.pack, on && { backgroundColor: line.soft, borderColor: line.color }]}
+                style={[styles.pack, on && { backgroundColor: lineSoft(line.id, line.soft), borderColor: line.color }]}
               >
-                <View style={[styles.packBadge, { backgroundColor: on ? line.color : built ? line.soft : UI.locked }]}>
-                  <Text style={[styles.packBadgeText, !on && { color: built ? line.edge : UI.muted }]}>{s.icon}</Text>
+                <View style={[styles.packBadge, { backgroundColor: on ? line.color : built ? lineSoft(line.id, line.soft) : UI.locked }]}>
+                  <Text style={[styles.packBadgeText, !on && { color: built ? lineInk(line.id, line.edge) : UI.muted }]}>{s.icon}</Text>
                 </View>
                 <Text style={styles.packName} numberOfLines={2}>
                   {s.name[locale]}
@@ -626,7 +626,7 @@ export function CampusMap(props: LineHomeProps & { onExplore: () => void; onCsca
   const section = line.sections[place];
   return (
     <ScrollView contentContainerStyle={styles.scroll}>
-      <Text style={[styles.company, { color: line.edge }]}>{LINE_COPY.campus[locale]}</Text>
+      <Text style={[styles.company, { color: lineInk(line.id, line.edge) }]}>{LINE_COPY.campus[locale]}</Text>
       <StationStrip
         line={line}
         stations={line.sections.map((sec) => stationOf(sec.id, sec.icon, sec.name[locale], [sec], completed))}
@@ -684,9 +684,9 @@ function StationStrip(props: { line: Line; stations: readonly Station[]; selecte
                 on && styles.stationDotOn,
               ]}
             >
-              <Text style={[styles.stationNo, { color: on || finished ? '#fff' : line.edge }]}>{finished && !on ? '✓' : st.mark}</Text>
+              <Text style={[styles.stationNo, { color: on || finished ? '#fff' : lineInk(line.id, line.edge) }]}>{finished && !on ? '✓' : st.mark}</Text>
             </View>
-            <Text numberOfLines={2} style={[styles.stationName, on && { color: line.edge }]}>
+            <Text numberOfLines={2} style={[styles.stationName, on && { color: lineInk(line.id, line.edge) }]}>
               {st.name}
             </Text>
             <Text style={styles.stationCount}>{st.total > 0 ? `${st.done}/${st.total}` : '…'}</Text>
@@ -706,7 +706,7 @@ function CscaLink(props: { locale: Locale; onPress: () => void }) {
       style={({ pressed }) => [styles.explore, { borderColor: CSCA.color }, pressed && styles.pressed]}
     >
       <Text style={styles.exploreTitle}>{LINE_COPY.cscaLink[props.locale]}</Text>
-      <Text style={[styles.exploreLink, { color: CSCA.edge }]}>{LINE_COPY.cscaOpen[props.locale]} →</Text>
+      <Text style={[styles.exploreLink, { color: lineInk(CSCA.id, CSCA.edge) }]}>{LINE_COPY.cscaOpen[props.locale]} →</Text>
     </Pressable>
   );
 }
@@ -722,7 +722,7 @@ export function ExamHall(props: LineHomeProps) {
   const built = section.stops.length > 0;
   return (
     <ScrollView contentContainerStyle={styles.scroll}>
-      <Text style={[styles.company, { color: line.edge }]}>{LINE_COPY.cscaTitle[locale]}</Text>
+      <Text style={[styles.company, { color: lineInk(line.id, line.edge) }]}>{LINE_COPY.cscaTitle[locale]}</Text>
       <View style={styles.subjects} accessibilityRole="tablist">
         {line.sections.map((s, i) => {
           const on = i === subject;
@@ -733,18 +733,18 @@ export function ExamHall(props: LineHomeProps) {
               accessibilityState={{ selected: on }}
               accessibilityLabel={s.name[locale]}
               onPress={() => setSubject(i)}
-              style={({ pressed }) => [styles.subject, { borderColor: on ? line.color : UI.line }, on && { backgroundColor: line.soft }, pressed && styles.pressed]}
+              style={({ pressed }) => [styles.subject, { borderColor: on ? line.color : UI.line }, on && { backgroundColor: lineSoft(line.id, line.soft) }, pressed && styles.pressed]}
             >
-              <Text style={[styles.subjectGlyph, { color: on ? line.edge : UI.muted }]}>{s.icon}</Text>
-              <Text numberOfLines={1} style={[styles.tabText, on && { color: line.edge }]}>
+              <Text style={[styles.subjectGlyph, { color: on ? lineInk(line.id, line.edge) : UI.muted }]}>{s.icon}</Text>
+              <Text numberOfLines={1} style={[styles.tabText, on && { color: lineInk(line.id, line.edge) }]}>
                 {s.name[locale]}
               </Text>
             </Pressable>
           );
         })}
       </View>
-      <View style={[styles.examFormat, { backgroundColor: line.soft }]}>
-        <Text style={[styles.examFormatText, { color: line.edge }]}>
+      <View style={[styles.examFormat, { backgroundColor: lineSoft(line.id, line.soft) }]}>
+        <Text style={[styles.examFormatText, { color: lineInk(line.id, line.edge) }]}>
           {(section.id === 'chinese' ? LINE_COPY.cscaFormatChinese : LINE_COPY.cscaFormatScience)[locale]}
         </Text>
         <Text style={styles.examNote}>{LINE_COPY.cscaNote[locale]}</Text>
@@ -775,7 +775,7 @@ function ExploreLink(props: { line: Line; locale: Locale; onPress: () => void })
       style={({ pressed }) => [styles.explore, { borderColor: props.line.color }, pressed && styles.pressed]}
     >
       <Text style={styles.exploreTitle}>{LINE_COPY.exploreTitle[props.locale]}</Text>
-      <Text style={[styles.exploreLink, { color: props.line.edge }]}>{LINE_COPY.exploreLink[props.locale]} {EXPLORE_LABEL[props.locale]} →</Text>
+      <Text style={[styles.exploreLink, { color: lineInk(props.line.id, props.line.edge) }]}>{LINE_COPY.exploreLink[props.locale]} {EXPLORE_LABEL[props.locale]} →</Text>
     </Pressable>
   );
 }

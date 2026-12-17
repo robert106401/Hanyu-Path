@@ -162,6 +162,7 @@ Hui 12-17 同时定：
 - 线路色：CSCA 线是橄榄色（`#7D8A2E` / 深 `#59631C` / 浅 `#F1F3DE`），不用琥珀；琥珀只代表场景词。
 - 单词配图默认值（Hui 12-17 同意）：没选过配图的学习者，标准和夜间主题默认 Illustrations（插画），Kids 主题默认 Drawings（卡通线稿属于 Kids 的风格）；选过的永远按自己的选择。Me › Appearance 里 Illustrations 排第一。
 - 界面英文用课本词（Hui 12-17 定）：学习者多数英语不是母语，判定、按钮、提示用直白的词，不用口语里的含蓄说法。答错写 **Incorrect**（不写 Not quite），印尼文 Belum tepat。
+- 线路色随主题（12-17）：线路的浅色底和线路色文字不直接写 `line.soft` / `line.edge`，用 `lineSoft(line.id, line.soft)` 和 `lineInk(line.id, line.edge)`（`src/look*.ts`）。标准主题下就是原色；夜间主题在 `themes.ts` 的 `lineSofts` / `lineInks` 里换成深色底和浅色字（原来夜间是浅色底配浅色字，看不清）。新增线路或新的深色主题要补这两张表，文字对底 ≥4.5:1。
 
 ## 3.1 导航结构（Hui 已定，现状）
 
