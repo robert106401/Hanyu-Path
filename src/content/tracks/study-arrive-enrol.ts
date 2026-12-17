@@ -198,7 +198,7 @@ export const STUDY_ARRIVE_ENROL: Unit = {
           kind: K.Chat,
           speaker: Character.Staff,
           history: [],
-          prompt: say(['同学', '，', '你', '的', '学费', '是', '一', '万', '八', '千', '元', '。'], 'Your tuition fee is 18,000 yuan.', 'Uang kuliahmu 18.000 yuan.'),
+          prompt: say(['同学', '，', '你', '的', '学费', '是', '两', '万', '元', '。'], 'Your tuition fee is 20,000 yuan.', 'Uang kuliahmu 20.000 yuan.'),
           options: [
             {
               reply: say(['太', '贵', '了', '，', '便宜', '一点儿', '吧', '！'], "That's too expensive, give me a discount!", 'Mahal sekali, kurangi sedikit dong!'),
