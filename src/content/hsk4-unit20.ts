@@ -69,15 +69,15 @@ export const HSK4_UNIT20: Unit = {
         {
           kind: K.NewWord,
           word: '严格',
-          example: say(['李明', '的', '父母', '对', '他', '很', '严格', '。'], "Li Ming's parents are very strict with him.", 'Orang tua Li Ming sangat tegas padanya.'),
+          example: say(['丽娜', '的', '父母', '对', '她', '很', '严格', '。'], "Rina's parents are very strict with her.", 'Orang tua Rina sangat tegas padanya.'),
         },
         { kind: K.ChooseMeaning, word: '严格', options: ['严格', '耐心', '态度'] },
         {
           kind: K.NewWord,
           word: '允许',
           example: say(
-            ['他们', '不', '允许', '他', '晚上', '十', '点', '以后', '回', '家', '。'],
-            "They don't allow him to come home after ten at night.",
+            ['他们', '不', '允许', '她', '晚上', '十', '点', '以后', '回', '家', '。'],
+            "They don't allow her to come home after ten at night.",
             'Mereka tidak mengizinkan dia pulang setelah jam sepuluh malam.',
           ),
         },
@@ -122,7 +122,7 @@ export const HSK4_UNIT20: Unit = {
         },
         {
           kind: K.Build,
-          sentence: say(['李明', '的', '父母', '对', '他', '很', '严格', '。'], "Li Ming's parents are very strict with him.", 'Orang tua Li Ming sangat tegas padanya.'),
+          sentence: say(['丽娜', '的', '父母', '对', '她', '很', '严格', '。'], "Rina's parents are very strict with her.", 'Orang tua Rina sangat tegas padanya.'),
           distractors: ['允许', '吗'],
         },
         {
@@ -328,7 +328,7 @@ export const HSK4_UNIT20: Unit = {
         {
           kind: K.NewWord,
           word: '反对',
-          example: say(['李明', '的', '爸爸', '反对', '他', '玩', '游戏', '。'], "Li Ming's dad is against him playing games.", 'Ayah Li Ming tidak setuju dia main game.'),
+          example: say(['丽娜', '的', '爸爸', '反对', '她', '玩', '游戏', '。'], "Rina's dad is against her playing games.", 'Ayah Rina tidak setuju dia main game.'),
         },
         { kind: K.Listen, word: '反对', options: ['反对', '饭店', '方便'] },
         {
@@ -623,7 +623,7 @@ export const HSK4_UNIT20: Unit = {
         },
         {
           kind: K.Build,
-          sentence: say(['在', '生活', '方面', '，', '他', '很', '有', '责任', '。'], 'In daily life he is very responsible.', 'Dalam hal kehidupan sehari-hari, dia sangat bertanggung jawab.'),
+          sentence: say(['在', '生活', '方面', '，', '照顾', '弟弟', '是', '他', '的', '责任', '。'], 'In daily life, looking after his little brother is his responsibility.', 'Dalam hal kehidupan sehari-hari, merawat adiknya adalah tanggung jawabnya.'),
           distractors: ['吗', '对于'],
         },
         { kind: K.Listen, word: '诚实', options: ['诚实', '城市', '成绩'] },
