@@ -6,7 +6,7 @@ import { MIN_SHOWN, useExamStats } from './stats';
 import { et } from './strings';
 
 /**
- * CrowdLine tells how many learners have handed in a paper, once enough have for the number
+ * CrowdLine tells how many times a paper has been handed in (every hand-in counts, so it is times, not people), once often enough for the number
  * to mean something. It never shows their average: before a try that only adds pressure
  * (Hui, 12-17); the average appears beside the learner's own score after they hand in.
  * Every mock paper card uses it (design-system.md).

@@ -12,7 +12,7 @@ const STRINGS = {
   details: { en: 'Details', id: 'Rincian' },
   close: { en: 'Close', id: 'Tutup' },
   questionTypes: { en: 'Question types', id: 'Jenis soal' },
-  tookThis: { en: '{n} learners took this', id: '{n} orang sudah mengerjakan' },
+  tookThis: { en: 'Taken {n} times', id: 'Sudah dikerjakan {n} kali' },
   you: { en: 'You', id: 'Kamu' },
   everyone: { en: 'Average', id: 'Rata-rata' },
   paperSize: { en: '{q} questions · {m} min', id: '{q} soal · {m} mnt' },
