@@ -216,6 +216,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     sessions: [{ days: [1, 3, 4], time: '19:00–19:45' }],
     lessons: 23,
     price: 920000,
+    standardPrice: 1150000,
     path: 'enrollment/7cf0f8de-89a7-45b1-9f01-d23635bf3056',
   },
   {
@@ -226,6 +227,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     sessions: [{ days: [2, 5], time: '19:00–20:30' }],
     lessons: 23,
     price: 920000,
+    standardPrice: 1150000,
     path: 'enrollment/7388f67e-9081-46c6-80ff-03604877d3ac',
   },
   {
