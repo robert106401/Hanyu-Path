@@ -22,7 +22,7 @@ const RULES: Material = {
     { words: say(['买', '了', '七', '天', '以后', '，', '不', '能', '换', '，', '也', '不', '能', '还_huan', '钱', '。'], 'No exchanges or refunds after seven days.', 'Setelah tujuh hari tidak bisa ditukar atau dikembalikan.') },
     { words: say(['衣服', '和', '鞋', '可以', '换', '尺码', '。'], 'Clothes and shoes can be changed for another size.', 'Pakaian dan sepatu bisa ditukar ukurannya.') },
     { words: say(['吃', '的', '东西', '不', '能', '换', '，', '也', '不', '能', '还_huan', '钱', '。'], 'No exchanges or refunds on food.', 'Makanan tidak bisa ditukar atau dikembalikan.') },
-    { words: say(['钱', '三', '天', '以后', '还_huan', '到', '手机', '或者', '银行卡', '上', '。'], 'Refunds reach your phone or bank card within three days.', 'Uang kembali ke ponsel atau kartu bank dalam tiga hari.') },
+    { words: say(['钱', '三', '天', '以后', '还_huan', '到', '手机', '或者', '银行卡', '上', '。'], 'Refunds reach your phone or bank card in three days.', 'Uang kembali ke ponsel atau kartu bank setelah tiga hari.') },
     { words: say(['请', '带', '好', '小票', '，', '标签', '要', '在', '衣服', '上', '。'], 'Bring your receipt and keep the tags on.', 'Bawa struk dan jangan lepas labelnya.') },
   ],
 };
@@ -48,8 +48,8 @@ const HOW_PAID = say(['可以', '。', '你', '有', '小票', '吗', '？'], 'S
 const BY_PHONE = say(['有', '，', '这', '是', '小票', '。', '我', '是', '用', '手机', '买', '的', '。'], "Yes, here's the receipt. I paid by phone.", 'Ada, ini struknya. Saya bayar pakai ponsel.');
 const REFUND_DONE = say(
   ['好', '了', '。', '钱', '三', '天', '以后', '还_huan', '到', '你', '的', '手机', '上', '。'],
-  'Done. The money will go back to your phone within three days.',
-  'Sudah. Uangnya akan masuk ke ponselmu dalam tiga hari.',
+  'Done. The money will go back to your phone in three days.',
+  'Sudah. Uangnya akan masuk ke ponselmu tiga hari lagi.',
 );
 
 /**
@@ -220,9 +220,9 @@ export const LIFE_SHOP_RETURN: Unit = {
           setting: OverhearSetting.VoiceMessage,
           speaker: Character.Friend,
           audio: say(
-            ['那', '件', '衣服', '你', '穿', '了', '吗', '？', '没有', '穿', '的话', '，', '七', '天', '以前', '可以', '拿', '回去', '换', '。'],
-            "Have you worn that top? If not, you can take it back and change it within seven days.",
-            'Baju itu sudah kamu pakai? Kalau belum, dalam tujuh hari bisa dibawa kembali untuk ditukar.',
+            ['那', '件', '衣服', '你', '穿', '了', '吗', '？', '没有', '穿', '的话', '，', '买', '了', '不', '到', '七', '天', '，', '可以', '拿', '回去', '换', '。'],
+            "Have you worn that top? If not, and it's less than seven days since you bought it, you can take it back and change it.",
+            'Baju itu sudah kamu pakai? Kalau belum, dan belum tujuh hari sejak dibeli, bisa dibawa kembali untuk ditukar.',
           ),
           question: { en: 'What does your friend say?', id: 'Apa kata temanmu?' },
           options: [
@@ -238,12 +238,12 @@ export const LIFE_SHOP_RETURN: Unit = {
           speaker: Character.Staff,
           audio: say(
             ['你好', '，', '你', '的', '钱', '我们', '已经', '还_huan', '给', '你', '了', '，', '三', '天', '以后', '到', '银行卡', '上', '。'],
-            "Hello, we've sent your refund. It will reach your bank card within three days.",
-            'Halo, uangmu sudah kami kembalikan. Dalam tiga hari masuk ke kartu bankmu.',
+            "Hello, we've sent your refund. It will reach your bank card in three days.",
+            'Halo, uangmu sudah kami kembalikan. Tiga hari lagi masuk ke kartu bankmu.',
           ),
           question: { en: 'What did the shop tell you?', id: 'Apa kata toko?' },
           options: [
-            { en: 'The refund is sent and reaches your bank card in three days.', id: 'Uang sudah dikirim dan masuk ke kartu bank dalam tiga hari.' },
+            { en: 'The refund is sent and reaches your bank card in three days.', id: 'Uang sudah dikirim dan masuk ke kartu bank tiga hari lagi.' },
             { en: 'You must come back in three days for the money.', id: 'Kamu harus datang lagi tiga hari kemudian untuk mengambil uang.' },
             { en: 'Your new shoes have arrived.', id: 'Sepatu barumu sudah datang.' },
           ],
