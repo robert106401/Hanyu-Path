@@ -152,6 +152,13 @@ function seed() {
     const day = (ago: number) => new Date(today - ago * DAY).toISOString().slice(0, 10);
     deviceRow.run(aid, day(firstAgo), day(last), source, country, lang, platform);
   }
+  // Crawlers and link previews: they only open the app, from one country, and must count nowhere else.
+  const day = new Date(today).toISOString().slice(0, 10);
+  for (let b = 0; b < 12; b++) {
+    const aid = `bot${String(b).padStart(17, '0')}`;
+    for (const name of ['first_open', 'session_start']) insert.run(today - b, day, aid, `b${aid}`.slice(0, 20), name, 'DE', 'en', 'web', '1.4.0', 'hsk', 1, 0, 'direct', null, null, '-', '-');
+    deviceRow.run(aid, day, day, 'direct', 'DE', 'en', 'web');
+  }
 }
 
 const ALL = { days: 30, country: '', lang: '', platform: '', ver: '', level: '', line: '', signed: '', cohort: '' };
@@ -180,6 +187,10 @@ async function main() {
   expect(data.sections.parts.some((r) => r.k === 'review.grammar'), 'screen time is ranked by part');
   expect(data.sections.areaBy.some((r) => r.d === 'level' && r.v === '2'), 'the cross table splits areas by level');
   expect(data.sections.options.some((r) => r.f === 'line' && r.v === 'life'), 'the filter menus list each value');
+  const bots = data.sections.openOnly.find((r) => r.k === 'DE');
+  expect(Number(bots?.devices) === 12, `devices that only opened the app are counted apart (got ${bots?.devices})`);
+  expect(!data.sections.countries.some((r) => r.k === 'DE') && !data.sections.options.some((r) => r.v === 'DE'), 'devices that only opened the app are left out of learner counts');
+  expect(Number(data.sections.funnel[0].opened) <= 160, 'devices that only opened the app are left out of new learners');
   // D1 refuses a compound SELECT of more than 5 parts (SQLite here allows 500), and one refused query fails the whole dashboard.
   for (const [name, sql] of Object.entries(QUERIES)) {
     const parts = (sql.match(/\b(UNION|INTERSECT|EXCEPT)\b/gi) ?? []).length + 1;

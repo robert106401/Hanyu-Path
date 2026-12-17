@@ -62,6 +62,7 @@
   svg { display: block; width: 100%; height: auto; overflow: visible; }
   svg text { fill: var(--text-secondary); font-size: 11px; }
   .tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+  #open-only { margin-top: 12px; }
   .funnel-row { display: grid; grid-template-columns: minmax(0, 150px) minmax(24px, 1fr) max-content; gap: 10px; align-items: center; margin: 6px 0; font-size: 13px; }
   .funnel-row .track { height: 14px; background: var(--seq-0); border-radius: 4px; overflow: hidden; }
   .funnel-row .fill { height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; }
@@ -128,8 +129,9 @@
 
   <section data-panel="overview">
     <section class="tiles" id="kpis"></section>
+    <p class="lead" id="open-only"></p>
     <h2>每天有多少人在学</h2>
-    <p class="lead">活跃 = 当天打开过 App 的设备；新增 = 第一次打开。时间按 UTC 计。</p>
+    <p class="lead">活跃 = 当天打开过 App 且有过操作的设备；新增 = 第一次打开。时间按 UTC 计。</p>
     <div class="grid">
       <div class="card wide"><div class="legend"><span><i style="background:var(--series-1)"></i>活跃人数</span><span><i style="background:var(--series-2)"></i>新增人数</span></div><div id="chart-daily"></div></div>
       <div class="card wide"><h3>每天完成的课数</h3><div id="chart-lessons"></div></div>
