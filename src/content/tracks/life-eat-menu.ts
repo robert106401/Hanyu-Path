@@ -32,9 +32,9 @@ const HOW_MANY = say(['你好', '！', '几', '个', '人', '？'], 'Hello! How 
 const TWO = say(['两', '个', '人', '。'], 'Two people.', 'Dua orang.');
 const WHAT_EAT = say(['请', '坐', '。', '你们', '吃', '什么', '？'], 'Please sit down. What will you eat?', 'Silakan duduk. Mau makan apa?');
 const ORDER_FOOD = say(
-  ['一', '个', '鸡蛋', '炒饭', '，', '一', '个', '饺子', '。'],
-  'One egg fried rice and one dumplings.',
-  'Satu nasi goreng telur, satu pangsit.',
+  ['鸡蛋', '炒饭', '和', '饺子', '。'],
+  'Egg fried rice and dumplings.',
+  'Nasi goreng telur dan pangsit.',
 );
 const WHAT_DRINK = say(['你们', '喝', '什么', '？'], 'What will you drink?', 'Mau minum apa?');
 const ORDER_DRINK = say(['一', '杯', '可乐', '，', '一', '杯', '茶', '。'], 'One cola and one tea.', 'Satu kola, satu teh.');
