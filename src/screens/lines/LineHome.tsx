@@ -474,7 +474,7 @@ function StopCard(props: LineHomeProps & { stop: LineStop; state: StopState }) {
   const soon = state === StopState.Soon;
   const [expanded, setExpanded] = useState(state === StopState.Next);
   return (
-    <View style={[styles.stopCard, cardShape, state === StopState.Next && { borderColor: line.color, borderWidth: 2 }, soon && styles.stopSoon]}>
+    <View style={[styles.stopCard, cardShape, soon && styles.stopSoon]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={stop.title[locale]}
@@ -495,17 +495,17 @@ function StopCard(props: LineHomeProps & { stop: LineStop; state: StopState }) {
           </Text>
         </View>
         {state === StopState.Next && !expanded && (
-          <View style={[styles.pill, { backgroundColor: line.color }]}>
+          <View style={styles.pill}>
             <Text style={styles.pillText}>{LINE_COPY.start[locale]}</Text>
           </View>
         )}
-        {state === StopState.Done && <Text style={[styles.tick, { color: line.color }]}>✓</Text>}
+        {state === StopState.Done && <Text style={styles.tick}>✓</Text>}
       </Pressable>
       {unit && expanded && (
         <View style={styles.stopBody}>
           {unit.goal && (
-            <View style={[styles.goal, { backgroundColor: lineSoft(line.id, line.soft) }]}>
-              <Text style={[styles.goalLabel, { color: lineInk(line.id, line.edge) }]}>{LINE_COPY.goal[locale]}</Text>
+            <View style={styles.goal}>
+              <Text style={styles.goalLabel}>{LINE_COPY.goal[locale]}</Text>
               <Text style={styles.goalText}>{unit.goal[locale]}</Text>
             </View>
           )}
@@ -521,16 +521,16 @@ function StopCard(props: LineHomeProps & { stop: LineStop; state: StopState }) {
                 accessibilityLabel={lesson.title[locale]}
                 disabled={locked}
                 onPress={() => props.onStart(lesson)}
-                style={({ pressed }) => [styles.lesson, current && { borderColor: line.color, backgroundColor: lineSoft(line.id, line.soft) }, pressed && styles.pressed]}
+                style={({ pressed }) => [styles.lesson, current && styles.lessonCurrent, pressed && styles.pressed]}
               >
-                <View style={[styles.lessonNo, finished && { backgroundColor: line.color, borderColor: line.color }, current && { borderColor: line.color }]}>
-                  <Text style={[styles.lessonNoText, finished && { color: '#fff' }, current && { color: lineInk(line.id, line.edge) }]}>{finished ? '✓' : i + 1}</Text>
+                <View style={[styles.lessonNo, finished && styles.lessonNoDone, current && styles.lessonNoCurrent]}>
+                  <Text style={[styles.lessonNoText, finished && { color: '#fff' }, current && { color: UI.primaryInk }]}>{finished ? '✓' : i + 1}</Text>
                 </View>
                 <Text numberOfLines={1} style={[styles.lessonTitle, locked && { color: UI.muted }]}>
                   {lesson.title[locale]}
                 </Text>
                 {current && (
-                  <View style={[styles.pill, { backgroundColor: line.color }]}>
+                  <View style={styles.pill}>
                     <Text style={styles.pillText}>{LINE_COPY.start[locale]}</Text>
                   </View>
                 )}
@@ -555,8 +555,8 @@ export function WorkTower(props: LineHomeProps) {
   const section = line.sections[floor];
   const floors = line.sections.filter((s) => !s.pack);
   const packs = line.sections.filter((s) => s.pack);
-  const stations = floors.map((s) => stationOf(s.id, s.icon, s.name[locale].replace(/^\dF /, ''), [s], completed));
-  if (packs.length > 0) stations.push(stationOf('packs', `${floors.length + 1}F`, LINE_COPY.packs[locale], packs, completed));
+  const stations = floors.map((s) => stationOf(s.id, s.icon, s.name[locale], [s], completed));
+  if (packs.length > 0) stations.push(stationOf('packs', String(floors.length + 1), LINE_COPY.packs[locale], packs, completed));
   const openPacks = () => setFloor(line.sections.indexOf(packs[Math.max(0, packs.findIndex((s) => s.stops.some((st) => st.unit && !unitDone(st.unit, completed))))]));
   return (
     <ScrollView contentContainerStyle={styles.scroll}>
@@ -795,14 +795,15 @@ const styles = StyleSheet.create({
   stopEmblem: { fontFamily: FONT.hanzi, fontSize: 22, fontWeight: '900' },
   stopTitle: { fontSize: 15, fontWeight: '800' },
   stopDetail: { fontSize: 13, color: UI.muted, marginTop: 2 },
-  tick: { fontSize: 20, fontWeight: '900' },
-  pill: { borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7 },
+  tick: { fontSize: 20, fontWeight: '900', color: UI.primaryInk },
+  // Start is the app's one primary action on every line; the line colour stays on the station strip (rule G2).
+  pill: { borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: UI.primary },
   pillText: { color: '#fff', fontSize: 13, fontWeight: '800' },
   stopBody: { paddingHorizontal: 12, paddingBottom: 12, gap: 8 },
-  goal: { borderRadius: 12, padding: 10, gap: 2 },
+  goal: { borderRadius: 12, padding: 10, gap: 2, backgroundColor: UI.bg, borderWidth: 1, borderColor: UI.line },
   sceneRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8, paddingHorizontal: 2 },
   sceneWords: { fontFamily: FONT.hanzi, fontSize: 15, fontWeight: '800', color: SCENE_INK.ink },
-  goalLabel: { fontSize: 11, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 0.5 },
+  goalLabel: { fontSize: 11, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 0.5, color: UI.muted },
   goalText: { fontSize: 14, fontWeight: '700', lineHeight: 20 },
   lesson: {
     flexDirection: 'row',
@@ -814,6 +815,9 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 10,
   },
+  lessonCurrent: { borderColor: UI.primary, backgroundColor: UI.primarySoft },
+  lessonNoDone: { backgroundColor: UI.primary, borderColor: UI.primary },
+  lessonNoCurrent: { borderColor: UI.primary },
   lessonNo: { width: 26, height: 26, borderRadius: 13, borderWidth: 1.5, borderColor: UI.lineEdge, alignItems: 'center', justifyContent: 'center' },
   lessonNoText: { fontSize: 13, fontWeight: '800', color: UI.muted },
   lessonTitle: { flex: 1, fontSize: 15, fontWeight: '700' },

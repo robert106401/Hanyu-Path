@@ -232,8 +232,8 @@ export const WORK: Line = {
   sections: [
     {
       id: '1f',
-      name: { en: '1F First job', id: '1F Kerja pertama' },
-      icon: '1F',
+      name: { en: 'First job', id: 'Kerja pertama' },
+      icon: '1',
       stops: [
         stop(WORK_FIRST_DAY.id, WORK_FIRST_DAY.title.en, WORK_FIRST_DAY.title.id, 3, WORK_FIRST_DAY),
         stop(WORK_1F_TASKS.id, WORK_1F_TASKS.title.en, WORK_1F_TASKS.title.id, 3, WORK_1F_TASKS),
@@ -246,8 +246,8 @@ export const WORK: Line = {
     },
     {
       id: '2f',
-      name: { en: '2F Job hunt', id: '2F Cari kerja' },
-      icon: '2F',
+      name: { en: 'Job hunt', id: 'Cari kerja' },
+      icon: '2',
       stops: [
         stop(WORK_2F_AD.id, WORK_2F_AD.title.en, WORK_2F_AD.title.id, 4, WORK_2F_AD),
         stop(WORK_2F_CV.id, WORK_2F_CV.title.en, WORK_2F_CV.title.id, 4, WORK_2F_CV),
@@ -261,8 +261,8 @@ export const WORK: Line = {
     },
     {
       id: '3f',
-      name: { en: '3F On the job', id: '3F Di tempat kerja' },
-      icon: '3F',
+      name: { en: 'On the job', id: 'Di tempat kerja' },
+      icon: '3',
       stops: [
         stop(WORK_3F_REPORT.id, WORK_3F_REPORT.title.en, WORK_3F_REPORT.title.id, 4, WORK_3F_REPORT),
         stop(WORK_3F_PHONE.id, WORK_3F_PHONE.title.en, WORK_3F_PHONE.title.id, 4, WORK_3F_PHONE),

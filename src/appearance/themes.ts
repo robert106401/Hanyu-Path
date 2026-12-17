@@ -123,8 +123,8 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
       locked: '#262A4D',
       lockedEdge: '#4F5590',
       // Green like Standard: the old pink sat too close to the error red and the HSK 1 red (rule G1).
-      primary: '#25A866',
-      primaryEdge: '#1C8A52',
+      primary: '#1D874F',
+      primaryEdge: '#156B3D',
       primaryInk: '#5FD79B',
       primarySoft: '#163A2E',
       primaryLine: '#2A6B4C',
@@ -146,7 +146,7 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
     levelTints: ['#2E1D33', '#15302A', '#172A44', '#261E44'],
     lineSofts: { life: '#15332F', work: '#1C2748', study: '#2A2148', csca: '#2B2F1C' },
     lineInks: { hsk: '#FF9A8F', life: '#5FD3BF', work: '#9DB4EE', study: '#C3A2EA', csca: '#C6D27A' },
-    swatch: ['#12142A', '#25A866', '#3DDCFF'],
+    swatch: ['#12142A', '#1D874F', '#3DDCFF'],
   },
 };
 
