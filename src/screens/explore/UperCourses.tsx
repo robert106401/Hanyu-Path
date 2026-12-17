@@ -5,7 +5,8 @@ import { ChipRow } from '../../components/ChipRow';
 import { Text } from '../../components/Text';
 import type { Gloss, Locale } from '../../content/types';
 import { UperLink, uperUrl } from '../../partners/uper';
-import { ClassSize, UPER_CLASSES_CHECKED, upcomingClasses, uperClassUrl, type UperClass } from '../../partners/uperClasses';
+import { ClassSize, upcomingClasses, uperClassUrl, type UperClass } from '../../partners/uperClasses';
+import { useUperData } from '../../partners/uperFeed';
 import { UI } from '../../theme';
 import { openOutbound } from '../../analytics/usageData';
 import { Outbound } from '../../analytics/events';
@@ -67,7 +68,6 @@ const DAY: Record<Locale, readonly string[]> = {
 /** ALL is the level filter value that keeps every class. */
 const ALL = 'all';
 type LevelFilter = UperClass['level'] | typeof ALL;
-const LEVELS: readonly LevelFilter[] = [ALL, 1, 2, 3, 4];
 type SizeFilter = ClassSize | typeof ALL;
 const SIZES: readonly SizeFilter[] = [ALL, ClassSize.Standard, ClassSize.Small, ClassSize.OneToOne];
 const SIZE_SHORT: Record<ClassSize, Gloss> = {
@@ -91,7 +91,10 @@ const today = () => new Date().toISOString().slice(0, 10);
 export function UperCourses(props: { locale: Locale }) {
   const { locale } = props;
   const [filters, setFilters] = useState<Filters>({ level: ALL, size: ALL });
-  const shown = upcomingClasses(today()).filter(
+  const { classes, classesChecked } = useUperData();
+  const upcoming = upcomingClasses(classes, today());
+  const levels: readonly LevelFilter[] = [ALL, ...[...new Set(upcoming.map((c) => c.level))].sort((a, b) => a - b)];
+  const shown = upcoming.filter(
     (c) => (filters.level === ALL || c.level === filters.level) && (filters.size === ALL || c.size === filters.size),
   );
   return (
@@ -105,7 +108,7 @@ export function UperCourses(props: { locale: Locale }) {
       <Text style={styles.body}>{COPY.intro[locale]}</Text>
       <ChipRow
         label={COPY.level[locale]}
-        values={LEVELS}
+        values={levels}
         selected={filters.level}
         name={(v) => (v === ALL ? COPY.all[locale] : `HSK ${v}`)}
         onSelect={(level) => setFilters({ ...filters, level })}
@@ -133,7 +136,7 @@ export function UperCourses(props: { locale: Locale }) {
       </Pressable>
       <Text style={styles.note}>
         {fill(COPY.checked[locale], {
-          d: dayLabel(UPER_CLASSES_CHECKED, locale),
+          d: dayLabel(classesChecked, locale),
         })}
       </Text>
     </View>

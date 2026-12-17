@@ -1,4 +1,4 @@
-import type { StudyLibrary } from './studyAdvice';
+import { DeadlineKind, type StudyLibrary } from './studyAdvice';
 
 /**
  * SAMPLE_STUDY_LIBRARY is a made-up library for design previews only: it shows how UPER's entries
@@ -17,7 +17,7 @@ export const SAMPLE_STUDY_LIBRARY: StudyLibrary = {
       degrees: ['bachelor', 'master'],
       covers: { en: 'Tuition, housing and a monthly allowance', id: 'Biaya kuliah, asrama, dan uang saku bulanan' },
       minHsk: 4,
-      deadline: '2027-03-31',
+      deadline: { kind: DeadlineKind.Date, date: '2027-03-31' },
       url: 'https://uperedu.com',
       checked: '2026-12-16',
     },
@@ -28,7 +28,7 @@ export const SAMPLE_STUDY_LIBRARY: StudyLibrary = {
       degrees: ['bachelor'],
       covers: { en: 'Half of the tuition fee', id: 'Separuh biaya kuliah' },
       minHsk: 3,
-      deadline: null,
+      deadline: { kind: DeadlineKind.Rolling },
       url: 'https://uperedu.com',
       checked: '2026-12-16',
     },
@@ -39,7 +39,7 @@ export const SAMPLE_STUDY_LIBRARY: StudyLibrary = {
       degrees: ['language'],
       covers: { en: 'Tuition and housing', id: 'Biaya kuliah dan asrama' },
       minHsk: null,
-      deadline: '2027-04-30',
+      deadline: { kind: DeadlineKind.Date, date: '2027-04-30' },
       url: 'https://uperedu.com',
       checked: '2026-12-16',
     },

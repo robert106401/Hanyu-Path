@@ -54,6 +54,7 @@
     "check:neutral": "tsx scripts/check-neutral-tone.ts",
     "check:speaking": "tsx scripts/check-speaking.ts",
     "check:usage": "tsx scripts/check-usage-data.ts",
+    "check:uper-feed": "tsx scripts/check-uper-feed.ts",
     "art:sync": "tsx scripts/art.ts sync",
     "art:missing": "tsx scripts/art.ts missing"
   },

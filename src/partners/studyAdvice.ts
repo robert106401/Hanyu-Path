@@ -131,9 +131,18 @@ export const LibraryKind = {
 } as const;
 export type LibraryKind = (typeof LibraryKind)[keyof typeof LibraryKind];
 
+/** DeadlineKind says what UPER knows about a scholarship's deadline: a date, none (rolling), or not announced yet. */
+export const DeadlineKind = { Date: 'date', Rolling: 'rolling', Unannounced: 'unannounced' } as const;
+
+/** Deadline is a scholarship's application deadline; only a dated one can be reminded about. */
+export type Deadline =
+  | { kind: typeof DeadlineKind.Date; date: string }
+  | { kind: typeof DeadlineKind.Rolling }
+  | { kind: typeof DeadlineKind.Unannounced };
+
 /**
- * Scholarship is one scholarship as UPER lists it. deadline and minHsk are null when the
- * scholarship has none or UPER has not confirmed it; checked is the day UPER last confirmed the entry.
+ * Scholarship is one scholarship as UPER lists it. minHsk is null when the scholarship has none or
+ * UPER has not confirmed it; checked is the day UPER last confirmed the entry.
  */
 export type Scholarship = {
   id: string;
@@ -142,7 +151,7 @@ export type Scholarship = {
   degrees: readonly Degree[];
   covers: Gloss;
   minHsk: number | null;
-  deadline: string | null;
+  deadline: Deadline;
   url: string;
   checked: string;
 };
@@ -175,7 +184,7 @@ export type StudyLibrary = {
   sample: boolean;
 };
 
-/** STUDY_LIBRARY is the live library. It stays empty until UPER's data feed is connected (docs/study-advice.md). */
+/** STUDY_LIBRARY is the bundled library. It stays empty; UPER's entries arrive through its data feed (src/partners/uperFeed.ts, docs/uper-data.md). */
 export const STUDY_LIBRARY: StudyLibrary = { scholarships: [], universities: [], news: [], updated: null, sample: false };
 
 /** libraryCount says how many entries one shelf holds. */

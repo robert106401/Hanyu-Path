@@ -59,4 +59,6 @@ Before changing the grammar book, grammar cards or their examples, read `docs/co
 
 **Usage data:** the app records anonymous usage events for the admin dashboard at /admin (`docs/analytics.md`). A new entry point or action worth measuring gets an event in the same change, and links that leave the app open with `openOutbound`, never `Linking.openURL`. Run `npm run check:usage` after touching `functions/api/events.ts` or `server/`.
 
+**UPER data:** Explore's classes and study library come from UPER Education's data sheet through `src/partners/uperFeed.ts` (`docs/uper-data.md`). Change column rules in that doc and the guide sent to UPER together, and run `npm run check:uper-feed`.
+
 Hui's standing rule: whenever a change or a problem Hui raises about a page is not covered by these rules, add the new rule to the right file in the same change. When Hui sets a new rule, add it the same day.
