@@ -211,8 +211,8 @@ const styles = StyleSheet.create({
   level: { fontSize: 17, fontWeight: '800', color: UI.ink },
   size: { fontSize: 13, fontWeight: '700', color: UI.muted },
   // Teachers from China are what sets these classes apart (Hui 12-17), so it is a tag, not a line of small print.
-  teacher: { alignSelf: 'flex-start', marginTop: 3, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2, backgroundColor: UI.primarySoft },
-  teacherText: { fontSize: 12, fontWeight: '800', color: UI.primaryEdge },
+  teacher: { alignSelf: 'flex-start', marginTop: 3, borderRadius: 999, borderWidth: 1, borderColor: UI.primary, paddingHorizontal: 8, paddingVertical: 1, backgroundColor: UI.primarySoft },
+  teacherText: { fontSize: 12, fontWeight: '800', color: UI.ink },
   when: { fontSize: 14, fontWeight: '700', color: UI.ink, marginTop: 2 },
   meta: { fontSize: 13, color: UI.muted },
   cardFoot: {
