@@ -1,4 +1,6 @@
 import { useReducer, useRef, useState } from 'react';
+import { EventName } from '../analytics/events';
+import { usageData } from '../analytics/usageData';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 import { Text } from '../components/Text';
@@ -40,7 +42,8 @@ type Stage =
  */
 type Phase = { kind: 'play'; n: number; of: number } | { kind: 'gap'; ms: number; endsAt: number };
 
-type State = { stage: Stage; responses: Readonly<Record<number, Response>>; now: number };
+/** State is the paper in progress; entered holds when each section, and then the report, began, for each part's time. */
+type State = { stage: Stage; responses: Readonly<Record<number, Response>>; now: number; entered: readonly number[] };
 
 type Action =
   | { type: 'started'; now: number }
@@ -68,19 +71,20 @@ function examReducer(paper: ExamPaper, cues: readonly Cue[]) {
           turn: false,
           blanks: [],
         };
+  const advance = (state: State, section: number, now: number): State => ({ ...state, now, stage: enter(section, now), entered: [...state.entered, now] });
   return (state: State, action: Action): State => {
     const { stage } = state;
     switch (action.type) {
       case 'started':
-        return { ...state, now: action.now, stage: enter(0, action.now) };
+        return advance({ ...state, entered: [] }, 0, action.now);
       case 'answered':
         return { ...state, responses: { ...state.responses, [action.no]: action.response } };
       case 'ticked': {
         const over = stage.step === 'section' && stage.cue === null && action.now >= stage.endsAt;
-        return { ...state, now: action.now, stage: over ? enter(stage.section + 1, action.now) : stage };
+        return over ? advance(state, stage.section + 1, action.now) : { ...state, now: action.now };
       }
       case 'sectionFinished':
-        return stage.step === 'section' ? { ...state, now: action.now, stage: enter(stage.section + 1, action.now) } : state;
+        return stage.step === 'section' ? advance(state, stage.section + 1, action.now) : state;
     }
     if (stage.step !== 'section') return state;
     switch (action.type) {
@@ -100,7 +104,7 @@ function examReducer(paper: ExamPaper, cues: readonly Cue[]) {
         const blanks = paperQuestions(paper)
           .filter((q) => q.section === stage.section && q.no > 0 && state.responses[q.no] === undefined)
           .map((q) => q.no);
-        if (!blanks.length) return { ...state, now: Date.now(), stage: enter(stage.section + 1, Date.now()) };
+        if (!blanks.length) return advance(state, stage.section + 1, Date.now());
         return { ...state, stage: { ...stage, cue: null, page: 0, phase: null, turn: false, blanks } };
       }
       case 'paged':
@@ -131,7 +135,7 @@ export function ExamScreen(props: Props) {
   const { paper, locale } = props;
   const spec = EXAM_SPECS[paper.level];
   const [cues] = useState(() => recordingOf(paper, 0, spec.listening));
-  const [state, dispatch] = useReducer(examReducer(paper, cues), { stage: { step: 'intro' }, responses: {}, now: Date.now() });
+  const [state, dispatch] = useReducer(examReducer(paper, cues), { stage: { step: 'intro' }, responses: {}, now: Date.now(), entered: [] });
   const recording = useRef<Recording | null>(null);
   const clock = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -194,6 +198,15 @@ export function ExamScreen(props: Props) {
       </View>
     );
 
+  // Handing in also counts how long each part took, so the dashboard shows whether the time is enough.
+  const handIn = (attempt: ExamAttempt) => {
+    state.entered.slice(1).forEach((end, i) => {
+      const part = paper.sections[i];
+      if (part) usageData.track({ name: EventName.ExamPart, item: paper.id, value: Math.round((end - state.entered[i]) / 1000), props: { part: part.kind, at: i } });
+    });
+    props.onHandedIn(attempt);
+  };
+
   if (stage.step === 'report')
     return (
       <Report
@@ -202,9 +215,9 @@ export function ExamScreen(props: Props) {
         state={state}
         locale={locale}
         practisable={props.practisable}
-        onExit={(a) => leave(() => { props.onHandedIn(a); props.onExit(); })}
-        onRetry={(a) => leave(() => { props.onHandedIn(a); props.onRetry(); })}
-        onPractise={(a, skill) => leave(() => { props.onHandedIn(a); props.onPractise(skill); })}
+        onExit={(a) => leave(() => { handIn(a); props.onExit(); })}
+        onRetry={(a) => leave(() => { handIn(a); props.onRetry(); })}
+        onPractise={(a, skill) => leave(() => { handIn(a); props.onPractise(skill); })}
       />
     );
 

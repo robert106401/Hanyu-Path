@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { EventName, LevelArea } from '../analytics/events';
+import { usageData } from '../analytics/usageData';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { levelTint, themeOf } from '../components/levelTheme';
 import { Text } from '../components/Text';
@@ -48,10 +50,15 @@ type Props = {
  */
 export function ExamsScreen(props: Props) {
   const [shelf, setShelf] = useState<ExamShelf>(props.shelf);
+  const showShelf = (next: ExamShelf) => {
+    // CSCA is counted as level 0, so the dashboard can tell it from the HSK levels.
+    usageData.track({ name: EventName.LevelView, item: LevelArea.Exams, value: next === CSCA_SHELF ? 0 : next });
+    setShelf(next);
+  };
   return (
     <View style={styles.screen}>
       <ScreenHeader title={et(props.locale, 'mockExams')} subtitle={shelf === CSCA_SHELF ? ct(props.locale, 'shelfHint') : et(props.locale, 'mockExamsHint')} />
-      <ShelfTabs selected={shelf} exams={props.exams} locale={props.locale} onSelect={setShelf} />
+      <ShelfTabs selected={shelf} exams={props.exams} locale={props.locale} onSelect={showShelf} />
       <ScrollView contentContainerStyle={styles.body}>
         {shelf === CSCA_SHELF ? (
           <CscaExams locale={props.locale} exams={props.exams} onStart={props.onStartCsca} />

@@ -53,12 +53,14 @@ import {
 } from './src/state/progress';
 import { momentsBetween, type Moment } from './src/state/achievements';
 import { changesBetween, type Changes } from './src/state/changes';
-import { buildConfirm, buildReview, dueWords, wordOfSrsKey } from './src/state/srs';
+import { buildConfirm, buildReview, CHECK_UNIT_MAX, CONFIRM_PER_REVIEW, dueWords, wordOfSrsKey } from './src/state/srs';
+import { skippedChecks, type SkippedCheck } from './src/screens/words/wordShelves';
 import { startWeakRound, weakRound, weakSpots, type WeakRoundStart } from './src/state/weakSpots';
 import { grammarTag, typeTag, type Tag } from './src/content/grammarTags';
 import { COLORS, UI } from './src/theme';
 import { EventName, Practice, StartMode, type AnalyticsEvent } from './src/analytics/events';
 import { eventOfAction, learnerOf } from './src/analytics/progressEvents';
+import { screenOf } from './src/analytics/screens';
 import { usageData } from './src/analytics/usageData';
 
 /** Started once at module load so the first render can suspend on it instead of using an effect. */
@@ -78,7 +80,8 @@ type Route =
   | { screen: 'review'; items: readonly SessionItem[]; attempt: number }
   /** grammarPractice drills one grammar book point and comes back to its page. */
   | { screen: 'grammarPractice'; point: number; items: readonly SessionItem[]; attempt: number }
-  | { screen: 'srs'; items: readonly SessionItem[]; attempt: number }
+  /** checking groups the skipped words this review checks by unit, for the results' report. */
+  | { screen: 'srs'; items: readonly SessionItem[]; checking: readonly SkippedCheck[]; attempt: number }
   | { screen: 'weak'; round: WeakRoundStart; attempt: number }
   /** celebrate plays what a session earned, then goes on to the next lesson when the learner chose it, or home. */
   | { screen: 'celebrate'; moments: readonly Moment[]; tab: Tab; next?: Lesson; changes?: Changes }
@@ -122,9 +125,14 @@ function Main() {
       ? { ...saved, locale: browserLocale(), referral: landing.ref ? { code: landing.ref, hidden: false } : saved.referral }
       : saved,
   );
-  const [route, setRoute] = useState<Route>(
-    landing ? { screen: 'landing', invite: landing } : fresh ? { screen: 'firstRun' } : { screen: 'home', tab: Tab.Learn },
-  );
+  const [route, setRoute] = useState<Route>(() => {
+    const first: Route = landing ? { screen: 'landing', invite: landing } : fresh ? { screen: 'firstRun' } : { screen: 'home', tab: Tab.Learn };
+    // The first screen is timed like any other, though it is not counted as a view (docs/analytics.md).
+    const event = eventOfRoute(first);
+    const screen = event && screenOf(event, saved.line);
+    if (screen) usageData.enterScreen(screen);
+    return first;
+  });
   // Every move between screens goes through go, which also counts it as a usage event (docs/analytics.md).
   const go = (next: Route) => {
     const event = eventOfRoute(next);
@@ -212,8 +220,10 @@ function Main() {
         next();
       }}
       onPlaced={(choice) => {
-        usageData.track({ name: EventName.StartSet, item: StartMode.Test, value: choice.units.length });
-        apply(placedAction(choice));
+        // Starting from zero ends here too; it is counted as a beginner start by its startChosen action.
+        const action = placedAction(choice);
+        if (action.type === 'testPassed') usageData.track({ name: EventName.StartSet, item: StartMode.Test, value: choice.units.length });
+        apply(action);
         next();
       }}
     />
@@ -470,6 +480,7 @@ function Main() {
           key={`srs-${route.attempt}`}
           items={route.items}
           mode={SessionMode.Srs}
+          checking={route.checking}
           locale={progress.locale}
           totalXp={progress.xp}
           onExit={() => go({ screen: 'home', tab: Tab.Words })}
@@ -527,10 +538,18 @@ function Main() {
               completed={progress.completed}
               line={progress.line}
               deck={progress.deck}
+              skipped={progress.skipped}
               toConfirm={wordsToConfirm(progress)}
               locale={progress.locale}
-              onReview={() => go({ screen: 'srs', items: buildReview(progress.deck, new Date(), wordsToConfirm(progress)), attempt: Date.now() })}
-              onConfirm={(words) => go({ screen: 'srs', items: buildConfirm(progress.deck, words), attempt: Date.now() })}
+              onReview={() => {
+                const skipped = wordsToConfirm(progress);
+                const checking = skippedChecks(skipped.slice(0, CONFIRM_PER_REVIEW), skipped);
+                go({ screen: 'srs', items: buildReview(progress.deck, new Date(), skipped), checking, attempt: Date.now() });
+              }}
+              onConfirm={(words) => {
+                const checking = skippedChecks(words.slice(0, CHECK_UNIT_MAX), wordsToConfirm(progress));
+                go({ screen: 'srs', items: buildConfirm(progress.deck, words), checking, attempt: Date.now() });
+              }}
             />
           )}
           {tab === Tab.Grammar && (
@@ -659,6 +678,7 @@ const practiceDone = (item: Practice, r: SessionResult): AnalyticsEvent => ({
 function eventOfRoute(route: Route): AnalyticsEvent | null {
   switch (route.screen) {
     case 'home':
+      if (route.tab === Tab.Grammar && route.point !== undefined) return { name: EventName.GrammarOpen, item: String(route.point) };
       return { name: EventName.View, item: route.tab === Tab.Explore ? `explore.${route.section ?? ExploreSection.Study}` : route.tab };
     case 'lesson':
       return { name: EventName.LessonStart, item: route.lesson.id };

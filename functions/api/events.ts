@@ -17,10 +17,13 @@ const EVENT_NAMES = new Set([
   'first_open', 'session_start', 'view', 'goals_chosen', 'start_set', 'lesson_start', 'lesson_done', 'lesson_quit',
   'practice_start', 'practice_done', 'exam_start', 'exam_done', 'test_start', 'test_done', 'check_start', 'check_done',
   'link_open', 'plan_pick', 'share', 'talk_waitlist', 'sign_in', 'line_change', 'locale_change',
+  'screen_time', 'level_view', 'grammar_open', 'word_open', 'video_play', 'exam_part', 'onboard_step', 'theme_change',
 ]);
 
 const DEVICE_ID = /^[a-z0-9]{12,40}$/;
 const TOKEN = /^[a-z0-9._-]{1,40}$/i;
+/** GOALS is the learner's goals joined with "+", e.g. "hsk+work". */
+const GOALS = /^[a-z+]{1,60}$/;
 /** MAX_EVENTS is the most events one request may carry; the app sends at most 40. */
 const MAX_EVENTS = 50;
 /** MAX_PROPS bounds one event's props as JSON text, so one event cannot fill the database. */
@@ -76,6 +79,8 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
     line: text(l.line, TOKEN, '-'),
     level: typeof l.level === 'number' && Number.isInteger(l.level) ? l.level : 0,
     signed: l.signedIn === true ? 1 : 0,
+    goals: text(l.goals, GOALS, '-'),
+    theme: text(l.theme, TOKEN, '-'),
   };
   const rows = events.flatMap((e) => readEvent(e, sent, now) ?? []);
   if (rows.length === 0) return empty(204);
@@ -83,11 +88,11 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
   const db = env.STATS;
   await ensureUsageSchema(db);
   const insert = db.prepare(
-    `INSERT INTO events (at, day, aid, sid, name, country, lang, platform, ver, line, level, signed, item, value, props)
-     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)`,
+    `INSERT INTO events (at, day, aid, sid, name, country, lang, platform, ver, line, level, signed, item, value, props, goals, theme)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17)`,
   );
   const statements: D1Statement[] = rows.map((r) =>
-    insert.bind(r.at, utcDay(r.at), id, r.sid, r.name, ctx.country, ctx.lang, ctx.platform, ctx.ver, ctx.line, ctx.level, ctx.signed, r.item, r.value, r.props),
+    insert.bind(r.at, utcDay(r.at), id, r.sid, r.name, ctx.country, ctx.lang, ctx.platform, ctx.ver, ctx.line, ctx.level, ctx.signed, r.item, r.value, r.props, ctx.goals, ctx.theme),
   );
   // The device row keeps its first day and source; later batches only move its last day and language on.
   const first = rows.find((r) => r.name === 'first_open');

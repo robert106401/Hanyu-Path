@@ -1,7 +1,9 @@
 /**
  * check-design is the machine half of the design review (docs/design-review.md). It reads
  * the lines a branch adds to screen code and flags the ones that break a rule already set in
- * docs/design-system.md. Only added lines are checked, so old code is not blamed for a new PR;
+ * docs/design-system.md. Only added lines are checked, so old code is not blamed for a new PR
+ * (an added line that replaces a removed one breaking the same rule in the same file is an edit,
+ * not a new breach);
  * old breaches are listed in design-review.md §6 and fixed in their own PRs.
  *
  * Run: npm run check:design            (against origin/main)
@@ -104,7 +106,17 @@ type Finding = { rule: Rule; file: string; line: number; text: string };
 const base = process.argv[2] ?? 'origin/main';
 const diff = execFileSync('git', ['diff', '--unified=0', '--no-color', `${base}...HEAD`], { encoding: 'utf8', maxBuffer: 64 << 20 });
 
-const findings: Finding[] = [];
+/** matching lists the rules a line of a file breaks. */
+const matching = (file: string, text: string): Rule[] =>
+  UI_CODE.test(file)
+    ? RULES.filter((r) => !(r.files && !r.files.test(file)) && !r.skip?.test(file) && r.pattern.test(text) && (r.keep?.(text) ?? true))
+    : [];
+
+const found: Finding[] = [];
+// removed counts, per file and rule, the lines the branch takes out that broke the rule. An added
+// line that breaks it again is an edit of old code (say, a new handler on an existing <Modal>),
+// not a new breach, so it is let through, one removed line for one added line.
+const removed = new Map<string, number>();
 let file = '';
 let line = 0;
 for (const row of diff.split('\n')) {
@@ -112,21 +124,29 @@ for (const row of diff.split('\n')) {
     file = row.slice(4).replace(/^b\//, '');
     continue;
   }
+  if (row.startsWith('--- ')) continue;
   const hunk = /^@@ -\S+ \+(\d+)/.exec(row);
   if (hunk) {
     line = Number(hunk[1]);
     continue;
   }
-  if (!row.startsWith('+') || row.startsWith('+++')) continue;
+  if (row.startsWith('-')) {
+    for (const rule of matching(file, row.slice(1))) removed.set(`${file}|${rule.id}`, (removed.get(`${file}|${rule.id}`) ?? 0) + 1);
+    continue;
+  }
+  if (!row.startsWith('+')) continue;
   const text = row.slice(1);
   const at = line++;
-  if (!UI_CODE.test(file)) continue;
-  for (const rule of RULES) {
-    if (rule.files && !rule.files.test(file)) continue;
-    if (rule.skip?.test(file)) continue;
-    if (rule.pattern.test(text) && (rule.keep?.(text) ?? true)) findings.push({ rule, file, line: at, text: text.trim() });
-  }
+  for (const rule of matching(file, text)) found.push({ rule, file, line: at, text: text.trim() });
 }
+
+const findings = found.filter((f) => {
+  const key = `${f.file}|${f.rule.id}`;
+  const left = removed.get(key) ?? 0;
+  if (left === 0) return true;
+  removed.set(key, left - 1);
+  return false;
+});
 
 const errors = findings.filter((f) => f.rule.severity === Severity.Error);
 for (const f of findings) {

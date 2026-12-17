@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from 'react';
+import { EventName } from '../../analytics/events';
+import { usageData } from '../../analytics/usageData';
 import type { LineId } from '../../content/lines';
 import type { Locale } from '../../content/types';
 import { startingLine } from '../lines/LineHome';
@@ -46,7 +48,12 @@ export function FirstRun(props: {
   const { account } = useAccount();
   // The front door shows only where accounts exist and nobody is signed in yet; signing in there moves straight on.
   const askAccount = account.status === AccountStatus.Guest;
-  const [chosen, setStep] = useState<FirstRunStep>(props.intro ? { kind: 'intro' } : { kind: 'goal', goals: [] });
+  const [chosen, setChosen] = useState<FirstRunStep>(props.intro ? { kind: 'intro' } : { kind: 'goal', goals: [] });
+  // Each step reached is counted, so the dashboard shows where new learners stop (docs/analytics.md).
+  const setStep = (next: FirstRunStep) => {
+    usageData.track({ name: EventName.OnboardStep, item: next.kind });
+    setChosen(next);
+  };
   const step: FirstRunStep = chosen.kind === 'account' && !askAccount ? { kind: 'goal', goals: [] } : chosen;
   const top = <LocaleSwitch locale={props.locale} onLocale={props.onLocale} />;
   // The questions are counted without the intro and the account: goals, the level when it is asked, and the line map.

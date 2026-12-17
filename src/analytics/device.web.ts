@@ -38,10 +38,11 @@ export const arrivalSource = (): string => ARRIVAL;
 export const browserOptsOut = (): boolean =>
   typeof navigator !== 'undefined' && (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
 
-/** onLeave calls back when the tab is hidden or closed, which on phones may be the last chance to run. */
-export function onLeave(callback: () => void): void {
+/**
+ * onVisibility calls back when the tab is hidden or closed (false: on phones perhaps the last chance
+ * to send anything) and when it is shown again (true), so time on a screen counts only while it is seen.
+ */
+export function onVisibility(callback: (visible: boolean) => void): void {
   if (typeof document === 'undefined') return;
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') callback();
-  });
+  document.addEventListener('visibilitychange', () => callback(document.visibilityState === 'visible'));
 }

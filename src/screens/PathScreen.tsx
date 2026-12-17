@@ -1,4 +1,6 @@
 import { memo, useDeferredValue, useRef, useState } from 'react';
+import { EventName, LevelArea } from '../analytics/events';
+import { usageData } from '../analytics/usageData';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
 import Animated, { Easing, FadeIn, FadeInDown, Keyframe } from 'react-native-reanimated';
 import { levelTone, Medal } from '../celebration/art';
@@ -175,6 +177,10 @@ export function PathScreen(props: Props) {
   const passed = passedLessons(props.progress);
   const reached = currentLevel(props.progress);
   const [level, setLevel] = useState<HskLevel>(reached);
+  const showLevel = (next: HskLevel) => {
+    usageData.track({ name: EventName.LevelView, item: LevelArea.Learn, value: next });
+    setLevel(next);
+  };
   // The tab lights up at once while the level's path, thousands of views on HSK 4–6, renders behind
   // it at low priority. A tap that comes before it is done drops the half-built path instead of
   // queueing behind it, so quick taps never leave the tabs, the bar or Me waiting.
@@ -247,7 +253,7 @@ export function PathScreen(props: Props) {
         locale={locale}
         onSelect={(next) => {
           setArrived(undefined);
-          setLevel(next);
+          showLevel(next);
         }}
       />
 
@@ -260,7 +266,7 @@ export function PathScreen(props: Props) {
         arrived={arrived}
         onStart={props.onStart}
         onLine={props.onLine}
-        onLevel={setLevel}
+        onLevel={showLevel}
         onOffer={setOffer}
       />
       )}
