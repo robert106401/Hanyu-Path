@@ -471,7 +471,7 @@ export const HSK4_UNIT24: Unit = {
           speaker: Character.Li,
           prompt: say(
             [
-              '这', '本', '杂志', '有', '很', '多', '读者', '。', '里面', '有', '小说', '，', '文章', '，', '笑话', '等', '，', '内容', '很', '丰富', '。', '还', '有', '很', '多', '图', '。',
+              '这', '本', '杂志', '有', '很', '多', '读者', '。', '里面', '有', '小说', '、', '文章', '、', '笑话', '等', '，', '内容', '很', '丰富', '。', '还', '有', '很', '多', '图', '。',
               '为什么', '这', '本', '杂志', '有', '很', '多', '读者', '？',
             ],
             'This magazine has many readers. It has stories, articles, jokes and more, so the content is rich. There are also lots of pictures. Why does this magazine have many readers?',
