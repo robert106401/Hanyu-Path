@@ -44,6 +44,21 @@ export const MAX_HIGHLIGHTS = 3;
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: '1.3.0',
+    date: '2026-12-17',
+    highlights: [
+      {
+        kind: NoteKind.New,
+        text: { en: 'Help us improve Mandarin Lines, in Me › Privacy', id: 'Bantu kami menyempurnakan Mandarin Lines, di Saya › Privasi' },
+        why: {
+          en: 'Anonymous data shows us which lessons are too hard and where learners get stuck, so we fix those first. You can turn it off at any time.',
+          id: 'Data anonim menunjukkan pelajaran mana yang terlalu sulit dan di mana pelajar kesulitan, jadi itu yang kami perbaiki dulu. Kamu bisa mematikannya kapan saja.',
+        },
+      },
+    ],
+    notes: [],
+  },
+  {
     version: '1.2.0',
     date: '2026-12-16',
     highlights: [

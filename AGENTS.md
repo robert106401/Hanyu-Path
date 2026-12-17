@@ -57,4 +57,6 @@ Before changing the grammar book, grammar cards or their examples, read `docs/co
 
 **Content review gate:** any PR that changes learning content (`src/content/`, `src/exam/`, `src/grammar/`, `src/partners/`, `data/`, `assets/art/words/`, content docs) is blocked by the `content-review` check until the content review thread has reviewed its latest commit and added the label `content-review-passed`. Every new push removes the label. Never merge while that check is red, and never add the label yourself. See `docs/content-rules/review.md`.
 
+**Usage data:** the app records anonymous usage events for the admin dashboard at /admin (`docs/analytics.md`). A new entry point or action worth measuring gets an event in the same change, and links that leave the app open with `openOutbound`, never `Linking.openURL`. Run `npm run check:usage` after touching `functions/api/events.ts` or `server/`.
+
 Hui's standing rule: whenever a change or a problem Hui raises about a page is not covered by these rules, add the new rule to the right file in the same change. When Hui sets a new rule, add it the same day.

@@ -43,13 +43,16 @@ export type AfterSession = (typeof AfterSession)[keyof typeof AfterSession];
 /** SessionResult is what a finished session reports back to saved progress. */
 export type SessionResult = { xp: number; ms: number; missed: readonly string[]; keys: readonly string[]; after: AfterSession };
 
+/** SessionLeft says where a learner left a session early: the question they were on, of how many, and whether hearts ran out. */
+export type SessionLeft = { at: number; of: number; key: string; failed: boolean };
+
 type Props = {
   items: readonly SessionItem[];
   mode: SessionMode;
   locale: Locale;
   /** totalXp is the learner's XP before this session, for the level bar on the results screen. */
   totalXp: number;
-  onExit: () => void;
+  onExit: (left: SessionLeft) => void;
   /** onAnswer hears every graded answer of an exercise from the course (not word reviews, whose keys are words). */
   onAnswer?: (key: string, correct: boolean) => void;
   onComplete: (result: SessionResult) => void;
@@ -81,6 +84,8 @@ export function SessionScreen(props: Props) {
   const heartScale = useSharedValue(1);
   const heartStyle = useAnimatedStyle(() => ({ transform: [{ scale: heartScale.value }] }));
   const { phase } = session;
+  const leave = (failed: boolean) =>
+    props.onExit({ at: session.position, of: session.queue.length, key: session.queue[session.position]?.key ?? '', failed });
 
   if (phase.kind === 'finished' && props.weak) {
     const keys = [...new Set(session.queue.map((i) => i.key))];
@@ -124,7 +129,7 @@ export function SessionScreen(props: Props) {
         <Text style={styles.endHint}>{t(locale, 'outOfHeartsHint')}</Text>
         <View style={styles.endButtons}>
           <Button label={t(locale, 'retry')} onPress={() => dispatch({ type: 'restarted', items: props.items })} />
-          <Button label={t(locale, 'backToPath')} tone={ButtonTone.Quiet} onPress={props.onExit} />
+          <Button label={t(locale, 'backToPath')} tone={ButtonTone.Quiet} onPress={() => leave(true)} />
         </View>
       </View>
     );
@@ -151,7 +156,7 @@ export function SessionScreen(props: Props) {
   return (
     <View style={styles.screen}>
       <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Close lesson" onPress={props.onExit} style={({ pressed }) => [styles.close, pressed && styles.pressed]}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Close lesson" onPress={() => leave(false)} style={({ pressed }) => [styles.close, pressed && styles.pressed]}>
           <Svg width={22} height={22} viewBox="0 0 24 24">
             <Path d="M5 5l14 14M19 5L5 19" stroke={COLORS.lockedEdge} strokeWidth={3.2} strokeLinecap="round" />
           </Svg>

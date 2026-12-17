@@ -1,12 +1,14 @@
 import { Cover } from './Cover';
 import { useState } from 'react';
-import { Linking, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { ChipRow } from '../../components/ChipRow';
 import { Text } from '../../components/Text';
 import { Button, ButtonTone } from '../../components/ui';
 import type { Gloss, Locale } from '../../content/types';
 import { PREP_PROGRAMS, PrepFocus, PrepFormat, PrepKind, providerOf, type PrepProgram } from '../../partners/prep';
 import { UI } from '../../theme';
+import { openOutbound } from '../../analytics/usageData';
+import { Outbound } from '../../analytics/events';
 
 const COPY = {
   intro: {
@@ -166,12 +168,12 @@ function ProgramCard(props: { program: PrepProgram; locale: Locale }) {
         ))}
       </View>
       {p.entry && <Text style={styles.meta}>{p.entry[locale]}</Text>}
-      <Button label={COPY.enrol[locale]} onPress={() => void Linking.openURL(p.enrolUrl(locale))} />
+      <Button label={COPY.enrol[locale]} onPress={() => openOutbound(Outbound.PathwayEnrol, p.enrolUrl(locale))} />
       {provider.advisorUrl && (
         <Button
           label={COPY.advisor[locale]}
           tone={ButtonTone.Quiet}
-          onPress={() => void Linking.openURL(provider.advisorUrl?.(locale) ?? '')}
+          onPress={() => openOutbound(Outbound.PathwayAdvisor, provider.advisorUrl?.(locale) ?? '')}
         />
       )}
       <Text style={styles.checked}>{fill(COPY.checked[locale], { d: dayLabel(p.checked, locale) })}</Text>
