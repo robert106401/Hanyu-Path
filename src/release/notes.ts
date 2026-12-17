@@ -44,6 +44,21 @@ export const MAX_HIGHLIGHTS = 3;
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: '1.3.1',
+    date: '2026-12-17',
+    highlights: [
+      {
+        kind: NoteKind.Improved,
+        text: { en: 'A clearer bottom bar with new icons', id: 'Bilah bawah lebih jelas dengan ikon baru' },
+        why: {
+          en: 'Learn, Review, Explore, Exams, Talk, in the order you use them. A number on Review shows what is due today; a dot on Explore or Exams means something new was added.',
+          id: 'Belajar, Ulang, Jelajah, Ujian, Bicara, sesuai urutan kamu memakainya. Angka di Ulang menunjukkan yang perlu diulang hari ini; titik di Jelajah atau Ujian berarti ada yang baru.',
+        },
+      },
+    ],
+    notes: [],
+  },
+  {
     version: '1.3.0',
     date: '2026-12-17',
     highlights: [

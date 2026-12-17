@@ -116,7 +116,9 @@
 
 ## 3.1 导航结构（Hui 已定，现状）
 
-- 底栏 5 个，顺序 Learn · Talk · Explore · Review · Exams，**Explore 居中**（未来的重要营收模块，要显眼）。Review 一格包含 Words / Grammar / Videos / Mistakes。
+- 底栏 5 个，顺序 Learn · Review · Explore · Exams · Talk（12-17 Hui 定），**Explore 居中**（未来的重要营收模块，要显眼）。Review 一格包含 Words / Grammar / Videos / Mistakes。
+- 底栏图标（12-17 Hui 选 C “线路站点”）：按 Mandarin Lines 换乘站 logo 的地铁线语言画，24 网格、2 点圆头线条，每个图标带一个“站点圆环”（Learn 两站一段线、Review 回环线、Explore 指南针、Exams 终点旗、Talk 对话气泡）。未选中线条用 `UI.muted`、站点空心；选中线条和站点用 `UI.primary`、站点填实，并在底栏顶边亮一段 28×3 的主色线（像地铁图上点亮的一段），不加衬底方框。图标只在 `TabBar.tsx` 里用 SVG 画，颜色跟主题走，不用图片。
+- 底栏角标（12-17 定）：**数字 = 今天要做的事**，只用在 Review（到期复习词 + 未订正错题），超过 99 显示 99+，清零即消失。**圆点 = 有新东西**，不带数字：Explore 新增合作课程/班级、Exams 新增模拟卷时亮，点开该标签就灭（本机记在 `mandarinlines.tabsSeen`，首次使用不亮；逻辑在 `src/state/tabNews.ts`）。Learn、Talk 不加角标；一格最多一个标记；颜色用主题主色，不用警告红；不用角标做营销提醒。
 - **Me 不在底栏**：从首页顶栏左侧“头像+连续天数+经验”整块进入（游客显示空头像）。打开 Me 时底栏不高亮任何一格，Me 顶部 ‹ 回 Learn。
 - 授权和隐私类开关的文案（Hui 12-17 定）：标题写这件事对用户的好处，不写技术动作。例：写 “Help us improve Mandarin Lines”，不写 “Share anonymous usage data”；说明先讲能让产品哪里变好，再讲匿名、可随时关。
 - 开关（12-17 设计审核定）：一律用共用组件 `src/components/Toggle.tsx`，不直接用 React Native 的 `Switch`。开时轨道 `UI.primary`、关时 `UI.muted`（在卡片上对比度 ≥3:1，夜间主题也看得见），圆点 `UI.surface`，颜色跟主题走。例：Me › Privacy 的使用数据开关、留学咨询“发送学习数据”开关。
