@@ -24,6 +24,7 @@ export function SegmentedTabs<Id extends string>(props: { segments: readonly Seg
             accessibilityState={{ selected: on }}
             accessibilityLabel={seg.name}
             onPress={() => props.onSelect(seg.id)}
+            hitSlop={TOUCH_SLOP}
             style={({ pressed }) => [styles.segment, on && styles.segmentOn, pressed && styles.pressed]}
           >
             {seg.lead}
@@ -38,6 +39,9 @@ export function SegmentedTabs<Id extends string>(props: { segments: readonly Seg
   );
 }
 
+/** TOUCH_SLOP stretches a segment's touch area over the track's padding, so the 36pt segment answers to a 44pt tap. */
+const TOUCH_SLOP = { top: 4, bottom: 4 };
+
 const styles = StyleSheet.create({
   track: { flexDirection: 'row', gap: 2, padding: 4, borderRadius: 14, backgroundColor: UI.line },
   segment: {
@@ -49,6 +53,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 4,
+    minHeight: 36,
     paddingVertical: 8,
     paddingHorizontal: 3,
     borderRadius: 10,

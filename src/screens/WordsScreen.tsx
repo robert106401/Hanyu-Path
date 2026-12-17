@@ -220,8 +220,7 @@ export function WordsScreen(props: {
               <ShelfTab
                 key={s.key}
                 name={s.name[locale]}
-                learned={c.known}
-                total={c.total}
+                note={`${c.known}/${c.total}`}
                 on={!searching && s.key === shelf.key}
                 onPress={() => pickShelf(s.key)}
                 onLayout={s.key === shelf.key ? revealShelf : undefined}
