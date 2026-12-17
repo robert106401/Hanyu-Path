@@ -5,7 +5,7 @@ import { Text } from '../../components/Text';
 import { Button, ButtonTone } from '../../components/ui';
 import type { Locale } from '../../content/types';
 import { roundResults, type WeakFocus } from '../../state/weakSpots';
-import { COLORS, UI } from '../../theme';
+import { COLORS, UI, RADIUS } from '../../theme';
 import { tagName, wt } from './strings';
 
 /** GOOD_ROUND is the share right that reads as getting better for a weak spot with no earlier answers. */
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
   kicker: { fontSize: 14, fontWeight: '700', color: UI.muted },
   title: { fontSize: 30, fontWeight: '900' },
   score: { fontSize: 17, fontWeight: '700', color: UI.ink, marginBottom: 18 },
-  card: { backgroundColor: UI.surface, borderRadius: 16, borderWidth: 1.5, borderColor: UI.line, overflow: 'hidden' },
+  card: { backgroundColor: UI.surface, borderRadius: RADIUS.lg, borderWidth: 1.5, borderColor: UI.line, overflow: 'hidden' },
   row: { paddingHorizontal: 16, paddingVertical: 14, gap: 8 },
   rowDivided: { borderTopWidth: 1, borderTopColor: UI.line },
   rowHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },

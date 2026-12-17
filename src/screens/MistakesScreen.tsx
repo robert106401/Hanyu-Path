@@ -15,7 +15,7 @@ import type { Locale } from '../content/types';
 import { t } from '../i18n';
 import type { MistakeEntry, Progress } from '../state/progress';
 import { errorRate, WEAK_ROUND, weakSpots, type TagRecord } from '../state/weakSpots';
-import { COLORS, UI } from '../theme';
+import { COLORS, UI, RADIUS } from '../theme';
 import { tagCategory, tagName, wt } from './mistakes/strings';
 
 /** REVIEW_SIZE caps how many mistakes one review session practises. */
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
   cleared: { overflow: 'hidden' },
   title: { fontSize: 22, fontWeight: '900' },
   subtitle: { fontSize: 13, fontWeight: '600', color: UI.muted, marginTop: 2 },
-  card: { backgroundColor: UI.surface, borderRadius: 16, borderWidth: 1.5, borderColor: UI.line, overflow: 'hidden' },
+  card: { backgroundColor: UI.surface, borderRadius: RADIUS.lg, borderWidth: 1.5, borderColor: UI.line, overflow: 'hidden' },
   cardFooter: { padding: 14, paddingTop: 10 },
   none: { padding: 16, gap: 4 },
   noneTitle: { fontSize: 15, fontWeight: '800' },

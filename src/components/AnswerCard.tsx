@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import type { Answer } from '../content/lookup';
 import type { Locale } from '../content/types';
-import { FONT, UI } from '../theme';
+import { FONT, UI, RADIUS } from '../theme';
 import { Text } from './Text';
 import { SpeakButton } from './ui';
 
@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
     gap: 14,
     backgroundColor: UI.surface,
     borderWidth: 2,
-    borderRadius: 16,
+    borderRadius: RADIUS.lg,
     paddingHorizontal: 14,
     paddingVertical: 10,
   },

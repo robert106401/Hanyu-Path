@@ -7,7 +7,7 @@ import { Text } from '../components/Text';
 import { unitNumber } from '../content/course';
 import type { Locale } from '../content/types';
 import { LocaleSwitch } from '../screens/onboarding/parts';
-import { UI } from '../theme';
+import { UI, RADIUS } from '../theme';
 import { ShareKind, unitLine, zh, ZH, type Invite } from './card';
 import { inAppBrowser } from './invite';
 import { st } from './strings';
@@ -131,12 +131,12 @@ function Way(props: { title: string; hint: string; primary?: boolean; onPress: (
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: UI.bg, width: '100%', maxWidth: 560, alignSelf: 'center' },
-  hint: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#FFF6E3', paddingHorizontal: 16, paddingVertical: 8 },
-  hintText: { flex: 1, fontSize: 12, lineHeight: 17, color: '#7A5208' },
-  hintLink: { fontSize: 13, fontWeight: '800', color: '#9A5B0A' },
+  hint: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: UI.goldSoft, paddingHorizontal: 16, paddingVertical: 8 },
+  hintText: { flex: 1, fontSize: 12, lineHeight: 17, color: UI.goldInk },
+  hintLink: { fontSize: 13, fontWeight: '800', color: UI.goldInk },
   body: { paddingHorizontal: 20, paddingTop: 14, paddingBottom: 12, gap: 22 },
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  sent: { borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, borderRadius: 16, padding: 14, gap: 10 },
+  sent: { borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, borderRadius: RADIUS.lg, padding: 14, gap: 10 },
   sentText: { fontSize: 13, color: UI.muted },
   sentence: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   play: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#FCE7E4', alignItems: 'center', justifyContent: 'center' },
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
   sloganSub: { fontSize: 13, color: UI.muted, fontFamily: SERIF },
   pitchText: { fontSize: 15, lineHeight: 22, color: UI.muted, marginTop: 6 },
   actions: { paddingHorizontal: 16, paddingBottom: 18, paddingTop: 6, gap: 10 },
-  way: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 14 },
+  way: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: RADIUS.lg, paddingHorizontal: 16, paddingVertical: 14 },
   wayPrimary: { backgroundColor: UI.primary, borderBottomWidth: 3, borderBottomColor: UI.primaryEdge },
   wayQuiet: { backgroundColor: UI.surface, borderWidth: 1.5, borderColor: UI.line },
   pressed: { opacity: 0.85 },

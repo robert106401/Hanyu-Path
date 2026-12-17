@@ -10,7 +10,7 @@ import { DeadlineKind, Degree, LibraryKind, libraryCount, type CheckResult, type
 import { uperWhatsApp } from '../../partners/uper';
 import { SAMPLE_STUDY_LIBRARY } from '../../partners/studyAdviceSample';
 import { useUperData } from '../../partners/uperFeed';
-import { UI } from '../../theme';
+import { UI, RADIUS } from '../../theme';
 import type { LearnerFacts } from './ScholarshipCheck';
 import { openOutbound } from '../../analytics/usageData';
 import { Outbound } from '../../analytics/events';
@@ -422,7 +422,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   pressed: { opacity: 0.85 },
   sectionHead: { marginTop: 24, marginBottom: 6, fontSize: 13, fontWeight: '700', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.4 },
-  rows: { borderRadius: 16, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
+  rows: { borderRadius: RADIUS.lg, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: UI.line },
   rowTitle: { fontSize: 15, fontWeight: '700', color: UI.ink },
   rowDetail: { marginTop: 2, fontSize: 13, lineHeight: 18, color: UI.muted },
@@ -449,8 +449,8 @@ const styles = StyleSheet.create({
     borderColor: UI.lineEdge,
     padding: 10,
   },
-  empty: { marginTop: 12, padding: 16, borderRadius: 16, borderWidth: 1, borderStyle: 'dashed', borderColor: UI.lineEdge },
-  card: { marginTop: 12, gap: 4, padding: 14, borderRadius: 16, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
+  empty: { marginTop: 12, padding: 16, borderRadius: RADIUS.lg, borderWidth: 1, borderStyle: 'dashed', borderColor: UI.lineEdge },
+  card: { marginTop: 12, gap: 4, padding: 14, borderRadius: RADIUS.lg, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   titleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   cardTitle: { fontSize: 15, fontWeight: '800', color: UI.ink },
   zh: { fontSize: 15, fontWeight: '600', color: UI.muted },
@@ -462,7 +462,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    borderRadius: 999,
+    borderRadius: RADIUS.pill,
     borderWidth: 1.5,
     borderColor: UI.line,
     paddingHorizontal: 12,

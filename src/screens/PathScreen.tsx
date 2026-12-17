@@ -15,7 +15,7 @@ import { Locale, type Gloss, type HskLevel, type Lesson, type Unit } from '../co
 import { themeOf } from '../components/levelTheme';
 import { LOCALE_LABELS, t } from '../i18n';
 import type { Progress } from '../state/progress';
-import { COLORS, lineInk, UI, FONT, ThemeStyle } from '../theme';
+import { COLORS, lineInk, UI, FONT, ThemeStyle, RADIUS } from '../theme';
 import { useHomeLayout, useThemeStyle, useUiPalette } from '../appearance/store';
 import { HomeLayout } from '../appearance/themes';
 import { getWord } from '../content/words';
@@ -1014,7 +1014,7 @@ const styles = StyleSheet.create({
     gap: 12,
     padding: 14,
     marginBottom: 14,
-    borderRadius: 16,
+    borderRadius: RADIUS.lg,
     borderWidth: 1,
     borderColor: UI.primaryLine,
     backgroundColor: UI.primarySoft,
@@ -1022,12 +1022,12 @@ const styles = StyleSheet.create({
   jumpCardText: { flex: 1 },
   jumpCardTitle: { fontSize: 15, fontWeight: '700', color: UI.ink },
   jumpCardHint: { fontSize: 13, color: UI.muted, marginTop: 2 },
-  jumpButton: { borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: UI.primary },
+  jumpButton: { borderRadius: RADIUS.md, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: UI.primary },
   jumpButtonText: { fontSize: 14, fontWeight: '700', color: '#fff' },
   divider: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 6, marginBottom: 14 },
   dividerLine: { flex: 1, height: 1, backgroundColor: UI.line },
   dividerText: { fontSize: 12, fontWeight: '700', color: UI.muted },
-  dividerJump: { borderRadius: 999, borderWidth: 1, borderColor: UI.primaryLine, backgroundColor: UI.surface, paddingHorizontal: 10, paddingVertical: 5 },
+  dividerJump: { borderRadius: RADIUS.pill, borderWidth: 1, borderColor: UI.primaryLine, backgroundColor: UI.surface, paddingHorizontal: 10, paddingVertical: 5 },
   dividerJumpText: { fontSize: 12, fontWeight: '700', color: UI.primaryInk },
   topBar: {
     flexDirection: 'row',
@@ -1068,7 +1068,7 @@ const styles = StyleSheet.create({
     paddingTop: 6,
     paddingBottom: 4,
     paddingHorizontal: 2,
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     borderWidth: 2,
     borderBottomWidth: 4,
   },
@@ -1113,7 +1113,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: 14,
     padding: 16,
-    borderRadius: 16,
+    borderRadius: RADIUS.lg,
     borderWidth: 1.5,
     borderColor: UI.line,
     backgroundColor: UI.surface,
@@ -1207,7 +1207,7 @@ const styles = StyleSheet.create({
     backgroundColor: UI.surface,
     borderWidth: 2,
     borderColor: UI.line,
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     paddingHorizontal: 14,
     paddingVertical: 5,
     alignItems: 'center',

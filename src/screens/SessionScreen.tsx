@@ -18,7 +18,7 @@ import { ExerciseView } from '../exercises/ExerciseView';
 import { t, type StringKey } from '../i18n';
 import { playSound, SoundEffect } from '../sfx';
 import { sessionAccuracy, sessionReducer, sessionStars, sessionXp, startSession, type Session } from '../state/session';
-import { COLORS, ThemeStyle, UI } from '../theme';
+import { COLORS, ThemeStyle, UI, RADIUS } from '../theme';
 import { useThemeStyle } from '../appearance/store';
 import { tagsOf, type Tag } from '../content/grammarTags';
 import { isUmbrellaTag, type WeakRoundStart } from '../state/weakSpots';
@@ -576,8 +576,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#FFF0E0',
-    borderRadius: 999,
+    backgroundColor: UI.goldSoft,
+    borderRadius: RADIUS.pill,
     paddingHorizontal: 12,
     paddingVertical: 5,
   },
@@ -587,7 +587,7 @@ const styles = StyleSheet.create({
   starMiddle: { marginBottom: 14 },
   stats: { flexDirection: 'row', gap: 10, alignSelf: 'stretch', justifyContent: 'center' },
   statQuiet: { borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface, paddingTop: 4 },
-  stat: { borderWidth: 2, borderRadius: 16, overflow: 'hidden', flex: 1, maxWidth: 150 },
+  stat: { borderWidth: 2, borderRadius: RADIUS.lg, overflow: 'hidden', flex: 1, maxWidth: 150 },
   statLabel: {
     textAlign: 'center',
     color: '#fff',

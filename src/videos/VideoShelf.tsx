@@ -5,7 +5,7 @@ import { Image, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from '../components/Text';
 import type { Gloss, Locale } from '../content/types';
-import { UI } from '../theme';
+import { UI, RADIUS } from '../theme';
 import { runningTime, SERIES_NAME, VIDEOS, type VideoItem } from './catalog';
 import { VideoPlayer } from './VideoPlayer';
 
@@ -84,7 +84,7 @@ function VideoCard(props: { video: VideoItem; locale: Locale; onPlay: () => void
 
 const styles = StyleSheet.create({
   wrap: { gap: 12 },
-  card: { borderRadius: 16, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
+  card: { borderRadius: RADIUS.lg, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
   pressed: { opacity: 0.85 },
   posterBox: { width: '100%', aspectRatio: 16 / 9, backgroundColor: '#111' },
   posterPortrait: { aspectRatio: 4 / 3 },
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     right: 16,
     width: 40,
     height: 40,
-    borderRadius: 20,
+    borderRadius: RADIUS.xl,
     backgroundColor: 'rgba(255,255,255,0.85)',
     alignItems: 'center',
     justifyContent: 'center',

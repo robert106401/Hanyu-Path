@@ -21,7 +21,7 @@ import {
   type Material,
   type Sentence,
 } from '../content/types';
-import { COLORS, FONT, UI } from '../theme';
+import { COLORS, FONT, UI, RADIUS } from '../theme';
 import { BuildExercise } from './BuildExercise';
 import { ChoiceExercise, ChoiceLayout } from './ChoiceExercise';
 
@@ -524,7 +524,7 @@ const styles = StyleSheet.create({
   signPinyin: { color: '#B9C3D6' },
   signHanzi: { color: '#fff' },
   price: { fontSize: 17, fontWeight: '900', color: UI.muted, minWidth: 44, textAlign: 'right' },
-  floor: { backgroundColor: COLORS.gold, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
+  floor: { backgroundColor: COLORS.gold, borderRadius: RADIUS.sm, paddingHorizontal: 8, paddingVertical: 4 },
   floorBlank: { backgroundColor: 'transparent' },
   floorText: { fontSize: 15, fontWeight: '900', color: COLORS.ink },
   overhear: { gap: 14 },
@@ -540,7 +540,7 @@ const styles = StyleSheet.create({
   transcript: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1.5, borderColor: UI.line, padding: 12, gap: 6 },
   transcriptLabel: { fontSize: 12, fontWeight: '900', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.6 },
   ask: { fontSize: 17, fontWeight: '800' },
-  culture: { borderRadius: 24, borderWidth: 2, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
+  culture: { borderRadius: RADIUS.xxl, borderWidth: 2, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
   cultureHead: { backgroundColor: '#B7791F', padding: 18, gap: 4 },
   cultureKicker: { color: '#FCEBC8', fontSize: 13, fontWeight: '900', letterSpacing: 1, textTransform: 'uppercase' },
   cultureTitle: { color: '#fff', fontSize: 22, lineHeight: 30, fontWeight: '900' },

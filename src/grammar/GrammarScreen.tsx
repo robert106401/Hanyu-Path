@@ -5,7 +5,7 @@ import { useUiPalette } from '../appearance/store';
 import { FilterChip, SearchBox, ShelfTab } from '../components/ShelfControls';
 import { Text } from '../components/Text';
 import type { HskLevel, Locale } from '../content/types';
-import { COLORS, FONT, UI } from '../theme';
+import { COLORS, FONT, UI, RADIUS } from '../theme';
 import { GRAMMAR_BOOK, matchesQuery, pointStatus, PointStatus, type GrammarPoint, type LearnerRecord } from './book';
 import { CATEGORY_NAMES, gt, localPattern, type GrammarStringKey } from './strings';
 import { GrammarCategory } from './syllabus';
@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: 13, fontWeight: '800', color: UI.muted },
   sectionZh: { fontFamily: FONT.hanzi, fontSize: 13, color: UI.muted },
   sectionCount: { fontSize: 13, fontWeight: '700', color: UI.muted },
-  list: { backgroundColor: UI.surface, borderWidth: 2, borderColor: UI.line, borderRadius: 16, overflow: 'hidden' },
+  list: { backgroundColor: UI.surface, borderWidth: 2, borderColor: UI.line, borderRadius: RADIUS.lg, overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 11 },
   rowDivider: { borderTopWidth: 1, borderTopColor: UI.line },
   rowPressed: { backgroundColor: UI.locked },
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
   rowTitle: { fontSize: 15, fontWeight: '800', color: UI.ink },
   rowPattern: { fontFamily: FONT.hanzi, fontSize: 13, color: UI.muted },
   dim: { opacity: 0.55 },
-  needsWork: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: UI.badSoft, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3 },
+  needsWork: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: UI.badSoft, borderRadius: RADIUS.pill, paddingHorizontal: 9, paddingVertical: 3 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: COLORS.bad },
   needsWorkText: { fontSize: 12, fontWeight: '800', color: UI.badInk },
   lock: { flexDirection: 'row', alignItems: 'center', gap: 4 },

@@ -12,7 +12,7 @@ import { EXAM_PAPERS } from '../../exam/papers';
 import { GRAMMAR_BOOK } from '../../grammar/book';
 import { LIFE, LineId, STUDY, WORK, type Line } from '../../content/lines';
 import { Locale, type Gloss, type HskLevel } from '../../content/types';
-import { FONT, UI, UI_FONT, type UiPalette } from '../../theme';
+import { FONT, UI, UI_FONT, type UiPalette, RADIUS } from '../../theme';
 import { colorOf, MetroMap, SLOGAN } from '../lines/LineHome';
 
 /** FRAME_WIDTH matches StepFrame, so the intro and the questions after it share one column. */
@@ -515,7 +515,7 @@ function TalkPicture({ locale, ui }: ArtProps) {
       {height > 0 && (
         <Image
           source={introImages.talk}
-          style={{ height, width: height * 640 / 500, borderRadius: 16 }}
+          style={{ height, width: height * 640 / 500, borderRadius: RADIUS.lg }}
           onError={() => setFailed(true)}
         />
       )}

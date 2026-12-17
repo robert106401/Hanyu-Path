@@ -4,7 +4,7 @@ import { Text } from '../components/Text';
 import { Button, SentenceView, useCardShape } from '../components/ui';
 import { sentenceText } from '../content/sentence';
 import type { Locale, Sentence } from '../content/types';
-import { COLORS, FONT, UI } from '../theme';
+import { COLORS, FONT, UI, RADIUS } from '../theme';
 import { missedCount, pointStatus, PointStatus, PRACTICE_SIZE, showsItem, splitsVerbs, syllabusItems, type GrammarPoint, type LearnerRecord } from './book';
 import { CATEGORY_NAMES, gt, localPattern } from './strings';
 
@@ -168,15 +168,15 @@ const styles = StyleSheet.create({
   blockTextHanzi: { fontFamily: FONT.hanzi, color: UI.goldInk, fontWeight: '800' },
   rule: { fontSize: 15, lineHeight: 24, color: UI.ink },
   items: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  item: { borderRadius: 999, borderWidth: 1.5, borderColor: UI.line, paddingHorizontal: 10, paddingVertical: 3 },
+  item: { borderRadius: RADIUS.pill, borderWidth: 1.5, borderColor: UI.line, paddingHorizontal: 10, paddingVertical: 3 },
   itemFocus: { backgroundColor: UI.goldSoft, borderColor: UI.goldInk },
   itemText: { fontFamily: FONT.hanzi, fontSize: 15, fontWeight: '700', color: UI.muted },
   itemTextFocus: { color: UI.goldInk },
   exampleFocus: { backgroundColor: UI.goldSoft, marginHorizontal: -14, paddingHorizontal: 14 },
-  examples: { backgroundColor: UI.surface, borderWidth: 2, borderColor: UI.line, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 6 },
+  examples: { backgroundColor: UI.surface, borderWidth: 2, borderColor: UI.line, borderRadius: RADIUS.lg, paddingHorizontal: 14, paddingVertical: 6 },
   example: { paddingVertical: 6 },
   exampleDivider: { borderTopWidth: 1, borderTopColor: UI.line },
-  watch: { backgroundColor: UI.badSoft, borderRadius: 16, padding: 14, gap: 4 },
+  watch: { backgroundColor: UI.badSoft, borderRadius: RADIUS.lg, padding: 14, gap: 4 },
   watchLabel: { fontSize: 13, fontWeight: '900', color: UI.badInk },
   wrong: { fontFamily: FONT.hanzi, fontSize: 17, color: UI.badInk, textDecorationLine: 'line-through' },
   right: { fontFamily: FONT.hanzi, fontSize: 17, color: UI.goodInk, fontWeight: '700' },

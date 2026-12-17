@@ -12,7 +12,7 @@ import { ScoreSummary } from '../exam/ScoreSummary';
 import { et } from '../exam/strings';
 import { CscaSource, PaperLanguage, type Bi, type CscaOption, type CscaPaper, type CscaQuestion, type Figure } from '../exam/csca/types';
 import type { ExamAttempt } from '../state/progress';
-import { COLORS, FONT, UI } from '../theme';
+import { COLORS, FONT, UI, RADIUS } from '../theme';
 import { clockText, QuestionStrip } from './ExamScreen';
 
 /**
@@ -446,11 +446,11 @@ const styles = StyleSheet.create({
   facts: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, padding: 14, gap: 4 },
   factMain: { fontSize: 17, fontWeight: '900', color: UI.ink },
   languages: { flexDirection: 'row', gap: 8, marginTop: -6 },
-  language: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 12, borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface },
+  language: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: RADIUS.md, borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface },
   languageOn: { borderColor: UI.primary, backgroundColor: UI.primarySoft },
   languageText: { fontSize: 15, fontWeight: '800', color: UI.muted },
   languageTextOn: { color: UI.ink },
-  tag: { alignSelf: 'flex-start', borderRadius: 999, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 3 },
+  tag: { alignSelf: 'flex-start', borderRadius: RADIUS.pill, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 3 },
   tagOfficial: { borderColor: COLORS.jade, backgroundColor: UI.goodSoft },
   tagOriginal: { borderColor: UI.line, backgroundColor: UI.surface },
   tagText: { fontSize: 13, fontWeight: '800' },
@@ -478,7 +478,7 @@ const styles = StyleSheet.create({
   badgeText: { fontSize: 14, fontWeight: '900' },
   figure: { alignSelf: 'flex-start', backgroundColor: FIGURE_PAPER, borderRadius: 10, borderWidth: 1, borderColor: UI.line, padding: 8 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  cell: { width: 56, height: 56, borderRadius: 12, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  cell: { width: 56, height: 56, borderRadius: RADIUS.md, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   cellRight: { borderColor: COLORS.jade, backgroundColor: UI.goodSoft },
   cellWrong: { borderColor: COLORS.bad, backgroundColor: UI.badSoft },
   cellNo: { fontSize: 15, fontWeight: '900' },

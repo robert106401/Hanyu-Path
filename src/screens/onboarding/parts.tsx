@@ -5,7 +5,7 @@ import { Text } from '../../components/Text';
 import { Button } from '../../components/ui';
 import { Locale } from '../../content/types';
 import { LOCALE_LABELS } from '../../i18n';
-import { COLORS, FONT, UI } from '../../theme';
+import { COLORS, FONT, UI, RADIUS } from '../../theme';
 
 /** StepCount is where a question sits in the first run: the at-th of `of` questions, counted from 1. */
 export type StepCount = { at: number; of: number };
@@ -147,7 +147,7 @@ export function LocaleSwitch(props: { locale: Locale; onLocale: (locale: Locale)
 }
 
 const styles = StyleSheet.create({
-  switch: { flexDirection: 'row', borderWidth: 1.5, borderColor: UI.line, borderRadius: 12, overflow: 'hidden' },
+  switch: { flexDirection: 'row', borderWidth: 1.5, borderColor: UI.line, borderRadius: RADIUS.md, overflow: 'hidden' },
   switchItem: { paddingHorizontal: 9, paddingVertical: 5, minWidth: 34, alignItems: 'center' },
   switchOn: { backgroundColor: COLORS.sky },
   switchText: { fontWeight: '800', color: UI.muted, fontSize: 13 },
@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     backgroundColor: UI.surface,
   },
-  badge: { width: 50, height: 50, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  badge: { width: 50, height: 50, borderRadius: RADIUS.md, alignItems: 'center', justifyContent: 'center' },
   badgeText: { fontFamily: FONT.hanzi, fontSize: 22, fontWeight: '700', color: '#fff' },
   cardTitle: { fontSize: 15, fontWeight: '700', color: UI.ink },
   cardDetail: { fontSize: 13, lineHeight: 18, color: UI.muted, marginTop: 2 },

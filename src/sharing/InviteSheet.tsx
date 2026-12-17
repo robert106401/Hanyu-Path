@@ -10,7 +10,7 @@ import { BottomSheet, Link } from '../screens/account/AuthPanel';
 import { canShareImages, copyLink, saveImage, sendToWhatsApp, shareImage, ShareOutcome } from '../share';
 import { BADGES } from '../state/achievements';
 import { localDay, type Progress } from '../state/progress';
-import { COLORS, UI } from '../theme';
+import { COLORS, UI, RADIUS } from '../theme';
 import { CardFormat, CardStyle, inviteCard, shareLink } from './card';
 import { drawCard } from './render';
 import { caption } from './ShareSheet';
@@ -236,19 +236,19 @@ const styles = StyleSheet.create({
     gap: 14,
     paddingHorizontal: 16,
     paddingVertical: 14,
-    borderRadius: 20,
+    borderRadius: RADIUS.xl,
     borderWidth: 2,
     borderColor: UI.line,
     backgroundColor: UI.surface,
   },
   rowTint: { borderColor: UI.primaryLine },
-  rowIcon: { width: 40, height: 40, borderRadius: 12, backgroundColor: UI.primarySoft, alignItems: 'center', justifyContent: 'center' },
+  rowIcon: { width: 40, height: 40, borderRadius: RADIUS.md, backgroundColor: UI.primarySoft, alignItems: 'center', justifyContent: 'center' },
   rowTitle: { fontSize: 17, fontWeight: '600', color: UI.ink },
   rowSub: { fontSize: 13, color: UI.muted, marginTop: 2 },
   title: { fontSize: 22, fontWeight: '700', color: UI.ink },
   sub: { fontSize: 14, lineHeight: 20, color: UI.muted, marginTop: -4 },
-  panel: { alignItems: 'center', paddingVertical: 16, borderRadius: 16, backgroundColor: UI.locked, marginVertical: 4 },
-  card: { borderRadius: 12 },
+  panel: { alignItems: 'center', paddingVertical: 16, borderRadius: RADIUS.lg, backgroundColor: UI.locked, marginVertical: 4 },
+  card: { borderRadius: RADIUS.md },
   placeholder: { alignItems: 'center', justifyContent: 'center', backgroundColor: UI.surface },
   pair: { flexDirection: 'row', gap: 10 },
   notice: { fontSize: 13, color: UI.muted, textAlign: 'center', minHeight: 17 },
@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
   muted: { fontSize: 14, lineHeight: 20, color: UI.muted },
   small: { fontSize: 13, lineHeight: 18, color: UI.muted },
   guest: { gap: 8, alignItems: 'flex-start' },
-  list: { borderRadius: 16, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
+  list: { borderRadius: RADIUS.lg, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   friend: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 12 },
   friendLine: { borderTopWidth: 1, borderTopColor: UI.line },
   initial: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
@@ -270,7 +270,7 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingVertical: 14,
     paddingHorizontal: 6,
-    borderRadius: 16,
+    borderRadius: RADIUS.lg,
     borderWidth: 1,
     borderColor: UI.line,
     backgroundColor: UI.surface,

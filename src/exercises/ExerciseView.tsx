@@ -13,7 +13,7 @@ import { sentencePinyin, sentenceText } from '../content/sentence';
 import { Character, ExerciseKind as K, type Exercise, type Locale, type Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
-import { COLORS, UI, FONT } from '../theme';
+import { COLORS, UI, FONT, RADIUS } from '../theme';
 import { BuildExercise } from './BuildExercise';
 import { ChoiceExercise, ChoiceLayout } from './ChoiceExercise';
 import { MatchExercise } from './MatchExercise';
@@ -462,7 +462,7 @@ const styles = StyleSheet.create({
     backgroundColor: UI.surface,
     borderWidth: 2,
     borderColor: UI.line,
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     paddingHorizontal: 10,
     paddingVertical: 6,
   },
@@ -494,7 +494,7 @@ const styles = StyleSheet.create({
   cardMeaningSide: { textAlign: 'left' },
   cardButtons: { flexDirection: 'row', gap: 12, alignItems: 'flex-end' },
   cardExample: { alignSelf: 'stretch', borderTopWidth: 1.5, borderTopColor: UI.line, paddingHorizontal: 16, paddingVertical: 12 },
-  grammar: { borderRadius: 24, borderWidth: 2, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
+  grammar: { borderRadius: RADIUS.xxl, borderWidth: 2, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
   grammarHead: { backgroundColor: COLORS.sky, padding: 18, gap: 4 },
   grammarKicker: { color: '#DDF0FF', fontSize: 13, fontWeight: '900', letterSpacing: 1, textTransform: 'uppercase' },
   grammarTitle: { color: '#fff', fontSize: 22, lineHeight: 30, fontWeight: '900' },

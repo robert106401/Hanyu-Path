@@ -3,7 +3,7 @@ import { usageData, useUsageDataEnabled } from '../../analytics/usageData';
 import { Text } from '../../components/Text';
 import { ScreenHeader, useCardShape } from '../../components/ui';
 import type { Gloss, Locale } from '../../content/types';
-import { UI } from '../../theme';
+import { UI, RADIUS } from '../../theme';
 import { Toggle } from '../../components/Toggle';
 
 /** PRIVACY_COPY is the wording of the Privacy page and its row on Me. */
@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
     gap: 12,
     borderWidth: 1.5,
     borderColor: UI.line,
-    borderRadius: 16,
+    borderRadius: RADIUS.lg,
     backgroundColor: UI.surface,
     padding: 16,
   },

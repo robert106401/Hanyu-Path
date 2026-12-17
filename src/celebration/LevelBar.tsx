@@ -5,7 +5,7 @@ import { EASE_OUT } from '../components/motion';
 import { Text } from '../components/Text';
 import type { Locale } from '../content/types';
 import { learnerLevel, type LearnerLevel } from '../state/achievements';
-import { COLORS, UI } from '../theme';
+import { COLORS, UI, RADIUS } from '../theme';
 import { useAnimateOnLayout } from './effects';
 import { ct } from './strings';
 
@@ -64,10 +64,10 @@ export function LevelBar(props: { xp: number; gained?: number; locale: Locale; d
 const styles = StyleSheet.create({
   wrap: { alignSelf: 'stretch', gap: 6 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  level: { backgroundColor: COLORS.sky, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 },
+  level: { backgroundColor: COLORS.sky, borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: 3 },
   levelText: { color: '#fff', fontWeight: '900', fontSize: 13 },
   next: { fontSize: 13, fontWeight: '800', color: UI.muted },
   track: { height: 16, borderRadius: 8, backgroundColor: UI.locked, overflow: 'hidden' },
-  fill: { height: '100%', backgroundColor: COLORS.sky, borderRadius: 8 },
+  fill: { height: '100%', backgroundColor: COLORS.sky, borderRadius: RADIUS.sm },
   shine: { position: 'absolute', top: 3, left: 6, right: 6, height: 4, borderRadius: 2, backgroundColor: '#ffffff55' },
 });

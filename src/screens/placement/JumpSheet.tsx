@@ -4,7 +4,7 @@ import { Text } from '../../components/Text';
 import { Button } from '../../components/ui';
 import type { Locale, Unit } from '../../content/types';
 import { jumpQuestionCount, passMark } from '../../state/levelTest';
-import { UI } from '../../theme';
+import { UI, RADIUS } from '../../theme';
 import { pt } from './copy';
 import { levelSpan, stageName, TextLink, unitRange } from './parts';
 import { SHEET_IN } from '../../components/motion';
@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   grab: { width: 40, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, alignSelf: 'center', marginBottom: 6 },
-  tag: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, backgroundColor: UI.primarySoft },
+  tag: { alignSelf: 'flex-start', borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: 3, backgroundColor: UI.primarySoft },
   tagText: { fontSize: 12, fontWeight: '700', color: UI.primaryInk },
   title: { fontSize: 22, fontWeight: '800', color: UI.ink },
   hint: { fontSize: 14, lineHeight: 20, color: UI.muted },

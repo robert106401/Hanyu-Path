@@ -5,7 +5,7 @@ import { Text } from '../../components/Text';
 import { COURSE, unitNumber } from '../../content/course';
 import { STAGES } from '../../content/stages';
 import type { Locale, Unit } from '../../content/types';
-import { UI } from '../../theme';
+import { UI, RADIUS } from '../../theme';
 import { pt } from './copy';
 
 /**
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
   markerText: { fontSize: 13, fontWeight: '800', color: UI.muted },
   rowTitle: { fontSize: 15, fontWeight: '700', color: UI.ink },
   rowDetail: { fontSize: 13, color: UI.muted, marginTop: 2 },
-  tag: { borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3, backgroundColor: UI.primarySoft },
+  tag: { borderRadius: RADIUS.pill, paddingHorizontal: 9, paddingVertical: 3, backgroundColor: UI.primarySoft },
   tagText: { fontSize: 12, fontWeight: '700', color: UI.primaryInk },
   note: { borderRadius: 14, padding: 14, backgroundColor: UI.goldSoft, marginTop: 6 },
   noteText: { fontSize: 14, lineHeight: 21, color: UI.goldInk },

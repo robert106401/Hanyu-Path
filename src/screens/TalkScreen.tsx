@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../components/Text';
 import { Button, ButtonTone, ScreenHeader } from '../components/ui';
 import type { Gloss, Locale } from '../content/types';
-import { COLORS, UI } from '../theme';
+import { COLORS, UI, RADIUS } from '../theme';
 
 /** TALK_LABEL names the bottom-bar tab for spoken practice with the AI. */
 export const TALK_LABEL: Record<Locale, string> = { en: 'Talk', id: 'Bicara' };
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
   body: { padding: 16, paddingTop: 4, paddingBottom: 40, gap: 12 },
   card: {
-    borderRadius: 16,
+    borderRadius: RADIUS.lg,
     borderWidth: 1,
     borderColor: UI.line,
     backgroundColor: UI.surface,
@@ -284,7 +284,7 @@ const styles = StyleSheet.create({
   },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   title: { fontSize: 17, fontWeight: '800', color: UI.ink, flexShrink: 1 },
-  soon: { borderRadius: 999, borderWidth: 1, borderColor: UI.line, paddingHorizontal: 10, paddingVertical: 3 },
+  soon: { borderRadius: RADIUS.pill, borderWidth: 1, borderColor: UI.line, paddingHorizontal: 10, paddingVertical: 3 },
   soonText: { fontSize: 12, fontWeight: '700', color: UI.muted },
   nowCard: { borderColor: UI.primaryLine },
   actions: { gap: 10, marginTop: 4 },
@@ -293,9 +293,9 @@ const styles = StyleSheet.create({
   examples: { fontSize: 13, fontWeight: '700', color: UI.ink },
   checks: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 2 },
   checksLabel: { fontSize: 12, color: UI.muted, marginRight: 2 },
-  check: { borderRadius: 999, backgroundColor: UI.primarySoft, paddingHorizontal: 8, paddingVertical: 2 },
+  check: { borderRadius: RADIUS.pill, backgroundColor: UI.primarySoft, paddingHorizontal: 8, paddingVertical: 2 },
   checkText: { fontSize: 12, fontWeight: '700', color: UI.primaryInk },
-  preview: { borderRadius: 12, backgroundColor: UI.bg, borderWidth: 1, borderColor: UI.line, padding: 12, gap: 8 },
+  preview: { borderRadius: RADIUS.md, backgroundColor: UI.bg, borderWidth: 1, borderColor: UI.line, padding: 12, gap: 8 },
   chars: { flexDirection: 'row', flexWrap: 'wrap', gap: 2 },
   charBox: { borderRadius: 6, paddingHorizontal: 3, paddingVertical: 1 },
   char: { fontSize: 24, fontWeight: '600' },
@@ -310,7 +310,7 @@ const styles = StyleSheet.create({
   who: { fontSize: 11, color: UI.muted },
   bubble: {
     maxWidth: '88%',
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     borderWidth: 1,
     borderColor: UI.line,
     backgroundColor: UI.surface,

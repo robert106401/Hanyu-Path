@@ -4,6 +4,7 @@ import { BRAND_COLORS } from '../../brand/mark';
 import { BRAND_NAME, BrandIcon } from '../../brand/Brand';
 import { Text } from '../../components/Text';
 import { Locale } from '../../content/types';
+import { RADIUS } from '../../theme';
 
 /** PASS_COPY is the pass's own words: the learner's voice of the slogan, in Chinese and the app language. */
 const PASS_COPY = {
@@ -57,7 +58,7 @@ export function PathPass(props: { locale: Locale }) {
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: BRAND_COLORS.night, borderRadius: 20, paddingTop: 16, paddingBottom: 18, overflow: 'hidden' },
+  card: { backgroundColor: BRAND_COLORS.night, borderRadius: RADIUS.xl, paddingTop: 16, paddingBottom: 18, overflow: 'hidden' },
   head: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 18 },
   brand: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
   label: { marginLeft: 'auto', color: 'rgba(255,255,255,0.55)', fontSize: 11, fontWeight: '600' },

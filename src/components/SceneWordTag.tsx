@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import type { Gloss, Locale } from '../content/types';
 import { Text } from './Text';
+import { RADIUS } from '../theme';
 
 /** SCENE_WORD_COPY names scene words the same way everywhere: lessons, the word list and results. */
 export const SCENE_WORD_COPY = {
@@ -38,7 +39,7 @@ const styles = StyleSheet.create({
     backgroundColor: SCENE_INK.bg,
     borderColor: SCENE_INK.edge,
     borderWidth: 1.5,
-    borderRadius: 999,
+    borderRadius: RADIUS.pill,
     paddingHorizontal: 10,
     paddingVertical: 3,
   },

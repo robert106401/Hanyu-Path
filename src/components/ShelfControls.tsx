@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, TextInput, type LayoutChangeEvent, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { useUiPalette } from '../appearance/store';
-import { UI, UI_FONT } from '../theme';
+import { UI, UI_FONT, RADIUS } from '../theme';
 import { Text } from './Text';
 import { useCardShape } from './ui';
 
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
   shelf: {
     minWidth: 68,
     alignItems: 'center',
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     borderWidth: 1.5,
     borderColor: UI.line,
     backgroundColor: UI.surface,
@@ -111,12 +111,12 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderBottomWidth: 2,
     borderColor: UI.line,
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     paddingHorizontal: 12,
     height: 42,
   },
   searchInput: { flex: 1, backgroundColor: 'transparent', fontFamily: UI_FONT, fontSize: 15, color: UI.ink, outlineWidth: 0, outlineColor: 'transparent', minWidth: 0, height: '100%' },
-  filter: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 999, paddingHorizontal: 12, minHeight: 36, backgroundColor: UI.locked },
+  filter: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: RADIUS.pill, paddingHorizontal: 12, minHeight: 36, backgroundColor: UI.locked },
   filterOn: { backgroundColor: UI.primarySoft },
   filterText: { fontSize: 13, fontWeight: '800', color: UI.muted },
   filterCount: { fontSize: 12, fontWeight: '700', color: UI.muted, opacity: 0.8 },

@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { AccountStatus, useAccount, type AccountUser } from '../../account/account';
 import { Text } from '../../components/Text';
-import { UI } from '../../theme';
+import { UI, RADIUS } from '../../theme';
 
 /** initialOf is the letter a signed-in learner's avatar shows: their name's first letter, else their email's. */
 export const initialOf = (user: AccountUser): string => (user.name ?? user.email ?? '?').slice(0, 1).toUpperCase();
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     bottom: -3,
     width: 16,
     height: 16,
-    borderRadius: 8,
+    borderRadius: RADIUS.sm,
     backgroundColor: UI.primary,
     borderWidth: 2,
     borderColor: UI.bg,
