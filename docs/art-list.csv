@@ -1009,32 +1009,33 @@ gushi-story.webp,故事,gùshi,story,3,hsk3-u21,core,image,src/components/scenes
 jiang-tell.webp,讲,jiǎng,to tell; to explain,3,hsk3-u21,core,image,src/components/scenes/hsk3-u21.tsx:166,Backdrop Place LiArt
 liwu-gift.webp,礼物,lǐwù,gift; present,3,hsk3-u21,core,image,src/components/scenes/hsk3-u21.tsx:177,Backdrop Gift Sparkle
 wei.webp,为,wèi,for (someone),3,hsk3-u21,core,image,src/components/scenes/hsk3-u21.tsx:185,Backdrop Place RinaArt Gift WangArt
-hanjia-winter.webp,寒假,hánjià,winter vacation,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:99,Backdrop Snowflake Person
-riji-diary.webp,日记,rìjì,diary,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:119,Backdrop Moon Sparkle Sheet Pencil
-jixu-continue.webp,继续,jìxù,to continue,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:130,Backdrop Person Arrow
-chongxin-again.webp,重新,chóngxīn,again; anew; from the start,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:140,Backdrop Sheet Label Cross Tick
-zaici-once.webp,再次,zàicì,once again; a second time,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:160,Backdrop Person Label Sparkle
-jihua-plan.webp,计划,jìhuà,plan; to plan,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:171,Backdrop Tick
-jiangyao-going.webp,将要,jiāngyào,to be going to; will soon,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:186,Backdrop Label Arrow Sparkle
-jiang-will.webp,将,jiāng,will; shall (formal),4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:198,Backdrop Person Arrow Star
-gaibian-change.webp,改变,gǎibiàn,to change,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:209,Backdrop Arrow Star Sparkle
-yangcheng-form.webp,养成,yǎngchéng,to form (a habit),4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:219,DayStrip Tick Label Star
-xinxin-confidence.webp,信心,xìnxīn,confidence; faith,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:229,Backdrop Person Star Sparkle
-shouxian-first.webp,首先,shǒuxiān,first (of all),4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:243,Backdrop ListCard
-qici-next.webp,其次,qícì,next; secondly,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:249,Backdrop ListCard
-jilei-build.webp,积累,jīlěi,to build up; to accumulate,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:255,Backdrop Arrow
-jichu-foundation.webp,基础,jīchǔ,foundation; basis,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:279,Backdrop
-jiben-basic.webp,基本,jīběn,basic,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:290,Backdrop Block
-jibenshang-basically.webp,基本上,jīběnshàng,basically; mostly,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:300,Backdrop Label Tick
-lizi-example.webp,例子,lìzi,example,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:309,Backdrop Board Label Arrow
-juli-give.webp,举例,jǔlì,to give an example,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:320,Backdrop Board Person
-liru-example.webp,例如,lìrú,for example; such as,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:330,Backdrop
-zhishi-knowledge.webp,知识,zhīshi,knowledge,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:343,Backdrop Bulb
-zuofa-way.webp,做法,zuòfǎ,way of doing; method; recipe,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:352,Backdrop Label
-putonghua-mandarin.webp,普通话,pǔtōnghuà,Mandarin (standard Chinese),4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:379,Backdrop Person Bubble
-liuli-fluent.webp,流利,liúlì,fluent,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:393,Backdrop Person Arrow
-zixin-self.webp,自信,zìxìn,self-confident; confidence,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:409,Backdrop Person Sparkle
-jiayou-come.webp,加油,jiāyóu,come on!; keep going!,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:419,Backdrop Person
+liu-liu.webp,刘,Liú,Liu (surname),4,hsk4-u1,core,svg,src/components/scenes/hsk4-u1.tsx:99,Backdrop Board Person
+hanjia-winter.webp,寒假,hánjià,winter vacation,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:106,Backdrop Snowflake Person
+riji-diary.webp,日记,rìjì,diary,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:126,Backdrop Moon Sparkle Sheet Pencil
+jixu-continue.webp,继续,jìxù,to continue,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:137,Backdrop Person Arrow
+chongxin-again.webp,重新,chóngxīn,again; anew; from the start,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:147,Backdrop Sheet Label Cross Tick
+zaici-once.webp,再次,zàicì,once again; a second time,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:167,Backdrop Person Label Sparkle
+jihua-plan.webp,计划,jìhuà,plan; to plan,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:178,Backdrop Tick
+jiangyao-going.webp,将要,jiāngyào,to be going to; will soon,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:193,Backdrop Label Arrow Sparkle
+jiang-will.webp,将,jiāng,will; shall (formal),4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:205,Backdrop Person Arrow Star
+gaibian-change.webp,改变,gǎibiàn,to change,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:216,Backdrop Arrow Star Sparkle
+yangcheng-form.webp,养成,yǎngchéng,to form (a habit),4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:226,DayStrip Tick Label Star
+xinxin-confidence.webp,信心,xìnxīn,confidence; faith,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:236,Backdrop Person Star Sparkle
+shouxian-first.webp,首先,shǒuxiān,first (of all),4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:250,Backdrop ListCard
+qici-next.webp,其次,qícì,next; secondly,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:256,Backdrop ListCard
+jilei-build.webp,积累,jīlěi,to build up; to accumulate,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:262,Backdrop Arrow
+jichu-foundation.webp,基础,jīchǔ,foundation; basis,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:286,Backdrop
+jiben-basic.webp,基本,jīběn,basic,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:297,Backdrop Block
+jibenshang-basically.webp,基本上,jīběnshàng,basically; mostly,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:307,Backdrop Label Tick
+lizi-example.webp,例子,lìzi,example,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:316,Backdrop Board Label Arrow
+juli-give.webp,举例,jǔlì,to give an example,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:327,Backdrop Board Person
+liru-example.webp,例如,lìrú,for example; such as,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:337,Backdrop
+zhishi-knowledge.webp,知识,zhīshi,knowledge,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:350,Backdrop Bulb
+zuofa-way.webp,做法,zuòfǎ,way of doing; method; recipe,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:359,Backdrop Label
+putonghua-mandarin.webp,普通话,pǔtōnghuà,Mandarin (standard Chinese),4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:386,Backdrop Person Bubble
+liuli-fluent.webp,流利,liúlì,fluent,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:400,Backdrop Person Arrow
+zixin-self.webp,自信,zìxìn,self-confident; confidence,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:416,Backdrop Person Sparkle
+jiayou-come.webp,加油,jiāyóu,come on!; keep going!,4,hsk4-u1,core,image,src/components/scenes/hsk4-u1.tsx:426,Backdrop Person
 kecheng-course.webp,课程,kèchéng,course; curriculum,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:67,Backdrop
 kouyu-spoken.webp,口语,kǒuyǔ,spoken language; speaking,4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:90,Backdrop Person Bubble
 tingli-listening.webp,听力,tīnglì,listening (skill),4,hsk4-u2,core,image,src/components/scenes/hsk4-u2.tsx:104,Backdrop Ear
@@ -1875,7 +1876,7 @@ nanshi-gentleman.webp,男士,nánshì,gentleman,4,hsk4-u32,core,image,src/compon
 nanxing-male.webp,男性,nánxìng,male (formal),4,hsk4-u32,core,image,src/components/scenes/hsk4-u32.tsx:111,Backdrop GenderSign
 nvxing-female.webp,女性,nǚxìng,female (formal),4,hsk4-u32,core,image,src/components/scenes/hsk4-u32.tsx:118,Backdrop GenderSign
 xingbie-gender.webp,性别,xìngbié,gender,4,hsk4-u32,core,image,src/components/scenes/hsk4-u32.tsx:125,Backdrop GenderSign
-xing-nature.webp,性,xìng,nature; sex,4,hsk4-u32,core,image,src/components/scenes/hsk4-u32.tsx:137,Backdrop GenderSign Label
+xing-nature.webp,性,xìng,"-ness, -ity (suffix: 重要性 importance)",4,hsk4-u32,core,image,src/components/scenes/hsk4-u32.tsx:137,Backdrop GenderSign Label
 gewei-everyone.webp,各位,gèwèi,everyone (polite),4,hsk4-u32,core,image,src/components/scenes/hsk4-u32.tsx:145,Backdrop Person Hand
 ge-each.webp,各,gè,each,4,hsk4-u32,core,image,src/components/scenes/hsk4-u32.tsx:155,Backdrop Person
 gege-each.webp,各个,gègè,each; every one,4,hsk4-u32,core,image,src/components/scenes/hsk4-u32.tsx:167,Backdrop Person
