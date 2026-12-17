@@ -1,12 +1,14 @@
 import { Cover } from './Cover';
 import { useState } from 'react';
-import { Linking, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { ChipRow } from '../../components/ChipRow';
 import { Text } from '../../components/Text';
 import type { Gloss, Locale } from '../../content/types';
 import { UperLink, uperUrl } from '../../partners/uper';
 import { ClassSize, UPER_CLASSES_CHECKED, upcomingClasses, uperClassUrl, type UperClass } from '../../partners/uperClasses';
 import { UI } from '../../theme';
+import { openOutbound } from '../../analytics/usageData';
+import { Outbound } from '../../analytics/events';
 
 const COPY = {
   partner: { en: 'Official partner', id: 'Mitra resmi' },
@@ -119,12 +121,12 @@ export function UperCourses(props: { locale: Locale }) {
         <ClassCard key={c.path} item={c} locale={locale} />
       ))}
       {shown.length === 0 && <Text style={styles.none}>{COPY.none[locale]}</Text>}
-      <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(uperUrl(UperLink.Classes, locale))} style={styles.linkRow}>
+      <Pressable accessibilityRole="link" onPress={() => openOutbound(Outbound.UperCourses, uperUrl(UperLink.Classes, locale))} style={styles.linkRow}>
         <Text style={styles.link}>{COPY.all_classes[locale]} →</Text>
       </Pressable>
       <Pressable
         accessibilityRole="link"
-        onPress={() => void Linking.openURL(uperUrl(UperLink.CourseAdvice, locale))}
+        onPress={() => openOutbound(Outbound.UperCourseAdvice, uperUrl(UperLink.CourseAdvice, locale))}
         style={styles.linkRow}
       >
         <Text style={styles.link}>{COPY.advice[locale]} →</Text>
@@ -146,7 +148,7 @@ function ClassCard(props: { item: UperClass; locale: Locale }) {
     <Pressable
       accessibilityRole="link"
       accessibilityLabel={`HSK ${c.level} · ${SIZE_LABEL[c.size][locale]} · ${COPY.view[locale]}`}
-      onPress={() => void Linking.openURL(uperClassUrl(c, locale))}
+      onPress={() => openOutbound(Outbound.UperClass, uperClassUrl(c, locale))}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
       <View style={styles.summary}>

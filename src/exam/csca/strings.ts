@@ -1,3 +1,5 @@
+import { CSCA_SUBJECTS } from './papers';
+import { CscaSource, type CscaPaper } from './types';
 import type { Gloss, Locale } from '../../content/types';
 
 const STRINGS = {
@@ -25,8 +27,12 @@ const STRINGS = {
   next: { en: 'Next', id: 'Berikutnya' },
   handIn: { en: 'Hand in', id: 'Kumpulkan' },
   timeUp: { en: "Time's up", id: 'Waktu habis' },
-  correctOf: { en: '{n} of {q} correct', id: '{n} dari {q} benar' },
-  reviewHint: { en: 'Tap a question to see it again with the right answer.', id: 'Ketuk soal untuk melihatnya lagi dengan jawaban yang benar.' },
+  explanation: { en: 'Explanation', id: 'Pembahasan' },
+  minutesOf: { en: 'min of {m}', id: 'mnt dari {m}' },
+  reportNote: {
+    en: 'A practice score on a shorter paper: the real test has {q} questions and is marked out of 100. Tap a question to see the right answer and its explanation.',
+    id: 'Nilai latihan dari paket yang lebih pendek: tes aslinya {q} soal dengan nilai maksimal 100. Ketuk soal untuk melihat jawaban yang benar dan pembahasannya.',
+  },
   yourAnswer: { en: 'Your answer', id: 'Jawabanmu' },
   rightAnswer: { en: 'Answer', id: 'Jawaban' },
   noAnswer: { en: 'No answer', id: 'Tidak dijawab' },
@@ -41,3 +47,10 @@ const STRINGS = {
 export function ct(locale: Locale, key: keyof typeof STRINGS, slots: Readonly<Record<string, string | number>> = {}): string {
   return Object.entries(slots).reduce((s, [k, v]) => s.replace(`{${k}}`, String(v)), STRINGS[key][locale]);
 }
+
+/** CSCA_RIGHT names a CSCA paper's one score part, the questions answered right, as the report and history show it. */
+export const CSCA_RIGHT = '答对';
+
+/** cscaPaperTitle names a CSCA paper the same way on its card's history, its run and its report. */
+export const cscaPaperTitle = (paper: CscaPaper): string =>
+  `CSCA ${CSCA_SUBJECTS[paper.subject].zh} · ${paper.source === CscaSource.OfficialSample ? '官方样题' : '练习卷'}`;

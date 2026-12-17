@@ -37,6 +37,9 @@
 - [hsk5-6-writing-guide.md](hsk5-6-writing-guide.md)：HSK 5–6 写课约定和验收。
 - [study-advice.md](study-advice.md)：留学咨询（奖学金自测、UPER 定制报告、留学资料库）的分工、不编造规则、给 UPER 后台的数据接口草案。
 
+使用数据
+- [analytics.md](analytics.md)：后台看哪些指标、每个事件什么时候记、隐私说明和开关、新增入口要同时加事件、外链用 `openOutbound`。检查脚本 `npm run check:usage`。
+
 各级单元分工（hsk1-plan.md … hsk4-plan.md、work-*-plan.md、study-plan*.md）是当时的工作计划，记录每个单元教哪些词和语法；通用规则以上面的规范为准。
 
 ## 改动流程（Hui 已定）

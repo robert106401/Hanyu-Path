@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mandarin Lines · 使用数据</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+  /* The dashboard is only for the team, so it keeps to plain system fonts and one light/dark palette (dataviz defaults). */
+  :root {
+    color-scheme: light;
+    --surface-0: #f6f6f4; --surface-1: #ffffff; --line: #e6e4df; --grid: #eeece8;
+    --text-primary: #191919; --text-secondary: #666666;
+    --series-1: #257de0; --series-2: #f47230; --series-1-soft: #dceafb;
+    --seq-0: #f1f6fd; --seq-1: #cfe1f8; --seq-2: #9cc2f0; --seq-3: #5c9be6; --seq-4: #257de0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --surface-0: #111111; --surface-1: #191919; --line: #2c2c2c; --grid: #242424;
+      --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --series-1: #338ced; --series-2: #e76624; --series-1-soft: #1c3350;
+      --seq-0: #18222f; --seq-1: #1c3350; --seq-2: #22507f; --seq-3: #2b6db3; --seq-4: #338ced;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface-0); color: var(--text-primary); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; }
+  header { background: var(--surface-0); border-bottom: 1px solid var(--line); }
+  @media (min-width: 760px) { header { position: sticky; top: 0; z-index: 5; } }
+  .bar { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .brand { font-weight: 700; font-size: 16px; margin-right: auto; }
+  .brand small { color: var(--text-secondary); font-weight: 500; margin-left: 6px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface-1); }
+  .seg button { border: 0; background: none; padding: 6px 12px; font: inherit; color: var(--text-secondary); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--series-1-soft); color: var(--text-primary); font-weight: 600; }
+  select, .btn { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-1); color: var(--text-primary); }
+  .btn { cursor: pointer; }
+  .who { color: var(--text-secondary); font-size: 13px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 16px 20px 60px; }
+  h2 { font-size: 17px; margin: 28px 0 4px; }
+  .lead { color: var(--text-secondary); margin: 0 0 12px; font-size: 13px; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .wide { grid-column: 1 / -1; }
+  .card { background: var(--surface-1); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+  .card h3 { margin: 0 0 8px; font-size: 14px; }
+  .card h3 small { font-weight: 400; color: var(--text-secondary); margin-left: 6px; }
+  .tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(200px, 44%), 1fr)); }
+  .tile .label { color: var(--text-secondary); font-size: 13px; }
+  .tile .value { font-size: 26px; font-weight: 600; margin-top: 2px; white-space: nowrap; }
+  .tile .note { color: var(--text-secondary); font-size: 12px; }
+  .hero .value { font-size: 48px; line-height: 1.1; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: right; padding: 5px 6px; border-bottom: 1px solid var(--grid); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  th { color: var(--text-secondary); font-weight: 500; }
+  td.heat { border-radius: 4px; border-bottom: 2px solid var(--surface-1); }
+  .scroll { overflow-x: auto; }
+  .empty { color: var(--text-secondary); font-size: 13px; padding: 6px 0; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { fill: var(--text-secondary); font-size: 11px; }
+  .tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+  .funnel-row { display: grid; grid-template-columns: 150px 1fr 110px; gap: 10px; align-items: center; margin: 6px 0; font-size: 13px; }
+  .funnel-row .track { height: 14px; background: var(--seq-0); border-radius: 4px; overflow: hidden; }
+  .funnel-row .fill { height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; }
+  .funnel-row .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+  @media (max-width: 520px) { .funnel-row { grid-template-columns: 1fr 90px; } .funnel-row .track { grid-column: 1 / -1; grid-row: 2; } .hero .value { font-size: 40px; } }
+  .gate { max-width: 420px; margin: 18vh auto; text-align: center; }
+  .gate p { color: var(--text-secondary); }
+  .gate .btn { padding: 10px 18px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">Mandarin Lines<small>使用数据后台</small></div>
+    <div class="filters" id="filters" hidden>
+      <div class="seg" id="days" role="group" aria-label="时间范围">
+        <button data-days="7">7 天</button><button data-days="30" aria-pressed="true">30 天</button><button data-days="90">90 天</button>
+      </div>
+      <select id="country" aria-label="国家"><option value="">全部国家</option></select>
+      <select id="lang" aria-label="界面语言"><option value="">全部语言</option></select>
+      <select id="platform" aria-label="平台"><option value="">全部平台</option></select>
+    </div>
+    <span class="who" id="who"></span>
+    <button class="btn" id="signout" hidden>退出</button>
+  </div>
+</header>
+
+<div class="gate" id="gate">
+  <h1>使用数据后台</h1>
+  <p id="gate-text">只有管理员可以查看。请用管理员的 Google 账号登录。</p>
+  <button class="btn" id="signin">用 Google 登录</button>
+</div>
+
+<main id="main" hidden>
+  <p class="lead" id="period"></p>
+
+  <section class="tiles" id="kpis"></section>
+
+  <h2>增长：每天有多少人在学</h2>
+  <p class="lead">活跃 = 当天打开过 App 的设备；新增 = 第一次打开。时间按 UTC 计。</p>
+  <div class="grid">
+    <div class="card wide"><div class="legend"><span><i style="background:var(--series-1)"></i>活跃人数</span><span><i style="background:var(--series-2)"></i>新增人数</span></div><div id="chart-daily"></div></div>
+    <div class="card wide"><h3>每天完成的课数</h3><div id="chart-lessons"></div></div>
+  </div>
+
+  <h2>激活：新用户走到了哪一步</h2>
+  <p class="lead">本时段内第一次打开的设备，后来做到了哪一步（不论哪天做到）。</p>
+  <div class="grid">
+    <div class="card wide" id="funnel"></div>
+  </div>
+
+  <h2>留存：回来的人有多少</h2>
+  <p class="lead">按首次打开所在周分组。次日/7 日/30 日 = 恰好那天又来了；首周 = 第 1–7 天内任意一天回来。还没到期的格子显示 –。</p>
+  <div class="grid">
+    <div class="card wide scroll" id="retention"></div>
+    <div class="card" id="depth"></div>
+  </div>
+
+  <h2>用户从哪来、是谁</h2>
+  <div class="grid">
+    <div class="card" id="sources"></div>
+    <div class="card" id="countries"></div>
+    <div class="card" id="languages"></div>
+    <div class="card" id="platforms"></div>
+    <div class="card" id="levels"></div>
+    <div class="card" id="versions"></div>
+  </div>
+
+  <h2>学习：哪些内容在被学、卡在哪</h2>
+  <div class="grid">
+    <div class="card wide scroll" id="courses"></div>
+    <div class="card scroll" id="dropLessons"></div>
+    <div class="card scroll" id="quitPoints"></div>
+    <div class="card wide scroll" id="hardest"></div>
+  </div>
+
+  <h2>功能使用</h2>
+  <div class="grid">
+    <div class="card scroll" id="views"></div>
+    <div class="card scroll" id="practice"></div>
+    <div class="card wide scroll" id="exams"></div>
+  </div>
+
+  <h2>转化与收入相关</h2>
+  <p class="lead">Explore 合作方链接、会员页选方案、分享、注册登录、定级等动作。</p>
+  <div class="grid">
+    <div class="card wide scroll" id="actions"></div>
+  </div>
+</main>
+<div class="tip" id="tip" role="status"></div>
+<script type="module" src="./admin.js"></script>
+</body>
+</html>

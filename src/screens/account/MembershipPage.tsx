@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Linking, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { Text } from '../../components/Text';
 import { Button, ButtonTone, Chip, ScreenHeader, useCardShape } from '../../components/ui';
@@ -7,6 +7,8 @@ import type { Gloss, Locale } from '../../content/types';
 import { COLORS, UI } from '../../theme';
 import { Link } from './AuthPanel';
 import { ALL, FEATURES, Feature, FEATURE_ORDER, PlanId, quotaText, type Allowance } from '../../membership/plans';
+import { openOutbound, usageData } from '../../analytics/usageData';
+import { EventName, Outbound } from '../../analytics/events';
 
 /** MEMBERSHIP_COPY is the wording of the Me page's membership page and its row. */
 const MEMBERSHIP_COPY = {
@@ -162,7 +164,7 @@ export function MembershipPage(props: { locale: Locale; signedIn: boolean; onSig
         )}
         <Text style={styles.feedback}>{(TESTER_GROUP_URL === '' ? MEMBERSHIP_COPY.feedback : MEMBERSHIP_COPY.feedbackGroup)[locale]}</Text>
         {TESTER_GROUP_URL !== '' && (
-          <Button label={MEMBERSHIP_COPY.group[locale]} tone={ButtonTone.Quiet} onPress={() => void Linking.openURL(TESTER_GROUP_URL)} />
+          <Button label={MEMBERSHIP_COPY.group[locale]} tone={ButtonTone.Quiet} onPress={() => openOutbound(Outbound.TesterGroup, TESTER_GROUP_URL)} />
         )}
         <View style={styles.links}>
           <Link label={MEMBERSHIP_COPY.invite[locale]} onPress={props.onInvite} />
@@ -213,7 +215,10 @@ function PlanTable(props: { locale: Locale }) {
               key={p.id}
               accessibilityRole="button"
               accessibilityState={{ selected: p.id === picked }}
-              onPress={() => setPicked(p.id)}
+              onPress={() => {
+                usageData.track({ name: EventName.PlanPick, item: p.name.en });
+                setPicked(p.id);
+              }}
               style={[styles.cell, styles.headCell, p.id === picked && styles.pickedCell]}
             >
               <Text style={styles.colName}>{p.name[locale]}</Text>

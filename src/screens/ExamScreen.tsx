@@ -1,7 +1,6 @@
 import { useReducer, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, withTiming } from 'react-native-reanimated';
-import { CountUp } from '../components/CountUp';
 import { Text } from '../components/Text';
 import { Button, ButtonTone } from '../components/ui';
 import { FilterChip } from '../components/ShelfControls';
@@ -12,6 +11,7 @@ import { isCorrect, partSize, paperQuestions, scorePaper, type Question, type Re
 import type { ExamAttempt } from '../state/progress';
 import { playRecording, recordingOf, type Cue, type CuePhase, type Recording } from '../exam/recording';
 import { PartList } from '../exam/PartList';
+import { ScoreSummary } from '../exam/ScoreSummary';
 import { EXAM_SPECS } from '../exam/spec';
 import { et, LEVEL_NAMES, SECTION_NAMES, sectionName, SET_NAMES } from '../exam/strings';
 import { SectionKind, type ExamPaper } from '../exam/types';
@@ -406,25 +406,13 @@ function Report(props: {
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={styles.body} stickyHeaderIndices={[1]}>
         <View style={styles.reportTop}>
-          <Text style={styles.title}>{et(locale, 'report')}</Text>
-          <Text style={styles.subtitle}>{props.title}</Text>
-          <View style={styles.scoreRow}>
-            {scores.map((s, i) => (
-              <View key={s.section.kind} style={styles.scoreCard}>
-                <Text style={styles.scoreName}>{sectionName(s.section.kind, paper.level).zh}</Text>
-                <CountUp to={points[i]} delay={i * 120} style={styles.scoreValue} />
-                <Text style={styles.scoreSub}>
-                  {s.correct}/{s.total} {et(locale, 'correctCount')}
-                </Text>
-              </View>
-            ))}
-            <View style={[styles.scoreCard, styles.totalCard]}>
-              <Text style={[styles.scoreName, { color: '#fff' }]}>总分</Text>
-              <CountUp to={points.reduce((a, b) => a + b, 0)} delay={scores.length * 120} style={[styles.scoreValue, { color: '#fff' }]} />
-              <Text style={[styles.scoreSub, { color: '#fff' }]}>/ {scores.length * 100}</Text>
-            </View>
-          </View>
-          <Text style={styles.hint}>{et(locale, 'unofficial')}</Text>
+          <ScoreSummary
+            paperTitle={props.title}
+            parts={scores.map((s, i) => ({ name: sectionName(s.section.kind, paper.level).zh, value: points[i], sub: `${s.correct}/${s.total} ${et(locale, 'correctCount')}` }))}
+            total={{ name: '总分', value: points.reduce((a, b) => a + b, 0), sub: `/ ${scores.length * 100}` }}
+            note={et(locale, 'unofficial')}
+            locale={locale}
+          />
           <LostMost
             sections={scores
               .map((s, i) => ({ kind: s.section.kind, points: points[i] }))
