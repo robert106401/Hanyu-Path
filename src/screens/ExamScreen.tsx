@@ -6,6 +6,7 @@ import Animated, { Easing, useAnimatedStyle, withTiming } from 'react-native-rea
 import { Text } from '../components/Text';
 import { Button, ButtonTone } from '../components/ui';
 import { FilterChip } from '../components/ShelfControls';
+import { LeaveSheet } from '../components/LeaveSheet';
 import type { Locale } from '../content/types';
 import { stopChinese } from '../audio';
 import { PartMode, PartView } from '../exam/ExamParts';
@@ -155,6 +156,7 @@ export function ExamScreen(props: Props) {
     stopChinese();
     if (clock.current) clearInterval(clock.current);
   };
+  const [askingToLeave, setAskingToLeave] = useState(false);
   const leave = (next: () => void) => {
     halt();
     next();
@@ -246,7 +248,7 @@ export function ExamScreen(props: Props) {
   return (
     <View style={styles.screen}>
       <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel={et(locale, 'quit')} onPress={() => leave(props.onExit)} style={({ pressed }) => [styles.close, pressed && styles.pressed]}>
+        <Pressable accessibilityRole="button" accessibilityLabel={et(locale, 'quit')} onPress={() => setAskingToLeave(true)} style={({ pressed }) => [styles.close, pressed && styles.pressed]}>
           <Text style={styles.closeText}>✕</Text>
         </Pressable>
         <View style={styles.headerMid}>
@@ -337,6 +339,16 @@ export function ExamScreen(props: Props) {
             )}
           </View>
         </View>
+      )}
+      {askingToLeave && (
+        <LeaveSheet
+          locale={locale}
+          title={et(locale, 'leaveTitle')}
+          body={et(locale, 'leaveBody', { n: Object.keys(state.responses).length, total: spec.questions })}
+          leaveLabel={et(locale, 'leaveDiscard')}
+          onStay={() => setAskingToLeave(false)}
+          onLeave={() => leave(props.onExit)}
+        />
       )}
     </View>
   );

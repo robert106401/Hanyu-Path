@@ -217,7 +217,7 @@ export function ExerciseView(props: Props) {
       );
 
     case K.Write:
-      return <WriteExercise word={ex.word} char={ex.char} locale={locale} onGraded={props.onGraded} />;
+      return <WriteExercise word={ex.word} char={ex.char} locale={locale} onGraded={props.onGraded} onSkip={props.onAdvance} />;
 
     case K.Match:
       return <MatchExercise words={ex.words} locale={locale} onGraded={props.onGraded} />;

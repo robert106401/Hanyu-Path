@@ -5,7 +5,7 @@ import { useUiPalette } from '../appearance/store';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { easeOut, span, useTween } from '../components/motion';
 import { Text } from '../components/Text';
-import { Press3D, SpeakButton } from '../components/ui';
+import { Button, ButtonTone, Press3D, SpeakButton } from '../components/ui';
 import { STROKES } from '../content/strokes';
 import type { Locale } from '../content/types';
 import { getWord, type WordId } from '../content/words';
@@ -92,7 +92,14 @@ type WriteState = {
 const lerpLine = (a: readonly Point[], b: readonly Point[], f: number) =>
   a.map((p, i) => `${p[0] + (b[i][0] - p[0]) * f},${p[1] + (b[i][1] - p[1]) * f}`).join(' ');
 
-type Props = { word: WordId; char: string; locale: Locale; onGraded: (correct: boolean) => void };
+type Props = {
+  word: WordId;
+  char: string;
+  locale: Locale;
+  onGraded: (correct: boolean) => void;
+  /** onSkip moves on without grading, for a learner who has no way to trace right now (design rule G12). */
+  onSkip: () => void;
+};
 
 /**
  * WriteExercise teaches a character's stroke order: the learner can watch
@@ -185,7 +192,11 @@ export function WriteExercise(props: Props) {
   const hintKey: StringKey = state.missed ? MISS_HINT[state.missed.why] : tracesWithFinger() ? 'traceHint' : 'traceHintMouse';
 
   return (
-    <ExerciseLayout title={t(props.locale, 'write')} scrollEnabled={false}>
+    <ExerciseLayout
+      title={t(props.locale, 'write')}
+      scrollEnabled={false}
+      footer={finished ? undefined : <Button label={t(props.locale, 'skipWriting')} tone={ButtonTone.Quiet} onPress={props.onSkip} />}
+    >
       <View style={styles.word}>
         <SpeakButton text={w.hanzi} size={40} />
         <View style={styles.wordText}>

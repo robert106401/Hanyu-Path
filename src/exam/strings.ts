@@ -38,6 +38,12 @@ const STRINGS = {
     id: 'Bagian mendengar langsung dimulai seperti rekaman asli: tiap soal diputar sekali, tanpa jeda. Nyalakan suara.',
   },
   quit: { en: 'Leave exam', id: 'Keluar ujian' },
+  leaveTitle: { en: 'Leave the mock exam?', id: 'Keluar dari simulasi ujian?' },
+  leaveBody: {
+    en: "You've answered {n} of {total} questions. If you leave now, your answers are discarded and the exam is not scored.",
+    id: 'Kamu sudah menjawab {n} dari {total} soal. Kalau keluar sekarang, jawabanmu dihapus dan ujian tidak dinilai.',
+  },
+  leaveDiscard: { en: 'Leave and discard', id: 'Keluar dan hapus jawaban' },
   example: { en: 'Example', id: 'Contoh' },
   exampleNote: {
     en: 'This shows how the part works. The answer is already marked: nothing to answer here.',
