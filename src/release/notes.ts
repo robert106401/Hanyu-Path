@@ -49,6 +49,26 @@ export const MAX_HIGHLIGHTS = 3;
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: '2.0.1',
+    date: '2026-12-17',
+    highlights: [
+      {
+        kind: NoteKind.Improved,
+        text: { en: 'See how much you save on UPER classes', id: 'Lihat berapa yang kamu hemat di kelas UPER' },
+        why: {
+          en: 'Each class card now shows UPER’s standard price next to what you pay, so the saving is clear before you enrol.',
+          id: 'Setiap kartu kelas kini menampilkan harga standar UPER di samping harga yang kamu bayar, jadi hematnya jelas sebelum mendaftar.',
+        },
+      },
+    ],
+    notes: [
+      {
+        kind: NoteKind.Improved,
+        text: { en: 'Explore switches between Courses, Express Line and Study in China with the same tabs as Learn', id: 'Jelajah berpindah antara Kursus, Jalur Ekspres, dan Kuliah di Tiongkok dengan tab yang sama seperti Belajar' },
+      },
+    ],
+  },
+  {
     version: '2.0.0',
     date: '2026-12-17',
     major: {
