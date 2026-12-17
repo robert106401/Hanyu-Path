@@ -82,13 +82,16 @@ export function TabBar(props: {
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
             accessibilityLabel={name}
+            // Native readers announce the value; on the web the badge describes the button (it has its own label).
+            accessibilityValue={{ text: markText(props.locale, markOf(item)) }}
+            aria-describedby={markOf(item) ? `tab-mark-${item}` : undefined}
             onPress={() => press(item, on)}
             style={({ pressed }) => [styles.item, pressed && styles.pressed]}
           >
             {on && <View style={styles.lineOn} />}
             <View style={styles.iconWrap}>
               <TabIcon item={item} on={on} />
-              <TabMark mark={markOf(item)} />
+              <TabMark id={`tab-mark-${item}`} mark={markOf(item)} text={markText(props.locale, markOf(item))} />
             </View>
             <Text numberOfLines={1} style={[styles.label, on && styles.labelOn]}>{name}</Text>
           </Pressable>
@@ -101,11 +104,18 @@ export function TabBar(props: {
 /** Mark is what sits on a button's corner: a count of things to do, a dot for something new, or nothing (0). */
 type Mark = number | 'dot';
 
-function TabMark(props: { mark: Mark }) {
-  if (props.mark === 'dot') return <View style={styles.dot} />;
+/** markText reads a corner mark aloud for screen readers, which skip the badge itself (the button has its own label). */
+const markText = (locale: Locale, mark: Mark): string => {
+  if (mark === 'dot') return locale === 'en' ? 'New' : 'Baru';
+  if (mark <= 0) return '';
+  return locale === 'en' ? `${mark} to do` : `${mark} perlu dikerjakan`;
+};
+
+function TabMark(props: { id: string; mark: Mark; text: string }) {
+  if (props.mark === 'dot') return <View nativeID={props.id} aria-label={props.text} style={styles.dot} />;
   if (props.mark <= 0) return null;
   return (
-    <View style={styles.badge}>
+    <View nativeID={props.id} aria-label={props.text} style={styles.badge}>
       <Text style={styles.badgeText}>{props.mark > 99 ? '99+' : props.mark}</Text>
     </View>
   );
