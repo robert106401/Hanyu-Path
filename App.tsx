@@ -457,7 +457,7 @@ function Main() {
     }
 
     const tab = route.tab;
-    const section = route.section ?? ExploreSection.Study;
+    const section = route.section ?? ExploreSection.Courses;
     const due = dueWords(progress.deck, new Date()).length;
     // A grammar book page covers the Review page (and the bar) while the list keeps its place underneath.
     const openPoint = tab === Tab.Grammar && route.point ? grammarPoint(route.point) : undefined;

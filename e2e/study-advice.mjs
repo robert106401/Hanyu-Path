@@ -25,8 +25,8 @@ const click = async (p, txt, role = '[role=button],[role=radio],[role=tab],[role
   if (!ok) throw new Error('missing: ' + txt);
 };
 const COPY = {
-  en: { explore: 'Explore', start: 'Start the check', next: 'Next', finish: 'See my report', bachelor: "A bachelor's degree", stem: 'Science & engineering', above: 'Above average', year: 'Within a year', how: 'How it works', back: 'Back', close: 'Close', schol: 'Scholarships', report: 'See your report' },
-  id: { explore: 'Jelajah', start: 'Mulai cek', next: 'Lanjut', finish: 'Lihat laporanku', bachelor: 'S1 (sarjana)', stem: 'Sains & teknik', above: 'Di atas rata-rata', year: 'Dalam setahun', how: 'Cara kerjanya', back: 'Kembali', close: 'Tutup', schol: 'Beasiswa', report: 'Lihat laporanmu' },
+  en: { explore: 'Explore', start: 'Start the check', next: 'Next', finish: 'See my report', bachelor: "A bachelor's degree", stem: 'Science & engineering', above: 'Above average', year: 'Within a year', how: 'How it works', back: 'Back', close: 'Close', schol: 'Scholarships', report: 'See your report', section: 'Study in China' },
+  id: { explore: 'Jelajah', start: 'Mulai cek', next: 'Lanjut', finish: 'Lihat laporanku', bachelor: 'S1 (sarjana)', stem: 'Sains & teknik', above: 'Di atas rata-rata', year: 'Dalam setahun', how: 'Cara kerjanya', back: 'Kembali', close: 'Tutup', schol: 'Beasiswa', report: 'Lihat laporanmu', section: 'Kuliah di Tiongkok' },
 };
 for (const locale of ['en', 'id']) {
   const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
@@ -50,6 +50,9 @@ for (const locale of ['en', 'id']) {
   await sleep(500);
   await p.screenshot({ path: `${out}1-hub-intro-${locale}.png` });
   await click(p, locale === 'en' ? 'Got it' : 'Mengerti').catch(() => undefined);
+  await p.screenshot({ path: `${out}1-explore-${locale}.png` });
+  // Study in China is the last section; Explore opens on Courses.
+  await click(p, c.section);
   await p.screenshot({ path: `${out}1-hub-${locale}.png` });
   await click(p, c.start);
   await p.screenshot({ path: `${out}2-q1-${locale}.png` });
@@ -80,6 +83,7 @@ for (const locale of ['en', 'id']) {
   await sleep(1500);
   await click(p, c.explore);
   await click(p, locale === 'en' ? 'Got it' : 'Mengerti').catch(() => undefined);
+  await click(p, c.section);
   if (!(await p.evaluate((t) => document.body.innerText.includes(t), c.report))) errs.push(`${locale}: report not kept after reload`);
   const kept = await p.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}').scholarshipCheck?.answers?.degree, KEY);
   if (kept !== 'bachelor') errs.push(`${locale}: stored check missing`);
