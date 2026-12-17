@@ -14,7 +14,7 @@ const HSK4_U4_TEXT: Passage = {
     { sentence: say(['发送', '以后', '，', '我', '才', '发现', '发', '给', '了', '王', '老师', '。'], 'After sending it I realised I had sent it to Teacher Wang.', 'Setelah terkirim, aku baru sadar pesannya terkirim ke Guru Wang.') },
     { sentence: say(['我', '很', '不好意思', '，', '马上', '给', '王', '老师', '打电话', '。'], 'I was so embarrassed and phoned Teacher Wang right away.', 'Aku malu sekali dan langsung menelepon Guru Wang.') },
     { sentence: say(['电话', '响', '了', '很', '久', '，', '王', '老师', '才', '接', '。'], 'The phone rang for a long time before Teacher Wang answered.', 'Telepon berdering lama sebelum Guru Wang mengangkatnya.') },
-    { sentence: say(['她', '笑', '着', '说', '没关系', '，', '还', '回复', '我', '说', '，', '学校', '的', '打印机', '就', '可以', '用', '。'], 'She laughed and said it was fine, and replied that we could use the school printer.', 'Dia tertawa dan bilang tidak apa-apa, lalu membalas bahwa kami bisa memakai printer sekolah.') },
+    { sentence: say(['他', '笑', '着', '说', '没关系', '，', '还', '回复', '我', '说', '，', '学校', '的', '打印机', '就', '可以', '用', '。'], 'He laughed and said it was fine, and replied that we could use the school printer.', 'Dia tertawa dan bilang tidak apa-apa, lalu membalas bahwa kami bisa memakai printer sekolah.') },
     { sentence: say(['从', '那', '天', '以后', '，', '我', '发', '消息', '以前', '都', '会', '先', '查看', '一下', '名字', '。'], 'Since that day I always check the name before I send a message.', 'Sejak hari itu aku selalu memeriksa nama dulu sebelum mengirim pesan.') },
   ],
 };

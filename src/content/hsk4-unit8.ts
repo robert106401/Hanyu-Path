@@ -399,7 +399,7 @@ export const HSK4_UNIT8: Unit = {
               '要', '多', '喝', '水', '，', '多', '休息', '。', '如果', '体温', '还', '高', '，', '要', '及时', '来', '医院', '。',
               '这', '个', '药', '一', '天', '吃', '几', '次', '？',
             ],
-            "The doctor says I have a cold and it isn't serious. Take this medicine three times a day. Drink lots of water and rest. If your temperature is still high, I should go back to the hospital promptly. How many times a day should the medicine be taken?",
+            "The doctor says I have a cold and it isn't serious. Take this medicine three times a day. Drink lots of water and rest. If my temperature is still high, I should go back to the hospital promptly. How many times a day should the medicine be taken?",
             'Dokter bilang saya flu, tidak parah. Obat ini diminum tiga kali sehari. Banyak minum air dan istirahat. Kalau suhu badan masih tinggi, saya harus segera kembali ke rumah sakit. Obat ini diminum berapa kali sehari?',
           ),
           options: [
