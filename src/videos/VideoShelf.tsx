@@ -21,27 +21,28 @@ const COPY = {
  */
 export function VideoShelf(props: { locale: Locale }) {
   const { locale } = props;
-  // The video playing and when it was opened, so the time it stayed open can be counted when it closes.
+  // The video playing and when it was opened.
   const [open, setOpen] = useState<{ video: VideoItem; since: number } | null>(null);
   const playing = open?.video ?? null;
-  const closePlayer = () => {
+  // Opening a video starts its clock; closing it counts how long it stayed open.
+  const setPlaying = (video: VideoItem | null) => {
     if (open) usageData.track({ name: EventName.VideoPlay, item: open.video.id, value: Math.round((Date.now() - open.since) / 1000) });
-    setOpen(null);
+    setOpen(video ? { video, since: Date.now() } : null);
   };
   return (
     <View style={styles.wrap}>
       {VIDEOS.map((v) => (
-        <VideoCard key={v.id} video={v} locale={locale} onPlay={() => setOpen({ video: v, since: Date.now() })} />
+        <VideoCard key={v.id} video={v} locale={locale} onPlay={() => setPlaying(v)} />
       ))}
       <Text style={styles.more}>{COPY.more[locale]}</Text>
-      <Modal animationType="fade" visible={playing !== null} onRequestClose={closePlayer}>
+      <Modal animationType="fade" visible={playing !== null} onRequestClose={() => setPlaying(null)}>
         {playing && (
           <SafeAreaView style={styles.player}>
             <VideoPlayer source={playing.source[locale]} poster={playing.poster[locale]} label={playing.title[locale]} />
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={COPY.close[locale]}
-              onPress={closePlayer}
+              onPress={() => setPlaying(null)}
               style={styles.close}
             >
               <Text style={styles.closeText}>✕</Text>
