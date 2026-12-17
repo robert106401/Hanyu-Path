@@ -1,4 +1,4 @@
-import { useEffect, useReducer } from 'react';
+import { useEffect, useReducer, useRef, type ElementRef } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '../components/Text';
 import { Button, ButtonTone } from '../components/ui';
@@ -6,7 +6,9 @@ import type { Locale } from '../content/types';
 import { FIGURE_PAPER } from '../exam/csca/figures';
 import { CSCA_SUBJECTS } from '../exam/csca/papers';
 import { MathText } from '../exam/csca/MathText';
-import { ct } from '../exam/csca/strings';
+import { CSCA_RIGHT, cscaPaperTitle, ct } from '../exam/csca/strings';
+import { ScoreSummary } from '../exam/ScoreSummary';
+import { et } from '../exam/strings';
 import { CscaSource, PaperLanguage, type Bi, type CscaOption, type CscaPaper, type CscaQuestion, type Figure } from '../exam/csca/types';
 import type { ExamAttempt } from '../state/progress';
 import { COLORS, FONT, UI } from '../theme';
@@ -18,8 +20,8 @@ import { clockText, QuestionStrip } from './ExamScreen';
  */
 type Stage =
   | { step: 'intro' }
-  | { step: 'answering'; page: number; endsAt: number }
-  | { step: 'report'; attempt: ExamAttempt; open: number | null };
+  | { step: 'answering'; page: number; startedAt: number; endsAt: number }
+  | { step: 'report'; attempt: ExamAttempt; usedMs: number; open: number | null };
 
 type State = { stage: Stage; language: PaperLanguage; answers: Readonly<Record<number, number>>; now: number };
 
@@ -29,7 +31,7 @@ type Action =
   | { type: 'answered'; question: number; option: number }
   | { type: 'paged'; page: number }
   | { type: 'ticked'; now: number }
-  | { type: 'handedIn'; now: number }
+  | { type: 'handedIn'; now: number; attempt: ExamAttempt }
   | { type: 'reviewed'; question: number | null };
 
 /** attemptOf marks a paper: one point per right answer, all in one section. */
@@ -38,23 +40,22 @@ function attemptOf(questions: readonly CscaQuestion[], answers: Readonly<Record<
   return { at: new Date(now).toISOString(), points: [right], total: right, max: questions.length };
 }
 
-/** cscaReducer moves through a paper; when the clock runs out the paper is handed in as it stands. */
-const cscaReducer = (questions: readonly CscaQuestion[]) => (state: State, action: Action): State => {
+/** cscaReducer moves through a paper; handing in (by the learner or the clock) carries the marked attempt. */
+const cscaReducer = (state: State, action: Action): State => {
   const { stage } = state;
-  const report = (now: number): State => ({ ...state, now, stage: { step: 'report', attempt: attemptOf(questions, state.answers, now), open: null } });
   switch (action.type) {
     case 'languageChosen':
       return { ...state, language: action.language };
     case 'started':
-      return { ...state, now: action.now, stage: { step: 'answering', page: 0, endsAt: action.now + action.minutes * 60_000 } };
+      return { ...state, now: action.now, stage: { step: 'answering', page: 0, startedAt: action.now, endsAt: action.now + action.minutes * 60_000 } };
     case 'answered':
       return { ...state, answers: { ...state.answers, [action.question]: action.option } };
     case 'paged':
       return stage.step === 'answering' ? { ...state, stage: { ...stage, page: action.page } } : state;
     case 'ticked':
-      return stage.step === 'answering' && action.now >= stage.endsAt ? report(action.now) : { ...state, now: action.now };
+      return { ...state, now: action.now };
     case 'handedIn':
-      return stage.step === 'answering' ? report(action.now) : state;
+      return stage.step === 'answering' ? { ...state, now: action.now, stage: { step: 'report', attempt: action.attempt, usedMs: Math.min(action.now, stage.endsAt) - stage.startedAt, open: null } } : state;
     case 'reviewed':
       return stage.step === 'report' ? { ...state, stage: { ...stage, open: action.question } } : state;
   }
@@ -65,7 +66,7 @@ type Props = {
   locale: Locale;
   onExit: () => void;
   onRetry: () => void;
-  /** onHandedIn records the attempt when the learner leaves the results. */
+  /** onHandedIn records the attempt the moment the paper is handed in, so leaving by any way keeps the score. */
   onHandedIn: (attempt: ExamAttempt) => void;
 };
 
@@ -76,19 +77,37 @@ type Props = {
  */
 export function CscaExamScreen(props: Props) {
   const { paper, locale } = props;
-  const [state, dispatch] = useReducer(cscaReducer(paper.questions), { stage: { step: 'intro' }, language: PaperLanguage.Zh, answers: {}, now: Date.now() });
+  const [state, dispatch] = useReducer(cscaReducer, { stage: { step: 'intro' }, language: PaperLanguage.Zh, answers: {}, now: Date.now() });
   const { stage, language } = state;
   const subject = CSCA_SUBJECTS[paper.subject];
   const answering = stage.step === 'answering';
 
-  // The clock is a subscription to time: it runs only while the learner answers and stops on hand-in or leaving.
+  // handIn marks the paper as it stands and records it at once, so the score is kept however the learner leaves.
+  const answersNow = useRef(state.answers);
+  answersNow.current = state.answers;
+  const handIn = () => {
+    const now = Date.now();
+    const attempt = attemptOf(paper.questions, answersNow.current, now);
+    props.onHandedIn(attempt);
+    dispatch({ type: 'handedIn', now, attempt });
+  };
+
+  // The clock is a subscription to time: it runs only while the learner answers, and hands the paper in when time is up.
+  const endsAt = stage.step === 'answering' ? stage.endsAt : 0;
   useEffect(() => {
     if (!answering) return;
-    const clock = setInterval(() => dispatch({ type: 'ticked', now: Date.now() }), 1000);
+    const clock = setInterval(() => {
+      const now = Date.now();
+      if (now < endsAt) return dispatch({ type: 'ticked', now });
+      clearInterval(clock);
+      handIn();
+    }, 1000);
     return () => clearInterval(clock);
-  }, [answering]);
+    // handIn reads the latest answers through a ref, so the clock needs restarting only for a new run.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answering, endsAt]);
 
-  const title = `CSCA ${subject.zh}${paper.source === CscaSource.OfficialSample ? ' · 官方样题' : ''}`;
+  const title = cscaPaperTitle(paper);
 
   if (stage.step === 'intro')
     return (
@@ -127,10 +146,6 @@ export function CscaExamScreen(props: Props) {
     );
 
   if (stage.step === 'report') {
-    const leave = (next: () => void) => {
-      props.onHandedIn(stage.attempt);
-      next();
-    };
     if (stage.open !== null)
       return (
         <View style={styles.screen}>
@@ -138,40 +153,31 @@ export function CscaExamScreen(props: Props) {
             <CloseButton label={ct(locale, 'back')} onPress={() => dispatch({ type: 'reviewed', question: null })} />
             <Text style={[styles.headerTitle, styles.flex]}>{title}</Text>
           </View>
-          <ScrollView contentContainerStyle={styles.body}>
-            <QuestionView paper={paper} index={stage.open} language={language} chosen={state.answers[stage.open]} reveal />
-          </ScrollView>
-          <View style={styles.footerRow}>
-            <View style={styles.flex}>
-              <Button label={ct(locale, 'previous')} tone={ButtonTone.Quiet} disabled={stage.open === 0} onPress={() => dispatch({ type: 'reviewed', question: Math.max(0, (stage.open ?? 0) - 1) })} />
-            </View>
-            <View style={styles.flex}>
-              <Button label={ct(locale, 'back')} tone={ButtonTone.Quiet} onPress={() => dispatch({ type: 'reviewed', question: null })} />
-            </View>
-            <View style={styles.flex}>
-              <Button
-                label={ct(locale, 'next')}
-                disabled={stage.open === paper.questions.length - 1}
-                onPress={() => dispatch({ type: 'reviewed', question: Math.min(paper.questions.length - 1, (stage.open ?? 0) + 1) })}
-              />
-            </View>
-          </View>
+          <ReviewedQuestion
+            key={stage.open}
+            paper={paper}
+            index={stage.open}
+            language={language}
+            locale={locale}
+            chosen={state.answers[stage.open]}
+            onOpen={(question) => dispatch({ type: 'reviewed', question })}
+          />
         </View>
       );
     return (
       <View style={styles.screen}>
         <View style={styles.header}>
-          <CloseButton label={ct(locale, 'done')} onPress={() => leave(props.onExit)} />
+          <CloseButton label={ct(locale, 'done')} onPress={() => props.onExit()} />
           <Text style={[styles.headerTitle, styles.flex]}>{title}</Text>
         </View>
         <ScrollView contentContainerStyle={styles.body}>
-          <View style={styles.scoreCard}>
-            <Text style={styles.scoreValue}>
-              {stage.attempt.total}/{stage.attempt.max}
-            </Text>
-            <Text style={styles.scoreText}>{ct(locale, 'correctOf', { n: stage.attempt.total, q: stage.attempt.max })}</Text>
-          </View>
-          <Text style={styles.hint}>{ct(locale, 'reviewHint')}</Text>
+          <ScoreSummary
+            paperTitle={title}
+            parts={[{ name: '用时', value: Math.ceil(stage.usedMs / 60_000), sub: ct(locale, 'minutesOf', { m: paper.minutes }) }]}
+            total={{ name: CSCA_RIGHT, value: stage.attempt.total, sub: `/ ${stage.attempt.max}` }}
+            note={ct(locale, 'reportNote', { q: subject.questions })}
+            locale={locale}
+          />
           <View style={styles.grid}>
             {paper.questions.map((q, i) => {
               const chosen = state.answers[i];
@@ -193,10 +199,10 @@ export function CscaExamScreen(props: Props) {
         </ScrollView>
         <View style={styles.footerRow}>
           <View style={styles.flex}>
-            <Button label={ct(locale, 'retake')} tone={ButtonTone.Quiet} onPress={() => leave(props.onRetry)} />
+            <Button label={ct(locale, 'retake')} tone={ButtonTone.Quiet} onPress={() => props.onRetry()} />
           </View>
           <View style={styles.flex}>
-            <Button label={ct(locale, 'done')} onPress={() => leave(props.onExit)} />
+            <Button label={ct(locale, 'done')} onPress={() => props.onExit()} />
           </View>
         </View>
       </View>
@@ -207,7 +213,6 @@ export function CscaExamScreen(props: Props) {
   const page = stage.page;
   const answered = Object.keys(state.answers).length;
   const left = Math.max(0, stage.endsAt - state.now);
-  const handIn = () => dispatch({ type: 'handedIn', now: Date.now() });
   return (
     <View style={styles.screen}>
       <View style={styles.header}>
@@ -271,11 +276,54 @@ function CloseButton(props: { label: string; onPress: () => void }) {
 }
 
 /**
+ * ReviewedQuestion shows one handed-in question with the right answer marked, and steps
+ * through the paper. On a phone the explanation sits below the fold, so the middle footer
+ * button, 解析 (Hui, 12-17), scrolls straight to it; ✕ goes back to the results.
+ */
+function ReviewedQuestion(props: { paper: CscaPaper; index: number; language: PaperLanguage; locale: Locale; chosen?: number; onOpen: (question: number) => void }) {
+  const { index, locale } = props;
+  const scroll = useRef<ElementRef<typeof ScrollView>>(null);
+  const explanationY = useRef(0);
+  const last = props.paper.questions.length - 1;
+  return (
+    <>
+      <ScrollView ref={scroll} contentContainerStyle={styles.body}>
+        <QuestionView paper={props.paper} index={index} language={props.language} chosen={props.chosen} reveal onExplanationY={(y) => (explanationY.current = y)} />
+      </ScrollView>
+      <View style={styles.footerRow}>
+        <View style={styles.flex}>
+          <Button label={ct(locale, 'previous')} tone={ButtonTone.Quiet} disabled={index === 0} onPress={() => props.onOpen(index - 1)} />
+        </View>
+        <View style={styles.flex}>
+          <Button
+            label={ct(locale, 'explanation')}
+            tone={ButtonTone.Quiet}
+            disabled={!props.paper.questions[index].explanation}
+            onPress={() => scroll.current?.scrollTo({ y: explanationY.current, animated: true })}
+          />
+        </View>
+        <View style={styles.flex}>
+          <Button label={ct(locale, 'next')} disabled={index === last} onPress={() => props.onOpen(index + 1)} />
+        </View>
+      </View>
+    </>
+  );
+}
+
+/**
  * QuestionView shows one question as the paper prints it: the paper's note (such as atomic
  * masses), the numbered stem, its figure and the four options. With `reveal` it marks the
  * right option and the learner's wrong one instead of taking an answer.
  */
-function QuestionView(props: { paper: CscaPaper; index: number; language: PaperLanguage; chosen?: number; reveal?: boolean; onChoose?: (option: number) => void }) {
+function QuestionView(props: {
+  paper: CscaPaper;
+  index: number;
+  language: PaperLanguage;
+  chosen?: number;
+  reveal?: boolean;
+  onChoose?: (option: number) => void;
+  onExplanationY?: (y: number) => void;
+}) {
   const { paper, index, language, chosen, reveal } = props;
   const q = paper.questions[index];
   return (
@@ -287,7 +335,7 @@ function QuestionView(props: { paper: CscaPaper; index: number; language: PaperL
           <MathText text={q.stem[language]} size={17} color={UI.ink} />
         </View>
       </View>
-      {q.figure && <FigureView figure={q.figure} language={language} />}
+      {q.figure && <FigureView figure={q.figure} language={language} centered />}
       <View style={styles.options}>
         {q.options.map((o, i) => (
           <OptionCard
@@ -300,7 +348,11 @@ function QuestionView(props: { paper: CscaPaper; index: number; language: PaperL
           />
         ))}
       </View>
-      {reveal && q.explanation && <ExplanationBox text={q.explanation[language]} language={language} official={paper.source === CscaSource.OfficialSample} />}
+      {reveal && q.explanation && (
+        <View onLayout={(e) => props.onExplanationY?.(e.nativeEvent.layout.y)}>
+          <ExplanationBox text={q.explanation[language]} language={language} official={paper.source === CscaSource.OfficialSample} />
+        </View>
+      )}
     </View>
   );
 }
@@ -357,14 +409,15 @@ function OptionCard(props: { letter: string; option: CscaOption; language: Paper
 
 /**
  * FigureView shows a paper's picture on white, as printed, at its printed size relative to
- * the text (1.6 screen points per printed point), never wider than the screen allows.
+ * the text (1.6 screen points per printed point), never wider than the screen allows. A
+ * question's own figure is centred (Hui, 12-17); an option's stays under its label.
  */
-function FigureView(props: { figure: Figure; language: PaperLanguage }) {
+function FigureView(props: { figure: Figure; language: PaperLanguage; centered?: boolean }) {
   const { width } = useWindowDimensions();
   const figure = props.language === PaperLanguage.En && props.figure.en ? props.figure.en : props.figure;
   const w = Math.min(figure.pt * 1.6, Math.min(width, 640) - 80);
   return (
-    <View style={styles.figure}>
+    <View style={[styles.figure, props.centered && styles.centered]}>
       <Image source={figure.src} style={{ width: w, height: w / figure.ratio }} resizeMode="contain" accessibilityIgnoresInvertColors />
     </View>
   );
@@ -404,15 +457,13 @@ const styles = StyleSheet.create({
   number: { fontSize: 17, lineHeight: 26, fontWeight: '900', color: UI.ink },
   options: { gap: 10 },
   explanation: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, padding: 14, gap: 8 },
+  centered: { alignSelf: 'center' },
   oursNote: { fontSize: 12.5, color: UI.muted },
   option: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1.5, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10, minHeight: 52 },
   optionBody: { flex: 1, gap: 6 },
   badge: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   badgeText: { fontSize: 14, fontWeight: '900' },
   figure: { alignSelf: 'flex-start', backgroundColor: FIGURE_PAPER, borderRadius: 10, borderWidth: 1, borderColor: UI.line, padding: 8 },
-  scoreCard: { alignItems: 'center', backgroundColor: UI.surface, borderRadius: 16, borderWidth: 1, borderColor: UI.line, paddingVertical: 18, gap: 2 },
-  scoreValue: { fontSize: 40, fontWeight: '900', color: UI.ink, fontVariant: ['tabular-nums'] },
-  scoreText: { fontSize: 15, color: UI.muted, fontWeight: '700' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   cell: { width: 56, height: 56, borderRadius: 12, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   cellRight: { borderColor: COLORS.jade, backgroundColor: UI.goodSoft },

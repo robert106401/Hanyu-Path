@@ -1,7 +1,6 @@
 import { useReducer, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, withTiming } from 'react-native-reanimated';
-import { CountUp } from '../components/CountUp';
 import { Text } from '../components/Text';
 import { Button, ButtonTone } from '../components/ui';
 import { FilterChip } from '../components/ShelfControls';
@@ -12,6 +11,7 @@ import { isCorrect, partSize, paperQuestions, scorePaper, type Question, type Re
 import type { ExamAttempt } from '../state/progress';
 import { playRecording, recordingOf, type Cue, type CuePhase, type Recording } from '../exam/recording';
 import { PartList } from '../exam/PartList';
+import { ScoreSummary } from '../exam/ScoreSummary';
 import { EXAM_SPECS } from '../exam/spec';
 import { et, LEVEL_NAMES, SECTION_NAMES, sectionName, SET_NAMES } from '../exam/strings';
 import { SectionKind, type ExamPaper } from '../exam/types';
@@ -23,11 +23,13 @@ import { wt } from './mistakes/strings';
 /**
  * Stage is where the learner is in a paper. During a section, `cue` is the
  * recording step being played, or null once the recording has ended (and
- * always null outside listening).
+ * always null outside listening). `blanks` are the listening questions left
+ * unanswered when the recording ended: the only pages kept open after it, so
+ * nobody has to page through answers they already gave.
  */
 type Stage =
   | { step: 'intro' }
-  | { step: 'section'; section: number; endsAt: number; page: number; cue: number | null; phase: Phase | null; turn: boolean }
+  | { step: 'section'; section: number; endsAt: number; page: number; cue: number | null; phase: Phase | null; turn: boolean; blanks: readonly number[] }
   | { step: 'report' };
 
 /**
@@ -64,6 +66,7 @@ function examReducer(paper: ExamPaper, cues: readonly Cue[]) {
           cue: paper.sections[section].kind === SectionKind.Listening ? 0 : null,
           phase: null,
           turn: false,
+          blanks: [],
         };
   return (state: State, action: Action): State => {
     const { stage } = state;
@@ -92,8 +95,14 @@ function examReducer(paper: ExamPaper, cues: readonly Cue[]) {
         const next: Phase = phase.kind === 'gap' ? { ...phase, endsAt: action.now + phase.ms } : phase;
         return { ...state, now: action.now, stage: { ...stage, phase: next } };
       }
-      case 'recordingEnded':
-        return { ...state, stage: { ...stage, cue: null, page: 0, phase: null, turn: false } };
+      case 'recordingEnded': {
+        // With every question answered there is nothing left to do in listening, so reading starts.
+        const blanks = paperQuestions(paper)
+          .filter((q) => q.section === stage.section && q.no > 0 && state.responses[q.no] === undefined)
+          .map((q) => q.no);
+        if (!blanks.length) return { ...state, now: Date.now(), stage: enter(stage.section + 1, Date.now()) };
+        return { ...state, stage: { ...stage, cue: null, page: 0, phase: null, turn: false, blanks } };
+      }
       case 'paged':
         return { ...state, stage: { ...stage, page: action.page } };
     }
@@ -201,9 +210,10 @@ export function ExamScreen(props: Props) {
 
   const section = paper.sections[stage.section];
   // Each part's example is a page of its own before its questions. Listening plays its examples in the
-  // recording, so once the recording ends its pages are only the questions to check.
-  const pages = paperQuestions(paper).filter((q) => q.section === stage.section && (q.no > 0 || section.kind !== SectionKind.Listening));
-  const numbered = pages.filter((q) => q.no > 0);
+  // recording, so once the recording ends its pages are only the questions left blank.
+  const questions = paperQuestions(paper).filter((q) => q.section === stage.section);
+  const numbered = questions.filter((q) => q.no > 0);
+  const pages = section.kind === SectionKind.Listening ? numbered.filter((q) => stage.blanks.includes(q.no)) : questions;
   const page = pages[Math.min(stage.page, pages.length - 1)];
   const firstOf = (part: number) => paperQuestions(paper).find((q) => q.section === stage.section && q.part === part && q.no > 0)?.no ?? 1;
   const cue = stage.cue === null ? null : cues[stage.cue];
@@ -214,6 +224,7 @@ export function ExamScreen(props: Props) {
   const answered = numbered.filter((q) => state.responses[q.no] !== undefined).length;
   const heardAnswered = !!cue?.focus && cue.focus.no > 0 && state.responses[cue.focus.no] !== undefined;
   const listeningOver = section.kind === SectionKind.Listening && !cue;
+  const blanksLeft = pages.filter((q) => q.no > 0 && state.responses[q.no] === undefined).length;
   const answer = (no: number, response: Response) => dispatch({ type: 'answered', no, response });
   // A listening question the recording has moved past; left unanswered, its segment shows it was missed.
   const reached = !cue ? Infinity : cue.focus ? cue.focus.no : stage.cue === 0 ? 0 : Infinity;
@@ -240,7 +251,7 @@ export function ExamScreen(props: Props) {
         pages={numbered.map((q) => ({ no: q.no, done: state.responses[q.no] !== undefined, missed: state.responses[q.no] === undefined && passed(q.no) }))}
         countdown={cue?.focus && cue.focus.no > 0 && stage.phase?.kind === 'gap' ? { share: Math.max(0, stage.phase.endsAt - state.now) / stage.phase.ms, urgent: !heardAnswered && stage.phase.endsAt - state.now <= URGENT_MS } : null}
         current={numbered.findIndex((q) => q.no === (cue ? cue.focus?.no : page.no))}
-        onJump={cue ? undefined : (i) => dispatch({ type: 'paged', page: pages.indexOf(numbered[i]) })}
+        onJump={cue ? undefined : (i) => pages.includes(numbered[i]) && dispatch({ type: 'paged', page: pages.indexOf(numbered[i]) })}
       />
 
       <ScrollView key={`${stage.section}-${stage.page}-${stage.cue === null}`} contentContainerStyle={[styles.body, cue && styles.bodyCentred]}>
@@ -268,6 +279,8 @@ export function ExamScreen(props: Props) {
             </View>
           )
         ) : (
+          <>
+          {listeningOver && blanksLeft > 0 && <Text style={styles.hint}>{et(locale, 'listeningBlanks', { n: blanksLeft })}</Text>}
           <PartView
             part={section.parts[page.part]}
             index={page.part}
@@ -281,6 +294,7 @@ export function ExamScreen(props: Props) {
             ruby={paper.level <= 2}
             level={paper.level}
           />
+          </>
         )}
       </ScrollView>
 
@@ -392,25 +406,13 @@ function Report(props: {
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={styles.body} stickyHeaderIndices={[1]}>
         <View style={styles.reportTop}>
-          <Text style={styles.title}>{et(locale, 'report')}</Text>
-          <Text style={styles.subtitle}>{props.title}</Text>
-          <View style={styles.scoreRow}>
-            {scores.map((s, i) => (
-              <View key={s.section.kind} style={styles.scoreCard}>
-                <Text style={styles.scoreName}>{sectionName(s.section.kind, paper.level).zh}</Text>
-                <CountUp to={points[i]} delay={i * 120} style={styles.scoreValue} />
-                <Text style={styles.scoreSub}>
-                  {s.correct}/{s.total} {et(locale, 'correctCount')}
-                </Text>
-              </View>
-            ))}
-            <View style={[styles.scoreCard, styles.totalCard]}>
-              <Text style={[styles.scoreName, { color: '#fff' }]}>总分</Text>
-              <CountUp to={points.reduce((a, b) => a + b, 0)} delay={scores.length * 120} style={[styles.scoreValue, { color: '#fff' }]} />
-              <Text style={[styles.scoreSub, { color: '#fff' }]}>/ {scores.length * 100}</Text>
-            </View>
-          </View>
-          <Text style={styles.hint}>{et(locale, 'unofficial')}</Text>
+          <ScoreSummary
+            paperTitle={props.title}
+            parts={scores.map((s, i) => ({ name: sectionName(s.section.kind, paper.level).zh, value: points[i], sub: `${s.correct}/${s.total} ${et(locale, 'correctCount')}` }))}
+            total={{ name: '总分', value: points.reduce((a, b) => a + b, 0), sub: `/ ${scores.length * 100}` }}
+            note={et(locale, 'unofficial')}
+            locale={locale}
+          />
           <LostMost
             sections={scores
               .map((s, i) => ({ kind: s.section.kind, points: points[i] }))

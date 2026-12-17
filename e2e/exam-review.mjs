@@ -51,10 +51,12 @@ for (let i = 0; i < 100 && !/\n12\n/.test(await text()); i++) {
   await pick(); await click(locale === 'en' ? 'Next question' : 'Soal berikutnya'); await sleep(250);
 }
 await sleep(60); await shot('listen-board-turning'); await sleep(700); await shot('listen-board-turned');
-// Skip through the rest of the recording, answering each.
+// Skip through the rest of the recording, answering each. Question 1 was left blank, so once the
+// recording ends it is the only page left to answer before reading.
 for (let i = 0; i < 200 && !/(Recording ended|Rekaman selesai)/.test(await text()); i++) {
   await pick(); await click(locale === 'en' ? 'Next question' : 'Soal berikutnya'); await sleep(250);
 }
+await sleep(400); await shot('listen-blanks-only');
 await click(L.finish); await sleep(600);
 // Reading opens on its first example page.
 await shot('reading-example');

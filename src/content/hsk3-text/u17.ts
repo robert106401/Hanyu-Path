@@ -73,9 +73,9 @@ const PASSAGE: Passage = {
     {
       speaker: Character.Rina,
       sentence: say(
-        ['很', '多', '！', '咱们', '学校', '的', '留学生', '，', '我', '已经', '认识', '了', '十', '几', '个', '。'],
-        'Lots! I already know a dozen or so of them.',
-        'Banyak! Aku sudah kenal belasan mahasiswa asing.',
+        ['很', '多', '！', '我们', '学校', '的', '留学生', '，', '我', '已经', '认识', '了', '十', '几', '个', '。'],
+        'Lots! I already know a dozen or so of the international students at my school.',
+        'Banyak! Aku sudah kenal belasan mahasiswa asing di kampusku.',
       ),
     },
     {
