@@ -115,7 +115,7 @@ export function ChoiceCard(props: {
         style={[
           styles.tick,
           !props.multi && styles.tickRound,
-          picked ? { backgroundColor: color, borderColor: color } : { borderColor: UI.lineEdge },
+          picked ? { backgroundColor: color, borderColor: color } : { borderColor: UI.stroke },
         ]}
       >
         {picked && (

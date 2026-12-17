@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
     backgroundColor: UI.surface,
   },
   optionOn: { borderWidth: 2, borderColor: UI.primary, backgroundColor: UI.primarySoft },
-  radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: UI.lineEdge, alignItems: 'center', justifyContent: 'center' },
+  radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: UI.stroke, alignItems: 'center', justifyContent: 'center' },
   radioOn: { borderColor: UI.primary, backgroundColor: UI.primary },
   badge: { width: 48, height: 48, borderRadius: RADIUS.md, backgroundColor: UI.locked, alignItems: 'center', justifyContent: 'center' },
   badgeOn: { backgroundColor: UI.primary },

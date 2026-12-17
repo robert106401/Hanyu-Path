@@ -304,8 +304,8 @@ function ReviewedQuestion(props: { paper: CscaPaper; index: number; language: Pa
         <QuestionView paper={props.paper} index={index} language={props.language} chosen={props.chosen} reveal onExplanationY={(y) => (explanationY.current = y)} />
       </ScrollView>
       <View style={styles.footerRow}>
-        <View style={styles.flex}>
-          <Button label={ct(locale, 'previous')} tone={ButtonTone.Quiet} disabled={index === 0} onPress={() => props.onOpen(index - 1)} />
+        <View style={styles.arrow}>
+          <Button label={ct(locale, 'previous')} glyph="‹" tone={ButtonTone.Quiet} disabled={index === 0} onPress={() => props.onOpen(index - 1)} />
         </View>
         <View style={styles.flex}>
           <Button
@@ -315,8 +315,8 @@ function ReviewedQuestion(props: { paper: CscaPaper; index: number; language: Pa
             onPress={() => scroll.current?.scrollTo({ y: explanationY.current, animated: true })}
           />
         </View>
-        <View style={styles.flex}>
-          <Button label={ct(locale, 'next')} disabled={index === last} onPress={() => props.onOpen(index + 1)} />
+        <View style={styles.arrow}>
+          <Button label={ct(locale, 'next')} glyph="›" disabled={index === last} onPress={() => props.onOpen(index + 1)} />
         </View>
       </View>
     </>
@@ -462,6 +462,7 @@ const styles = StyleSheet.create({
   closeText: { fontSize: 20, color: UI.muted, fontWeight: '900' },
   pressed: { opacity: 0.7 },
   footer: { padding: SPACE.lg, maxWidth: 640, width: '100%', alignSelf: 'center' },
+  arrow: { width: 64 },
   footerRow: { flexDirection: 'row', gap: 10, padding: SPACE.md, borderTopWidth: 1, borderColor: UI.line, backgroundColor: UI.bg },
   flex: { flex: 1 },
   wide: { flex: 2 },

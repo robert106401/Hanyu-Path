@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
   goal: { fontSize: 13, fontWeight: '800', color: UI.muted },
   checks: { gap: SPACE.xs },
   checkRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: SPACE.xs },
-  box: { width: 22, height: 22, borderRadius: 7, borderWidth: 2, borderColor: UI.lineEdge, alignItems: 'center', justifyContent: 'center' },
+  box: { width: 22, height: 22, borderRadius: 7, borderWidth: 2, borderColor: UI.stroke, alignItems: 'center', justifyContent: 'center' },
   boxDone: { backgroundColor: COLORS.jade, borderColor: COLORS.jade },
   tick: { color: '#fff', fontSize: 13, fontWeight: '900' },
   checkText: { fontSize: 14, fontWeight: '700', color: UI.ink },

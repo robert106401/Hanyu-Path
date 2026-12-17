@@ -405,7 +405,7 @@ const styles = StyleSheet.create({
   poolText: { fontFamily: FONT.hanzi, fontSize: 15, lineHeight: 24, flexShrink: 1, color: UI.ink },
   orderCard: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', paddingHorizontal: SPACE.md, paddingVertical: 10 },
   number: { width: 28, height: 28, borderRadius: 9, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
-  numberEmpty: { borderWidth: 2, borderStyle: 'dashed', borderColor: UI.lineEdge },
+  numberEmpty: { borderWidth: 2, borderStyle: 'dashed', borderColor: UI.stroke },
   numberText: { color: '#fff', fontWeight: '900', fontSize: 14 },
   hint: { fontSize: 13, fontWeight: '700', color: UI.muted, textAlign: 'center', marginTop: SPACE.md },
   noteCard: { backgroundColor: UI.plumSoft, borderRadius: RADIUS.lg, padding: 14, gap: 6 },

@@ -28,8 +28,11 @@ const TONES: Record<ButtonTone, { bg: string; edge: string; ink: string }> = {
   reward: { bg: COLORS.gold, edge: COLORS.goldEdge, ink: '#6B4300' },
 };
 
-/** Button is the chunky 3D action button used across the app; it sinks into its edge when pressed. */
-export function Button(props: { label: string; onPress: () => void; tone?: ButtonTone; disabled?: boolean }) {
+/**
+ * Button is the chunky 3D action button used across the app; it sinks into its edge when pressed.
+ * glyph, when set, is shown instead of the label (an arrow where a row is tight), and the label stays what screen readers say.
+ */
+export function Button(props: { label: string; onPress: () => void; tone?: ButtonTone; disabled?: boolean; glyph?: string }) {
   const disabled = props.disabled ?? false;
   const tone = disabled
     ? { bg: UI.locked, edge: UI.lockedEdge, ink: '#A9A296' }
@@ -44,7 +47,7 @@ export function Button(props: { label: string; onPress: () => void; tone?: Butto
       style={styles.buttonSlot}
     >
       <View style={styles.button}>
-        <Text style={[styles.buttonText, { color: tone.ink }]}>{props.label}</Text>
+        <Text style={[styles.buttonText, { color: tone.ink }]}>{props.glyph ?? props.label}</Text>
       </View>
     </Press3D>
   );

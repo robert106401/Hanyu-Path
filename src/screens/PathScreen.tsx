@@ -261,6 +261,8 @@ export function PathScreen(props: Props) {
       {shownLevel === null ? (
         <View style={styles.pathSlot} />
       ) : (
+      // Until the chosen level's path is ready the old one stays, dimmed and untouchable, so it never passes for the new level.
+      <View style={[styles.flexFill, shownLevel !== level && styles.stale]} pointerEvents={shownLevel !== level ? 'none' : 'auto'}>
       <LevelPath
         key={shownLevel}
         level={shownLevel}
@@ -271,6 +273,7 @@ export function PathScreen(props: Props) {
         onLevel={showLevel}
         onOffer={setOffer}
       />
+      </View>
       )}
       </>
       )}
@@ -1005,6 +1008,8 @@ function NodeIcon(props: { state: NodeState; review: boolean; color: string }) {
 }
 
 const styles = StyleSheet.create({
+  flexFill: { flex: 1 },
+  stale: { opacity: 0.35 },
   pathSlot: { flex: 1 },
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
   stopSkipped: { borderColor: UI.primary, borderStyle: 'dashed', backgroundColor: UI.surface },
@@ -1160,7 +1165,7 @@ const styles = StyleSheet.create({
     height: 28,
     borderRadius: 14,
     borderWidth: 2,
-    borderColor: UI.lineEdge,
+    borderColor: UI.stroke,
     backgroundColor: UI.locked,
     alignItems: 'center',
     justifyContent: 'center',

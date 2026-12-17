@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     height: 28,
     borderRadius: 14,
     borderWidth: 2,
-    borderColor: UI.lineEdge,
+    borderColor: UI.stroke,
     alignItems: 'center',
     justifyContent: 'center',
   },

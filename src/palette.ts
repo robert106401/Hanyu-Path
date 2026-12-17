@@ -71,6 +71,7 @@ export const UiToken = {
   goldInk: 'goldInk',
   badInk: 'badInk',
   goodInk: 'goodInk',
+  stroke: 'stroke',
   skySoft: 'skySoft',
   plumSoft: 'plumSoft',
   bar: 'bar',
@@ -104,6 +105,8 @@ export const CLASSIC_UI: UiPalette = {
   /** badInk and goodInk are the wrong and right colours as text: dark on light themes, light on a dark one, 4.5:1 on bg, surface and their soft tints. */
   badInk: '#C23232',
   goodInk: '#187A48',
+  /** stroke outlines an empty control (a radio, a step number, a blank to fill): 3:1 on bg and surface, unlike lineEdge, which is only a button's lower lip. */
+  stroke: '#8C877E',
   skySoft: COLORS.skySoft,
   plumSoft: COLORS.plumSoft,
   bar: COLORS.card,
@@ -133,6 +136,7 @@ export const STANDARD_UI: UiPalette = {
   goldInk: '#94630A',
   badInk: '#C23232',
   goodInk: '#187A48',
+  stroke: '#8C877E',
   skySoft: '#E6F1FB',
   plumSoft: '#F1EAFB',
   bar: '#FFFFFF',
