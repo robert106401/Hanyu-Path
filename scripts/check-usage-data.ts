@@ -10,7 +10,7 @@ import { writeFileSync } from 'node:fs';
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
 import { onRequestDelete, onRequestPost } from '../functions/api/events';
 import type { D1, D1Result, D1Statement } from '../server/d1';
-import { dashboard } from '../server/dashboard';
+import { dashboard, QUERIES } from '../server/dashboard';
 import { ensureUsageSchema } from '../server/usageSchema';
 
 /** fakeD1 adapts node:sqlite to the D1 slice our functions use. */
@@ -179,6 +179,12 @@ async function main() {
   expect(['learn', 'review', 'exams', 'explore', 'me', 'talk'].every((a) => areas.includes(a)), 'screen time is ranked by area');
   expect(data.sections.parts.some((r) => r.k === 'review.grammar'), 'screen time is ranked by part');
   expect(data.sections.areaBy.some((r) => r.d === 'level' && r.v === '2'), 'the cross table splits areas by level');
+  expect(data.sections.options.some((r) => r.f === 'line' && r.v === 'life'), 'the filter menus list each value');
+  // D1 refuses a compound SELECT of more than 5 parts (SQLite here allows 500), and one refused query fails the whole dashboard.
+  for (const [name, sql] of Object.entries(QUERIES)) {
+    const parts = (sql.match(/\b(UNION|INTERSECT|EXCEPT)\b/gi) ?? []).length + 1;
+    expect(parts <= 5, `dashboard section ${name} has ${parts} compound SELECT parts; D1 allows 5`);
+  }
   expect(data.sections.examParts.length === 2, `exam part times are grouped by part (got ${data.sections.examParts.length} rows)`);
   const out = process.argv[2];
   if (out) writeFileSync(out, JSON.stringify({ admin: 'demo@example.com', ...data }, null, 1));

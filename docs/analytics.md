@@ -99,6 +99,7 @@ Hui 12-16 定：要能看到用户在产品上的使用情况。做法是 App �
 - App 每 15 秒或攒满 40 条发一批，切到后台/关页面时立即发；失败会留着下次再发（最多 300 条）。
 - 免费额度：D1 每天 10 万行写入、500 万行读取。每条事件约等于 3 行写入（表+两个索引）。细分统计后每个活跃学习者每天约 70 条事件，大约够每天 400–500 个活跃学习者（总览页底部显示今天已用多少）；后台每打开一次会扫描所选时段的事件。接近上限时问 Hui 是否升级 Workers 付费版（$5/月），或改成每天汇总。
 - 新列用 `ALTER TABLE` 自动补（`server/usageSchema.ts` 的 `ADDED`），已有的库不用手动迁移。
+- D1 不接受超过 5 段的复合查询（`UNION ALL` 等，本地 SQLite 允许 500 段），一条被拒整个后台都打不开（12-17 出过一次）。按多列拆分时用 `json_each` 列名表代替逐列 `UNION ALL`；`npm run check:usage` 会拦。
 - 测试：`npm run check:usage` 用本地 SQLite 跑接口校验、删除、补列和全部后台查询（含每个筛选）；`npm run check:usage -- /tmp/demo.json` 另存一份模拟数据，再 `node e2e/admin.mjs /tmp/demo.json` 截后台 5 个标签页（Firebase 用假登录）。真实 App 上报用 `DB=/tmp/usage.db npx tsx e2e/serve-usage.ts` + `node e2e/usage-events.mjs /tmp/usage.db` 检查（走一遍首次引导、切级别、进 Me，再切走页面）。
 - 访问量另有 Cloudflare Web Analytics（Cloudflare 自动注入，不用 cookie），在 Cloudflare 控制台看，和本后台互补。
 
