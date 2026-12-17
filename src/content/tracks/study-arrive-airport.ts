@@ -180,8 +180,8 @@ export const STUDY_ARRIVE_AIRPORT: Unit = {
           prompt: say(['你', '好', '！', '你', '是', '海川大学', '的', '新', '同学', '吗', '？'], 'Hi! Are you a new student at Haichuan University?', 'Halo! Kamu mahasiswa baru Universitas Haichuan?'),
           options: [
             {
-              reply: say(['是', '的', '，', '我', '是', '国际', '学院', '的', '。'], "Yes, I'm with the international college.", 'Ya, saya dari fakultas internasional.'),
-              reaction: say(['欢迎', '！', '你', '叫', '什么', '名字', '？', '我', '看', '一下', '名单', '。'], "Welcome! What's your name? Let me check the list.", 'Selamat datang! Siapa namamu? Saya cek daftarnya.'),
+              reply: say(['不', '是', '，', '我', '是', '从', '印度尼西亚', '来', '的', '。'], "No, I'm from Indonesia.", 'Bukan, saya dari Indonesia.'),
+              reaction: say(['从', '印度尼西亚', '来', '，', '也', '可以', '是', '新', '同学', '啊', '。', '你', '是', '海川大学', '的', '吗', '？'], "You can come from Indonesia and still be a new student! Are you at Haichuan University?", 'Dari Indonesia juga bisa jadi mahasiswa baru, kan! Kamu dari Universitas Haichuan?'),
             },
             { reply: say(['是', '的', '！', '我', '叫', '里兹基', '，', '从', '印度尼西亚', '来', '。'], "Yes! I'm Rizky, from Indonesia.", 'Ya! Nama saya Rizky, dari Indonesia.') },
             {
