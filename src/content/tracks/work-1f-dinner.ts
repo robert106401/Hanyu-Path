@@ -143,8 +143,8 @@ export const WORK_1F_DINNER: Unit = {
           card: {
             title: { en: 'Toasts, tea and who pays', id: 'Bersulang, teh, dan siapa yang membayar' },
             body: {
-              en: 'At a Chinese team dinner the person who invites pays (请客); splitting the bill is unusual. Juniors toast seniors, and when glasses touch you hold yours a little lower as a sign of respect. You never have to drink alcohol: say 我不喝酒，我用茶敬您 and raise your tea. Chinese colleagues almost always accept a religious reason at once, and 我是穆斯林 usually ends the topic. A restaurant that serves pork is not halal, even for its other dishes; if you eat only halal food, tell the host early so they can pick a halal restaurant. Hosts may keep urging you to eat more; 吃饱了，谢谢 is a polite answer.',
-              id: 'Dalam makan malam tim ala Tionghoa, orang yang mengundang yang membayar (请客); bayar sendiri-sendiri jarang dilakukan. Staf junior bersulang untuk atasan, dan saat gelas bersentuhan, gelasmu dipegang sedikit lebih rendah sebagai tanda hormat. Kamu tidak pernah wajib minum alkohol: katakan 我不喝酒，我用茶敬您 lalu angkat tehmu. Rekan Tionghoa hampir selalu langsung menerima alasan agama, dan 我是穆斯林 biasanya menutup pembicaraan. Restoran yang menjual babi tidak halal, termasuk masakan lainnya; kalau kamu hanya makan makanan halal, beri tahu tuan rumah lebih awal agar ia memilih restoran halal. Tuan rumah mungkin terus menawarimu makan lagi; 吃饱了，谢谢 adalah jawaban yang sopan.',
+              en: 'At a Chinese team dinner the person who invites pays (请客); splitting the bill is unusual. Juniors toast seniors, and when glasses touch you hold yours a little lower as a sign of respect. You never have to drink alcohol: say 我不喝酒，我用茶敬您 and raise your tea. Chinese colleagues almost always accept a religious reason at once, and 我是穆斯林 usually ends the topic. Many Muslims eat only at halal restaurants (a restaurant that serves pork is not halal); if you do, tell the host early so they can pick one. Hosts may keep urging you to eat more; 吃饱了，谢谢 is a polite answer.',
+              id: 'Dalam makan malam tim ala Tionghoa, orang yang mengundang yang membayar (请客); bayar sendiri-sendiri jarang dilakukan. Staf junior bersulang untuk atasan, dan saat gelas bersentuhan, gelasmu dipegang sedikit lebih rendah sebagai tanda hormat. Kamu tidak pernah wajib minum alkohol: katakan 我不喝酒，我用茶敬您 lalu angkat tehmu. Rekan Tionghoa hampir selalu langsung menerima alasan agama, dan 我是穆斯林 biasanya menutup pembicaraan. Banyak Muslim hanya makan di restoran halal (restoran yang menjual babi tidak halal); kalau kamu begitu, beri tahu tuan rumah lebih awal agar ia memilih restoran halal. Tuan rumah mungkin terus menawarimu makan lagi; 吃饱了，谢谢 adalah jawaban yang sopan.',
             },
             example: TEA_TOAST,
           },
@@ -232,7 +232,7 @@ export const WORK_1F_DINNER: Unit = {
         {
           kind: K.Spot,
           material: MENU,
-          question: say(['黛薇', '不', '能', '吃', '哪', '个', '菜', '？'], "Which dish can't Dewi eat?", 'Masakan mana yang tidak boleh Dewi makan?'),
+          question: say(['黛薇', '不', '吃', '猪肉', '。', '哪', '个', '菜', '她', '不', '吃', '？'], "Dewi doesn't eat pork. Which dish won't she eat?", 'Dewi tidak makan babi. Masakan mana yang tidak ia makan?'),
           answer: 2,
         },
         {
