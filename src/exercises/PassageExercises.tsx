@@ -354,7 +354,7 @@ const styles = StyleSheet.create({
   chip: { backgroundColor: UI.plumSoft, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4 },
   chipDone: { backgroundColor: UI.goodSoft },
   chipText: { fontFamily: FONT.hanzi, fontSize: 15, fontWeight: '700', color: COLORS.plum },
-  chipTextDone: { color: COLORS.jadeEdge },
+  chipTextDone: { color: UI.goodInk },
   covered: { fontSize: 13, fontWeight: '800', color: UI.muted },
   heard: { fontFamily: FONT.hanzi, fontSize: 17, lineHeight: 26 },
 });

@@ -128,7 +128,7 @@ export function SpeakExercise(props: Props) {
         {listening && <Text style={styles.heard}>{state.partial || '…'}</Text>}
         {last && (
           <View style={[styles.result, { borderColor: last.score >= PASS_SCORE ? COLORS.jade : COLORS.gold }]}>
-            <Text style={[styles.score, { color: last.score >= PASS_SCORE ? COLORS.jadeEdge : COLORS.goldEdge }]}>
+            <Text style={[styles.score, { color: last.score >= PASS_SCORE ? UI.goodInk : COLORS.goldEdge }]}>
               {last.score}%
             </Text>
             <View style={styles.flexShrink}>

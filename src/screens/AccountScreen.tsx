@@ -254,7 +254,7 @@ export function AccountScreen(props: {
 }
 
 const SYNC_LOOK: Record<SyncState, { key: AccountStringKey; bg: string; ink: string }> = {
-  synced: { key: 'synced', bg: UI.goodSoft, ink: COLORS.jadeEdge },
+  synced: { key: 'synced', bg: UI.goodSoft, ink: UI.goodInk },
   syncing: { key: 'syncing', bg: UI.skySoft, ink: COLORS.skyEdge },
   offline: { key: 'offline', bg: UI.goldSoft, ink: COLORS.goldEdge },
 };
@@ -606,5 +606,5 @@ const styles = StyleSheet.create({
   toggle: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   toggleText: { flex: 1, fontSize: 14, lineHeight: 20, color: UI.ink },
   danger: { gap: 10, padding: 14, borderRadius: 16, backgroundColor: UI.badSoft },
-  dangerText: { fontSize: 14, fontWeight: '600', color: COLORS.badEdge },
+  dangerText: { fontSize: 14, fontWeight: '600', color: UI.badInk },
 });

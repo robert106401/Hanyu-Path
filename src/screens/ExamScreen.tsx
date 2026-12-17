@@ -593,7 +593,7 @@ const styles = StyleSheet.create({
   segmentMissed: { backgroundColor: COLORS.bad, opacity: 0.55 },
   drain: { height: '100%', borderRadius: 3, backgroundColor: UI.ink },
   drainUrgent: { backgroundColor: COLORS.bad },
-  urgentText: { color: COLORS.badEdge },
+  urgentText: { color: UI.badInk },
   cornerText: { fontSize: 13, fontWeight: '700', color: UI.muted },
   clock: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, backgroundColor: UI.locked },
   clockUrgent: { backgroundColor: UI.badSoft },

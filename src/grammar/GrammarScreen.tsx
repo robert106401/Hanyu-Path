@@ -207,6 +207,6 @@ const styles = StyleSheet.create({
   dim: { opacity: 0.55 },
   needsWork: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: UI.badSoft, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: COLORS.bad },
-  needsWorkText: { fontSize: 12, fontWeight: '800', color: COLORS.badEdge },
+  needsWorkText: { fontSize: 12, fontWeight: '800', color: UI.badInk },
   lock: { flexDirection: 'row', alignItems: 'center', gap: 4 },
 });

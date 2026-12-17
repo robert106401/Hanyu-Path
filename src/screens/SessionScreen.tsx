@@ -266,8 +266,8 @@ function Feedback(props: { correct: boolean; answer: Answer | null; praise: Stri
   const { correct, locale } = props;
   const compact = useCompact();
   const tone = correct
-    ? { bg: UI.goodSoft, main: COLORS.jade, ink: COLORS.jadeEdge }
-    : { bg: UI.badSoft, main: COLORS.bad, ink: COLORS.badEdge };
+    ? { bg: UI.goodSoft, main: COLORS.jade, ink: UI.goodInk }
+    : { bg: UI.badSoft, main: COLORS.bad, ink: UI.badInk };
   return (
     <Animated.View entering={SHEET_IN} style={[styles.feedback, { backgroundColor: tone.bg }]}>
       <View style={styles.verdictRow}>

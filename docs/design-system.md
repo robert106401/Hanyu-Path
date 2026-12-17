@@ -159,6 +159,7 @@ Hui 12-17 同时定：
 - 中途退出确认（G11，12-17）：共用 `src/components/LeaveSheet.tsx`（选择类底部面板，无 ✕）。标题一句问话，正文写清会丢什么并带数字（“已做 n / 共 m”），主按钮 **Keep going**，次按钮（Quiet）才是离开。用在：课和各种练习的 ✕（一题都没做时直接退出，不问）、HSK 模拟考和 CSCA 模拟考答题中的 ✕（考试说明页和成绩页的 ✕ 不问）。点面板外面或下拉等于“继续”。以后新增会丢作答的全屏任务都用它，不各写各的。
 - “现在不方便”出口（G12，12-17）：跟读题底部有 Can't speak now，写字题底部有 Can't write now（Quiet 按钮，跳过不判分、不扣心）。以后需要麦克风、手写、摄像头等特殊条件的题型都要有同样的出口。
 - 主色与主色文字（G1、G12，Hui 12-17 同意）：夜间主题主色和标准主题一样是绿 `#25A866`（原来的粉红和错误红、HSK 1 红撞色）。新增主题色 `UI.primaryInk`＝“主色的文字版”，在 bg、surface、primarySoft 上都 ≥4.5:1（标准 `#187A48`、夜间 `#5FD79B`、Kids `#C23B1F`）。**主色文字一律用 `UI.primaryInk`**，不用 `UI.primary` 或 `UI.primaryEdge` 当文字色；`UI.primary` 只做填充（按钮、进度条、选中底），`UI.primaryEdge` 只做按钮立体底边和图标描边。
+- 对错文字（G12，12-17）：表示“对/错”的文字（判定词、Correct answer 标签、错题数、Needs work、删除账号等警示字）用随主题变的 `UI.goodInk` / `UI.badInk`（标准和 Kids：`#187A48` / `#C23232`；夜间：`#5FD79B` / `#FF9A8F`），在页面底、卡片和对错浅底上都 ≥4.5:1。不再用写死的 `COLORS.jadeEdge` / `COLORS.badEdge` 当文字色：夜间主题下它们只有 2.6–4.2:1。描边、图标和按钮底色不受影响。`check-design` 的 `status-ink` 规则会拦。印尼文“答错”判定词全 App 统一为 Salah（课程和定级测试原来分别是 Belum tepat、Kurang tepat），和英文 Incorrect 一样用直白的课本词。
 - 线路色：CSCA 线是橄榄色（`#7D8A2E` / 深 `#59631C` / 浅 `#F1F3DE`），不用琥珀；琥珀只代表场景词。
 - 单词配图默认值（Hui 12-17 同意）：没选过配图的学习者，标准和夜间主题默认 Illustrations（插画），Kids 主题默认 Drawings（卡通线稿属于 Kids 的风格）；选过的永远按自己的选择。Me › Appearance 里 Illustrations 排第一。
 - 界面英文用课本词（Hui 12-17 定）：学习者多数英语不是母语，判定、按钮、提示用直白的词，不用口语里的含蓄说法。答错写 **Incorrect**（不写 Not quite），印尼文 Belum tepat。

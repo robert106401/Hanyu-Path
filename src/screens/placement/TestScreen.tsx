@@ -117,7 +117,7 @@ export function TestScreen(props: Props) {
       </View>
       {phase.kind === 'feedback' && (
         <Animated.View entering={SHEET_IN} style={[styles.sheet, { backgroundColor: phase.correct ? UI.goodSoft : UI.badSoft }]}>
-          <Text style={[styles.verdict, { color: phase.correct ? COLORS.jadeEdge : COLORS.badEdge }]}>
+          <Text style={[styles.verdict, { color: phase.correct ? UI.goodInk : UI.badInk }]}>
             {phase.correct ? pt(locale, 'right') : phase.skipped ? pt(locale, 'answerShown') : pt(locale, 'notQuite')}
           </Text>
           <Button label={t(locale, 'continue')} onPress={() => dispatch({ type: 'advanced' })} />

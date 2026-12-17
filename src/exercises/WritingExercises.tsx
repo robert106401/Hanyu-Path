@@ -33,7 +33,7 @@ function Counter(props: { count: number; goal: number; locale: Locale }) {
   const reached = props.count >= props.goal;
   return (
     <View style={styles.counter}>
-      <Text style={[styles.count, { color: reached ? COLORS.jadeEdge : COLORS.sky }]}>
+      <Text style={[styles.count, { color: reached ? UI.goodInk : COLORS.sky }]}>
         {fill(t(props.locale, 'charCount'), { n: props.count })}
       </Text>
       <View style={styles.track}>
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
   chip: { backgroundColor: UI.plumSoft, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 },
   chipDone: { backgroundColor: UI.goodSoft },
   chipText: { fontFamily: FONT.hanzi, fontSize: 14, color: COLORS.plum, fontWeight: '700' },
-  chipTextDone: { color: COLORS.jadeEdge },
+  chipTextDone: { color: UI.goodInk },
   model: { backgroundColor: UI.skySoft, borderRadius: 18, padding: 14, gap: 6 },
   modelLabel: { fontSize: 12, fontWeight: '900', color: COLORS.skyEdge, letterSpacing: 0.5 },
   modelText: { fontFamily: FONT.hanzi, fontSize: 15, lineHeight: 28 },

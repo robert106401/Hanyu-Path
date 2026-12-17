@@ -101,6 +101,15 @@ const RULES: Rule[] = [
     source: 'design-system.md §3 主色与主色文字',
   },
   {
+    id: 'status-ink',
+    severity: Severity.Error,
+    pattern: /\b(color:|ink[:=])[^,}\n]*COLORS\.(badEdge|jadeEdge)\b/,
+    files: UI_CODE,
+    skip: ART,
+    message: 'Right and wrong text uses UI.goodInk / UI.badInk: COLORS.jadeEdge and COLORS.badEdge are too dark to read on the night theme.',
+    source: 'design-system.md §3 对错文字',
+  },
+  {
     id: 'type-scale',
     severity: Severity.Error,
     pattern: /fontSize:\s*(?!(11|12|13|14|15|17|20|22|24|26|28|30|34|40)\b(?!\.))\d/,

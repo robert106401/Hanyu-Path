@@ -24,7 +24,7 @@ const STRINGS = {
   correct: { en: 'Great job!', id: 'Bagus sekali!' },
   praise2: { en: 'Nice!', id: 'Mantap!' },
   praise3: { en: 'Excellent!', id: 'Luar biasa!' },
-  wrong: { en: 'Incorrect', id: 'Belum tepat' },
+  wrong: { en: 'Incorrect', id: 'Salah' },
   correctAnswer: { en: 'Correct answer', id: 'Jawaban benar' },
   perfectTitle: { en: 'Perfect!', id: 'Sempurna!' },
   lessonDone: { en: 'Lesson complete!', id: 'Pelajaran selesai!' },

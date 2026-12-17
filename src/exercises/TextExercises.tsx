@@ -29,8 +29,8 @@ const toneOf = (state: 'idle' | 'active' | 'good' | 'bad') =>
   ({
     idle: { bg: UI.surface, edge: UI.line, ink: UI.ink },
     active: { bg: UI.skySoft, edge: COLORS.sky, ink: COLORS.skyEdge },
-    good: { bg: UI.goodSoft, edge: COLORS.jade, ink: COLORS.jadeEdge },
-    bad: { bg: UI.badSoft, edge: COLORS.bad, ink: COLORS.badEdge },
+    good: { bg: UI.goodSoft, edge: COLORS.jade, ink: UI.goodInk },
+    bad: { bg: UI.badSoft, edge: COLORS.bad, ink: UI.badInk },
   })[state];
 
 const wordText = (s: Sentence, from: number, to: number) =>
