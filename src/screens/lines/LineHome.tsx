@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useState, type ReactNode } from 'react';
+import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Svg, { Circle, G, Line as SvgLine, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { BrandGlyph } from '../../brand/Brand';
 import { Text } from '../../components/Text';
@@ -12,7 +12,9 @@ import { getWord } from '../../content/words';
 import { COURSE } from '../../content/course';
 import { CSCA, LIFE, LineId, LINES, lineOf, STUDY, WORK, type Line, type LineSection, type LineStop } from '../../content/lines';
 import type { Gloss, HskLevel, Lesson, Locale, Unit } from '../../content/types';
-import { COLORS, FONT, lineInk, lineSoft, UI, RADIUS } from '../../theme';
+import { STATION_IMAGES } from '../../art/stationImages';
+import { useThemeStyle } from '../../appearance/store';
+import { COLORS, FONT, lineInk, lineSoft, ThemeStyle, UI, RADIUS } from '../../theme';
 
 /** LINE_COPY holds the wording of the line chip, the line map and the branch-line homes. */
 const LINE_COPY = {
@@ -48,10 +50,7 @@ const LINE_COPY = {
   exploreLink: { en: 'Open in', id: 'Buka di' },
   story: { en: "Rizky and Ayu's year", id: 'Setahun Rizky dan Ayu' },
   cscaTitle: { en: 'CSCA · China Scholastic Competency Assessment', id: 'CSCA · Tes Kompetensi Akademik Tiongkok' },
-  cscaFormatChinese: { en: '90 minutes · 80 multiple-choice questions · in Chinese only', id: '90 menit · 80 soal pilihan ganda · hanya dalam bahasa Mandarin' },
-  cscaFormatScience: { en: '60 minutes · 48 single-choice questions · in Chinese or English', id: '60 menit · 48 soal pilihan tunggal · dalam bahasa Mandarin atau Inggris' },
   cscaSoon: { en: 'Practice for this subject is coming soon.', id: 'Latihan untuk mata uji ini segera hadir.' },
-  cscaNote: { en: 'Unofficial practice with original questions. Check the official CSCA notice for current rules.', id: 'Latihan tidak resmi dengan soal orisinal. Cek pengumuman resmi CSCA untuk aturan terbaru.' },
   cscaLink: { en: 'Applying to a degree? CSCA prep is its own line', id: 'Mau daftar S1? Persiapan CSCA ada di jalurnya sendiri' },
   cscaOpen: { en: 'Open CSCA', id: 'Buka CSCA' },
   forkHint: { en: 'Put what you learned to use →', id: 'Pakai yang sudah kamu pelajari →' },
@@ -385,10 +384,25 @@ export function LifeTown(props: LineHomeProps) {
         />
       </View>
       <ScrollView key={section.id} contentContainerStyle={styles.scroll}>
-        <Street section={section} index={district} line={line} />
+        <StationArt line={line} section={section} fallback={<Street section={section} index={district} line={line} />} />
         <EarlyNote line={line} completed={completed} locale={locale} />
         <Stops section={section} {...props} />
       </ScrollView>
+    </View>
+  );
+}
+
+/**
+ * StationArt is the picture of the chosen station under the station strip (docs/image-spec.md §2.6). The Kids
+ * theme keeps its drawn look: the life line's little street there, and no picture on the other lines.
+ */
+function StationArt(props: { line: Line; section: LineSection; fallback?: ReactNode }) {
+  const kids = useThemeStyle() === ThemeStyle.Kids;
+  const source = STATION_IMAGES[`${props.line.id}-${props.section.id}`];
+  if (kids || !source) return props.fallback ?? null;
+  return (
+    <View style={styles.stationArt}>
+      <Image source={source} style={styles.stationArtImage} resizeMode="cover" accessibilityIgnoresInvertColors accessible={false} />
     </View>
   );
 }
@@ -596,6 +610,7 @@ export function WorkTower(props: LineHomeProps) {
           })}
         </View>
       )}
+      <StationArt line={line} section={section} />
       <EarlyNote line={line} completed={completed} locale={locale} />
       <Text style={styles.sectionLabel}>
         {section.pack ? section.pack.hint[locale] : LINE_COPY.dewi[locale]} · {section.name[locale]}
@@ -625,6 +640,7 @@ export function CampusMap(props: LineHomeProps & { onExplore: () => void; onCsca
         selected={place}
         onSelect={setPlace}
       />
+      <StationArt line={line} section={section} />
       <EarlyNote line={line} completed={completed} locale={locale} />
       <Text style={styles.sectionLabel}>
         {LINE_COPY.story[locale]} · {section.name[locale]}
@@ -671,12 +687,15 @@ export function ExamHall(props: LineHomeProps) {
       <View style={styles.subjects} accessibilityRole="tablist">
         {line.sections.map((s, i) => {
           const on = i === subject;
+          const units = s.stops.filter((st) => st.unit);
+          const finished = units.filter((st) => st.unit && unitDone(st.unit, completed)).length;
+          const progress = units.length > 0 ? `${finished}/${units.length}` : LINE_COPY.soon[locale];
           return (
             <Pressable
               key={s.id}
               accessibilityRole="tab"
               accessibilityState={{ selected: on }}
-              accessibilityLabel={s.name[locale]}
+              accessibilityLabel={`${s.name[locale]}, ${progress}`}
               onPress={() => setSubject(i)}
               style={({ pressed }) => [styles.subject, { borderColor: on ? line.color : UI.line }, on && { backgroundColor: lineSoft(line.id, line.soft) }, pressed && styles.pressed]}
             >
@@ -684,16 +703,12 @@ export function ExamHall(props: LineHomeProps) {
               <Text numberOfLines={1} style={[styles.tabText, on && { color: lineInk(line.id, line.edge) }]}>
                 {s.name[locale]}
               </Text>
+              <Text style={styles.packDetail}>{progress}</Text>
             </Pressable>
           );
         })}
       </View>
-      <View style={[styles.examFormat, { backgroundColor: lineSoft(line.id, line.soft) }]}>
-        <Text style={[styles.examFormatText, { color: lineInk(line.id, line.edge) }]}>
-          {(section.id === 'chinese' ? LINE_COPY.cscaFormatChinese : LINE_COPY.cscaFormatScience)[locale]}
-        </Text>
-        <Text style={styles.examNote}>{LINE_COPY.cscaNote[locale]}</Text>
-      </View>
+      <StationArt line={line} section={section} />
       <EarlyNote line={line} completed={completed} locale={locale} />
       {built ? (
         <Stops section={section} {...props} />
@@ -800,6 +815,9 @@ const styles = StyleSheet.create({
   pill: { borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: UI.primary },
   pillText: { color: '#fff', fontSize: 13, fontWeight: '800' },
   stopBody: { paddingHorizontal: 12, paddingBottom: 12, gap: 8 },
+  stationArt: { alignSelf: 'stretch', aspectRatio: 3, borderRadius: RADIUS.lg, overflow: 'hidden', backgroundColor: UI.locked },
+  // The image takes the frame's size, not the file's 720×240, so it scales down instead of overflowing.
+  stationArtImage: { width: '100%', height: '100%' },
   goal: { borderRadius: RADIUS.md, padding: 10, gap: 2, backgroundColor: UI.bg, borderWidth: 1, borderColor: UI.line },
   sceneRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8, paddingHorizontal: 2 },
   sceneWords: { fontFamily: FONT.hanzi, fontSize: 15, fontWeight: '800', color: SCENE_INK.ink },
@@ -826,8 +844,6 @@ const styles = StyleSheet.create({
   subjects: { flexDirection: 'row', gap: 8 },
   subject: { flex: 1, alignItems: 'center', gap: 2, borderWidth: 1.5, borderRadius: 14, paddingVertical: 10, backgroundColor: UI.surface },
   subjectGlyph: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
-  examFormat: { borderRadius: RADIUS.md, paddingHorizontal: 12, paddingVertical: 10, gap: 4 },
-  examFormatText: { fontSize: 14, fontWeight: '800' },
   examNote: { fontSize: 13, color: UI.muted, lineHeight: 17 },
   examSoon: { alignItems: 'center', gap: 6, borderWidth: 1.5, borderStyle: 'dashed', borderRadius: RADIUS.lg, padding: 24 },
   examSoonGlyph: { fontSize: 44, fontWeight: '900', fontFamily: FONT.hanzi },
