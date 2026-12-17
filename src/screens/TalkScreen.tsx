@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
   checks: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 2 },
   checksLabel: { fontSize: 12, color: UI.muted, marginRight: 2 },
   check: { borderRadius: 999, backgroundColor: UI.primarySoft, paddingHorizontal: 8, paddingVertical: 2 },
-  checkText: { fontSize: 12, fontWeight: '700', color: UI.primaryEdge },
+  checkText: { fontSize: 12, fontWeight: '700', color: UI.primaryInk },
   preview: { borderRadius: 12, backgroundColor: UI.bg, borderWidth: 1, borderColor: UI.line, padding: 12, gap: 8 },
   chars: { flexDirection: 'row', flexWrap: 'wrap', gap: 2 },
   charBox: { borderRadius: 6, paddingHorizontal: 3, paddingVertical: 1 },
@@ -320,6 +320,6 @@ const styles = StyleSheet.create({
   bubbleMine: { backgroundColor: UI.primarySoft, borderColor: UI.primaryLine },
   zh: { fontSize: 16, color: UI.ink },
   pinyin: { fontSize: 12, color: UI.muted },
-  recast: { color: UI.primaryEdge, fontWeight: '700' },
+  recast: { color: UI.primaryInk, fontWeight: '700' },
   ask: { fontSize: 14, color: UI.ink },
 });

@@ -526,7 +526,7 @@ const styles = StyleSheet.create({
   fill: { height: '100%', backgroundColor: COLORS.jade, borderRadius: 9 },
   shine: { position: 'absolute', top: 4, left: 8, right: 8, height: 4, borderRadius: 2, backgroundColor: '#ffffff55' },
   hearts: { flexDirection: 'row', alignItems: 'center', gap: 4, minWidth: 48 },
-  heartCount: { color: UI.primary, fontWeight: '900', fontSize: 19 },
+  heartCount: { color: UI.primaryInk, fontWeight: '900', fontSize: 19 },
   body: { flex: 1 },
   feedback: {
     position: 'absolute',
@@ -637,7 +637,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   weakNoticeText: { flex: 1, fontSize: 14, fontWeight: '700' },
-  weakNoticeLink: { fontSize: 14, fontWeight: '900', color: UI.primaryEdge },
+  weakNoticeLink: { fontSize: 14, fontWeight: '900', color: UI.primaryInk },
   footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, borderTopWidth: 2, borderTopColor: UI.line },
   footerRow: { flexDirection: 'row', gap: 12 },
   flex: { flex: 1 },

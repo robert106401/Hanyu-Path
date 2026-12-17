@@ -671,7 +671,7 @@ const styles = StyleSheet.create({
   slide: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 },
   // The illustration takes whatever height is left and scales to fit it.
   art: { flex: 1, minHeight: 150, maxHeight: 360, marginBottom: 20, justifyContent: 'center' },
-  kicker: { fontSize: 13, fontWeight: '700', color: UI.primary, letterSpacing: 0.3, paddingHorizontal: 4 },
+  kicker: { fontSize: 13, fontWeight: '700', color: UI.primaryInk, letterSpacing: 0.3, paddingHorizontal: 4 },
   title: { fontSize: 25, lineHeight: 31, fontWeight: '700', color: UI.ink, marginTop: 4, paddingHorizontal: 4 },
   body: { fontSize: 15, lineHeight: 22, color: UI.muted, marginTop: 8, paddingHorizontal: 4, minHeight: 88 },
   footer: { paddingHorizontal: 20, paddingTop: 6, paddingBottom: 18, gap: 14 },

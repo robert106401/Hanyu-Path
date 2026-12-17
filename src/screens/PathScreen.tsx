@@ -768,7 +768,7 @@ function LessonStep(props: {
           ) : done && !leaving ? (
             <CheckIcon color="#fff" />
           ) : (
-            <Text style={[styles.stopText, current && { color: UI.primary }]}>{props.number}</Text>
+            <Text style={[styles.stopText, current && { color: UI.primaryInk }]}>{props.number}</Text>
           )}
           {leaving && (
             <Animated.View entering={popIn(ARRIVAL.start)} style={[styles.stopCover, { backgroundColor: UI.primary }]}>
@@ -777,7 +777,7 @@ function LessonStep(props: {
           )}
           {reaching && (
             <Animated.View entering={LIGHT_UP} style={[styles.stopCover, styles.stopCoverRing]}>
-              <Text style={[styles.stopText, { color: UI.primary }]}>{props.number}</Text>
+              <Text style={[styles.stopText, { color: UI.primaryInk }]}>{props.number}</Text>
             </Animated.View>
           )}
         </View>
@@ -990,7 +990,7 @@ const styles = StyleSheet.create({
   dividerLine: { flex: 1, height: 1, backgroundColor: UI.line },
   dividerText: { fontSize: 12, fontWeight: '700', color: UI.muted },
   dividerJump: { borderRadius: 999, borderWidth: 1, borderColor: UI.primaryLine, backgroundColor: UI.surface, paddingHorizontal: 10, paddingVertical: 5 },
-  dividerJumpText: { fontSize: 12, fontWeight: '700', color: UI.primaryEdge },
+  dividerJumpText: { fontSize: 12, fontWeight: '700', color: UI.primaryInk },
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1174,7 +1174,7 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     alignItems: 'center',
   },
-  startText: { color: UI.primary, fontWeight: '900', fontSize: 14, letterSpacing: 0.6, textTransform: 'uppercase' },
+  startText: { color: UI.primaryInk, fontWeight: '900', fontSize: 14, letterSpacing: 0.6, textTransform: 'uppercase' },
   startArrow: {
     position: 'absolute',
     bottom: -7,
@@ -1188,7 +1188,7 @@ const styles = StyleSheet.create({
   },
   mascot: { position: 'absolute', alignItems: 'center' },
   cheer: { marginBottom: -4 },
-  cheerText: { fontFamily: FONT.hanzi, fontWeight: '800', fontSize: 16, color: UI.primary },
+  cheerText: { fontFamily: FONT.hanzi, fontWeight: '800', fontSize: 16, color: UI.primaryInk },
   decor: { position: 'absolute' },
   nextUnit: {
     marginTop: 12,

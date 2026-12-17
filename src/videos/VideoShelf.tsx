@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
   },
   timeText: { color: '#fff', fontSize: 12, fontWeight: '700' },
   info: { padding: 12, gap: 3 },
-  series: { fontSize: 12, fontWeight: '800', color: UI.primaryEdge },
+  series: { fontSize: 12, fontWeight: '800', color: UI.primaryInk },
   title: { fontSize: 16, fontWeight: '800', color: UI.ink },
   summary: { fontSize: 13, lineHeight: 18, color: UI.muted },
   more: { fontSize: 12, color: UI.muted, textAlign: 'center' },

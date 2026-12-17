@@ -294,7 +294,7 @@ function ProfileHero(props: {
       >
         <View style={[styles.avatar, refined && styles.avatarQuiet, !refined && styles.avatarRing]}>
           {user ? (
-            <Text style={[styles.avatarText, refined && { color: UI.primaryEdge }]}>
+            <Text style={[styles.avatarText, refined && { color: UI.primaryInk }]}>
               {displayName(user, locale).slice(0, 1).toUpperCase()}
             </Text>
           ) : refined ? (
@@ -593,7 +593,7 @@ const styles = StyleSheet.create({
   localDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: COLORS.gold },
   localText: { flex: 1, fontSize: 13, lineHeight: 18, color: UI.muted },
   gear: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start', marginTop: 2 },
-  authHint: { fontSize: 15, fontWeight: '700', color: UI.primaryEdge },
+  authHint: { fontSize: 15, fontWeight: '700', color: UI.primaryInk },
   pressed: { opacity: 0.7 },
   centered: { alignSelf: 'center', marginTop: 0 },
   sync: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, marginTop: 2 },

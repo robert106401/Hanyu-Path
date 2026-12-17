@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
   },
   grab: { width: 40, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, alignSelf: 'center', marginBottom: 6 },
   tag: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, backgroundColor: UI.primarySoft },
-  tagText: { fontSize: 12, fontWeight: '700', color: UI.primaryEdge },
+  tagText: { fontSize: 12, fontWeight: '700', color: UI.primaryInk },
   title: { fontSize: 23, fontWeight: '800', color: UI.ink },
   hint: { fontSize: 14, lineHeight: 20, color: UI.muted },
   table: { borderRadius: 14, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: 14, marginTop: 6 },

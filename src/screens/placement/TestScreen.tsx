@@ -96,7 +96,7 @@ export function TestScreen(props: Props) {
       </View>
       <View style={styles.labelRow}>
         <View style={[styles.label, run.mode.kind === 'jump' && { backgroundColor: UI.primarySoft }]}>
-          <Text style={[styles.labelText, run.mode.kind === 'jump' && { color: UI.primaryEdge }]}>{label}</Text>
+          <Text style={[styles.labelText, run.mode.kind === 'jump' && { color: UI.primaryInk }]}>{label}</Text>
         </View>
         {placement && run.answers.length === 0 && (
           <Text style={styles.promise}>{pt(locale, 'testPromise', { total: PLACEMENT_EXPECTED })}</Text>

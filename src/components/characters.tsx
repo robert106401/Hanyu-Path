@@ -134,7 +134,7 @@ export function Panda(props: { size?: number; mood?: 'happy' | 'sad' | 'cheer'; 
   const size = props.size ?? 120;
   if (useThemeStyle() === ThemeStyle.Refined) {
     if (props.decorative) return null;
-    return <Monogram glyph="学" size={size} bg={UI.primarySoft} ink={UI.primaryEdge} />;
+    return <Monogram glyph="学" size={size} bg={UI.primarySoft} ink={UI.primaryInk} />;
   }
   const mood = props.mood ?? 'happy';
   const ink = COLORS.ink;

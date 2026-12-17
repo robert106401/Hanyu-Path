@@ -79,7 +79,7 @@ const PLANS: readonly Plan[] = [
     name: { en: 'Plus', id: 'Plus' },
     price: { en: 'Rp 49.000 a month · Rp 399.000 a year', id: 'Rp 49.000 per bulan · Rp 399.000 per tahun' },
     open: true,
-    band: { fill: UI.primarySoft, ink: UI.primaryEdge, sub: UI.ink },
+    band: { fill: UI.primarySoft, ink: UI.primaryInk, sub: UI.ink },
     // Solid primary keeps Plus's ticks readable in every theme (primaryEdge on primarySoft is too faint at night).
     tone: { fill: UI.primary, ink: UI.surface },
   },

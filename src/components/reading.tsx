@@ -298,6 +298,6 @@ const styles = StyleSheet.create({
     padding: 8,
   },
   wordCardHanzi: { fontFamily: FONT.hanzi, fontSize: 22, fontWeight: '700' },
-  wordCardPinyin: { fontSize: 15, fontWeight: '800', color: UI.primary },
+  wordCardPinyin: { fontSize: 15, fontWeight: '800', color: UI.primaryInk },
   wordCardGloss: { fontSize: 13, fontWeight: '600', color: UI.muted },
 });

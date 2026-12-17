@@ -424,9 +424,10 @@ export const CSCA: Line = {
   id: LineId.Csca,
   name: { en: 'CSCA', id: 'CSCA' },
   tagline: { en: "The entrance test for bachelor's degrees in China", id: 'Tes masuk untuk kuliah S1 di Tiongkok' },
-  color: '#B07A1E',
-  edge: '#86590F',
-  soft: '#F7EEDC',
+  // Olive, not amber: amber is kept for scene words (design rule G1).
+  color: '#7D8A2E',
+  edge: '#59631C',
+  soft: '#F1F3DE',
   opensAfter: 4,
   sections: [
     {

@@ -58,7 +58,7 @@ export function LevelRow(props: { tone: RowTone; marker: string; title: string; 
       </View>
       <View style={styles.flex}>
         <Text style={styles.rowTitle}>{props.title}</Text>
-        <Text style={[styles.rowDetail, start && { color: UI.primaryEdge }]}>{props.detail}</Text>
+        <Text style={[styles.rowDetail, start && { color: UI.primaryInk }]}>{props.detail}</Text>
       </View>
       {props.tag && (
         <View style={styles.tag}>
@@ -142,11 +142,11 @@ const styles = StyleSheet.create({
   rowTitle: { fontSize: 16, fontWeight: '700', color: UI.ink },
   rowDetail: { fontSize: 13, color: UI.muted, marginTop: 2 },
   tag: { borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3, backgroundColor: UI.primarySoft },
-  tagText: { fontSize: 12, fontWeight: '700', color: UI.primaryEdge },
+  tagText: { fontSize: 12, fontWeight: '700', color: UI.primaryInk },
   note: { borderRadius: 14, padding: 14, backgroundColor: UI.goldSoft, marginTop: 6 },
   noteText: { fontSize: 14, lineHeight: 21, color: UI.goldInk },
   link: { alignItems: 'center', paddingVertical: 10 },
-  linkText: { fontSize: 15, fontWeight: '700', color: UI.primaryEdge },
+  linkText: { fontSize: 15, fontWeight: '700', color: UI.primaryInk },
 });
 
 /** unitRange names a run of units, e.g. "HSK 2 · Units 5–13". */

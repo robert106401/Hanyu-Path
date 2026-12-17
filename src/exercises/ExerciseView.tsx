@@ -394,7 +394,7 @@ function NewWordCard(props: {
     <ExerciseLayout footer={<Button label={t(props.locale, 'continue')} onPress={props.onAdvance} />}>
       <View>
         <View style={styles.chips}>
-          <Chip label={t(props.locale, 'newWord')} bg={UI.primarySoft} ink={UI.primaryEdge} large />
+          <Chip label={t(props.locale, 'newWord')} bg={UI.primarySoft} ink={UI.primaryInk} large />
           {!w.scene && <Chip label={`HSK ${w.level}`} large />}
           {w.scene && <SceneWordTag locale={props.locale} large />}
         </View>
@@ -488,7 +488,7 @@ const styles = StyleSheet.create({
   pictureSide: { alignSelf: 'auto', backgroundColor: 'transparent', paddingVertical: 0, marginBottom: 0 },
   wordText: { alignItems: 'center', paddingTop: 6, paddingHorizontal: 16 },
   wordTextSide: { flex: 1, alignItems: 'flex-start', paddingTop: 0, paddingHorizontal: 0 },
-  cardPinyin: { fontSize: 18, lineHeight: 24, color: UI.primary, fontWeight: '800' },
+  cardPinyin: { fontSize: 18, lineHeight: 24, color: UI.primaryInk, fontWeight: '800' },
   cardHanzi: { fontSize: 40, lineHeight: 52, fontFamily: FONT.hanzi, fontWeight: '700' },
   cardMeaning: { fontSize: 17, lineHeight: 23, fontWeight: '700', textAlign: 'center', marginBottom: 10 },
   cardMeaningSide: { textAlign: 'left' },

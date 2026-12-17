@@ -627,7 +627,7 @@ const styles = StyleSheet.create({
   blockHead: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 12 },
   blockTitles: { flex: 1, gap: 7 },
   blockTitleRow: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
-  blockTag: { flexShrink: 0, fontSize: 12, fontWeight: '900', color: UI.primary },
+  blockTag: { flexShrink: 0, fontSize: 12, fontWeight: '900', color: UI.primaryInk },
   blockTitle: { flexShrink: 1, fontSize: 15, fontWeight: '800' },
   mutedInk: { color: UI.muted },
   blockTrack: { height: 4, borderRadius: 2, backgroundColor: UI.line, overflow: 'hidden' },
@@ -666,7 +666,7 @@ const styles = StyleSheet.create({
   skippedHint: { fontSize: 12.5, lineHeight: 18, fontWeight: '600', color: UI.muted },
   skippedButton: { borderRadius: 10, backgroundColor: UI.primary, paddingHorizontal: 14, paddingVertical: 8 },
   skippedButtonText: { color: '#fff', fontSize: 13.5, fontWeight: '900' },
-  pinyin: { fontSize: 11.5, fontWeight: '700', color: UI.primary },
+  pinyin: { fontSize: 11.5, fontWeight: '700', color: UI.primaryInk },
   hanzi: { fontFamily: FONT.hanzi, fontSize: 24, lineHeight: 31, fontWeight: '700' },
   meaning: { fontSize: 11.5, fontWeight: '600', color: UI.muted },
   due: {

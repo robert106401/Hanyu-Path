@@ -313,7 +313,7 @@ const styles = StyleSheet.create({
   wordLine: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
   pinyin: { fontSize: 13, fontWeight: '700', color: UI.muted },
   hanzi: { fontFamily: FONT.hanzi, fontSize: 26, lineHeight: 32, fontWeight: '700', color: UI.lockedEdge },
-  target: { color: UI.primary },
+  target: { color: UI.primaryInk },
   meaning: { fontSize: 15, fontWeight: '700', color: UI.muted, flexShrink: 1 },
   center: { alignItems: 'center', gap: 12 },
   canvas: { backgroundColor: UI.surface, borderRadius: 20, borderWidth: 3, borderColor: UI.primary, overflow: 'hidden' },

@@ -81,8 +81,8 @@ const PREVIEW_WORD: WordId = '你好';
 
 /** PICTURE_SETS lists the two picture sets with their name and hint keys. */
 const PICTURE_SETS = [
-  { style: PictureStyle.Drawings, label: 'drawings', hint: 'drawingsHint' },
   { style: PictureStyle.Illustrations, label: 'illustrations', hint: 'illustrationsHint' },
+  { style: PictureStyle.Drawings, label: 'drawings', hint: 'drawingsHint' },
 ] as const;
 
 /** PicturePicker chooses the set of word pictures; it shows once at least one illustration exists. */
@@ -153,7 +153,7 @@ function Option(props: { selected: boolean; label: string; hint: string; onPress
         )}
       </View>
       <View style={styles.optionText}>
-        <Text style={[styles.optionLabel, props.selected && { color: UI.primaryEdge }]} numberOfLines={1}>
+        <Text style={[styles.optionLabel, props.selected && { color: UI.primaryInk }]} numberOfLines={1}>
           {props.label}
         </Text>
         <Text style={styles.optionHint} numberOfLines={2}>
@@ -220,7 +220,7 @@ function Swatch(props: { theme: Theme; selected: boolean; label: string; onPress
         <View style={[styles.discHalf, { backgroundColor: main }]} />
         <View style={[styles.discDot, { backgroundColor: accent }]} />
       </View>
-      <Text style={[styles.swatchLabel, props.selected && { color: UI.primaryEdge }]} numberOfLines={1}>
+      <Text style={[styles.swatchLabel, props.selected && { color: UI.primaryInk }]} numberOfLines={1}>
         {props.label}
       </Text>
     </Pressable>

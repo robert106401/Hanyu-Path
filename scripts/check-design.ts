@@ -92,6 +92,15 @@ const RULES: Rule[] = [
     source: 'design-system.md §1 面板规则',
   },
   {
+    id: 'primary-ink',
+    severity: Severity.Error,
+    pattern: /\b(color:|ink[:=])\s*\{?\s*UI\.(primary|primaryEdge)\b/,
+    files: UI_CODE,
+    skip: ART,
+    message: 'Text in the primary colour uses UI.primaryInk: UI.primary and UI.primaryEdge do not reach 4.5:1 as text.',
+    source: 'design-system.md §3 主色与主色文字',
+  },
+  {
     id: 'approx-duration',
     severity: Severity.Warn,
     pattern: /['"`][^'"`]*[~≈约]\s?\d+\s?(min|分钟|menit)/,

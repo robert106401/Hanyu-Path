@@ -212,7 +212,7 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     backgroundColor: UI.primarySoft,
   },
-  badgeText: { fontSize: 11, fontWeight: '700', color: UI.primaryEdge },
+  badgeText: { fontSize: 11, fontWeight: '700', color: UI.primaryInk },
   body: { fontSize: 14, lineHeight: 20, color: UI.muted },
   card: {
     borderRadius: 14,
@@ -243,9 +243,9 @@ const styles = StyleSheet.create({
   saving: { flexDirection: 'row', alignItems: 'baseline', gap: 6, flexWrap: 'wrap', marginTop: 1 },
   standardPrice: { fontSize: 12, color: UI.muted, textDecorationLine: 'line-through' },
   save: { fontSize: 12, fontWeight: '800', color: UI.goldInk },
-  view: { fontSize: 14, fontWeight: '800', color: UI.primaryEdge },
+  view: { fontSize: 14, fontWeight: '800', color: UI.primaryInk },
   linkRow: { paddingVertical: 4 },
-  link: { fontSize: 14, fontWeight: '700', color: UI.primaryEdge },
+  link: { fontSize: 14, fontWeight: '700', color: UI.primaryInk },
   none: {
     fontSize: 14,
     lineHeight: 20,
