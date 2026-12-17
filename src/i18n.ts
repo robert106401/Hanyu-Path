@@ -103,6 +103,13 @@ const STRINGS = {
   tryAgainSpeak: { en: 'Listen to the model and try again', id: 'Dengarkan contohnya lalu coba lagi' },
   swappedSpeak: { en: 'Watch the order: {right}, not {wrong}', id: 'Perhatikan urutannya: {right}, bukan {wrong}' },
   skipSpeaking: { en: "Can't speak now", id: 'Tidak bisa bicara sekarang' },
+  skipWriting: { en: "Can't write now", id: 'Tidak bisa menulis sekarang' },
+  leaveTitle: { en: 'Leave now?', id: 'Keluar sekarang?' },
+  leaveBody: {
+    en: "You've done {n} of {total}. If you leave, next time starts again from the first question.",
+    id: 'Kamu sudah mengerjakan {n} dari {total}. Kalau keluar, lain kali mulai lagi dari soal pertama.',
+  },
+  leave: { en: 'Leave', id: 'Keluar' },
   micUnavailable: {
     en: 'Speaking practice needs a microphone, which is not available here. You can skip this one.',
     id: 'Latihan berbicara perlu mikrofon, yang tidak tersedia di sini. Kamu bisa melewati soal ini.',

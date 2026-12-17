@@ -1,7 +1,8 @@
-import { useEffect, useReducer, useRef, type ElementRef } from 'react';
+import { useEffect, useReducer, useRef, useState, type ElementRef } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '../components/Text';
 import { Button, ButtonTone } from '../components/ui';
+import { LeaveSheet } from '../components/LeaveSheet';
 import type { Locale } from '../content/types';
 import { FIGURE_PAPER } from '../exam/csca/figures';
 import { CSCA_SUBJECTS } from '../exam/csca/papers';
@@ -78,6 +79,7 @@ type Props = {
 export function CscaExamScreen(props: Props) {
   const { paper, locale } = props;
   const [state, dispatch] = useReducer(cscaReducer, { stage: { step: 'intro' }, language: PaperLanguage.Zh, answers: {}, now: Date.now() });
+  const [askingToLeave, setAskingToLeave] = useState(false);
   const { stage, language } = state;
   const subject = CSCA_SUBJECTS[paper.subject];
   const answering = stage.step === 'answering';
@@ -215,8 +217,18 @@ export function CscaExamScreen(props: Props) {
   const left = Math.max(0, stage.endsAt - state.now);
   return (
     <View style={styles.screen}>
+      {askingToLeave && (
+        <LeaveSheet
+          locale={locale}
+          title={et(locale, 'leaveTitle')}
+          body={et(locale, 'leaveBody', { n: answered, total: count })}
+          leaveLabel={et(locale, 'leaveDiscard')}
+          onStay={() => setAskingToLeave(false)}
+          onLeave={props.onExit}
+        />
+      )}
       <View style={styles.header}>
-        <CloseButton label={ct(locale, 'quit')} onPress={props.onExit} />
+        <CloseButton label={ct(locale, 'quit')} onPress={() => setAskingToLeave(true)} />
         <View style={styles.flex}>
           <Text style={styles.headerTitle}>
             {subject.zh} · {page + 1}/{count}

@@ -1,6 +1,6 @@
 import { useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { Easing, Animated as RNAnimated, PanResponder, StyleSheet, View, type LayoutRectangle } from 'react-native';
-import Animated, { LinearTransition, ZoomIn } from 'react-native-reanimated';
+import Animated, { LinearTransition } from 'react-native-reanimated';
 import { Speaker } from '../components/characters';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { EASE_OUT, GLIDE_MS } from '../components/motion';
@@ -28,8 +28,10 @@ type Props = {
  * BuildExercise asks the learner to translate a sentence by putting word tiles in order. A tile
  * can be tapped or dragged: tapped, it glides between the bank and the answer line; dragged, it
  * follows the finger and settles into the slot nearest where it is let go. Once graded right, the
- * tiles close their gaps and join into one underlined line; after a wrong answer the line shows
- * the correct word order in place of the learner's attempt, since there is no option to highlight.
+ * tiles close their gaps and join into one underlined line; after a wrong answer the learner's own
+ * tiles stay where they put them, marked wrong, and the session's feedback names the correct sentence.
+ * The attempt is never swapped for the answer: tiles that turn green under a "wrong" verdict read as
+ * the learner's own answer being right.
  */
 export function BuildExercise(props: Props) {
   const target = props.sentence.tokens.filter(isWordToken);
@@ -164,16 +166,7 @@ export function BuildExercise(props: Props) {
       >
         <View style={[styles.rule, { top: props.prompt === undefined ? 66 : 60 }]} />
         {props.prompt === undefined && <View style={[styles.rule, { top: 134 }]} />}
-        {props.graded && !correct ? (
-          <View style={styles.answerLine}>
-            {target.map((word, i) => (
-              <Animated.View key={`answer-${i}`} entering={ZoomIn.delay(i * 60).duration(160)}>
-                <Tile word={word} onPress={() => undefined} disabled tone={TileTone.Answer} />
-              </Animated.View>
-            ))}
-          </View>
-        ) : (
-          <View ref={line} style={styles.answerLine}>
+        <View ref={line} style={styles.answerLine}>
             {placed.map((k, i) => {
               const m = motionOf(Zone.Line, k);
               const shift = joined.interpolate({ inputRange: [0, 1], outputRange: [0, -(gaps[i] ?? 0)] });
@@ -197,15 +190,14 @@ export function BuildExercise(props: Props) {
                       {won ? (
                         <JoinedTile word={bank[k].word} joined={joined} />
                       ) : (
-                        <Tile word={bank[k].word} onPress={() => tapPlaced(k)} disabled={props.graded} />
+                        <Tile word={bank[k].word} onPress={() => tapPlaced(k)} disabled={props.graded} tone={props.graded ? TileTone.Missed : TileTone.Normal} />
                       )}
                     </Draggable>
                   </RNAnimated.View>
                 </Animated.View>
               );
             })}
-          </View>
-        )}
+        </View>
       </View>
       <View style={[styles.bank, lifted === Zone.Bank && styles.over]}>
         {bank.map(({ key, word }) => {
@@ -367,14 +359,15 @@ function TranslatePrompt(props: { text: string }) {
   );
 }
 
-/** TileTone is how a tile is coloured: normal, a ghost slot left in the bank, part of the correct answer, or joined into it. */
-const TileTone = { Normal: 'normal', Ghost: 'ghost', Answer: 'answer', Joined: 'joined' } as const;
+/** TileTone is how a tile is coloured: normal, a ghost slot left in the bank, part of a wrong attempt, or joined into the correct answer. */
+const TileTone = { Normal: 'normal', Ghost: 'ghost', Missed: 'missed', Joined: 'joined' } as const;
 type TileTone = (typeof TileTone)[keyof typeof TileTone];
 
 const TILE_COLORS: Record<TileTone, { bg: string; edge: string; ink: string }> = {
   [TileTone.Normal]: { bg: UI.surface, edge: UI.line, ink: UI.ink },
   [TileTone.Ghost]: { bg: UI.locked, edge: UI.locked, ink: 'transparent' },
-  [TileTone.Answer]: { bg: UI.goodSoft, edge: COLORS.jade, ink: COLORS.jadeEdge },
+  // Ink stays the theme's own: the dark red used on light themes is unreadable on the night theme's dark red.
+  [TileTone.Missed]: { bg: UI.badSoft, edge: COLORS.bad, ink: UI.ink },
   [TileTone.Joined]: { bg: 'transparent', edge: 'transparent', ink: COLORS.jadeEdge },
 };
 

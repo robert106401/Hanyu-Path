@@ -8,8 +8,8 @@ import { Panda } from '../components/characters';
 import { useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Button, ButtonTone, Chip, Coin, Flame, Heart, Star } from '../components/ui';
-import { answerOf, levelOfItem, skillOf, type SessionItem } from '../content/lookup';
-import type { HskLevel, Lesson, Locale } from '../content/types';
+import { answerOf, levelOfItem, skillOf, type Answer, type SessionItem } from '../content/lookup';
+import { ExerciseKind as K, type Exercise, type HskLevel, type Lesson, type Locale } from '../content/types';
 import { pinyinModeFor, ReadingProvider, type ReadingSettings } from '../components/readingMode';
 import { Burst, Confetti, Odometer } from '../celebration/effects';
 import { LevelBar } from '../celebration/LevelBar';
@@ -27,6 +27,7 @@ import { WeakResults } from './mistakes/WeakResults';
 import { SkippedReport } from './words/SkippedReport';
 import type { SkippedCheck } from './words/wordShelves';
 import { popIn, SETTLE, SHEET_IN } from '../components/motion';
+import { LeaveSheet } from '../components/LeaveSheet';
 
 /**
  * SessionMode tells a normal lesson apart from a mistake-book review, a spaced (FSRS) word review and a
@@ -88,6 +89,7 @@ export function SessionScreen(props: Props) {
   const heartScale = useSharedValue(1);
   const heartStyle = useAnimatedStyle(() => ({ transform: [{ scale: heartScale.value }] }));
   const { phase } = session;
+  const [askingToLeave, setAskingToLeave] = useState(false);
   const leave = (failed: boolean) =>
     props.onExit({ at: session.position, of: session.queue.length, key: session.queue[session.position]?.key ?? '', failed });
 
@@ -161,7 +163,7 @@ export function SessionScreen(props: Props) {
   return (
     <View style={styles.screen}>
       <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Close lesson" onPress={() => leave(false)} style={({ pressed }) => [styles.close, pressed && styles.pressed]}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Close lesson" onPress={() => (session.position > 0 || phase.kind === 'feedback' ? setAskingToLeave(true) : leave(false))} style={({ pressed }) => [styles.close, pressed && styles.pressed]}>
           <Svg width={22} height={22} viewBox="0 0 24 24">
             <Path d="M5 5l14 14M19 5L5 19" stroke={COLORS.lockedEdge} strokeWidth={3.2} strokeLinecap="round" />
           </Svg>
@@ -192,14 +194,51 @@ export function SessionScreen(props: Props) {
       {phase.kind === 'feedback' && (
         <Feedback
           correct={phase.correct}
+          answer={phase.correct ? null : labelledAnswer(item.exercise)}
           praise={PRAISE[session.position % PRAISE.length]}
           locale={locale}
           onContinue={advance}
         />
       )}
+
+      {askingToLeave && (
+        <LeaveSheet
+          locale={locale}
+          title={t(locale, 'leaveTitle')}
+          body={t(locale, 'leaveBody')
+            .replace('{n}', String(session.position + (phase.kind === 'feedback' ? 1 : 0)))
+            .replace('{total}', String(session.queue.length))}
+          leaveLabel={t(locale, 'leave')}
+          onStay={() => setAskingToLeave(false)}
+          onLeave={() => leave(false)}
+        />
+      )}
     </View>
   );
 }
+
+/**
+ * LABELLED_KINDS are the exercises whose answer is one word or sentence the learner had to pick,
+ * type or build, so a wrong attempt can name it outright. The others either show their own
+ * feedback (speaking) or have no single answer worth repeating (matching, essays, listening for gist).
+ */
+const LABELLED_KINDS: ReadonlySet<Exercise['kind']> = new Set([
+  K.ChooseMeaning,
+  K.ChooseHanzi,
+  K.Listen,
+  K.Tone,
+  K.Write,
+  K.Build,
+  K.Respond,
+  K.Chat,
+  K.GroupReply,
+  K.ListenPassage,
+  K.ReadPassage,
+  K.Spot,
+]);
+
+/** labelledAnswer is the answer a wrong attempt's feedback names, or null when the exercise has none to name. */
+const labelledAnswer = (ex: Exercise): Answer | null => (LABELLED_KINDS.has(ex.kind) ? answerOf(ex) : null);
 
 
 /** MARK_IN fades the verdict mark and mascot in just behind the sheet. */
@@ -218,11 +257,12 @@ function FocusTag(props: { weak: WeakRoundStart; itemKey: string; locale: Locale
 }
 
 /**
- * Feedback is the result sheet that slides up after each answer: a verdict
- * with the mascot's reaction. It carries no answer text: the question above
- * already highlights the right option, and the streak rides on the progress bar.
+ * Feedback is the result sheet that slides up after each answer: a verdict with the mascot's
+ * reaction. After a wrong answer it also names the correct one, with its pinyin and meaning, so the
+ * learner never has to guess which highlight above was right (design rule G8: every mistake teaches).
+ * The streak rides on the progress bar, not here.
  */
-function Feedback(props: { correct: boolean; praise: StringKey; locale: Locale; onContinue: () => void }) {
+function Feedback(props: { correct: boolean; answer: Answer | null; praise: StringKey; locale: Locale; onContinue: () => void }) {
   const { correct, locale } = props;
   const compact = useCompact();
   const tone = correct
@@ -245,6 +285,15 @@ function Feedback(props: { correct: boolean; praise: StringKey; locale: Locale; 
         </Animated.View>
         <View style={styles.verdictText}>
           <Text style={[styles.verdict, { color: tone.ink }]}>{correct ? t(locale, props.praise) : t(locale, 'wrong')}</Text>
+          {props.answer && (
+            <View accessible accessibilityLabel={`${t(locale, 'correctAnswer')}: ${props.answer.hanzi}, ${props.answer.meaning[locale]}`}>
+              <Text style={styles.answerLabel}>{t(locale, 'correctAnswer')}</Text>
+              <Text style={styles.answerHanzi}>{props.answer.hanzi}</Text>
+              <Text style={styles.answerGloss}>
+                {props.answer.pinyin} · {props.answer.meaning[locale]}
+              </Text>
+            </View>
+          )}
         </View>
         {!compact && (
           <Animated.View entering={MARK_IN} style={styles.reaction}>
@@ -500,6 +549,9 @@ const styles = StyleSheet.create({
   badge: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
   verdictText: { flex: 1, gap: 2 },
   verdict: { fontSize: 24, fontWeight: '900' },
+  answerLabel: { fontSize: 13, fontWeight: '700', marginTop: 4, color: UI.ink },
+  answerHanzi: { fontSize: 20, fontWeight: '700', color: UI.ink },
+  answerGloss: { fontSize: 14, color: UI.ink },
   bar: { flex: 1, justifyContent: 'center' },
   streakTag: {
     position: 'absolute',
