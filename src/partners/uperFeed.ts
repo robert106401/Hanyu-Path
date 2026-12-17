@@ -213,6 +213,7 @@ function toClass(row: Row): UperClass {
     sessions: group ? sessions(need(row, 'schedule')) : undefined,
     lessons: whole(row, 'lessons'),
     price: whole(row, 'price'),
+    standardPrice: row.standard_price ? whole(row, 'standard_price') : undefined,
     path: url.slice('https://uperedu.com/'.length),
   };
 }

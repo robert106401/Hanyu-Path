@@ -114,7 +114,7 @@
 
 - 会员与收费（Hui 12-16 定）：入口在 Me 页菜单第一行 Membership，进二级全屏页（`src/screens/account/MembershipPage.tsx`）。User Trial 期间全部功能不限量开放（Hui 12-16：文案说“全部功能已解锁、不限量”，不说“免费”，免得和 Free 套餐混淆；欢迎反馈，WhatsApp 测试群链接有了才显示按钮），页面顶部是种子用户招募卡（游客主按钮“Sign in to join”，已登录显示“已是种子用户”），下面是三档计划的对比表（Hui 12-16 在两版中选定：手机上用一张表，每行一个权益、三档各一窄列，打勾或写数量；点列名切换顶部显示的档位和价格），价格写明是计划价。权益规则只写在 `src/membership/plans.ts`，页面和功能判断都从那里读。三档用“分量”区分而不用色相：Free 中性灰、Plus 主色、Pro 实心墨色；不用红/青绿/蓝/紫/琥珀这些线路色，免得被当成某条线。还没做出来的功能所在的档标“Coming soon”，不标“Open now”。以后上线付费时：升级提示只在用户碰到付费功能时出现，绝不打断一节课，用底部半屏面板，不用全屏弹窗；等级和价格以方案文档为准（https://claude.ai/artifact/LLwwopetruJNG171xDXboE）。
 
-- Explore 课程卡（Hui 12-17）：“Teacher from China”是 UPER 课的价值差异点，做成级别下方的主色小标签，不混在灰色小字里；每节课价格直接写算出的数，不加约等号（和“时长不写约等号”同理）。
+- Explore 课程卡（Hui 12-17）：“Teacher from China”是 UPER 课的价值差异点，做成级别下方的主色小标签，不混在灰色小字里；每节课价格直接写算出的数，不加约等号（和“时长不写约等号”同理）。合作方标了标准价且高于实付价时（12-17 Hui 要），实付价下面一行写划线的标准价（`UI.muted`）+“Save Rp …”（`UI.goldInk` 粗体，金色表示优惠，不用主色免得和标签混），只写合作方页面上的数，不自己算折扣率。
 - 留学咨询（Hui 12-16 定，详见 [study-advice.md](study-advice.md)）：Explore 的 Study in China 分区（Hui 12-17 定排在 Courses、Express Line 之后），一页三层，按“先免费自测 → 再找顾问 → 随时查资料”的顺序排：奖学金自测卡（主入口）→ UPER 定制报告卡 → “Find and compare”三行（奖学金、院校与专业、招生资讯）。自测走一题一屏的全屏流程（共用 `StepFrame`，每步可返回），报告页 ✕ 关闭；报告里“还差什么”的每一条都要连到 App 里能马上做的事（继续 HSK、CSCA 模拟考、看奖学金）。合作方交付的服务（咨询报告）只做说明+预约导流，价格由合作方告知，App 不写价格。学习数据发给合作方前要学习者自己打开开关（默认关）。合作方提供的数据每条显示“Checked 日期”和官方链接；没数据时显示“即将上线”，示例数据只在 `?preview=study` 预览里出现且每条标 Sample。
 
 ## 3.1 导航结构（Hui 已定，现状）
@@ -126,6 +126,7 @@
 - 授权和隐私类开关的文案（Hui 12-17 定）：标题写这件事对用户的好处，不写技术动作。例：写 “Help us improve Mandarin Lines”，不写 “Share anonymous usage data”；说明先讲能让产品哪里变好，再讲匿名、可随时关。
 - 开关（12-17 设计审核定）：一律用共用组件 `src/components/Toggle.tsx`，不直接用 React Native 的 `Switch`。开时轨道 `UI.primary`、关时 `UI.muted`（在卡片上对比度 ≥3:1，夜间主题也看得见），圆点 `UI.surface`，颜色跟主题走。例：Me › Privacy 的使用数据开关、留学咨询“发送学习数据”开关。
 - 首页顶部常驻线路切换（`LineSwitch`，HSK 与各专线并列，选为目标的线带小星），线路图从顶栏 Map 按钮打开。
+- 分段标签（12-17 Hui 定）：标签页顶部在同级视图之间切换，一律用共用组件 `SegmentedTabs`（灰色轨道、选中段白底浮起），Learn 的线路切换和 Explore 的分区（Courses · Express Line · Study in China）都用它，不再用描边气泡。气泡（`ChipRow`）只用于列表里的筛选。
 - 首次打开的顺序：介绍页（品牌+产品价值）→ 登录前门（Google / 邮箱 / 游客）→ 学习目的（可多选）→ 选级别 → 线路图 → 首页。登录页之前的介绍页不放“Already have an account? Sign in”。
 
 - **点了就要有反应，导航永远不排队**（12-16 Hui 报 Learn 页来回切级别后顶部、底栏、Me 都点不动）：原因是 HSK 4–6 一级 40–45 个单元，切一次要画 4,000–5,000 个元素，手机上每次 1–3 秒，连点几下就排成十几秒的队。规则：

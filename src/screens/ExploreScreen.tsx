@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { ActionCard, PRIMARY_TONE } from '../components/ActionCard';
 import { Text } from '../components/Text';
+import { SegmentedTabs } from '../components/SegmentedTabs';
 import { EXPLORE_LABEL } from '../components/TabBar';
 import { ScreenHeader } from '../components/ui';
 import type { Gloss, Locale } from '../content/types';
@@ -30,8 +31,8 @@ export type ExploreSection = (typeof ExploreSection)[keyof typeof ExploreSection
 
 const COPY = {
   subtitle: {
-    en: 'Online classes, study-in-China programmes and advice from our partners.',
-    id: 'Kelas online, program dan konsultasi kuliah di Tiongkok dari mitra kami.',
+    en: 'Live classes, study programmes, scholarships and advice from our partners.',
+    id: 'Kelas live, program studi, beasiswa, dan konsultasi dari mitra kami.',
   },
   courses: { en: 'Courses', id: 'Kursus' },
   express: { en: 'Express Line', id: 'Jalur Ekspres' },
@@ -102,20 +103,11 @@ export function ExploreScreen(props: {
     <View style={styles.screen}>
       <ScreenHeader title={EXPLORE_LABEL[locale]} subtitle={COPY.subtitle[locale]} />
       <View style={styles.sections}>
-        {Object.values(ExploreSection).map((s) => {
-          const on = s === section;
-          return (
-            <Pressable
-              key={s}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: on }}
-              onPress={() => openSection(s)}
-              style={[styles.section, on && styles.sectionOn]}
-            >
-              <Text style={[styles.sectionText, on && styles.sectionTextOn]}>{SECTION_LABEL[s][locale]}</Text>
-            </Pressable>
-          );
-        })}
+        <SegmentedTabs
+          segments={Object.values(ExploreSection).map((id) => ({ id, name: SECTION_LABEL[id][locale] }))}
+          selected={section}
+          onSelect={openSection}
+        />
       </View>
       <ScrollView contentContainerStyle={styles.body}>
         {section === ExploreSection.Study && (
@@ -150,22 +142,6 @@ export function ExploreScreen(props: {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  sections: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-    paddingHorizontal: 16,
-    paddingBottom: 6,
-  },
-  section: {
-    borderRadius: 999,
-    borderWidth: 1.5,
-    borderColor: UI.line,
-    paddingHorizontal: 14,
-    paddingVertical: 6,
-  },
-  sectionOn: { borderColor: UI.primary, backgroundColor: UI.primarySoft },
-  sectionText: { fontSize: 13, fontWeight: '700', color: UI.muted },
-  sectionTextOn: { color: UI.primaryEdge },
+  sections: { paddingHorizontal: 16, paddingBottom: 4 },
   body: { padding: 16, paddingTop: 8, paddingBottom: 40 },
 });

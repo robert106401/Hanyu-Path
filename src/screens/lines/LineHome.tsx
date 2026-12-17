@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Svg, { Circle, G, Line as SvgLine, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { BrandGlyph } from '../../brand/Brand';
 import { Text } from '../../components/Text';
+import { SegmentedTabs } from '../../components/SegmentedTabs';
 import { useCardShape } from '../../components/ui';
 import { EXPLORE_LABEL } from '../../components/TabBar';
 import { SCENE_INK, SceneWordTag } from '../../components/SceneWordTag';
@@ -103,31 +104,23 @@ export function LineSwitch(props: {
   locale: Locale;
   onSelect: (line: LineId) => void;
 }) {
-  const segments = [{ id: LineId.Hsk, name: 'HSK' }, ...LINES.map((l) => ({ id: l.id, name: (l.short ?? l.name)[props.locale] }))];
+  const ids = [LineId.Hsk, ...LINES.map((l) => l.id)];
+  const nameOf = (id: LineId) => {
+    const line = LINES.find((l) => l.id === id);
+    return line ? (line.short ?? line.name)[props.locale] : 'HSK';
+  };
   return (
     <View style={styles.switchWrap}>
-      <View style={styles.segments} accessibilityRole="tablist">
-        {segments.map((seg) => {
-          const on = seg.id === props.line;
-          const color = colorOf(seg.id);
-          return (
-            <Pressable
-              key={seg.id}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: on }}
-              accessibilityLabel={seg.name}
-              onPress={() => props.onSelect(seg.id)}
-              style={({ pressed }) => [styles.segment, on && styles.segmentOn, pressed && styles.pressed]}
-            >
-              <View style={[styles.segmentDot, { backgroundColor: color }]} />
-              <Text numberOfLines={1} style={[styles.segmentText, on && { color: UI.ink }]}>
-                {seg.name}
-              </Text>
-              {props.goals.includes(seg.id) && <GoalStar color={color} />}
-            </Pressable>
-          );
-        })}
-      </View>
+      <SegmentedTabs
+        segments={ids.map((id) => ({
+          id,
+          name: nameOf(id),
+          lead: <View style={[styles.segmentDot, { backgroundColor: colorOf(id) }]} />,
+          trail: props.goals.includes(id) ? <GoalStar color={colorOf(id)} /> : undefined,
+        }))}
+        selected={props.line}
+        onSelect={props.onSelect}
+      />
     </View>
   );
 }
@@ -794,23 +787,7 @@ const styles = StyleSheet.create({
   exploreLink: { fontSize: 14, fontWeight: '800' },
   pressed: { opacity: 0.85 },
   switchWrap: { paddingHorizontal: 14, paddingTop: 10, paddingBottom: 4, backgroundColor: UI.bg },
-  segments: { flexDirection: 'row', gap: 2, padding: 4, borderRadius: 14, backgroundColor: UI.line },
-  segment: {
-    // Segments size to their names, so five lines fit a phone without cutting a short name like CSCA.
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: 'auto',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 4,
-    paddingVertical: 8,
-    paddingHorizontal: 3,
-    borderRadius: 10,
-  },
-  segmentOn: { backgroundColor: UI.surface, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 3, shadowOffset: { width: 0, height: 1 } },
   segmentDot: { width: 9, height: 9, borderRadius: 5 },
-  segmentText: { fontSize: 13, fontWeight: '800', color: UI.muted, flexShrink: 1 },
   mapButton: {
     flexDirection: 'row',
     alignItems: 'center',

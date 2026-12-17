@@ -33,7 +33,7 @@ Indonesian cell shows the English. Dates are `YYYY-MM-DD`; numbers are plain dig
 
 | Tab | Columns |
 |---|---|
-| `classes` | `level` 1–6 · `size` standard/small/one-to-one · `teacher_from_china` yes/no · `starts` (empty for one-to-one) · `schedule` e.g. `Mon, Thu 19:00-20:30; Sat 15:00-16:30` (WIB; empty for one-to-one) · `lessons` (45 min) · `price` (rupiah) · `url` (must be on `https://uperedu.com/`) |
+| `classes` | `level` 1–6 · `size` standard/small/one-to-one · `teacher_from_china` yes/no · `starts` (empty for one-to-one) · `schedule` e.g. `Mon, Thu 19:00-20:30; Sat 15:00-16:30` (WIB; empty for one-to-one) · `lessons` (45 min) · `price` (rupiah, what the learner pays) · `standard_price` (optional; when above `price` the card shows it struck through and the saving) · `url` (must be on `https://uperedu.com/`) |
 | `scholarships` | `id` · `name_en/_id` · `sponsor_en/_id` · `degrees` bachelor, master, doctorate, language · `covers_en/_id` · `min_hsk` (empty = none/unconfirmed) · `deadline` date, `rolling`, or empty = not announced · `url` · `checked` |
 | `universities` | `id` · `name_zh` · `name_en/_id` · `city_en/_id` · `majors_en/_id` (semicolons) · `teaching_en/_id` · `min_hsk` · `url` · `checked` |
 | `news` | `id` · `date` · `title_en/_id` · `summary_en/_id` · `source` (required: news without an official source is not shown) |

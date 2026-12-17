@@ -37,6 +37,8 @@ const COPY = {
   },
   lessons: { en: '{n} lessons × 45 min', id: '{n} pertemuan × 45 menit' },
   perLesson: { en: '{p} per lesson', id: '{p} per pertemuan' },
+  standardPrice: { en: 'Standard price {p}', id: 'Harga standar {p}' },
+  save: { en: 'Save {p}', id: 'Hemat {p}' },
   view: { en: 'View class', id: 'Lihat kelas' },
   all_classes: {
     en: 'All classes on UPER’s site',
@@ -176,6 +178,17 @@ function ClassCard(props: { item: UperClass; locale: Locale }) {
       <View style={styles.cardFoot}>
         <View>
           <Text style={styles.price}>{rupiah(c.price)}</Text>
+          {c.standardPrice && c.standardPrice > c.price && (
+            <View style={styles.saving}>
+              <Text
+                style={styles.standardPrice}
+                accessibilityLabel={fill(COPY.standardPrice[locale], { p: rupiah(c.standardPrice) })}
+              >
+                {rupiah(c.standardPrice)}
+              </Text>
+              <Text style={styles.save}>{fill(COPY.save[locale], { p: rupiah(c.standardPrice - c.price) })}</Text>
+            </View>
+          )}
           <Text style={styles.meta}>{fill(COPY.perLesson[locale], { p: rupiah(Math.round(c.price / c.lessons)) })}</Text>
         </View>
         <Text style={styles.view}>{COPY.view[locale]} →</Text>
@@ -227,6 +240,9 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   price: { fontSize: 15, fontWeight: '800', color: UI.ink },
+  saving: { flexDirection: 'row', alignItems: 'baseline', gap: 6, flexWrap: 'wrap', marginTop: 1 },
+  standardPrice: { fontSize: 12, color: UI.muted, textDecorationLine: 'line-through' },
+  save: { fontSize: 12, fontWeight: '800', color: UI.goldInk },
   view: { fontSize: 14, fontWeight: '800', color: UI.primaryEdge },
   linkRow: { paddingVertical: 4 },
   link: { fontSize: 14, fontWeight: '700', color: UI.primaryEdge },
