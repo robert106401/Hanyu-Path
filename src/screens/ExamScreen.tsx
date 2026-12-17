@@ -224,6 +224,7 @@ export function ExamScreen(props: Props) {
   const answered = numbered.filter((q) => state.responses[q.no] !== undefined).length;
   const heardAnswered = !!cue?.focus && cue.focus.no > 0 && state.responses[cue.focus.no] !== undefined;
   const listeningOver = section.kind === SectionKind.Listening && !cue;
+  const blanksLeft = pages.filter((q) => q.no > 0 && state.responses[q.no] === undefined).length;
   const answer = (no: number, response: Response) => dispatch({ type: 'answered', no, response });
   // A listening question the recording has moved past; left unanswered, its segment shows it was missed.
   const reached = !cue ? Infinity : cue.focus ? cue.focus.no : stage.cue === 0 ? 0 : Infinity;
@@ -279,7 +280,7 @@ export function ExamScreen(props: Props) {
           )
         ) : (
           <>
-          {listeningOver && <Text style={styles.hint}>{et(locale, 'listeningBlanks', { n: pages.length })}</Text>}
+          {listeningOver && blanksLeft > 0 && <Text style={styles.hint}>{et(locale, 'listeningBlanks', { n: blanksLeft })}</Text>}
           <PartView
             part={section.parts[page.part]}
             index={page.part}
