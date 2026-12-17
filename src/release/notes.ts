@@ -44,6 +44,20 @@ export const MAX_HIGHLIGHTS = 3;
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: '1.3.1',
+    date: '2026-12-17',
+    highlights: [],
+    notes: [
+      {
+        kind: NoteKind.Improved,
+        text: {
+          en: 'Live classes now show clearly which ones have a teacher from China, with the exact price per lesson',
+          id: 'Kelas live kini jelas menunjukkan mana yang diajar guru dari Tiongkok, dengan harga pasti per pertemuan',
+        },
+      },
+    ],
+  },
+  {
     version: '1.3.0',
     date: '2026-12-17',
     highlights: [
