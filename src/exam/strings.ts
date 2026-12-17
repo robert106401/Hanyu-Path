@@ -55,9 +55,9 @@ const STRINGS = {
   finishSection: { en: 'Finish section', id: 'Selesai bagian' },
   finishExam: { en: 'Hand in', id: 'Kumpulkan' },
   nowPlaying: { en: 'Recording is playing', id: 'Rekaman sedang diputar' },
-  listeningDone: {
-    en: 'The recording has ended. Check your listening answers until time runs out.',
-    id: 'Rekaman selesai. Periksa jawaban mendengar sampai waktu habis.',
+  listeningBlanks: {
+    en: 'The recording has ended. Unanswered: {n}. Answer now, or finish the section.',
+    id: 'Rekaman selesai. Belum dijawab: {n}. Jawab sekarang, atau selesaikan bagian ini.',
   },
   question: { en: 'Question', id: 'Soal' },
   typeHere: { en: 'Type here', id: 'Ketik di sini' },
