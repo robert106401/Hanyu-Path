@@ -71,7 +71,7 @@ const EMAIL: Passage = {
       sentence: say(
         ['我', '负责', '写', '文章', '，', '以及', '翻译', '中文', '材料', '。'],
         'I write articles and translate Chinese material.',
-        'Aku bertugas menulis artikel serta menerjemahkan bahan berbahasa Mandarin .',
+        'Aku bertugas menulis artikel serta menerjemahkan bahan berbahasa Mandarin.',
       ),
     },
     {
