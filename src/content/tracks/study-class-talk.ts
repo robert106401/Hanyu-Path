@@ -176,7 +176,7 @@ export const STUDY_CLASS_TALK: Unit = {
             { reply: say(['那', '我', '少', '讲', '一', '个', '例子', '，', '慢', '一点儿', '说', '。', '我们', '再', '练习', '一', '遍', '？'], "Then I'll drop one example and speak more slowly. Shall we run it again?", 'Kalau begitu aku kurangi satu contoh dan bicara lebih pelan. Kita latihan sekali lagi?') },
             {
               reply: say(['没关系', '，', '教授', '不', '会', '看', '时间', '的', '。'], "Never mind, the professor won't watch the time.", 'Tidak apa-apa, profesor tidak akan lihat waktu.'),
-              reaction: say(['会', '的', '！', '超过', '时间', '他', '就', '请', '我们', '停', '。'], 'He will! If we go over, he’ll stop us.', 'Lihat! Kalau lewat, kita disuruh berhenti.'),
+              reaction: say(['会', '的', '！', '超过', '时间', '他', '就', '请', '我们', '停', '。'], 'He will! If we go over, he’ll stop us.', 'Pasti! Kalau lewat, kita disuruh berhenti.'),
             },
             {
               reply: say(['快', '一点儿', '说', '就', '能', '讲', '完', '。'], 'If I talk faster, I can fit it all in.', 'Kalau bicara lebih cepat, bisa selesai.'),

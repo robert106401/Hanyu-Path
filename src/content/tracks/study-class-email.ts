@@ -517,7 +517,7 @@ export const STUDY_CLASS_EMAIL: Unit = {
                   "主麻",
                   "。",
                   "我们",
-                  "三",
+                  "两",
                   "点",
                   "见面",
                   "，",
@@ -525,8 +525,8 @@ export const STUDY_CLASS_EMAIL: Unit = {
                   "吗",
                   "？",
                 ],
-                "Sorry, on Friday at noon I go to the mosque for Friday prayer. Could we meet at three?",
-                "Maaf, Jumat siang saya ke masjid untuk salat Jumat. Bisa kita bertemu jam tiga?",
+                "Sorry, on Friday at noon I go to the mosque for Friday prayer. Could we meet at two?",
+                "Maaf, Jumat siang saya ke masjid untuk salat Jumat. Bisa kita bertemu jam dua?",
               ),
             },
             {
@@ -567,7 +567,7 @@ export const STUDY_CLASS_EMAIL: Unit = {
               "那",
               "我们",
               "就",
-              "三",
+              "两",
               "点",
               "见",
               "。",
@@ -577,8 +577,8 @@ export const STUDY_CLASS_EMAIL: Unit = {
               "我",
               "。",
             ],
-            "No problem, let's meet at three then. Thanks for telling me.",
-            "Tidak masalah, kita bertemu jam tiga. Terima kasih sudah memberi tahu.",
+            "No problem, let's meet at two then. Thanks for telling me.",
+            "Tidak masalah, kita bertemu jam dua. Terima kasih sudah memberi tahu.",
           ),
           options: [
             say(
@@ -587,9 +587,9 @@ export const STUDY_CLASS_EMAIL: Unit = {
               "Saya lupa kata sandi email.",
             ),
             say(
-              ["应该", "是", "我", "谢谢", "你", "，", "三", "点", "见", "！"],
-              "I should be thanking you. See you at three!",
-              "Saya yang terima kasih. Sampai jam tiga!",
+              ["应该", "是", "我", "谢谢", "你", "，", "两", "点", "见", "！"],
+              "I should be thanking you. See you at two!",
+              "Saya yang terima kasih. Sampai jam dua!",
             ),
             say(
               ["清真寺", "很", "大", "。"],
