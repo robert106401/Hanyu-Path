@@ -62,7 +62,7 @@
   svg { display: block; width: 100%; height: auto; overflow: visible; }
   svg text { fill: var(--text-secondary); font-size: 11px; }
   .tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; white-space: nowrap; }
-  .funnel-row { display: grid; grid-template-columns: 150px 1fr 110px; gap: 10px; align-items: center; margin: 6px 0; font-size: 13px; }
+  .funnel-row { display: grid; grid-template-columns: minmax(0, 150px) minmax(24px, 1fr) max-content; gap: 10px; align-items: center; margin: 6px 0; font-size: 13px; }
   .funnel-row .track { height: 14px; background: var(--seq-0); border-radius: 4px; overflow: hidden; }
   .funnel-row .fill { height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; }
   .funnel-row .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-secondary); }

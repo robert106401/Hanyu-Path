@@ -123,6 +123,18 @@ const tile = (label, value, note = '', hero = false, change = '') =>
   `<div class="card tile${hero ? ' hero' : ''}"><div class="label">${esc(label)}</div><div class="value">${esc(value)}</div><div class="note">${esc(note)}${change ? `<span class="delta">${esc(change)}</span>` : ''}</div></div>`;
 
 /**
+ * td writes one table cell: text, or {text, heat} shaded on the blue sequential ramp (0–1). A column
+ * that reads a value straight from a row can get null (an event sent without that detail): it shows –.
+ * @param {string | null | undefined | {text: string, heat: number | null}} c
+ */
+function td(c) {
+  if (c === null || c === undefined || typeof c !== 'object') return `<td>${esc(c ?? '–')}</td>`;
+  if (c.heat === null || !Number.isFinite(c.heat)) return `<td>${esc(c.text)}</td>`;
+  const step = Math.max(0, Math.min(4, Math.floor(c.heat * 5)));
+  return `<td class="heat" style="background:var(--seq-${step});${step >= 3 ? 'color:#fff' : ''}">${esc(c.text)}</td>`;
+}
+
+/**
  * table draws rows as an HTML table; each column is [heading, cell writer]. A cell writer may return
  * {text, heat} to shade the cell on the blue sequential ramp (0–1).
  * @param {string} title @param {string} sub @param {Array<Record<string, any>>} rows
@@ -131,14 +143,8 @@ const tile = (label, value, note = '', hero = false, change = '') =>
 function table(title, sub, rows, cols) {
   const head = `<h3>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h3>`;
   if (rows.length === 0) return `${head}<div class="empty">这段时间还没有数据</div>`;
-  const cell = (/** @type {string | {text: string, heat: number | null}} */ c) => {
-    if (typeof c === 'string') return `<td>${esc(c)}</td>`;
-    if (c.heat === null) return `<td>${esc(c.text)}</td>`;
-    const step = Math.min(4, Math.floor(c.heat * 5));
-    return `<td class="heat" style="background:var(--seq-${step});${step >= 3 ? 'color:#fff' : ''}">${esc(c.text)}</td>`;
-  };
   return `${head}<table><thead><tr>${cols.map(([h]) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows
-    .map((r) => `<tr>${cols.map(([, f]) => cell(f(r))).join('')}</tr>`)
+    .map((r) => `<tr>${cols.map(([, f]) => td(f(r))).join('')}</tr>`)
     .join('')}</tbody></table>`;
 }
 
@@ -229,18 +235,12 @@ function allDays(/** @type {string} */ from, /** @type {string} */ to) {
 function tree(title, sub, heads, nodes) {
   const head = `<h3>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h3>`;
   if (nodes.length === 0) return `${head}<div class="empty">这段时间还没有数据</div>`;
-  const cell = (/** @type {string | {text: string, heat: number | null}} */ c) => {
-    if (typeof c === 'string') return `<td>${esc(c)}</td>`;
-    if (c.heat === null) return `<td>${esc(c.text)}</td>`;
-    const step = Math.min(4, Math.floor(c.heat * 5));
-    return `<td class="heat" style="background:var(--seq-${step});${step >= 3 ? 'color:#fff' : ''}">${esc(c.text)}</td>`;
-  };
   /** @type {string[]} */
   const rows = [];
   const walk = (/** @type {TreeNode[]} */ list, /** @type {number} */ depth) => {
     for (const n of list) {
       const kind = n.children.length ? `node${open.has(n.key) ? ' open' : ''}` : 'leaf';
-      rows.push(`<tr class="${kind} pad${depth}" data-key="${esc(n.key)}">${n.cells.map(cell).join('')}</tr>`);
+      rows.push(`<tr class="${kind} pad${depth}" data-key="${esc(n.key)}">${n.cells.map(td).join('')}</tr>`);
       if (n.children.length && open.has(n.key)) walk(n.children, depth + 1);
     }
   };

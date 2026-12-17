@@ -61,6 +61,12 @@ const PART = `CASE WHEN instr(item, '.') = 0 OR instr(substr(item, instr(item, '
   ELSE substr(item, 1, instr(item, '.') + instr(substr(item, instr(item, '.') + 1), '.') - 1) END`;
 /** CROSS_DIMENSIONS are the columns the area cross table can be split by. */
 const CROSS_DIMENSIONS = ['level', 'line', 'ver', 'platform', 'lang', 'signed', 'goals', 'theme'];
+/** FILTER_OPTIONS are the event columns whose values fill the filter menus. */
+const FILTER_OPTIONS = ['country', 'lang', 'platform', 'ver', 'level', 'line'];
+/**
+ * Splitting one query by several columns joins json_each over the column names instead of a UNION ALL
+ * per column: D1 refuses a compound SELECT of more than 5 parts, which fails the whole batch.
+ */
 
 /** screenTime is a ranking of screen_time by one key expression: people, openings, total and average seconds. */
 const screenTime = (key: string) => `SELECT ${key} AS k, COUNT(DISTINCT aid) AS users, SUM(json_extract(props, '$.n')) AS opens, SUM(value) AS seconds
@@ -73,7 +79,7 @@ const did = (names: string) => `EXISTS (SELECT 1 FROM events x WHERE x.aid = d.a
 const returnedOn = (n: number) => `EXISTS (SELECT 1 FROM events x WHERE x.aid = d.aid AND x.day = date(d.first_day, '+${n} day'))`;
 
 /** QUERIES maps each dashboard section to its SQL; docs/analytics.md says what each one is for. */
-const QUERIES: Record<string, string> = {
+export const QUERIES: Record<string, string> = {
   totals: `SELECT COUNT(DISTINCT aid) AS active, COUNT(DISTINCT sid) AS sessions,
       SUM(name = 'lesson_start') AS lessonStarts, SUM(name = 'lesson_done') AS lessonsDone, SUM(name = 'practice_done') AS practiceDone,
       SUM(name = 'exam_done') AS examsDone, SUM(CASE WHEN name IN ${LEARNING} THEN value ELSE 0 END) AS learnSeconds,
@@ -117,7 +123,9 @@ const QUERIES: Record<string, string> = {
   parts: screenTime(PART),
   screens: screenTime('item'),
   areaBy: `WITH s AS (SELECT aid, value, ${AREA} AS area, ${CROSS_DIMENSIONS.join(', ')} FROM events e WHERE ${F} AND name = 'screen_time')
-    ${CROSS_DIMENSIONS.map((d) => `SELECT '${d}' AS d, CAST(${d} AS TEXT) AS v, area AS k, COUNT(DISTINCT aid) AS users, SUM(value) AS seconds FROM s GROUP BY v, k`).join('\n    UNION ALL ')}`,
+    SELECT dim.value AS d, CASE dim.value ${CROSS_DIMENSIONS.map((d) => `WHEN '${d}' THEN CAST(s.${d} AS TEXT)`).join(' ')} END AS v,
+      s.area AS k, COUNT(DISTINCT s.aid) AS users, SUM(s.value) AS seconds
+    FROM s, json_each('${JSON.stringify(CROSS_DIMENSIONS)}') dim GROUP BY d, v, k`,
   lessons: `SELECT item AS k, SUM(name = 'lesson_start') AS starts, SUM(name = 'lesson_done') AS done, SUM(name = 'lesson_quit') AS quits,
       COUNT(DISTINCT aid) AS learners, AVG(CASE WHEN name = 'lesson_done' THEN value END) AS avgSeconds
     FROM events e WHERE ${F} AND name IN ('lesson_start','lesson_done','lesson_quit') GROUP BY item ORDER BY item LIMIT 3000`,
@@ -159,13 +167,10 @@ const QUERIES: Record<string, string> = {
   actions: `SELECT name, COALESCE(item, '') AS k, COUNT(*) AS times, COUNT(DISTINCT aid) AS users FROM events e
     WHERE ${F} AND name IN ('link_open','plan_pick','share','talk_waitlist','sign_in','check_start','check_done','test_start','test_done','start_set','goals_chosen')
     GROUP BY name, k ORDER BY name, users DESC`,
-  options: `SELECT 'country' AS f, country AS v, COUNT(DISTINCT aid) AS users FROM events e WHERE e.day > date(?2, '-90 day') AND ?1 = ?1 GROUP BY country
-    UNION ALL SELECT 'lang', lang, COUNT(DISTINCT aid) FROM events e WHERE e.day > date(?2, '-90 day') GROUP BY lang
-    UNION ALL SELECT 'platform', platform, COUNT(DISTINCT aid) FROM events e WHERE e.day > date(?2, '-90 day') GROUP BY platform
-    UNION ALL SELECT 'ver', ver, COUNT(DISTINCT aid) FROM events e WHERE e.day > date(?2, '-90 day') GROUP BY ver
-    UNION ALL SELECT 'level', CAST(level AS TEXT), COUNT(DISTINCT aid) FROM events e WHERE e.day > date(?2, '-90 day') GROUP BY level
-    UNION ALL SELECT 'line', line, COUNT(DISTINCT aid) FROM events e WHERE e.day > date(?2, '-90 day') GROUP BY line
-    ORDER BY f, users DESC`,
+  options: `SELECT dim.value AS f, CASE dim.value ${FILTER_OPTIONS.map((d) => `WHEN '${d}' THEN CAST(e.${d} AS TEXT)`).join(' ')} END AS v,
+      COUNT(DISTINCT e.aid) AS users
+    FROM events e, json_each('${JSON.stringify(FILTER_OPTIONS)}') dim WHERE e.day > date(?2, '-90 day') AND ?1 = ?1
+    GROUP BY f, v ORDER BY f, users DESC`,
   /** quota counts today's events, each about three rows written in D1 (the row and its two indexes). */
   quota: `SELECT COUNT(*) AS events FROM events WHERE day = ?2 AND ?1 = ?1`,
 };
