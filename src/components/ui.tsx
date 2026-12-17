@@ -286,6 +286,10 @@ export function RubyLine(props: {
     props.color ? { color: props.color } : null,
     props.weight ? { fontWeight: props.weight } : null,
   ];
+  // Pinyin wider than its word pushes the hanzi apart ("我今天 生病 了"), so on sentence-sized
+  // lines it is a step smaller than the hanzi's 13 and set tighter (Hui 12-17, docs/design-system.md).
+  const pinyinPx = Math.max(11, Math.min(13, Math.round(props.size * 0.55)));
+  const pinyinSize = { fontSize: pinyinPx, lineHeight: pinyinPx + 4, letterSpacing: pinyinPx < 13 ? -0.2 : 0 };
   const locale = props.locale ?? reading.locale ?? 'en';
   // A line with a neutral-tone dot gives every word the dot's row, so pinyin and hanzi stay level.
   const dotted = cells.some((c) => c.tone);
@@ -298,7 +302,7 @@ export function RubyLine(props: {
     <View style={styles.ruby}>
       {cells.map((c, i) => {
         const pinyin = (
-          <Text style={[styles.rubyPinyin, props.pinyinColor ? { color: props.pinyinColor } : null, c.focus && styles.focus]}>
+          <Text style={[styles.rubyPinyin, pinyinSize, props.pinyinColor ? { color: props.pinyinColor } : null, c.focus && styles.focus]}>
             {c.pinyin || ' '}
           </Text>
         );
@@ -492,7 +496,7 @@ const styles = StyleSheet.create({
   sentence: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   flexShrink: { flexShrink: 1 },
   pinyin: { color: UI.muted, fontSize: 15, fontWeight: '700' },
-  ruby: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', columnGap: 3 },
+  ruby: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', columnGap: 2 },
   rubyCell: { alignItems: 'center' },
   /** lightDot sits under a syllable read in the neutral tone (design-system.md §3 轻声提示). */
   lightDot: { width: 5, height: 5, borderRadius: 3, backgroundColor: COLORS.red },
@@ -506,7 +510,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.red,
   },
   focus: { color: UI.goldInk, fontWeight: '900' },
-  rubyPinyin: { color: UI.muted, fontSize: 13, fontWeight: '700', lineHeight: 17 },
+  rubyPinyin: { color: UI.muted, fontSize: 13, fontWeight: '600', lineHeight: 17 },
   hanzi: { fontFamily: FONT.hanzi, fontWeight: '700', color: UI.ink },
   gloss: { color: UI.muted, fontSize: 15, marginTop: 2 },
   bubbleRow: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
