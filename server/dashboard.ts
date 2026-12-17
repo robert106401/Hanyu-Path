@@ -31,6 +31,14 @@ type Row = Record<string, string | number | null>;
 /** Dashboard is what the endpoint returns: the period, the period before it (for the totals' change), then one list of rows per section. */
 export type Dashboard = { from: string; to: string; prevFrom: string; prevTo: string; sections: Record<string, Row[]> };
 
+/** OPEN_ONLY is the events a device sends just by opening the app. */
+const OPEN_ONLY = "('first_open','session_start')";
+/**
+ * acted is an SQL test that device {alias}.aid sent anything besides opening the app. Devices that only
+ * opened it (crawlers, link previews and scanners, which never tap or leave a screen) are left out of
+ * every learner metric, and counted apart in the `openOnly` section.
+ */
+const acted = (alias: string) => `EXISTS (SELECT 1 FROM events y WHERE y.aid = ${alias}.aid AND y.name NOT IN ${OPEN_ONLY})`;
 /** LEARNING is the events whose value is seconds spent learning. */
 const LEARNING = "('lesson_done','practice_done')";
 
@@ -42,14 +50,15 @@ const LEARNING = "('lesson_done','practice_done')";
 const SLICE = `(?3 = '' OR e.country = ?3) AND (?4 = '' OR e.lang = ?4) AND (?5 = '' OR e.platform = ?5)
   AND (?6 = '' OR e.ver = ?6) AND (?7 = '' OR e.level = CAST(?7 AS INTEGER)) AND (?8 = '' OR e.line = ?8)
   AND (?9 = '' OR e.signed = CAST(?9 AS INTEGER))
-  AND (?10 = '' OR (e.day = (SELECT v.first_day FROM devices v WHERE v.aid = e.aid)) = (?10 = 'new'))`;
+  AND (?10 = '' OR (e.day = (SELECT v.first_day FROM devices v WHERE v.aid = e.aid)) = (?10 = 'new'))
+  AND ${acted('e')}`;
 /** F filters events (alias e) to the period and slice. */
 const F = `e.day >= ?1 AND e.day <= ?2 AND ${SLICE}`;
 /**
  * DF filters devices (alias d) that first opened the app in the period, in the slice: version, level,
  * line and sign-in are matched on any of the device's events in the period; returning learners have none.
  */
-const DF = `d.first_day >= ?1 AND d.first_day <= ?2 AND (?3 = '' OR d.country = ?3) AND (?4 = '' OR d.lang = ?4) AND (?5 = '' OR d.platform = ?5)
+const DF = `d.first_day >= ?1 AND d.first_day <= ?2 AND ${acted('d')} AND (?3 = '' OR d.country = ?3) AND (?4 = '' OR d.lang = ?4) AND (?5 = '' OR d.platform = ?5)
   AND ?10 <> 'old'
   AND (?6 || ?7 || ?8 || ?9 = '' OR EXISTS (SELECT 1 FROM events x WHERE x.aid = d.aid AND x.day >= ?1 AND x.day <= ?2
     AND (?6 = '' OR x.ver = ?6) AND (?7 = '' OR x.level = CAST(?7 AS INTEGER)) AND (?8 = '' OR x.line = ?8) AND (?9 = '' OR x.signed = CAST(?9 AS INTEGER))))`;
@@ -169,14 +178,17 @@ export const QUERIES: Record<string, string> = {
     GROUP BY name, k ORDER BY name, users DESC`,
   options: `SELECT dim.value AS f, CASE dim.value ${FILTER_OPTIONS.map((d) => `WHEN '${d}' THEN CAST(e.${d} AS TEXT)`).join(' ')} END AS v,
       COUNT(DISTINCT e.aid) AS users
-    FROM events e, json_each('${JSON.stringify(FILTER_OPTIONS)}') dim WHERE e.day > date(?2, '-90 day') AND ?1 = ?1
+    FROM events e, json_each('${JSON.stringify(FILTER_OPTIONS)}') dim WHERE e.day > date(?2, '-90 day') AND ?1 = ?1 AND ${acted('e')}
     GROUP BY f, v ORDER BY f, users DESC`,
+  /** openOnly counts devices in the period that only opened the app, by country: left out of every other section. */
+  openOnly: `SELECT country AS k, COUNT(DISTINCT aid) AS devices FROM events e WHERE e.day >= ?1 AND e.day <= ?2 AND NOT ${acted('e')}
+    GROUP BY k ORDER BY devices DESC`,
   /** quota counts today's events, each about three rows written in D1 (the row and its two indexes). */
   quota: `SELECT COUNT(*) AS events FROM events WHERE day = ?2 AND ?1 = ?1`,
 };
 
 /** UNSLICED are the sections that take only the period (?1, ?2), not the slice. */
-const UNSLICED = new Set(['options', 'quota']);
+const UNSLICED = new Set(['options', 'openOnly', 'quota']);
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const utcDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);

@@ -279,7 +279,7 @@ function render(data) {
 
   // ----- overview -----
   $('kpis').innerHTML = [
-    tile('活跃学习者', num(t.active), '本时段打开过 App 的设备', true, delta(t.active, p.active)),
+    tile('活跃学习者', num(t.active), '本时段打开过 App 且有过操作的设备', true, delta(t.active, p.active)),
     tile('新增学习者', num(t.newDevices), '第一次打开', false, delta(t.newDevices, p.newDevices)),
     tile('日活 / 周活 / 月活', `${num(st.dau)} / ${num(st.wau)} / ${num(st.mau)}`, `粘性（日活÷月活）${pct(st.dau, st.mau)}`),
     tile('完成的课', num(t.lessonsDone), `完课率 ${pct(t.lessonsDone, t.lessonStarts)}（完成÷开始）`, false, delta(t.lessonsDone, p.lessonsDone)),
@@ -288,6 +288,11 @@ function render(data) {
     tile('练习 / 模拟考', `${num(t.practiceDone)} / ${num(t.examsDone)}`, '完成次数', false, delta(Number(t.practiceDone) + Number(t.examsDone), Number(p.practiceDone) + Number(p.examsDone))),
     tile('已登录', num(t.signedIn), `占活跃 ${share(t.signedIn)}`),
   ].join('');
+  const openOnly = s.openOnly ?? [];
+  const openOnlyCount = openOnly.reduce((a, r) => a + Number(r.devices), 0);
+  $('open-only').textContent = openOnlyCount
+    ? `另有 ${num(openOnlyCount)} 台设备只打开、没有任何操作（多为爬虫、链接预览等程序），所有数字都不计入：${openOnly.map((r) => `${countryName(r.k)} ${num(r.devices)}`).join('、')}。`
+    : '';
   const days = allDays(data.from, data.to);
   const byDay = new Map(daily.map((d) => [d.day, d]));
   const series = (/** @type {string} */ key) => days.map((d) => Number(byDay.get(d)?.[key] ?? 0));
