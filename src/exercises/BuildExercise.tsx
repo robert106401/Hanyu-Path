@@ -368,7 +368,7 @@ const TILE_COLORS: Record<TileTone, { bg: string; edge: string; ink: string }> =
   [TileTone.Ghost]: { bg: UI.locked, edge: UI.locked, ink: 'transparent' },
   // Ink stays the theme's own: the dark red used on light themes is unreadable on the night theme's dark red.
   [TileTone.Missed]: { bg: UI.badSoft, edge: COLORS.bad, ink: UI.ink },
-  [TileTone.Joined]: { bg: 'transparent', edge: 'transparent', ink: COLORS.jadeEdge },
+  [TileTone.Joined]: { bg: 'transparent', edge: 'transparent', ink: UI.goodInk },
 };
 
 /** Tile is one word tile; a ghost tile keeps its slot in the bank after it has been placed. */

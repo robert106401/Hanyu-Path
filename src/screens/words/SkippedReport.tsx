@@ -73,5 +73,5 @@ const styles = StyleSheet.create({
   unitName: { fontSize: 13, fontWeight: '700' },
   unitTag: { fontSize: 12, fontWeight: '900', color: UI.primaryInk },
   unitCount: { fontSize: 12, fontWeight: '700', color: UI.muted },
-  unitDone: { color: COLORS.jadeEdge },
+  unitDone: { color: UI.goodInk },
 });

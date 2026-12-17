@@ -192,7 +192,7 @@ export function CscaExamScreen(props: Props) {
                   onPress={() => dispatch({ type: 'reviewed', question: i })}
                   style={({ pressed }) => [styles.cell, right ? styles.cellRight : styles.cellWrong, pressed && styles.pressed]}
                 >
-                  <Text style={[styles.cellNo, { color: right ? COLORS.jadeEdge : COLORS.badEdge }]}>{i + 1}</Text>
+                  <Text style={[styles.cellNo, { color: right ? UI.goodInk : UI.badInk }]}>{i + 1}</Text>
                   <Text style={styles.cellMark}>{chosen === undefined ? '–' : 'ABCD'[chosen]}</Text>
                 </Pressable>
               );
@@ -275,7 +275,7 @@ export function SourceTag(props: { paper: CscaPaper; locale: Locale; short?: boo
   const label = props.short ? (official ? 'sampleTag' : 'originalTag') : official ? 'officialSample' : 'original';
   return (
     <View style={[styles.tag, official ? styles.tagOfficial : styles.tagOriginal]}>
-      <Text style={[styles.tagText, { color: official ? COLORS.jadeEdge : UI.muted }]}>{ct(props.locale, label)}</Text>
+      <Text style={[styles.tagText, { color: official ? UI.goodInk : UI.muted }]}>{ct(props.locale, label)}</Text>
     </View>
   );
 }

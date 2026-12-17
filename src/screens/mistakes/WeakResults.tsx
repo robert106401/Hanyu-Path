@@ -55,7 +55,7 @@ export function WeakResults(props: Props) {
                   <Text style={styles.name} numberOfLines={2}>
                     {tagName(r.tag, locale)}
                   </Text>
-                  <Text style={[styles.trend, { color: better ? COLORS.jadeEdge : COLORS.flame }]}>
+                  <Text style={[styles.trend, { color: better ? UI.goodInk : COLORS.flame }]}>
                     {wt(locale, better ? 'gettingBetter' : 'stillTricky')}
                   </Text>
                 </View>

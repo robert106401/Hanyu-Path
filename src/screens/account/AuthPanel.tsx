@@ -236,8 +236,8 @@ const styles = StyleSheet.create({
     color: UI.ink,
   },
   notice: { fontSize: 14, fontWeight: '600', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10 },
-  noticeOk: { color: COLORS.jadeEdge, backgroundColor: UI.goodSoft },
-  noticeBad: { color: COLORS.badEdge, backgroundColor: UI.badSoft },
+  noticeOk: { color: UI.goodInk, backgroundColor: UI.goodSoft },
+  noticeBad: { color: UI.badInk, backgroundColor: UI.badSoft },
   links: { alignItems: 'center', gap: 12, paddingTop: 2 },
   link: { fontSize: 15, fontWeight: '700' },
 });

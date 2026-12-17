@@ -32,7 +32,7 @@ const PLACEMENT_COPY = {
   jumpTest: { en: 'Jump test', id: 'Tes lompat' },
   dontKnow: { en: "I don't know", id: 'Saya tidak tahu' },
   right: { en: 'Right', id: 'Benar' },
-  notQuite: { en: 'Incorrect', id: 'Kurang tepat' },
+  notQuite: { en: 'Incorrect', id: 'Salah' },
   answerShown: { en: 'The answer is marked above', id: 'Jawabannya ditandai di atas' },
   yourResult: { en: 'Your result', id: 'Hasilmu' },
   startAt: { en: 'Start at HSK {n}', id: 'Mulai di HSK {n}' },

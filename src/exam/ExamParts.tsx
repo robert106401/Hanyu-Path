@@ -551,7 +551,7 @@ function Answer(props: {
           maxLength={minChars * 3}
           autoCorrect={false}
         />
-        <Text style={[styles.counter, hanziCount(text) >= minChars && { color: COLORS.jadeEdge }]}>
+        <Text style={[styles.counter, hanziCount(text) >= minChars && { color: UI.goodInk }]}>
           {hanziCount(text)} / {minChars} {et(props.locale, 'characters')}
         </Text>
         {props.mode === PartMode.Review && <Text style={styles.counter}>{et(props.locale, 'essayNote')}</Text>}
@@ -674,7 +674,7 @@ function Choice(props: { tone: ChoiceTone; locked: boolean; onPress: () => void;
       {props.children}
       {corner && (
         <View style={[styles.corner, { borderColor: ticked ? COLORS.jadeEdge : COLORS.badEdge }]}>
-          <Text style={[styles.cornerText, { color: ticked ? COLORS.jadeEdge : COLORS.badEdge }]}>{corner}</Text>
+          <Text style={[styles.cornerText, { color: ticked ? UI.goodInk : UI.badInk }]}>{corner}</Text>
         </View>
       )}
     </Pressable>
@@ -790,7 +790,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     color: UI.ink,
   },
-  key: { color: COLORS.jadeEdge, fontWeight: '900' },
+  key: { color: UI.goodInk, fontWeight: '900' },
   sentenceTask: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   givenWord: { fontSize: 26, fontFamily: FONT.hanzi, fontWeight: '900' },
   essayAsk: { fontSize: 17, fontFamily: FONT.hanzi, color: UI.ink },

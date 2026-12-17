@@ -288,7 +288,7 @@ const styles = StyleSheet.create({
   soonText: { fontSize: 12, fontWeight: '700', color: UI.muted },
   nowCard: { borderColor: UI.primaryLine },
   actions: { gap: 10, marginTop: 4 },
-  notified: { fontSize: 14, fontWeight: '700', color: COLORS.jadeEdge, textAlign: 'center', paddingVertical: 6 },
+  notified: { fontSize: 14, fontWeight: '700', color: UI.goodInk, textAlign: 'center', paddingVertical: 6 },
   text: { fontSize: 14, lineHeight: 20, color: UI.muted },
   examples: { fontSize: 13, fontWeight: '700', color: UI.ink },
   checks: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 2 },

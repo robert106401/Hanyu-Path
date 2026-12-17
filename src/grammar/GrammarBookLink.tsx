@@ -57,5 +57,5 @@ function PointLink(props: { point: GrammarPoint; focus: readonly string[]; named
 const styles = StyleSheet.create({
   link: { flexDirection: 'row', alignItems: 'center', gap: 8, borderTopWidth: 1, borderTopColor: UI.line, paddingHorizontal: 18, paddingVertical: 12 },
   pressed: { backgroundColor: UI.goodSoft },
-  label: { flex: 1, fontSize: 15, fontWeight: '800', color: COLORS.jadeEdge },
+  label: { flex: 1, fontSize: 15, fontWeight: '800', color: UI.goodInk },
 });

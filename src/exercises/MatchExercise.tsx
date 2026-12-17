@@ -48,12 +48,12 @@ const NUDGE = new Keyframe({
 /** MATCHED_GLOW holds a found pair green for a beat, then lets it fade back to done; its style keeps it gone afterwards. */
 const MATCHED_GLOW = new Keyframe({ 0: { opacity: 1 }, 45: { opacity: 1 }, 100: { opacity: 0, easing: EASE_OUT } }).duration(720);
 
-const GOOD = { bg: UI.goodSoft, edge: COLORS.jade, ink: COLORS.jadeEdge };
+const GOOD = { bg: UI.goodSoft, edge: COLORS.jade, ink: UI.goodInk };
 
 function cellTone(done: boolean, active: boolean, wrong: boolean) {
   if (done) return { bg: UI.bg, edge: UI.line, ink: UI.locked };
   if (active) return { bg: UI.skySoft, edge: COLORS.sky, ink: COLORS.skyEdge };
-  if (wrong) return { bg: UI.badSoft, edge: COLORS.bad, ink: COLORS.badEdge };
+  if (wrong) return { bg: UI.badSoft, edge: COLORS.bad, ink: UI.badInk };
   return { bg: UI.surface, edge: UI.line, ink: UI.ink };
 }
 

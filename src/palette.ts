@@ -69,6 +69,8 @@ export const UiToken = {
   badSoft: 'badSoft',
   goldSoft: 'goldSoft',
   goldInk: 'goldInk',
+  badInk: 'badInk',
+  goodInk: 'goodInk',
   skySoft: 'skySoft',
   plumSoft: 'plumSoft',
   bar: 'bar',
@@ -99,6 +101,9 @@ export const CLASSIC_UI: UiPalette = {
   goldSoft: COLORS.goldSoft,
   /** goldInk is gold dark enough to read as text on paper and cards. */
   goldInk: '#A66E00',
+  /** badInk and goodInk are the wrong and right colours as text: dark on light themes, light on a dark one, 4.5:1 on bg, surface and their soft tints. */
+  badInk: '#C23232',
+  goodInk: '#187A48',
   skySoft: COLORS.skySoft,
   plumSoft: COLORS.plumSoft,
   bar: COLORS.card,
@@ -126,6 +131,8 @@ export const STANDARD_UI: UiPalette = {
   badSoft: '#FCE8E6',
   goldSoft: '#FBF1DA',
   goldInk: '#94630A',
+  badInk: '#C23232',
+  goodInk: '#187A48',
   skySoft: '#E6F1FB',
   plumSoft: '#F1EAFB',
   bar: '#FFFFFF',

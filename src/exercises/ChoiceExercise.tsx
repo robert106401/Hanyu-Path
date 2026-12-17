@@ -128,8 +128,8 @@ const TONES: Record<Mark, { bg: string; edge: string; ink: string }> = {
   [Mark.None]: { bg: UI.surface, edge: UI.line, ink: UI.ink },
   [Mark.Faded]: { bg: UI.surface, edge: UI.line, ink: UI.ink },
   [Mark.Picked]: { bg: UI.skySoft, edge: COLORS.sky, ink: COLORS.skyEdge },
-  [Mark.Right]: { bg: UI.goodSoft, edge: COLORS.jade, ink: COLORS.jadeEdge },
-  [Mark.Wrong]: { bg: UI.badSoft, edge: COLORS.bad, ink: COLORS.badEdge },
+  [Mark.Right]: { bg: UI.goodSoft, edge: COLORS.jade, ink: UI.goodInk },
+  [Mark.Wrong]: { bg: UI.badSoft, edge: COLORS.bad, ink: UI.badInk },
 };
 
 /** TICK and CROSS are the verdict glyphs drawn on a graded choice. */
