@@ -685,7 +685,7 @@ export const HSK4_UNIT3: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Li,
+          speaker: Character.Wang,
           prompt: say(
             [
               '李明',
