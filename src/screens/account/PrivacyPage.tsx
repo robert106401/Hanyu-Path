@@ -10,10 +10,10 @@ import { Toggle } from '../../components/Toggle';
 export const PRIVACY_COPY = {
   title: { en: 'Privacy', id: 'Privasi' },
   rowOn: { en: 'Helping improve Mandarin Lines', id: 'Ikut membantu Mandarin Lines' },
-  rowOff: { en: 'Not helping improve the app', id: 'Tidak ikut membantu' },
+  rowOff: { en: 'Off', id: 'Nonaktif' },
   toggle: { en: 'Help us improve Mandarin Lines', id: 'Bantu kami menyempurnakan Mandarin Lines' },
   toggleBody: {
-    en: 'See which lessons are too hard, where learners get stuck, and what to build next, so the app gets better for you. It’s anonymous; turn it off any time and what this device sent is deleted.',
+    en: 'Lets us see which lessons are too hard, where learners get stuck, and what to build next, so the app gets better for you. It’s anonymous; turn it off any time and what this device sent is deleted.',
     id: 'Kami jadi tahu pelajaran mana yang terlalu sulit, di mana pelajar kesulitan, dan apa yang perlu dibuat berikutnya, agar aplikasi makin bagus untukmu. Anonim; bisa dimatikan kapan saja dan data dari perangkat ini ikut dihapus.',
   },
   collectHead: { en: 'What we look at', id: 'Yang kami lihat' },
