@@ -23,7 +23,7 @@ export const EXPLORE_LABEL: Record<Locale, string> = { en: 'Explore', id: 'Jelaj
  * Explore sits in the middle, the easiest spot for a thumb, because partner courses are where the app earns.
  * Me has no button: the avatar and stats at the head of the home screen open it.
  */
-const BarItem = { Learn: Tab.Learn, Talk: Tab.Talk, Explore: Tab.Explore, Review: 'review', Exams: Tab.Exams } as const;
+const BarItem = { Learn: Tab.Learn, Review: 'review', Explore: Tab.Explore, Exams: Tab.Exams, Talk: Tab.Talk } as const;
 type BarItem = (typeof BarItem)[keyof typeof BarItem];
 
 /** ReviewTab is one of the four pages under the Review button: words, the grammar book, the mistake book and videos. */

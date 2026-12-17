@@ -116,7 +116,7 @@
 
 ## 3.1 导航结构（Hui 已定，现状）
 
-- 底栏 5 个，顺序 Learn · Talk · Explore · Review · Exams，**Explore 居中**（未来的重要营收模块，要显眼）。Review 一格包含 Words / Grammar / Videos / Mistakes。
+- 底栏 5 个，顺序 Learn · Review · Explore · Exams · Talk（12-17 Hui 定），**Explore 居中**（未来的重要营收模块，要显眼）。Review 一格包含 Words / Grammar / Videos / Mistakes。
 - **Me 不在底栏**：从首页顶栏左侧“头像+连续天数+经验”整块进入（游客显示空头像）。打开 Me 时底栏不高亮任何一格，Me 顶部 ‹ 回 Learn。
 - 授权和隐私类开关的文案（Hui 12-17 定）：标题写这件事对用户的好处，不写技术动作。例：写 “Help us improve Mandarin Lines”，不写 “Share anonymous usage data”；说明先讲能让产品哪里变好，再讲匿名、可随时关。
 - 开关（12-17 设计审核定）：一律用共用组件 `src/components/Toggle.tsx`，不直接用 React Native 的 `Switch`。开时轨道 `UI.primary`、关时 `UI.muted`（在卡片上对比度 ≥3:1，夜间主题也看得见），圆点 `UI.surface`，颜色跟主题走。例：Me › Privacy 的使用数据开关、留学咨询“发送学习数据”开关。
