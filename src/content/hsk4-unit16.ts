@@ -649,7 +649,7 @@ export const HSK4_UNIT16: Unit = {
             say(['那', '天', '剧院', '里', '的', '观众', '特别', '多', '，', '大家', '都', '很', '兴奋', '。'], 'The theatre was packed that day, and everyone was excited.', 'Hari itu penonton di teater sangat banyak, semua bersemangat.'),
             say(['歌手', '唱', '了', '很', '多', '流行', '歌', '，', '都', '很', '好听', '。'], 'The singer sang lots of pop songs, and they were all lovely.', 'Penyanyinya menyanyikan banyak lagu pop, semuanya enak didengar.'),
             say(['最后', '的', '歌', '是', '唱', '给', '妈妈', '们', '的', '，', '我', '听', '了', '非常', '激动', '。'], 'The last song was for mothers, and it moved me deeply.', 'Lagu terakhir untuk para ibu, aku sangat terharu mendengarnya.'),
-            say(['我', '看', '到', '妈妈', '也', '哭', '了', '，', '就', '拉', '着', '她', '的', '手', '。'], 'I saw Mum was crying too, so I held her hand.', 'Aku melihat ibu juga menangis, jadi aku menggenggam tangannya .'),
+            say(['我', '看', '到', '妈妈', '也', '哭', '了', '，', '就', '拉', '着', '她', '的', '手', '。'], 'I saw Mum was crying too, so I held her hand.', 'Aku melihat ibu juga menangis, jadi aku menggenggam tangannya.'),
             say(['这么', '精彩', '的', '演出', '，', '谁', '会', '不', '喜欢', '呢', '？'], 'Who wouldn\'t love such a wonderful show?', 'Pertunjukan sebagus ini, siapa yang tidak suka?'),
           ],
         },
