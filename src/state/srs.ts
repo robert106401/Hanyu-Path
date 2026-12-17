@@ -15,6 +15,8 @@ export const SRS_SESSION_SIZE = 10;
 
 /** CONFIRM_PER_REVIEW caps how many words from tested-out units one daily review checks, after the due words. */
 export const CONFIRM_PER_REVIEW = 10;
+/** CHECK_UNIT_MAX caps one skipped unit's quick check, so the button can promise every word of the unit (units teach at most about 30). */
+export const CHECK_UNIT_MAX = 40;
 
 const SRS_PREFIX = 'srs:';
 const scheduler = fsrs(generatorParameters({ enable_fuzz: false }));
@@ -95,7 +97,7 @@ export function buildReview(deck: Deck, now: Date, toConfirm: readonly WordId[] 
  * "Check now" bar on a tested-out unit in the Words page. Distractors come from the deck too.
  */
 export function buildConfirm(deck: Deck, words: readonly WordId[]): SessionItem[] {
-  return reviewItems(words.slice(0, SRS_SESSION_SIZE), [...Object.keys(deck).filter(isWordId), ...words]);
+  return reviewItems(words.slice(0, CHECK_UNIT_MAX), [...Object.keys(deck).filter(isWordId), ...words]);
 }
 
 /** reviewItems turns words into review exercises, rotating kinds and drawing distractors from known. */

@@ -24,6 +24,8 @@ import { tagsOf, type Tag } from '../content/grammarTags';
 import { isUmbrellaTag, type WeakRoundStart } from '../state/weakSpots';
 import { tagName, wt } from './mistakes/strings';
 import { WeakResults } from './mistakes/WeakResults';
+import { SkippedReport } from './words/SkippedReport';
+import type { SkippedCheck } from './words/wordShelves';
 import { popIn, SETTLE, SHEET_IN } from '../components/motion';
 
 /**
@@ -62,6 +64,8 @@ type Props = {
   weakTags?: readonly Tag[];
   /** next is the lesson the results offer to start straight away, when there is one. */
   next?: Lesson | null;
+  /** checking groups the skipped words a word review checks by unit, for the results' report on them. */
+  checking?: readonly SkippedCheck[];
 };
 
 /**
@@ -114,6 +118,7 @@ export function SessionScreen(props: Props) {
         startedAt={startedAt}
         totalXp={props.totalXp}
         next={props.next ?? null}
+        checking={props.checking ?? []}
         onDone={props.onComplete}
       />
     );
@@ -316,6 +321,7 @@ function Results(props: {
   newWeakSpot: Tag | null;
   /** next is the lesson to go on to; with one, the results lead there and home becomes the quiet choice. */
   next: Lesson | null;
+  checking: readonly SkippedCheck[];
   onDone: (result: SessionResult) => void;
 }) {
   const { session, locale } = props;
@@ -384,6 +390,7 @@ function Results(props: {
           <LevelBar xp={props.totalXp + xp} gained={xp} locale={locale} delay={1000} />
         </Animated.View>
 
+        {props.checking.length > 0 && <SkippedReport checks={props.checking} missed={session.missed} locale={locale} delay={840} />}
         {listed.length === 0 && !review ? (
           <Animated.View entering={FadeInDown.delay(860)} style={styles.perfect}>
             <Star filled size={24} />

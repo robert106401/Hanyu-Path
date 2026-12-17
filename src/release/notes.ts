@@ -44,6 +44,29 @@ export const MAX_HIGHLIGHTS = 3;
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: '1.3.3',
+    date: '2026-12-17',
+    highlights: [
+      {
+        kind: NoteKind.Improved,
+        text: { en: 'Skipped words, explained', id: 'Kata yang dilewati, kini jelas' },
+        why: {
+          en: 'If you started at a higher level, each skipped unit now says why its words aren’t checked yet, and one tap checks the whole unit.',
+          id: 'Kalau kamu mulai dari level yang lebih tinggi, tiap unit yang dilewati kini menjelaskan kenapa katanya belum dicek, dan satu ketukan mengecek seluruh unit.',
+        },
+      },
+    ],
+    notes: [
+      {
+        kind: NoteKind.Improved,
+        text: {
+          en: 'After a review you see which skipped words you knew and how many are left in each unit.',
+          id: 'Setelah ulasan, kamu melihat kata yang dilewati mana yang kamu tahu dan berapa yang tersisa di tiap unit.',
+        },
+      },
+    ],
+  },
+  {
     version: '1.3.2',
     date: '2026-12-17',
     highlights: [

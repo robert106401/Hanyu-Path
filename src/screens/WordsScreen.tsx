@@ -14,7 +14,7 @@ import { Press3D, useCardShape } from '../components/ui';
 import type { Locale } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t, type StringKey } from '../i18n';
-import { CONFIRM_PER_REVIEW, daysUntilDue, dueWords, type Deck } from '../state/srs';
+import { CHECK_UNIT_MAX, CONFIRM_PER_REVIEW, daysUntilDue, dueWords, type Deck } from '../state/srs';
 import { COLORS, UI, FONT, ThemeStyle } from '../theme';
 import { SCENE_INK, SCENE_WORD_COPY, SceneWordTag } from '../components/SceneWordTag';
 import { LineId, lineOf } from '../content/lines';
@@ -27,12 +27,15 @@ import {
   shelfByKey,
   shelfCount,
   shelvesOf,
+  skippedChecks,
   startingLens,
   startingShelf,
+  unitSpan,
   WordFilter,
   WordLens,
   wordStatus,
   WordStatus,
+  type SkippedCheck,
 } from './words/wordShelves';
 import { WordPreview } from './words/WordPreview';
 import { FilterChip, SearchBox, ShelfTab } from '../components/ShelfControls';
@@ -54,7 +57,7 @@ const LENS_LABELS: readonly { lens: WordLens; label: StringKey }[] = [
 const FILTER_LABELS: readonly { filter: WordFilter; label: StringKey }[] = [
   { filter: WordFilter.All, label: 'filterAll' },
   { filter: WordFilter.Learned, label: 'filterLearned' },
-  { filter: WordFilter.ToConfirm, label: 'filterToConfirm' },
+  { filter: WordFilter.ToConfirm, label: 'filterSkipped' },
   { filter: WordFilter.Due, label: 'filterDue' },
 ];
 
@@ -88,7 +91,9 @@ export function WordsScreen(props: {
   completed: readonly string[];
   line: LineId;
   deck: Deck;
-  /** toConfirm lists words from tested-out units the learner has not confirmed yet. */
+  /** skipped lists the units the learner skipped at placement or by a jump test. */
+  skipped: readonly string[];
+  /** toConfirm lists words from skipped units the learner has not checked yet. */
   toConfirm: readonly WordId[];
   locale: Locale;
   onReview: () => void;
@@ -96,7 +101,7 @@ export function WordsScreen(props: {
   onConfirm: (words: readonly WordId[]) => void;
 }) {
   const { locale, deck, completed } = props;
-  const learned = learnedWords(completed, deck);
+  const learned = learnedWords(completed, deck, props.skipped);
   // Words learned since the last visit light up once; the visit is recorded when the page first lays out.
   const [lit] = useState(() => newlyLearned(learned));
   const recorded = useRef(false);
@@ -177,7 +182,12 @@ export function WordsScreen(props: {
     <View style={styles.screen} onLayout={recordVisit}>
       <ScrollView style={styles.body} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {(learned.size > 0 || confirm.size > 0) && (
-          <ReviewStrip due={due} confirming={Math.min(confirm.size, CONFIRM_PER_REVIEW)} locale={locale} onReview={props.onReview} />
+          <ReviewStrip
+            due={due}
+            checking={skippedChecks(props.toConfirm.slice(0, CONFIRM_PER_REVIEW), props.toConfirm)}
+            locale={locale}
+            onReview={props.onReview}
+          />
         )}
         <View style={styles.toolRow}>
           <SearchBox
@@ -252,27 +262,38 @@ export function WordsScreen(props: {
   );
 }
 
-/** ReviewStrip is the one-line daily review bar: how many words are due and the button to start. */
-function ReviewStrip(props: { due: number; confirming: number; locale: Locale; onReview: () => void }) {
+/**
+ * ReviewStrip is the daily review bar: how many words are due, how many skipped words it checks and from which units,
+ * and the button to start.
+ */
+function ReviewStrip(props: { due: number; checking: readonly SkippedCheck[]; locale: Locale; onReview: () => void }) {
   const refined = useThemeStyle() === ThemeStyle.Refined;
-  const done = props.due === 0 && props.confirming === 0;
+  const checking = props.checking.reduce((n, c) => n + c.checking.length, 0);
+  const done = props.due === 0 && checking === 0;
   const parts = [
     ...(props.due > 0 ? [`${props.due} ${t(props.locale, 'wordsDue')}`] : []),
-    ...(props.confirming > 0 ? [pt(props.locale, 'toConfirmCount', { n: props.confirming })] : []),
+    ...(checking > 0 ? [pt(props.locale, 'checkSkippedPart', { n: checking })] : []),
   ];
   return (
     <View style={[styles.review, useCardShape(), done && !refined && styles.reviewDone]}>
-      {refined ? <ReviewIcon done={done} /> : <Panda size={44} mood={done ? 'cheer' : 'happy'} />}
-      <View style={styles.reviewText}>
-        <Text style={styles.reviewTitle}>{t(props.locale, 'reviewDue')}</Text>
-        <Text style={styles.reviewHint} numberOfLines={2}>
-          {done ? t(props.locale, 'allCaughtUp') : parts.join(' · ')}
-        </Text>
+      <View style={styles.reviewRow}>
+        {refined ? <ReviewIcon done={done} /> : <Panda size={44} mood={done ? 'cheer' : 'happy'} />}
+        <View style={styles.reviewText}>
+          <Text style={styles.reviewTitle}>{t(props.locale, 'reviewDue')}</Text>
+          <Text style={styles.reviewHint} numberOfLines={2}>
+            {done ? t(props.locale, 'allCaughtUp') : parts.join(' · ')}
+          </Text>
+        </View>
+        {!done && (
+          <Press3D label={t(props.locale, 'startReview')} onPress={props.onReview} bg={UI.primary} edge={UI.primaryEdge}>
+            <Text style={styles.reviewButton}>{t(props.locale, 'startReview')}</Text>
+          </Press3D>
+        )}
       </View>
-      {!done && (
-        <Press3D label={t(props.locale, 'startReview')} onPress={props.onReview} bg={UI.primary} edge={UI.primaryEdge}>
-          <Text style={styles.reviewButton}>{t(props.locale, 'startReview')}</Text>
-        </Press3D>
+      {checking > 0 && (
+        <Text style={styles.reviewFrom} numberOfLines={1}>
+          {pt(props.locale, 'checkSkippedFrom', { where: unitSpan(props.checking) })}
+        </Text>
       )}
     </View>
   );
@@ -324,6 +345,11 @@ function UnitBlock(props: {
             <Text style={[styles.blockTitle, !started && styles.mutedInk]} numberOfLines={1}>
               {item.title}
             </Text>
+            {item.confirming > 0 && (
+              <View style={styles.skippedPill}>
+                <Text style={styles.skippedPillText}>{pt(locale, 'skippedTag')}</Text>
+              </View>
+            )}
           </View>
           <View style={styles.blockTrack}>
             <View style={[styles.blockFill, { width: `${(item.learned / words.length) * 100}%` }]} />
@@ -331,7 +357,6 @@ function UnitBlock(props: {
         </View>
         <Text style={styles.blockCount}>
           {item.learned}/{words.length}
-          {item.confirming > 0 && <Text style={styles.blockConfirm}> · {item.confirming}?</Text>}
         </Text>
         {props.onToggle && (
           <Svg width={14} height={14} viewBox="0 0 24 24" style={props.open ? styles.chevronOpen : undefined}>
@@ -345,12 +370,7 @@ function UnitBlock(props: {
           <Text style={styles.sceneNoteText}>{SCENE_WORD_COPY.explain[locale]}</Text>
         </View>
       )}
-      {props.open && item.confirming > 0 && (
-        <Pressable accessibilityRole="button" onPress={props.onConfirm} style={({ pressed }) => [styles.confirmBar, pressed && { opacity: 0.8 }]}>
-          <Text style={styles.confirmText}>{pt(locale, 'confirmUnitHint', { n: item.confirming })}</Text>
-          <Text style={styles.confirmAction}>{pt(locale, 'confirmUnit')}</Text>
-        </Pressable>
-      )}
+      {props.open && item.confirming > 0 && <SkippedNote words={Math.min(item.confirming, CHECK_UNIT_MAX)} locale={locale} onCheck={props.onConfirm} />}
       {props.open && (
         <View style={styles.grid}>
           {item.shown.map((id) => (
@@ -402,15 +422,8 @@ function WordCardBody(props: WordCardProps & { light?: LightUp }) {
   const { light } = props;
   const w = getWord(props.id);
   const notYet = props.status === WordStatus.NotYet;
-  const confirming = props.status === WordStatus.ToConfirm;
   return (
-    <Press3D
-      label={w.hanzi}
-      onPress={notYet ? props.onPreview : () => speakChinese(w.hanzi)}
-      bg={UI.surface}
-      edge={confirming ? COLORS.gold : UI.line}
-      style={[props.style, confirming && styles.confirmCard]}
-    >
+    <Press3D label={w.hanzi} onPress={notYet ? props.onPreview : () => speakChinese(w.hanzi)} bg={UI.surface} edge={UI.line} style={props.style}>
       <View>
         {/* A word's tag sits above its picture, never on it, so the drawing is always seen whole. */}
         <Animated.View style={[styles.art, (w.scene || props.levelTag) && styles.artTagged, notYet && styles.faded, light?.dim]}>
@@ -444,8 +457,11 @@ function WordCardBody(props: WordCardProps & { light?: LightUp }) {
           </Text>
         </Animated.View>
         {props.days !== undefined && <DueTag days={props.days} locale={props.locale} />}
-        {confirming && <CardFoot text={pt(props.locale, 'toConfirmTag')} tone={FootTone.Confirm} />}
-        {notYet && <CardFoot text={pt(props.locale, 'previewTag')} tone={FootTone.NotYet} />}
+        {notYet && (
+          <View style={[styles.due, styles.footNotYet]}>
+            <Text style={styles.dueText}>{pt(props.locale, 'previewTag')}</Text>
+          </View>
+        )}
       </View>
     </Press3D>
   );
@@ -497,16 +513,25 @@ function LightingIcon(props: { light: LightUp }) {
   );
 }
 
-/** FootTone colours a card's footer: gold for a word to confirm, quiet for one not reached yet. */
-const FootTone = { Confirm: 'confirm', NotYet: 'notYet' } as const;
-type FootTone = (typeof FootTone)[keyof typeof FootTone];
-
-/** CardFoot is the footer strip of a word that has no review date: to confirm, or tap to preview. */
-function CardFoot(props: { text: string; tone: FootTone }) {
-  const confirm = props.tone === FootTone.Confirm;
+/**
+ * SkippedNote opens a skipped unit: it says once, for the whole unit, why its words are not checked yet and what the
+ * check does, with the button that checks them all. The word cards themselves carry no mark.
+ */
+function SkippedNote(props: { words: number; locale: Locale; onCheck: () => void }) {
+  const { locale } = props;
   return (
-    <View style={[styles.due, confirm ? styles.footConfirm : styles.footNotYet]}>
-      <Text style={[styles.dueText, confirm && { color: UI.goldInk }]}>{props.text}</Text>
+    <View style={styles.skippedNote}>
+      <View style={styles.skippedHead}>
+        <Text style={styles.skippedTitle}>{pt(locale, 'skippedUnitTitle')}</Text>
+        <Pressable
+          accessibilityRole="button"
+          onPress={props.onCheck}
+          style={({ pressed }) => [styles.skippedButton, pressed && { opacity: 0.85 }]}
+        >
+          <Text style={styles.skippedButtonText}>{pt(locale, 'checkUnit', { n: props.words })}</Text>
+        </Pressable>
+      </View>
+      <Text style={styles.skippedHint}>{pt(locale, 'skippedUnitHint')}</Text>
     </View>
   );
 }
@@ -573,9 +598,7 @@ const styles = StyleSheet.create({
   body: { flex: 1 },
   content: { padding: CONTENT_PAD, paddingTop: 12, gap: 10 },
   review: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
+    gap: 8,
     backgroundColor: UI.surface,
     borderWidth: 2,
     borderBottomWidth: 4,
@@ -585,6 +608,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   reviewDone: { backgroundColor: UI.goodSoft },
+  reviewRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  reviewFrom: { fontSize: 12.5, fontWeight: '700', color: UI.muted, paddingTop: 8, borderTopWidth: 1, borderTopColor: UI.line },
   reviewText: { flex: 1 },
   reviewTitle: { fontSize: 15, fontWeight: '900' },
   reviewHint: { fontSize: 13, fontWeight: '700', color: UI.muted },
@@ -627,23 +652,15 @@ const styles = StyleSheet.create({
   lensTextOn: { color: UI.ink },
   card: { alignItems: 'center', paddingTop: 5, paddingBottom: 7, paddingHorizontal: 4 },
   faded: { opacity: 0.4 },
-  confirmCard: { borderStyle: 'dashed' },
-  footConfirm: { backgroundColor: UI.goldSoft },
   footNotYet: { backgroundColor: UI.bg },
-  blockConfirm: { color: UI.goldInk },
-  confirmBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    marginHorizontal: BLOCK_PAD,
-    marginBottom: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 10,
-    backgroundColor: UI.goldSoft,
-  },
-  confirmText: { flex: 1, fontSize: 12.5, fontWeight: '600', color: UI.goldInk },
-  confirmAction: { fontSize: 13, fontWeight: '800', color: UI.goldInk },
+  skippedPill: { flexShrink: 0, borderRadius: 999, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.bg, paddingHorizontal: 7, paddingVertical: 1 },
+  skippedPillText: { fontSize: 11, fontWeight: '800', color: UI.muted },
+  skippedHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  skippedNote: { gap: 6, marginHorizontal: BLOCK_PAD, marginBottom: 10, padding: 12, borderRadius: 12, backgroundColor: UI.bg },
+  skippedTitle: { flex: 1, fontSize: 14, fontWeight: '900' },
+  skippedHint: { fontSize: 12.5, lineHeight: 18, fontWeight: '600', color: UI.muted },
+  skippedButton: { borderRadius: 10, backgroundColor: UI.primary, paddingHorizontal: 14, paddingVertical: 8 },
+  skippedButtonText: { color: '#fff', fontSize: 13.5, fontWeight: '900' },
   pinyin: { fontSize: 11.5, fontWeight: '700', color: UI.primary },
   hanzi: { fontFamily: FONT.hanzi, fontSize: 24, lineHeight: 31, fontWeight: '700' },
   meaning: { fontSize: 11.5, fontWeight: '600', color: UI.muted },
