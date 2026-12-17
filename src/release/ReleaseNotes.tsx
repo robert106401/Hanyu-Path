@@ -11,6 +11,7 @@ export const RELEASE_COPY = {
   title: { en: 'Software version', id: 'Versi aplikasi' },
   rowDetail: { en: 'Version {v} · What’s new', id: 'Versi {v} · Yang baru' },
   history: { en: 'What’s new', id: 'Yang baru' },
+  major: { en: 'Major update', id: 'Pembaruan besar' },
 } satisfies Record<string, Gloss>;
 
 /** KIND_LABEL names each kind of change on its label. */
@@ -81,6 +82,14 @@ export function ReleaseNotes(props: { locale: Locale }) {
             <Text style={styles.number}>{r.version}</Text>
             <Text style={styles.muted}>{shortDate(r.date, locale)}</Text>
           </View>
+          {r.major && (
+            <View style={styles.major}>
+              <View style={[styles.label, styles.majorLabel]}>
+                <Text style={styles.labelText}>{RELEASE_COPY.major[locale]}</Text>
+              </View>
+              <Text style={styles.majorText}>{r.major[locale]}</Text>
+            </View>
+          )}
           {r.highlights.map((h) => (
             <View key={h.text.en} style={[styles.highlight, cardShape]}>
               <KindLabel kind={h.kind} locale={locale} />
@@ -111,6 +120,9 @@ const styles = StyleSheet.create({
   highlight: { borderWidth: 1, borderColor: UI.line, borderRadius: 16, backgroundColor: UI.surface, padding: 14, gap: 6, alignItems: 'flex-start' },
   highlightTitle: { fontSize: 16, fontWeight: '700', color: UI.ink },
   why: { fontSize: 14, lineHeight: 20, color: UI.muted },
+  major: { gap: 6, alignItems: 'flex-start' },
+  majorLabel: { backgroundColor: UI.goldSoft },
+  majorText: { fontSize: 18, lineHeight: 25, fontWeight: '800', color: UI.ink },
   label: { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
   labelText: { fontSize: 11.5, fontWeight: '600', color: UI.ink },
   note: { gap: 4, alignItems: 'flex-start', paddingHorizontal: 4, marginTop: 4 },
