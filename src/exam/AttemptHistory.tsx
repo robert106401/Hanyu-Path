@@ -136,7 +136,7 @@ export function Trophy() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   meta: { fontSize: 13, color: UI.muted, fontWeight: '500' },
-  record: { flexDirection: 'row', alignItems: 'center', borderTopWidth: 1.5, borderStyle: 'dashed', borderColor: UI.line, paddingTop: 10, gap: 10 },
+  record: { flexDirection: 'row', alignItems: 'flex-start', borderTopWidth: 1.5, borderStyle: 'dashed', borderColor: UI.line, paddingTop: 10, gap: 10 },
   lastText: { fontSize: 14, fontWeight: '700', color: UI.ink },
   compare: { gap: 5, marginTop: 8 },
   compareRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
