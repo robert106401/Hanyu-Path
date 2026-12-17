@@ -6,7 +6,7 @@ const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ t
 const U34_TEXT: Passage = {
   title: { en: 'A busy week at work', id: 'Minggu yang sibuk di kantor' },
   lines: [
-    { sentence: say(['这个', '星期', '，', '经理', '要', '去', '雅加达', '出差', '，', '需要', '办', '签证', '。'], 'This week the manager has to go to Jakarta on business and needs a visa.', 'Minggu ini manajer harus dinas ke Jakarta dan perlu mengurus visa.') },
+    { sentence: say(['下', '个', '月', '，', '经理', '要', '去', '雅加达', '出差', '，', '需要', '办', '签证', '。'], 'Next month the manager has to go to Jakarta on business and needs a visa.', 'Bulan depan manajer harus dinas ke Jakarta dan perlu mengurus visa.') },
     { sentence: say(['由于', '丽娜', '是', '印度尼西亚', '人', '，', '经理', '让', '她', '陪', '自己', '去', '使馆', '。'], 'Because Rina is Indonesian, the manager asked her to go to the embassy with him.', 'Karena Rina orang Indonesia, manajer memintanya menemaninya ke kedutaan.') },
     { sentence: say(['使馆', '的', '人', '说', '，', '除了', '护照', '，', '还', '要', '带', '身份证', '和', '别的', '证件', '。'], 'The embassy staff said that besides his passport he had to bring his ID card and other documents.', 'Petugas kedutaan bilang selain paspor, harus membawa KTP dan dokumen lain.') },
     { sentence: say(['经理', '忘', '了', '带', '身份证', '，', '因此', '第', '二', '天', '他们', '又', '去', '了', '一', '次', '。'], 'The manager forgot his ID card, so they went again the next day.', 'Manajer lupa membawa KTP, jadi keesokan harinya mereka datang lagi.') },
