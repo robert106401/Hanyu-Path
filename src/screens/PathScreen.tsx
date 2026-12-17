@@ -261,6 +261,7 @@ export function PathScreen(props: Props) {
         <View style={styles.pathSlot} />
       ) : (
       <LevelPath
+        key={shownLevel}
         level={shownLevel}
         progress={props.progress}
         arrived={arrived}
@@ -336,6 +337,15 @@ const LevelPath = memo(function LevelPath(props: {
   const currentUnit = COURSE.findIndex((u) => u.lessons.some((l) => l.id === currentId));
   const currentRow = currentUnit < 0 ? -1 : COURSE[currentUnit].lessons.findIndex((l) => l.id === currentId);
   const currentLevel = COURSE[currentUnit]?.level ?? LEVELS[LEVELS.length - 1];
+  // Like the line homes, only the unit holding the current lesson starts open; the rest show just their
+  // header, and a tap on any header opens or closes it. This also keeps HSK 4–6 to a few hundred views.
+  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set(currentUnit < 0 ? [] : [COURSE[currentUnit].id]));
+  const toggleUnit = (id: string) =>
+    setOpen((was) => {
+      const next = new Set(was);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
   const arrivalOf = (lesson: Lesson): Arrival | undefined => {
     if (!arrived) return undefined;
     if (lesson.id === arrived) return Arrival.Left;
@@ -350,7 +360,7 @@ const LevelPath = memo(function LevelPath(props: {
     const stopY = l.unitY + l.pathY + currentRow * geo.row + geo.center;
     // Start at the unit's banner when it and the stop (with its title) fit on screen together, so
     // neither the banner nor the end of the previous unit shows half cut off at the top; else centre the stop.
-    const bannerTop = l.unitY - 12;
+    const bannerTop = l.unitY - 8;
     const fitsWithBanner = stopY + geo.row / 2 - bannerTop <= l.viewport;
     const y = fitsWithBanner ? bannerTop : stopY - l.viewport / 2;
     scrollRef.current?.scrollTo({ y: Math.max(0, y), animated: false });
@@ -380,6 +390,7 @@ const LevelPath = memo(function LevelPath(props: {
           if (stateOf(lesson) !== NodeState.Locked) return () => props.onStart(lesson);
           return unitStage > hereStage ? () => props.onOffer(unitStage) : undefined;
         };
+        const unitOpen = open.has(unit.id);
         const look = lookOf(unit, ui);
         const pathHeight = unit.lessons.length * ROW + 20;
         const mascotTop = Math.min(
@@ -389,8 +400,21 @@ const LevelPath = memo(function LevelPath(props: {
         return (
           <View key={unit.id} onLayout={holdsCurrent ? (e) => centreCurrentStop({ unitY: measuredY(e) }) : undefined}>
             {divider}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={unit.title[locale]}
+              accessibilityState={{ expanded: unitOpen }}
+              onPress={() => toggleUnit(unit.id)}
+            >
             {refined ? (
-              <UnitCard unit={unit} index={ui} done={done} skipped={props.progress.skipped.includes(unit.id) && done < unit.lessons.length} locale={locale} />
+              <UnitCard
+                unit={unit}
+                index={ui}
+                done={done}
+                skipped={props.progress.skipped.includes(unit.id) && done < unit.lessons.length}
+                open={unitOpen}
+                locale={locale}
+              />
             ) : (
               <Animated.View
                 entering={FadeInDown.duration(400)}
@@ -407,9 +431,12 @@ const LevelPath = memo(function LevelPath(props: {
                   <View style={styles.unitTrack}>
                     <View style={[styles.unitFill, { width: `${(done / unit.lessons.length) * 100}%` }]} />
                   </View>
-                  <Text style={styles.unitCount}>
-                    {done} / {unit.lessons.length}
-                  </Text>
+                  <View style={styles.unitCountRow}>
+                    <Text style={styles.unitCount}>
+                      {done} / {unit.lessons.length}
+                    </Text>
+                    <UnitChevron open={unitOpen} color="#fff" />
+                  </View>
                 </View>
                 <View style={styles.bannerArt}>
                   {done === unit.lessons.length ? (
@@ -427,8 +454,9 @@ const LevelPath = memo(function LevelPath(props: {
                 </View>
               </Animated.View>
             )}
+            </Pressable>
 
-            {outline ? (
+            {!unitOpen ? null : outline ? (
               <View style={styles.timeline} onLayout={holdsCurrent ? (e) => centreCurrentStop({ pathY: measuredY(e) }) : undefined}>
                 {unit.lessons.map((lesson, i) => (
                   <LessonStep
@@ -638,20 +666,24 @@ function CheckIcon(props: { color: string; size?: number }) {
  * UnitCard is the refined look's unit header: a plain card with the level tag, the
  * unit's title and scene, a slim progress bar and the unit's emblem as a small seal at the top right.
  */
-function UnitCard(props: { unit: Unit; index: number; done: number; skipped: boolean; locale: Locale }) {
+function UnitCard(props: { unit: Unit; index: number; done: number; skipped: boolean; open: boolean; locale: Locale }) {
   const { unit, locale } = props;
   const theme = themeOf(unit.level);
   const total = unit.lessons.length;
   const complete = props.done === total;
+  // A closed unit is a slim row, so a level's units read as a table of contents; the open one shows its scene too.
+  const closed = !props.open;
   return (
-    <View style={styles.unitCard}>
+    <View style={[styles.unitCard, closed && styles.unitCardClosed]}>
       <View style={styles.bannerText}>
         <Text style={[styles.unitKicker, { color: theme.edge }]}>
           HSK {unit.level} · {t(locale, 'unit')} {unitNumber(unit) ?? props.index + 1}
           {props.skipped && <Text style={{ color: UI.muted }}> · {pt(locale, 'skippedTag')}</Text>}
+          {closed && <Text style={{ color: UI.muted }}> · {props.done}/{total}</Text>}
         </Text>
-        <Text style={styles.unitTitle}>{unit.title[locale]}</Text>
-        <Text style={styles.unitScene}>{unit.scene[locale]}</Text>
+        <Text style={[styles.unitTitle, closed && styles.unitTitleClosed]}>{unit.title[locale]}</Text>
+        {!closed && <Text style={styles.unitScene}>{unit.scene[locale]}</Text>}
+        {!closed && (
         <View style={styles.unitMeter}>
           <View style={styles.unitMeterTrack}>
             <View style={[styles.unitMeterFill, { width: `${(props.done / total) * 100}%`, backgroundColor: theme.bg }]} />
@@ -659,16 +691,28 @@ function UnitCard(props: { unit: Unit; index: number; done: number; skipped: boo
           <Text style={styles.unitMeterCount}>
             {props.done}/{total}
           </Text>
+          <UnitChevron open={props.open} color={UI.muted} />
         </View>
+        )}
       </View>
       {complete ? (
-        <Medal emblem={unit.emblem} tone={levelTone(unit.level)} size={48} />
+        <Medal emblem={unit.emblem} tone={levelTone(unit.level)} size={closed ? 36 : 48} />
       ) : (
-        <View style={[styles.emblemTile, { borderColor: theme.edge }]}>
+        <View style={[styles.emblemTile, closed && styles.emblemTileClosed, { borderColor: theme.edge }]}>
           <Text style={[styles.emblemText, { color: theme.edge }]}>{unit.emblem}</Text>
         </View>
       )}
+      {closed && <UnitChevron open={false} color={UI.muted} />}
     </View>
+  );
+}
+
+/** UnitChevron points right on a closed unit header and down on an open one. */
+function UnitChevron(props: { open: boolean; color: string }) {
+  return (
+    <Svg width={14} height={14} viewBox="0 0 24 24" style={props.open ? styles.chevronOpen : undefined}>
+      <Path d="M9 5l7 7-7 7" stroke={props.color} strokeWidth={2.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </Svg>
   );
 }
 
@@ -1036,6 +1080,9 @@ const styles = StyleSheet.create({
     borderColor: UI.line,
     backgroundColor: UI.surface,
   },
+  unitCardClosed: { alignItems: 'center', paddingVertical: 12, marginBottom: 10 },
+  unitTitleClosed: { fontSize: 17, lineHeight: 23 },
+  emblemTileClosed: { minWidth: 38, height: 38 },
   unitKicker: { fontSize: 13, fontWeight: '700' },
   unitTitle: { fontSize: 22, lineHeight: 28, fontWeight: '700' },
   unitScene: { fontSize: 14, lineHeight: 20, color: UI.muted },
@@ -1047,6 +1094,8 @@ const styles = StyleSheet.create({
   emblemTile: { minWidth: 46, height: 46, paddingHorizontal: 6, borderRadius: 10, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', opacity: 0.9 },
   emblemText: { fontFamily: FONT.hanzi, fontSize: 18, lineHeight: 24, fontWeight: '700' },
   timeline: { marginTop: 14, marginBottom: 18 },
+  chevronOpen: { transform: [{ rotate: '90deg' }] },
+  unitCountRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   step: { flexDirection: 'row', height: STEP },
   rail: { width: 40, alignItems: 'center' },
   railLine: { position: 'absolute', top: STEP_CARD / 2, bottom: -STEP_CARD / 2, width: 2, backgroundColor: UI.line },
