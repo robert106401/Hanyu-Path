@@ -27,6 +27,11 @@ export type Release = {
   version: string;
   /** date is the day it went live, as YYYY-MM-DD. */
   date: string;
+  /**
+   * major is set on a milestone release (a new first number, such as 2.0.0): one line on what the
+   * app now gives learners as a whole, shown under a "Major update" label above its highlights.
+   */
+  major?: Gloss;
   /** highlights are the one to three changes that matter most, most valuable first. */
   highlights: readonly Highlight[];
   /** notes are the other changes, most valuable first. */
@@ -43,6 +48,111 @@ export const MAX_HIGHLIGHTS = 3;
  * keeps them in step.
  */
 export const RELEASES: readonly Release[] = [
+  {
+    version: '2.0.1',
+    date: '2026-12-17',
+    highlights: [
+      {
+        kind: NoteKind.Improved,
+        text: { en: 'See how much you save on UPER classes', id: 'Lihat berapa yang kamu hemat di kelas UPER' },
+        why: {
+          en: 'Each class card now shows UPER’s standard price next to what you pay, so the saving is clear before you enrol.',
+          id: 'Setiap kartu kelas kini menampilkan harga standar UPER di samping harga yang kamu bayar, jadi hematnya jelas sebelum mendaftar.',
+        },
+      },
+    ],
+    notes: [
+      {
+        kind: NoteKind.Improved,
+        text: { en: 'Explore switches between Courses, Express Line and Study in China with the same tabs as Learn', id: 'Jelajah berpindah antara Kursus, Jalur Ekspres, dan Kuliah di Tiongkok dengan tab yang sama seperti Belajar' },
+      },
+    ],
+  },
+  {
+    version: '2.0.0',
+    date: '2026-12-17',
+    major: {
+      en: 'One app for your whole path: from your first word to HSK 6, Chinese for daily life and work, and studying in China.',
+      id: 'Satu aplikasi untuk seluruh perjalananmu: dari kata pertama sampai HSK 6, Mandarin untuk sehari-hari dan kerja, sampai kuliah di Tiongkok.',
+    },
+    highlights: [
+      {
+        kind: NoteKind.Content,
+        text: { en: 'HSK 1–6, checked against the 2025 syllabus', id: 'HSK 1–6, dicek sesuai silabus 2025' },
+        why: {
+          en: 'Every word, grammar point and dialogue has been checked line by line, so what you learn matches the new syllabus.',
+          id: 'Setiap kata, poin tata bahasa, dan dialog sudah dicek baris demi baris, jadi yang kamu pelajari sesuai dengan silabus baru.',
+        },
+      },
+      {
+        kind: NoteKind.New,
+        text: { en: 'Mock exams for HSK 1–6 and CSCA, with your score history', id: 'Ujian simulasi HSK 1–6 dan CSCA, dengan riwayat nilaimu' },
+        why: {
+          en: 'Papers built like the real tests, a score report after each try and every result saved, so you can see yourself getting closer to a pass.',
+          id: 'Soal yang disusun seperti tes aslinya, laporan nilai setelah tiap percobaan, dan semua hasil tersimpan, jadi kamu bisa melihat dirimu makin dekat dengan lulus.',
+        },
+      },
+      {
+        kind: NoteKind.New,
+        text: { en: 'Your way to study in China, step by step', id: 'Jalanmu kuliah di Tiongkok, langkah demi langkah' },
+        why: {
+          en: 'Check your scholarship chances for free, prepare for CSCA with explained practice papers, then get a personal plan from our official partner, UPER Education.',
+          id: 'Cek peluang beasiswamu gratis, bersiap untuk CSCA dengan soal latihan berpembahasan, lalu dapatkan rencana pribadi dari mitra resmi kami, UPER Education.',
+        },
+      },
+    ],
+    notes: [
+      {
+        kind: NoteKind.Content,
+        text: {
+          en: 'CSCA maths, physics and chemistry: the official sample papers plus our own practice papers, with a worked explanation for every question.',
+          id: 'CSCA matematika, fisika, dan kimia: soal contoh resmi ditambah soal latihan kami sendiri, dengan pembahasan untuk setiap soal.',
+        },
+      },
+      {
+        kind: NoteKind.New,
+        text: {
+          en: 'During the trial period every feature is unlocked for free, including everything in Plus.',
+          id: 'Selama masa uji coba semua fitur terbuka gratis, termasuk semua fitur Plus.',
+        },
+      },
+      {
+        kind: NoteKind.Smarter,
+        text: {
+          en: 'A small red dot marks neutral tones in sentence pinyin; tap it to hear and see why the tone goes light.',
+          id: 'Titik merah kecil menandai nada netral di pinyin kalimat; ketuk untuk tahu kenapa nadanya menjadi ringan.',
+        },
+      },
+      {
+        kind: NoteKind.Improved,
+        text: {
+          en: 'Listening in mock exams flows like the real test: no more confirming each question after the audio ends.',
+          id: 'Bagian menyimak di ujian simulasi berjalan seperti tes asli: tidak perlu lagi mengonfirmasi tiap soal setelah audio selesai.',
+        },
+      },
+      {
+        kind: NoteKind.Improved,
+        text: {
+          en: 'Switching levels on Learn is instant, even in the biggest courses.',
+          id: 'Berganti level di Belajar kini instan, bahkan di kursus yang paling besar.',
+        },
+      },
+      {
+        kind: NoteKind.Fixed,
+        text: {
+          en: 'Dozens of lessons corrected: dialogues stay consistent from unit to unit, and translations match the Chinese.',
+          id: 'Puluhan pelajaran diperbaiki: dialog tetap konsisten dari unit ke unit, dan terjemahan sesuai dengan kalimat Mandarinnya.',
+        },
+      },
+      {
+        kind: NoteKind.Fixed,
+        text: {
+          en: 'Speaking practice no longer accepts two characters read in the wrong order.',
+          id: 'Latihan berbicara tidak lagi menerima dua karakter yang dibaca dengan urutan terbalik.',
+        },
+      },
+    ],
+  },
   {
     version: '1.3.3',
     date: '2026-12-17',

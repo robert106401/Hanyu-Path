@@ -26,8 +26,10 @@ export type UperClass = {
   sessions?: readonly ClassSession[];
   /** lessons counts 45-minute lessons. */
   lessons: number;
-  /** price is in rupiah, as UPER listed it on UPER_CLASSES_CHECKED; UPER's page has the current one. */
+  /** price is what a learner pays, in rupiah, as UPER listed it on UPER_CLASSES_CHECKED; UPER's page has the current one. */
   price: number;
+  /** standardPrice is UPER's listed standard price when it is above price; the card then shows the saving. */
+  standardPrice?: number;
   /** path is the class's own page on uperedu.com. */
   path: string;
 };
@@ -79,6 +81,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     sessions: [{ days: [6, 0], time: '15:00–16:30' }],
     lessons: 42,
     price: 6300000,
+    standardPrice: 8400000,
     path: 'enrollment/411d8a59-9f8c-4be4-a23e-acd166828b57',
   },
   {
@@ -89,6 +92,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     sessions: [{ days: [6, 0], time: '15:00–16:30' }],
     lessons: 24,
     price: 3600000,
+    standardPrice: 4800000,
     path: 'enrollment/7cef8183-bf23-4793-8b2b-d16fd1d1c1d4',
   },
   {
@@ -99,6 +103,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     sessions: [{ days: [6, 0], time: '15:00–16:30' }],
     lessons: 84,
     price: 12600000,
+    standardPrice: 16800000,
     path: 'enrollment/182e7cf2-fbe9-44a4-9e50-c2d1cd22f6f7',
   },
   {
@@ -109,6 +114,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     sessions: [{ days: [1, 3, 4], time: '19:00–19:45' }],
     lessons: 23,
     price: 920000,
+    standardPrice: 1150000,
     path: 'enrollment/be0eef7f-43fb-4033-bffc-c76fbf9f0cf5',
   },
   {
@@ -119,6 +125,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     sessions: [{ days: [2, 5], time: '19:00–20:30' }],
     lessons: 23,
     price: 920000,
+    standardPrice: 1150000,
     path: 'enrollment/df102bd7-97d7-46e3-ada4-1a4ca5fe40eb',
   },
   {
@@ -129,6 +136,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     sessions: [{ days: [6, 0], time: '15:00–16:30' }],
     lessons: 23,
     price: 920000,
+    standardPrice: 1150000,
     path: 'enrollment/20ceeaac-f532-4938-83a2-8afd8aeb5ce4',
   },
   {
@@ -139,6 +147,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     sessions: [{ days: [6, 0], time: '15:00–16:30' }],
     lessons: 42,
     price: 6300000,
+    standardPrice: 8400000,
     path: 'enrollment/92e817df-0a63-43c4-8866-06a7b61a5d6b',
   },
   {
@@ -149,6 +158,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     sessions: [{ days: [6, 0], time: '15:00–16:30' }],
     lessons: 24,
     price: 3600000,
+    standardPrice: 4800000,
     path: 'enrollment/d43cc95f-6be8-4368-a1e5-c004adf8ccc6',
   },
   {
@@ -159,6 +169,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     sessions: [{ days: [1, 3, 5], time: '19:00–19:45' }],
     lessons: 24,
     price: 3600000,
+    standardPrice: 4800000,
     path: 'enrollment/1c0efe89-6096-45d1-9bf7-8c7c78499e6f',
   },
   {
@@ -169,6 +180,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     sessions: [{ days: [1, 3], time: '19:00–20:30' }],
     lessons: 23,
     price: 2760000,
+    standardPrice: 3450000,
     path: 'enrollment/c239a329-bbb4-4531-a8ba-949c49a3a424',
   },
   {
@@ -182,6 +194,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     ],
     lessons: 42,
     price: 4158000,
+    standardPrice: 5040000,
     path: 'enrollment/schedule-20261118-H3-STD-25Jan',
   },
   {
@@ -192,6 +205,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     sessions: [{ days: [6, 0], time: '15:00–16:30' }],
     lessons: 84,
     price: 8316000,
+    standardPrice: 10080000,
     path: 'enrollment/319387df-9f55-4b64-a6f9-0260be384f24',
   },
   {
@@ -202,6 +216,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     sessions: [{ days: [1, 3, 4], time: '19:00–19:45' }],
     lessons: 23,
     price: 920000,
+    standardPrice: 1150000,
     path: 'enrollment/7cf0f8de-89a7-45b1-9f01-d23635bf3056',
   },
   {
@@ -212,6 +227,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     sessions: [{ days: [2, 5], time: '19:00–20:30' }],
     lessons: 23,
     price: 920000,
+    standardPrice: 1150000,
     path: 'enrollment/7388f67e-9081-46c6-80ff-03604877d3ac',
   },
   {
@@ -220,6 +236,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     teacherFromChina: false,
     lessons: 23,
     price: 8050000,
+    standardPrice: 9200000,
     path: 'enrollment/help/one-on-one?appointment=53d2d701-a244-4cec-b9f1-6f6ef78516fc',
   },
   {
@@ -228,6 +245,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     teacherFromChina: true,
     lessons: 24,
     price: 18000000,
+    standardPrice: 19200000,
     path: 'enrollment/help/one-on-one?appointment=aa1e69c3-d574-4caf-a7c2-805f9d708d67',
   },
   {
@@ -236,6 +254,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     teacherFromChina: true,
     lessons: 42,
     price: 31500000,
+    standardPrice: 33600000,
     path: 'enrollment/help/one-on-one?appointment=e3d823a0-830e-4bcc-95a5-b643c0a2ceb3',
   },
   {
@@ -244,6 +263,7 @@ export const UPER_CLASSES: readonly UperClass[] = [
     teacherFromChina: true,
     lessons: 84,
     price: 63000000,
+    standardPrice: 67200000,
     path: 'enrollment/help/one-on-one?appointment=d50a3d73-3526-42be-bf0d-e7f23fae6722',
   },
 ];
