@@ -85,7 +85,7 @@ export function ReleaseNotes(props: { locale: Locale }) {
           {r.major && (
             <View style={styles.major}>
               <View style={[styles.label, styles.majorLabel]}>
-                <Text style={styles.labelText}>{RELEASE_COPY.major[locale]}</Text>
+                <Text style={[styles.labelText, styles.majorLabelText]}>{RELEASE_COPY.major[locale]}</Text>
               </View>
               <Text style={styles.majorText}>{r.major[locale]}</Text>
             </View>
@@ -121,7 +121,8 @@ const styles = StyleSheet.create({
   highlightTitle: { fontSize: 16, fontWeight: '700', color: UI.ink },
   why: { fontSize: 14, lineHeight: 20, color: UI.muted },
   major: { gap: 6, alignItems: 'flex-start' },
-  majorLabel: { backgroundColor: UI.goldSoft },
+  majorLabel: { backgroundColor: UI.ink },
+  majorLabelText: { color: UI.surface },
   majorText: { fontSize: 18, lineHeight: 25, fontWeight: '800', color: UI.ink },
   label: { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
   labelText: { fontSize: 11.5, fontWeight: '600', color: UI.ink },

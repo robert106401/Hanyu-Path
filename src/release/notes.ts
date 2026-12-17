@@ -60,8 +60,8 @@ export const RELEASES: readonly Release[] = [
         kind: NoteKind.Content,
         text: { en: 'HSK 1–6, checked against the 2025 syllabus', id: 'HSK 1–6, dicek sesuai silabus 2025' },
         why: {
-          en: 'Every word, grammar point and dialogue has been checked line by line against the new HSK syllabus, so what you learn is exactly what the exam asks.',
-          id: 'Setiap kata, poin tata bahasa, dan dialog sudah dicek baris demi baris sesuai silabus HSK yang baru, jadi yang kamu pelajari tepat seperti yang diujikan.',
+          en: 'Every word, grammar point and dialogue has been checked line by line, so what you learn matches the new syllabus.',
+          id: 'Setiap kata, poin tata bahasa, dan dialog sudah dicek baris demi baris, jadi yang kamu pelajari sesuai dengan silabus baru.',
         },
       },
       {
