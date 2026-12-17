@@ -17,7 +17,7 @@ import { levelCard, STREAK_MILESTONES, streakCard, unitCard, type ShareCard } fr
 import { ShareSheet } from '../sharing/ShareSheet';
 import { levelUnits, unitStudyMs, unitWords, type Badge, type Moment } from '../state/achievements';
 import type { Progress } from '../state/progress';
-import { COLORS, UI, FONT } from '../theme';
+import { COLORS, UI, FONT, RADIUS } from '../theme';
 import { popIn, riseIn } from '../components/motion';
 
 /** MOMENT_SOUND is the sound each celebration opens with. */
@@ -404,7 +404,7 @@ const styles = StyleSheet.create({
     maxWidth: 130,
     alignItems: 'center',
     paddingVertical: 10,
-    borderRadius: 16,
+    borderRadius: RADIUS.lg,
     borderWidth: 2,
     borderColor: UI.line,
     borderBottomWidth: 4,

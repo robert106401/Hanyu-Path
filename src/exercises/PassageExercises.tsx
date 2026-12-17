@@ -10,7 +10,7 @@ import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
 import { inAppBrowserName } from '../inAppBrowser';
 import { getRecognizer } from '../speech';
-import { COLORS, FONT, UI } from '../theme';
+import { COLORS, FONT, UI, RADIUS } from '../theme';
 import { ChoiceExercise, ChoiceLayout } from './ChoiceExercise';
 
 type Graded = { locale: Locale; graded: boolean; onGraded: (correct: boolean) => void };
@@ -346,7 +346,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderStyle: 'dashed',
     borderColor: UI.lineEdge,
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     padding: 10,
   },
   label: { fontSize: 12, fontWeight: '900', color: UI.muted, letterSpacing: 0.5 },

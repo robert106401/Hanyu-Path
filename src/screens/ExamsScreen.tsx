@@ -21,7 +21,7 @@ import { et, sectionName } from '../exam/strings';
 import type { ExamPaper } from '../exam/types';
 import { unitPassed, type CourseProgress } from '../state/course';
 import type { ExamAttempt, Progress } from '../state/progress';
-import { COLORS, UI, FONT, lineSoft, ThemeStyle } from '../theme';
+import { COLORS, UI, FONT, lineSoft, ThemeStyle, RADIUS } from '../theme';
 import { SourceTag } from './CscaExamScreen';
 
 /** LEVELS lists the HSK levels the course covers; each gets a shelf, with or without papers yet. */
@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
     gap: 1,
     paddingVertical: 6,
     paddingHorizontal: 1,
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     borderWidth: 2,
     borderBottomWidth: 4,
   },

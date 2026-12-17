@@ -8,7 +8,7 @@ import { sentenceText } from '../content/sentence';
 import type { Gloss, Locale, Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
-import { COLORS, FONT, UI } from '../theme';
+import { COLORS, FONT, UI, RADIUS } from '../theme';
 
 type Graded = { locale: Locale; graded: boolean; onGraded: (correct: boolean) => void };
 
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
   tick: { color: '#fff', fontSize: 13, fontWeight: '900' },
   checkText: { fontSize: 14, fontWeight: '700', color: UI.ink },
   chips: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
-  chip: { backgroundColor: UI.plumSoft, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 },
+  chip: { backgroundColor: UI.plumSoft, borderRadius: RADIUS.sm, paddingHorizontal: 8, paddingVertical: 2 },
   chipDone: { backgroundColor: UI.goodSoft },
   chipText: { fontFamily: FONT.hanzi, fontSize: 14, color: COLORS.plum, fontWeight: '700' },
   chipTextDone: { color: UI.goodInk },

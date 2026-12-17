@@ -6,7 +6,7 @@ import { WORD_IMAGES } from '../art/wordImages';
 import { Text } from '../components/Text';
 import type { Locale } from '../content/types';
 import type { WordId } from '../content/words';
-import { UI } from '../theme';
+import { UI, RADIUS } from '../theme';
 import { PictureStyle, setPictureStyle, usePictureStyle } from './pictureStyle';
 import { APPEARANCE_STRINGS } from './themes';
 
@@ -119,11 +119,11 @@ const styles = StyleSheet.create({
     marginTop: 10,
     paddingVertical: 8,
     paddingHorizontal: 12,
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     backgroundColor: UI.primarySoft,
   },
   text: { flex: 1, fontSize: 13, lineHeight: 17, color: UI.ink },
-  action: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8, backgroundColor: UI.surface },
+  action: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: RADIUS.sm, backgroundColor: UI.surface },
   actionText: { fontSize: 13, fontWeight: '800', color: UI.primaryInk },
   close: { padding: 2 },
 });

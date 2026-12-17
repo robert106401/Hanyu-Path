@@ -7,7 +7,7 @@ import { playbackKey, useBeat, useIsPlaying } from '../playback';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import type { Locale, Sentence } from '../content/types';
 import { useThemeStyle } from '../appearance/store';
-import { COLORS, UI, FONT, ThemeStyle } from '../theme';
+import { COLORS, UI, FONT, ThemeStyle, RADIUS } from '../theme';
 import { PinyinMode, useReading } from './readingMode';
 import { Text } from './Text';
 import { SCENE_INK } from './SceneWordTag';
@@ -105,7 +105,7 @@ export function Press3D(props: {
 }
 
 /** REFINED_CARD is the refined look's card outline: an even hairline and a moderate corner. */
-const REFINED_CARD: ViewStyle = { borderWidth: 1.5, borderBottomWidth: 1.5, borderRadius: 16 };
+const REFINED_CARD: ViewStyle = { borderWidth: 1.5, borderBottomWidth: 1.5, borderRadius: RADIUS.lg };
 
 /**
  * useCardShape returns the outline override for static cards (sections, tiles, the word
@@ -506,7 +506,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     width: 15,
     height: 15,
-    borderRadius: 8,
+    borderRadius: RADIUS.sm,
     backgroundColor: COLORS.red,
   },
   focus: { color: UI.goldInk, fontWeight: '900' },
@@ -539,7 +539,7 @@ const styles = StyleSheet.create({
   screenTitle: { flex: 1, fontSize: 26, lineHeight: 34, fontWeight: '900' },
   screenSubtitle: { fontSize: 14, lineHeight: 20, color: UI.muted, fontWeight: '600' },
   title: { fontSize: 22, lineHeight: 30, fontWeight: '900', marginBottom: 16 },
-  chip: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, alignSelf: 'flex-start' },
+  chip: { borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: 4, alignSelf: 'flex-start' },
   chipText: { fontSize: 12, fontWeight: '900', letterSpacing: 0.5, textTransform: 'uppercase' },
   chipLarge: { paddingHorizontal: 14, paddingVertical: 6 },
   chipTextLarge: { fontSize: 15 },

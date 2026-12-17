@@ -17,7 +17,7 @@ import type { Locale } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t, type StringKey } from '../i18n';
 import { CHECK_UNIT_MAX, CONFIRM_PER_REVIEW, daysUntilDue, dueWords, type Deck } from '../state/srs';
-import { COLORS, UI, FONT, ThemeStyle } from '../theme';
+import { COLORS, UI, FONT, ThemeStyle, RADIUS } from '../theme';
 import { SCENE_INK, SCENE_WORD_COPY, SceneWordTag } from '../components/SceneWordTag';
 import { LineId, lineOf } from '../content/lines';
 import {
@@ -607,7 +607,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderBottomWidth: 4,
     borderColor: UI.line,
-    borderRadius: 16,
+    borderRadius: RADIUS.lg,
     paddingVertical: 10,
     paddingHorizontal: 12,
   },
@@ -622,7 +622,7 @@ const styles = StyleSheet.create({
   shelves: { gap: 6, paddingVertical: 2 },
   filters: { flexDirection: 'row', gap: 6 },
   empty: { textAlign: 'center', color: UI.muted, fontSize: 14, fontWeight: '700', paddingVertical: 24 },
-  block: { backgroundColor: UI.surface, borderWidth: BLOCK_BORDER, borderBottomWidth: 4, borderColor: UI.line, borderRadius: 16, overflow: 'hidden' },
+  block: { backgroundColor: UI.surface, borderWidth: BLOCK_BORDER, borderBottomWidth: 4, borderColor: UI.line, borderRadius: RADIUS.lg, overflow: 'hidden' },
   blockHead: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 12 },
   blockTitles: { flex: 1, gap: 7 },
   blockTitleRow: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
@@ -642,14 +642,14 @@ const styles = StyleSheet.create({
   lightLayer: { position: 'absolute', left: 0, top: 0, width: 12, height: 12, alignItems: 'center', justifyContent: 'center' },
   lightRing: { position: 'absolute', left: -2, top: -2, width: 16, height: 16, borderRadius: 8, borderWidth: 1.5, borderColor: COLORS.sky },
   sceneTag: { position: 'absolute', top: 5, left: 5 },
-  sceneCorner: { borderRadius: 999, borderWidth: 1, borderColor: SCENE_INK.edge, backgroundColor: SCENE_INK.bg, paddingHorizontal: 5 },
+  sceneCorner: { borderRadius: RADIUS.pill, borderWidth: 1, borderColor: SCENE_INK.edge, backgroundColor: SCENE_INK.bg, paddingHorizontal: 5 },
   sceneCornerText: { fontSize: 11, fontWeight: '900', color: SCENE_INK.ink },
-  levelTag: { borderRadius: 999, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: 5 },
+  levelTag: { borderRadius: RADIUS.pill, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: 5 },
   levelTagText: { fontSize: 11, fontWeight: '800', color: UI.muted },
   sceneNote: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginHorizontal: BLOCK_PAD, marginBottom: 8 },
   sceneNoteText: { flex: 1, minWidth: 160, fontSize: 12, fontWeight: '600', color: UI.muted },
   toolRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  lens: { flexDirection: 'row', backgroundColor: UI.locked, borderRadius: 12, padding: 3, height: 42 },
+  lens: { flexDirection: 'row', backgroundColor: UI.locked, borderRadius: RADIUS.md, padding: 3, height: 42 },
   lensItem: { justifyContent: 'center', borderRadius: 9, paddingHorizontal: 11 },
   lensItemOn: { backgroundColor: UI.surface },
   lensText: { fontSize: 13, fontWeight: '800', color: UI.muted },
@@ -657,10 +657,10 @@ const styles = StyleSheet.create({
   card: { alignItems: 'center', paddingTop: 5, paddingBottom: 7, paddingHorizontal: 4 },
   faded: { opacity: 0.4 },
   footNotYet: { backgroundColor: UI.bg },
-  skippedPill: { flexShrink: 0, borderRadius: 999, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.bg, paddingHorizontal: 7, paddingVertical: 1 },
+  skippedPill: { flexShrink: 0, borderRadius: RADIUS.pill, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.bg, paddingHorizontal: 7, paddingVertical: 1 },
   skippedPillText: { fontSize: 11, fontWeight: '800', color: UI.muted },
   skippedHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  skippedNote: { gap: 6, marginHorizontal: BLOCK_PAD, marginBottom: 10, padding: 12, borderRadius: 12, backgroundColor: UI.bg },
+  skippedNote: { gap: 6, marginHorizontal: BLOCK_PAD, marginBottom: 10, padding: 12, borderRadius: RADIUS.md, backgroundColor: UI.bg },
   skippedTitle: { flex: 1, fontSize: 14, fontWeight: '900' },
   skippedHint: { fontSize: 13, lineHeight: 18, fontWeight: '600', color: UI.muted },
   skippedButton: { borderRadius: 10, backgroundColor: UI.primary, paddingHorizontal: 14, paddingVertical: 8 },

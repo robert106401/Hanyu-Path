@@ -5,7 +5,7 @@ import { Text } from '../components/Text';
 import { Button, ButtonTone } from '../components/ui';
 import type { Locale } from '../content/types';
 import { canShareImages, copyLink, saveImage, sendToWhatsApp, shareImage, ShareOutcome } from '../share';
-import { UI } from '../theme';
+import { UI, RADIUS } from '../theme';
 import { CardFormat, CardStyle, defaultStyle, MAX_NAME, shareLink, ShareKind, type ShareCard } from './card';
 import { drawCard } from './render';
 import { st, type ShareStringKey } from './strings';
@@ -232,11 +232,11 @@ const styles = StyleSheet.create({
   title: { fontSize: 17, fontWeight: '800', color: UI.ink },
   close: { fontSize: 14, fontWeight: '700', color: UI.muted },
   previewSlot: { height: PREVIEW_HEIGHT, alignItems: 'center', justifyContent: 'center', marginVertical: 2 },
-  preview: { borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, shadowColor: '#000', shadowOpacity: 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
+  preview: { borderRadius: RADIUS.md, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, shadowColor: '#000', shadowOpacity: 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
   placeholder: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: UI.line },
   placeholderText: { fontSize: 12, color: UI.muted, textAlign: 'center', paddingHorizontal: 8 },
   segment: { flex: 1, flexDirection: 'row', backgroundColor: UI.locked, borderRadius: 10, padding: 3 },
-  segmentItem: { flex: 1, alignItems: 'center', paddingVertical: 7, borderRadius: 8 },
+  segmentItem: { flex: 1, alignItems: 'center', paddingVertical: 7, borderRadius: RADIUS.sm },
   segmentOn: { backgroundColor: UI.surface },
   segmentText: { fontSize: 13, fontWeight: '700', color: UI.muted },
   segmentTextOn: { color: UI.ink },
@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
   input: {
     borderWidth: 1.5,
     borderColor: UI.line,
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     backgroundColor: UI.surface,
     paddingHorizontal: 12,
     paddingVertical: 9,

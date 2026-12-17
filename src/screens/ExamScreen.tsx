@@ -18,7 +18,7 @@ import { ScoreSummary } from '../exam/ScoreSummary';
 import { EXAM_SPECS } from '../exam/spec';
 import { et, LEVEL_NAMES, SECTION_NAMES, sectionName, SET_NAMES } from '../exam/strings';
 import { SectionKind, type ExamPaper } from '../exam/types';
-import { COLORS, UI, FONT } from '../theme';
+import { COLORS, UI, FONT, RADIUS } from '../theme';
 import { Skill } from '../content/lookup';
 import { wt } from './mistakes/strings';
 
@@ -578,7 +578,7 @@ const styles = StyleSheet.create({
   subtitle: { fontSize: 15, color: UI.muted, fontFamily: FONT.hanzi, marginTop: -10 },
   hint: { fontSize: 14, color: UI.muted, lineHeight: 20 },
   tiles: { flexDirection: 'row', gap: 8 },
-  tile: { flex: 1, alignItems: 'center', backgroundColor: UI.surface, borderRadius: 16, borderWidth: 2, borderColor: UI.line, paddingVertical: 12, gap: 1 },
+  tile: { flex: 1, alignItems: 'center', backgroundColor: UI.surface, borderRadius: RADIUS.lg, borderWidth: 2, borderColor: UI.line, paddingVertical: 12, gap: 1 },
   tileName: { fontSize: 17, fontWeight: '900', fontFamily: FONT.hanzi },
   tileGloss: { fontSize: 12, color: UI.muted, fontWeight: '700' },
   tileValue: { fontSize: 30, fontWeight: '900', color: UI.primaryInk, marginTop: 6 },
@@ -595,7 +595,7 @@ const styles = StyleSheet.create({
   drainUrgent: { backgroundColor: COLORS.bad },
   urgentText: { color: UI.badInk },
   cornerText: { fontSize: 13, fontWeight: '700', color: UI.muted },
-  clock: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, backgroundColor: UI.locked },
+  clock: { borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: 4, backgroundColor: UI.locked },
   clockUrgent: { backgroundColor: UI.badSoft },
   clockText: { fontSize: 14, fontWeight: '800', color: UI.ink, fontVariant: ['tabular-nums'] },
   footer: { padding: 16, gap: 10, maxWidth: 640, width: '100%', alignSelf: 'center' },
@@ -617,7 +617,7 @@ const styles = StyleSheet.create({
   lostRow: { flexDirection: 'row', alignItems: 'center', gap: 10, borderTopWidth: 1, borderTopColor: UI.line, paddingTop: 8 },
   lostName: { flex: 1, fontSize: 15, fontWeight: '700' },
   lostPoints: { fontSize: 15, fontWeight: '900', color: COLORS.bad },
-  lostButton: { borderRadius: 999, borderWidth: 1.5, borderColor: UI.primary, paddingHorizontal: 14, paddingVertical: 5 },
+  lostButton: { borderRadius: RADIUS.pill, borderWidth: 1.5, borderColor: UI.primary, paddingHorizontal: 14, paddingVertical: 5 },
   lostButtonText: { fontSize: 14, fontWeight: '800', color: UI.primaryInk },
   scoreCard: { flexGrow: 1, minWidth: 90, alignItems: 'center', backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, padding: 10 },
   totalCard: { backgroundColor: UI.primary, borderColor: UI.primaryEdge },

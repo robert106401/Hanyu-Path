@@ -15,7 +15,7 @@ import { t } from '../../i18n';
 import { playSound, SoundEffect } from '../../sfx';
 import type { Progress } from '../../state/progress';
 import { startTest, testReducer, type TestSpec } from '../../state/testRun';
-import { COLORS, UI } from '../../theme';
+import { COLORS, UI, RADIUS } from '../../theme';
 import { pt } from './copy';
 import { TestResult } from './TestResult';
 import { SETTLE, SHEET_IN } from '../../components/motion';
@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
   hidden: { opacity: 0 },
   labelRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 6, paddingHorizontal: 20, paddingTop: 6 },
   promise: { width: '100%', fontSize: 13, color: UI.muted, lineHeight: 18 },
-  label: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, backgroundColor: UI.skySoft },
+  label: { borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: 4, backgroundColor: UI.skySoft },
   labelText: { fontSize: 12, fontWeight: '700', color: COLORS.skyEdge },
   body: { flex: 1 },
   sheet: {

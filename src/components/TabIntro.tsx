@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import type { Gloss, Locale } from '../content/types';
-import { FROSTED, UI } from '../theme';
+import { FROSTED, UI, RADIUS } from '../theme';
 import { Text } from './Text';
 import { isReviewTab, Tab } from './TabBar';
 import { Intro, markIntroSeen, useIntroSeen } from '../state/introsSeen';
@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     padding: 14,
-    borderRadius: 16,
+    borderRadius: RADIUS.lg,
     borderWidth: 2,
     borderColor: UI.primaryLine,
     backgroundColor: UI.surface,
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
   text: { flex: 1, gap: 4 },
   title: { fontSize: 15, fontWeight: '900', color: UI.ink },
   body: { fontSize: 13, lineHeight: 18, fontWeight: '600', color: UI.muted },
-  button: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: UI.primary },
+  button: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: RADIUS.md, backgroundColor: UI.primary },
   pressed: { opacity: 0.7 },
   buttonText: { fontSize: 14, fontWeight: '900', color: '#fff' },
 });

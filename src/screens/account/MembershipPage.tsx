@@ -4,7 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { Text } from '../../components/Text';
 import { Button, ButtonTone, Chip, ScreenHeader, useCardShape } from '../../components/ui';
 import type { Gloss, Locale } from '../../content/types';
-import { COLORS, UI } from '../../theme';
+import { COLORS, UI, RADIUS } from '../../theme';
 import { Link } from './AuthPanel';
 import { ALL, FEATURES, Feature, FEATURE_ORDER, PlanId, quotaText, type Allowance } from '../../membership/plans';
 import { openOutbound, usageData } from '../../analytics/usageData';
@@ -293,7 +293,7 @@ const styles = StyleSheet.create({
   },
   head: { fontSize: 20, lineHeight: 26, fontWeight: '800', color: UI.ink },
   body: { fontSize: 15, lineHeight: 22, color: UI.ink },
-  joined: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: 12, backgroundColor: UI.surface },
+  joined: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: RADIUS.md, backgroundColor: UI.surface },
   joinedText: { flex: 1, fontSize: 14, lineHeight: 20, fontWeight: '700', color: UI.ink },
   note: { fontSize: 13, lineHeight: 18, color: UI.muted },
   feedback: { fontSize: 14, lineHeight: 20, color: UI.ink },

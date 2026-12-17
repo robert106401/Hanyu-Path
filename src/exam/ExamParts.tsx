@@ -8,7 +8,7 @@ import { PictureStyle } from '../appearance/pictureStyle';
 import { Text } from '../components/Text';
 import { getWord, type WordId } from '../content/words';
 import type { Locale } from '../content/types';
-import { COLORS, UI, FONT } from '../theme';
+import { COLORS, UI, FONT, RADIUS } from '../theme';
 import {
   boardItem,
   glyphsOf,
@@ -702,13 +702,13 @@ const styles = StyleSheet.create({
   part: { gap: 14 },
   partHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   partTitle: { fontSize: 15, fontWeight: '900', fontFamily: FONT.hanzi, color: UI.ink },
-  partRange: { fontSize: 12, fontWeight: '900', color: UI.muted, backgroundColor: UI.line, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  partRange: { fontSize: 12, fontWeight: '900', color: UI.muted, backgroundColor: UI.line, borderRadius: RADIUS.sm, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
   partHint: { fontSize: 14, color: UI.muted, marginTop: -10, lineHeight: 19 },
   boardBlock: { gap: 14 },
   pictureGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   pictureCell: { width: '31.5%', flexGrow: 1, alignItems: 'center', backgroundColor: UI.surface, borderRadius: 14, borderWidth: 2, borderColor: UI.line, paddingVertical: 4, gap: 2 },
   wordBoard: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  wordChip: { width: '31.5%', flexGrow: 1, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 6, backgroundColor: UI.surface, borderRadius: 12, borderWidth: 2, borderColor: UI.line, paddingHorizontal: 8, paddingVertical: 8 },
+  wordChip: { width: '31.5%', flexGrow: 1, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 6, backgroundColor: UI.surface, borderRadius: RADIUS.md, borderWidth: 2, borderColor: UI.line, paddingHorizontal: 8, paddingVertical: 8 },
   pieceText: { fontSize: 26, fontFamily: FONT.hanzi },
   lineBoard: { gap: 8, backgroundColor: UI.surface, borderRadius: 14, borderWidth: 2, borderColor: UI.line, padding: 12 },
   lineOption: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
@@ -730,7 +730,7 @@ const styles = StyleSheet.create({
     right: -9,
     width: 24,
     height: 24,
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     borderWidth: 2,
     backgroundColor: '#fff',
     alignItems: 'center',
@@ -738,7 +738,7 @@ const styles = StyleSheet.create({
   },
   cornerText: { fontWeight: '900', fontSize: 14, lineHeight: 16 },
   exampleHead: { flex: 1, gap: 6, alignItems: 'flex-start' },
-  exampleChip: { backgroundColor: COLORS.gold, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 3 },
+  exampleChip: { backgroundColor: COLORS.gold, borderRadius: RADIUS.sm, paddingHorizontal: 10, paddingVertical: 3 },
   exampleText: { color: '#fff', fontWeight: '900', fontSize: 14 },
   exampleNote: { fontSize: 14, color: UI.muted, lineHeight: 19 },
   readBlock: { gap: 6 },
@@ -760,7 +760,7 @@ const styles = StyleSheet.create({
   tianChar: { fontSize: 34, fontFamily: FONT.hanzi },
   split: { flexDirection: 'row', width: '100%', height: '100%', alignItems: 'center' },
   given: { flex: 1, textAlign: 'center', fontSize: 30, fontFamily: FONT.hanzi },
-  missing: { flex: 1, height: '80%', marginRight: 3, borderWidth: 1.5, borderStyle: 'dashed', borderColor: UI.muted, borderRadius: 4 },
+  missing: { flex: 1, height: '80%', marginRight: 3, borderWidth: 1.5, borderStyle: 'dashed', borderColor: UI.muted, borderRadius: RADIUS.xs },
   letters: { flexDirection: 'row', gap: 6 },
   letterChoice: { fontWeight: '900', fontSize: 17, color: UI.ink },
   picks: { flexDirection: 'row', gap: 8 },
@@ -771,7 +771,7 @@ const styles = StyleSheet.create({
     minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     borderWidth: 2,
     borderColor: UI.lineEdge,
     backgroundColor: UI.bg,
@@ -781,7 +781,7 @@ const styles = StyleSheet.create({
   input: {
     borderWidth: 2,
     borderColor: UI.lineEdge,
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     paddingHorizontal: 12,
     paddingVertical: 8,
     fontSize: 24,
@@ -806,6 +806,6 @@ const styles = StyleSheet.create({
   orderNo: { fontSize: 12, color: UI.muted, fontWeight: '700' },
   orderLetter: { fontSize: 17, fontWeight: '800', color: UI.ink },
   storyRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
-  storyCell: { alignItems: 'center', gap: 2, padding: 4, borderRadius: 12, borderWidth: 2, borderColor: UI.line, backgroundColor: UI.surface },
+  storyCell: { alignItems: 'center', gap: 2, padding: 4, borderRadius: RADIUS.md, borderWidth: 2, borderColor: UI.line, backgroundColor: UI.surface },
   sentenceInput: { width: '100%', fontSize: 20, minHeight: 56 },
 });

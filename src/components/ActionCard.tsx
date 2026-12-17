@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { UI } from '../theme';
+import { UI, RADIUS } from '../theme';
 import { Text } from './Text';
 
 /** ActionCardTone colours a card's tag and action: the accent ink and its soft background. */
@@ -57,7 +57,7 @@ export function ActionCard(props: {
 const styles = StyleSheet.create({
   card: {
     marginTop: 12,
-    borderRadius: 16,
+    borderRadius: RADIUS.lg,
     borderWidth: 1,
     borderColor: UI.line,
     backgroundColor: UI.surface,
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   main: { padding: 14, gap: 6 },
   tag: {
     alignSelf: 'flex-start',
-    borderRadius: 999,
+    borderRadius: RADIUS.pill,
     paddingHorizontal: 10,
     paddingVertical: 3,
   },

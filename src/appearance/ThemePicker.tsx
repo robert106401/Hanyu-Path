@@ -6,7 +6,7 @@ import { Section } from '../components/Section';
 import { Text } from '../components/Text';
 import type { Locale } from '../content/types';
 import type { WordId } from '../content/words';
-import { COLORS, ThemeStyle, UI } from '../theme';
+import { COLORS, ThemeStyle, UI, RADIUS } from '../theme';
 import { PictureStyle, setPictureStyle, usePictureStyle } from './pictureStyle';
 import { setTheme, standardColour, THEMES_SUPPORTED, useThemeId } from './store';
 import { APPEARANCE_STRINGS, ThemeId, THEMES, type Theme } from './themes';
@@ -266,7 +266,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(0,0,0,.08)',
   },
   previewHead: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  previewDot: { width: 7, height: 7, borderRadius: 4 },
+  previewDot: { width: 7, height: 7, borderRadius: RADIUS.xs },
   previewLine: { height: 4, borderRadius: 2 },
   previewCard: { flex: 1, borderRadius: 5, borderWidth: 1, padding: 5, gap: 4 },
   previewButton: { height: 11 },

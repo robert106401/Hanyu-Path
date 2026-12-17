@@ -28,7 +28,7 @@ import { MEMBERSHIP_ROW_DETAIL, MEMBERSHIP_TITLE, MembershipPage } from './accou
 import { startOver, TAPS_TO_UNLOCK, unlockTestTools, useTestToolsUnlocked } from '../state/testTools';
 import { currentHskLevel, LineMap } from './lines/LineHome';
 import { linesSummary, MY_LINES_TITLE, MyLines } from './lines/MyLines';
-import { COLORS, ThemeStyle, UI } from '../theme';
+import { COLORS, ThemeStyle, UI, RADIUS } from '../theme';
 import { InviteSheet, PeopleMark } from '../sharing/InviteSheet';
 import { st } from '../sharing/strings';
 import { usageData, useUsageDataEnabled } from '../analytics/usageData';
@@ -552,7 +552,7 @@ const styles = StyleSheet.create({
   center: { alignItems: 'center', justifyContent: 'center', gap: 12, paddingVertical: 24 },
   page: { padding: 16, paddingBottom: 28, gap: 14, maxWidth: 480, width: '100%', alignSelf: 'center' },
   hero: {
-    borderRadius: 24,
+    borderRadius: RADIUS.xxl,
     borderWidth: 2,
     borderBottomWidth: 4,
     borderColor: UI.line,
@@ -560,7 +560,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   banner: { height: 76, backgroundColor: UI.primary, overflow: 'hidden' },
-  bubble: { position: 'absolute', borderRadius: 999, backgroundColor: 'rgba(255,255,255,.14)' },
+  bubble: { position: 'absolute', borderRadius: RADIUS.pill, backgroundColor: 'rgba(255,255,255,.14)' },
   bubbleBig: { width: 150, height: 150, right: -30, top: -70 },
   bubbleSmall: { width: 70, height: 70, left: 40, top: 30 },
   bannerGlyph: { position: 'absolute', right: 22, top: 6, fontSize: 52, fontWeight: '900', color: 'rgba(255,255,255,.22)' },
@@ -581,7 +581,7 @@ const styles = StyleSheet.create({
     bottom: -2,
     width: 24,
     height: 24,
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     backgroundColor: UI.primary,
     borderWidth: 2,
     borderColor: UI.surface,
@@ -590,21 +590,21 @@ const styles = StyleSheet.create({
   },
   avatarPlusText: { color: '#fff', fontSize: 15, lineHeight: 18, fontWeight: '800' },
   localNote: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  localDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: COLORS.gold },
+  localDot: { width: 7, height: 7, borderRadius: RADIUS.xs, backgroundColor: COLORS.gold },
   localText: { flex: 1, fontSize: 13, lineHeight: 18, color: UI.muted },
   gear: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start', marginTop: 2 },
   authHint: { fontSize: 15, fontWeight: '700', color: UI.primaryInk },
   pressed: { opacity: 0.7 },
   centered: { alignSelf: 'center', marginTop: 0 },
-  sync: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, marginTop: 2 },
+  sync: { alignSelf: 'flex-start', borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: 3, marginTop: 2 },
   syncText: { fontSize: 12, fontWeight: '700' },
-  whoBox: { gap: 2, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
+  whoBox: { gap: 2, padding: 14, borderRadius: RADIUS.md, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   who: { fontSize: 15, fontWeight: '700', color: UI.ink },
   links: { alignItems: 'center', gap: 12, paddingTop: 4 },
   signature: { alignItems: 'center', gap: 2 },
   sheetBody: { fontSize: 15, lineHeight: 21, color: UI.ink },
-  toggle: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
+  toggle: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: RADIUS.md, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   toggleText: { flex: 1, fontSize: 14, lineHeight: 20, color: UI.ink },
-  danger: { gap: 10, padding: 14, borderRadius: 16, backgroundColor: UI.badSoft },
+  danger: { gap: 10, padding: 14, borderRadius: RADIUS.lg, backgroundColor: UI.badSoft },
   dangerText: { fontSize: 14, fontWeight: '600', color: UI.badInk },
 });

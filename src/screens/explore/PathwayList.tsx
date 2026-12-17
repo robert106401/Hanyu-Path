@@ -6,7 +6,7 @@ import { Text } from '../../components/Text';
 import { Button, ButtonTone } from '../../components/ui';
 import type { Gloss, Locale } from '../../content/types';
 import { PREP_PROGRAMS, PrepFocus, PrepFormat, PrepKind, providerOf, type PrepProgram } from '../../partners/prep';
-import { UI } from '../../theme';
+import { UI, RADIUS } from '../../theme';
 import { openOutbound } from '../../analytics/usageData';
 import { Outbound } from '../../analytics/events';
 
@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
   intro: { flex: 1 },
   list: { gap: 10 },
   program: {
-    borderRadius: 16,
+    borderRadius: RADIUS.lg,
     borderWidth: 1,
     borderColor: UI.line,
     backgroundColor: UI.surface,
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
   },
   provider: { fontSize: 13, fontWeight: '800', color: UI.ink },
   badge: {
-    borderRadius: 999,
+    borderRadius: RADIUS.pill,
     paddingHorizontal: 8,
     paddingVertical: 2,
     backgroundColor: UI.primarySoft,
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
   programTitle: { fontSize: 17, fontWeight: '800', color: UI.ink },
   facts: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   fact: {
-    borderRadius: 8,
+    borderRadius: RADIUS.sm,
     backgroundColor: UI.bg,
     paddingHorizontal: 8,
     paddingVertical: 4,

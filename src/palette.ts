@@ -140,3 +140,15 @@ export const STANDARD_UI: UiPalette = {
 
 /** STANDARD_LEVEL_TINTS are the Standard look's pale HSK 1–4 section colours. */
 export const STANDARD_LEVEL_TINTS = ['#FBEEEC', '#E9F5EE', '#E8F1FA', '#F1ECFA'] as const;
+
+/**
+ * RADIUS is the corner scale for cards, chips and buttons, so the same kind of box has the same corner on
+ * every screen. A round dot or avatar uses half its size instead, and a pill uses RADIUS.pill.
+ */
+export const RADIUS = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, pill: 999 } as const;
+
+/**
+ * SPACE is the spacing scale for padding, margins and gaps. New layout code picks from it; old screens move
+ * over file by file, so a change of rhythm is one edit here rather than a hunt through every screen.
+ */
+export const SPACE = { xxs: 2, xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, xxxl: 32 } as const;

@@ -5,7 +5,7 @@ import { isWordToken, sentenceText } from '../content/sentence';
 import { Character, type Line, type Locale, type Passage, type Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
-import { COLORS, FONT, UI } from '../theme';
+import { COLORS, FONT, UI, RADIUS } from '../theme';
 import { Text } from './Text';
 import { PinyinMode, useReading } from './readingMode';
 import { SpeakButton } from './ui';
@@ -277,8 +277,8 @@ const styles = StyleSheet.create({
   },
   articleTitle: { fontSize: 13, fontWeight: '800', color: UI.muted, letterSpacing: 0.4 },
   lines: { gap: 10 },
-  proseLine: { borderRadius: 8 },
-  dialogueLine: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, borderRadius: 8 },
+  proseLine: { borderRadius: RADIUS.sm },
+  dialogueLine: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, borderRadius: RADIUS.sm },
   activeLine: { backgroundColor: UI.skySoft },
   flow: { fontFamily: FONT.hanzi, color: UI.ink },
   newWord: { textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: COLORS.plum },
@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
     backgroundColor: UI.bg,
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     padding: 8,
   },
   wordCardHanzi: { fontFamily: FONT.hanzi, fontSize: 22, fontWeight: '700' },

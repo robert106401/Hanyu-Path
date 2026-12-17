@@ -4,7 +4,7 @@ import { Text } from '../../components/Text';
 import { useCardShape } from '../../components/ui';
 import { LineId, LINES } from '../../content/lines';
 import type { Gloss, Locale } from '../../content/types';
-import { COLORS, UI } from '../../theme';
+import { COLORS, UI, RADIUS } from '../../theme';
 import { colorOf, MapButton } from './LineHome';
 
 /** MY_LINES_COPY is the wording of the Me page's learning-lines card. */
@@ -98,7 +98,7 @@ export function MyLines(props: {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   pressed: { opacity: 0.85 },
-  card: { borderWidth: 1.5, borderColor: UI.line, borderRadius: 16, backgroundColor: UI.surface, padding: 14, gap: 8 },
+  card: { borderWidth: 1.5, borderColor: UI.line, borderRadius: RADIUS.lg, backgroundColor: UI.surface, padding: 14, gap: 8 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   title: { fontSize: 17, fontWeight: '800', color: UI.ink },
   hint: { fontSize: 13, color: UI.muted, lineHeight: 18 },

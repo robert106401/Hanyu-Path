@@ -4,7 +4,7 @@ import { Text } from '../../components/Text';
 import { Button, ButtonTone } from '../../components/ui';
 import type { HskLevel, Locale } from '../../content/types';
 import type { Progress } from '../../state/progress';
-import { FONT, UI } from '../../theme';
+import { FONT, UI, RADIUS } from '../../theme';
 import { pt, type PlacementKey } from '../placement/copy';
 import { firstStageOfLevel } from '../../content/stages';
 import { unitsBeforeStage } from '../../state/course';
@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
   optionOn: { borderWidth: 2, borderColor: UI.primary, backgroundColor: UI.primarySoft },
   radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: UI.lineEdge, alignItems: 'center', justifyContent: 'center' },
   radioOn: { borderColor: UI.primary, backgroundColor: UI.primary },
-  badge: { width: 48, height: 48, borderRadius: 12, backgroundColor: UI.locked, alignItems: 'center', justifyContent: 'center' },
+  badge: { width: 48, height: 48, borderRadius: RADIUS.md, backgroundColor: UI.locked, alignItems: 'center', justifyContent: 'center' },
   badgeOn: { backgroundColor: UI.primary },
   badgeHsk: { fontSize: 11, fontWeight: '800', letterSpacing: 0.5, color: UI.muted },
   badgeNumber: { fontSize: 22, fontWeight: '800', color: UI.ink, lineHeight: 24 },

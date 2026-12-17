@@ -7,7 +7,7 @@ import { at, errorText } from '../../account/strings';
 import { Text } from '../../components/Text';
 import { Button, Press3D } from '../../components/ui';
 import type { Locale } from '../../content/types';
-import { COLORS, UI } from '../../theme';
+import { COLORS, UI, RADIUS } from '../../theme';
 import { SHEET_IN } from '../../components/motion';
 
 /** Notice is the one message under a form: a failure to explain, or confirmation that the reset email went out. */
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
     height: 50,
     borderWidth: 1.5,
     borderColor: UI.line,
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     backgroundColor: UI.surface,
     paddingHorizontal: 14,
     fontSize: 15,

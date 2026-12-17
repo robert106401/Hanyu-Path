@@ -4,7 +4,7 @@ import { ToneSource, type NeutralTone, type ToneEvidence } from '../content/neut
 import type { Gloss, Locale } from '../content/types';
 import { getWord } from '../content/words';
 import { Intro, markIntroSeen } from '../state/introsSeen';
-import { COLORS, UI } from '../theme';
+import { COLORS, UI, RADIUS } from '../theme';
 import { Sheet } from './Sheet';
 import { Text } from './Text';
 import { SpeakButton } from './ui';
@@ -127,10 +127,10 @@ const styles = StyleSheet.create({
     transform: [{ rotate: '45deg' }],
   },
   tipTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  tipDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: COLORS.red },
+  tipDot: { width: 7, height: 7, borderRadius: RADIUS.xs, backgroundColor: COLORS.red },
   tipTitle: { flex: 1, fontSize: 14, fontWeight: '800', color: UI.ink },
   tipBody: { fontSize: 13, lineHeight: 18, color: UI.muted },
-  tipButton: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8, backgroundColor: UI.bg },
+  tipButton: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: RADIUS.sm, backgroundColor: UI.bg },
   tipButtonText: { fontSize: 14, fontWeight: '800', color: UI.ink },
   pressed: { opacity: 0.7 },
   row: {
