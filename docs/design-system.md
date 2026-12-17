@@ -220,6 +220,7 @@ Hui 12-16 定：**Codex 或任何出图工具做设计，都要按规范来，�
 | 介绍页配图 | `assets/art/intro/` | 640×500 WebP，≤32 KB，不透明浅底、代码裁 16 点圆角；只占示意图区，带数据的站数字保留 | [image-spec.md](image-spec.md) §2.3 |
 | 分享卡 | `src/sharing/render.web.ts`（`assets/art/share/` 暂不用） | 一张卡一个底色（route 夜色/proof 纸色）、只用所属线路一种强调色、其余中性色、不用彩色大色块和背景图，文字对比度 ≥4.5:1 | [image-spec.md](image-spec.md) §2.4 |
 | Explore 课程卡封面 | `assets/art/explore/` | 12-16 Hui 定小图约 72×72 点（12-17 改：课程卡小图放卡片右上角，Express Line 仍在左侧），144×144 WebP ≤12 KB，主体居中，一屏至少 3 张课程卡（按班型 3 张 + Express Line 1 张）；顾问小图 192×192 ≤12 KB | [image-spec.md](image-spec.md) §2.5 |
+| 专线站点横图 | `assets/art/stations/` | 720×240 WebP，≤24 KB，不透明，代码裁 14 点圆角，站点条下方随站切换 | [image-spec.md](image-spec.md) §2.6 |
 | 以后的新类型 | 待定 | **开工前先写规格行**（尺寸、格式、体积、构图、留给文字的位置、深浅主题），Hui 认可后补进本表和 image-spec.md | — |
 
 出图流程（Codex 也一样）：
