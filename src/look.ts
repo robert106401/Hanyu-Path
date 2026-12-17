@@ -27,5 +27,11 @@ export const UI: UiPalette = STANDARD_UI;
 /** FROSTED is empty: no phone-app look blurs its bars. */
 export const FROSTED: ViewStyle = {};
 
+/** lineSoft is the pale colour of a learning line; native builds have only the light look, so it is the line's own. */
+export const lineSoft = (_id: string, soft: string): string => soft;
+
+/** lineInk is a learning line's text colour; native builds have only the light look, so it is the line's dark edge colour. */
+export const lineInk = (_id: string, edge: string): string => edge;
+
 /** levelTint is the Standard look's pale colour of HSK level section index (0-based). */
 export const levelTint = (index: number, soft: string): string => STANDARD_LEVEL_TINTS[index] ?? soft;

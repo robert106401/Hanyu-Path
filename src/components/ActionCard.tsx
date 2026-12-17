@@ -8,7 +8,7 @@ export type ActionCardTone = { ink: string; soft: string };
 
 /** PRIMARY_TONE colours an action card with the theme's primary colour. */
 export const PRIMARY_TONE: ActionCardTone = {
-  ink: UI.primaryEdge,
+  ink: UI.primaryInk,
   soft: UI.primarySoft,
 };
 

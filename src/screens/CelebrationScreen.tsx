@@ -396,7 +396,7 @@ const styles = StyleSheet.create({
   title: { fontSize: 30, fontWeight: '900', textAlign: 'center' },
   titleBig: { fontSize: 34 },
   subtitle: { fontSize: 20, fontWeight: '900', textAlign: 'center' },
-  cheer: { fontFamily: FONT.hanzi, fontSize: 18, fontWeight: '800', color: UI.primary },
+  cheer: { fontFamily: FONT.hanzi, fontSize: 18, fontWeight: '800', color: UI.primaryInk },
   hint: { fontSize: 16, fontWeight: '700', color: UI.muted, textAlign: 'center', lineHeight: 22 },
   statRow: { flexDirection: 'row', gap: 10, alignSelf: 'stretch', justifyContent: 'center' },
   stat: {

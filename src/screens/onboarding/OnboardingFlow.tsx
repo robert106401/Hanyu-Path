@@ -148,7 +148,7 @@ function LevelStep(props: LevelStepProps) {
               {c.reads && (
                 <View style={styles.reads}>
                   <Text style={styles.readsLabel}>{pt(locale, 'canRead')}</Text>
-                  <Text style={[styles.sample, on && { color: UI.primaryEdge }]}>{c.reads}</Text>
+                  <Text style={[styles.sample, on && { color: UI.primaryInk }]}>{c.reads}</Text>
                 </View>
               )}
             </View>

@@ -109,5 +109,5 @@ const styles = StyleSheet.create({
   filterOn: { backgroundColor: UI.primarySoft },
   filterText: { fontSize: 13, fontWeight: '800', color: UI.muted },
   filterCount: { fontSize: 12, fontWeight: '700', color: UI.muted, opacity: 0.8 },
-  filterTextOn: { color: UI.primaryEdge, opacity: 1 },
+  filterTextOn: { color: UI.primaryInk, opacity: 1 },
 });

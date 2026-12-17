@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
   lineOn: { position: 'absolute', top: -7, width: 28, height: 3, borderRadius: 2, backgroundColor: UI.primary },
   iconWrap: { width: 56, height: 30, alignItems: 'center', justifyContent: 'center' },
   label: { fontSize: 11, fontWeight: '600', color: UI.muted },
-  labelOn: { color: UI.primary, fontWeight: '700' },
+  labelOn: { color: UI.primaryInk, fontWeight: '700' },
   badge: {
     position: 'absolute',
     top: -5,

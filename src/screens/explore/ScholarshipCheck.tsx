@@ -335,7 +335,7 @@ const styles = StyleSheet.create({
   },
   answers: { marginTop: 14, gap: 6 },
   answersText: { fontSize: 14, lineHeight: 20, color: UI.ink },
-  link: { fontSize: 14, fontWeight: '700', color: UI.primaryEdge },
+  link: { fontSize: 14, fontWeight: '700', color: UI.primaryInk },
   sectionHead: { marginTop: 24, marginBottom: 4, fontSize: 13, fontWeight: '700', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.4 },
   step: { flexDirection: 'row', gap: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: UI.line },
   mark: { marginTop: 2, width: 20, height: 20, borderRadius: 10, borderWidth: 1.5, borderColor: UI.muted, alignItems: 'center', justifyContent: 'center' },

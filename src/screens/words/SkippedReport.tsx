@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   units: { gap: 6, marginTop: 4, paddingTop: 10, borderTopWidth: 1, borderTopColor: UI.line },
   unit: { gap: 1 },
   unitName: { fontSize: 13, fontWeight: '700' },
-  unitTag: { fontSize: 12, fontWeight: '900', color: UI.primary },
+  unitTag: { fontSize: 12, fontWeight: '900', color: UI.primaryInk },
   unitCount: { fontSize: 12, fontWeight: '700', color: UI.muted },
   unitDone: { color: COLORS.jadeEdge },
 });

@@ -20,7 +20,7 @@ import { et, sectionName } from '../exam/strings';
 import type { ExamPaper } from '../exam/types';
 import { unitPassed, type CourseProgress } from '../state/course';
 import type { ExamAttempt, Progress } from '../state/progress';
-import { COLORS, UI, FONT, ThemeStyle } from '../theme';
+import { COLORS, UI, FONT, lineSoft, ThemeStyle } from '../theme';
 import { SourceTag } from './CscaExamScreen';
 
 /** LEVELS lists the HSK levels the course covers; each gets a shelf, with or without papers yet. */
@@ -79,7 +79,7 @@ function ShelfTabs(props: { selected: ExamShelf; exams: Progress['exams']; local
     <View style={styles.tabs} accessibilityRole="tablist">
       {shelves.map((s) => {
         const on = s === props.selected;
-        const colors = s === CSCA_SHELF ? { bg: CSCA.color, edge: CSCA.edge, soft: CSCA.soft } : themeOf(s);
+        const colors = s === CSCA_SHELF ? { bg: CSCA.color, edge: CSCA.edge, soft: lineSoft(CSCA.id, CSCA.soft) } : themeOf(s);
         const filled = on && solid;
         const label = s === CSCA_SHELF ? 'CSCA' : `HSK ${s}`;
         const papers = s === CSCA_SHELF ? CSCA_PAPERS : papersOf(s);
@@ -208,7 +208,7 @@ function CscaPaperCard(props: { paper: CscaPaper; locale: Locale; attempts: read
           title={cscaPaperTitle(paper)}
           attempts={attempts}
           parts={[{ name: CSCA_RIGHT, max }]}
-          colors={{ fill: CSCA.color, track: CSCA.soft }}
+          colors={{ fill: CSCA.color, track: lineSoft(CSCA.id, CSCA.soft) }}
           average={average}
           locale={locale}
         />

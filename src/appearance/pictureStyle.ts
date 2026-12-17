@@ -1,5 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
+import { ThemeStyle } from '../theme';
+import { useThemeStyle } from './store';
 
 /**
  * PictureStyle is which set of word pictures the learner sees. Drawings are the
@@ -13,15 +15,20 @@ export const PictureStyle = {
 } as const;
 export type PictureStyle = (typeof PictureStyle)[keyof typeof PictureStyle];
 
-/** DEFAULT_PICTURE_STYLE keeps the original drawings until the learner opts in to illustrations. */
-export const DEFAULT_PICTURE_STYLE: PictureStyle = PictureStyle.Drawings;
+/**
+ * defaultPictureStyle is the set a learner sees before choosing one: the painted illustrations,
+ * which suit an adult learner, except in the Kids look, whose cartoon drawings belong to it.
+ */
+export const defaultPictureStyle = (theme: ThemeStyle): PictureStyle =>
+  theme === ThemeStyle.Kids ? PictureStyle.Drawings : PictureStyle.Illustrations;
 
 const KEY = 'hanyu.pictureStyle';
 
 const isPictureStyle = (value: string | null): value is PictureStyle =>
   value !== null && (Object.values(PictureStyle) as readonly string[]).includes(value);
 
-let current: PictureStyle = DEFAULT_PICTURE_STYLE;
+// null until the learner picks a set; the look's default applies meanwhile.
+let current: PictureStyle | null = null;
 const listeners = new Set<() => void>();
 const notifyAll = () => listeners.forEach((notify) => notify());
 
@@ -48,5 +55,7 @@ const subscribe = (notify: () => void) => {
 
 /** usePictureStyle returns the picture set in use, re-rendering when the learner picks another. */
 export function usePictureStyle(): PictureStyle {
-  return useSyncExternalStore(subscribe, () => current);
+  const chosen = useSyncExternalStore(subscribe, () => current);
+  const theme = useThemeStyle();
+  return chosen ?? defaultPictureStyle(theme);
 }

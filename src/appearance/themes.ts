@@ -40,6 +40,10 @@ export type Theme = {
   font: string;
   /** levelTints repaints the pale HSK 1–4 section colours where the classic ones would clash. */
   levelTints?: readonly [string, string, string, string];
+  /** lineSofts repaints each learning line's pale colour (by line id) where the light one would glare and hide light text. */
+  lineSofts?: Readonly<Record<string, string>>;
+  /** lineInks repaints each learning line's text colour (by line id) so it reads on a dark surface. */
+  lineInks?: Readonly<Record<string, string>>;
   swatch: readonly [string, string, string];
 };
 
@@ -55,6 +59,7 @@ const KIDS_UI: UiPalette = {
   lockedEdge: '#C0D2E6',
   primary: '#FF6A47',
   primaryEdge: '#D9482A',
+  primaryInk: '#C23B1F',
   primarySoft: '#FFE8E1',
   primaryLine: '#FFC6B6',
   goodSoft: COLORS.jadeSoft,
@@ -115,10 +120,12 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
       lineEdge: '#0C0E22',
       locked: '#262A4D',
       lockedEdge: '#4F5590',
-      primary: '#FF4D6D',
-      primaryEdge: '#C02F4D',
-      primarySoft: '#3A2140',
-      primaryLine: '#6A2B48',
+      // Green like Standard: the old pink sat too close to the error red and the HSK 1 red (rule G1).
+      primary: '#25A866',
+      primaryEdge: '#1C8A52',
+      primaryInk: '#5FD79B',
+      primarySoft: '#163A2E',
+      primaryLine: '#2A6B4C',
       goodSoft: '#163A2E',
       badSoft: '#41202A',
       goldSoft: '#3A3120',
@@ -133,7 +140,9 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
     style: ThemeStyle.Refined,
     font: FONT_SYSTEM,
     levelTints: ['#2E1D33', '#15302A', '#172A44', '#261E44'],
-    swatch: ['#12142A', '#FF4D6D', '#3DDCFF'],
+    lineSofts: { life: '#15332F', work: '#1C2748', study: '#2A2148', csca: '#2B2F1C' },
+    lineInks: { life: '#5FD3BF', work: '#9DB4EE', study: '#C3A2EA', csca: '#C6D27A' },
+    swatch: ['#12142A', '#25A866', '#3DDCFF'],
   },
 };
 

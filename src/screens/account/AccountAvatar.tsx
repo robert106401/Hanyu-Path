@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   avatarUser: { borderColor: UI.primaryLine, backgroundColor: UI.primarySoft },
-  initial: { fontSize: 16, fontWeight: '800', color: UI.primaryEdge },
+  initial: { fontSize: 16, fontWeight: '800', color: UI.primaryInk },
   plus: {
     position: 'absolute',
     right: -4,

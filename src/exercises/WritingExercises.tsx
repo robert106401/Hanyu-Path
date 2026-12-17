@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
   flexShrink: { flexShrink: 1 },
   footerRow: { flexDirection: 'row', gap: 10 },
   wordTag: { alignItems: 'center', backgroundColor: UI.surface, borderRadius: 18, borderWidth: 2, borderColor: UI.line, padding: 14 },
-  wordPinyin: { fontSize: 16, fontWeight: '800', color: UI.primary },
+  wordPinyin: { fontSize: 16, fontWeight: '800', color: UI.primaryInk },
   word: { fontFamily: FONT.hanzi, fontSize: 40, fontWeight: '700' },
   wordGloss: { fontSize: 15, fontWeight: '700', color: UI.muted },
   prompt: { fontSize: 15.5, lineHeight: 22, fontWeight: '700' },

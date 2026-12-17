@@ -330,5 +330,5 @@ const styles = StyleSheet.create({
   rowHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   lesson: { fontSize: 13, fontWeight: '700', color: UI.muted, flexShrink: 1 },
   times: { fontSize: 13, fontWeight: '900', color: COLORS.bad, flexShrink: 0 },
-  grammarLine: { fontSize: 13, fontWeight: '700', color: UI.primaryEdge, paddingHorizontal: 4 },
+  grammarLine: { fontSize: 13, fontWeight: '700', color: UI.primaryInk, paddingHorizontal: 4 },
 });

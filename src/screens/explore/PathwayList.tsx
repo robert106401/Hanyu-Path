@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     backgroundColor: UI.primarySoft,
   },
-  badgeText: { fontSize: 11, fontWeight: '700', color: UI.primaryEdge },
+  badgeText: { fontSize: 11, fontWeight: '700', color: UI.primaryInk },
   programTitle: { fontSize: 17, fontWeight: '800', color: UI.ink },
   facts: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   fact: {

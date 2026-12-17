@@ -124,6 +124,6 @@ const styles = StyleSheet.create({
   },
   text: { flex: 1, fontSize: 13, lineHeight: 17, color: UI.ink },
   action: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8, backgroundColor: UI.surface },
-  actionText: { fontSize: 13, fontWeight: '800', color: UI.primaryEdge },
+  actionText: { fontSize: 13, fontWeight: '800', color: UI.primaryInk },
   close: { padding: 2 },
 });
