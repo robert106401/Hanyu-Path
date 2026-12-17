@@ -21,7 +21,7 @@ const NOTICE: Material = {
   rows: [
     { words: say(['房间', '要', '安静', '，', '只_zhi', '能', '你', '一', '个', '人'], 'A quiet room, with only you in it', 'Ruangan tenang, hanya kamu sendiri') },
     { words: say(['桌子', '上', '只_zhi', '放', '电脑', '和', '护照'], 'Only your computer and passport on the desk', 'Di meja hanya komputer dan paspor') },
-    { words: say(['手机', '要', '关', '，', '不要', '离开', '座位'], 'Phone off; do not leave your seat', 'Ponsel dimatikan; jangan meninggalkan tempat duduk') },
+    { words: say(['手机', '放', '在', '旁边', '，', '打开', '视频', '，', '不要', '离开', '座位'], 'Phone set up beside you with its camera on; do not leave your seat', 'Ponsel di samping dengan kamera menyala; jangan meninggalkan tempat duduk') },
     { words: say(['提前', '三', '十', '分钟', '进入', '考试'], 'Log in to the test 30 minutes early', 'Masuk ke tes 30 menit lebih awal'), side: '−30′' },
     { words: say(['考试', '九', '点', '开始'], 'The test starts at 9:00', 'Tes mulai pukul 09.00'), side: '9:00' },
   ],
@@ -101,8 +101,8 @@ export const STUDY_APPLY_TEST: Unit = {
           card: {
             title: { en: 'Taking the CSCA at home', id: 'Mengikuti CSCA dari rumah' },
             body: {
-              en: 'The CSCA (China Scholastic Competency Assessment) is the entrance test many Chinese universities now ask international undergraduates to take. Most candidates sit it online at home, so the room, desk, camera and internet are checked before you start. Read the official pre-test notice from csca.cn carefully: rules, times and allowed items can change, and the notice in this lesson is only an example. Test the computer the day before and keep your passport next to you.',
-              id: 'CSCA (China Scholastic Competency Assessment) adalah tes masuk yang kini diminta banyak universitas Tiongkok untuk calon mahasiswa S1 internasional. Sebagian besar peserta mengikutinya daring dari rumah, jadi ruangan, meja, kamera, dan internet diperiksa sebelum mulai. Baca pemberitahuan resmi dari csca.cn dengan teliti: aturan, jam, dan barang yang boleh bisa berubah, dan pemberitahuan di pelajaran ini hanya contoh. Coba komputermu sehari sebelumnya dan siapkan paspor di sampingmu.',
+              en: 'The CSCA (China Scholastic Competency Assessment) is the entrance test many Chinese universities now ask international undergraduates to take. Most candidates sit it online at home, so the room, desk, camera and internet are checked before you start. Read the official pre-test notice from csca.cn carefully: rules, times and allowed items can change, and the notice in this lesson is only an example. Your phone is not switched off: it is set up beside you as a second camera. Test the computer and phone the day before and keep your passport next to you.',
+              id: 'CSCA (China Scholastic Competency Assessment) adalah tes masuk yang kini diminta banyak universitas Tiongkok untuk calon mahasiswa S1 internasional. Sebagian besar peserta mengikutinya daring dari rumah, jadi ruangan, meja, kamera, dan internet diperiksa sebelum mulai. Baca pemberitahuan resmi dari csca.cn dengan teliti: aturan, jam, dan barang yang boleh bisa berubah, dan pemberitahuan di pelajaran ini hanya contoh. Ponselmu tidak dimatikan: ponsel dipasang di sampingmu sebagai kamera kedua. Coba komputer dan ponselmu sehari sebelumnya dan siapkan paspor di sampingmu.',
             },
             example: say(['考试', '以前', '，', '我', '要', '检查', '电脑', '。'], 'Before the test I need to check my computer.', 'Sebelum tes saya harus memeriksa komputer.'),
           },
