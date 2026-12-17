@@ -257,12 +257,13 @@ export function CscaExamScreen(props: Props) {
   );
 }
 
-/** SourceTag says whose questions a paper holds: CSC's own sample, or our unofficial practice. */
-export function SourceTag(props: { paper: CscaPaper; locale: Locale }) {
+/** SourceTag says whose questions a paper holds: CSC's own sample, or our unofficial practice; `short` is the card's version, beside a title that already names the paper. */
+export function SourceTag(props: { paper: CscaPaper; locale: Locale; short?: boolean }) {
   const official = props.paper.source === CscaSource.OfficialSample;
+  const label = props.short ? (official ? 'sampleTag' : 'originalTag') : official ? 'officialSample' : 'original';
   return (
     <View style={[styles.tag, official ? styles.tagOfficial : styles.tagOriginal]}>
-      <Text style={[styles.tagText, { color: official ? COLORS.jadeEdge : UI.muted }]}>{ct(props.locale, official ? 'officialSample' : 'original')}</Text>
+      <Text style={[styles.tagText, { color: official ? COLORS.jadeEdge : UI.muted }]}>{ct(props.locale, label)}</Text>
     </View>
   );
 }

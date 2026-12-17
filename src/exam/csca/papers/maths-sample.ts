@@ -4,7 +4,7 @@ import { CscaSource, CscaSubject, type CscaPaper } from '../types';
 /**
  * MATHS_SAMPLE is CSC's official CSCA maths sample (docs/csca/official/sample-maths.pdf),
  * every question and the answer key word for word in both its Chinese and English
- * versions. Hui chose (12-16) to offer it as a mock labelled 官方样题原题.
+ * versions. Hui chose (12-16) to offer it as a mock labelled 官方样题.
  */
 export const MATHS_SAMPLE: CscaPaper = {
   id: 'csca-maths-sample',
