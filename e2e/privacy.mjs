@@ -10,8 +10,8 @@ const KEY = 'hanyu.progress.v1';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const today = (() => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; })();
 const COPY = {
-  en: { row: 'Privacy', on: 'Anonymous usage data on', off: 'Anonymous usage data off', never: 'What it never includes' },
-  id: { row: 'Privasi', on: 'Data penggunaan anonim aktif', off: 'Data penggunaan anonim nonaktif', never: 'Yang tidak pernah disertakan' },
+  en: { row: 'Privacy', on: 'Helping improve Mandarin Lines', off: 'Not helping improve the app', never: 'What we never collect' },
+  id: { row: 'Privasi', on: 'Ikut membantu Mandarin Lines', off: 'Tidak ikut membantu', never: 'Yang tidak pernah kami kumpulkan' },
 };
 const errs = [];
 const b = await chromium.launch();

@@ -9,19 +9,19 @@ import { Toggle } from '../../components/Toggle';
 /** PRIVACY_COPY is the wording of the Privacy page and its row on Me. */
 export const PRIVACY_COPY = {
   title: { en: 'Privacy', id: 'Privasi' },
-  rowOn: { en: 'Anonymous usage data on', id: 'Data penggunaan anonim aktif' },
-  rowOff: { en: 'Anonymous usage data off', id: 'Data penggunaan anonim nonaktif' },
-  toggle: { en: 'Share anonymous usage data', id: 'Bagikan data penggunaan anonim' },
+  rowOn: { en: 'Helping improve Mandarin Lines', id: 'Ikut membantu Mandarin Lines' },
+  rowOff: { en: 'Not helping improve the app', id: 'Tidak ikut membantu' },
+  toggle: { en: 'Help us improve Mandarin Lines', id: 'Bantu kami menyempurnakan Mandarin Lines' },
   toggleBody: {
-    en: 'Helps us see which lessons work and where learners get stuck. Turning it off also deletes what this device has sent.',
-    id: 'Membantu kami melihat pelajaran mana yang berhasil dan di mana pelajar kesulitan. Mematikannya juga menghapus data yang sudah dikirim perangkat ini.',
+    en: 'See which lessons are too hard, where learners get stuck, and what to build next, so the app gets better for you. It’s anonymous; turn it off any time and what this device sent is deleted.',
+    id: 'Kami jadi tahu pelajaran mana yang terlalu sulit, di mana pelajar kesulitan, dan apa yang perlu dibuat berikutnya, agar aplikasi makin bagus untukmu. Anonim; bisa dimatikan kapan saja dan data dari perangkat ini ikut dihapus.',
   },
-  collectHead: { en: 'What it includes', id: 'Isinya' },
+  collectHead: { en: 'What we look at', id: 'Yang kami lihat' },
   collect: {
     en: 'What you do in the app, such as lessons started and finished, questions missed, screens opened and mock exam scores; your interface language, country and device type; a random code for this device.',
     id: 'Apa yang kamu lakukan di aplikasi, seperti pelajaran yang dimulai dan selesai, soal yang salah, layar yang dibuka, dan skor ujian latihan; bahasa antarmuka, negara, dan jenis perangkat; kode acak untuk perangkat ini.',
   },
-  neverHead: { en: 'What it never includes', id: 'Yang tidak pernah disertakan' },
+  neverHead: { en: 'What we never collect', id: 'Yang tidak pernah kami kumpulkan' },
   never: {
     en: 'Your name, email, account, exact location or IP address. We do not sell it or use it for ads.',
     id: 'Nama, email, akun, lokasi persis, atau alamat IP-mu. Kami tidak menjualnya atau memakainya untuk iklan.',
@@ -33,7 +33,7 @@ export const PRIVACY_COPY = {
   },
 } satisfies Record<string, Gloss>;
 
-/** privacyRowDetail is the Me row's second line: whether anonymous usage data is on. */
+/** privacyRowDetail is the Me row's second line: whether the learner is helping improve the app with anonymous usage data. */
 export const privacyRowDetail = (on: boolean, locale: Locale): string => (on ? PRIVACY_COPY.rowOn : PRIVACY_COPY.rowOff)[locale];
 
 /**
