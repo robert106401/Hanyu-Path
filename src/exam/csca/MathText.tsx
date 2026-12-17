@@ -71,6 +71,9 @@ export function parseMath(src: string): readonly Node[] {
 const HAN = /[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]/;
 /** CLOSING marks the punctuation that may not start a line, so it stays with what comes before it. */
 const CLOSING = /^[，。、；：！？）》」,.;:!?)\]]/;
+/** NUMBER ends in a digit; UNIT is a short unit such as N, kg, m/s or °C that must stay on a number's line. */
+const NUMBER = /\d$/;
+const UNIT = /^(?:[A-Za-zΩμ°]{1,3}(?:\/[A-Za-z]{1,3})?|%)$/;
 
 /** pieces cuts text into the units a line may break between: each Han character or punctuation mark, each word, each run of spaces. */
 const pieces = (text: string): readonly string[] => text.match(/[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]|[^\s\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]+|\s+/g) ?? [];
@@ -103,11 +106,15 @@ function atoms(nodes: readonly Node[], size: number, color: string, style?: Styl
   const out: Atom[] = [];
   // open says the line may break before the next piece: the start, after a space, or after a Han character.
   let open = true;
+  // number holds whether the last word was a number, so the unit after it stays on the same line.
+  let number = false;
   nodes.forEach((n, k) => {
     if (n.kind === 'text') {
       pieces(n.text).forEach((p, j) => {
         const space = /^\s+$/.test(p);
         const han = HAN.test(p);
+        const unit = number && UNIT.test(p);
+        if (!space) number = NUMBER.test(p);
         out.push({
           key: `${k}-${j}`,
           el: (
@@ -115,7 +122,7 @@ function atoms(nodes: readonly Node[], size: number, color: string, style?: Styl
               {p}
             </Text>
           ),
-          breakable: !space && !CLOSING.test(p) && (open || han),
+          breakable: !space && !unit && !CLOSING.test(p) && (open || han),
         });
         open = space || (han && !/[（《「]/.test(p));
       });
@@ -159,6 +166,7 @@ function atoms(nodes: readonly Node[], size: number, color: string, style?: Styl
     // Powers and indices always hold on to what they belong to; a fraction or root may start a line after a space.
     out.push({ key: `${k}`, el, breakable: open && n.kind !== 'sup' && n.kind !== 'sub' });
     open = false;
+    number = false;
   });
   return out;
 }

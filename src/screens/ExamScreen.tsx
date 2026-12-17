@@ -263,7 +263,12 @@ export function ExamScreen(props: Props) {
         <Text style={[styles.timer, left < 60_000 && { color: COLORS.bad }]}>{clockText(left)}</Text>
       </View>
       <QuestionStrip
-        pages={numbered.map((q) => ({ no: q.no, done: state.responses[q.no] !== undefined, missed: state.responses[q.no] === undefined && passed(q.no) }))}
+        pages={numbered.map((q) => ({
+          no: q.no,
+          done: state.responses[q.no] !== undefined,
+          missed: state.responses[q.no] === undefined && passed(q.no),
+          locked: !cue && !pages.includes(q),
+        }))}
         countdown={cue?.focus && cue.focus.no > 0 && stage.phase?.kind === 'gap' ? { share: Math.max(0, stage.phase.endsAt - state.now) / stage.phase.ms, urgent: !heardAnswered && stage.phase.endsAt - state.now <= URGENT_MS } : null}
         current={numbered.findIndex((q) => q.no === (cue ? cue.focus?.no : page.no))}
         onJump={cue ? undefined : (i) => pages.includes(numbered[i]) && dispatch({ type: 'paged', page: pages.indexOf(numbered[i]) })}
@@ -359,9 +364,11 @@ export function ExamScreen(props: Props) {
  * ones the recording passed unanswered turn red, the current one is darker, and tapping a segment
  * jumps to that question. While the recording waits for an answer, the current segment drains
  * as the answer time runs out: the only countdown, so it never crowds the page or the footer.
+ * Once the recording is over, answered listening questions dim and stop responding to taps.
  */
 export function QuestionStrip(props: {
-  pages: readonly { no: number; done: boolean; missed: boolean }[];
+  /** locked marks a question the learner can no longer open, such as an answered listening question once the recording is over. */
+  pages: readonly { no: number; done: boolean; missed: boolean; locked?: boolean }[];
   current: number;
   countdown?: { share: number; urgent: boolean } | null;
   onJump?: (index: number) => void;
@@ -373,10 +380,11 @@ export function QuestionStrip(props: {
           key={p.no}
           accessibilityRole="button"
           accessibilityLabel={`${p.no}`}
-          disabled={!props.onJump}
+          accessibilityState={{ disabled: !props.onJump || p.locked }}
+          disabled={!props.onJump || p.locked}
           onPress={() => props.onJump?.(i)}
           hitSlop={{ top: 10, bottom: 10 }}
-          style={[styles.segment, p.done && styles.segmentDone, p.missed && styles.segmentMissed, i === props.current && !props.countdown && styles.segmentOn]}
+          style={[styles.segment, p.done && styles.segmentDone, p.missed && styles.segmentMissed, p.locked && styles.segmentLocked, i === props.current && !props.countdown && styles.segmentOn]}
         >
           {i === props.current && props.countdown && <Drain share={props.countdown.share} urgent={props.countdown.urgent} />}
         </Pressable>
@@ -591,6 +599,7 @@ const styles = StyleSheet.create({
   wide: { flex: 2 },
   bodyCentred: { flexGrow: 1, justifyContent: 'center' },
   segmentMissed: { backgroundColor: COLORS.bad, opacity: 0.55 },
+  segmentLocked: { opacity: 0.4 },
   drain: { height: '100%', borderRadius: 3, backgroundColor: UI.ink },
   drainUrgent: { backgroundColor: COLORS.bad },
   urgentText: { color: UI.badInk },

@@ -3,6 +3,7 @@ import { EventName } from '../analytics/events';
 import { usageData } from '../analytics/usageData';
 import { Image, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { NavButton, NavKind } from '../components/NavButton';
 import { Text } from '../components/Text';
 import type { Gloss, Locale } from '../content/types';
 import { UI, RADIUS, SPACE } from '../theme';
@@ -10,7 +11,6 @@ import { runningTime, SERIES_NAME, VIDEOS, type VideoItem } from './catalog';
 import { VideoPlayer } from './VideoPlayer';
 
 const COPY = {
-  close: { en: 'Close', id: 'Tutup' },
   more: { en: 'More episodes and short videos are on the way.', id: 'Episode dan video pendek lainnya segera hadir.' },
 } as const satisfies Record<string, Gloss>;
 
@@ -38,15 +38,10 @@ export function VideoShelf(props: { locale: Locale }) {
       <Modal animationType="fade" visible={playing !== null} onRequestClose={() => setPlaying(null)}>
         {playing && (
           <SafeAreaView style={styles.player}>
+            <View style={styles.playerTop}>
+              <NavButton kind={NavKind.Quit} locale={locale} onDark onPress={() => setPlaying(null)} />
+            </View>
             <VideoPlayer source={playing.source[locale]} poster={playing.poster[locale]} label={playing.title[locale]} />
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={COPY.close[locale]}
-              onPress={() => setPlaying(null)}
-              style={styles.close}
-            >
-              <Text style={styles.closeText}>✕</Text>
-            </Pressable>
           </SafeAreaView>
         )}
       </Modal>
@@ -119,16 +114,5 @@ const styles = StyleSheet.create({
   summary: { fontSize: 13, lineHeight: 18, color: UI.muted },
   more: { fontSize: 12, color: UI.muted, textAlign: 'center' },
   player: { flex: 1, backgroundColor: '#000' },
-  close: {
-    position: 'absolute',
-    top: 16,
-    right: 16,
-    width: 40,
-    height: 40,
-    borderRadius: RADIUS.xl,
-    backgroundColor: 'rgba(255,255,255,0.85)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  closeText: { fontSize: 17, color: '#111' },
+  playerTop: { paddingHorizontal: SPACE.md, paddingVertical: SPACE.sm, alignItems: 'flex-start' },
 });

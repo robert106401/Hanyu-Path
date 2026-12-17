@@ -836,7 +836,7 @@ const styles = StyleSheet.create({
   lessonCurrent: { borderColor: UI.primary, backgroundColor: UI.primarySoft },
   lessonNoDone: { backgroundColor: UI.primary, borderColor: UI.primary },
   lessonNoCurrent: { borderColor: UI.primary },
-  lessonNo: { width: 26, height: 26, borderRadius: 13, borderWidth: 1.5, borderColor: UI.lineEdge, alignItems: 'center', justifyContent: 'center' },
+  lessonNo: { width: 26, height: 26, borderRadius: 13, borderWidth: 1.5, borderColor: UI.stroke, alignItems: 'center', justifyContent: 'center' },
   lessonNoText: { fontSize: 13, fontWeight: '800', color: UI.muted },
   lessonTitle: { flex: 1, fontSize: 15, fontWeight: '700' },
   again: { fontSize: 13, fontWeight: '700', color: UI.muted },

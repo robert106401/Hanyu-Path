@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
     backgroundColor: UI.surface,
   },
   badgeLocked: { opacity: 0.75 },
-  medal: { width: 42, height: 42, borderRadius: 21, borderWidth: 1.5, borderColor: UI.lineEdge, alignItems: 'center', justifyContent: 'center' },
+  medal: { width: 42, height: 42, borderRadius: 21, borderWidth: 1.5, borderColor: UI.stroke, alignItems: 'center', justifyContent: 'center' },
   medalOn: { borderColor: UI.primary },
   glyph: { fontSize: 20, color: UI.muted },
   glyphOn: { color: UI.primaryInk },

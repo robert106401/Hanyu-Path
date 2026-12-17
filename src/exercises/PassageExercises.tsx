@@ -345,7 +345,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     borderWidth: 2,
     borderStyle: 'dashed',
-    borderColor: UI.lineEdge,
+    borderColor: UI.stroke,
     borderRadius: RADIUS.md,
     padding: 10,
   },

@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.6 },
   track: { flex: 1, height: 10, borderRadius: 5, backgroundColor: UI.locked, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 5, backgroundColor: UI.primary },
-  dontKnow: { paddingHorizontal: 10, paddingVertical: SPACE.sm, borderRadius: 10, borderWidth: 1, borderColor: UI.lineEdge, backgroundColor: UI.surface },
+  dontKnow: { paddingHorizontal: 10, paddingVertical: SPACE.sm, borderRadius: 10, borderWidth: 1, borderColor: UI.stroke, backgroundColor: UI.surface },
   dontKnowText: { fontSize: 13, fontWeight: '700', color: UI.muted },
   hidden: { opacity: 0 },
   labelRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 6, paddingHorizontal: SPACE.xl, paddingTop: 6 },

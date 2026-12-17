@@ -1,5 +1,5 @@
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeOutUp, SlideInUp } from 'react-native-reanimated';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, { FadeOutUp, SlideInUp } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { speakChinese } from '../audio';
 import { AudioHelp, dismissAudioHelp, hideVolumeHint, openAudioHelp, useAudioHelp, useVolumeHint } from '../audioHelp';
@@ -7,7 +7,8 @@ import type { Gloss, Locale } from '../content/types';
 import { COLORS, UI, SPACE } from '../theme';
 import { Text } from './Text';
 import { Button, ButtonTone } from './ui';
-import { EASE_OUT, SHEET_IN } from './motion';
+import { EASE_OUT } from './motion';
+import { Sheet } from './Sheet';
 
 const STRINGS = {
   title: { en: "Can't hear the Chinese audio?", id: 'Suara Mandarin tidak terdengar?' },
@@ -55,32 +56,29 @@ export function AudioHelpSheet(props: { locale: Locale }) {
   const say = (key: keyof typeof STRINGS) => STRINGS[key][props.locale];
 
   return (
-    <Modal transparent visible animationType="none" onRequestClose={dismissAudioHelp}>
-      <View style={styles.overlay}>
-        <Animated.View entering={FadeIn} style={StyleSheet.absoluteFill}>
-          <Pressable accessibilityRole="button" accessibilityLabel={say('done')} style={styles.dim} onPress={dismissAudioHelp} />
-        </Animated.View>
-        <Animated.View entering={SHEET_IN} style={styles.sheet}>
-          <View style={styles.grab} />
-          <Text style={styles.title} accessibilityRole="header">
-            {say('title')}
-          </Text>
-          <Text style={styles.intro}>{say('intro')}</Text>
-          {STEPS.map((step, i) => (
-            <View key={step} style={styles.step}>
-              <View style={styles.badge}>
-                <Text style={styles.badgeText}>{i + 1}</Text>
-              </View>
-              <Text style={styles.stepText}>{say(step)}</Text>
+    <Sheet
+      locale={props.locale}
+      onClose={dismissAudioHelp}
+      title={say('title')}
+      footer={
+        <View style={styles.actions}>
+          <Button label={say('test')} tone={ButtonTone.Quiet} onPress={() => speakChinese('你好')} />
+          <Button label={say('done')} onPress={dismissAudioHelp} />
+        </View>
+      }
+    >
+      <View style={styles.body}>
+        <Text style={styles.intro}>{say('intro')}</Text>
+        {STEPS.map((step, i) => (
+          <View key={step} style={styles.step}>
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>{i + 1}</Text>
             </View>
-          ))}
-          <View style={styles.actions}>
-            <Button label={say('test')} tone={ButtonTone.Quiet} onPress={() => speakChinese('你好')} />
-            <Button label={say('done')} onPress={dismissAudioHelp} />
+            <Text style={styles.stepText}>{say(step)}</Text>
           </View>
-        </Animated.View>
+        ))}
       </View>
-    </Modal>
+    </Sheet>
   );
 }
 
@@ -143,22 +141,7 @@ const styles = StyleSheet.create({
   hintBody: { fontSize: 13, lineHeight: 19, color: UI.muted },
   hintMore: { paddingHorizontal: SPACE.md, paddingVertical: SPACE.sm, borderRadius: 10, backgroundColor: UI.bg },
   hintMoreText: { fontSize: 14, fontWeight: '800', color: COLORS.sky },
-  overlay: { flex: 1, justifyContent: 'flex-end' },
-  dim: { flex: 1, backgroundColor: 'rgba(34,33,42,0.42)' },
-  sheet: {
-    backgroundColor: UI.bg,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    paddingHorizontal: SPACE.xl,
-    paddingTop: 10,
-    paddingBottom: 18,
-    gap: 10,
-    width: '100%',
-    maxWidth: 520,
-    alignSelf: 'center',
-  },
-  grab: { width: 40, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, alignSelf: 'center', marginBottom: SPACE.xxs },
-  title: { fontSize: 17, fontWeight: '800', color: UI.ink },
+  body: { gap: 10 },
   intro: { fontSize: 14, lineHeight: 20, color: UI.muted },
   step: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   badge: { width: 22, height: 22, borderRadius: 11, backgroundColor: UI.surface, borderWidth: 1, borderColor: UI.line, alignItems: 'center', justifyContent: 'center', marginTop: 1 },

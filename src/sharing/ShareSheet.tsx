@@ -1,6 +1,5 @@
 import { Suspense, use, useState } from 'react';
-import { Image, Modal, Pressable, StyleSheet, TextInput, View } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
+import { Image, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { Text } from '../components/Text';
 import { Button, ButtonTone } from '../components/ui';
 import type { Locale } from '../content/types';
@@ -9,7 +8,7 @@ import { UI, RADIUS, SPACE } from '../theme';
 import { CardFormat, CardStyle, defaultStyle, MAX_NAME, shareLink, ShareKind, type ShareCard } from './card';
 import { drawCard } from './render';
 import { st, type ShareStringKey } from './strings';
-import { SHEET_IN } from '../components/motion';
+import { Sheet } from '../components/Sheet';
 
 /** CardImage is a drawn card: the PNG to share and a URL the preview can show. */
 type CardImage = { blob: Blob; uri: string } | null;
@@ -75,21 +74,8 @@ export function ShareSheet(props: { card: ShareCard; locale: Locale; onShared: (
   const notice = outcome ? NOTICE[outcome] : undefined;
 
   return (
-    <Modal transparent visible animationType="none" onRequestClose={props.onClose}>
-      <View style={styles.overlay}>
-        <Animated.View entering={FadeIn} style={StyleSheet.absoluteFill}>
-          <Pressable accessibilityRole="button" accessibilityLabel={st(locale, 'close')} style={styles.dim} onPress={props.onClose} />
-        </Animated.View>
-        <Animated.View entering={SHEET_IN} style={styles.sheet}>
-          <View style={styles.grab} />
-          <View style={styles.titleRow}>
-            <Text style={styles.title} accessibilityRole="header">
-              {st(locale, 'sheetTitle')}
-            </Text>
-            <Pressable accessibilityRole="button" onPress={props.onClose} hitSlop={12}>
-              <Text style={styles.close}>{st(locale, 'close')}</Text>
-            </Pressable>
-          </View>
+    <Sheet locale={locale} onClose={props.onClose} title={st(locale, 'sheetTitle')}>
+      <View style={styles.body}>
           <Suspense
             fallback={
               <>
@@ -142,9 +128,8 @@ export function ShareSheet(props: { card: ShareCard; locale: Locale; onShared: (
             </View>
           </View>
           <Text style={styles.tip}>{notice ? st(locale, notice) : format === CardFormat.Story ? st(locale, 'storyTip') : ' '}</Text>
-        </Animated.View>
       </View>
-    </Modal>
+    </Sheet>
   );
 }
 
@@ -213,24 +198,7 @@ function Preview(props: { format: CardFormat; uri?: string; label?: string }) {
 }
 
 const styles = StyleSheet.create({
-  overlay: { flex: 1, justifyContent: 'flex-end' },
-  dim: { flex: 1, backgroundColor: 'rgba(34,33,42,0.42)' },
-  sheet: {
-    backgroundColor: UI.bg,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    paddingHorizontal: SPACE.xl,
-    paddingTop: 10,
-    paddingBottom: 14,
-    gap: SPACE.sm,
-    width: '100%',
-    maxWidth: 520,
-    alignSelf: 'center',
-  },
-  grab: { width: 40, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, alignSelf: 'center', marginBottom: SPACE.xxs },
-  titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  title: { fontSize: 17, fontWeight: '800', color: UI.ink },
-  close: { fontSize: 14, fontWeight: '700', color: UI.muted },
+  body: { gap: SPACE.sm },
   previewSlot: { height: PREVIEW_HEIGHT, alignItems: 'center', justifyContent: 'center', marginVertical: SPACE.xxs },
   preview: { borderRadius: RADIUS.md, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, shadowColor: '#000', shadowOpacity: 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
   placeholder: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: UI.line },
