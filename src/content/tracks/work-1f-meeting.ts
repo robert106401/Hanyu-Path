@@ -38,7 +38,11 @@ const BOARD: Material = {
   ],
 };
 
-const OPEN_IT = say(['黛薇', '，', '你', '帮', '我', '打开', '一下', '投影仪', '。'], 'Dewi, could you turn on the projector for me?', 'Dewi, tolong nyalakan proyektornya.');
+const OPEN_IT = say(
+  ['黛薇', '，', '投影仪', '已经', '好', '了', '，', '你', '帮', '我', '打开', '一下', '。'],
+  "Dewi, the projector's working again. Could you turn it on for me?",
+  'Dewi, proyektornya sudah bisa dipakai lagi. Tolong nyalakan, ya.',
+);
 const RIGHT_AWAY = say(['好', '的', '，', '我', '马上', '打开', '。'], "Sure, I'll turn it on now.", 'Baik, segera saya nyalakan.');
 const RESTAURANT = say(
   ['小陈', '说', '去', '公司', '旁边', '的', '饭馆', '，', '你', '觉得', '怎么样', '？'],
