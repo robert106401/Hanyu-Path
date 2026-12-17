@@ -690,12 +690,15 @@ export function ExamHall(props: LineHomeProps) {
       <View style={styles.subjects} accessibilityRole="tablist">
         {line.sections.map((s, i) => {
           const on = i === subject;
+          const units = s.stops.filter((st) => st.unit);
+          const finished = units.filter((st) => st.unit && unitDone(st.unit, completed)).length;
+          const progress = units.length > 0 ? `${finished}/${units.length}` : LINE_COPY.soon[locale];
           return (
             <Pressable
               key={s.id}
               accessibilityRole="tab"
               accessibilityState={{ selected: on }}
-              accessibilityLabel={s.name[locale]}
+              accessibilityLabel={`${s.name[locale]}, ${progress}`}
               onPress={() => setSubject(i)}
               style={({ pressed }) => [styles.subject, { borderColor: on ? line.color : UI.line }, on && { backgroundColor: lineSoft(line.id, line.soft) }, pressed && styles.pressed]}
             >
@@ -703,6 +706,7 @@ export function ExamHall(props: LineHomeProps) {
               <Text numberOfLines={1} style={[styles.tabText, on && { color: lineInk(line.id, line.edge) }]}>
                 {s.name[locale]}
               </Text>
+              <Text style={styles.packDetail}>{progress}</Text>
             </Pressable>
           );
         })}
