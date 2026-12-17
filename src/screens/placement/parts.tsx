@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
   markerPassed: { borderColor: UI.primary },
   markerStart: { borderColor: UI.primary, backgroundColor: UI.primary },
   markerText: { fontSize: 13, fontWeight: '800', color: UI.muted },
-  rowTitle: { fontSize: 16, fontWeight: '700', color: UI.ink },
+  rowTitle: { fontSize: 15, fontWeight: '700', color: UI.ink },
   rowDetail: { fontSize: 13, color: UI.muted, marginTop: 2 },
   tag: { borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3, backgroundColor: UI.primarySoft },
   tagText: { fontSize: 12, fontWeight: '700', color: UI.primaryInk },

@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
   },
   pillCompact: { paddingHorizontal: 7, paddingVertical: 1 },
-  labelCompact: { fontSize: 10.5 },
+  labelCompact: { fontSize: 11 },
   pillLarge: { paddingHorizontal: 14, paddingVertical: 5 },
   labelLarge: { fontSize: 14 },
   label: { color: SCENE_INK.ink, fontSize: 12, fontWeight: '900', letterSpacing: 0.3 },

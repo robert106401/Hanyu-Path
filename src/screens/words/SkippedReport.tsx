@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   card: { alignSelf: 'stretch', gap: 8, padding: 14, borderRadius: 14, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   title: { fontSize: 15, fontWeight: '900' },
   line: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  lineText: { flex: 1, fontSize: 13.5, fontWeight: '700' },
+  lineText: { flex: 1, fontSize: 13, fontWeight: '700' },
   units: { gap: 6, marginTop: 4, paddingTop: 10, borderTopWidth: 1, borderTopColor: UI.line },
   unit: { gap: 1 },
   unitName: { fontSize: 13, fontWeight: '700' },

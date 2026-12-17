@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   bubbleMine: { backgroundColor: UI.primarySoft, borderColor: UI.primaryLine },
-  zh: { fontSize: 16, color: UI.ink },
+  zh: { fontSize: 15, color: UI.ink },
   pinyin: { fontSize: 12, color: UI.muted },
   recast: { color: UI.primaryInk, fontWeight: '700' },
   ask: { fontSize: 14, color: UI.ink },

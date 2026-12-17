@@ -526,7 +526,7 @@ const styles = StyleSheet.create({
   fill: { height: '100%', backgroundColor: COLORS.jade, borderRadius: 9 },
   shine: { position: 'absolute', top: 4, left: 8, right: 8, height: 4, borderRadius: 2, backgroundColor: '#ffffff55' },
   hearts: { flexDirection: 'row', alignItems: 'center', gap: 4, minWidth: 48 },
-  heartCount: { color: UI.primaryInk, fontWeight: '900', fontSize: 19 },
+  heartCount: { color: UI.primaryInk, fontWeight: '900', fontSize: 20 },
   body: { flex: 1 },
   feedback: {
     position: 'absolute',
@@ -620,7 +620,7 @@ const styles = StyleSheet.create({
   },
   perfectText: { fontWeight: '900', color: UI.goldInk, fontSize: 15 },
   review: { alignSelf: 'stretch', gap: 10, marginTop: 4 },
-  reviewTitle: { fontSize: 18, fontWeight: '900' },
+  reviewTitle: { fontSize: 17, fontWeight: '900' },
   reviewNote: { fontSize: 13, color: UI.muted, fontWeight: '700', textAlign: 'center' },
   missed: { gap: 6 },
   focus: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingHorizontal: 20, paddingBottom: 2 },

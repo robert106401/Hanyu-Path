@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
   },
   grab: { width: 40, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, alignSelf: 'center', marginBottom: 2 },
   titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  title: { fontSize: 18, fontWeight: '800', color: UI.ink },
+  title: { fontSize: 17, fontWeight: '800', color: UI.ink },
   close: { fontSize: 14, fontWeight: '700', color: UI.muted },
   previewSlot: { height: PREVIEW_HEIGHT, alignItems: 'center', justifyContent: 'center', marginVertical: 2 },
   preview: { borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, shadowColor: '#000', shadowOpacity: 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
   segmentOn: { backgroundColor: UI.surface },
   segmentText: { fontSize: 13, fontWeight: '700', color: UI.muted },
   segmentTextOn: { color: UI.ink },
-  label: { fontSize: 12.5, fontWeight: '700', color: UI.muted, marginTop: 2 },
+  label: { fontSize: 13, fontWeight: '700', color: UI.muted, marginTop: 2 },
   input: {
     borderWidth: 1.5,
     borderColor: UI.line,

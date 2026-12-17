@@ -666,7 +666,7 @@ const styles = StyleSheet.create({
   hero: { flex: 1, minHeight: 150, maxHeight: 340, marginBottom: 40, justifyContent: 'center' },
   slogan: { fontFamily: FONT.hanzi, fontSize: 34, lineHeight: 44, fontWeight: '700', color: UI.ink, paddingHorizontal: 4 },
   sloganGloss: { fontSize: 20, lineHeight: 26, fontWeight: '700', color: UI.ink, marginTop: 2, paddingHorizontal: 4 },
-  value: { fontSize: 15.5, lineHeight: 23, color: UI.muted, marginTop: 10, paddingHorizontal: 4, minHeight: 88 },
+  value: { fontSize: 15, lineHeight: 23, color: UI.muted, marginTop: 10, paddingHorizontal: 4, minHeight: 88 },
   talkPicture: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   slide: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 },
   // The illustration takes whatever height is left and scales to fit it.

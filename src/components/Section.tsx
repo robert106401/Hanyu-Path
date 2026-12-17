@@ -28,6 +28,6 @@ const styles = StyleSheet.create({
     backgroundColor: UI.surface,
   },
   sectionHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
-  sectionTitle: { fontSize: 18, fontWeight: '900' },
+  sectionTitle: { fontSize: 17, fontWeight: '900' },
   sectionCount: { fontSize: 14, fontWeight: '800', color: UI.muted },
 });

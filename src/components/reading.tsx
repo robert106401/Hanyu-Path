@@ -287,7 +287,7 @@ const styles = StyleSheet.create({
   rubyCell: { alignItems: 'center', paddingHorizontal: 1 },
   rubyPinyin: { fontSize: 11, color: UI.muted, fontWeight: '700', minHeight: 14 },
   rubyHanzi: { fontFamily: FONT.hanzi, color: UI.ink, lineHeight: 28 },
-  translation: { fontSize: 13.5, color: UI.muted, fontWeight: '600', marginTop: 2, lineHeight: 19 },
+  translation: { fontSize: 13, color: UI.muted, fontWeight: '600', marginTop: 2, lineHeight: 19 },
   hint: { fontSize: 12, color: UI.muted, fontWeight: '700', textAlign: 'center', paddingTop: 2 },
   wordCard: {
     flexDirection: 'row',

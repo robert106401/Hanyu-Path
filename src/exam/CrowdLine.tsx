@@ -25,5 +25,5 @@ export function useCrowdAverage(paperId: string): number | undefined {
 }
 
 const styles = StyleSheet.create({
-  crowd: { fontSize: 12.5, color: UI.muted, fontWeight: '500' },
+  crowd: { fontSize: 13, color: UI.muted, fontWeight: '500' },
 });

@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
   },
   tipTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   tipDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: COLORS.red },
-  tipTitle: { flex: 1, fontSize: 14.5, fontWeight: '800', color: UI.ink },
+  tipTitle: { flex: 1, fontSize: 14, fontWeight: '800', color: UI.ink },
   tipBody: { fontSize: 13, lineHeight: 18, color: UI.muted },
   tipButton: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8, backgroundColor: UI.bg },
   tipButtonText: { fontSize: 14, fontWeight: '800', color: UI.ink },

@@ -219,11 +219,11 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.85 },
   summary: { gap: 12, padding: 16, borderRadius: 22, borderWidth: 2, borderBottomWidth: 4, borderColor: UI.line, backgroundColor: UI.surface },
   summaryHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
-  summaryTitle: { fontSize: 18, fontWeight: '900' },
+  summaryTitle: { fontSize: 17, fontWeight: '900' },
   seeAll: { fontSize: 14, fontWeight: '700', color: UI.primaryInk },
   strip: { flexDirection: 'row', justifyContent: 'space-between' },
   counts: { flexDirection: 'row', borderTopWidth: 1, borderTopColor: UI.line, paddingTop: 10 },
   count: { flex: 1, alignItems: 'center', gap: 1 },
-  countValue: { fontSize: 16, fontWeight: '800', color: UI.ink },
+  countValue: { fontSize: 15, fontWeight: '800', color: UI.ink },
   countLabel: { fontSize: 12, color: UI.muted },
 });

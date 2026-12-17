@@ -182,10 +182,10 @@ const styles = StyleSheet.create({
   flexShrink: { flexShrink: 1 },
   footerRow: { flexDirection: 'row', gap: 10 },
   wordTag: { alignItems: 'center', backgroundColor: UI.surface, borderRadius: 18, borderWidth: 2, borderColor: UI.line, padding: 14 },
-  wordPinyin: { fontSize: 16, fontWeight: '800', color: UI.primaryInk },
+  wordPinyin: { fontSize: 15, fontWeight: '800', color: UI.primaryInk },
   word: { fontFamily: FONT.hanzi, fontSize: 40, fontWeight: '700' },
   wordGloss: { fontSize: 15, fontWeight: '700', color: UI.muted },
-  prompt: { fontSize: 15.5, lineHeight: 22, fontWeight: '700' },
+  prompt: { fontSize: 15, lineHeight: 22, fontWeight: '700' },
   input: {
     backgroundColor: UI.surface,
     borderWidth: 2,
@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     padding: 14,
     fontFamily: FONT.hanzi,
-    fontSize: 16,
+    fontSize: 15,
     lineHeight: 28,
     color: UI.ink,
     textAlignVertical: 'top',
@@ -219,5 +219,5 @@ const styles = StyleSheet.create({
   chipTextDone: { color: COLORS.jadeEdge },
   model: { backgroundColor: UI.skySoft, borderRadius: 18, padding: 14, gap: 6 },
   modelLabel: { fontSize: 12, fontWeight: '900', color: COLORS.skyEdge, letterSpacing: 0.5 },
-  modelText: { fontFamily: FONT.hanzi, fontSize: 16, lineHeight: 28 },
+  modelText: { fontFamily: FONT.hanzi, fontSize: 15, lineHeight: 28 },
 });

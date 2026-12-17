@@ -64,8 +64,8 @@ const styles = StyleSheet.create({
   perks: { marginTop: 8, borderRadius: 14, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: 16 },
   perk: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 13 },
   perkRule: { borderTopWidth: 1, borderTopColor: UI.line },
-  perkText: { flex: 1, fontSize: 14.5, lineHeight: 20, color: UI.ink },
+  perkText: { flex: 1, fontSize: 14, lineHeight: 20, color: UI.ink },
   footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 18, gap: 10, borderTopWidth: 1, borderTopColor: UI.line },
   guest: { alignItems: 'center', gap: 4, paddingTop: 6, borderTopWidth: 1, borderTopColor: UI.line, marginTop: 4 },
-  fine: { fontSize: 12.5, lineHeight: 17, color: UI.muted, textAlign: 'center' },
+  fine: { fontSize: 13, lineHeight: 17, color: UI.muted, textAlign: 'center' },
 });
