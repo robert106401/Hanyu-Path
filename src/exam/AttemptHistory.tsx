@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { Text } from '../components/Text';
-import { Button, ButtonTone } from '../components/ui';
+import { Sheet } from '../components/Sheet';
 import { Locale } from '../content/types';
 import type { ExamAttempt } from '../state/progress';
 import { COLORS, FONT, UI } from '../theme';
@@ -45,7 +45,7 @@ export function AttemptsLine(props: { title: string; attempts: readonly ExamAtte
   );
 }
 
-/** HistorySheet lists every attempt at a paper, newest first, with each part's score as a bar. */
+/** HistorySheet lists every attempt at a paper in the app's bottom sheet, newest first, with each part's score as a bar. */
 function HistorySheet(props: {
   title: string;
   attempts: readonly ExamAttempt[];
@@ -57,47 +57,37 @@ function HistorySheet(props: {
 }) {
   const { locale, colors } = props;
   return (
-    <Modal transparent visible animationType="fade" onRequestClose={props.onClose}>
-      <View style={styles.overlay}>
-        <Pressable accessibilityRole="button" accessibilityLabel={et(locale, 'close')} style={styles.dim} onPress={props.onClose} />
-        <View style={styles.sheet}>
-          <View style={styles.grab} />
-          <Text style={styles.sheetTitle} accessibilityRole="header">
-            {props.title}
-          </Text>
-          <ScrollView contentContainerStyle={styles.sheetList}>
-            {[...props.attempts].reverse().map((a) => (
-              <View key={a.at} style={styles.attempt}>
-                <View style={styles.attemptHead}>
-                  <Text style={styles.attemptTotal}>
-                    {a.total}/{a.max}
-                  </Text>
-                  {a === props.best && props.attempts.length > 1 && <Trophy />}
-                  <Text style={[styles.meta, styles.flex, styles.dateRight]}>{shortDate(a.at, locale)}</Text>
-                </View>
-                <View style={styles.parts}>
-                  {props.parts.map((p, i) => {
-                    const score = a.points[i] ?? 0;
-                    return (
-                      <View key={p.name} style={styles.part}>
-                        <View style={styles.scoreLine}>
-                          <Text style={styles.partName}>{p.name}</Text>
-                          <Text style={styles.scoreText}>{score}</Text>
-                        </View>
-                        <View style={[styles.track, { backgroundColor: colors.track }]}>
-                          <View style={[styles.fill, { width: `${Math.round((score / p.max) * 100)}%`, backgroundColor: colors.fill }]} />
-                        </View>
-                      </View>
-                    );
-                  })}
-                </View>
-              </View>
-            ))}
-          </ScrollView>
-          <Button label={et(locale, 'close')} tone={ButtonTone.Quiet} onPress={props.onClose} />
-        </View>
+    <Sheet locale={locale} onClose={props.onClose} title={props.title}>
+      <View style={styles.sheetList}>
+        {[...props.attempts].reverse().map((a) => (
+          <View key={a.at} style={styles.attempt}>
+            <View style={styles.attemptHead}>
+              <Text style={styles.attemptTotal}>
+                {a.total}/{a.max}
+              </Text>
+              {a === props.best && props.attempts.length > 1 && <Trophy />}
+              <Text style={[styles.meta, styles.flex, styles.dateRight]}>{shortDate(a.at, locale)}</Text>
+            </View>
+            <View style={styles.parts}>
+              {props.parts.map((p, i) => {
+                const score = a.points[i] ?? 0;
+                return (
+                  <View key={p.name} style={styles.part}>
+                    <View style={styles.scoreLine}>
+                      <Text style={styles.partName}>{p.name}</Text>
+                      <Text style={styles.scoreText}>{score}</Text>
+                    </View>
+                    <View style={[styles.track, { backgroundColor: colors.track }]}>
+                      <View style={[styles.fill, { width: `${Math.round((score / p.max) * 100)}%`, backgroundColor: colors.fill }]} />
+                    </View>
+                  </View>
+                );
+              })}
+            </View>
+          </View>
+        ))}
       </View>
-    </Modal>
+    </Sheet>
   );
 }
 
@@ -122,23 +112,6 @@ const styles = StyleSheet.create({
   best: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   bestText: { fontSize: 14, fontWeight: '700', color: UI.goldInk },
   historyLink: { fontSize: 13.5, fontWeight: '700', color: UI.muted },
-  overlay: { flex: 1, justifyContent: 'flex-end' },
-  dim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(34,33,42,0.42)' },
-  sheet: {
-    backgroundColor: UI.bg,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    paddingHorizontal: 20,
-    paddingTop: 10,
-    paddingBottom: 18,
-    gap: 12,
-    width: '100%',
-    maxWidth: 520,
-    maxHeight: '80%',
-    alignSelf: 'center',
-  },
-  grab: { width: 40, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, alignSelf: 'center' },
-  sheetTitle: { fontSize: 18, fontWeight: '700', color: UI.ink },
   sheetList: { gap: 12 },
   attempt: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, paddingHorizontal: 16, paddingVertical: 14, gap: 10 },
   attemptHead: { flexDirection: 'row', alignItems: 'center', gap: 6 },
