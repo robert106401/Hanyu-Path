@@ -201,7 +201,7 @@ export const WORK_2F_AD: Unit = {
         {
           kind: K.Spot,
           material: OTHER_AD,
-          question: say(['这', '个', '工作', '要求', '的', '什么', '，', '黛薇', '还', '没有', '？'], 'Which requirement of this job does Dewi not have yet?', 'Syarat apa dari pekerjaan ini yang belum dimiliki Dewi?'),
+          question: say(['这', '个', '工作', '的', '要求', '，', '黛薇', '哪个', '还', '没有', '？'], 'Which requirement of this job does Dewi not have yet?', 'Syarat apa dari pekerjaan ini yang belum dimiliki Dewi?'),
           answer: 0,
         },
         {
