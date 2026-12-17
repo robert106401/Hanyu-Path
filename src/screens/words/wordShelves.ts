@@ -86,12 +86,15 @@ export const shelfByKey = (key: string): Shelf => SHELVES.find((s) => s.key === 
 
 /**
  * learnedWords is every word taught in a finished lesson, on any line, plus the words in review
- * that the learner showed they know in a placement or jump test, or confirmed afterwards.
+ * that the learner showed they know in a placement or jump test, or confirmed afterwards. skipped lists the
+ * learner's skipped units, whose names count as learned.
  */
-export function learnedWords(completed: readonly string[], deck: Deck = {}): ReadonlySet<WordId> {
+export function learnedWords(completed: readonly string[], deck: Deck = {}, skipped: readonly string[] = []): ReadonlySet<WordId> {
   const done = new Set(completed);
-  const taught = ALL_UNITS.flatMap((u) => u.lessons.filter((l) => done.has(l.id)).flatMap((l) => l.teaches));
-  return new Set([...taught, ...Object.keys(deck).filter((w): w is WordId => w in WORDS)]);
+  const finished = ALL_UNITS.flatMap((u) => u.lessons.filter((l) => done.has(l.id)).flatMap((l) => l.teaches));
+  // Names in a skipped unit (丽娜, 李明…) are never checked, so they count as learned with the unit rather than stay locked.
+  const names = COURSE.filter((u) => skipped.includes(u.id)).flatMap(taught).filter((w) => getWord(w).proper);
+  return new Set([...finished, ...names, ...Object.keys(deck).filter((w): w is WordId => w in WORDS)]);
 }
 
 /** WordStatus is where a word stands for the learner: learned, skipped at the start and not checked yet, or not reached yet. */

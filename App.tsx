@@ -530,6 +530,7 @@ function Main() {
               completed={progress.completed}
               line={progress.line}
               deck={progress.deck}
+              skipped={progress.skipped}
               toConfirm={wordsToConfirm(progress)}
               locale={progress.locale}
               onReview={() => {

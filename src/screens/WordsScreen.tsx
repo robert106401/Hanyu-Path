@@ -91,7 +91,9 @@ export function WordsScreen(props: {
   completed: readonly string[];
   line: LineId;
   deck: Deck;
-  /** toConfirm lists words from tested-out units the learner has not confirmed yet. */
+  /** skipped lists the units the learner skipped at placement or by a jump test. */
+  skipped: readonly string[];
+  /** toConfirm lists words from skipped units the learner has not checked yet. */
   toConfirm: readonly WordId[];
   locale: Locale;
   onReview: () => void;
@@ -99,7 +101,7 @@ export function WordsScreen(props: {
   onConfirm: (words: readonly WordId[]) => void;
 }) {
   const { locale, deck, completed } = props;
-  const learned = learnedWords(completed, deck);
+  const learned = learnedWords(completed, deck, props.skipped);
   // Words learned since the last visit light up once; the visit is recorded when the page first lays out.
   const [lit] = useState(() => newlyLearned(learned));
   const recorded = useRef(false);
@@ -519,15 +521,17 @@ function SkippedNote(props: { words: number; locale: Locale; onCheck: () => void
   const { locale } = props;
   return (
     <View style={styles.skippedNote}>
-      <Text style={styles.skippedTitle}>{pt(locale, 'skippedUnitTitle')}</Text>
+      <View style={styles.skippedHead}>
+        <Text style={styles.skippedTitle}>{pt(locale, 'skippedUnitTitle')}</Text>
+        <Pressable
+          accessibilityRole="button"
+          onPress={props.onCheck}
+          style={({ pressed }) => [styles.skippedButton, pressed && { opacity: 0.85 }]}
+        >
+          <Text style={styles.skippedButtonText}>{pt(locale, 'checkUnit', { n: props.words })}</Text>
+        </Pressable>
+      </View>
       <Text style={styles.skippedHint}>{pt(locale, 'skippedUnitHint')}</Text>
-      <Pressable
-        accessibilityRole="button"
-        onPress={props.onCheck}
-        style={({ pressed }) => [styles.skippedButton, pressed && { opacity: 0.85 }]}
-      >
-        <Text style={styles.skippedButtonText}>{pt(locale, 'checkUnit', { n: props.words })}</Text>
-      </Pressable>
     </View>
   );
 }
@@ -651,10 +655,11 @@ const styles = StyleSheet.create({
   footNotYet: { backgroundColor: UI.bg },
   skippedPill: { flexShrink: 0, borderRadius: 999, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.bg, paddingHorizontal: 7, paddingVertical: 1 },
   skippedPillText: { fontSize: 11, fontWeight: '800', color: UI.muted },
-  skippedNote: { gap: 4, marginHorizontal: BLOCK_PAD, marginBottom: 10, padding: 12, borderRadius: 12, backgroundColor: UI.bg },
-  skippedTitle: { fontSize: 14, fontWeight: '900' },
+  skippedHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  skippedNote: { gap: 6, marginHorizontal: BLOCK_PAD, marginBottom: 10, padding: 12, borderRadius: 12, backgroundColor: UI.bg },
+  skippedTitle: { flex: 1, fontSize: 14, fontWeight: '900' },
   skippedHint: { fontSize: 12.5, lineHeight: 18, fontWeight: '600', color: UI.muted },
-  skippedButton: { alignSelf: 'flex-start', marginTop: 6, borderRadius: 10, backgroundColor: UI.primary, paddingHorizontal: 14, paddingVertical: 8 },
+  skippedButton: { borderRadius: 10, backgroundColor: UI.primary, paddingHorizontal: 14, paddingVertical: 8 },
   skippedButtonText: { color: '#fff', fontSize: 13.5, fontWeight: '900' },
   pinyin: { fontSize: 11.5, fontWeight: '700', color: UI.primary },
   hanzi: { fontFamily: FONT.hanzi, fontSize: 24, lineHeight: 31, fontWeight: '700' },
