@@ -44,7 +44,7 @@ App 读一个 JSON（UPER 后台导出或 UPER 维护的表格转出），结构
 
 ## 入口
 
-- Explore 底栏标签：第一个分区 Study in China（默认打开），顺序 Study in China · Courses · Express Line。
+- Explore 底栏标签：分区顺序 Courses · Express Line · Study in China（Hui 12-17 定放最后），默认打开 Courses；从留学线首页和自测报告进来时直接打开 Study in China。
 - Learn › 留学线首页底部虚线入口：“免费奖学金自测、院校、奖学金和顾问”→ Explore › Study in China。
 - 自测报告里：继续 HSK（Learn 切到 HSK 线）、CSCA 模拟考（Exams › CSCA）、看奖学金（资料库）、UPER 定制报告。
 

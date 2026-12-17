@@ -44,6 +44,51 @@ export const MAX_HIGHLIGHTS = 3;
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: '1.3.2',
+    date: '2026-12-17',
+    highlights: [
+      {
+        kind: NoteKind.Improved,
+        text: { en: 'Teachers from China, easy to spot', id: 'Guru dari Tiongkok, mudah terlihat' },
+        why: {
+          en: 'Live classes in Explore now show clearly which ones a teacher from China leads, with the exact price per lesson.',
+          id: 'Kelas live di Jelajah kini jelas menunjukkan mana yang diajar guru dari Tiongkok, dengan harga pasti per pertemuan.',
+        },
+      },
+    ],
+    notes: [],
+  },
+  {
+    version: '1.3.1',
+    date: '2026-12-17',
+    highlights: [
+      {
+        kind: NoteKind.Improved,
+        text: { en: 'A clearer bottom bar with new icons', id: 'Bilah bawah lebih jelas dengan ikon baru' },
+        why: {
+          en: 'Learn, Review, Explore, Exams, Talk, in the order you use them. A number on Review shows what is due today; a dot on Explore or Exams means something new was added.',
+          id: 'Belajar, Ulang, Jelajah, Ujian, Bicara, sesuai urutan kamu memakainya. Angka di Ulang menunjukkan yang perlu diulang hari ini; titik di Jelajah atau Ujian berarti ada yang baru.',
+        },
+      },
+    ],
+    notes: [],
+  },
+  {
+    version: '1.3.0',
+    date: '2026-12-17',
+    highlights: [
+      {
+        kind: NoteKind.New,
+        text: { en: 'Help us improve Mandarin Lines, in Me › Privacy', id: 'Bantu kami menyempurnakan Mandarin Lines, di Saya › Privasi' },
+        why: {
+          en: 'Anonymous data shows us which lessons are too hard and where learners get stuck, so we fix those first. You can turn it off at any time.',
+          id: 'Data anonim menunjukkan pelajaran mana yang terlalu sulit dan di mana pelajar kesulitan, jadi itu yang kami perbaiki dulu. Kamu bisa mematikannya kapan saja.',
+        },
+      },
+    ],
+    notes: [],
+  },
+  {
     version: '1.2.0',
     date: '2026-12-16',
     highlights: [

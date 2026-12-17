@@ -114,12 +114,17 @@
 
 - 会员与收费（Hui 12-16 定）：入口在 Me 页菜单第一行 Membership，进二级全屏页（`src/screens/account/MembershipPage.tsx`）。User Trial 期间全部功能不限量开放（Hui 12-16：文案说“全部功能已解锁、不限量”，不说“免费”，免得和 Free 套餐混淆；欢迎反馈，WhatsApp 测试群链接有了才显示按钮），页面顶部是种子用户招募卡（游客主按钮“Sign in to join”，已登录显示“已是种子用户”），下面是三档计划的对比表（Hui 12-16 在两版中选定：手机上用一张表，每行一个权益、三档各一窄列，打勾或写数量；点列名切换顶部显示的档位和价格），价格写明是计划价。权益规则只写在 `src/membership/plans.ts`，页面和功能判断都从那里读。三档用“分量”区分而不用色相：Free 中性灰、Plus 主色、Pro 实心墨色；不用红/青绿/蓝/紫/琥珀这些线路色，免得被当成某条线。还没做出来的功能所在的档标“Coming soon”，不标“Open now”。以后上线付费时：升级提示只在用户碰到付费功能时出现，绝不打断一节课，用底部半屏面板，不用全屏弹窗；等级和价格以方案文档为准（https://claude.ai/artifact/LLwwopetruJNG171xDXboE）。
 
-- 留学咨询（Hui 12-16 定，详见 [study-advice.md](study-advice.md)）：Explore 第一个分区 Study in China，一页三层，按“先免费自测 → 再找顾问 → 随时查资料”的顺序排：奖学金自测卡（主入口）→ UPER 定制报告卡 → “Find and compare”三行（奖学金、院校与专业、招生资讯）。自测走一题一屏的全屏流程（共用 `StepFrame`，每步可返回），报告页 ✕ 关闭；报告里“还差什么”的每一条都要连到 App 里能马上做的事（继续 HSK、CSCA 模拟考、看奖学金）。合作方交付的服务（咨询报告）只做说明+预约导流，价格由合作方告知，App 不写价格。学习数据发给合作方前要学习者自己打开开关（默认关）。合作方提供的数据每条显示“Checked 日期”和官方链接；没数据时显示“即将上线”，示例数据只在 `?preview=study` 预览里出现且每条标 Sample。
+- Explore 课程卡（Hui 12-17）：“Teacher from China”是 UPER 课的价值差异点，做成级别下方的主色小标签，不混在灰色小字里；每节课价格直接写算出的数，不加约等号（和“时长不写约等号”同理）。
+- 留学咨询（Hui 12-16 定，详见 [study-advice.md](study-advice.md)）：Explore 的 Study in China 分区（Hui 12-17 定排在 Courses、Express Line 之后），一页三层，按“先免费自测 → 再找顾问 → 随时查资料”的顺序排：奖学金自测卡（主入口）→ UPER 定制报告卡 → “Find and compare”三行（奖学金、院校与专业、招生资讯）。自测走一题一屏的全屏流程（共用 `StepFrame`，每步可返回），报告页 ✕ 关闭；报告里“还差什么”的每一条都要连到 App 里能马上做的事（继续 HSK、CSCA 模拟考、看奖学金）。合作方交付的服务（咨询报告）只做说明+预约导流，价格由合作方告知，App 不写价格。学习数据发给合作方前要学习者自己打开开关（默认关）。合作方提供的数据每条显示“Checked 日期”和官方链接；没数据时显示“即将上线”，示例数据只在 `?preview=study` 预览里出现且每条标 Sample。
 
 ## 3.1 导航结构（Hui 已定，现状）
 
-- 底栏 5 个，顺序 Learn · Talk · Explore · Review · Exams，**Explore 居中**（未来的重要营收模块，要显眼）。Review 一格包含 Words / Grammar / Videos / Mistakes。
+- 底栏 5 个，顺序 Learn · Review · Explore · Exams · Talk（12-17 Hui 定），**Explore 居中**（未来的重要营收模块，要显眼）。Review 一格包含 Words / Grammar / Videos / Mistakes。
+- 底栏图标（12-17 Hui 选 C “线路站点”）：按 Mandarin Lines 换乘站 logo 的地铁线语言画，24 网格、2 点圆头线条，每个图标带一个“站点圆环”（Learn 两站一段线、Review 回环线、Explore 指南针、Exams 终点旗、Talk 对话气泡）。未选中线条用 `UI.muted`、站点空心；选中线条和站点用 `UI.primary`、站点填实，并在底栏顶边亮一段 28×3 的主色线（像地铁图上点亮的一段），不加衬底方框。图标只在 `TabBar.tsx` 里用 SVG 画，颜色跟主题走，不用图片。
+- 底栏角标（12-17 定）：**数字 = 今天要做的事**，只用在 Review（到期复习词 + 未订正错题），超过 99 显示 99+，清零即消失。**圆点 = 有新东西**，不带数字：Explore 新增合作课程/班级、Exams 新增模拟卷时亮，点开该标签就灭（本机记在 `mandarinlines.tabsSeen`，首次使用不亮；逻辑在 `src/state/tabNews.ts`）。Learn、Talk 不加角标；一格最多一个标记；颜色用主题主色，不用警告红；不用角标做营销提醒。
 - **Me 不在底栏**：从首页顶栏左侧“头像+连续天数+经验”整块进入（游客显示空头像）。打开 Me 时底栏不高亮任何一格，Me 顶部 ‹ 回 Learn。
+- 授权和隐私类开关的文案（Hui 12-17 定）：标题写这件事对用户的好处，不写技术动作。例：写 “Help us improve Mandarin Lines”，不写 “Share anonymous usage data”；说明先讲能让产品哪里变好，再讲匿名、可随时关。
+- 开关（12-17 设计审核定）：一律用共用组件 `src/components/Toggle.tsx`，不直接用 React Native 的 `Switch`。开时轨道 `UI.primary`、关时 `UI.muted`（在卡片上对比度 ≥3:1，夜间主题也看得见），圆点 `UI.surface`，颜色跟主题走。例：Me › Privacy 的使用数据开关、留学咨询“发送学习数据”开关。
 - 首页顶部常驻线路切换（`LineSwitch`，HSK 与各专线并列，选为目标的线带小星），线路图从顶栏 Map 按钮打开。
 - 首次打开的顺序：介绍页（品牌+产品价值）→ 登录前门（Google / 邮箱 / 游客）→ 学习目的（可多选）→ 选级别 → 线路图 → 首页。登录页之前的介绍页不放“Already have an account? Sign in”。
 
@@ -157,7 +162,7 @@ Hui 12-16 定：**Codex 或任何出图工具做设计，都要按规范来，�
 | 启动画面 | `assets/splash-icon.png`、`app.json`、`public/index.html` | 底色 `#FBFAF7`，居中：品牌图标约 96 点 + 产品名 + 英印双语口号；PNG 由代码排字，≤60 KB | [image-spec.md](image-spec.md) §2.2 |
 | 介绍页配图 | `assets/art/intro/` | 640×500 WebP，≤32 KB，不透明浅底、代码裁 16 点圆角；只占示意图区，带数据的站数字保留 | [image-spec.md](image-spec.md) §2.3 |
 | 分享卡 | `src/sharing/render.web.ts`（`assets/art/share/` 暂不用） | 一张卡一个底色（route 夜色/proof 纸色）、只用所属线路一种强调色、其余中性色、不用彩色大色块和背景图，文字对比度 ≥4.5:1 | [image-spec.md](image-spec.md) §2.4 |
-| Explore 课程卡封面 | `assets/art/explore/` | 12-16 Hui 定：左侧小图约 72×72 点，144×144 WebP ≤12 KB，主体居中，一屏至少 3 张课程卡（按班型 3 张 + Express Line 1 张）；顾问小图 192×192 ≤12 KB | [image-spec.md](image-spec.md) §2.5 |
+| Explore 课程卡封面 | `assets/art/explore/` | 12-16 Hui 定小图约 72×72 点（12-17 改：课程卡小图放卡片右上角，Express Line 仍在左侧），144×144 WebP ≤12 KB，主体居中，一屏至少 3 张课程卡（按班型 3 张 + Express Line 1 张）；顾问小图 192×192 ≤12 KB | [image-spec.md](image-spec.md) §2.5 |
 | 以后的新类型 | 待定 | **开工前先写规格行**（尺寸、格式、体积、构图、留给文字的位置、深浅主题），Hui 认可后补进本表和 image-spec.md | — |
 
 出图流程（Codex 也一样）：
