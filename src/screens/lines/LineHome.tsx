@@ -50,10 +50,7 @@ const LINE_COPY = {
   exploreLink: { en: 'Open in', id: 'Buka di' },
   story: { en: "Rizky and Ayu's year", id: 'Setahun Rizky dan Ayu' },
   cscaTitle: { en: 'CSCA · China Scholastic Competency Assessment', id: 'CSCA · Tes Kompetensi Akademik Tiongkok' },
-  cscaFormatChinese: { en: '90 minutes · 80 multiple-choice questions · in Chinese only', id: '90 menit · 80 soal pilihan ganda · hanya dalam bahasa Mandarin' },
-  cscaFormatScience: { en: '60 minutes · 48 single-choice questions · in Chinese or English', id: '60 menit · 48 soal pilihan tunggal · dalam bahasa Mandarin atau Inggris' },
   cscaSoon: { en: 'Practice for this subject is coming soon.', id: 'Latihan untuk mata uji ini segera hadir.' },
-  cscaNote: { en: 'Unofficial practice with original questions. Check the official CSCA notice for current rules.', id: 'Latihan tidak resmi dengan soal orisinal. Cek pengumuman resmi CSCA untuk aturan terbaru.' },
   cscaLink: { en: 'Applying to a degree? CSCA prep is its own line', id: 'Mau daftar S1? Persiapan CSCA ada di jalurnya sendiri' },
   cscaOpen: { en: 'Open CSCA', id: 'Buka CSCA' },
   forkHint: { en: 'Put what you learned to use →', id: 'Pakai yang sudah kamu pelajari →' },
@@ -712,12 +709,6 @@ export function ExamHall(props: LineHomeProps) {
         })}
       </View>
       <StationArt line={line} section={section} />
-      <View style={[styles.examFormat, { backgroundColor: lineSoft(line.id, line.soft) }]}>
-        <Text style={[styles.examFormatText, { color: lineInk(line.id, line.edge) }]}>
-          {(section.id === 'chinese' ? LINE_COPY.cscaFormatChinese : LINE_COPY.cscaFormatScience)[locale]}
-        </Text>
-        <Text style={styles.examNote}>{LINE_COPY.cscaNote[locale]}</Text>
-      </View>
       <EarlyNote line={line} completed={completed} locale={locale} />
       {built ? (
         <Stops section={section} {...props} />
@@ -853,8 +844,6 @@ const styles = StyleSheet.create({
   subjects: { flexDirection: 'row', gap: 8 },
   subject: { flex: 1, alignItems: 'center', gap: 2, borderWidth: 1.5, borderRadius: 14, paddingVertical: 10, backgroundColor: UI.surface },
   subjectGlyph: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
-  examFormat: { borderRadius: RADIUS.md, paddingHorizontal: 12, paddingVertical: 10, gap: 4 },
-  examFormatText: { fontSize: 14, fontWeight: '800' },
   examNote: { fontSize: 13, color: UI.muted, lineHeight: 17 },
   examSoon: { alignItems: 'center', gap: 6, borderWidth: 1.5, borderStyle: 'dashed', borderRadius: RADIUS.lg, padding: 24 },
   examSoonGlyph: { fontSize: 44, fontWeight: '900', fontFamily: FONT.hanzi },
