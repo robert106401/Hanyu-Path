@@ -171,7 +171,7 @@ export const STUDY_ARRIVE_ENROL: Unit = {
           history: [],
           prompt: say(['里兹基', '，', '欢迎', '！', '护照', '和', '照片', '都', '带', '了', '吗', '？'], 'Welcome, Rizky! Have you brought your passport and photos?', 'Selamat datang, Rizky! Paspor dan fotonya sudah dibawa?'),
           options: [
-            { reply: say(['带', '了', '。', '这', '是', '护照', '，', '照片', '和', '学校', '的', '通知', '。'], "Yes. Here are my passport, photos and the university's notice.", 'Sudah. Ini paspor, foto, dan surat dari kampus.') },
+            { reply: say(['带', '了', '。', '这', '是', '护照', '、', '照片', '和', '学校', '的', '通知', '。'], "Yes. Here are my passport, photos and the university's notice.", 'Sudah. Ini paspor, foto, dan surat dari kampus.') },
             {
               reply: say(['周老师', '好', '，', '我', '很', '好', '。'], "Hello Ms Zhou, I'm fine.", 'Halo Bu Zhou, saya baik.'),
               reaction: say(['好', '。', '那', '你', '的', '护照', '和', '照片', '呢', '？'], 'Good. And your passport and photos?', 'Baik. Lalu paspor dan fotomu?'),
@@ -233,7 +233,7 @@ export const STUDY_ARRIVE_ENROL: Unit = {
             { reply: say(['谢谢', '周老师', '！', '如果', '丢', '了', '怎么', '办', '？'], 'Thank you, Ms Zhou! What if I lose it?', 'Terima kasih, Bu Zhou! Kalau hilang bagaimana?') },
             {
               reply: say(['我', '可以', '要', '两', '张', '吗', '？'], 'Can I have two?', 'Boleh minta dua?'),
-              reaction: say(['一', '个', '人', '只', '有', '一', '张', '，', '别', '丢', '了', '。'], "It's one per person. Don't lose it.", 'Satu orang hanya satu kartu, jangan sampai hilang.'),
+              reaction: say(['一', '个', '人', '只_zhi', '有', '一', '张', '，', '别', '丢', '了', '。'], "It's one per person. Don't lose it.", 'Satu orang hanya satu kartu, jangan sampai hilang.'),
             },
           ],
           answer: 1,

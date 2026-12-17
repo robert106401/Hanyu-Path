@@ -1,9 +1,9 @@
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
-import Animated from 'react-native-reanimated';
+import Animated, { type CSSAnimationProperties } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { speakChinese } from '../audio';
-import { playbackKey, useIsPlaying } from '../playback';
+import { playbackKey, useBeat, useIsPlaying } from '../playback';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import type { Locale, Sentence } from '../content/types';
 import { useThemeStyle } from '../appearance/store';
@@ -12,6 +12,9 @@ import { PinyinMode, useReading } from './readingMode';
 import { Text } from './Text';
 import { SCENE_INK } from './SceneWordTag';
 import { getWord, isWordId, type WordId } from '../content/words';
+import { neutralTonesOf, type NeutralTone } from '../content/neutralTone';
+import { NeutralToneSheet, NeutralToneTip } from './NeutralToneSheet';
+import { Intro, markIntroSeen, useIntroOwner, useIntroSeen } from '../state/introsSeen';
 
 /** ButtonTone selects the colour scheme of a Button. */
 export const ButtonTone = { Primary: 'primary', Good: 'good', Bad: 'bad', Quiet: 'quiet', Reward: 'reward' } as const;
@@ -122,6 +125,15 @@ const SNAIL = 'M3 18h13a4 4 0 0 0 4-4V8.5a1.2 1.2 0 0 1 2.4 0M7.5 18a5 5 0 1 1 8
 /** WAVE_PULSE fades a sound wave in and out; the far wave runs a beat later, so sound seems to travel out. */
 const WAVE_PULSE = { '0%': { opacity: 0.15 }, '50%': { opacity: 1 }, '100%': { opacity: 0.15 } };
 
+/** WAVE_BEAT lights a sound wave on one syllable and lets it settle back, once per syllable read. */
+const WAVE_BEAT = { from: { opacity: 1 }, to: { opacity: 0.3 } };
+
+/** waveMotion is how one wave moves: a single beat per syllable once the voice reports its pace, else a steady loop. */
+const waveMotion = (beat: number, delay: number): CSSAnimationProperties =>
+  beat > 0
+    ? { animationName: WAVE_BEAT, animationDuration: '420ms', animationDelay: `${delay * 0.35}ms`, animationTimingFunction: 'ease-out', animationFillMode: 'both' }
+    : { animationName: WAVE_PULSE, animationDuration: '900ms', animationDelay: `${delay}ms`, animationIterationCount: 'infinite' };
+
 /** HALO_PULSE grows a soft ring out of the button while it plays. */
 const HALO_PULSE = { from: { opacity: 0.55, transform: [{ scale: 1 }] }, to: { opacity: 0, transform: [{ scale: 1.45 }] } };
 
@@ -153,6 +165,7 @@ export function SpeakButton(props: { text: string; size?: number; slow?: boolean
   const size = props.size ?? 44;
   const slow = props.slow ?? false;
   const playing = useIsPlaying(playbackKey(props.text, slow));
+  const beat = useBeat(playbackKey(props.text, slow));
   // The refined look draws an outlined button with a blue glyph; playing fills it in like the playful one.
   const refined = useThemeStyle() === ThemeStyle.Refined;
   const filled = playing || !refined;
@@ -191,10 +204,11 @@ export function SpeakButton(props: { text: string; size?: number; slow?: boolean
           ) : (
             <View style={{ width: icon, height: icon }}>
               <Glyph size={icon} d={SPEAKER} color={glyph} fill />
-              <Animated.View style={[StyleSheet.absoluteFill, playing && { animationName: WAVE_PULSE, animationDuration: '900ms', animationDelay: '0ms', animationIterationCount: 'infinite' }]}>
+              {/* Keyed by the syllable count, so each syllable restarts the waves' beat: they follow the reading. */}
+              <Animated.View key={`near-${beat}`} style={[StyleSheet.absoluteFill, playing && waveMotion(beat, 0)]}>
                 <Glyph size={icon} d={WAVE_NEAR} color={glyph} />
               </Animated.View>
-              <Animated.View style={[StyleSheet.absoluteFill, playing && { animationName: WAVE_PULSE, animationDuration: '900ms', animationDelay: '250ms', animationIterationCount: 'infinite' }]}>
+              <Animated.View key={`far-${beat}`} style={[StyleSheet.absoluteFill, playing && waveMotion(beat, 250)]}>
                 <Glyph size={icon} d={WAVE_FAR} color={glyph} />
               </Animated.View>
             </View>
@@ -212,7 +226,7 @@ export function SpeakButton(props: { text: string; size?: number; slow?: boolean
 export function SceneHanzi(props: { sentence: Sentence }) {
   return props.sentence.tokens.map((t, i) => {
     const w = isWordId(t) ? getWord(t) : null;
-    if (!w?.scene) return t === '，' || t === '。' || t === '？' || t === '！' ? t : (w?.hanzi ?? t);
+    if (!w?.scene) return w?.hanzi ?? t;
     return (
       <Text key={i} style={styles.sceneWord}>
         {w.hanzi}
@@ -236,12 +250,25 @@ export function RubyLine(props: {
   focus?: WordId;
   /** onlyFocusPinyin leaves the other words bare, for levels that hide pinyin. */
   onlyFocusPinyin?: boolean;
+  /**
+   * inAnswer is set when the line is an answer option: the light reading still shows, but the
+   * neutral-tone dot is left off so a tap always picks the answer.
+   */
+  inAnswer?: boolean;
+  locale?: Locale;
 }) {
-  const cells: { pinyin: string; hanzi: ReactNode[]; focus: boolean }[] = [];
+  const reading = useReading();
+  const [explained, setExplained] = useState<NeutralTone | null>(null);
+  const tipSeen = useIntroSeen(Intro.NeutralTone);
+  const lineId = useId();
+  const [tipX, setTipX] = useState<number | null>(null);
+  const light = neutralTonesOf(props.sentence.tokens);
+  const cells: { pinyin: string; hanzi: ReactNode[]; focus: boolean; tone?: NeutralTone }[] = [];
   props.sentence.tokens.forEach((t, i) => {
     const w = isWordId(t) ? getWord(t) : null;
     const focus = t === props.focus;
-    const pinyin = w && (focus || !props.onlyFocusPinyin) ? w.pinyin : '';
+    const shown = w && (focus || !props.onlyFocusPinyin);
+    const pinyin = shown ? (light[i]?.pinyin ?? w.pinyin) : '';
     const hanzi = w?.scene && !focus ? (
       <Text key={i} style={styles.sceneWord}>
         {w.hanzi}
@@ -251,7 +278,7 @@ export function RubyLine(props: {
     );
     const last = cells[cells.length - 1];
     if (!w && last) last.hanzi.push(hanzi);
-    else cells.push({ pinyin, hanzi: [hanzi], focus });
+    else cells.push({ pinyin, hanzi: [hanzi], focus, tone: shown && !props.inAnswer && !reading.test ? light[i] : undefined });
   });
   const hanziStyle = [
     styles.hanzi,
@@ -259,29 +286,88 @@ export function RubyLine(props: {
     props.color ? { color: props.color } : null,
     props.weight ? { fontWeight: props.weight } : null,
   ];
-  return (
+  const locale = props.locale ?? reading.locale ?? 'en';
+  // A line with a neutral-tone dot gives every word the dot's row, so pinyin and hanzi stay level.
+  const dotted = cells.some((c) => c.tone);
+  // The first dot a learner ever meets pulses and carries a one-time tip under it; when several
+  // lines on a screen have dots, only the first one mounted shows the tip.
+  const firstDot = cells.findIndex((c) => c.tone);
+  const ownsTip = useIntroOwner(Intro.NeutralTone, lineId, !tipSeen && firstDot >= 0);
+  const tipCell = ownsTip && !tipSeen ? firstDot : -1;
+  const line = (
     <View style={styles.ruby}>
-      {cells.map((c, i) => (
-        <View key={i} style={styles.rubyCell}>
+      {cells.map((c, i) => {
+        const pinyin = (
           <Text style={[styles.rubyPinyin, props.pinyinColor ? { color: props.pinyinColor } : null, c.focus && styles.focus]}>
             {c.pinyin || ' '}
           </Text>
-          <Text style={[hanziStyle, c.focus && styles.focus]}>{c.hanzi}</Text>
-        </View>
-      ))}
+        );
+        const hanzi = <Text style={[hanziStyle, c.focus && styles.focus]}>{c.hanzi}</Text>;
+        const tone = c.tone;
+        if (!tone)
+          return (
+            <View key={i} style={styles.rubyCell}>
+              {pinyin}
+              {dotted && <View style={styles.dotRow} />}
+              {hanzi}
+            </View>
+          );
+        return (
+          <Pressable
+            key={i}
+            style={styles.rubyCell}
+            hitSlop={8}
+            onPress={() => {
+              markIntroSeen(Intro.NeutralTone);
+              setExplained(tone);
+            }}
+            onLayout={i === tipCell ? (e) => setTipX(e.nativeEvent.layout.x + e.nativeEvent.layout.width / 2) : undefined}
+            accessibilityRole="button"
+            accessibilityLabel={`${c.pinyin}, ${NEUTRAL_LABEL[locale]}`}
+          >
+            {pinyin}
+            <View style={styles.dotRow}>
+              {i === tipCell && <Animated.View style={[styles.dotHalo, DOT_HALO]} />}
+              <View style={styles.lightDot} />
+            </View>
+            {hanzi}
+          </Pressable>
+        );
+      })}
+      {explained && <NeutralToneSheet tone={explained} locale={locale} onClose={() => setExplained(null)} />}
+    </View>
+  );
+  if (tipCell < 0) return line;
+  return (
+    <View>
+      {line}
+      {tipX !== null && <NeutralToneTip locale={locale} arrowX={tipX} />}
     </View>
   );
 }
 
+/** DOT_HALO pulses a soft ring out of the first neutral-tone dot, like the playing speaker's halo. */
+const DOT_HALO: CSSAnimationProperties = { animationName: HALO_PULSE, animationDuration: '1400ms', animationIterationCount: 'infinite' };
+
+/** NEUTRAL_LABEL is what a screen reader says for a syllable marked with a neutral-tone dot. */
+const NEUTRAL_LABEL = { en: 'neutral tone here, tap for why', id: 'nada netral di sini, ketuk untuk penjelasan' } as const;
+
 /** HanziLine shows hanzi with pinyin above, word by word when given the sentence; tap levels hide the pinyin until tapped. */
-export function HanziLine(props: { hanzi: string; pinyin: string; size?: number; sentence?: Sentence; focus?: WordId }) {
+export function HanziLine(props: { hanzi: string; pinyin: string; size?: number; sentence?: Sentence; focus?: WordId; locale?: Locale }) {
   const size = props.size ?? 26;
-  const hidden = useReading().pinyin === PinyinMode.Tap;
+  const { pinyin } = useReading();
+  const hidden = pinyin === PinyinMode.Tap;
   const [revealed, setRevealed] = useState(false);
+  if (pinyin === PinyinMode.Off)
+    return (
+      <Text style={[styles.hanzi, { fontSize: size, lineHeight: size * 1.35 }]}>
+        {props.sentence ? <SceneHanzi sentence={props.sentence} /> : props.hanzi}
+      </Text>
+    );
   if (props.sentence && (!hidden || revealed || props.focus))
     return (
       <Pressable disabled={!hidden} onPress={() => setRevealed(!revealed)} accessibilityLabel={props.pinyin}>
-        <RubyLine sentence={props.sentence} size={size} focus={props.focus} onlyFocusPinyin={hidden && !revealed} />
+        <RubyLine sentence={props.sentence} size={size} focus={props.focus} onlyFocusPinyin={hidden && !revealed} locale={props.locale} />
       </Pressable>
     );
   return (
@@ -301,18 +387,18 @@ export function SentenceView(props: { sentence: Sentence; locale?: Locale; size?
     <View style={styles.sentence}>
       <SpeakButton text={text} size={40} />
       <View style={styles.flexShrink}>
-        <HanziLine hanzi={text} pinyin={sentencePinyin(props.sentence)} size={props.size ?? 22} sentence={props.sentence} focus={props.focus} />
+        <HanziLine hanzi={text} pinyin={sentencePinyin(props.sentence)} size={props.size ?? 22} sentence={props.sentence} focus={props.focus} locale={props.locale} />
         {props.locale && <Text style={styles.gloss}>{props.sentence.gloss[props.locale]}</Text>}
       </View>
     </View>
   );
 }
 
-/** SpeechBubble is the rounded bubble a character speaks from, with a tail pointing left. */
-export function SpeechBubble(props: { children: ReactNode }) {
+/** SpeechBubble is the rounded bubble a character speaks from, with a tail pointing left unless tail is false. */
+export function SpeechBubble(props: { children: ReactNode; tail?: boolean }) {
   return (
     <View style={styles.bubbleRow}>
-      <View style={styles.tail} />
+      {props.tail !== false && <View style={styles.tail} />}
       <View style={styles.bubble}>{props.children}</View>
     </View>
   );
@@ -408,6 +494,17 @@ const styles = StyleSheet.create({
   pinyin: { color: UI.muted, fontSize: 15, fontWeight: '700' },
   ruby: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', columnGap: 3 },
   rubyCell: { alignItems: 'center' },
+  /** lightDot sits under a syllable read in the neutral tone (design-system.md §3 轻声提示). */
+  lightDot: { width: 5, height: 5, borderRadius: 3, backgroundColor: COLORS.red },
+  dotRow: { height: 7, alignItems: 'center', justifyContent: 'center' },
+  /** dotHalo rings the first dot a learner meets until its tip is closed. */
+  dotHalo: {
+    position: 'absolute',
+    width: 15,
+    height: 15,
+    borderRadius: 8,
+    backgroundColor: COLORS.red,
+  },
   focus: { color: UI.goldInk, fontWeight: '900' },
   rubyPinyin: { color: UI.muted, fontSize: 13, fontWeight: '700', lineHeight: 17 },
   hanzi: { fontFamily: FONT.hanzi, fontWeight: '700', color: UI.ink },

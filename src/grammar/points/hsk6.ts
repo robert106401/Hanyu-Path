@@ -2,7 +2,7 @@ import { mistake as m, point as p, type PointText } from '../define';
 
 /** HSK6_POINTS is the grammar book's text for 六级 points 410–459. */
 export const HSK6_POINTS: readonly PointText[] = [
-  p(410, ['Word starts: 超—, 多—, 反—, 无—', 'Awalan: 超—, 多—, 反—, 无—'], '超 / 多 / 反 / 无 / 亚 / 准 + word', [
+  p(410, ['Word starts: 超—, 多—, 反—, 无—, 亚—, 准—', 'Awalan: 超—, 多—, 反—, 无—, 亚—, 准—'], '超 / 多 / 反 / 无 / 亚 / 准 + word', [
     '超 is "super-", 多 "multi-", 反 "anti-", 无 "without", 亚 "sub- / second" and 准 "nearly / future".',
     '超 berarti "super-", 多 "multi-", 反 "anti-", 无 "tanpa", 亚 "sub- / kedua" dan 准 "calon / hampir".',
   ]),
@@ -14,7 +14,7 @@ export const HSK6_POINTS: readonly PointText[] = [
     '人家 means "other people" or a specific "they", and in speech can even mean "me".',
     '人家 berarti "orang lain" atau "dia" tertentu, dan dalam percakapan bisa berarti "aku".',
   ]),
-  p(413, ['Measure words: 串, 滴, 枝, 扇', 'Kata penggolong: 串, 滴, 枝, 扇'], 'number + 串 / 滴 / 枝 / 扇 / 卷 + noun', [
+  p(413, ['Measure words: 串, 滴, 枝, 扇, 卷', 'Kata penggolong: 串, 滴, 枝, 扇, 卷'], 'number + 串 / 滴 / 枝 / 扇 / 卷 + noun', [
     '串 is for strings of things, 滴 drops, 枝 stems, 扇 doors or windows, and 卷 rolls or volumes.',
     '串 untuk untaian, 滴 tetesan, 枝 tangkai, 扇 pintu atau jendela, dan 卷 gulungan atau jilid.',
   ]),

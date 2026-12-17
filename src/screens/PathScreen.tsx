@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react';
+import { memo, useDeferredValue, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
-import Animated, { BounceIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
+import Animated, { Easing, FadeIn, FadeInDown, Keyframe } from 'react-native-reanimated';
 import { levelTone, Medal } from '../celebration/art';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { Lantern } from '../components/characters';
 import { Decor, PandaPose, PathDecor, PathPanda } from '../components/pathArt';
+import { FlipText, flipDirection } from '../components/FlipText';
 import { Text } from '../components/Text';
 import { Chip, Coin, Flame, Press3D, SpeechBubble } from '../components/ui';
 import { COURSE, unitNumber } from '../content/course';
@@ -18,12 +19,13 @@ import { HomeLayout } from '../appearance/themes';
 import { getWord } from '../content/words';
 import { CSCA, LIFE, LineId, STUDY, WORK } from '../content/lines';
 import { STAGES } from '../content/stages';
-import { currentLesson, currentStageIndex, LessonState, lessonState, levelPassed, passedLessons, unitFinished, unitPassed, unitsToSkip } from '../state/course';
+import { currentLesson, currentLevel, currentStageIndex, LessonState, lessonState, levelPassed, passedLessons, unitFinished, unitPassed, unitsToSkip } from '../state/course';
 import { JumpSheet } from './placement/JumpSheet';
 import { pt } from './placement/copy';
 import { at } from '../account/strings';
 import { AccountAvatar } from './account/AccountAvatar';
 import { CampusMap, ExamHall, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
+import { EASE_OUT, fadeIn, popIn } from '../components/motion';
 
 /** NodeState is a lesson stop's look; it is the lesson's place in the course (done, tested out, next, locked). */
 const NodeState = LessonState;
@@ -139,6 +141,10 @@ type CurrentStopLayout = { key?: string; viewport?: number; unitY?: number; path
 
 type Props = {
   progress: Progress;
+  /** arrived is a lesson the learner has just finished for the first time; the path shows the move from its stop to the next. */
+  arrived?: string;
+  /** streakFrom is the streak before the session just finished; the head turns the streak over from it once. */
+  streakFrom?: number;
   onLocale: (locale: Locale) => void;
   onLine: (line: LineId) => void;
   onStart: (lesson: Lesson) => void;
@@ -154,6 +160,9 @@ type Props = {
 const shortCount = (n: number, locale: Locale): string =>
   n < 10000 ? String(n) : new Intl.NumberFormat(locale === Locale.Id ? 'id-ID' : 'en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
 
+/** STREAK_FLIP_DELAY lets the path settle on screen before the streak turns over, so the eye is free to catch it. */
+const STREAK_FLIP_DELAY = 450;
+
 /** PathScreen is the home screen: the avatar, streak and XP that lead to Me, then each unit's winding lesson path. */
 export function PathScreen(props: Props) {
   const { locale, completed, xp, streak, line, goals } = props.progress;
@@ -162,42 +171,18 @@ export function PathScreen(props: Props) {
   const narrow = useWindowDimensions().width < 360;
   // The stage a jump test is being offered for; the sheet explaining it shows while this is set.
   const [offer, setOffer] = useState<number | null>(null);
-  // The theme decides how unit headers and the mascot look; the learner's layout pick decides map or outline.
-  const refined = useThemeStyle() === ThemeStyle.Refined;
-  const homeLayout = useHomeLayout();
-  const outline = homeLayout === HomeLayout.List;
-  const geo = GEOMETRY[homeLayout];
-  const current = currentLesson(props.progress);
-  const stateOf = (lesson: Lesson): NodeState => lessonState(props.progress, lesson, current);
   // Gates such as "past HSK 3" count tested-out units as passed; done counts below do not.
   const passed = passedLessons(props.progress);
-  const hereStage = currentStageIndex(props.progress);
-
-  // The home screen remounts every time the learner comes back from a lesson, so centring the
-  // current stop once its layout is known covers both the first open and the return trip.
-  // The scroll view is keyed by the current lesson, so a cloud merge that moves it re-measures and re-centres.
-  const scrollRef = useRef<ScrollViewInstance>(null);
-  const layout = useRef<CurrentStopLayout>({ done: false });
-  const currentId = current?.id;
-  const currentUnit = COURSE.findIndex((u) => u.lessons.some((l) => l.id === currentId));
-  const currentRow = currentUnit < 0 ? -1 : COURSE[currentUnit].lessons.findIndex((l) => l.id === currentId);
-  const currentLevel = COURSE[currentUnit]?.level ?? LEVELS[LEVELS.length - 1];
-  const [level, setLevel] = useState<HskLevel>(currentLevel);
-  const viewKey = `${level}-${currentId}-${homeLayout}`;
-  const centreCurrentStop = (patch: Partial<CurrentStopLayout>) => {
-    if (layout.current.key !== viewKey) layout.current = { key: viewKey, done: false };
-    const l = Object.assign(layout.current, patch);
-    if (l.done || l.viewport === undefined || l.unitY === undefined || l.pathY === undefined) return;
-    l.done = true;
-    const stopY = l.unitY + l.pathY + currentRow * geo.row + geo.center;
-    // Start at the unit's banner when it and the stop (with its title) fit on screen together, so
-    // neither the banner nor the end of the previous unit shows half cut off at the top; else centre the stop.
-    const bannerTop = l.unitY - 12;
-    const fitsWithBanner = stopY + geo.row / 2 - bannerTop <= l.viewport;
-    const y = fitsWithBanner ? bannerTop : stopY - l.viewport / 2;
-    scrollRef.current?.scrollTo({ y: Math.max(0, y), animated: false });
-  };
-  const measuredY = (e: LayoutChangeEvent) => e.nativeEvent.layout.y;
+  const reached = currentLevel(props.progress);
+  const [level, setLevel] = useState<HskLevel>(reached);
+  // The tab lights up at once while the level's path, thousands of views on HSK 4–6, renders behind
+  // it at low priority. A tap that comes before it is done drops the half-built path instead of
+  // queueing behind it, so quick taps never leave the tabs, the bar or Me waiting.
+  // The first render, and the one that switches back to the HSK line, leave the path out too, so opening
+  // Learn from the bar answers at once and the path fills in a moment later, still giving way to any tap.
+  const shownLevel = useDeferredValue<HskLevel | null>(line === LineId.Hsk ? level : null, null);
+  // The arrival plays once: switching level and back shows the path as it now stands.
+  const [arrived, setArrived] = useState(props.arrived && completed.includes(props.arrived) ? props.arrived : undefined);
 
   return (
     <View style={styles.screen}>
@@ -214,9 +199,13 @@ export function PathScreen(props: Props) {
           {props.onMe && <AccountAvatar size={narrow ? 32 : 36} />}
           <View style={styles.stat}>
             <Flame lit={streak.days > 0} size={narrow ? 22 : 26} />
-            <Text style={[styles.statText, narrow && styles.statTextNarrow, { color: streak.days > 0 ? COLORS.flame : UI.lockedEdge }]}>
-              {streak.days}
-            </Text>
+            <FlipText
+              from={String(props.streakFrom ?? streak.days)}
+              to={String(streak.days)}
+              direction={flipDirection(props.streakFrom ?? streak.days, streak.days)}
+              delay={STREAK_FLIP_DELAY}
+              style={[styles.statText, narrow && styles.statTextNarrow, { color: streak.days > 0 ? COLORS.flame : UI.lockedEdge }]}
+            />
           </View>
           <View style={styles.stat}>
             <Coin size={narrow ? 20 : 24} />
@@ -251,136 +240,30 @@ export function PathScreen(props: Props) {
       <>
       <LevelTabs
         selected={level}
-        reached={currentLevel}
+        reached={reached}
         unitsDone={(lv) => COURSE.filter((u) => u.level === lv && unitFinished(props.progress, u)).length}
         unitsSkipped={(lv) => COURSE.filter((u) => u.level === lv && !unitFinished(props.progress, u) && unitPassed(props.progress, u)).length}
         testedOut={(lv) => levelPassed(props.progress, lv)}
         locale={locale}
-        onSelect={setLevel}
+        onSelect={(next) => {
+          setArrived(undefined);
+          setLevel(next);
+        }}
       />
 
-      <ScrollView
-        key={viewKey}
-        ref={scrollRef}
-        contentContainerStyle={styles.scroll}
-        onLayout={(e) => centreCurrentStop({ viewport: e.nativeEvent.layout.height })}
-      >
-        {level > currentLevel && <JumpLevelCard level={level} locale={locale} onPress={() => setOffer(STAGES.findIndex((s) => s.level === level))} />}
-        {COURSE.map((unit, ui) => {
-          if (unit.level !== level) return null;
-          const stage = STAGES.findIndex((s) => s.units[0] === unit);
-          const stageInfo = STAGES[stage];
-          const divider = stageInfo && stage > hereStage && stageInfo.number > 1 && (
-            <StageDivider key={`d-${unit.id}`} stage={stage} locale={locale} onJump={() => setOffer(stage)} />
-          );
-          const done = unit.lessons.filter((l) => completed.includes(l.id)).length;
-          const holdsCurrent = ui === currentUnit;
-          const look = lookOf(unit, ui);
-          const pathHeight = unit.lessons.length * ROW + 20;
-          const mascotTop = Math.min(
-            Math.max(0, look.mascot.row * ROW + NODE_CENTER - MASCOT_HEIGHT / 2 - 10),
-            pathHeight - MASCOT_HEIGHT,
-          );
-          return (
-            <View key={unit.id} onLayout={holdsCurrent ? (e) => centreCurrentStop({ unitY: measuredY(e) }) : undefined}>
-              {divider}
-              {refined ? (
-                <UnitCard unit={unit} index={ui} done={done} skipped={props.progress.skipped.includes(unit.id) && done < unit.lessons.length} locale={locale} />
-              ) : (
-                <Animated.View
-                  entering={FadeInDown.duration(400)}
-                  style={[styles.banner, { backgroundColor: themeOf(level).bg, borderBottomColor: themeOf(level).edge }]}
-                >
-                  <View style={styles.bannerText}>
-                    <Chip
-                      label={`HSK ${unit.level} · ${t(locale, 'unit')} ${unitNumber(unit) ?? ui + 1}`}
-                      bg="#ffffff33"
-                      ink="#fff"
-                    />
-                    <Text style={styles.bannerTitle}>{unit.title[locale]}</Text>
-                    <Text style={[styles.bannerScene, { color: themeOf(level).soft }]}>{unit.scene[locale]}</Text>
-                    <View style={styles.unitTrack}>
-                      <View style={[styles.unitFill, { width: `${(done / unit.lessons.length) * 100}%` }]} />
-                    </View>
-                    <Text style={styles.unitCount}>
-                      {done} / {unit.lessons.length}
-                    </Text>
-                  </View>
-                  <View style={styles.bannerArt}>
-                    {done === unit.lessons.length ? (
-                      <Animated.View entering={ZoomIn.springify()}>
-                        <Medal emblem={unit.emblem} tone={levelTone(unit.level)} size={64} />
-                      </Animated.View>
-                    ) : (
-                      <>
-                        <Text style={styles.bannerHanzi}>{unit.emblem}</Text>
-                        <View style={styles.bannerLantern}>
-                          <Lantern size={40} />
-                        </View>
-                      </>
-                    )}
-                  </View>
-                </Animated.View>
-              )}
-
-              {outline ? (
-                <View style={styles.timeline} onLayout={holdsCurrent ? (e) => centreCurrentStop({ pathY: measuredY(e) }) : undefined}>
-                  {unit.lessons.map((lesson, i) => (
-                    <LessonStep
-                      key={lesson.id}
-                      lesson={lesson}
-                      number={i + 1}
-                      last={i === unit.lessons.length - 1}
-                      locale={locale}
-                      state={stateOf(lesson)}
-                      onStart={() => props.onStart(lesson)}
-                    />
-                  ))}
-                </View>
-              ) : (
-                <View
-                  style={[styles.path, { height: pathHeight }]}
-                  onLayout={holdsCurrent ? (e) => centreCurrentStop({ pathY: measuredY(e) }) : undefined}
-                >
-                  <Trail offsets={look.offsets} doneCount={done} />
-                  {unit.lessons.map((lesson, i) => (
-                    <LessonNode
-                      key={lesson.id}
-                      lesson={lesson}
-                      locale={locale}
-                      state={stateOf(lesson)}
-                      review={lesson.teaches.length === 0}
-                      offset={look.offsets[i]}
-                      onStart={() => props.onStart(lesson)}
-                    />
-                  ))}
-                  {!refined && (
-                  <View style={[styles.mascot, { top: mascotTop, [look.mascot.side]: 0 }]}>
-                    <View style={styles.cheer}>
-                      <SpeechBubble>
-                        <Text style={styles.cheerText}>{look.mascot.cheer}</Text>
-                      </SpeechBubble>
-                    </View>
-                    <PathPanda pose={look.mascot.pose} emblem={unit.emblem} />
-                  </View>
-                  )}
-                  {!refined && look.decor && (
-                    <View style={[styles.decor, { top: look.decor.row * ROW + 30, [look.decor.side]: 6 }]}>
-                      <PathDecor kind={look.decor.kind} />
-                    </View>
-                  )}
-                </View>
-              )}
-            </View>
-          );
-        })}
-
-        {level === 1 && levelDone(1, passed) && <ForkSign line={LIFE} locale={locale} onPress={() => props.onLine(LineId.Life)} />}
-        {level === 3 && levelDone(3, passed) && <ForkSign line={WORK} locale={locale} onPress={() => props.onLine(LineId.Work)} />}
-        {level === 4 && levelDone(4, passed) && <ForkSign line={STUDY} locale={locale} onPress={() => props.onLine(LineId.Study)} />}
-        <NextLevel level={level} locale={locale} onSelect={setLevel} />
-        <Text style={styles.note}>{t(locale, 'prototype')}</Text>
-      </ScrollView>
+      {shownLevel === null ? (
+        <View style={styles.pathSlot} />
+      ) : (
+      <LevelPath
+        level={shownLevel}
+        progress={props.progress}
+        arrived={arrived}
+        onStart={props.onStart}
+        onLine={props.onLine}
+        onLevel={setLevel}
+        onOffer={setOffer}
+      />
+      )}
       </>
       )}
 
@@ -397,7 +280,7 @@ export function PathScreen(props: Props) {
       {mapOpen && (
         <LineMap
           line={line}
-          hskLevel={currentLevel}
+          hskLevel={reached}
           completed={passed}
           locale={locale}
           onClose={() => setMapOpen(false)}
@@ -410,6 +293,196 @@ export function PathScreen(props: Props) {
     </View>
   );
 }
+
+/**
+ * LevelPath is one HSK level's lessons, unit by unit, scrolled so the current lesson is in view.
+ * It is memoised so a tap on a level tab re-renders only the tabs at once; the path follows as a
+ * deferred render that the next tap can interrupt.
+ */
+const LevelPath = memo(function LevelPath(props: {
+  level: HskLevel;
+  progress: Progress;
+  arrived?: string;
+  onStart: (lesson: Lesson) => void;
+  onLine: (line: LineId) => void;
+  onLevel: (level: HskLevel) => void;
+  onOffer: (stage: number) => void;
+}) {
+  const { level, arrived } = props;
+  const { locale, completed } = props.progress;
+  // The theme decides how unit headers and the mascot look; the learner's layout pick decides map or outline.
+  const refined = useThemeStyle() === ThemeStyle.Refined;
+  const homeLayout = useHomeLayout();
+  const outline = homeLayout === HomeLayout.List;
+  const geo = GEOMETRY[homeLayout];
+  const current = currentLesson(props.progress);
+  const stateOf = (lesson: Lesson): NodeState => lessonState(props.progress, lesson, current);
+  // Gates such as "past HSK 3" count tested-out units as passed; done counts below do not.
+  const passed = passedLessons(props.progress);
+  const hereStage = currentStageIndex(props.progress);
+
+  // The home screen remounts every time the learner comes back from a lesson, so centring the
+  // current stop once its layout is known covers both the first open and the return trip.
+  // The scroll view is keyed by the current lesson, so a cloud merge that moves it re-measures and re-centres.
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const layout = useRef<CurrentStopLayout>({ done: false });
+  const currentId = current?.id;
+  const currentUnit = COURSE.findIndex((u) => u.lessons.some((l) => l.id === currentId));
+  const currentRow = currentUnit < 0 ? -1 : COURSE[currentUnit].lessons.findIndex((l) => l.id === currentId);
+  const currentLevel = COURSE[currentUnit]?.level ?? LEVELS[LEVELS.length - 1];
+  const arrivalOf = (lesson: Lesson): Arrival | undefined => {
+    if (!arrived) return undefined;
+    if (lesson.id === arrived) return Arrival.Left;
+    return lesson.id === currentId ? Arrival.Reached : undefined;
+  };
+  const viewKey = `${level}-${currentId}-${homeLayout}`;
+  const centreCurrentStop = (patch: Partial<CurrentStopLayout>) => {
+    if (layout.current.key !== viewKey) layout.current = { key: viewKey, done: false };
+    const l = Object.assign(layout.current, patch);
+    if (l.done || l.viewport === undefined || l.unitY === undefined || l.pathY === undefined) return;
+    l.done = true;
+    const stopY = l.unitY + l.pathY + currentRow * geo.row + geo.center;
+    // Start at the unit's banner when it and the stop (with its title) fit on screen together, so
+    // neither the banner nor the end of the previous unit shows half cut off at the top; else centre the stop.
+    const bannerTop = l.unitY - 12;
+    const fitsWithBanner = stopY + geo.row / 2 - bannerTop <= l.viewport;
+    const y = fitsWithBanner ? bannerTop : stopY - l.viewport / 2;
+    scrollRef.current?.scrollTo({ y: Math.max(0, y), animated: false });
+  };
+  const measuredY = (e: LayoutChangeEvent) => e.nativeEvent.layout.y;
+
+  return (
+    <ScrollView
+      key={viewKey}
+      ref={scrollRef}
+      contentContainerStyle={styles.scroll}
+      onLayout={(e) => centreCurrentStop({ viewport: e.nativeEvent.layout.height })}
+    >
+      {level > currentLevel && <JumpLevelCard level={level} locale={locale} onPress={() => props.onOffer(STAGES.findIndex((s) => s.level === level))} />}
+      {COURSE.map((unit, ui) => {
+        if (unit.level !== level) return null;
+        const stage = STAGES.findIndex((s) => s.units[0] === unit);
+        const stageInfo = STAGES[stage];
+        const divider = stageInfo && stage > hereStage && stageInfo.number > 1 && (
+          <StageDivider key={`d-${unit.id}`} stage={stage} locale={locale} onJump={() => props.onOffer(stage)} />
+        );
+        const done = unit.lessons.filter((l) => completed.includes(l.id)).length;
+        const holdsCurrent = ui === currentUnit;
+        // A locked lesson in a later stage opens that stage's jump test, so the lock explains how to get past it.
+        const unitStage = STAGES.findIndex((s) => s.units.includes(unit));
+        const pressOf = (lesson: Lesson): (() => void) | undefined => {
+          if (stateOf(lesson) !== NodeState.Locked) return () => props.onStart(lesson);
+          return unitStage > hereStage ? () => props.onOffer(unitStage) : undefined;
+        };
+        const look = lookOf(unit, ui);
+        const pathHeight = unit.lessons.length * ROW + 20;
+        const mascotTop = Math.min(
+          Math.max(0, look.mascot.row * ROW + NODE_CENTER - MASCOT_HEIGHT / 2 - 10),
+          pathHeight - MASCOT_HEIGHT,
+        );
+        return (
+          <View key={unit.id} onLayout={holdsCurrent ? (e) => centreCurrentStop({ unitY: measuredY(e) }) : undefined}>
+            {divider}
+            {refined ? (
+              <UnitCard unit={unit} index={ui} done={done} skipped={props.progress.skipped.includes(unit.id) && done < unit.lessons.length} locale={locale} />
+            ) : (
+              <Animated.View
+                entering={FadeInDown.duration(400)}
+                style={[styles.banner, { backgroundColor: themeOf(level).bg, borderBottomColor: themeOf(level).edge }]}
+              >
+                <View style={styles.bannerText}>
+                  <Chip
+                    label={`HSK ${unit.level} · ${t(locale, 'unit')} ${unitNumber(unit) ?? ui + 1}`}
+                    bg="#ffffff33"
+                    ink="#fff"
+                  />
+                  <Text style={styles.bannerTitle}>{unit.title[locale]}</Text>
+                  <Text style={[styles.bannerScene, { color: themeOf(level).soft }]}>{unit.scene[locale]}</Text>
+                  <View style={styles.unitTrack}>
+                    <View style={[styles.unitFill, { width: `${(done / unit.lessons.length) * 100}%` }]} />
+                  </View>
+                  <Text style={styles.unitCount}>
+                    {done} / {unit.lessons.length}
+                  </Text>
+                </View>
+                <View style={styles.bannerArt}>
+                  {done === unit.lessons.length ? (
+                    <Animated.View entering={popIn()}>
+                      <Medal emblem={unit.emblem} tone={levelTone(unit.level)} size={64} />
+                    </Animated.View>
+                  ) : (
+                    <>
+                      <Text style={styles.bannerHanzi}>{unit.emblem}</Text>
+                      <View style={styles.bannerLantern}>
+                        <Lantern size={40} />
+                      </View>
+                    </>
+                  )}
+                </View>
+              </Animated.View>
+            )}
+
+            {outline ? (
+              <View style={styles.timeline} onLayout={holdsCurrent ? (e) => centreCurrentStop({ pathY: measuredY(e) }) : undefined}>
+                {unit.lessons.map((lesson, i) => (
+                  <LessonStep
+                    key={lesson.id}
+                    lesson={lesson}
+                    number={i + 1}
+                    last={i === unit.lessons.length - 1}
+                    locale={locale}
+                    state={stateOf(lesson)}
+                    arrival={arrivalOf(lesson)}
+                    onPress={pressOf(lesson)}
+                  />
+                ))}
+              </View>
+            ) : (
+              <View
+                style={[styles.path, { height: pathHeight }]}
+                onLayout={holdsCurrent ? (e) => centreCurrentStop({ pathY: measuredY(e) }) : undefined}
+              >
+                <Trail offsets={look.offsets} doneCount={done} />
+                {unit.lessons.map((lesson, i) => (
+                  <LessonNode
+                    key={lesson.id}
+                    lesson={lesson}
+                    locale={locale}
+                    state={stateOf(lesson)}
+                    review={lesson.teaches.length === 0}
+                    offset={look.offsets[i]}
+                    onPress={pressOf(lesson)}
+                  />
+                ))}
+                {!refined && (
+                <View style={[styles.mascot, { top: mascotTop, [look.mascot.side]: 0 }]}>
+                  <View style={styles.cheer}>
+                    <SpeechBubble>
+                      <Text style={styles.cheerText}>{look.mascot.cheer}</Text>
+                    </SpeechBubble>
+                  </View>
+                  <PathPanda pose={look.mascot.pose} emblem={unit.emblem} />
+                </View>
+                )}
+                {!refined && look.decor && (
+                  <View style={[styles.decor, { top: look.decor.row * ROW + 30, [look.decor.side]: 6 }]}>
+                    <PathDecor kind={look.decor.kind} />
+                  </View>
+                )}
+              </View>
+            )}
+          </View>
+        );
+      })}
+
+      {level === 1 && levelDone(1, passed) && <ForkSign line={LIFE} locale={locale} onPress={() => props.onLine(LineId.Life)} />}
+      {level === 3 && levelDone(3, passed) && <ForkSign line={WORK} locale={locale} onPress={() => props.onLine(LineId.Work)} />}
+      {level === 4 && levelDone(4, passed) && <ForkSign line={STUDY} locale={locale} onPress={() => props.onLine(LineId.Study)} />}
+      <NextLevel level={level} locale={locale} onSelect={props.onLevel} />
+      <Text style={styles.note}>{t(locale, 'prototype')}</Text>
+    </ScrollView>
+  );
+});
 
 /**
  * LevelTabs switches the home path between HSK levels. Each tab carries the level's unit
@@ -604,11 +677,17 @@ function LessonStep(props: {
   last: boolean;
   locale: Locale;
   state: NodeState;
-  onStart: () => void;
+  /** arrival marks the stop just left or just reached, when the learner comes back from finishing a lesson. */
+  arrival?: Arrival;
+  /** onPress starts the lesson, or offers a jump test past a locked one; without it the step does nothing. */
+  onPress?: () => void;
 }) {
   const { lesson, locale, state } = props;
   const done = state === NodeState.Done;
-  const current = state === NodeState.Current;
+  const leaving = done && props.arrival === Arrival.Left;
+  const reaching = state === NodeState.Current && props.arrival === Arrival.Reached;
+  // A stop being reached starts plain and lights up as the dot arrives.
+  const current = state === NodeState.Current && !reaching;
   const locked = state === NodeState.Locked;
   const skipped = state === NodeState.Skipped;
   const words = lesson.teaches.map((id) => getWord(id).hanzi);
@@ -619,29 +698,45 @@ function LessonStep(props: {
   return (
     <View style={styles.step}>
       <View style={styles.rail}>
-        {!props.last && <View style={[styles.railLine, done && { backgroundColor: UI.primary }]} />}
+        {!props.last && <View style={[styles.railLine, done && !leaving && { backgroundColor: UI.primary }]} />}
+        {!props.last && leaving && (
+          <View style={[styles.railLine, styles.railClip]}>
+            <Animated.View entering={RAIL_FILL} style={styles.railFill} />
+          </View>
+        )}
+        {!props.last && leaving && <Animated.View entering={RIDER} style={styles.rider} />}
         <View
           style={[
             styles.stop,
-            done && { backgroundColor: UI.primary, borderColor: UI.primary },
-            current && { borderColor: UI.primary, backgroundColor: UI.surface },
+            done && !leaving && { backgroundColor: UI.primary, borderColor: UI.primary },
+            (current || leaving) && { borderColor: UI.primary, backgroundColor: UI.surface },
             skipped && styles.stopSkipped,
           ]}
         >
           {skipped ? (
             <CheckIcon color={UI.primary} />
-          ) : done ? (
+          ) : done && !leaving ? (
             <CheckIcon color="#fff" />
           ) : (
             <Text style={[styles.stopText, current && { color: UI.primary }]}>{props.number}</Text>
+          )}
+          {leaving && (
+            <Animated.View entering={popIn(ARRIVAL.start)} style={[styles.stopCover, { backgroundColor: UI.primary }]}>
+              <CheckIcon color="#fff" />
+            </Animated.View>
+          )}
+          {reaching && (
+            <Animated.View entering={LIGHT_UP} style={[styles.stopCover, styles.stopCoverRing]}>
+              <Text style={[styles.stopText, { color: UI.primary }]}>{props.number}</Text>
+            </Animated.View>
           )}
         </View>
       </View>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={lesson.title[locale]}
-        disabled={locked}
-        onPress={props.onStart}
+        disabled={!props.onPress}
+        onPress={props.onPress}
         style={({ pressed }) => [
           styles.stepCard,
           current && styles.stepCardOn,
@@ -649,6 +744,8 @@ function LessonStep(props: {
           pressed && { opacity: 0.85 },
         ]}
       >
+        {leaving && <Animated.View entering={GLOW_OFF} pointerEvents="none" style={[styles.stepGlow, styles.stepCardOn, styles.gone]} />}
+        {reaching && <Animated.View entering={LIGHT_UP} pointerEvents="none" style={[styles.stepGlow, styles.stepCardOn]} />}
         <View style={styles.stepText}>
           <Text numberOfLines={1} style={[styles.stepTitle, locked && { color: UI.muted }]}>
             {lesson.title[locale]}
@@ -657,16 +754,59 @@ function LessonStep(props: {
             {detail}
           </Text>
         </View>
-        {current && (
-          <View style={styles.stepStart}>
+        {(current || reaching) && (
+          <Animated.View entering={reaching ? LIGHT_UP : undefined} style={styles.stepStart}>
             <Text style={styles.stepStartText}>{t(locale, 'start')}</Text>
-          </View>
+          </Animated.View>
         )}
         {locked && <LockIcon color={UI.lockedEdge} />}
       </Pressable>
     </View>
   );
 }
+
+/**
+ * Arrival is a stop's part in the move after a first-time finish: the stop just left fills and ticks,
+ * a dot runs down the rail to the next stop, and that stop and its card light up as the dot arrives.
+ */
+const Arrival = { Left: 'left', Reached: 'reached' } as const;
+type Arrival = (typeof Arrival)[keyof typeof Arrival];
+
+/**
+ * ARRIVAL is the move's timing in ms: a pause for the screen to settle, the tick, the run down the rail and
+ * the light-up. It all eases to a stop with no overshoot, in about a second and a half.
+ */
+const ARRIVAL = { start: 250, tick: 240, run: 640, light: 320 };
+const RUN_AT = ARRIVAL.start + ARRIVAL.tick;
+const REACH_AT = RUN_AT + ARRIVAL.run;
+/** RUN eases in and out, like a train leaving one station and pulling into the next. */
+const RUN = Easing.inOut(Easing.cubic);
+
+/** RAIL_FILL draws the line between the two stops, top to bottom, behind the running dot. */
+const RAIL_FILL = new Keyframe({
+  0: { transform: [{ translateY: -STEP }] },
+  100: { transform: [{ translateY: 0 }], easing: RUN },
+})
+  .delay(RUN_AT)
+  .duration(ARRIVAL.run);
+
+/** RIDER is the dot that runs from the stop just left to the next one, then fades into it. */
+const RIDER = new Keyframe({
+  0: { opacity: 0, transform: [{ translateY: 0 }] },
+  8: { opacity: 1, transform: [{ translateY: STEP * 0.04 }] },
+  80: { opacity: 1, transform: [{ translateY: STEP }], easing: RUN },
+  100: { opacity: 0, transform: [{ translateY: STEP }] },
+})
+  .delay(RUN_AT)
+  .duration(ARRIVAL.run * 1.25);
+
+/** LIGHT_UP fades in the reached stop's ring, card outline and Start button as the dot arrives. */
+const LIGHT_UP = FadeIn.delay(REACH_AT).duration(ARRIVAL.light).easing(EASE_OUT);
+
+/** GLOW_OFF lets the outline leave the card just finished as its stop ticks; the glow's own style keeps it gone afterwards. */
+const GLOW_OFF = new Keyframe({ 0: { opacity: 1 }, 100: { opacity: 0, easing: EASE_OUT } })
+  .delay(ARRIVAL.start)
+  .duration(ARRIVAL.tick + ARRIVAL.run / 2);
 
 /** Trail draws the winding dotted road that links the lesson stops; the walked part is gold. */
 function Trail(props: { offsets: readonly number[]; doneCount: number }) {
@@ -709,14 +849,15 @@ function LessonNode(props: {
   state: NodeState;
   review: boolean;
   offset: number;
-  onStart: () => void;
+  /** onPress starts the lesson, or offers a jump test past a locked one; without it the stop does nothing. */
+  onPress?: () => void;
 }) {
   const c = NODE_COLORS[props.state];
   const current = props.state === NodeState.Current;
   return (
     <View style={[styles.node, { transform: [{ translateX: props.offset }] }]}>
       {current && (
-        <Animated.View entering={BounceIn.delay(300)} style={styles.startTip}>
+        <Animated.View entering={fadeIn(300)} style={styles.startTip}>
           <Text style={styles.startText}>{t(props.locale, 'start')}</Text>
           <View style={styles.startArrow} />
         </Animated.View>
@@ -724,8 +865,8 @@ function LessonNode(props: {
       <View style={[styles.ring, current && styles.ringOn]}>
         <Press3D
           label={props.lesson.title[props.locale]}
-          disabled={props.state === NodeState.Locked}
-          onPress={props.onStart}
+          disabled={!props.onPress}
+          onPress={props.onPress ?? (() => undefined)}
           bg={c.bg}
           edge={c.edge}
           radius={40}
@@ -776,6 +917,7 @@ function NodeIcon(props: { state: NodeState; review: boolean; color: string }) {
 }
 
 const styles = StyleSheet.create({
+  pathSlot: { flex: 1 },
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
   stopSkipped: { borderColor: UI.primary, borderStyle: 'dashed', backgroundColor: UI.surface },
   jumpCard: {
@@ -902,6 +1044,23 @@ const styles = StyleSheet.create({
   step: { flexDirection: 'row', height: STEP },
   rail: { width: 40, alignItems: 'center' },
   railLine: { position: 'absolute', top: STEP_CARD / 2, bottom: -STEP_CARD / 2, width: 2, backgroundColor: UI.line },
+  railClip: { backgroundColor: 'transparent', overflow: 'hidden' },
+  railFill: { position: 'absolute', top: 0, left: 0, right: 0, height: STEP, backgroundColor: UI.primary },
+  // The running dot starts on the stop just left: its centre on the rail, level with the stop's centre.
+  rider: {
+    position: 'absolute',
+    top: STEP_CARD / 2 - 5,
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: UI.primary,
+    borderWidth: 2,
+    borderColor: UI.surface,
+  },
+  stopCover: { position: 'absolute', top: -2, left: -2, right: -2, bottom: -2, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  stopCoverRing: { borderWidth: 2, borderColor: UI.primary, backgroundColor: UI.surface },
+  gone: { opacity: 0 },
+  stepGlow: { position: 'absolute', top: -1.5, left: -1.5, right: -1.5, bottom: -1.5, borderRadius: 14 },
   stop: {
     marginTop: STEP_CARD / 2 - 14,
     width: 28,

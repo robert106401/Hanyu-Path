@@ -218,7 +218,7 @@ export function Odometer(props: { from: number; to: number; size: number; color:
 function OdometerColumn(props: { start: number; end: number; line: number; size: number; color: string; delay: number }) {
   const { start, end, line } = props;
   const { value, onLayout } = useAnimateOnLayout((v) => {
-    v.value = withDelay(props.delay, withTiming(1, { duration: 700 + (end - start) * 40, easing: Easing.out(Easing.back(1.4)) }));
+    v.value = withDelay(props.delay, withTiming(1, { duration: 700 + (end - start) * 40, easing: Easing.out(Easing.cubic) }));
   });
   const roll = useAnimatedStyle(() => ({ transform: [{ translateY: -(start + (end - start) * value.value) * line }] }));
   return (

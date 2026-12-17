@@ -17,7 +17,7 @@ p.on('console', (m) => { if (m.type() === 'error') errs.push('console ' + m.text
 await p.addInitScript((before) => {
   if (sessionStorage.getItem('seeded')) return;
   localStorage.clear();
-  localStorage.setItem('hanyu.progress.v1', JSON.stringify({ locale: 'en', xp: 9000, completed: before, streak: { days: 0, lastDay: null }, mistakes: {}, deck: {}, feats: { badges: [], bestStreak: 0, perfect: 0, lessonMs: {} }, exams: {} }));
+  localStorage.setItem('hanyu.progress.v1', JSON.stringify({ locale: 'en', xp: 9000, completed: before, streak: { days: 0, lastDay: null }, mistakes: {}, deck: {}, feats: { badges: [], bestStreak: 0, perfect: 0, lessonMs: {} }, exams: {}, goals: ['hsk'], placed: true }));
   sessionStorage.setItem('seeded', '1');
 }, before);
 await p.goto('http://localhost:8088/'); await sleep(2000);
@@ -33,6 +33,19 @@ const ctaCheck = async (where) => {
   const bad = await p.evaluate(() => [...document.querySelectorAll('[role=button]')].filter((e) => ['Check', 'Continue', 'Got it', 'Submit'].includes(e.getAttribute('aria-label'))).filter((e) => e.getBoundingClientRect().bottom > window.innerHeight + 1).map((e) => e.getAttribute('aria-label')));
   if (bad.length) offscreen.push(where + ':' + bad.join(','));
 };
+// trace draws strokes on the writing canvas; reversed draws the first one backwards to show a rejected trace.
+// The first real pointer event on a page is not seen by the canvas in headless Chromium, so a blank click goes first.
+const trace = async (medians, reversed = false) => {
+  await p.mouse.click(20, 300); await sleep(300);
+  for (const m of reversed ? [[...medians[0]].reverse()] : medians) {
+    const box = await p.evaluate(() => { const r = document.getElementById('hanzi-canvas').getBoundingClientRect(); return [r.x, r.y, r.width]; });
+    const pt = ([x, y]) => [box[0] + (x / 1024) * box[2], box[1] + ((900 - y) / 1024) * box[2]];
+    const [sx, sy] = pt(m[0]);
+    await p.mouse.move(sx, sy); await p.mouse.down();
+    for (const q of m.slice(1)) { const [x, y] = pt(q); await p.mouse.move(x, y, { steps: 3 }); }
+    await p.mouse.up(); await sleep(80);
+  }
+};
 await shot('home');
 for (const li of only) {
   const L = lessons[li];
@@ -43,6 +56,10 @@ for (const li of only) {
       await sleep(450); await ctaCheck(tag); await shot(tag);
       if (s.kind === 'next') { try { await click('Continue'); } catch { await click('Got it'); } continue; }
       if (s.kind === 'unsupported') throw new Error(`${tag}: e2e/unit.mjs cannot answer ${s.ex} yet`);
+      if (s.kind === 'write') {
+        if (process.env.BAD_STROKE) { await trace(s.medians, true); await sleep(250); await shot(tag + '-miss'); console.log('miss hint:', await p.evaluate(() => document.body.innerText.match(/Stroke 1[^\n]*/)?.[0])); await sleep(900); }
+        await trace(s.medians);
+      }
       if (s.kind === 'skipSpeak') { await click("Can't speak now"); await sleep(400); await click('Continue').catch(() => {}); continue; }
       if (s.kind === 'pick') { await click(s.labels[0]); await click('Check'); }
       if (s.kind === 'taps') { for (const l of s.labels) await click(l); await shot(tag + '-filled'); await click('Check'); }
@@ -53,6 +70,8 @@ for (const li of only) {
       await click('Continue');
     }
     await sleep(1200); await shot(`l${li + 1}-zz-end`);
+    // Results lead home with "My path" when a next lesson is offered, else with "Continue"; then any celebrations.
+    await click('My path').catch(() => {});
     for (let k = 0; k < 4; k++) { await click('Continue').catch(() => {}); await sleep(500); }
   } catch (e) { errs.push(`lesson ${li + 1}: ${e.message}`); await shot(`l${li + 1}-error`); await p.goto('http://localhost:8088/'); await sleep(1500); }
 }

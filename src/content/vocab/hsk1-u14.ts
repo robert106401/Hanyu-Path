@@ -2,7 +2,7 @@ import type { WordEntry } from '../types';
 
 /** HSK1_U14_WORDS is the vocabulary of HSK 1 unit 14: phone calls, meeting up and seeing a doctor. */
 export const HSK1_U14_WORDS = {
-  喂: { hanzi: '喂', pinyin: 'wéi', level: 1, gloss: { en: 'hello? (on the phone)', id: 'halo? (di telepon)' } },
+  喂: { hanzi: '喂', pinyin: 'wèi', level: 1, gloss: { en: 'hello? (on the phone)', id: 'halo? (di telepon)' } },
   电话: { hanzi: '电话', pinyin: 'diànhuà', level: 1, gloss: { en: 'telephone; phone call', id: 'telepon' } },
   打电话: { hanzi: '打电话', pinyin: 'dǎ diànhuà', level: 1, gloss: { en: 'to make a phone call', id: 'menelepon' } },
   这儿: { hanzi: '这儿', pinyin: 'zhèr', level: 1, gloss: { en: 'here', id: 'sini' } },

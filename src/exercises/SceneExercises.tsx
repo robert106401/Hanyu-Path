@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
-import { Avatar } from '../components/characters';
 import { PinyinMode, useReading } from '../components/reading';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
@@ -253,6 +252,7 @@ export function SpotExercise(props: Graded & { locale: Locale; material: Materia
                         weight="800"
                         color={light ? '#fff' : undefined}
                         pinyinColor={light ? '#B9C3D6' : undefined}
+                        inAnswer
                       />
                     )}
                   </View>
@@ -461,7 +461,6 @@ function GroupThread(props: { group: Sentence; messages: readonly GroupMessage[]
           const last = i === props.messages.length - 1;
           return (
             <View key={i} style={[styles.theirsRow, !last && styles.faded]}>
-              <Avatar who={m.from} size={compact ? 30 : 36} />
               <View style={styles.flexShrink}>
                 {GROUP_NAMES[m.from] && <Text style={styles.groupSender}>{GROUP_NAMES[m.from]}</Text>}
                 <View style={[styles.bubble, styles.theirs, compact && styles.groupBubbleCompact]}>

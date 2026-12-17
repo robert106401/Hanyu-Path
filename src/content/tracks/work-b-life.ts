@@ -12,15 +12,18 @@ import {
 
 const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ tokens, gloss: { en, id } });
 
-/** MENU is today's board at canteen no. 2, the park canteen with a halal kitchen. */
+/**
+ * MENU is today's board for the park canteens. Canteen no. 2 is the halal one; the pork dumplings
+ * come from canteen no. 1, because a canteen that serves pork cannot be halal (Hui, 12-17).
+ */
 const MENU: Material = {
   kind: MaterialKind.Menu,
-  title: say(['二', '号', '食堂'], 'Canteen no. 2', 'Kantin no. 2'),
+  title: say(['食堂'], 'Canteens', 'Kantin'),
   rows: [
-    { words: say(['沙爹', '鸡肉'], 'Chicken satay', 'Sate ayam'), side: 'Rp 15.000', tag: MaterialTag.Halal },
-    { words: say(['牛肉', '汤'], 'Beef soup', 'Sup daging sapi'), side: 'Rp 18.000', tag: MaterialTag.Halal },
-    { words: say(['米饭'], 'Rice', 'Nasi'), side: 'Rp 3.000', tag: MaterialTag.Halal },
-    { words: say(['猪肉', '饺子'], 'Pork dumplings', 'Pangsit babi'), side: 'Rp 20.000', tag: MaterialTag.Pork },
+    { words: say(['沙爹', '鸡肉'], 'Chicken satay', 'Sate ayam'), side: 'No. 2 · Rp 15.000', tag: MaterialTag.Halal },
+    { words: say(['牛肉', '汤'], 'Beef soup', 'Sup daging sapi'), side: 'No. 2 · Rp 18.000', tag: MaterialTag.Halal },
+    { words: say(['米饭'], 'Rice', 'Nasi'), side: 'No. 2 · Rp 3.000', tag: MaterialTag.Halal },
+    { words: say(['猪肉', '饺子'], 'Pork dumplings', 'Pangsit babi'), side: 'No. 1 · Rp 20.000', tag: MaterialTag.Pork },
   ],
 };
 
@@ -37,7 +40,7 @@ const LIFE: Material = {
 };
 
 const DUMPLINGS = say(
-  ['谢谢', '刘师傅', '！', '不过', '我', '只', '吃', '清真', '的', '，', '我们', '去', '二', '号', '食堂', '，', '好', '吗', '？'],
+  ['谢谢', '刘师傅', '！', '不过', '我', '只_zhi', '吃', '清真', '的', '，', '我们', '去', '二', '号', '食堂', '，', '好', '吗', '？'],
   "Thanks, Master Liu! But I only eat halal. Shall we go to canteen no. 2?",
   'Terima kasih, Pak Liu! Tapi saya cuma makan yang halal. Kita ke kantin no. 2, mau?',
 );
@@ -183,7 +186,7 @@ export const WORK_B_LIFE: Unit = {
             },
             {
               reply: say(['好', '啊', '，', '什么', '肉', '都', '可以', '。'], 'Sure, any meat is fine.', 'Boleh, daging apa saja bisa.'),
-              reaction: say(['你', '不', '是', '只', '吃', '清真', '的', '吗', '？', '饺子', '里', '有', '猪肉', '啊', '。'], "Don't you only eat halal? The dumplings have pork in them.", 'Bukannya kamu cuma makan yang halal? Pangsitnya isi babi lho.'),
+              reaction: say(['你', '不', '是', '只_zhi', '吃', '清真', '的', '吗', '？', '饺子', '里', '有', '猪肉', '啊', '。'], "Don't you only eat halal? The dumplings have pork in them.", 'Bukannya kamu cuma makan yang halal? Pangsitnya isi babi lho.'),
             },
           ],
           answer: 0,

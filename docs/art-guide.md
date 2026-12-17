@@ -1,8 +1,8 @@
 # 单词配图指南（给 Codex 和其他出图工具）
 
-App 里每个生词都配一张图。现在这些图是代码画的 SVG（`src/components/scenes/*.tsx`）。这份指南说的是怎么用**图片文件**一张张替换它们：放进约定的文件夹、跑一条命令，App 就自动改用图片；还没画的词照旧显示 SVG。网页、iPhone、Android 是同一套代码，同一张图三端通用。
+App 里每个生词都配一张图。现在有两套：代码画的 SVG（`src/components/scenes/*.tsx`，覆盖全部词，**永久保留**）和插画图片（`assets/art/words/`，按单元陆续补）。学生在 Me › Appearance › Word pictures 里选用哪一套，默认是 SVG；选了插画但某个词还没画，就照旧显示 SVG。这份指南说的是怎么添加插画图片。网页、iPhone、Android 是同一套代码，同一张图三端通用。
 
-出图的人（或 Codex）**只需要碰三样东西**：`assets/art/words/` 里的图片、自动生成的 `src/art/wordImages.ts`、`docs/art-list.csv`。不要改界面、内容或别的代码。
+出图的人（或 Codex）**只需要碰三样东西**：`assets/art/words/` 里的图片、自动生成的 `src/art/wordImages.web.ts` 和 `src/art/wordImages.ts`、`docs/art-list.csv`。不要改界面、内容或别的代码。
 
 ## 1. 先看清单：`docs/art-list.csv`
 
@@ -25,19 +25,24 @@ App 里每个生词都配一张图。现在这些图是代码画的 SVG（`src/c
 
 ## 2. 图片规格
 
+**12-16 Hui 定**：单词插画仍全部打包。改用 400×300 WebP q70 后，App 包中 2,777 张单词插画的总占用从约 45 MB 降至约 25 MB（按 1,024² 字节折算）。显示宽度约 200 点时，2 倍屏上仍清楚。
+
 | 项目 | 要求 | 原因 |
 | --- | --- | --- |
 | 格式 | WebP（`.webp`） | 三端都支持，体积最小 |
-| 尺寸 | **640 × 480 像素**，横版 4:3 | App 里图最大显示约 200 点宽，iPhone 3 倍屏刚好清晰 |
-| 体积 | **每张不超过 50 KB**，一般 20–40 KB | 2,000 多张图都要装进 App；超出 `check:content` 会报错 |
-| 背景 | 画满整张，不透明，不要白边 | App 会把四角裁成圆角（约 4%），重要内容离边缘至少 24 px |
+| 尺寸 | **400 × 300 像素**，横版 4:3 | App 里图最大显示约 200 点宽，2 倍屏清晰；再大只是多占空间和流量 |
+| 体积 | **每张不超过 23 KB**（23,552 字节），质量 70，编码 effort 5 | 本批中位数 9,252 字节，最大 22,848 字节，上限向上取整到整 KB。超限时 `art:sync` 和 `check:content` 都会报错 |
+| 背景 | 画满整张，不透明，不要白边 | App 会把四角裁成圆角（约 4%），重要内容离边缘至少 18 px |
 | 文字 | 图里**不要放文字**（汉字、拼音、英文都不要） | 题目常常是“看图选词”，图里有字等于给答案；而且要同时服务英文和印尼文用户 |
 
-转换示例（任选其一）：
+转换示例（使用已安装 Sharp 的环境，输入为横版 4:3 原图，按 Lanczos3 缩放）：
 
-```bash
-cwebp -q 75 -resize 640 480 原图.png -o assets/art/words/zou-lu-walk.webp
-magick 原图.png -resize 640x480^ -gravity center -extent 640x480 -quality 75 assets/art/words/zou-lu-walk.webp
+```js
+const sharp = require('sharp');
+sharp('原图.png')
+  .resize(400, 300, { kernel: sharp.kernel.lanczos3 })
+  .webp({ quality: 70, effort: 5 })
+  .toFile('assets/art/words/zou-lu-walk.webp');
 ```
 
 ## 3. 风格要求
@@ -51,18 +56,20 @@ magick 原图.png -resize 640x480^ -gravity center -extent 640x480 -quality 75 a
 - 一张图只表达一个意思，主体清楚、背景简洁，小尺寸（约 100 点宽）也能一眼看懂。
 - 抽象词（“的”“已经”“因为”）不硬画物件：画一个能体现这个意思的小场景；实在画不出来的 `optional` 词可以跳过。
 
+**定稿风格：现代编辑插画**（12-15 Hui 选定）：干净大色块、简洁形体、轻微纸张颗粒、少量柔和阴影，不要油画笔触；配色克制，全套同一色板。样张见 PR #198。
+
 **先出样张再全量。** 第一批只画 HSK 1 第 1 单元（`unit` 列为 `hsk1-u1` 的 28 张），开 PR 给 Hui 看，他认可风格后再按单元批量画。换新风格时同样先出一个单元的样张。人物设定（Rina、王老师等）见 `docs/story-bible.md`。
 
 ## 4. 放图和提交
 
 1. 图片放进 `assets/art/words/`，文件名用清单里的 `file`。
-2. 运行 `npm run art:sync`：它检查每张图的格式、尺寸、体积，重新生成 `src/art/wordImages.ts`（App 读的就是这个）和清单。
+2. 运行 `npm run art:sync`：它检查每张图的格式、尺寸、体积，重新生成 `src/art/wordImages.web.ts`（网页）、`src/art/wordImages.ts`（手机 App）和清单。
 3. 运行 `npm run check:content`：必须全部通过。最后几行会写每个级别已经有多少张图。
 4. 提交图片和这两个自动生成的文件，开 PR。一个 PR 放一批（比如一个单元或一个级别），别把几千张图塞进一个 PR。
 
 `check:content` 会因为这些情况失败：
 
-- 图片不是 WebP、不是 640×480、超过 50 KB；
+- 图片不是 WebP、不是 400×300、超过 23 KB；
 - 文件名对不上任何词（拼错了，或者不在清单里）；
 - 加了或删了图片但没跑 `npm run art:sync`。
 
@@ -70,7 +77,15 @@ magick 原图.png -resize 640x480^ -gravity center -extent 640x480 -quality 75 a
 
 ## 5. 工作原理（给维护代码的人）
 
-- `WordPicture`（`src/components/pictures.tsx`）先查 `WORD_IMAGES`：有图片就显示图片，没有就画原来的 SVG，再没有就显示汉字卡。图片加载失败（比如离线单文件版没有图片文件）也会自动退回 SVG。
-- `WORD_IMAGES`（`src/art/wordImages.ts`）由 `scripts/art.ts` 生成，用静态 `require` 引用图片，Metro 打包时会把图片带进网页和 App。不要手改。
+- `WordPicture`（`src/components/pictures.tsx`）看学生的选择（`src/appearance/pictureStyle.ts`，存在本机）：选插画且 `WORD_IMAGES` 里有图就显示图片，否则画原来的 SVG，再没有就显示汉字卡（只有图片没有 SVG 的词，两套都显示图片）。图片加载失败（比如离线单文件版没有图片文件）也会自动退回 SVG。Appearance 里的切换要等仓库里至少有一张插画才出现。
+- `WORD_IMAGES` 由 `scripts/art.ts` 生成，不要手改。网页版 `src/art/wordImages.web.ts` 用静态 `require`，图片打进网页构建。手机 App 版 `src/art/wordImages.ts` 写的是图片在 mandarinlines.com 上的地址（网页构建按文件内容 md5 命名，所以重画的图地址也会变），App 联网按需加载，不打进更新包：Expo 一次 OTA 更新每个平台最多 1,000 个文件（12-16 插图涨到 2,827 张后发不出去，Hui 选联网加载）。所以新图要先随网页上线，手机才看得到；加载失败时显示 SVG 或汉字卡。
 - 新课加了新词时，`check:content` 只会提示 `data/art-ids.json`、`docs/art-list.csv` 过时，不报错；谁先跑 `npm run art:sync` 都行。
 - 以后若要给徽章、庆祝画面、人物头像也换图片，可以照同样的方式加一个文件夹和注册表。
+
+## 6. 徽章图片
+
+Me 页的成就徽章也可以用图片（12-15 Hui 认可了 PR #200 的样张方向）。徽章图片没有两套可选：有图就用图，没图照旧画代码版印章。
+
+- 放在 `assets/art/badges/`，每个徽章两张：`<id>.webp`（已获得）和 `<id>-locked.webp`（未获得，灰暗加锁）。`id` 见 `src/state/achievements.ts` 的 `BADGES`。
+- 规格：**256 × 256**，WebP，背景透明，每张 **≤ 12 KB**。
+- 两张都在才会生效；跑 `npm run art:sync` 生成 `src/art/badgeImages.ts`，再跑 `npm run check:content`。

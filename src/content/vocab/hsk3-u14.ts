@@ -12,7 +12,7 @@ export const HSK3_U14_WORDS = {
   发生: { hanzi: '发生', pinyin: 'fāshēng', level: 3, gloss: { en: 'to happen', id: 'terjadi' } },
   奇怪: { hanzi: '奇怪', pinyin: 'qíguài', level: 3, gloss: { en: 'strange', id: 'aneh' } },
   突然: { hanzi: '突然', pinyin: 'tūrán', level: 3, gloss: { en: 'suddenly', id: 'tiba-tiba' } },
-  心里: { hanzi: '心里', pinyin: 'xīnli', level: 3, gloss: { en: "in one's heart; inside", id: 'di dalam hati' } },
+  心里: { hanzi: '心里', pinyin: 'xīnlǐ', level: 3, gloss: { en: "in one's heart; inside", id: 'di dalam hati' } },
   帮助: { hanzi: '帮助', pinyin: 'bāngzhù', level: 3, gloss: { en: 'to help; help', id: 'membantu; bantuan' } },
   办法: { hanzi: '办法', pinyin: 'bànfǎ', level: 3, gloss: { en: 'way; method', id: 'cara; jalan keluar' } },
   解决: { hanzi: '解决', pinyin: 'jiějué', level: 3, gloss: { en: 'to solve', id: 'menyelesaikan' } },

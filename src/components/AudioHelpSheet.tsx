@@ -1,5 +1,5 @@
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeOutUp, SlideInDown, SlideInUp } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOutUp, SlideInUp } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { speakChinese } from '../audio';
 import { AudioHelp, dismissAudioHelp, hideVolumeHint, openAudioHelp, useAudioHelp, useVolumeHint } from '../audioHelp';
@@ -7,6 +7,7 @@ import type { Gloss, Locale } from '../content/types';
 import { COLORS, UI } from '../theme';
 import { Text } from './Text';
 import { Button, ButtonTone } from './ui';
+import { EASE_OUT, SHEET_IN } from './motion';
 
 const STRINGS = {
   title: { en: "Can't hear the Chinese audio?", id: 'Suara Mandarin tidak terdengar?' },
@@ -59,7 +60,7 @@ export function AudioHelpSheet(props: { locale: Locale }) {
         <Animated.View entering={FadeIn} style={StyleSheet.absoluteFill}>
           <Pressable accessibilityRole="button" accessibilityLabel={say('done')} style={styles.dim} onPress={dismissAudioHelp} />
         </Animated.View>
-        <Animated.View entering={SlideInDown.springify().damping(20)} style={styles.sheet}>
+        <Animated.View entering={SHEET_IN} style={styles.sheet}>
           <View style={styles.grab} />
           <Text style={styles.title} accessibilityRole="header">
             {say('title')}
@@ -99,7 +100,7 @@ export function VolumeHint(props: { locale: Locale }) {
 
   return (
     <View pointerEvents="box-none" style={styles.hintSlot}>
-      <Animated.View entering={SlideInUp.springify().damping(18)} exiting={FadeOutUp} style={styles.hint} accessibilityRole="alert">
+      <Animated.View entering={SlideInUp.duration(200).easing(EASE_OUT)} exiting={FadeOutUp} style={styles.hint} accessibilityRole="alert">
         <Svg width={22} height={22} viewBox="0 0 24 24">
           <Path d="M3 9v6h4l5 4V5L7 9H3z" fill={UI.ink} />
           <Path d="M16 9l5 6M21 9l-5 6" stroke={UI.ink} strokeWidth={2.2} strokeLinecap="round" />

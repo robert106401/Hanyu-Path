@@ -1,17 +1,6 @@
 import { useReducer, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, {
-  FadeIn,
-  FadeInDown,
-  FadeInRight,
-  SlideInDown,
-  useAnimatedStyle,
-  useSharedValue,
-  withSequence,
-  withSpring,
-  withTiming,
-  ZoomIn,
-} from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown, FadeInRight, FadeOut, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { speakChinese } from '../audio';
 import { AnswerCard } from '../components/AnswerCard';
@@ -20,7 +9,7 @@ import { useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Button, ButtonTone, Chip, Coin, Flame, Heart, Star } from '../components/ui';
 import { answerOf, levelOfItem, skillOf, type SessionItem } from '../content/lookup';
-import type { HskLevel, Locale } from '../content/types';
+import type { HskLevel, Lesson, Locale } from '../content/types';
 import { pinyinModeFor, ReadingProvider, type ReadingSettings } from '../components/readingMode';
 import { Burst, Confetti, Odometer } from '../celebration/effects';
 import { LevelBar } from '../celebration/LevelBar';
@@ -31,13 +20,31 @@ import { playSound, SoundEffect } from '../sfx';
 import { sessionAccuracy, sessionReducer, sessionStars, sessionXp, startSession, type Session } from '../state/session';
 import { COLORS, ThemeStyle, UI } from '../theme';
 import { useThemeStyle } from '../appearance/store';
+import { tagsOf, type Tag } from '../content/grammarTags';
+import { isUmbrellaTag, type WeakRoundStart } from '../state/weakSpots';
+import { tagName, wt } from './mistakes/strings';
+import { WeakResults } from './mistakes/WeakResults';
+import { popIn, SETTLE, SHEET_IN } from '../components/motion';
 
-/** SessionMode tells a normal lesson apart from a mistake-book review and a spaced (FSRS) word review. */
-export const SessionMode = { Lesson: 'lesson', Review: 'review', Srs: 'srs' } as const;
+/**
+ * SessionMode tells a normal lesson apart from a mistake-book review, a spaced (FSRS) word review and a
+ * weak-spot round.
+ */
+export const SessionMode = { Lesson: 'lesson', Review: 'review', Srs: 'srs', Weak: 'weak' } as const;
 export type SessionMode = (typeof SessionMode)[keyof typeof SessionMode];
 
+/**
+ * AfterSession says where the learner asked to go from the results: home, the next lesson,
+ * another weak-spot round, or their weak spots.
+ */
+export const AfterSession = { Home: 'home', Next: 'next', Again: 'again', WeakSpots: 'weakSpots' } as const;
+export type AfterSession = (typeof AfterSession)[keyof typeof AfterSession];
+
 /** SessionResult is what a finished session reports back to saved progress. */
-export type SessionResult = { xp: number; ms: number; missed: readonly string[]; keys: readonly string[] };
+export type SessionResult = { xp: number; ms: number; missed: readonly string[]; keys: readonly string[]; after: AfterSession };
+
+/** SessionLeft says where a learner left a session early: the question they were on, of how many, and whether hearts ran out. */
+export type SessionLeft = { at: number; of: number; key: string; failed: boolean };
 
 type Props = {
   items: readonly SessionItem[];
@@ -45,9 +52,16 @@ type Props = {
   locale: Locale;
   /** totalXp is the learner's XP before this session, for the level bar on the results screen. */
   totalXp: number;
-  onExit: () => void;
-  onMistake: (key: string) => void;
+  onExit: (left: SessionLeft) => void;
+  /** onAnswer hears every graded answer of an exercise from the course (not word reviews, whose keys are words). */
+  onAnswer?: (key: string, correct: boolean) => void;
   onComplete: (result: SessionResult) => void;
+  /** weak is the round being played in weak-spot mode, for its results page. */
+  weak?: WeakRoundStart;
+  /** weakTags are the learner's weak spots as they stand now; a lesson's results name any that are new since it began. */
+  weakTags?: readonly Tag[];
+  /** next is the lesson the results offer to start straight away, when there is one. */
+  next?: Lesson | null;
 };
 
 /**
@@ -66,18 +80,40 @@ export function SessionScreen(props: Props) {
   const { locale } = props;
   const [session, dispatch] = useReducer(sessionReducer, props.items, startSession);
   const [startedAt] = useState(() => Date.now());
+  const [weakAtStart] = useState(() => props.weakTags ?? []);
   const heartScale = useSharedValue(1);
   const heartStyle = useAnimatedStyle(() => ({ transform: [{ scale: heartScale.value }] }));
   const { phase } = session;
+  const leave = (failed: boolean) =>
+    props.onExit({ at: session.position, of: session.queue.length, key: session.queue[session.position]?.key ?? '', failed });
+
+  if (phase.kind === 'finished' && props.weak) {
+    const keys = [...new Set(session.queue.map((i) => i.key))];
+    const finish = (after: AfterSession) =>
+      props.onComplete({ xp: sessionXp(session), ms: Date.now() - startedAt, missed: session.missed, keys, after });
+    return (
+      <WeakResults
+        focus={props.weak.focus}
+        keys={keys}
+        missed={session.missed}
+        cleared={props.weak.fromBook.filter((k) => !session.missed.includes(k)).length}
+        locale={locale}
+        onAgain={() => finish(AfterSession.Again)}
+        onDone={() => finish(AfterSession.Home)}
+      />
+    );
+  }
 
   if (phase.kind === 'finished') {
     return (
       <Results
+        newWeakSpot={(props.weakTags ?? []).find((tag) => !weakAtStart.includes(tag)) ?? null}
         session={session}
         mode={props.mode}
         locale={locale}
         startedAt={startedAt}
         totalXp={props.totalXp}
+        next={props.next ?? null}
         onDone={props.onComplete}
       />
     );
@@ -86,14 +122,14 @@ export function SessionScreen(props: Props) {
   if (phase.kind === 'failed') {
     return (
       <View style={[styles.screen, styles.end]}>
-        <Animated.View entering={ZoomIn.springify()}>
+        <Animated.View entering={popIn()}>
           <Panda size={170} mood="sad" decorative />
         </Animated.View>
         <Text style={styles.endTitle}>{t(locale, 'outOfHearts')}</Text>
         <Text style={styles.endHint}>{t(locale, 'outOfHeartsHint')}</Text>
         <View style={styles.endButtons}>
           <Button label={t(locale, 'retry')} onPress={() => dispatch({ type: 'restarted', items: props.items })} />
-          <Button label={t(locale, 'backToPath')} tone={ButtonTone.Quiet} onPress={props.onExit} />
+          <Button label={t(locale, 'backToPath')} tone={ButtonTone.Quiet} onPress={() => leave(true)} />
         </View>
       </View>
     );
@@ -106,10 +142,8 @@ export function SessionScreen(props: Props) {
     playSound(correct ? SoundEffect.Correct : SoundEffect.Wrong);
     const answer = answerOf(item.exercise);
     if (answer) speakChinese(answer.hanzi);
-    if (!correct) {
-      heartScale.value = withSequence(withTiming(1.5, { duration: 120 }), withSpring(1));
-      props.onMistake(item.key);
-    }
+    if (!correct) heartScale.value = withSequence(withTiming(1.3, { duration: 120 }), withTiming(1, SETTLE));
+    props.onAnswer?.(item.key, correct);
     dispatch({ type: 'graded', correct });
   };
 
@@ -122,21 +156,23 @@ export function SessionScreen(props: Props) {
   return (
     <View style={styles.screen}>
       <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Close lesson" onPress={props.onExit} style={({ pressed }) => [styles.close, pressed && styles.pressed]}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Close lesson" onPress={() => leave(false)} style={({ pressed }) => [styles.close, pressed && styles.pressed]}>
           <Svg width={22} height={22} viewBox="0 0 24 24">
             <Path d="M5 5l14 14M19 5L5 19" stroke={COLORS.lockedEdge} strokeWidth={3.2} strokeLinecap="round" />
           </Svg>
         </Pressable>
-        <ProgressBar value={progress} />
+        <ProgressBar value={progress} streak={session.combo} locale={locale} />
         <Animated.View style={[styles.hearts, heartStyle]}>
           <Heart filled={session.hearts > 0} size={28} />
           <Text style={styles.heartCount}>{session.hearts}</Text>
         </Animated.View>
       </View>
 
+      {props.weak && <FocusTag weak={props.weak} itemKey={item.key} locale={locale} />}
+
       <View style={styles.body}>
         <Animated.View key={session.position} entering={FadeInRight.duration(260)} style={styles.body}>
-          <ReadingProvider value={readingFor(item.key)}>
+          <ReadingProvider value={{ ...readingFor(item.key), locale }}>
             <ExerciseView
               exercise={item.exercise}
               locale={locale}
@@ -151,7 +187,6 @@ export function SessionScreen(props: Props) {
       {phase.kind === 'feedback' && (
         <Feedback
           correct={phase.correct}
-          combo={session.combo}
           praise={PRAISE[session.position % PRAISE.length]}
           locale={locale}
           onContinue={advance}
@@ -161,21 +196,37 @@ export function SessionScreen(props: Props) {
   );
 }
 
+
+/** MARK_IN fades the verdict mark and mascot in just behind the sheet. */
+const MARK_IN = FadeIn.delay(80).duration(160);
+/** FocusTag tells the learner, during a weak-spot round, which weak spot the current question works on. */
+function FocusTag(props: { weak: WeakRoundStart; itemKey: string; locale: Locale }) {
+  const tags = tagsOf(props.itemKey);
+  const matching = props.weak.focus.filter((f) => tags.includes(f.tag));
+  const focus = matching.find((f) => !isUmbrellaTag(f.tag)) ?? matching[0];
+  return (
+    <View style={styles.focus}>
+      <Chip label={wt(props.locale, 'weakSpots')} bg={UI.locked} ink={UI.muted} />
+      {focus && <Chip label={tagName(focus.tag, props.locale)} bg={UI.goldSoft} ink={UI.goldInk} />}
+    </View>
+  );
+}
+
 /**
  * Feedback is the result sheet that slides up after each answer: a verdict
- * with the mascot's reaction and a streak of correct answers. It carries
- * no answer text: the question above already highlights the right option.
+ * with the mascot's reaction. It carries no answer text: the question above
+ * already highlights the right option, and the streak rides on the progress bar.
  */
-function Feedback(props: { correct: boolean; combo: number; praise: StringKey; locale: Locale; onContinue: () => void }) {
+function Feedback(props: { correct: boolean; praise: StringKey; locale: Locale; onContinue: () => void }) {
   const { correct, locale } = props;
   const compact = useCompact();
   const tone = correct
     ? { bg: UI.goodSoft, main: COLORS.jade, ink: COLORS.jadeEdge }
     : { bg: UI.badSoft, main: COLORS.bad, ink: COLORS.badEdge };
   return (
-    <Animated.View entering={SlideInDown.springify().damping(18)} style={[styles.feedback, { backgroundColor: tone.bg }]}>
+    <Animated.View entering={SHEET_IN} style={[styles.feedback, { backgroundColor: tone.bg }]}>
       <View style={styles.verdictRow}>
-        <Animated.View entering={ZoomIn.delay(100).springify()} style={[styles.badge, { backgroundColor: tone.main }]}>
+        <Animated.View entering={MARK_IN} style={[styles.badge, { backgroundColor: tone.main }]}>
           <Svg width={26} height={26} viewBox="0 0 24 24">
             <Path
               d={correct ? 'M5 12.5l4.5 4.5L19 7.5' : 'M6 6l12 12M18 6L6 18'}
@@ -189,17 +240,9 @@ function Feedback(props: { correct: boolean; combo: number; praise: StringKey; l
         </Animated.View>
         <View style={styles.verdictText}>
           <Text style={[styles.verdict, { color: tone.ink }]}>{correct ? t(locale, props.praise) : t(locale, 'wrong')}</Text>
-          {correct && props.combo >= 3 && (
-            <Animated.View entering={FadeIn.delay(200)} style={styles.combo}>
-              <Flame lit size={18} />
-              <Text style={styles.comboText}>
-                {props.combo} {t(locale, 'combo')}
-              </Text>
-            </Animated.View>
-          )}
         </View>
         {!compact && (
-          <Animated.View entering={ZoomIn.delay(160).springify()} style={styles.reaction}>
+          <Animated.View entering={MARK_IN} style={styles.reaction}>
             <Panda size={64} mood={correct ? 'cheer' : 'sad'} decorative />
           </Animated.View>
         )}
@@ -209,16 +252,41 @@ function Feedback(props: { correct: boolean; combo: number; praise: StringKey; l
   );
 }
 
-/** ProgressBar animates toward the share of the session already done. */
-function ProgressBar(props: { value: number }) {
-  const fill = useAnimatedStyle(() => ({ width: withSpring(`${props.value * 100}%`, { damping: 18 }) }), [props.value]);
+/** STREAK_SHOWN is the run of correct answers at which the streak tag appears on the progress bar. */
+const STREAK_SHOWN = 3;
+
+/**
+ * ProgressBar animates toward the share of the session already done. From three right answers in a row
+ * a small streak tag rides the end of the fill, counts up with each right answer, and leaves on a miss.
+ */
+function ProgressBar(props: { value: number; streak: number; locale: Locale }) {
+  const fill = useAnimatedStyle(() => ({ width: withTiming(`${props.value * 100}%`, SETTLE) }), [props.value]);
   // The refined look uses a slim bar without the glossy highlight.
   const refined = useThemeStyle() === ThemeStyle.Refined;
+  const [size, setSize] = useState({ track: 0, tag: 0 });
+  // The tag's right edge sits on the end of the fill, but never hangs off either end of the track.
+  const tagLeft = Math.min(Math.max(props.value * size.track - size.tag + 6, 0), size.track - size.tag);
+  const ride = useAnimatedStyle(() => ({ left: withTiming(tagLeft, SETTLE) }), [tagLeft]);
   return (
-    <View style={[styles.track, refined && styles.trackSlim]}>
-      <Animated.View style={[styles.fill, fill]}>
-        {!refined && <View style={styles.shine} />}
-      </Animated.View>
+    <View style={styles.bar} onLayout={(e) => setSize((s) => ({ ...s, track: e.nativeEvent.layout.width }))}>
+      <View style={[styles.track, refined && styles.trackSlim]}>
+        <Animated.View style={[styles.fill, fill]}>
+          {!refined && <View style={styles.shine} />}
+        </Animated.View>
+      </View>
+      {props.streak >= STREAK_SHOWN && (
+        <Animated.View
+          entering={FadeIn.duration(200)}
+          exiting={FadeOut.duration(200)}
+          onLayout={(e) => setSize((s) => ({ ...s, tag: e.nativeEvent.layout.width }))}
+          style={[styles.streakTag, ride]}
+        >
+          <Flame lit size={14} />
+          <Animated.View key={props.streak} entering={FadeInDown.duration(200)}>
+            <Text style={styles.streakText}>{`${props.streak} ${t(props.locale, 'combo')}`}</Text>
+          </Animated.View>
+        </Animated.View>
+      )}
     </View>
   );
 }
@@ -244,6 +312,10 @@ function Results(props: {
   locale: Locale;
   startedAt: number;
   totalXp: number;
+  /** newWeakSpot is a weak spot that appeared during this session, named in one line with a way to it. */
+  newWeakSpot: Tag | null;
+  /** next is the lesson to go on to; with one, the results lead there and home becomes the quiet choice. */
+  next: Lesson | null;
   onDone: (result: SessionResult) => void;
 }) {
   const { session, locale } = props;
@@ -258,7 +330,7 @@ function Results(props: {
   const listed = review ? keys.filter((k) => !session.missed.includes(k)) : session.missed;
   const listTitle = review ? t(locale, 'cleared') : `${t(locale, 'yourMistakes')} · ${session.missed.length}`;
 
-  const finish = () => props.onDone({ xp, ms, missed: session.missed, keys });
+  const finish = (after: AfterSession) => props.onDone({ xp, ms, missed: session.missed, keys, after });
 
   return (
     <View style={styles.screen}>
@@ -268,9 +340,7 @@ function Results(props: {
           {([1, 2, 3] as const).map((n) => (
             <Animated.View
               key={n}
-              entering={ZoomIn.delay(150 + n * 220)
-                .springify()
-                .damping(7)}
+              entering={popIn(150 + n * 220)}
               style={n === 2 ? styles.starMiddle : undefined}
             >
               {n <= stars && <Burst x="50%" y="50%" color={COLORS.gold} delay={250 + n * 220} radius={46} sparks={10} />}
@@ -278,7 +348,7 @@ function Results(props: {
             </Animated.View>
           ))}
         </View>
-        <Animated.View entering={ZoomIn.springify().damping(10)}>
+        <Animated.View entering={popIn()}>
           <Panda size={compact ? 110 : 150} mood="cheer" decorative />
         </Animated.View>
         <Animated.View entering={FadeIn.delay(250)}>
@@ -286,7 +356,7 @@ function Results(props: {
           <Text style={styles.endHint}>太棒了！</Text>
         </Animated.View>
         {session.bestCombo >= 3 && (
-          <Animated.View entering={ZoomIn.delay(420).springify()} style={styles.bestRun}>
+          <Animated.View entering={popIn(420)} style={styles.bestRun}>
             <Flame lit size={18} />
             <Text style={styles.bestRunText}>{ct(locale, 'bestRun', { n: session.bestCombo })}</Text>
           </Animated.View>
@@ -329,10 +399,34 @@ function Results(props: {
             {props.mode === SessionMode.Lesson && <Text style={styles.reviewNote}>{t(locale, 'savedToBook')}</Text>}
           </Animated.View>
         )}
+        {props.newWeakSpot && (
+          <Animated.View entering={FadeInDown.delay(940)} style={styles.weakNotice}>
+            <Text style={styles.weakNoticeText}>{wt(locale, 'newWeakSpot', { name: tagName(props.newWeakSpot, locale) })}</Text>
+            <Pressable accessibilityRole="button" onPress={() => finish(AfterSession.WeakSpots)} style={({ pressed }) => pressed && styles.pressed}>
+              <Text style={styles.weakNoticeLink}>{wt(locale, 'seeWeakSpots')}</Text>
+            </Pressable>
+          </Animated.View>
+        )}
       </ScrollView>
-      <View style={styles.footer}>
-        <Button label={t(locale, 'continue')} onPress={finish} />
-      </View>
+      {props.next ? (
+        <View style={styles.footer}>
+          <Text style={styles.upNext} numberOfLines={1}>
+            {`${t(locale, 'upNext')} · ${props.next.title[locale]}`}
+          </Text>
+          <View style={styles.footerRow}>
+            <View style={styles.flex}>
+              <Button label={t(locale, 'myPath')} tone={ButtonTone.Quiet} onPress={() => finish(AfterSession.Home)} />
+            </View>
+            <View style={styles.flex}>
+              <Button label={t(locale, 'nextLesson')} onPress={() => finish(AfterSession.Next)} />
+            </View>
+          </View>
+        </View>
+      ) : (
+        <View style={styles.footer}>
+          <Button label={t(locale, 'continue')} onPress={() => finish(AfterSession.Home)} />
+        </View>
+      )}
     </View>
   );
 }
@@ -354,7 +448,7 @@ function StatTile(props: { label: string; value: ReactNode; color: string; edge:
   const refined = useThemeStyle() === ThemeStyle.Refined;
   return (
     <Animated.View
-      entering={ZoomIn.delay(props.delay).springify()}
+      entering={popIn(props.delay)}
       style={[styles.stat, refined ? styles.statQuiet : { backgroundColor: props.color, borderColor: props.edge }]}
     >
       <Text style={[styles.statLabel, refined && { color: props.edge }]}>{props.label}</Text>
@@ -372,7 +466,7 @@ const styles = StyleSheet.create({
   close: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.6, backgroundColor: UI.locked },
   trackSlim: { height: 12, borderRadius: 6 },
-  track: { flex: 1, height: 18, borderRadius: 9, backgroundColor: UI.locked, overflow: 'hidden' },
+  track: { height: 18, borderRadius: 9, backgroundColor: UI.locked, overflow: 'hidden' },
   fill: { height: '100%', backgroundColor: COLORS.jade, borderRadius: 9 },
   shine: { position: 'absolute', top: 4, left: 8, right: 8, height: 4, borderRadius: 2, backgroundColor: '#ffffff55' },
   hearts: { flexDirection: 'row', alignItems: 'center', gap: 4, minWidth: 48 },
@@ -399,8 +493,20 @@ const styles = StyleSheet.create({
   badge: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
   verdictText: { flex: 1, gap: 2 },
   verdict: { fontSize: 24, fontWeight: '900' },
-  combo: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  comboText: { fontSize: 15, fontWeight: '900', color: COLORS.flame },
+  bar: { flex: 1, justifyContent: 'center' },
+  streakTag: {
+    position: 'absolute',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    paddingHorizontal: 8,
+    height: 22,
+    borderRadius: 11,
+    borderWidth: 1,
+    borderColor: UI.line,
+    backgroundColor: UI.surface,
+  },
+  streakText: { fontSize: 12, fontWeight: '700', color: COLORS.flame },
   reaction: { marginVertical: -12 },
   end: { alignItems: 'center', justifyContent: 'center', padding: 24, gap: 18 },
   endTitle: { fontSize: 30, fontWeight: '900', textAlign: 'center', color: UI.goldInk },
@@ -458,5 +564,23 @@ const styles = StyleSheet.create({
   reviewTitle: { fontSize: 18, fontWeight: '900' },
   reviewNote: { fontSize: 13, color: UI.muted, fontWeight: '700', textAlign: 'center' },
   missed: { gap: 6 },
+  focus: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingHorizontal: 20, paddingBottom: 2 },
+  weakNotice: {
+    alignSelf: 'stretch',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    borderWidth: 1.5,
+    borderColor: UI.line,
+    backgroundColor: UI.surface,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  weakNoticeText: { flex: 1, fontSize: 14, fontWeight: '700' },
+  weakNoticeLink: { fontSize: 14, fontWeight: '900', color: UI.primaryEdge },
   footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, borderTopWidth: 2, borderTopColor: UI.line },
+  footerRow: { flexDirection: 'row', gap: 12 },
+  flex: { flex: 1 },
+  upNext: { fontSize: 13, fontWeight: '800', color: UI.muted, textAlign: 'center', marginBottom: 8 },
 });

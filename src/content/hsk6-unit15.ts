@@ -103,7 +103,7 @@ const PROFILE: Passage = {
           '一向',
           '不',
           '喜欢',
-          '只',
+          '只_zhi',
           '让',
           '职员',
           '服从',
@@ -1340,7 +1340,7 @@ export const HSK6_UNIT15: Unit = {
                 'Dia tetap mengunjungi pabrik setiap bulan dan makan bersama para pekerja.',
               ),
               say(
-                ['她', '一向', '不', '喜欢', '只', '让', '职员', '服从', '上级', '。'],
+                ['她', '一向', '不', '喜欢', '只_zhi', '让', '职员', '服从', '上级', '。'],
                 'She has never liked staff simply obeying superiors.',
                 'Dia sejak dulu tidak suka pegawai hanya menaati atasan.',
               ),
@@ -1748,7 +1748,7 @@ export const HSK6_UNIT15: Unit = {
                 '王',
                 '老师',
                 '，',
-                '她',
+                '他',
                 '带领',
                 '我们',
                 '的',
@@ -1791,7 +1791,7 @@ export const HSK6_UNIT15: Unit = {
             say(
               [
                 '可是',
-                '她',
+                '他',
                 '倒是',
                 '从来',
                 '不',
@@ -1812,12 +1812,12 @@ export const HSK6_UNIT15: Unit = {
                 '改',
                 '。',
               ],
-              'But she actually never scolds anyone; she always hears our ideas first and then tells us how to improve.',
+              'But he actually never scolds anyone; he always hears our ideas first and then tells us how to improve.',
               'Tetapi dia justru tidak pernah memarahi orang; dia selalu mendengarkan pendapat kami dulu, lalu memberi tahu cara memperbaikinya.',
             ),
             say(
               [
-                '她',
+                '他',
                 '很',
                 '会',
                 '激励',
@@ -1831,7 +1831,7 @@ export const HSK6_UNIT15: Unit = {
                 '进',
                 '步',
                 '，',
-                '她',
+                '他',
                 '都',
                 '会',
                 '认真',
@@ -1839,7 +1839,7 @@ export const HSK6_UNIT15: Unit = {
                 '表扬',
                 '。',
               ],
-              'She is very good at motivating students and sincerely praises every bit of progress.',
+              'He is very good at motivating students and sincerely praises every bit of progress.',
               'Dia pandai memotivasi murid dan memuji dengan tulus setiap kemajuan kecil.',
             ),
             say(
@@ -1897,7 +1897,7 @@ export const HSK6_UNIT15: Unit = {
             say(
               [
                 '从',
-                '她',
+                '他',
                 '那里',
                 '，',
                 '我',
@@ -1919,7 +1919,7 @@ export const HSK6_UNIT15: Unit = {
                 '自己',
                 '。',
               ],
-              "From her I learned that good management isn't restraining people but helping them believe in themselves.",
+              "From him I learned that good management isn't restraining people but helping them believe in themselves.",
               'Darinya aku paham bahwa manajemen yang baik bukan membatasi orang, melainkan membuat orang percaya pada dirinya sendiri.',
             ),
           ],

@@ -1,10 +1,14 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import { Avatar, Panda } from '../components/characters';
+import Animated from 'react-native-reanimated';
+import { fadeIn, riseIn } from '../components/motion';
+import { Mascot, Speaker } from '../components/characters';
 import { WordPicture } from '../components/pictures';
+import { IllustrationHint } from '../appearance/IllustrationHint';
 import { ExerciseLayout, useCompact } from '../components/ExerciseLayout';
 import { Text } from '../components/Text';
 import { Button, Chip, HanziLine, SentenceView, SpeakButton, SpeechBubble, useCardShape } from '../components/ui';
+import { cardHeading } from '../content/grammarTags';
 import { sentencePinyin, sentenceText } from '../content/sentence';
 import { Character, ExerciseKind as K, type Exercise, type Locale, type Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
@@ -39,7 +43,7 @@ export function ExerciseView(props: Props) {
   const compact = useCompact();
   const face = compact ? 72 : 96;
   const shared = { checkLabel: t(locale, 'check'), graded: props.graded, onGraded: props.onGraded };
-  const { pinyin } = useReading();
+  const { pinyin, test } = useReading();
   // Answer cards carry pinyin where the level shows it; the translation waits until the answer is graded.
   const pinyinOf = (s: Sentence) => (pinyin === PinyinMode.Always ? sentencePinyin(s) : undefined);
 
@@ -56,21 +60,12 @@ export function ExerciseView(props: Props) {
       );
 
     case K.Grammar: {
-      // Titles start with the syllabus reference, e.g. "〔一级 26、47〕 Is it…?"; show it as a quiet tag.
-      const [, ref, heading] = /^(?:〔([^〕]+)〕)?\s*(.*)$/s.exec(ex.card.title[locale]) ?? [];
       return (
         <ExerciseLayout footer={<Button label={t(locale, 'gotIt')} onPress={props.onAdvance} />}>
           <View style={styles.grammar}>
             <View style={styles.grammarHead}>
-              <View style={styles.grammarKickerRow}>
-                <Text style={styles.grammarKicker}>{t(locale, 'grammar')}</Text>
-                {ref && (
-                  <View style={styles.grammarRef}>
-                    <Text style={styles.grammarRefText}>{ref}</Text>
-                  </View>
-                )}
-              </View>
-              <Text style={styles.grammarTitle}>{heading}</Text>
+              <Text style={styles.grammarKicker}>{t(locale, 'grammar')}</Text>
+              <Text style={styles.grammarTitle}>{cardHeading(ex.card.title, locale)}</Text>
             </View>
             <View style={styles.grammarBody}>
               <View style={styles.pattern}>
@@ -83,7 +78,7 @@ export function ExerciseView(props: Props) {
                 ))}
               </View>
             </View>
-            <GrammarBookLink cardTitle={ex.card.title.en} locale={locale} />
+            <GrammarBookLink card={ex.card} locale={locale} />
           </View>
         </ExerciseLayout>
       );
@@ -96,15 +91,21 @@ export function ExerciseView(props: Props) {
           {...shared}
           title={t(locale, 'chooseMeaning')}
           prompt={
-            <Speaker who={<Panda size={face} />}>
-              <View style={styles.bubbleWord}>
-                <SpeakButton text={w.hanzi} size={38} />
-                <View style={styles.wordWithTag}>
-                  <HanziLine hanzi={w.hanzi} pinyin={w.pinyin} size={30} />
-                  {w.scene && <SceneWordTag locale={locale} compact />}
-                </View>
+            test ? (
+              <View style={styles.testWord}>
+                <HanziLine hanzi={w.hanzi} pinyin={w.pinyin} size={40} />
               </View>
-            </Speaker>
+            ) : (
+              <Speaker who={Mascot} size={face}>
+                <View style={styles.bubbleWord}>
+                  <SpeakButton text={w.hanzi} size={38} />
+                  <View style={styles.wordWithTag}>
+                    <HanziLine hanzi={w.hanzi} pinyin={w.pinyin} size={30} />
+                    {w.scene && <SceneWordTag locale={locale} compact />}
+                  </View>
+                </View>
+              </Speaker>
+            )
           }
           layout={ChoiceLayout.List}
           choices={ex.options.map((id) => ({ key: id, main: getWord(id).gloss[locale] }))}
@@ -123,8 +124,8 @@ export function ExerciseView(props: Props) {
           choices={ex.options.map((id) => ({
             key: id,
             main: getWord(id).hanzi,
-            sub: getWord(id).pinyin,
-            picture: <WordPicture word={id} width={compact ? 76 : 104} />,
+            sub: pinyin === PinyinMode.Off ? undefined : getWord(id).pinyin,
+            picture: test ? undefined : <WordPicture word={id} width={compact ? 76 : 104} />,
           }))}
           answerKey={ex.word}
         />
@@ -154,7 +155,7 @@ export function ExerciseView(props: Props) {
           {...shared}
           title={t(locale, 'tone')}
           prompt={
-            <Speaker who={<Avatar who={Character.Wang} size={face} />}>
+            <Speaker who={Character.Wang} size={face}>
               <View style={styles.bubbleWord}>
                 <SpeakButton text={w.hanzi} size={38} />
                 <View>
@@ -177,9 +178,15 @@ export function ExerciseView(props: Props) {
           {...shared}
           title={t(locale, 'respond')}
           prompt={
-            <Speaker who={<Avatar who={ex.speaker} size={face} />}>
-              <RespondPrompt prompt={ex.prompt} locale={locale} graded={props.graded} />
-            </Speaker>
+            test ? (
+              <View style={styles.testWord}>
+                <RespondPrompt prompt={ex.prompt} locale={locale} graded={props.graded} />
+              </View>
+            ) : (
+              <Speaker who={ex.speaker} size={face}>
+                <RespondPrompt prompt={ex.prompt} locale={locale} graded={props.graded} />
+              </Speaker>
+            )
           }
           layout={ChoiceLayout.List}
           choices={ex.options.map((s) => ({ key: sentenceText(s), main: sentenceText(s), sub: pinyinOf(s), sentence: s, meaning: s.gloss[locale] }))}
@@ -333,9 +340,11 @@ export function ExerciseView(props: Props) {
  * first: the text stays hidden until the learner answers or asks to see it.
  */
 function RespondPrompt(props: { prompt: Sentence; locale: Locale; graded: boolean }) {
-  const { level } = useReading();
+  const { level, test } = useReading();
   const [shown, setShown] = useState(level < 3);
   const text = sentenceText(props.prompt);
+  // In a test this is a reading question: the line is shown, with no sound to lean on.
+  if (test) return <HanziLine hanzi={text} pinyin={sentencePinyin(props.prompt)} size={22} sentence={props.prompt} />;
   return (
     <View style={styles.bubbleWord}>
       <SpeakButton text={text} size={38} />
@@ -348,16 +357,6 @@ function RespondPrompt(props: { prompt: Sentence; locale: Locale; graded: boolea
           {t(props.locale, 'showText')}
         </Text>
       )}
-    </View>
-  );
-}
-
-/** Speaker puts a character beside a speech bubble, Duolingo-style. */
-export function Speaker(props: { who: ReactNode; children: ReactNode }) {
-  return (
-    <View style={styles.speaker}>
-      {props.who}
-      <SpeechBubble>{props.children}</SpeechBubble>
     </View>
   );
 }
@@ -399,6 +398,8 @@ function NewWordCard(props: {
           {!w.scene && <Chip label={`HSK ${w.level}`} large />}
           {w.scene && <SceneWordTag locale={props.locale} large />}
         </View>
+        {/* Everything that marks a scene word sits above the card, so the card itself reads like any other word's. */}
+        {w.scene && <Text style={styles.sceneExplain}>{SCENE_WORD_COPY.explain[props.locale]}</Text>}
         <View style={[styles.wordCard, cardShape]}>
           <View style={[styles.wordTop, side && picture && styles.wordTopSide]}>
             {picture && (
@@ -407,26 +408,29 @@ function NewWordCard(props: {
               </View>
             )}
             <View style={[styles.wordText, side && picture && styles.wordTextSide]}>
-              <Text style={styles.cardPinyin}>{w.pinyin}</Text>
+              {/* The word arrives in reading order: the hanzi with the card, then its sound, its meaning and the buttons. */}
+              <Animated.View entering={fadeIn(REVEAL.pinyin)}>
+                <Text style={styles.cardPinyin}>{w.pinyin}</Text>
+              </Animated.View>
               <Text style={styles.cardHanzi}>{w.hanzi}</Text>
-              <Text style={[styles.cardMeaning, side && picture && styles.cardMeaningSide]}>{w.gloss[props.locale]}</Text>
-              {w.scene && (
-                <Text style={styles.sceneExplain}>{SCENE_WORD_COPY.explain[props.locale]}</Text>
-              )}
-              <View style={styles.cardButtons}>
+              <Animated.View entering={fadeIn(REVEAL.meaning)}>
+                <Text style={[styles.cardMeaning, side && picture && styles.cardMeaningSide]}>{w.gloss[props.locale]}</Text>
+              </Animated.View>
+              <Animated.View entering={fadeIn(REVEAL.meaning)} style={styles.cardButtons}>
                 <SpeakButton text={w.hanzi} size={42} />
                 <SpeakButton text={w.hanzi} size={42} slow />
-              </View>
+              </Animated.View>
             </View>
           </View>
           {props.example && (
-            <View style={styles.cardExample}>
+            <Animated.View entering={riseIn(REVEAL.example)} style={styles.cardExample}>
               <SentenceView sentence={props.example} locale={props.locale} size={18} focus={props.word} />
-            </View>
+            </Animated.View>
           )}
         </View>
+        {picture && !side && <IllustrationHint word={props.word} locale={props.locale} />}
         {props.collocations && props.collocations.length > 0 && (
-          <View style={styles.collocations}>
+          <Animated.View entering={riseIn(REVEAL.more)} style={styles.collocations}>
             <Text style={styles.collocLabel}>{t(props.locale, 'collocations')}</Text>
             <View style={styles.collocRow}>
               {props.collocations.map((c) => (
@@ -436,16 +440,19 @@ function NewWordCard(props: {
                 </View>
               ))}
             </View>
-          </View>
+          </Animated.View>
         )}
       </View>
     </ExerciseLayout>
   );
 }
 
+/** REVEAL is when, in ms after the card arrives, each layer of a new word shows: unhurried, but done in half a second. */
+const REVEAL = { pinyin: 140, meaning: 240, example: 360, more: 440 };
+
 const styles = StyleSheet.create({
   wordWithTag: { alignItems: 'flex-start', gap: 4 },
-  sceneExplain: { color: SCENE_INK.ink, fontSize: 13, lineHeight: 18, textAlign: 'center', marginTop: 4, paddingHorizontal: 16 },
+  sceneExplain: { color: SCENE_INK.ink, fontSize: 13, lineHeight: 18, marginTop: -2, marginBottom: 8, paddingHorizontal: 4 },
   flexShrink: { flexShrink: 1 },
   showText: { fontSize: 15, fontWeight: '800', color: COLORS.sky, paddingVertical: 8 },
   collocations: { marginTop: 12, gap: 8 },
@@ -461,8 +468,8 @@ const styles = StyleSheet.create({
   },
   collocHanzi: { fontFamily: FONT.hanzi, fontSize: 17, fontWeight: '700' },
   collocGloss: { fontSize: 12, fontWeight: '600', color: UI.muted },
-  speaker: { flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
   bubbleWord: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  testWord: { alignItems: 'center', paddingVertical: 12 },
   bubbleHanzi: { fontFamily: FONT.hanzi, fontSize: 30, fontWeight: '700' },
   muted: { color: UI.muted, fontSize: 15, fontWeight: '600' },
   listen: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 16, paddingVertical: 8 },
@@ -489,10 +496,7 @@ const styles = StyleSheet.create({
   cardExample: { alignSelf: 'stretch', borderTopWidth: 1.5, borderTopColor: UI.line, paddingHorizontal: 16, paddingVertical: 12 },
   grammar: { borderRadius: 24, borderWidth: 2, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
   grammarHead: { backgroundColor: COLORS.sky, padding: 18, gap: 4 },
-  grammarKickerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   grammarKicker: { color: '#DDF0FF', fontSize: 13, fontWeight: '900', letterSpacing: 1, textTransform: 'uppercase' },
-  grammarRef: { backgroundColor: '#ffffff2e', borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
-  grammarRefText: { color: '#fff', fontFamily: FONT.hanzi, fontSize: 12, fontWeight: '700' },
   grammarTitle: { color: '#fff', fontSize: 23, lineHeight: 30, fontWeight: '900' },
   grammarBody: { padding: 18, gap: 16 },
   pattern: { backgroundColor: UI.skySoft, borderRadius: 14, paddingVertical: 12, alignItems: 'center' },

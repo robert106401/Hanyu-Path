@@ -1,11 +1,12 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import Svg, { Path, Rect } from 'react-native-svg';
+import Svg, { Circle, Path } from 'react-native-svg';
 import { useUiPalette } from '../appearance/store';
 import { et } from '../exam/strings';
 import { TALK_LABEL } from '../screens/TalkScreen';
 import type { Locale } from '../content/types';
 import { t } from '../i18n';
-import { COLORS, UI, FROSTED } from '../theme';
+import { markTabSeen, useTabNews } from '../state/tabNews';
+import { UI, FROSTED } from '../theme';
 import { Text } from './Text';
 
 /** Tab lists the home screen's sections reachable from the bottom bar. */
@@ -23,7 +24,7 @@ export const EXPLORE_LABEL: Record<Locale, string> = { en: 'Explore', id: 'Jelaj
  * Explore sits in the middle, the easiest spot for a thumb, because partner courses are where the app earns.
  * Me has no button: the avatar and stats at the head of the home screen open it.
  */
-const BarItem = { Learn: Tab.Learn, Talk: Tab.Talk, Explore: Tab.Explore, Review: 'review', Exams: Tab.Exams } as const;
+const BarItem = { Learn: Tab.Learn, Review: 'review', Explore: Tab.Explore, Exams: Tab.Exams, Talk: Tab.Talk } as const;
 type BarItem = (typeof BarItem)[keyof typeof BarItem];
 
 /** ReviewTab is one of the four pages under the Review button: words, the grammar book, the mistake book and videos. */
@@ -45,8 +46,10 @@ const labelOf = (locale: Locale, item: BarItem): string => {
 };
 
 /**
- * TabBar is the bottom navigation between learning, spoken practice with the AI, review (words and the mistake book), mock exams, Explore
- * (partner courses and Express Line); badges show pending reviews. The learner's own page, Me, opens from the head of the home screen instead.
+ * TabBar is the bottom navigation between learning, review (words, grammar, mistakes, videos), Explore (partner courses
+ * and Express Line), mock exams and spoken practice with the AI. A number on Review counts what is due today; a dot on
+ * Explore or Exams means something was added since the learner last opened it. The learner's own page, Me, opens from
+ * the head of the home screen instead.
  */
 export function TabBar(props: {
   tab: Tab;
@@ -55,11 +58,19 @@ export function TabBar(props: {
   due: number;
   onChange: (tab: Tab) => void;
 }) {
-  // Word review, videos and the mistake book share one Review button, so the bar holds five buttons.
-  const counts: Record<BarItem, number> = { learn: 0, talk: 0, explore: 0, review: props.due + props.mistakes, exams: 0 };
+  const news = useTabNews();
   // Me has no button, so nothing in the bar is lit while it is open.
   const itemOf = (tab: Tab): BarItem | null => (isReviewTab(tab) ? BarItem.Review : tab === Tab.Me ? null : tab);
   const tabOf = (item: BarItem): Tab => (item === BarItem.Review ? (props.due > 0 || props.mistakes === 0 ? Tab.Words : Tab.Mistakes) : item);
+  const markOf = (item: BarItem): Mark => {
+    if (item === BarItem.Review) return props.due + props.mistakes;
+    if (item === BarItem.Explore || item === BarItem.Exams) return news[item] ? 'dot' : 0;
+    return 0;
+  };
+  const press = (item: BarItem, on: boolean) => {
+    if (item === BarItem.Explore || item === BarItem.Exams) markTabSeen(item);
+    props.onChange(on && item === BarItem.Review ? props.tab : tabOf(item));
+  };
   return (
     <View style={styles.bar}>
       {Object.values(BarItem).map((item) => {
@@ -71,16 +82,16 @@ export function TabBar(props: {
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
             accessibilityLabel={name}
-            onPress={() => props.onChange(on && item === BarItem.Review ? props.tab : tabOf(item))}
+            // Native readers announce the value; on the web the badge describes the button (it has its own label).
+            accessibilityValue={{ text: markText(props.locale, markOf(item)) }}
+            aria-describedby={markOf(item) ? `tab-mark-${item}` : undefined}
+            onPress={() => press(item, on)}
             style={({ pressed }) => [styles.item, pressed && styles.pressed]}
           >
-            <View style={[styles.iconWrap, on && styles.iconOn]}>
-              <TabIcon tab={item === BarItem.Review ? Tab.Words : item} on={on} />
-              {counts[item] > 0 && (
-                <View style={styles.badge}>
-                  <Text style={styles.badgeText}>{counts[item] > 99 ? '99+' : counts[item]}</Text>
-                </View>
-              )}
+            {on && <View style={styles.lineOn} />}
+            <View style={styles.iconWrap}>
+              <TabIcon item={item} on={on} />
+              <TabMark id={`tab-mark-${item}`} mark={markOf(item)} text={markText(props.locale, markOf(item))} />
             </View>
             <Text numberOfLines={1} style={[styles.label, on && styles.labelOn]}>{name}</Text>
           </Pressable>
@@ -90,74 +101,97 @@ export function TabBar(props: {
   );
 }
 
-function TabIcon(props: { tab: Tab; on: boolean }) {
+/** Mark is what sits on a button's corner: a count of things to do, a dot for something new, or nothing (0). */
+type Mark = number | 'dot';
+
+/** markText reads a corner mark aloud for screen readers, which skip the badge itself (the button has its own label). */
+const markText = (locale: Locale, mark: Mark): string => {
+  if (mark === 'dot') return locale === 'en' ? 'New' : 'Baru';
+  if (mark <= 0) return '';
+  return locale === 'en' ? `${mark} to do` : `${mark} perlu dikerjakan`;
+};
+
+function TabMark(props: { id: string; mark: Mark; text: string }) {
+  if (props.mark === 'dot') return <View nativeID={props.id} aria-label={props.text} style={styles.dot} />;
+  if (props.mark <= 0) return null;
+  return (
+    <View nativeID={props.id} aria-label={props.text} style={styles.badge}>
+      <Text style={styles.badgeText}>{props.mark > 99 ? '99+' : props.mark}</Text>
+    </View>
+  );
+}
+
+/**
+ * TabIcon draws the bar's icons in the metro-line style of the Mandarin Lines mark: 2-point rounded strokes on a
+ * 24 grid, each with a station ring. Selected, the lines take the theme colour and the stations fill in.
+ */
+function TabIcon(props: { item: BarItem; on: boolean }) {
   const ui = useUiPalette();
-  const main = props.on ? ui.primary : ui.lockedEdge;
-  const accent = props.on ? COLORS.gold : ui.locked;
-  switch (props.tab) {
-    case Tab.Learn:
-      return (
-        <Svg width={30} height={30} viewBox="0 0 30 30">
-          <Path d="M4 14L15 5l11 9v11a2 2 0 0 1-2 2h-6v-7h-6v7H6a2 2 0 0 1-2-2z" fill={main} />
-          <Path d="M12 27v-7h6v7" fill={accent} />
-        </Svg>
-      );
-    case Tab.Talk:
-      return (
-        <Svg width={30} height={30} viewBox="0 0 30 30">
-          <Path d="M5 5h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H13l-6 5v-5H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill={main} />
-          <Path d="M10 11v4M14 9v8M18 11v4M22 12v2" stroke={accent} strokeWidth={2.2} strokeLinecap="round" />
-        </Svg>
-      );
-    case Tab.Words:
-      return (
-        <Svg width={30} height={30} viewBox="0 0 30 30">
-          <Path d="M3 6q6-2 12 1v19q-6-3-12-1z" fill={main} />
-          <Path d="M27 6q-6-2-12 1v19q6-3 12-1z" fill={accent} />
-          <Path d="M7 11h4M7 15h4M19 11h4M19 15h4" stroke="#fff" strokeWidth={1.8} strokeLinecap="round" />
-        </Svg>
-      );
-    case Tab.Mistakes:
-      return (
-        <Svg width={30} height={30} viewBox="0 0 30 30">
-          <Rect x={6} y={3} width={19} height={24} rx={3} fill={main} />
-          <Rect x={10} y={8} width={11} height={13} rx={1.5} fill="#fff" />
-          <Path
-            d="M12.5 14.5l2.2 2.2 4-4.6"
-            stroke={props.on ? COLORS.jade : COLORS.lockedEdge}
-            strokeWidth={2.2}
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <Path d="M6 6v18" stroke={accent} strokeWidth={3} />
-        </Svg>
-      );
-    case Tab.Exams:
-      return (
-        <Svg width={30} height={30} viewBox="0 0 30 30">
-          <Path d="M7 3h12l5 5v17a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill={main} />
-          <Path d="M19 3v5h5z" fill={accent} />
-          <Path d="M9 13h7M9 17h5M9 21h8" stroke="#fff" strokeWidth={2} strokeLinecap="round" />
-          <Path d="M17.5 16.5l2 2 3.5-4" stroke={accent} strokeWidth={2.4} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        </Svg>
-      );
-    case Tab.Explore:
-      return (
-        <Svg width={30} height={30} viewBox="0 0 30 30">
-          <Path d="M15 3a12 12 0 1 1 0 24a12 12 0 1 1 0-24z" fill={main} />
-          <Path d="M20.5 9.5l-3.2 7.8l-7.8 3.2l3.2-7.8z" fill={accent} />
-          <Path d="M15 13.6a1.4 1.4 0 1 1 0 2.8a1.4 1.4 0 1 1 0-2.8z" fill="#fff" />
-        </Svg>
-      );
-  }
+  const ink = props.on ? ui.primary : ui.muted;
+  const line = { stroke: ink, strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', fill: 'none' } as const;
+  const station = (cx: number, cy: number, r: number) => (
+    <Circle cx={cx} cy={cy} r={r} fill={props.on ? ink : ui.bar} stroke={ink} strokeWidth={2} />
+  );
+  const icon = (() => {
+    switch (props.item) {
+      case BarItem.Learn:
+        return (
+          <>
+            <Path d="M6 21v-5.5a3.5 3.5 0 0 1 3.5-3.5h5a3.5 3.5 0 0 0 3.5-3.5V3" {...line} />
+            {station(6, 17.5, 2.3)}
+            {station(18, 7, 2.3)}
+          </>
+        );
+      case BarItem.Review:
+        return (
+          <>
+            <Path d="M19.6 13.2A7.7 7.7 0 1 1 17.9 6.8" {...line} />
+            <Path d="M18.6 3v4.4h-4.4" {...line} />
+            {station(12, 12, 2)}
+          </>
+        );
+      case BarItem.Explore:
+        return (
+          <>
+            <Circle cx={12} cy={12} r={8.6} {...line} />
+            <Path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z" {...line} strokeWidth={1.6} fill={props.on ? ink : 'none'} />
+            <Circle cx={12} cy={12} r={1.2} fill={props.on ? ui.bar : ink} />
+          </>
+        );
+      case BarItem.Exams:
+        return (
+          <>
+            <Path d="M7 21V4" {...line} />
+            <Path d="M7 4.5h10.2l-2.4 3.7 2.4 3.7H7" {...line} fill={props.on ? ink : 'none'} />
+            {station(7, 19.2, 2.1)}
+          </>
+        );
+      case BarItem.Talk:
+        return (
+          <>
+            <Path
+              d="M6.6 4.5h10.8a2.1 2.1 0 0 1 2.1 2.1v7.8a2.1 2.1 0 0 1-2.1 2.1H11.2L7.2 20v-3.5h-.6a2.1 2.1 0 0 1-2.1-2.1V6.6a2.1 2.1 0 0 1 2.1-2.1z"
+              {...line}
+            />
+            {[8.8, 12, 15.2].map((cx) => (
+              <Circle key={cx} cx={cx} cy={10.5} r={props.on ? 1.3 : 1.1} fill={ink} />
+            ))}
+          </>
+        );
+    }
+  })();
+  return (
+    <Svg width={25} height={25} viewBox="0 0 24 24">
+      {icon}
+    </Svg>
+  );
 }
 
 const styles = StyleSheet.create({
   bar: {
     ...FROSTED,
     flexDirection: 'row',
-    borderTopWidth: 2,
+    borderTopWidth: 1,
     borderTopColor: UI.line,
     backgroundColor: UI.bar,
     paddingTop: 6,
@@ -165,23 +199,35 @@ const styles = StyleSheet.create({
   },
   item: { flex: 1, alignItems: 'center', gap: 2, minHeight: 52 },
   pressed: { opacity: 0.7, transform: [{ scale: 0.94 }] },
-  iconWrap: { width: 52, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  iconOn: { backgroundColor: UI.primarySoft, borderWidth: 2, borderColor: UI.primaryLine },
-  label: { fontSize: 11, fontWeight: '800', color: UI.muted },
-  labelOn: { color: UI.primary },
+  // The selected tab lights a short stretch of line along the bar's top edge, like a lit segment on a metro map.
+  lineOn: { position: 'absolute', top: -7, width: 28, height: 3, borderRadius: 2, backgroundColor: UI.primary },
+  iconWrap: { width: 56, height: 30, alignItems: 'center', justifyContent: 'center' },
+  label: { fontSize: 11, fontWeight: '600', color: UI.muted },
+  labelOn: { color: UI.primary, fontWeight: '700' },
   badge: {
     position: 'absolute',
-    top: -4,
-    right: 2,
-    minWidth: 20,
-    height: 20,
-    borderRadius: 10,
-    paddingHorizontal: 5,
+    top: -5,
+    left: 37,
+    minWidth: 18,
+    height: 18,
+    borderRadius: 9,
+    paddingHorizontal: 4,
     backgroundColor: UI.primary,
     borderWidth: 2,
-    borderColor: UI.surface,
+    borderColor: UI.bar,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  badgeText: { color: '#fff', fontSize: 11, fontWeight: '900', lineHeight: 14 },
+  badgeText: { color: '#fff', fontSize: 10.5, fontWeight: '800', lineHeight: 13 },
+  dot: {
+    position: 'absolute',
+    top: 0,
+    left: 36,
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: UI.primary,
+    borderWidth: 2,
+    borderColor: UI.bar,
+  },
 });

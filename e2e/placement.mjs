@@ -30,7 +30,7 @@ const click = async (txt, { contains = false } = {}) => {
 const offscreen = async (where) => {
   const bad = await p.evaluate(() => [...document.querySelectorAll('[role=button]')]
     .filter((e) => e.getBoundingClientRect().bottom > window.innerHeight + 1 && e.getBoundingClientRect().height > 30 && !e.closest('[data-scroll]'))
-    .map((e) => e.innerText.trim()).filter((t) => ['Check', 'Continue', 'Not sure? Take a placement test · 10 min', 'Start learning', 'Start jump test'].includes(t) || /^Start HSK/.test(t)));
+    .map((e) => e.innerText.trim()).filter((t) => ['Check', 'Continue', 'Not sure? Take a 10-min test', 'Start learning', 'Start jump test'].includes(t) || /^Start HSK/.test(t)));
   if (bad.length) errs.push(`offscreen ${where}: ${bad.join(',')}`);
 };
 
@@ -63,6 +63,8 @@ const answerRight = () => p.evaluate(() => {
 // A fresh start opens with the swipeable intro; skip it to reach the goal question.
 await p.evaluate(() => [...document.querySelectorAll('[role=button]')].find((e) => e.innerText.trim() === 'Skip')?.click());
 await sleep(300);
+await click('Continue as guest', { contains: true });
+await sleep(400);
 await click('Pass HSK exams', { contains: true });
 await click('Work at a Chinese company', { contains: true });
 await click('Continue');
@@ -84,7 +86,7 @@ if (process.env.DIRECT) {
   await b.close();
   process.exit(0);
 }
-await click('Not sure? Take a placement test · 10 min');
+await click('Not sure? Take a 10-min test');
 await sleep(500);
 await shot('test-first');
 for (let i = 0; i < 60; i++) {

@@ -30,7 +30,7 @@ const PRICES: Material = {
 // The role-play in lesson 3, line by line, so later turns can show what was said before.
 const HELLO = say(['你好', '！'], 'Hello!', 'Halo!');
 const ORDER = say(
-  ['你好', '，', '一', '瓶', '水', '，', '一', '个', '面包', '。'],
+  ['你好', '，', '一', '瓶', '水', '、', '一', '个', '面包', '。'],
   'Hi, a bottle of water and a bread, please.',
   'Halo, satu botol air dan satu roti.',
 );
@@ -249,7 +249,7 @@ export const LIFE_SHOP_STORE: Unit = {
           history: [],
           prompt: say(['你', '要', '几', '瓶', '水', '？'], 'How many bottles of water?', 'Mau berapa botol air?'),
           options: [
-            { reply: say(['三', '瓶', '水', '，', '一', '个', '苹果', '。'], 'Three bottles of water and an apple.', 'Tiga botol air dan satu apel.') },
+            { reply: say(['三', '瓶', '水', '、', '一', '个', '苹果', '。'], 'Three bottles of water and an apple.', 'Tiga botol air dan satu apel.') },
             { reply: say(['三', '块', '钱', '。'], 'Three yuan.', 'Tiga yuan.'), reaction: say(['不', '是', '多少', '钱', '，', '是', '几', '瓶', '？'], 'Not how much: how many bottles?', 'Bukan berapa harganya, tapi berapa botol?') },
             { reply: say(['我', '不', '喝', '水', '。'], "I don't drink water.", 'Saya tidak minum air.'), reaction: say(['那', '你', '要', '什么', '？'], 'Then what would you like?', 'Lalu kamu mau apa?') },
           ],

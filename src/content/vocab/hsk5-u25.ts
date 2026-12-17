@@ -18,7 +18,7 @@ export const HSK5_U25_WORDS = {
   富: { hanzi: '富', pinyin: 'fù', level: 5, gloss: { en: "rich", id: "kaya" } },
   广场: { hanzi: '广场', pinyin: 'guǎngchǎng', level: 5, gloss: { en: "public square", id: "alun-alun" } },
   胡同: { hanzi: '胡同', pinyin: 'hútòng', level: 5, gloss: { en: "alley; hutong", id: "gang; hutong" } },
-  黄瓜: { hanzi: '黄瓜', pinyin: 'huánggua', level: 5, gloss: { en: "cucumber", id: "mentimun" } },
+  黄瓜: { hanzi: '黄瓜', pinyin: 'huángguā', level: 5, gloss: { en: "cucumber", id: "mentimun" } },
   假如: { hanzi: '假如', pinyin: 'jiǎrú', level: 5, gloss: { en: "if; supposing", id: "seandainya" } },
   建筑: { hanzi: '建筑', pinyin: 'jiànzhù', level: 5, gloss: { en: "building; architecture", id: "bangunan; arsitektur" } },
   酒吧: { hanzi: '酒吧', pinyin: 'jiǔbā', level: 5, gloss: { en: "bar", id: "bar" } },

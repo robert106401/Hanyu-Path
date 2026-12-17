@@ -26,7 +26,7 @@ export const HSK3_U5_WORDS = {
   姐妹: { hanzi: '姐妹', pinyin: 'jiěmèi', level: 3, gloss: { en: 'sisters', id: 'saudara perempuan' } },
   关心: { hanzi: '关心', pinyin: 'guānxīn', level: 3, gloss: { en: 'to care about', id: 'peduli; memperhatikan' } },
   照顾: { hanzi: '照顾', pinyin: 'zhàogù', level: 3, gloss: { en: 'to look after', id: 'merawat; menjaga' } },
-  关系: { hanzi: '关系', pinyin: 'guānxi', level: 3, gloss: { en: 'relationship', id: 'hubungan' } },
+  关系: { hanzi: '关系', pinyin: 'guānxì', level: 3, gloss: { en: 'relationship', id: 'hubungan' } },
   懂得: { hanzi: '懂得', pinyin: 'dǒngde', level: 3, gloss: { en: 'to know (how to); to understand', id: 'tahu (cara); memahami' } },
   生气: { hanzi: '生气', pinyin: 'shēng qì', level: 3, gloss: { en: 'angry', id: 'marah' } },
 } as const satisfies Record<string, WordEntry>;

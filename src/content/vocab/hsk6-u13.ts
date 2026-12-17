@@ -24,7 +24,7 @@ export const HSK6_U13_WORDS = {
   汇: { hanzi: '汇', pinyin: 'huì', level: 6, gloss: { en: 'to remit; to transfer money', id: 'mengirim uang; mentransfer' } },
   货车: { hanzi: '货车', pinyin: 'huòchē', level: 6, gloss: { en: 'truck; goods vehicle', id: 'truk' } },
   经商: { hanzi: '经商', pinyin: 'jīngshāng', level: 6, gloss: { en: 'to be in business', id: 'berdagang; berbisnis' } },
-  码头: { hanzi: '码头', pinyin: 'mǎtou', level: 6, gloss: { en: 'dock; wharf', id: 'dermaga' } },
+  码头: { hanzi: '码头', pinyin: 'mǎtóu', level: 6, gloss: { en: 'dock; wharf', id: 'dermaga' } },
   贸易: { hanzi: '贸易', pinyin: 'màoyì', level: 6, gloss: { en: 'trade', id: 'perdagangan' } },
   免税: { hanzi: '免税', pinyin: 'miǎnshuì', level: 6, gloss: { en: 'tax-free; duty-free', id: 'bebas pajak' } },
   农产品: { hanzi: '农产品', pinyin: 'nóngchǎnpǐn', level: 6, gloss: { en: 'farm produce', id: 'hasil pertanian' } },

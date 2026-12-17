@@ -2,12 +2,12 @@ import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { at, type AccountStringKey } from '../../account/strings';
-import { BrandLockup } from '../../brand/Brand';
 import { Text } from '../../components/Text';
 import type { Locale } from '../../content/types';
 import { UI } from '../../theme';
 import { AuthOptions, AuthSheet, Link } from '../account/AuthPanel';
 import { QuestionTop } from './parts';
+import { PathPass } from './PathPass';
 
 /** PERKS are what an account gives, each with the stroke icon drawn beside it. */
 const PERKS: readonly { key: AccountStringKey; icon: string }[] = [
@@ -19,29 +19,26 @@ const PERKS: readonly { key: AccountStringKey; icon: string }[] = [
 /**
  * AccountStep is the front door of the first run, right after the intro: Google or email (one
  * form that signs in or signs up as needed), or carry on as a guest. Guests get the whole app; the account only keeps their
- * progress safe across devices. Opened from the intro's "Sign in" link, it starts with the sign-in sheet up.
+ * progress safe across devices.
  */
-export function AccountStep(props: { locale: Locale; top: ReactNode; signIn: boolean; onBack: () => void; onGuest: () => void }) {
+export function AccountStep(props: { locale: Locale; top: ReactNode; onBack: () => void; onGuest: () => void }) {
   const { locale } = props;
-  // Opened from the intro's Sign in link, the form is already up and carries Google too, since the buttons behind it are hidden.
-  const [sheet, setSheet] = useState<{ google: boolean } | null>(props.signIn ? { google: true } : null);
+  const [sheet, setSheet] = useState<{ google: boolean } | null>(null);
   return (
     <View style={styles.frame}>
       <QuestionTop locale={locale} onBack={props.onBack} right={props.top} />
       <ScrollView contentContainerStyle={styles.body}>
-        <BrandLockup />
+        <PathPass locale={locale} />
         <Text style={styles.title} accessibilityRole="header">
           {at(locale, 'frontTitle')}
         </Text>
         <Text style={styles.hint}>{at(locale, 'frontHint')}</Text>
         <View style={styles.perks}>
-          {PERKS.map((p) => (
-            <View key={p.key} style={styles.perk}>
-              <View style={styles.perkIcon}>
-                <Svg width={20} height={20} viewBox="0 0 24 24">
-                  <Path d={p.icon} stroke={UI.primaryEdge} strokeWidth={1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                </Svg>
-              </View>
+          {PERKS.map((p, i) => (
+            <View key={p.key} style={[styles.perk, i > 0 && styles.perkRule]}>
+              <Svg width={20} height={20} viewBox="0 0 24 24">
+                <Path d={p.icon} stroke={UI.primaryEdge} strokeWidth={1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              </Svg>
               <Text style={styles.perkText}>{at(locale, p.key)}</Text>
             </View>
           ))}
@@ -61,12 +58,12 @@ export function AccountStep(props: { locale: Locale; top: ReactNode; signIn: boo
 
 const styles = StyleSheet.create({
   frame: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center', backgroundColor: UI.bg },
-  body: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 20, paddingTop: 8, paddingBottom: 24, gap: 10 },
-  title: { fontSize: 28, lineHeight: 34, fontWeight: '700', color: UI.ink, marginTop: 18 },
+  body: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 24, gap: 10 },
+  title: { fontSize: 28, lineHeight: 34, fontWeight: '700', color: UI.ink, marginTop: 14 },
   hint: { fontSize: 15, lineHeight: 21, color: UI.muted },
-  perks: { gap: 12, marginTop: 14 },
-  perk: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  perkIcon: { width: 36, height: 36, borderRadius: 10, backgroundColor: UI.primarySoft, alignItems: 'center', justifyContent: 'center' },
+  perks: { marginTop: 8, borderRadius: 14, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: 16 },
+  perk: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 13 },
+  perkRule: { borderTopWidth: 1, borderTopColor: UI.line },
   perkText: { flex: 1, fontSize: 14.5, lineHeight: 20, color: UI.ink },
   footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 18, gap: 10, borderTopWidth: 1, borderTopColor: UI.line },
   guest: { alignItems: 'center', gap: 4, paddingTop: 6, borderTopWidth: 1, borderTopColor: UI.line, marginTop: 4 },

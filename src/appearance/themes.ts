@@ -1,5 +1,5 @@
 import type { Gloss } from '../content/types';
-import { COLORS, FONT, FONT_SYSTEM, ThemeStyle, type UiPalette } from '../theme';
+import { COLORS, FONT, FONT_SYSTEM, STANDARD_LEVEL_TINTS, STANDARD_UI, ThemeStyle, type UiPalette } from '../theme';
 
 /** ThemeId names each look the learner can pick under Me → Appearance. */
 export const ThemeId = {
@@ -41,29 +41,6 @@ export type Theme = {
   /** levelTints repaints the pale HSK 1–4 section colours where the classic ones would clash. */
   levelTints?: readonly [string, string, string, string];
   swatch: readonly [string, string, string];
-};
-
-/** STANDARD_UI is the default palette: warm paper, white cards, jade for actions and sky for the learner's pick. */
-export const STANDARD_UI: UiPalette = {
-  bg: '#FBFAF7',
-  surface: '#FFFFFF',
-  ink: '#22212A',
-  muted: '#6C6875',
-  line: '#E8E4DC',
-  lineEdge: '#D9D4CA',
-  locked: '#EFECE6',
-  lockedEdge: '#D8D3C9',
-  primary: '#25A866',
-  primaryEdge: '#1C8A52',
-  primarySoft: '#E4F4EA',
-  primaryLine: '#B7E0C7',
-  goodSoft: '#E4F4EA',
-  badSoft: '#FCE8E6',
-  goldSoft: '#FBF1DA',
-  goldInk: '#94630A',
-  skySoft: '#E6F1FB',
-  plumSoft: '#F1EAFB',
-  bar: '#FFFFFF',
 };
 
 /** KIDS_UI is the children's palette: white cards and coral actions over a sky backdrop, with soft blue lines. */
@@ -114,7 +91,7 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
     dark: false,
     style: ThemeStyle.Refined,
     font: FONT_SYSTEM,
-    levelTints: ['#FBEEEC', '#E9F5EE', '#E8F1FA', '#F1ECFA'],
+    levelTints: STANDARD_LEVEL_TINTS,
     swatch: [STANDARD_UI.bg, STANDARD_UI.primary, COLORS.sky],
   },
   classic: {
@@ -168,4 +145,16 @@ export const APPEARANCE_STRINGS = {
   kidsHint: { en: 'Bright, with the panda and a trail map', id: 'Ceria, dengan panda dan peta jalur' },
   colours: { en: 'Colour', id: 'Warna' },
   defaultColour: { en: 'Default', id: 'Bawaan' },
+  pictures: { en: 'Word pictures', id: 'Gambar kosakata' },
+  drawings: { en: 'Drawings', id: 'Gambar garis' },
+  drawingsHint: { en: 'The original set, every word', id: 'Set asli, semua kata' },
+  illustrations: { en: 'Illustrations', id: 'Ilustrasi' },
+  illustrationsHint: { en: 'Painted scenes, added unit by unit', id: 'Adegan berwarna, ditambah per unit' },
+  hintOffer: { en: 'This word also has a painted illustration.', id: 'Kata ini juga punya ilustrasi berwarna.' },
+  hintTry: { en: 'Try it', id: 'Coba' },
+  hintClose: { en: 'Close', id: 'Tutup' },
+  hintSwitched: {
+    en: 'Now showing illustrations. Change anytime in Me › Appearance.',
+    id: 'Kini menampilkan ilustrasi. Ubah kapan saja di Saya › Tampilan.',
+  },
 } as const satisfies Record<string, Gloss>;

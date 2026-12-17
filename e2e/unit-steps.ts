@@ -4,6 +4,7 @@
 import { COURSE } from '../src/content/course';
 import { sentenceText } from '../src/content/sentence';
 import type { Exercise } from '../src/content/types';
+import { STROKES } from '../src/content/strokes';
 import { getWord, type WordId } from '../src/content/words';
 
 const [unitId, only] = process.argv.slice(2);
@@ -55,8 +56,10 @@ function step(e: Exercise): object {
     case 'speak':
     case 'retell':
       return { kind: 'skipSpeak' };
+    case 'write':
+      return { kind: 'write', medians: STROKES[e.char].medians };
     default:
-      // Kinds this script cannot answer yet (write, chat, spot, overhear): screenshot and stop the lesson.
+      // Kinds this script cannot answer yet (chat, spot, overhear): screenshot and stop the lesson.
       return { kind: 'unsupported' };
   }
 }

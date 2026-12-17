@@ -1,4 +1,5 @@
 import { COURSE } from '../content/course';
+import { ALL_UNITS } from '../content/lines';
 import { STAGES } from '../content/stages';
 import type { HskLevel, Lesson, Unit } from '../content/types';
 import { getWord, type WordId } from '../content/words';
@@ -15,6 +16,21 @@ export type CourseProgress = Pick<Progress, 'completed' | 'skipped'>;
 
 const TRUNK_LESSONS: readonly Lesson[] = COURSE.flatMap((u) => u.lessons);
 const UNIT_OF_LESSON = new Map(COURSE.flatMap((u) => u.lessons.map((l) => [l.id, u] as const)));
+
+const UNIT_OF_ANY_LESSON = new Map(ALL_UNITS.flatMap((u) => u.lessons.map((l) => [l.id, u] as const)));
+
+/**
+ * nextLessonAfter is the lesson to offer straight after finishing one, given progress that already
+ * counts it: the next unfinished lesson of the same unit, or, at the end of an HSK unit, the learner's
+ * current lesson on the path. A line unit ends at its last lesson, since the next stop is the learner's choice.
+ */
+export function nextLessonAfter(p: CourseProgress, lesson: Lesson): Lesson | null {
+  const unit = UNIT_OF_ANY_LESSON.get(lesson.id);
+  if (!unit) return null;
+  const later = unit.lessons.slice(unit.lessons.findIndex((l) => l.id === lesson.id) + 1).find((l) => !p.completed.includes(l.id));
+  if (later) return later;
+  return UNIT_OF_LESSON.has(lesson.id) ? currentLesson(p) : null;
+}
 
 /** currentLesson finds the next lesson to study: the first one neither finished nor tested out of, or null at the end. */
 export function currentLesson(p: CourseProgress): Lesson | null {

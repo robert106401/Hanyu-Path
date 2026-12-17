@@ -15,13 +15,16 @@ const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ t
 const they = (sentence: Sentence): ChatLine => ({ mine: false, sentence });
 const me = (sentence: Sentence): ChatLine => ({ mine: true, sentence });
 
-/** MENU is the menu of a (made-up) Chinese restaurant in Jakarta, priced in rupiah, with halal and pork marks. */
+/**
+ * MENU is the menu of a (made-up) Chinese restaurant in Jakarta, priced in rupiah. It serves pork,
+ * so no dish carries a halal mark: a restaurant that serves pork cannot be halal (Hui, 12-17).
+ */
 const MENU: Material = {
   kind: MaterialKind.Menu,
   title: say(['菜单'], 'Menu', 'Menu'),
   rows: [
-    { words: say(['鸡肉', '米饭'], 'Chicken with rice', 'Nasi ayam'), side: 'Rp45k', tag: MaterialTag.Halal },
-    { words: say(['牛肉', '面条儿'], 'Beef noodles', 'Mi daging sapi'), side: 'Rp50k', tag: MaterialTag.Halal },
+    { words: say(['鸡肉', '米饭'], 'Chicken with rice', 'Nasi ayam'), side: 'Rp45k' },
+    { words: say(['牛肉', '面条儿'], 'Beef noodles', 'Mi daging sapi'), side: 'Rp50k' },
     { words: say(['猪肉', '饺子'], 'Pork dumplings', 'Pangsit babi'), side: 'Rp40k', tag: MaterialTag.Pork },
     { words: say(['啤酒'], 'Beer', 'Bir'), side: 'Rp35k' },
     { words: say(['茶'], 'Tea', 'Teh'), side: 'Rp10k' },
@@ -40,8 +43,8 @@ const LEARNED = say(['谢谢', '张经理', '，', '我', '学', '到', '了', '
 /**
  * WORK_1F_DINNER is floor 1, unit 6 of the work line. At the end of Dewi's second week Manager
  * Zhang treats the office to dinner. Dewi says what she does not eat or drink, toasts with tea
- * instead of alcohol, takes a compliment and thanks the host. It reuses the life line's halal
- * words (清真, 猪肉, 穆斯林). Scene word: 敬. All text is original.
+ * instead of alcohol, takes a compliment and thanks the host. It reuses the life line's words
+ * 猪肉 and 穆斯林. Scene word: 敬. All text is original.
  */
 export const WORK_1F_DINNER: Unit = {
   id: 'work-1f-dinner',
@@ -140,8 +143,8 @@ export const WORK_1F_DINNER: Unit = {
           card: {
             title: { en: 'Toasts, tea and who pays', id: 'Bersulang, teh, dan siapa yang membayar' },
             body: {
-              en: 'At a Chinese team dinner the person who invites pays (请客); splitting the bill is unusual. Juniors toast seniors, and when glasses touch you hold yours a little lower as a sign of respect. You never have to drink alcohol: say 我不喝酒，我用茶敬您 and raise your tea. Chinese colleagues almost always accept a religious reason at once, and 我是穆斯林 usually ends the topic. Hosts may keep urging you to eat more; 吃饱了，谢谢 is a polite answer.',
-              id: 'Dalam makan malam tim ala Tionghoa, orang yang mengundang yang membayar (请客); bayar sendiri-sendiri jarang dilakukan. Staf junior bersulang untuk atasan, dan saat gelas bersentuhan, gelasmu dipegang sedikit lebih rendah sebagai tanda hormat. Kamu tidak pernah wajib minum alkohol: katakan 我不喝酒，我用茶敬您 lalu angkat tehmu. Rekan Tionghoa hampir selalu langsung menerima alasan agama, dan 我是穆斯林 biasanya menutup pembicaraan. Tuan rumah mungkin terus menawarimu makan lagi; 吃饱了，谢谢 adalah jawaban yang sopan.',
+              en: 'At a Chinese team dinner the person who invites pays (请客); splitting the bill is unusual. Juniors toast seniors, and when glasses touch you hold yours a little lower as a sign of respect. You never have to drink alcohol: say 我不喝酒，我用茶敬您 and raise your tea. Chinese colleagues almost always accept a religious reason at once, and 我是穆斯林 usually ends the topic. Many Muslims eat only at halal restaurants (a restaurant that serves pork is not halal); if you do, tell the host early so they can pick one. Hosts may keep urging you to eat more; 吃饱了，谢谢 is a polite answer.',
+              id: 'Dalam makan malam tim ala Tionghoa, orang yang mengundang yang membayar (请客); bayar sendiri-sendiri jarang dilakukan. Staf junior bersulang untuk atasan, dan saat gelas bersentuhan, gelasmu dipegang sedikit lebih rendah sebagai tanda hormat. Kamu tidak pernah wajib minum alkohol: katakan 我不喝酒，我用茶敬您 lalu angkat tehmu. Rekan Tionghoa hampir selalu langsung menerima alasan agama, dan 我是穆斯林 biasanya menutup pembicaraan. Banyak Muslim hanya makan di restoran halal (restoran yang menjual babi tidak halal); kalau kamu begitu, beri tahu tuan rumah lebih awal agar ia memilih restoran halal. Tuan rumah mungkin terus menawarimu makan lagi; 吃饱了，谢谢 adalah jawaban yang sopan.',
             },
             example: TEA_TOAST,
           },
@@ -229,7 +232,7 @@ export const WORK_1F_DINNER: Unit = {
         {
           kind: K.Spot,
           material: MENU,
-          question: say(['黛薇', '不', '能', '吃', '哪', '个', '菜', '？'], "Which dish can't Dewi eat?", 'Masakan mana yang tidak boleh Dewi makan?'),
+          question: say(['黛薇', '不', '吃', '猪肉', '。', '哪', '个', '菜', '她', '不', '吃', '？'], "Dewi doesn't eat pork. Which dish won't she eat?", 'Dewi tidak makan babi. Masakan mana yang tidak ia makan?'),
           answer: 2,
         },
         {

@@ -19,7 +19,7 @@ const PERMIT: Material = {
     { words: say(['入学', '以后', '三', '十', '天', '以内', '办', '好'], 'Done within 30 days of enrolling', 'Selesai dalam 30 hari setelah daftar ulang'), side: '30' },
     { words: say(['先', '体检', '，', '再', '办', '居留证'], 'Health check first, then the residence permit', 'Cek kesehatan dulu, lalu izin tinggal') },
     { words: say(['体检', '那', '天', '要', '空腹'], 'Do not eat before the health check', 'Jangan makan sebelum cek kesehatan'), side: '8:00' },
-    { words: say(['带', '护照', '，', '照片', '和', '学生', '证'], 'Bring your passport, photos and student card', 'Bawa paspor, foto, dan kartu mahasiswa') },
+    { words: say(['带', '护照', '、', '照片', '和', '学生', '证'], 'Bring your passport, photos and student card', 'Bawa paspor, foto, dan kartu mahasiswa') },
   ],
 };
 
@@ -263,7 +263,7 @@ export const STUDY_ARRIVE_PERMIT: Unit = {
           prompt: say(['你', '今天', '早上', '吃', '东西', '了', '吗', '？'], 'Did you eat anything this morning?', 'Tadi pagi sudah makan sesuatu?'),
           options: [
             say(['我', '是', '学生', '。'], "I'm a student.", 'Saya mahasiswa.'),
-            say(['没有', '，', '只', '喝', '了', '一点儿', '水', '。'], 'No, I only had a little water.', 'Belum, hanya minum sedikit air.'),
+            say(['没有', '，', '只_zhi', '喝', '了', '一点儿', '水', '。'], 'No, I only had a little water.', 'Belum, hanya minum sedikit air.'),
             say(['我', '的', '体重', '很', '正常', '。'], 'My weight is normal.', 'Berat badan saya normal.'),
           ],
           answer: 1,

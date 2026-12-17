@@ -7,7 +7,7 @@ const U31_TEXT: Passage = {
   title: { en: 'My first business trip', id: 'Dinas pertamaku' },
   lines: [
     { sentence: say(['上', '个', '月', '，', '经理', '带', '丽娜', '去', '南方', '出差', '了', '一', '趟', '。'], 'Last month the manager took Rina on a business trip to the south.', 'Bulan lalu manajer mengajak Rina dinas ke selatan.') },
-    { sentence: say(['出发', '以前', '，', '丽娜', '准备', '了', '毛巾', '，', '牙膏', '和', '纸巾', '，', '还', '带', '了', '几', '件', '衣服', '。'], 'Before leaving, Rina packed a towel, toothpaste and tissues, plus a few clothes.', 'Sebelum berangkat, Rina menyiapkan handuk, pasta gigi, dan tisu, juga beberapa baju.') },
+    { sentence: say(['出发', '以前', '，', '丽娜', '准备', '了', '毛巾', '、', '牙膏', '和', '纸巾', '，', '还', '带', '了', '几', '件', '衣服', '。'], 'Before leaving, Rina packed a towel, toothpaste and tissues, plus a few clothes.', 'Sebelum berangkat, Rina menyiapkan handuk, pasta gigi, dan tisu, juga beberapa baju.') },
     { sentence: say(['他们', '早上', '七', '点', '坐', '动车', '出发', '，', '中间', '换乘', '了', '一', '次', '。'], 'They left by bullet train at seven in the morning and changed trains once.', 'Mereka berangkat naik kereta cepat jam tujuh pagi dan ganti kereta sekali.') },
     { sentence: say(['车', '上', '的', '乘客', '很', '多', '，', '可是', '一', '路', '都', '很', '顺利', '。'], 'There were many passengers, but the whole journey went smoothly.', 'Penumpangnya banyak, tapi perjalanannya lancar.') },
     { sentence: say(['此次', '出差', '共', '三', '天', '，', '他们', '参观', '了', '两', '个', '工厂', '，', '见', '了', '五', '位', '顾客', '。'], 'The trip was three days in all; they visited two factories and met five customers.', 'Dinas kali ini total tiga hari; mereka mengunjungi dua pabrik dan menemui lima pelanggan.') },
@@ -288,7 +288,7 @@ export const HSK4_UNIT31: Unit = {
         {
           kind: K.Speak,
           sentence: say(
-            ['别', '忘记', '了', '带', '毛巾', '，', '牙刷', '和', '牙膏', '。'],
+            ['别', '忘记', '了', '带', '毛巾', '、', '牙刷', '和', '牙膏', '。'],
             "Don't forget a towel, toothbrush and toothpaste.",
             'Jangan lupa bawa handuk, sikat gigi, dan pasta gigi.',
           ),
@@ -612,7 +612,7 @@ export const HSK4_UNIT31: Unit = {
           say(['五', '位'], 'Five', 'Lima'),
           say(['两', '位'], 'Two', 'Dua'),
           say(['三', '位'], 'Three', 'Tiga')], answer: 3 }, part: { index: 2, of: 2 } },
-        { kind: K.Order, items: [say(['丽娜', '准备', '了', '毛巾', '，', '牙膏', '和', '纸巾', '。'], 'Rina packed a towel, toothpaste and tissues.', 'Rina menyiapkan handuk, pasta gigi, dan tisu.'),
+        { kind: K.Order, items: [say(['丽娜', '准备', '了', '毛巾', '、', '牙膏', '和', '纸巾', '。'], 'Rina packed a towel, toothpaste and tissues.', 'Rina menyiapkan handuk, pasta gigi, dan tisu.'),
           say(['他们', '坐', '动车', '出发', '，', '中间', '换乘', '了', '一', '次', '。'], 'They left by bullet train and changed once.', 'Mereka naik kereta cepat dan ganti sekali.'),
           say(['他们', '参观', '了', '工厂', '，', '见', '了', '顾客', '。'], 'They visited factories and met customers.', 'Mereka mengunjungi pabrik dan menemui pelanggan.'),
           say(['最后', '一', '天', '的', '晚上', '，', '顾客', '请', '他们', '吃', '饭', '。'], 'On the last evening the customers treated them to dinner.', 'Malam terakhir pelanggan mentraktir mereka makan.'),

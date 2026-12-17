@@ -88,7 +88,7 @@ export const HSK4_UNIT18: Unit = {
         {
           kind: K.NewWord,
           word: '一生',
-          example: say(['他', '一生', '只', '爱', '她', '一', '个', '人', '。'], 'All his life he loved only her.', 'Seumur hidup dia hanya mencintai dia seorang.'),
+          example: say(['他', '一生', '只_zhi', '爱', '她', '一', '个', '人', '。'], 'All his life he loved only her.', 'Seumur hidup dia hanya mencintai dia seorang.'),
         },
         {
           kind: K.NewWord,

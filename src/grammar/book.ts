@@ -1,8 +1,12 @@
 import { COURSE } from '../content/course';
-import { exerciseKey, skillOf, type SessionItem } from '../content/lookup';
+import { HANZI_GROUP, keysOfPoint, PLACEHOLDERS, readTag } from '../content/grammarTags';
+import { sentenceText } from '../content/sentence';
+import { localDay, type Progress } from '../state/progress';
+import { WEAK_ROUND, weakTags } from '../state/weakSpots';
 import { ExerciseKind, type Gloss, type HskLevel, type Lesson, type Locale, type Sentence, type Token, type Unit } from '../content/types';
 import { WORDS } from '../content/words';
 import type { Watch } from './define';
+import { SYLLABUS_EXAMPLES } from './examples';
 import { HSK1_POINTS } from './points/hsk1';
 import { HSK2_POINTS } from './points/hsk2';
 import { HSK3_POINTS } from './points/hsk3';
@@ -39,6 +43,50 @@ export type GrammarPoint = {
 };
 
 const HSK_LEVEL = /^〔([^〕]+)〕/;
+
+/**
+ * syllabusItems lists the items the syllabus names in a point, in its own wording: "吧1、了2、吗、呢1、呢2、呢3"
+ * gives 吧, 了, 吗, 呢. A point the syllabus states as one form or a sentence type has no items. The book keeps such
+ * a point whole, as the syllabus does, and makes sure its examples cover every item.
+ */
+export function syllabusItems(point: GrammarPoint): string[] {
+  const list = point.content.replace(/^[^：]*：/, '').replace('句公斤', '句、公斤');
+  if (!/[、]/.test(list) || STRUCTURE_WORDS.test(list)) return [];
+  const items = list.split('、').map((item) => item.replace(/（[^）]*）|\([^)]*\)|[\d\s—]/g, '').replace(/…+/g, '…').replace(/^…|…$/g, ''));
+  return [...new Set(items.filter((item) => /^[\u4e00-\u9fff…/]+$/.test(item)))];
+}
+
+/** STRUCTURE_WORDS marks a syllabus wording that describes a structure (名词作主语, 表示法) rather than listing words. */
+const STRUCTURE_WORDS = /短语|词语|作[主谓宾定状补]|表示|强调|动作|[A-Z]/;
+
+/**
+ * showsItem tells whether a sentence shows a syllabus item: each part in order ("除了…以外"), any of a part's
+ * alternatives ("也/都"). A split verb (离合词) also counts when split, its characters in order (上了两个小时的课).
+ */
+export function showsItem(text: string, item: string, split = false): boolean {
+  const parts = item.split('…').map((part) => part.split('/'));
+  if (split && parts.length === 1 && parts[0].length === 1 && parts[0][0].length === 2) parts.splice(0, 1, ...[...item].map((c) => [c]));
+  let from = 0;
+  for (const alternatives of parts) {
+    const at = Math.min(...alternatives.map((a) => text.indexOf(a, from)).filter((i) => i >= 0));
+    if (!Number.isFinite(at)) return false;
+    from = at + 1;
+  }
+  return true;
+}
+
+/** splitsVerbs tells a point on split verbs (离合词), whose items may show up split in a sentence. */
+export const splitsVerbs = (point: GrammarPoint): boolean => point.detail.includes('离合词');
+
+/**
+ * cardFocus names the syllabus items of a point that a lesson's grammar card teaches, so the link from the lesson
+ * can point at them: a card on 吗 opens the end-words point with 吗 marked. Empty when the card covers the whole point.
+ */
+export function cardFocus(point: GrammarPoint, cardText: string): string[] {
+  const items = syllabusItems(point);
+  const taught = items.filter((item) => showsItem(cardText, item, splitsVerbs(point)));
+  return taught.length === items.length ? [] : taught;
+}
 
 /** cardPoints reads the syllabus numbers a grammar card title starts with: "〔三级 215、217〕…" gives [215, 217]. */
 export const cardPoints = (title: string): number[] => [...(HSK_LEVEL.exec(title)?.[1].matchAll(/\d+/g) ?? [])].map((m) => Number(m[0]));
@@ -148,22 +196,39 @@ const CARDS: readonly CardUse[] = COURSE.flatMap((unit) =>
   ),
 );
 
-/**
- * questionsAfter lists the graded exercises that follow a grammar card in its lesson, up to the next card:
- * they are the questions built on that card's pattern.
- */
-function questionsAfter(card: CardUse): string[] {
-  const keys: string[] = [];
-  for (let i = card.index + 1; i < card.lesson.exercises.length; i++) {
-    const ex = card.lesson.exercises[i];
-    if (ex.kind === ExerciseKind.Grammar) break;
-    if (skillOf(ex) !== null) keys.push(exerciseKey(card.lesson.id, i));
-  }
-  return keys;
-}
-
 const TEXTS = [...HSK1_POINTS, ...HSK2_POINTS, ...HSK3_POINTS, ...HSK4_POINTS, ...HSK5_POINTS, ...HSK6_POINTS];
 const TEXT_BY_ID = new Map(TEXTS.map((p) => [p.id, p]));
+
+/**
+ * anchorsOf lists the Chinese a pattern variant needs, each as its alternatives: "…，还 + verb" gives [["还"]].
+ * Optional parts in brackets, such as the 以 of "除 + noun + (以)外", are left out.
+ */
+const anchorsOf = (variant: string): string[][] =>
+  (variant.replace(/\([^)]*\)/g, ' ').match(HANZI_GROUP) ?? []).map((g) => g.split('/').map((h) => h.trim())).filter((g) => !g.every((h) => PLACEHOLDERS.has(h)));
+
+/**
+ * examplesOf picks a point's examples from the cards that teach it: one for each variant of its pattern first
+ * (也 and then 还), then any other that shows the point. A card often teaches two points at once, so its
+ * examples are only used when they show this point's Chinese; a pattern with no Chinese takes them as they are.
+ */
+function examplesOf(pattern: string, cards: readonly CardUse[]): Sentence[] {
+  const all = cards.flatMap((c) => c.examples);
+  const variants = pattern.split(' · ').map(anchorsOf);
+  // A variant with no Chinese ("A + B") can be shown by any sentence, so every example fits.
+  if (variants.some((v) => v.length === 0)) return all.slice(0, 2);
+  const shows = (s: Sentence, anchors: string[][]) => anchors.every((g) => g.some((h) => sentenceText(s).includes(h)));
+  const picked: Sentence[] = [];
+  for (const v of variants) {
+    const s = all.find((e) => !picked.includes(e) && shows(e, v));
+    if (s) picked.push(s);
+  }
+  const most = Math.min(3, Math.max(2, variants.length));
+  const more = all.filter((e) => !picked.includes(e) && variants.some((v) => shows(e, v)));
+  if (picked.length > 0) return [...picked, ...more].slice(0, most);
+  // The book's pattern can be fuller than a card's (真 + adjective + 啊), so settle for a sentence with some of its Chinese.
+  const near = all.filter((e) => variants.some((v) => v.some((g) => g.some((h) => sentenceText(e).includes(h)))));
+  return (near.length > 0 ? near : all).slice(0, 2);
+}
 
 const homeOf = (id: number, cards: readonly CardUse[]): Home | null => {
   if (cards.length > 0) return { unit: cards[0].unit, lesson: cards[0].lesson };
@@ -176,7 +241,7 @@ export const GRAMMAR_BOOK: readonly GrammarPoint[] = SYLLABUS.map(([id, category
   const text = TEXT_BY_ID.get(id);
   if (!text) throw new Error(`grammar book: no text for syllabus point ${id}`);
   const cards = CARDS.filter((c) => c.points.includes(id));
-  const examples = cards.flatMap((c) => c.examples).slice(0, 2);
+  const examples = SYLLABUS_EXAMPLES[id] ?? examplesOf(text.pattern, cards);
   return {
     id,
     level: syllabusLevel(id),
@@ -189,7 +254,7 @@ export const GRAMMAR_BOOK: readonly GrammarPoint[] = SYLLABUS.map(([id, category
     watch: text.watch,
     examples: examples.length > 0 ? examples : (UNTAUGHT[id]?.examples ?? []),
     home: homeOf(id, cards),
-    practice: [...new Set(cards.flatMap(questionsAfter))],
+    practice: keysOfPoint(id),
   };
 });
 
@@ -201,29 +266,41 @@ export const grammarPoint = (id: number): GrammarPoint | undefined => BY_ID.get(
 /** grammarTitle is the grammar book's name for a syllabus point, for other pages that list grammar points. */
 export const grammarTitle = (id: number, locale: Locale): string => BY_ID.get(id)?.title[locale] ?? `#${id}`;
 
-/** PRACTICE_SIZE is how many questions "Practise this point" asks at most. */
-export const PRACTICE_SIZE = 6;
-
-/** practiceItems picks up to PRACTICE_SIZE questions for one point, missed ones first, then the rest in course order. */
-export function practiceItems(point: GrammarPoint, missed: ReadonlySet<string>, find: (key: string) => SessionItem | null): SessionItem[] {
-  const ordered = [...point.practice.filter((k) => missed.has(k)), ...point.practice.filter((k) => !missed.has(k))];
-  return ordered.flatMap((k) => find(k) ?? []).slice(0, PRACTICE_SIZE);
-}
+/** PRACTICE_SIZE is how many questions "Practise this point" asks at most: one weak-spot round. */
+export const PRACTICE_SIZE = WEAK_ROUND;
 
 /** PointStatus is how a grammar point stands for the learner: not reached yet, learned, or learned but missed in practice. */
 export const PointStatus = { Locked: 'locked', Learned: 'learned', NeedsWork: 'needsWork' } as const;
 export type PointStatus = (typeof PointStatus)[keyof typeof PointStatus];
 
 /** LearnerRecord is the part of saved progress the grammar book reads. */
-export type LearnerRecord = { completed: readonly string[]; skipped: readonly string[]; mistakes: Readonly<Record<string, unknown>> };
+export type LearnerRecord = Pick<Progress, 'completed' | 'skipped' | 'mistakes' | 'tallies'>;
 
-/** pointStatus tells whether the learner has reached a point's lesson, and whether its questions sit in the mistake book. */
+/** weakPointsOf caches, per saved progress, the grammar points that meet the weak-spot rule today. */
+const weakPointsCache = new WeakMap<LearnerRecord, ReadonlySet<number>>();
+function weakPointsOf(record: LearnerRecord): ReadonlySet<number> {
+  const cached = weakPointsCache.get(record);
+  if (cached) return cached;
+  const points = new Set(
+    weakTags(record, localDay(new Date())).flatMap((tag) => {
+      const ref = readTag(tag);
+      return ref?.kind === 'grammar' ? [ref.point] : [];
+    }),
+  );
+  weakPointsCache.set(record, points);
+  return points;
+}
+
+/**
+ * pointStatus tells whether the learner has reached a point's lesson and, once reached, whether it is a weak spot:
+ * the same rule as the Mistakes page (enough recent answers mostly wrong, or several in the mistake book).
+ */
 export function pointStatus(point: GrammarPoint, record: LearnerRecord): PointStatus {
   const home = point.home;
   if (!home) return PointStatus.Locked;
   const reached = record.completed.includes(home.lesson.id) || record.skipped.includes(home.unit.id);
   if (!reached) return PointStatus.Locked;
-  return point.practice.some((k) => k in record.mistakes) ? PointStatus.NeedsWork : PointStatus.Learned;
+  return weakPointsOf(record).has(point.id) ? PointStatus.NeedsWork : PointStatus.Learned;
 }
 
 /** missedCount is how many of a point's questions are in the mistake book. */

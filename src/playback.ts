@@ -45,3 +45,36 @@ export function useIsPlaying(key: string): boolean {
     () => playing === key,
   );
 }
+
+/** SYLLABLE_MS is roughly how long the voice takes per syllable (one hanzi) at normal and slow speed. */
+export const SYLLABLE_MS = { normal: 230, slow: 520 } as const;
+
+let beat = 0;
+
+/**
+ * beatSyllables ticks once per hanzi of text, spaced as the voice reads them, while key is still
+ * the sound playing. Speaker buttons pulse their waves on each tick, so the waves follow the
+ * reading rather than looping. Voices rarely report word boundaries for Chinese, so the ticks
+ * are paced by the speaking rate, starting when the voice really starts.
+ */
+export function beatSyllables(key: string, text: string, ms: number): void {
+  const syllables = Math.max(1, [...text].filter((c) => /\p{Script=Han}/u.test(c)).length);
+  for (let i = 0; i < syllables; i++) {
+    setTimeout(() => {
+      if (playing !== key) return;
+      beat += 1;
+      listeners.forEach((notify) => notify());
+    }, i * ms);
+  }
+}
+
+/** useBeat returns a count that rises on each syllable of key's sound, or 0 when another sound or none plays. */
+export function useBeat(key: string): number {
+  return useSyncExternalStore(
+    (notify) => {
+      listeners.add(notify);
+      return () => listeners.delete(notify);
+    },
+    () => (playing === key ? beat : 0),
+  );
+}

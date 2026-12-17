@@ -197,17 +197,11 @@ const LETTER: Passage = {
           '读',
           '研究生',
           '，',
-          '学习',
-          '更',
-          '多',
-          '的',
-          '文学',
-          '和',
-          '翻译',
+          '学习', '新闻', '，', '把', '文章', '写', '得', '更', '好',
           '。',
         ],
-        "Now I have a new wish: to study for a master's in China and learn more literature and translation.",
-        'Kini aku punya keinginan baru: kuliah S2 di Tiongkok dan belajar lebih banyak sastra dan penerjemahan.',
+        "Now I have a new wish: to study journalism for a master's in China and write better articles.",
+        'Kini aku punya keinginan baru: kuliah S2 jurnalistik di Tiongkok agar tulisanku makin baik.',
       ),
     },
     {
@@ -323,14 +317,14 @@ const LETTER: Passage = {
 
 /** TALK is Rina telling Teacher Wang about her decision, the unit's listening dialogue. */
 const TALK: Passage = {
-  title: { en: 'Telling Teacher Wang', id: 'Memberi tahu Pak/Bu Wang' },
+  title: { en: 'Telling Teacher Wang', id: 'Memberi tahu Pak Wang' },
   lines: [
     {
       speaker: Character.Rina,
       sentence: say(
         ['王', '老师', '，', '我', '有', '一', '个', '好', '消息', '想', '告诉', '您', '。'],
         'Teacher Wang, I have some good news to tell you.',
-        'Pak/Bu Wang, saya punya kabar baik.',
+        'Pak Wang, saya punya kabar baik.',
       ),
     },
     {
@@ -344,9 +338,9 @@ const TALK: Passage = {
     {
       speaker: Character.Rina,
       sentence: say(
-        ['我', '决定', '申请', '去', '北京', '读', '研究生', '，', '学', '翻译', '。'],
-        "I've decided to apply to study translation for a master's in Beijing.",
-        'Saya memutuskan mendaftar S2 penerjemahan di Beijing.',
+        ['我', '决定', '申请', '去', '北京', '读', '研究生', '，', '学', '新闻', '。'],
+        "I've decided to apply to study journalism for a master's in Beijing.",
+        'Saya memutuskan mendaftar S2 jurnalistik di Beijing.',
       ),
     },
     {
@@ -1154,7 +1148,7 @@ export const HSK5_UNIT39: Unit = {
             options: [
               say(['她', '自己', '申请', '的'], 'She applied for it', 'Dia sendiri yang melamar'),
               say(['偶然', '有', '了', '这个', '机会'], 'By chance', 'Kebetulan'),
-              say(['王', '老师', '介绍', '的'], 'Teacher Wang introduced her', 'Diperkenalkan Pak/Bu Wang'),
+              say(['王', '老师', '介绍', '的'], 'Teacher Wang introduced her', 'Diperkenalkan Pak Wang'),
               say(['读者', '让', '她', '写', '的'], 'Readers asked her to', 'Pembaca memintanya'),
             ],
             answer: 1,
@@ -1296,7 +1290,7 @@ export const HSK5_UNIT39: Unit = {
     },
     {
       id: 'hsk5-u39-l6',
-      title: { en: 'Listening: telling Teacher Wang', id: 'Mendengar: memberi tahu Pak/Bu Wang' },
+      title: { en: 'Listening: telling Teacher Wang', id: 'Mendengar: memberi tahu Pak Wang' },
       teaches: [],
       exercises: [
         {
@@ -1310,7 +1304,7 @@ export const HSK5_UNIT39: Unit = {
             ),
             options: [
               say(['经济'], 'Economics', 'Ekonomi'),
-              say(['翻译'], 'Translation', 'Penerjemahan'),
+              say(['新闻'], 'Journalism', 'Jurnalistik'),
               say(['历史'], 'History', 'Sejarah'),
               say(['中医'], 'Chinese medicine', 'Pengobatan Tiongkok'),
             ],
@@ -1381,7 +1375,7 @@ export const HSK5_UNIT39: Unit = {
             say(
               ['她', '把', '去', '中国', '读书', '的', '决定', '告诉', '了', '王', '老师', '。'],
               'She told Teacher Wang about her decision to study in China.',
-              'Dia memberi tahu Pak/Bu Wang keputusannya kuliah di Tiongkok.',
+              'Dia memberi tahu Pak Wang keputusannya kuliah di Tiongkok.',
             ),
             say(
               ['她', '拥抱', '了', '妈妈', '，', '准备', '出发', '。'],
@@ -1412,7 +1406,7 @@ export const HSK5_UNIT39: Unit = {
             say(
               ['王', '老师', '，', '您', '好', '！', '好久', '没有', '给', '您', '写', '信', '了', '。'],
               "Dear Teacher Wang, it's been a long time since I last wrote.",
-              'Pak/Bu Wang, apa kabar? Sudah lama saya tidak menulis surat.',
+              'Pak Wang, apa kabar? Sudah lama saya tidak menulis surat.',
             ),
             say(
               ['我', '想', '告诉', '您', '，', '我', '决定', '去', '中国', '读', '研究生', '了', '。'],

@@ -1129,7 +1129,7 @@ export const HSK6_UNIT17: Unit = {
               'Menjadi wilayah apa saja orang sering membagi Tiongkok menurut arah?',
             ),
             options: [
-              say(['东部', '，', '中', '部', '和', '西部'], 'East, centre and west', 'Timur, tengah, dan barat'),
+              say(['东部', '、', '中', '部', '和', '西部'], 'East, centre and west', 'Timur, tengah, dan barat'),
               say(['南方', '和', '北方'], 'South and north', 'Selatan dan utara'),
               say(['高原', '和', '草原'], 'Plateau and grassland', 'Dataran tinggi dan padang rumput'),
               say(['城市', '和', '农村'], 'Cities and countryside', 'Kota dan desa'),

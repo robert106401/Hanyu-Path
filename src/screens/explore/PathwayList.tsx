@@ -1,11 +1,14 @@
+import { Cover } from './Cover';
 import { useState } from 'react';
-import { Linking, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { ChipRow } from '../../components/ChipRow';
 import { Text } from '../../components/Text';
 import { Button, ButtonTone } from '../../components/ui';
 import type { Gloss, Locale } from '../../content/types';
 import { PREP_PROGRAMS, PrepFocus, PrepFormat, PrepKind, providerOf, type PrepProgram } from '../../partners/prep';
 import { UI } from '../../theme';
+import { openOutbound } from '../../analytics/usageData';
+import { Outbound } from '../../analytics/events';
 
 const COPY = {
   intro: {
@@ -95,7 +98,10 @@ export function PathwayList(props: { locale: Locale }) {
   const focuses: readonly FocusFilter[] = [ALL, PrepFocus.Humanities, PrepFocus.Stem];
   return (
     <View style={styles.list}>
-      <Text style={styles.body}>{COPY.intro[locale]}</Text>
+      <View style={styles.summary}>
+        <Cover kind="express" />
+        <Text style={[styles.body, styles.intro]}>{COPY.intro[locale]}</Text>
+      </View>
       {PREP_PROGRAMS.length > 0 && (
         <>
           <ChipRow
@@ -162,12 +168,12 @@ function ProgramCard(props: { program: PrepProgram; locale: Locale }) {
         ))}
       </View>
       {p.entry && <Text style={styles.meta}>{p.entry[locale]}</Text>}
-      <Button label={COPY.enrol[locale]} onPress={() => void Linking.openURL(p.enrolUrl(locale))} />
+      <Button label={COPY.enrol[locale]} onPress={() => openOutbound(Outbound.PathwayEnrol, p.enrolUrl(locale))} />
       {provider.advisorUrl && (
         <Button
           label={COPY.advisor[locale]}
           tone={ButtonTone.Quiet}
-          onPress={() => void Linking.openURL(provider.advisorUrl?.(locale) ?? '')}
+          onPress={() => openOutbound(Outbound.PathwayAdvisor, provider.advisorUrl?.(locale) ?? '')}
         />
       )}
       <Text style={styles.checked}>{fill(COPY.checked[locale], { d: dayLabel(p.checked, locale) })}</Text>
@@ -178,6 +184,8 @@ function ProgramCard(props: { program: PrepProgram; locale: Locale }) {
 const styles = StyleSheet.create({
   body: { fontSize: 14, lineHeight: 20, color: UI.muted },
   meta: { fontSize: 12, color: UI.muted },
+  summary: { flexDirection: 'row', gap: 10, alignItems: 'center' },
+  intro: { flex: 1 },
   list: { gap: 10 },
   program: {
     borderRadius: 16,

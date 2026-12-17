@@ -19,8 +19,8 @@ const NOTICE: Material = {
   kind: MaterialKind.Screen,
   title: say(['考试', '通知'], 'Test notice', 'Pemberitahuan tes'),
   rows: [
-    { words: say(['房间', '要', '安静', '，', '只', '能', '你', '一', '个', '人'], 'A quiet room, with only you in it', 'Ruangan tenang, hanya kamu sendiri') },
-    { words: say(['桌子', '上', '只', '放', '电脑', '和', '护照'], 'Only your computer and passport on the desk', 'Di meja hanya komputer dan paspor') },
+    { words: say(['房间', '要', '安静', '，', '只_zhi', '能', '你', '一', '个', '人'], 'A quiet room, with only you in it', 'Ruangan tenang, hanya kamu sendiri') },
+    { words: say(['桌子', '上', '只_zhi', '放', '电脑', '和', '护照'], 'Only your computer and passport on the desk', 'Di meja hanya komputer dan paspor') },
     { words: say(['手机', '要', '关', '，', '不要', '离开', '座位'], 'Phone off; do not leave your seat', 'Ponsel dimatikan; jangan meninggalkan tempat duduk') },
     { words: say(['提前', '三', '十', '分钟', '进入', '考试'], 'Log in to the test 30 minutes early', 'Masuk ke tes 30 menit lebih awal'), side: '−30′' },
     { words: say(['考试', '九', '点', '开始'], 'The test starts at 9:00', 'Tes mulai pukul 09.00'), side: '9:00' },
@@ -155,7 +155,7 @@ export const STUDY_APPLY_TEST: Unit = {
           speaker: Character.Ayu,
           prompt: say(['考试', '那', '天', '，', '桌子', '上', '能', '放', '手机', '吗', '？'], 'On test day, can a phone be on the desk?', 'Saat tes, boleh ada ponsel di meja?'),
           options: [
-            say(['不', '能', '，', '只', '能', '放', '电脑', '和', '护照', '。'], 'No, only the computer and passport.', 'Tidak boleh, hanya komputer dan paspor.'),
+            say(['不', '能', '，', '只_zhi', '能', '放', '电脑', '和', '护照', '。'], 'No, only the computer and passport.', 'Tidak boleh, hanya komputer dan paspor.'),
             say(['能', '，', '还', '可以', '放', '书', '。'], 'Yes, and books too.', 'Boleh, buku juga boleh.'),
             say(['考试', '在', '北京', '。'], 'The test is in Beijing.', 'Tesnya di Beijing.'),
           ],
@@ -221,7 +221,7 @@ export const STUDY_APPLY_TEST: Unit = {
           sentence: say(['我', '提前', '三', '十', '分钟', '进入', '考试', '。'], 'I log in to the test 30 minutes early.', 'Saya masuk ke tes 30 menit lebih awal.'),
           distractors: ['护照', '紧张'],
         },
-        { kind: K.Speak, sentence: say(['桌子', '上', '只', '放', '电脑', '和', '护照', '。'], 'Only the computer and passport on the desk.', 'Di meja hanya komputer dan paspor.') },
+        { kind: K.Speak, sentence: say(['桌子', '上', '只_zhi', '放', '电脑', '和', '护照', '。'], 'Only the computer and passport on the desk.', 'Di meja hanya komputer dan paspor.') },
       ],
     },
   ],

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../components/Text';
 import { Section } from '../components/Section';
 import { Coin, Flame, useCardShape } from '../components/ui';
@@ -20,16 +20,77 @@ import { ct } from './strings';
 /** TROPHY_LEVELS are the HSK levels that have a trophy to collect. */
 const TROPHY_LEVELS: readonly HskLevel[] = [1, 2, 3, 4];
 
-/** StatsRow is the Me tab's four headline numbers: streak, best streak, XP and words learned. */
+/**
+ * StatsRow is the Me tab's three headline numbers: the streak (days in a row, with the learner's
+ * best run under it so the two read as one fact), XP and words learned.
+ */
 export function StatsRow(props: { progress: Progress }) {
   const { locale, streak, xp, deck, feats } = props.progress;
   return (
     <View style={styles.stats}>
-      <Stat icon={<Flame lit={streak.days > 0} size={26} />} value={streak.days} label={ct(locale, 'dayStreak')} />
-      <Stat icon={<Flame lit size={26} />} value={Math.max(feats.bestStreak, streak.days)} label={ct(locale, 'bestStreak')} />
+      <Stat
+        icon={<Flame lit={streak.days > 0} size={26} />}
+        value={streak.days}
+        label={ct(locale, 'daysInARow')}
+        note={ct(locale, 'yourBest', { n: Math.max(feats.bestStreak, streak.days) })}
+      />
       <Stat icon={<Coin size={24} />} value={xp} label={ct(locale, 'totalXp')} />
       <Stat icon={<Text style={styles.glyph}>字</Text>} value={Object.keys(deck).length} label={ct(locale, 'wordsLearned')} />
     </View>
+  );
+}
+
+/** PREVIEW_BADGES is how many badges the Me page's achievements card shows before "See all". */
+const PREVIEW_BADGES = 5;
+
+/**
+ * AchievementsCard is the Me page's short form of the trophy room: how many badges, trophies and
+ * medals the learner has, and a strip of their latest badges (topped up with the ones closest to
+ * being earned). The whole card opens the full trophy room.
+ */
+export function AchievementsCard(props: { progress: Progress; onOpen: () => void }) {
+  const { progress } = props;
+  const { locale, feats } = progress;
+  const earned = BADGES.filter((b) => feats.badges.includes(b.id));
+  const latest = [...earned].sort((a, b) => feats.badges.indexOf(b.id) - feats.badges.indexOf(a.id));
+  const closest = BADGES.filter((b) => !feats.badges.includes(b.id))
+    .map((b) => {
+      const goal = badgeProgress(progress, b);
+      return { badge: b, share: goal ? goal.value / goal.target : 0 };
+    })
+    .sort((a, b) => b.share - a.share)
+    .map((c) => c.badge);
+  const strip = [...latest, ...closest].slice(0, PREVIEW_BADGES);
+  const counts = [
+    { label: ct(locale, 'badges'), value: `${earned.length}/${BADGES.length}` },
+    { label: ct(locale, 'trophiesShort'), value: `${TROPHY_LEVELS.filter((l) => levelComplete(progress, l)).length}/${TROPHY_LEVELS.length}` },
+    { label: ct(locale, 'medalsShort'), value: `${COURSE.filter((u) => unitComplete(progress, u)).length}/${COURSE.length}` },
+  ];
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={ct(locale, 'achievements')}
+      onPress={props.onOpen}
+      style={({ pressed }) => [styles.summary, useCardShape(), pressed && styles.pressed]}
+    >
+      <View style={styles.summaryHead}>
+        <Text style={styles.summaryTitle}>{ct(locale, 'achievements')}</Text>
+        <Text style={styles.seeAll}>{ct(locale, 'seeAll')} ›</Text>
+      </View>
+      <View style={styles.strip}>
+        {strip.map((b) => (
+          <BadgeSeal key={b.id} id={b.id} glyph={b.glyph} tone={b.tone} size={44} locked={!feats.badges.includes(b.id)} />
+        ))}
+      </View>
+      <View style={styles.counts}>
+        {counts.map((c) => (
+          <View key={c.label} style={styles.count}>
+            <Text style={styles.countValue}>{c.value}</Text>
+            <Text style={styles.countLabel}>{c.label}</Text>
+          </View>
+        ))}
+      </View>
+    </Pressable>
   );
 }
 
@@ -55,7 +116,7 @@ export function TrophyRoom(props: { progress: Progress }) {
             const goal = has ? null : badgeProgress(progress, b);
             return (
               <View key={b.id} style={styles.badge}>
-                <BadgeSeal glyph={b.glyph} tone={b.tone} size={64} locked={!has} />
+                <BadgeSeal id={b.id} glyph={b.glyph} tone={b.tone} size={64} locked={!has} />
                 <Text style={[styles.badgeName, has && { color: BADGE_TONES[b.tone].edge }]} numberOfLines={1}>
                   {b.title[locale]}
                 </Text>
@@ -108,7 +169,7 @@ export function TrophyRoom(props: { progress: Progress }) {
   );
 }
 
-function Stat(props: { icon: ReactNode; value: number; label: string }) {
+function Stat(props: { icon: ReactNode; value: number; label: string; note?: string }) {
   return (
     <View style={[styles.stat, useCardShape()]}>
       <View style={styles.statIcon}>{props.icon}</View>
@@ -116,6 +177,7 @@ function Stat(props: { icon: ReactNode; value: number; label: string }) {
       <Text style={styles.statLabel} numberOfLines={2}>
         {props.label}
       </Text>
+      {props.note && <Text style={styles.statNote}>{props.note}</Text>}
     </View>
   );
 }
@@ -153,4 +215,15 @@ const styles = StyleSheet.create({
   medalLevel: { gap: 6 },
   medalLevelTitle: { fontSize: 13, fontWeight: '900', letterSpacing: 0.5 },
   medals: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  statNote: { fontSize: 11, color: UI.muted, textAlign: 'center', marginTop: 2 },
+  pressed: { opacity: 0.85 },
+  summary: { gap: 12, padding: 16, borderRadius: 22, borderWidth: 2, borderBottomWidth: 4, borderColor: UI.line, backgroundColor: UI.surface },
+  summaryHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
+  summaryTitle: { fontSize: 18, fontWeight: '900' },
+  seeAll: { fontSize: 14, fontWeight: '700', color: UI.primaryEdge },
+  strip: { flexDirection: 'row', justifyContent: 'space-between' },
+  counts: { flexDirection: 'row', borderTopWidth: 1, borderTopColor: UI.line, paddingTop: 10 },
+  count: { flex: 1, alignItems: 'center', gap: 1 },
+  countValue: { fontSize: 16, fontWeight: '800', color: UI.ink },
+  countLabel: { fontSize: 12, color: UI.muted },
 });

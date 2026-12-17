@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState, type ComponentRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { speakChinese } from '../audio';
 import { ExerciseLayout } from '../components/ExerciseLayout';
+import { FLIGHT_STAGE, useFlight } from '../components/Flight';
 import { Text } from '../components/Text';
 import { Button, Press3D } from '../components/ui';
 import { inOrder, isWordToken, rowsLineUp, sentenceText, shuffled, shuffledAvoiding } from '../content/sentence';
@@ -13,6 +14,15 @@ import { COLORS, FONT, UI } from '../theme';
 import { ChoiceExercise, ChoiceLayout } from './ChoiceExercise';
 
 type Graded = { locale: Locale; graded: boolean; onGraded: (correct: boolean) => void };
+
+/** Handle is something that can be measured on screen: an option card, or a blank in the text. */
+type Handle = Pick<ComponentRef<typeof View>, 'measureInWindow'>;
+
+/** useHandles keeps one measurable handle per key, set from a ref callback. */
+function useHandles() {
+  const map = useRef(new Map<string, Handle | null>()).current;
+  return { get: (key: string) => map.get(key) ?? null, bind: (key: string) => (h: Handle | null) => void map.set(key, h) };
+}
 
 /** Tone is how a slot or card is painted: idle, picked, right or wrong after checking. */
 const toneOf = (state: 'idle' | 'active' | 'good' | 'bad') =>
@@ -39,13 +49,23 @@ export function ClozeExercise(props: Graded & { lines: readonly Sentence[]; gaps
   const [active, setActive] = useState(0);
   const [options] = useState(() => props.gaps.map((g) => shuffled(g.options)));
   const answerOf = (g: Gap) => props.lines[g.line].tokens[g.index] as WordId;
+  const flight = useFlight(styles.optionText);
+  const handles = useHandles();
 
-  const pick = (w: WordId) => {
-    const next = filled.map((f, i) => (i === active ? w : f));
-    setFilled(next);
-    const open = next.findIndex((f) => f === null);
-    if (open >= 0) setActive(open);
-  };
+  // The picked word flies from its card into the blank; the blank shows it once it lands.
+  const pick = (w: WordId) =>
+    flight.launch({
+      key: `gap-${active}`,
+      label: getWord(w).hanzi,
+      from: handles.get(`option-${w}`),
+      to: handles.get(`gap-${active}`),
+      commit: () => {
+        const next = filled.map((f, i) => (i === active ? w : f));
+        setFilled(next);
+        const open = next.findIndex((f) => f === null);
+        if (open >= 0) setActive(open);
+      },
+    });
   const check = () => {
     const correct = props.gaps.every((g, i) => filled[i] === answerOf(g));
     if (!correct) playSound(SoundEffect.Wrong);
@@ -56,13 +76,17 @@ export function ClozeExercise(props: Graded & { lines: readonly Sentence[]; gaps
     const state = props.graded ? (filled[i] === answerOf(props.gaps[i]) ? 'good' : 'bad') : i === active ? 'active' : 'idle';
     const tone = toneOf(state);
     const value = filled[i];
+    const word = value ? getWord(value).hanzi : '＿＿';
     return (
       <Text
         key={`gap-${i}`}
+        ref={handles.bind(`gap-${i}`)}
         onPress={props.graded ? undefined : () => setActive(i)}
         style={[styles.slot, { backgroundColor: tone.bg, borderColor: tone.edge, color: tone.ink }]}
       >
-        {` ${i + 1} ${value ? getWord(value).hanzi : '＿＿'} `}
+        {` ${i + 1} `}
+        <Text style={flight.landing(`gap-${i}`) && styles.waiting}>{word}</Text>
+        {' '}
       </Text>
     );
   };
@@ -72,6 +96,7 @@ export function ClozeExercise(props: Graded & { lines: readonly Sentence[]; gaps
       title={t(props.locale, 'cloze')}
       footer={<Button label={t(props.locale, 'check')} disabled={filled.includes(null) || props.graded} onPress={check} />}
     >
+      <View ref={flight.stageRef} style={FLIGHT_STAGE}>
       <View style={styles.article}>
         {props.lines.map((line, li) => {
           const gapsHere = props.gaps.map((g, i) => ({ g, i })).filter(({ g }) => g.line === li);
@@ -100,13 +125,15 @@ export function ClozeExercise(props: Graded & { lines: readonly Sentence[]; gaps
         <View style={styles.optionGrid}>
           {options[active].map((w) => (
             <Press3D key={w} label={getWord(w).hanzi} onPress={() => pick(w)} bg={UI.surface} edge={UI.line} style={styles.optionCell}>
-              <View style={styles.option}>
+              <View ref={handles.bind(`option-${w}`)} style={styles.option}>
                 <Text style={styles.optionText}>{getWord(w).hanzi}</Text>
               </View>
             </Press3D>
           ))}
         </View>
       )}
+      {flight.ghost}
+      </View>
     </ExerciseLayout>
   );
 }
@@ -125,13 +152,23 @@ export function InsertExercise(props: Graded & { lines: readonly Sentence[]; rem
   const [placed, setPlaced] = useState<Record<number, Sentence>>({});
   const [active, setActive] = useState(props.removed[0]);
   const used = new Set(Object.values(placed));
+  const flight = useFlight(styles.poolText);
+  const handles = useHandles();
 
-  const place = (s: Sentence) => {
-    const next = { ...placed, [active]: s };
-    setPlaced(next);
-    const open = props.removed.find((i) => !next[i]);
-    if (open !== undefined) setActive(open);
-  };
+  // The picked sentence flies from its card into the gap; the gap shows it once it lands.
+  const place = (s: Sentence) =>
+    flight.launch({
+      key: `slot-${active}`,
+      label: sentenceText(s),
+      from: handles.get(`pool-${sentenceText(s)}`),
+      to: handles.get(`slot-${active}`),
+      commit: () => {
+        const next = { ...placed, [active]: s };
+        setPlaced(next);
+        const open = props.removed.find((i) => !next[i]);
+        if (open !== undefined) setActive(open);
+      },
+    });
   const check = () => {
     const correct = props.removed.every((i) => placed[i] === props.lines[i]);
     if (!correct) playSound(SoundEffect.Wrong);
@@ -150,6 +187,7 @@ export function InsertExercise(props: Graded & { lines: readonly Sentence[]; rem
         />
       }
     >
+      <View ref={flight.stageRef} style={FLIGHT_STAGE}>
       <View style={styles.article}>
         <Text style={styles.para}>
           {props.lines.map((line, i) => {
@@ -159,10 +197,13 @@ export function InsertExercise(props: Graded & { lines: readonly Sentence[]; rem
             return (
               <Text
                 key={i}
+                ref={handles.bind(`slot-${i}`)}
                 onPress={props.graded ? undefined : () => setActive(i)}
                 style={[styles.slot, { backgroundColor: tone.bg, borderColor: tone.edge, color: tone.ink }]}
               >
-                {` ${letter(i)} ${placed[i] ? sentenceText(placed[i]) : '＿＿＿＿'} `}
+                {` ${letter(i)} `}
+                <Text style={flight.landing(`slot-${i}`) && styles.waiting}>{placed[i] ? sentenceText(placed[i]) : '＿＿＿＿'}</Text>
+                {' '}
               </Text>
             );
           })}
@@ -179,13 +220,15 @@ export function InsertExercise(props: Graded & { lines: readonly Sentence[]; rem
               bg={used.has(s) ? UI.bg : UI.surface}
               edge={UI.line}
             >
-              <View style={styles.poolCard}>
+              <View ref={handles.bind(`pool-${sentenceText(s)}`)} style={styles.poolCard}>
                 <Text style={[styles.poolText, used.has(s) && { color: UI.locked }]}>{sentenceText(s)}</Text>
               </View>
             </Press3D>
           ))}
         </View>
       )}
+      {flight.ghost}
+      </View>
     </ExerciseLayout>
   );
 }
@@ -349,6 +392,8 @@ const styles = StyleSheet.create({
   },
   para: { fontFamily: FONT.hanzi, fontSize: 17, lineHeight: 34, color: UI.ink },
   slot: { borderWidth: 2, borderRadius: 8, fontWeight: '700', overflow: 'hidden' },
+  // A blank keeps its width but hides its word while the word is still flying in.
+  waiting: { opacity: 0 },
   answers: { gap: 4 },
   answerLine: { fontFamily: FONT.hanzi, fontSize: 15, fontWeight: '600', color: UI.muted },
   optionGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },

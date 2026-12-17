@@ -114,7 +114,7 @@ export const HSK3_U8_TEXT: Lesson = {
         prompt: say(['下面', '哪个', '是', '对', '的', '？'], 'Which of these is true?', 'Mana yang benar?'),
         options: [
           say(
-            ['姐姐', '只', '试', '了', '一', '条', '裙子'],
+            ['姐姐', '只_zhi', '试', '了', '一', '条', '裙子'],
             'The sister tried on only one skirt',
             'Kakak hanya mencoba satu rok',
           ),

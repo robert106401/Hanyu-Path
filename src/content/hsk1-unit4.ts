@@ -67,7 +67,7 @@ export const HSK1_UNIT4: Unit = {
             pattern: '我家有 + number + 口人',
             rule: {
               en: 'To say how many people are in your family, use the measure word 口 ("mouth"), not 个. To ask, use 几: 你家有几口人？',
-              id: 'Untuk menyebut jumlah anggota keluarga, pakai kata bilangan 口 ("mulut"), bukan 个. Untuk bertanya, pakai 几: 你家有几口人？',
+              id: 'Untuk menyebut jumlah anggota keluarga, pakai kata satuan 口 ("mulut"), bukan 个. Untuk bertanya, pakai 几: 你家有几口人？',
             },
             examples: [
               say(

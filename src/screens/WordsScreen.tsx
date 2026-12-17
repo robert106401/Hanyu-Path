@@ -1,6 +1,10 @@
 import { useRef, useState } from 'react';
 import { Pressable, ScrollView, type LayoutChangeEvent, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated, { useAnimatedStyle, withDelay, withTiming } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
+import { useAnimateOnLayout } from '../celebration/effects';
+import { EASE_OUT } from '../components/motion';
+import { markWordsSeen, newlyLearned } from '../state/wordsSeen';
 import { useThemeStyle, useUiPalette } from '../appearance/store';
 import { speakChinese } from '../audio';
 import { WordPicture } from '../components/pictures';
@@ -93,6 +97,14 @@ export function WordsScreen(props: {
 }) {
   const { locale, deck, completed } = props;
   const learned = learnedWords(completed, deck);
+  // Words learned since the last visit light up once; the visit is recorded when the page first lays out.
+  const [lit] = useState(() => newlyLearned(learned));
+  const recorded = useRef(false);
+  const recordVisit = () => {
+    if (recorded.current) return;
+    recorded.current = true;
+    markWordsSeen(learned);
+  };
   const confirm = new Set(props.toConfirm);
   // The word being previewed in the sheet; the sheet shows while this is set.
   const [preview, setPreview] = useState<WordId | null>(null);
@@ -114,7 +126,7 @@ export function WordsScreen(props: {
   const revealShelf = (e: LayoutChangeEvent) => shelfRow.current?.scrollTo({ x: Math.max(0, e.nativeEvent.layout.x - CONTENT_PAD), animated: false });
 
   const pool: readonly Omit<WordBlock, 'learned' | 'confirming' | 'shown'>[] = searching
-    ? searchAll(view.query).map((g) => ({ id: g.key, tag: '', title: g.name[locale], words: g.words, known: learned, levelTags: false }))
+    ? searchAll(view.query).map((g) => ({ id: g.key, tag: '', title: g.name[locale], words: g.words, known: learned, levelTags: g.words.some((w) => getWord(w).scene) }))
     : shelf.units.map((u) => ({
         id: u.unit.id,
         tag: u.tag[locale],
@@ -162,7 +174,7 @@ export function WordsScreen(props: {
   };
 
   return (
-    <View style={styles.screen}>
+    <View style={styles.screen} onLayout={recordVisit}>
       <ScrollView style={styles.body} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {(learned.size > 0 || confirm.size > 0) && (
           <ReviewStrip due={due} confirming={Math.min(confirm.size, CONFIRM_PER_REVIEW)} locale={locale} onReview={props.onReview} />
@@ -216,7 +228,6 @@ export function WordsScreen(props: {
             />
           ))}
         </View>
-        <Legend confirming={confirm.size > 0} locale={locale} />
         {blocks.length === 0 && (
           <Text style={styles.empty}>{t(locale, view.filter === WordFilter.Due && !searching ? 'noWordsDue' : 'noWordsMatch')}</Text>
         )}
@@ -229,6 +240,7 @@ export function WordsScreen(props: {
             now={now}
             locale={locale}
             toConfirm={confirm}
+            lit={lit}
             onToggle={expandAll ? undefined : () => toggleUnit(b.id)}
             onPreview={setPreview}
             onConfirm={() => props.onConfirm(b.words.filter((w) => !b.known.has(w) && confirm.has(w)))}
@@ -278,6 +290,8 @@ function UnitBlock(props: {
   now: Date;
   locale: Locale;
   toConfirm: ReadonlySet<WordId>;
+  /** lit holds the words learned since the last visit, whose cards light up once. */
+  lit: ReadonlySet<WordId>;
   onToggle?: () => void;
   onPreview: (word: WordId) => void;
   onConfirm: () => void;
@@ -290,6 +304,8 @@ function UnitBlock(props: {
   const columns = width >= 460 ? 4 : 3;
   const cell = { width: (width - GRID_GAP * (columns - 1)) / columns };
   const started = item.learned > 0;
+  // The block's newly learned cards light up one after another, in the order they are shown.
+  const lighting = item.shown.filter((w) => props.lit.has(w) && item.known.has(w));
   return (
     <View style={[styles.block, shape]}>
       <Pressable
@@ -346,6 +362,7 @@ function UnitBlock(props: {
               days={props.deck[id] ? daysUntilDue(props.deck[id], props.now) : undefined}
               locale={locale}
               levelTag={item.levelTags}
+              lightOrder={lighting.includes(id) ? lighting.indexOf(id) : undefined}
               style={cell}
             />
           ))}
@@ -359,7 +376,30 @@ function UnitBlock(props: {
  * WordCard is one word: picture, pinyin, hanzi and meaning. Learned words and words to confirm
  * play their sound when tapped; a word not reached yet is faded and opens a preview instead.
  */
-function WordCard(props: { id: WordId; status: WordStatus; onPreview: () => void; days?: number; locale: Locale; levelTag: boolean; style: object }) {
+type WordCardProps = {
+  id: WordId;
+  status: WordStatus;
+  onPreview: () => void;
+  days?: number;
+  locale: Locale;
+  levelTag: boolean;
+  /** lightOrder is set on a word learned since the last visit: its place in the block's run of cards lighting up. */
+  lightOrder?: number;
+  style: object;
+};
+
+function WordCard(props: WordCardProps) {
+  if (props.lightOrder === undefined) return <WordCardBody {...props} />;
+  return <LightingWordCard {...props} order={props.lightOrder} />;
+}
+
+/** LightingWordCard is a newly learned word's card, which lights up once (only these cards carry the animation). */
+function LightingWordCard(props: WordCardProps & { order: number }) {
+  return <WordCardBody {...props} light={useLightUp(props.order)} />;
+}
+
+function WordCardBody(props: WordCardProps & { light?: LightUp }) {
+  const { light } = props;
   const w = getWord(props.id);
   const notYet = props.status === WordStatus.NotYet;
   const confirming = props.status === WordStatus.ToConfirm;
@@ -372,9 +412,14 @@ function WordCard(props: { id: WordId; status: WordStatus; onPreview: () => void
       style={[props.style, confirming && styles.confirmCard]}
     >
       <View>
-        <View style={[styles.art, notYet && styles.faded]}>
+        {/* A word's tag sits above its picture, never on it, so the drawing is always seen whole. */}
+        <Animated.View style={[styles.art, (w.scene || props.levelTag) && styles.artTagged, notYet && styles.faded, light?.dim]}>
           <WordPicture word={props.id} width={76} />
-          <View style={styles.corner}>{notYet ? <LockIcon /> : <SoundIcon />}</View>
+          <View style={styles.corner}>
+            {notYet && <LockIcon />}
+            {!notYet && !light && <SoundIcon />}
+            {light && <LightingIcon light={light} />}
+          </View>
           {w.scene ? (
             <View style={[styles.sceneTag, styles.sceneCorner]}>
               <Text style={styles.sceneCornerText}>{SCENE_WORD_COPY.short[props.locale]}</Text>
@@ -386,8 +431,8 @@ function WordCard(props: { id: WordId; status: WordStatus; onPreview: () => void
               </View>
             )
           )}
-        </View>
-        <View style={[styles.card, notYet && styles.faded]}>
+        </Animated.View>
+        <Animated.View style={[styles.card, notYet && styles.faded, light?.dim]}>
           <Text style={styles.pinyin} numberOfLines={1}>
             {w.pinyin}
           </Text>
@@ -397,12 +442,58 @@ function WordCard(props: { id: WordId; status: WordStatus; onPreview: () => void
           <Text style={styles.meaning} numberOfLines={1}>
             {w.gloss[props.locale]}
           </Text>
-        </View>
+        </Animated.View>
         {props.days !== undefined && <DueTag days={props.days} locale={props.locale} />}
         {confirming && <CardFoot text={pt(props.locale, 'toConfirmTag')} tone={FootTone.Confirm} />}
         {notYet && <CardFoot text={pt(props.locale, 'previewTag')} tone={FootTone.NotYet} />}
       </View>
     </Press3D>
+  );
+}
+
+/** LIGHT_DELAY is when the first newly learned card lights, once the page has settled; LIGHT_STAGGER spaces the rest. */
+const LIGHT_DELAY = 450;
+const LIGHT_STAGGER = 110;
+
+/** LightUp is the styles of a card lighting up: the card coming to full colour, the lock giving way to the sound mark, and a ring. */
+type LightUp = { dim: ViewStyleAnim; lock: ViewStyleAnim; mark: ViewStyleAnim; ring: ViewStyleAnim; onLayout: () => void };
+type ViewStyleAnim = ReturnType<typeof useAnimatedStyle>;
+
+/**
+ * useLightUp plays a newly learned word's card lighting up once: it comes up from the faded look of a word
+ * not reached yet to full colour, the lock fades as the sound mark grows in, and a thin ring spreads from
+ * the mark and fades. order staggers the cards of one block.
+ */
+function useLightUp(order: number): LightUp {
+  const { value, onLayout } = useAnimateOnLayout((v) => {
+    v.value = withDelay(LIGHT_DELAY + order * LIGHT_STAGGER, withTiming(1, { duration: 720, easing: EASE_OUT }));
+  });
+  const dim = useAnimatedStyle(() => ({ opacity: 0.4 + 0.6 * value.value }));
+  const lock = useAnimatedStyle(() => ({ opacity: Math.max(0, 1 - value.value * 2.5) }));
+  const mark = useAnimatedStyle(() => {
+    const t = Math.min(1, Math.max(0, (value.value - 0.2) / 0.5));
+    return { opacity: t, transform: [{ scale: 0.6 + 0.4 * t }] };
+  });
+  const ring = useAnimatedStyle(() => {
+    const t = Math.min(1, Math.max(0, (value.value - 0.25) / 0.75));
+    return { opacity: t === 0 ? 0 : 0.6 * (1 - t), transform: [{ scale: 1 + 1.8 * t }] };
+  });
+  return { dim, lock, mark, ring, onLayout };
+}
+
+/** LightingIcon is the card corner while it lights: the lock fading out under the sound mark and its ring. */
+function LightingIcon(props: { light: LightUp }) {
+  const { light } = props;
+  return (
+    <View onLayout={light.onLayout} style={styles.lightIcon}>
+      <Animated.View style={[styles.lightLayer, light.lock]}>
+        <LockIcon />
+      </Animated.View>
+      <Animated.View pointerEvents="none" style={[styles.lightRing, light.ring]} />
+      <Animated.View style={[styles.lightLayer, light.mark]}>
+        <SoundIcon />
+      </Animated.View>
+    </View>
   );
 }
 
@@ -416,31 +507,6 @@ function CardFoot(props: { text: string; tone: FootTone }) {
   return (
     <View style={[styles.due, confirm ? styles.footConfirm : styles.footNotYet]}>
       <Text style={[styles.dueText, confirm && { color: UI.goldInk }]}>{props.text}</Text>
-    </View>
-  );
-}
-
-/**
- * Legend explains the card looks in one line: learned, to confirm (only after a test), and
- * faded words not reached yet, which can be tapped to preview.
- */
-function Legend(props: { confirming: boolean; locale: Locale }) {
-  return (
-    <View style={styles.legend}>
-      <View style={styles.legendItem}>
-        <View style={[styles.swatch, { borderColor: UI.lineEdge, backgroundColor: UI.surface }]} />
-        <Text style={styles.legendText}>{pt(props.locale, 'legendLearned')}</Text>
-      </View>
-      {props.confirming && (
-        <View style={styles.legendItem}>
-          <View style={[styles.swatch, styles.swatchConfirm]} />
-          <Text style={styles.legendText}>{pt(props.locale, 'legendConfirm')}</Text>
-        </View>
-      )}
-      <View style={styles.legendItem}>
-        <View style={[styles.swatch, { borderColor: UI.line, backgroundColor: UI.locked }]} />
-        <Text style={styles.legendText}>{pt(props.locale, 'legendNotYet')}</Text>
-      </View>
     </View>
   );
 }
@@ -540,7 +606,12 @@ const styles = StyleSheet.create({
   chevronOpen: { transform: [{ rotate: '90deg' }] },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GRID_GAP, padding: BLOCK_PAD, paddingTop: 0 },
   art: { height: 68, alignItems: 'center', justifyContent: 'center', backgroundColor: UI.bg, borderBottomWidth: 1, borderBottomColor: UI.line },
+  /** artTagged makes room for the tag row above the picture: tag 5–20, picture 23–80. */
+  artTagged: { height: 86, justifyContent: 'flex-end', paddingBottom: 6 },
   corner: { position: 'absolute', top: 6, right: 6 },
+  lightIcon: { width: 12, height: 12 },
+  lightLayer: { position: 'absolute', left: 0, top: 0, width: 12, height: 12, alignItems: 'center', justifyContent: 'center' },
+  lightRing: { position: 'absolute', left: -2, top: -2, width: 16, height: 16, borderRadius: 8, borderWidth: 1.5, borderColor: COLORS.sky },
   sceneTag: { position: 'absolute', top: 5, left: 5 },
   sceneCorner: { borderRadius: 999, borderWidth: 1, borderColor: SCENE_INK.edge, backgroundColor: SCENE_INK.bg, paddingHorizontal: 5 },
   sceneCornerText: { fontSize: 9.5, fontWeight: '900', color: SCENE_INK.ink },
@@ -573,11 +644,6 @@ const styles = StyleSheet.create({
   },
   confirmText: { flex: 1, fontSize: 12.5, fontWeight: '600', color: UI.goldInk },
   confirmAction: { fontSize: 13, fontWeight: '800', color: UI.goldInk },
-  legend: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingHorizontal: 2 },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  swatch: { width: 12, height: 12, borderRadius: 3, borderWidth: 1.5 },
-  swatchConfirm: { borderColor: COLORS.gold, borderStyle: 'dashed', backgroundColor: UI.goldSoft },
-  legendText: { fontSize: 12, fontWeight: '600', color: UI.muted },
   pinyin: { fontSize: 11.5, fontWeight: '700', color: UI.primary },
   hanzi: { fontFamily: FONT.hanzi, fontSize: 24, lineHeight: 31, fontWeight: '700' },
   meaning: { fontSize: 11.5, fontWeight: '600', color: UI.muted },

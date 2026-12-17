@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
-import Animated, { FadeIn, SlideInDown } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { accounts, continueWithEmail, type AuthError, type AuthResult } from '../../account/account';
 import { at, errorText } from '../../account/strings';
@@ -8,6 +8,7 @@ import { Text } from '../../components/Text';
 import { Button, Press3D } from '../../components/ui';
 import type { Locale } from '../../content/types';
 import { COLORS, UI } from '../../theme';
+import { SHEET_IN } from '../../components/motion';
 
 /** Notice is the one message under a form: a failure to explain, or confirmation that the reset email went out. */
 type Notice = { kind: 'error'; error: AuthError } | { kind: 'sent' };
@@ -128,7 +129,7 @@ export function BottomSheet(props: { locale: Locale; onClose: () => void; childr
       <Animated.View entering={FadeIn} style={StyleSheet.absoluteFill}>
         <Pressable accessibilityRole="button" accessibilityLabel={at(props.locale, 'close')} style={styles.dim} onPress={props.onClose} />
       </Animated.View>
-      <Animated.View entering={SlideInDown.springify().damping(20)} style={styles.sheet}>
+      <Animated.View entering={SHEET_IN} style={styles.sheet}>
         <ScrollView contentContainerStyle={styles.sheetBody} keyboardShouldPersistTaps="handled">
           <View style={styles.grab} />
           {props.children}

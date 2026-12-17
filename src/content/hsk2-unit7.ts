@@ -201,12 +201,12 @@ export const HSK2_UNIT7: Unit = {
             },
             examples: [
               say(
-                ['我', '喜欢', '喝', '红茶', '，', '绿茶', '什么', '的', '。'],
+                ['我', '喜欢', '喝', '红茶', '、', '绿茶', '什么', '的', '。'],
                 'I like black tea, green tea and so on.',
                 'Saya suka minum teh hitam, teh hijau, dan sebagainya.',
               ),
               say(
-                ['饭馆', '有', '咖啡', '，', '奶茶', '什么', '的', '。'],
+                ['饭馆', '有', '咖啡', '、', '奶茶', '什么', '的', '。'],
                 'The restaurant has coffee, milk tea and so on.',
                 'Rumah makan itu punya kopi, teh susu, dan sebagainya.',
               ),
@@ -216,7 +216,7 @@ export const HSK2_UNIT7: Unit = {
         {
           kind: K.Build,
           sentence: say(
-            ['我', '喜欢', '喝', '奶茶', '，', '咖啡', '什么', '的', '。'],
+            ['我', '喜欢', '喝', '奶茶', '、', '咖啡', '什么', '的', '。'],
             'I like milk tea, coffee and so on.',
             'Saya suka minum teh susu, kopi, dan sebagainya.',
           ),
@@ -232,7 +232,7 @@ export const HSK2_UNIT7: Unit = {
           ),
           options: [
             say(
-              ['我们', '喜欢', '喝', '奶茶', '，', '咖啡', '什么', '的', '。'],
+              ['我们', '喜欢', '喝', '奶茶', '、', '咖啡', '什么', '的', '。'],
               'We like milk tea, coffee and so on.',
               'Kami suka minum teh susu, kopi, dan sebagainya.',
             ),
@@ -256,7 +256,7 @@ export const HSK2_UNIT7: Unit = {
         {
           kind: K.Speak,
           sentence: say(
-            ['我', '喜欢', '喝', '红茶', '，', '绿茶', '什么', '的', '。'],
+            ['我', '喜欢', '喝', '红茶', '、', '绿茶', '什么', '的', '。'],
             'I like black tea, green tea and so on.',
             'Saya suka minum teh hitam, teh hijau, dan sebagainya.',
           ),
@@ -476,7 +476,7 @@ export const HSK2_UNIT7: Unit = {
           ),
           options: [
             say(
-              ['不', '，', '我', '喜欢', '喝', '红茶', '，', '绿茶', '什么', '的', '。'],
+              ['不', '，', '我', '喜欢', '喝', '红茶', '、', '绿茶', '什么', '的', '。'],
               'No, I like black tea, green tea and so on.',
               'Tidak, saya suka minum teh hitam, teh hijau, dan sebagainya.',
             ),

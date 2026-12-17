@@ -27,9 +27,14 @@ const WHATSAPP_GREETING: Gloss = {
   id: 'Halo UPER, saya belajar Mandarin di Mandarin Lines dan ingin konsultasi kuliah di Tiongkok.',
 };
 
+/** uperWhatsApp opens a chat with UPER's advisors with the given message filled in. */
+export function uperWhatsApp(text: string): string {
+  return `https://wa.me/${UPER_WHATSAPP}?text=${encodeURIComponent(text)}`;
+}
+
 /** uperUrl is the address a link opens, in the learner's language where UPER's site has one. */
 export function uperUrl(link: UperLink, locale: Locale): string {
-  if (link === UperLink.Advisor) return `https://wa.me/${UPER_WHATSAPP}?text=${encodeURIComponent(WHATSAPP_GREETING[locale])}`;
+  if (link === UperLink.Advisor) return uperWhatsApp(WHATSAPP_GREETING[locale]);
   if (link === UperLink.Classes) return `https://uperedu.com/enrollment?lang=${locale}&${UPER_TRACKING}`;
   return `https://uperedu.com/chat?lang=${locale}&${UPER_TRACKING}`;
 }

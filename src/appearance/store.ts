@@ -1,33 +1,38 @@
-import { CLASSIC_UI, ThemeStyle, type UiPalette } from '../theme';
+import { STANDARD_UI, ThemeStyle, type UiPalette } from '../theme';
 import { HomeLayout, ThemeId } from './themes';
 
-/** THEMES_SUPPORTED is false on native builds, which keep the classic look until they get theme support. */
+/**
+ * store.ts (phone apps) keeps the Standard look, the web's default: the phone apps paint
+ * fixed colours, so they cannot switch themes yet and the picker stays hidden.
+ */
+
+/** THEMES_SUPPORTED is false in the phone apps, which keep the Standard look. */
 export const THEMES_SUPPORTED = false;
 
-/** setTheme does nothing on native builds. */
+/** setTheme does nothing in the phone apps. */
 export function setTheme(_id: ThemeId): void {}
 
-/** useThemeId is always Classic on native builds. */
+/** useThemeId is always Standard in the phone apps. */
 export function useThemeId(): ThemeId {
-  return ThemeId.Classic;
+  return ThemeId.Standard;
 }
 
-/** useUiPalette returns the classic colours on native builds. */
+/** useUiPalette returns the Standard colours, for SVG fills and strokes. */
 export function useUiPalette(): UiPalette {
-  return CLASSIC_UI;
+  return STANDARD_UI;
 }
 
-/** useThemeStyle is always the playful classic style on native builds. */
+/** useThemeStyle is always the refined Standard style in the phone apps. */
 export function useThemeStyle(): ThemeStyle {
-  return ThemeStyle.Playful;
+  return ThemeStyle.Refined;
 }
 
-/** standardColour is always Classic on native builds, which cannot switch themes yet. */
+/** standardColour is always Standard in the phone apps. */
 export function standardColour(): ThemeId {
-  return ThemeId.Classic;
+  return ThemeId.Standard;
 }
 
-/** useHomeLayout is always the trail map on native builds, matching their classic look. */
+/** useHomeLayout is always the course outline in the phone apps, matching the Standard look. */
 export function useHomeLayout(): HomeLayout {
-  return HomeLayout.Map;
+  return HomeLayout.List;
 }

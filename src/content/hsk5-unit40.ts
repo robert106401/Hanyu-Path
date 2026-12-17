@@ -151,7 +151,7 @@ const LOOKBACK: Passage = {
           '。',
         ],
         'Teacher Wang published a first book, and its true stories moved many readers to tears.',
-        'Pak/Bu Wang menerbitkan buku pertama, dan kisah nyatanya membuat banyak pembaca terharu sampai menangis.',
+        'Pak Wang menerbitkan buku pertama, dan kisah nyatanya membuat banyak pembaca terharu sampai menangis.',
       ),
     },
     {
@@ -670,9 +670,9 @@ export const HSK5_UNIT40: Unit = {
           ),
           options: [
             say(
-              ['我', '想', '学', '好', '翻译', '，', '以后', '为', '两', '国', '交流', '作出', '贡献', '。'],
-              'I want to learn translation well and contribute to exchange between our countries.',
-              'Aku ingin belajar penerjemahan dengan baik dan berkontribusi pada pertukaran kedua negara.',
+              ['我', '想', '学', '好', '新闻', '专业', '，', '以后', '为', '两', '国', '交流', '作出', '贡献', '。'],
+              'I want to study journalism well and contribute to exchange between our countries.',
+              'Aku ingin belajar jurnalistik dengan baik dan berkontribusi pada pertukaran kedua negara.',
             ),
             say(['我', '不', '太', '喜欢', '下雨', '。'], "I don't much like rain.", 'Aku kurang suka hujan.'),
             say(['合同', '已经', '签', '了', '。'], 'The contract is signed.', 'Kontraknya sudah ditandatangani.'),
@@ -810,7 +810,7 @@ export const HSK5_UNIT40: Unit = {
             prompt: say(
               ['王', '老师', '的', '书', '怎么样', '？'],
               "What about Teacher Wang's book?",
-              'Bagaimana buku Pak/Bu Wang?',
+              'Bagaimana buku Pak Wang?',
             ),
             options: [
               say(['只有', '电子版'], 'Only an e-book exists', 'Hanya ada versi elektronik'),

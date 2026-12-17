@@ -59,8 +59,8 @@ const NOTEBOOK: Material = {
 
 /**
  * CSCA_CHINESE_HANZI is unit 1 of the study line's CSCA prep pack. Rizky and Ayu join Ms Zhou's online
- * prep class for applicants and practise the kind of skill the outline's first question type
- * (识解汉字) checks: telling look-alike characters apart and reading characters with two sounds.
+ * prep class for applicants and practise skills that help with the official syllabus's first question
+ * type (识解汉字): telling look-alike characters apart and reading characters with two sounds.
  * It teaches no new words; every item is original practice, not an official question.
  */
 export const CSCA_CHINESE_HANZI: Unit = {
@@ -228,8 +228,8 @@ export const CSCA_CHINESE_HANZI: Unit = {
               id: "Bagian bahasa Mandarin di CSCA",
             },
             body: {
-              en: "The CSCA is run by the China Scholarship Council (CSC). Its subject Chinese test (专业中文) takes 90 minutes: 80 multiple-choice questions, scored out of 100 and answered only in Chinese, with a humanities and a science version. Third-party guides to the outline list six question types; the first is recognising characters (识解汉字), such as telling look-alike characters apart. The items in this pack are our own practice, not official questions. Check the official CSCA notice for the current rules.",
-              id: "CSCA diselenggarakan oleh China Scholarship Council (CSC). Tes bahasa Mandarin akademiknya (专业中文) berlangsung 90 menit: 80 soal pilihan ganda, nilai maksimal 100, dijawab hanya dalam bahasa Mandarin, dengan versi humaniora dan versi sains. Panduan pihak ketiga tentang kisi-kisinya menyebut enam jenis soal; yang pertama adalah mengenali karakter (识解汉字), misalnya membedakan karakter yang mirip. Soal di paket ini latihan buatan kami, bukan soal resmi. Cek pengumuman resmi CSCA untuk aturan terbaru.",
+              en: "The CSCA is run by the China Scholarship Council (CSC). Its subject Chinese test (专业中文) takes 90 minutes: 80 multiple-choice questions, scored out of 100 and answered only in Chinese, with a humanities and a science version. The official syllabus lists six question types; the first is recognising characters (识解汉字). Telling look-alike characters apart is one skill that helps with it. The items in this pack are our own practice, not official questions. Check the official CSCA notice for the current rules.",
+              id: "CSCA diselenggarakan oleh China Scholarship Council (CSC). Tes bahasa Mandarin akademiknya (专业中文) berlangsung 90 menit: 80 soal pilihan ganda, nilai maksimal 100, dijawab hanya dalam bahasa Mandarin, dengan versi humaniora dan versi sains. Silabus resminya menyebut enam jenis soal; yang pertama adalah mengenali karakter (识解汉字). Membedakan karakter yang mirip adalah salah satu keterampilan yang membantu. Soal di paket ini latihan buatan kami, bukan soal resmi. Cek pengumuman resmi CSCA untuk aturan terbaru.",
             },
             example: say(
               [

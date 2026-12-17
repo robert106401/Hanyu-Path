@@ -1,37 +1,64 @@
-import { useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
+import { useRef, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import Svg, { Circle, Path } from 'react-native-svg';
 import { accounts, AccountStatus, SyncState, useAccount, type AccountUser, type AuthError } from '../account/account';
 import { at, errorText, type AccountStringKey } from '../account/strings';
 import { AuthSheet, BottomSheet, Link } from './account/AuthPanel';
 import { GuestMark } from './account/AccountAvatar';
 import { QuestionTop } from './onboarding/parts';
-import { BrandSignature } from '../brand/Brand';
-import { ThemePicker } from '../appearance/ThemePicker';
+import { BrandGlyph, BrandSignature } from '../brand/Brand';
+import { ThemePicker, useAppearanceSummary } from '../appearance/ThemePicker';
+import { APPEARANCE_STRINGS } from '../appearance/themes';
 import { Panda } from '../components/characters';
 import { Text } from '../components/Text';
-import { StatsRow, TrophyRoom } from '../celebration/AchievementsPanel';
+import { AchievementsCard, StatsRow, TrophyRoom } from '../celebration/AchievementsPanel';
+import { ct } from '../celebration/strings';
+import { MenuGroup, MenuRow } from '../components/MenuList';
 import { LevelBar } from '../celebration/LevelBar';
-import { Button, ButtonTone, useCardShape } from '../components/ui';
+import { Button, ButtonTone, ScreenHeader, useCardShape } from '../components/ui';
 import { useThemeStyle } from '../appearance/store';
-import type { Locale } from '../content/types';
+import type { Gloss, Locale } from '../content/types';
 import type { Progress } from '../state/progress';
 import type { LineId } from '../content/lines';
 import { passedLessons } from '../state/course';
+import type { Moment } from '../state/achievements';
+import { ReleaseNotes, RELEASE_COPY, releaseRowDetail } from '../release/ReleaseNotes';
+import { TestTools } from './account/TestTools';
+import { MEMBERSHIP_ROW_DETAIL, MEMBERSHIP_TITLE, MembershipPage } from './account/MembershipPage';
+import { startOver, TAPS_TO_UNLOCK, unlockTestTools, useTestToolsUnlocked } from '../state/testTools';
 import { currentHskLevel, LineMap } from './lines/LineHome';
-import { MyLines } from './lines/MyLines';
+import { linesSummary, MY_LINES_TITLE, MyLines } from './lines/MyLines';
 import { COLORS, ThemeStyle, UI } from '../theme';
-import { InviteRow, InviteSheet } from '../sharing/InviteSheet';
+import { InviteSheet, PeopleMark } from '../sharing/InviteSheet';
 import { st } from '../sharing/strings';
+import { usageData, useUsageDataEnabled } from '../analytics/usageData';
+import { PRIVACY_COPY, privacyRowDetail, PrivacyPage } from './account/PrivacyPage';
+import { EventName } from '../analytics/events';
+import { Toggle } from '../components/Toggle';
 
 /** MeSheet is the sheet open over the Me tab: the sign-up / sign-in form, a signed-in learner's account settings, or inviting friends. */
-const MeSheet = { Auth: 'auth', Settings: 'settings', Invite: 'invite' } as const;
+const MeSheet = { Auth: 'auth', Settings: 'settings', Invite: 'invite', StartOver: 'startOver' } as const;
 type MeSheet = (typeof MeSheet)[keyof typeof MeSheet];
+
+/** MePage is the part of Me on screen: the overview, or one of the topics its rows open. */
+const MePage = {
+  Overview: 'overview',
+  Membership: 'membership',
+  Achievements: 'achievements',
+  Lines: 'lines',
+  Appearance: 'appearance',
+  Release: 'release',
+  Privacy: 'privacy',
+  Testing: 'testing',
+} as const;
+type MePage = (typeof MePage)[keyof typeof MePage];
 
 /**
  * AccountScreen is the Me page, opened from the avatar and stats at the head of the home screen,
- * with a back arrow home. The account sits in the profile card on top: guests sign up or in from there, signed-in learners see their sync state and open settings from the gear. Below it
- * everyone sees their numbers, learning lines, appearance and achievements.
+ * with a back arrow home. The overview fits on about one screen: the profile card (where the
+ * account lives), the headline numbers, a short achievements card, and a menu of rows for the
+ * learning lines, inviting friends and appearance. Each of those opens its own page or sheet,
+ * whose back arrow returns to the overview.
  */
 export function AccountScreen(props: {
   progress: Progress;
@@ -46,45 +73,147 @@ export function AccountScreen(props: {
   onFriends: (count: number) => void;
   /** onHideProgress keeps an invited learner's progress out of (or back in) their inviter's list. */
   onHideProgress: (hidden: boolean) => void;
+  /** onTestProgress swaps in progress built by the hidden testing tools. */
+  onTestProgress: (progress: Progress) => void;
+  /** onCelebrate plays celebration screens from the testing tools. */
+  onCelebrate: (moments: readonly Moment[]) => void;
 }) {
   const { account } = useAccount();
   const [mapOpen, setMapOpen] = useState(false);
+  const [page, setPageState] = useState<MePage>(MePage.Overview);
+  // Me's pages are counted as views, like tabs (docs/analytics.md).
+  const setPage = (next: MePage) => {
+    if (next !== MePage.Overview) usageData.track({ name: EventName.View, item: `me.${next}` });
+    setPageState(next);
+  };
   const passed = passedLessons(props.progress);
-  const locale = props.progress.locale;
+  const { locale, line, goals } = props.progress;
   const user = account.status === AccountStatus.SignedIn ? account.user : null;
   const [sheet, setSheet] = useState<MeSheet | null>(null);
+  const appearance = useAppearanceSummary(locale);
+  const friends = props.progress.feats.friends;
+  const testTools = useTestToolsUnlocked();
+  const usageOn = useUsageDataEnabled();
+  const taps = useRef({ count: 0, at: 0 });
+  const tapSignature = () => {
+    const now = Date.now();
+    taps.current = { count: now - taps.current.at < 1000 ? taps.current.count + 1 : 1, at: now };
+    if (taps.current.count >= TAPS_TO_UNLOCK) unlockTestTools();
+  };
   return (
     <View style={styles.flex}>
-      <QuestionTop locale={locale} onBack={props.onBack} />
-      <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
-        {account.status === AccountStatus.Loading ? (
-          <View style={styles.center}>
-            <ActivityIndicator color={UI.primary} size="large" />
-            <Text style={styles.muted}>{at(locale, 'loading')}</Text>
-          </View>
-        ) : (
-          <ProfileHero
-            user={user}
-            sync={account.status === AccountStatus.SignedIn ? account.sync : null}
-            xp={props.progress.xp}
+      <QuestionTop locale={locale} onBack={page === MePage.Overview ? props.onBack : () => setPage(MePage.Overview)} />
+      <ScrollView key={page} contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
+        {page === MePage.Overview && (
+          <>
+            {account.status === AccountStatus.Loading ? (
+              <View style={styles.center}>
+                <ActivityIndicator color={UI.primary} size="large" />
+                <Text style={styles.muted}>{at(locale, 'loading')}</Text>
+              </View>
+            ) : (
+              <ProfileHero
+                user={user}
+                sync={account.status === AccountStatus.SignedIn ? account.sync : null}
+                xp={props.progress.xp}
+                locale={locale}
+                onAuth={() => setSheet(MeSheet.Auth)}
+                onSettings={() => setSheet(MeSheet.Settings)}
+              />
+            )}
+            <StatsRow progress={props.progress} />
+            <AchievementsCard progress={props.progress} onOpen={() => setPage(MePage.Achievements)} />
+            <MenuGroup>
+              <MenuRow
+                first
+                icon={<TicketMark />}
+                title={MEMBERSHIP_TITLE[locale]}
+                detail={MEMBERSHIP_ROW_DETAIL[locale]}
+                onPress={() => setPage(MePage.Membership)}
+              />
+              <MenuRow
+                icon={<BrandGlyph size={18} />}
+                title={MY_LINES_TITLE[locale]}
+                detail={linesSummary(line, goals, locale)}
+                onPress={() => setPage(MePage.Lines)}
+              />
+              <MenuRow
+                icon={<PeopleMark />}
+                title={st(locale, 'inviteRow')}
+                detail={friends > 0 ? st(locale, 'inviteRowJoined', { n: friends }) : st(locale, 'inviteRowSub')}
+                onPress={() => setSheet(MeSheet.Invite)}
+              />
+              {appearance && (
+                <MenuRow
+                  icon={<PaletteMark />}
+                  title={APPEARANCE_STRINGS.title[locale]}
+                  detail={appearance}
+                  onPress={() => setPage(MePage.Appearance)}
+                />
+              )}
+            </MenuGroup>
+            <MenuGroup>
+              <MenuRow
+                first
+                icon={<InfoMark />}
+                title={RELEASE_COPY.title[locale]}
+                detail={releaseRowDetail(locale)}
+                onPress={() => setPage(MePage.Release)}
+              />
+              <MenuRow
+                icon={<ShieldMark />}
+                title={PRIVACY_COPY.title[locale]}
+                detail={privacyRowDetail(usageOn, locale)}
+                onPress={() => setPage(MePage.Privacy)}
+              />
+            </MenuGroup>
+            {testTools && (
+              <MenuGroup>
+                <MenuRow
+                  first
+                  icon={<WrenchMark />}
+                  title={TEST_COPY.row[locale]}
+                  detail={TEST_COPY.rowDetail[locale]}
+                  onPress={() => setPage(MePage.Testing)}
+                />
+              </MenuGroup>
+            )}
+            {/* Tapping the signature a few times in a row reveals the testing tools. */}
+            <Pressable accessibilityElementsHidden onPress={tapSignature} style={styles.signature}>
+              <BrandSignature />
+            </Pressable>
+          </>
+        )}
+        {page === MePage.Membership && (
+          <MembershipPage
             locale={locale}
-            onAuth={() => setSheet(MeSheet.Auth)}
-            onSettings={() => setSheet(MeSheet.Settings)}
+            signedIn={user !== null}
+            onSignIn={() => setSheet(MeSheet.Auth)}
+            onInvite={() => setSheet(MeSheet.Invite)}
           />
         )}
-        <StatsRow progress={props.progress} />
-        <InviteRow friends={props.progress.feats.friends} locale={locale} onPress={() => setSheet(MeSheet.Invite)} />
-        <MyLines
-          line={props.progress.line}
-          goals={props.progress.goals}
-          locale={locale}
-          onGoals={props.onGoals}
-          onOpen={props.onLine}
-          onMap={() => setMapOpen(true)}
-        />
-        <ThemePicker locale={locale} />
-        <TrophyRoom progress={props.progress} />
-        <BrandSignature />
+        {page === MePage.Achievements && (
+          <>
+            <ScreenHeader title={ct(locale, 'achievements')} />
+            <TrophyRoom progress={props.progress} />
+          </>
+        )}
+        {page === MePage.Lines && (
+          <MyLines line={line} goals={goals} locale={locale} onGoals={props.onGoals} onOpen={props.onLine} onMap={() => setMapOpen(true)} />
+        )}
+        {page === MePage.Appearance && <ThemePicker locale={locale} />}
+        {page === MePage.Release && <ReleaseNotes locale={locale} />}
+        {page === MePage.Privacy && <PrivacyPage locale={locale} />}
+        {page === MePage.Testing && (
+          <TestTools
+            progress={props.progress}
+            signedIn={user !== null}
+            onProgress={props.onTestProgress}
+            onCelebrate={props.onCelebrate}
+            onStartOver={() => setSheet(MeSheet.StartOver)}
+            onHidden={() => setPage(MePage.Overview)}
+          />
+        )}
       </ScrollView>
       {/* The sign-in sheet closes itself by disappearing once someone is signed in; settings need someone signed in. */}
       {sheet === MeSheet.Auth && !user && <AuthSheet locale={locale} google onClose={() => setSheet(null)} />}
@@ -97,6 +226,7 @@ export function AccountScreen(props: {
           onClose={() => setSheet(null)}
         />
       )}
+      {sheet === MeSheet.StartOver && <StartOverSheet locale={locale} signedIn={user !== null} onClose={() => setSheet(null)} />}
       {sheet === MeSheet.Invite && (
         <InviteSheet
           progress={props.progress}
@@ -247,12 +377,7 @@ function AccountSheet(props: {
       {props.referral && (
         <View style={styles.toggle}>
           <Text style={styles.toggleText}>{st(locale, 'shareMine')}</Text>
-          <Switch
-            value={!props.referral.hidden}
-            onValueChange={(on) => props.onHideProgress(!on)}
-            trackColor={{ true: UI.primary, false: UI.lineEdge }}
-            accessibilityLabel={st(locale, 'shareMine')}
-          />
+          <Toggle value={!props.referral.hidden} onChange={(on) => props.onHideProgress(!on)} label={st(locale, 'shareMine')} />
         </View>
       )}
       <Button
@@ -281,6 +406,122 @@ function AccountSheet(props: {
   );
 }
 
+
+/** TEST_COPY is the wording of the hidden testing tools on Me. */
+const TEST_COPY = {
+  row: { en: 'Testing tools', id: 'Alat uji coba' },
+  rowDetail: { en: 'Progress presets, celebrations, start over', id: 'Preset kemajuan, perayaan, mulai dari awal' },
+  title: { en: 'Start over on this device?', id: 'Mulai dari awal di perangkat ini?' },
+  body: {
+    en: 'This removes your progress, settings and choices saved on this device, signs you out, and opens the app as if for the first time.',
+    id: 'Ini menghapus kemajuan, pengaturan, dan pilihan yang tersimpan di perangkat ini, mengeluarkanmu dari akun, lalu membuka aplikasi seperti pertama kali.',
+  },
+  cloud: {
+    en: 'Your account and its synced progress are not deleted. Sign in again to get them back.',
+    id: 'Akun dan kemajuan yang tersinkron tidak dihapus. Masuk lagi untuk mendapatkannya kembali.',
+  },
+  guest: {
+    en: 'You are a guest, so this progress cannot be recovered.',
+    id: 'Kamu masih tamu, jadi kemajuan ini tidak bisa dikembalikan.',
+  },
+  confirm: { en: 'Clear and start over', id: 'Hapus dan mulai lagi' },
+} satisfies Record<string, Gloss>;
+
+/** StartOverSheet asks once more before the testing reset wipes this device and restarts the app. */
+function StartOverSheet(props: { locale: Locale; signedIn: boolean; onClose: () => void }) {
+  const { locale } = props;
+  const [busy, setBusy] = useState(false);
+  return (
+    <BottomSheet locale={locale} onClose={props.onClose}>
+      <Text style={styles.title} accessibilityRole="header">
+        {TEST_COPY.title[locale]}
+      </Text>
+      <Text style={styles.sheetBody}>{TEST_COPY.body[locale]}</Text>
+      <Text style={styles.sheetBody}>{(props.signedIn ? TEST_COPY.cloud : TEST_COPY.guest)[locale]}</Text>
+      <Button
+        label={TEST_COPY.confirm[locale]}
+        tone={ButtonTone.Bad}
+        disabled={busy}
+        onPress={() => {
+          setBusy(true);
+          void startOver(locale, props.signedIn);
+        }}
+      />
+      <View style={styles.links}>
+        <Link label={at(locale, 'cancel')} tone="muted" onPress={props.onClose} />
+      </View>
+    </BottomSheet>
+  );
+}
+
+/** WrenchMark is the testing tools row's icon. */
+function WrenchMark() {
+  return (
+    <Svg width={20} height={20} viewBox="0 0 24 24">
+      <Path
+        d="M14.7 6.3a4 4 0 005 5L21 13a6 6 0 01-7.6 1.4L6.5 21.3a2 2 0 01-2.8-2.8l6.9-6.9A6 6 0 0112 4l1.7-1.3a4 4 0 001 3.6z"
+        stroke={UI.primaryEdge}
+        strokeWidth={1.7}
+        fill="none"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
+/** TicketMark is the Membership row's icon: a ticket, as for a ride on the lines. */
+function TicketMark() {
+  return (
+    <Svg width={20} height={20} viewBox="0 0 24 24">
+      <Path
+        d="M4 7h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4V7z"
+        stroke={UI.primaryEdge}
+        strokeWidth={1.7}
+        fill="none"
+        strokeLinejoin="round"
+      />
+      <Path d="M14 7v10" stroke={UI.primaryEdge} strokeWidth={1.7} strokeDasharray="2 2" />
+    </Svg>
+  );
+}
+
+/** InfoMark is the Software version row's icon: an "i" in a circle. */
+function InfoMark() {
+  return (
+    <Svg width={20} height={20} viewBox="0 0 24 24">
+      <Circle cx={12} cy={12} r={9} stroke={UI.primaryEdge} strokeWidth={1.7} fill="none" />
+      <Path d="M12 11v6M12 7.5v.01" stroke={UI.primaryEdge} strokeWidth={2} strokeLinecap="round" fill="none" />
+    </Svg>
+  );
+}
+
+/** ShieldMark is the Privacy row's icon: a shield with a tick. */
+function ShieldMark() {
+  return (
+    <Svg width={20} height={20} viewBox="0 0 24 24">
+      <Path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" stroke={UI.primaryEdge} strokeWidth={1.7} strokeLinejoin="round" fill="none" />
+      <Path d="M8.8 12.2l2.2 2.2 4.2-4.4" stroke={UI.primaryEdge} strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </Svg>
+  );
+}
+
+/** PaletteMark is the Appearance row's icon: a painter's palette. */
+function PaletteMark() {
+  return (
+    <Svg width={20} height={20} viewBox="0 0 24 24">
+      <Path
+        d="M12 3a9 9 0 100 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1 0-.9.7-1.5 1.6-1.5H16a5 5 0 005-5c0-4.3-4-7.8-9-7.8z"
+        stroke={UI.primaryEdge}
+        strokeWidth={1.7}
+        fill="none"
+        strokeLinejoin="round"
+      />
+      <Circle cx={7.5} cy={11.5} r={1.3} fill={UI.primaryEdge} />
+      <Circle cx={10.5} cy={7.5} r={1.3} fill={UI.primaryEdge} />
+      <Circle cx={15} cy={8} r={1.3} fill={UI.primaryEdge} />
+    </Svg>
+  );
+}
 
 function ChevronMark() {
   return (
@@ -358,6 +599,8 @@ const styles = StyleSheet.create({
   whoBox: { gap: 2, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   who: { fontSize: 16, fontWeight: '700', color: UI.ink },
   links: { alignItems: 'center', gap: 12, paddingTop: 4 },
+  signature: { alignItems: 'center', gap: 2 },
+  sheetBody: { fontSize: 15, lineHeight: 21, color: UI.ink },
   toggle: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   toggleText: { flex: 1, fontSize: 14.5, lineHeight: 20, color: UI.ink },
   danger: { gap: 10, padding: 14, borderRadius: 16, backgroundColor: UI.badSoft },

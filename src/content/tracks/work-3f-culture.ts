@@ -20,7 +20,7 @@ const ZHANG_ANGRY = say(
   'Budi bilang oke, ternyata laporannya tetap belum selesai. Kenapa dia tidak bilang dari awal?',
 );
 const EXPLAIN_YES = say(
-  ['张经理', '，', '在', '印度尼西亚', '，', '好', '的', '有', '的', '时候', '只', '是', '表示', '听', '到', '了', '，', '不', '一定', '是', '能', '做', '完', '。'],
+  ['张经理', '，', '在', '印度尼西亚', '，', '好', '的', '有', '的', '时候', '只_zhi', '是', '表示', '听', '到', '了', '，', '不', '一定', '是', '能', '做', '完', '。'],
   "Manager Zhang, in Indonesia \"OK\" sometimes only means \"I heard you\", not necessarily \"I can finish it\".",
   'Manajer Zhang, di Indonesia "iya" kadang hanya berarti "saya dengar", belum tentu "saya bisa menyelesaikannya".',
 );
@@ -228,7 +228,7 @@ export const WORK_3F_CULTURE: Unit = {
           ],
           answer: 0,
         },
-        { kind: K.Speak, sentence: say(['在', '印度尼西亚', '，', '好', '的', '有', '的', '时候', '只', '是', '表示', '听', '到', '了', '。'], 'In Indonesia, "OK" sometimes only means "I heard you".', 'Di Indonesia, "iya" kadang hanya berarti "saya dengar".') },
+        { kind: K.Speak, sentence: say(['在', '印度尼西亚', '，', '好', '的', '有', '的', '时候', '只_zhi', '是', '表示', '听', '到', '了', '。'], 'In Indonesia, "OK" sometimes only means "I heard you".', 'Di Indonesia, "iya" kadang hanya berarti "saya dengar".') },
       ],
     },
     {

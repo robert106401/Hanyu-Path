@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../../components/Text';
-import { Button } from '../../components/ui';
+import { Button, ButtonTone } from '../../components/ui';
 import type { HskLevel, Locale } from '../../content/types';
 import type { Progress } from '../../state/progress';
 import { FONT, UI } from '../../theme';
@@ -96,7 +96,7 @@ type LevelStepProps = {
 
 /**
  * LevelStep asks how much Chinese the learner knows and starts them at that level. The test is a
- * second, quieter option for anyone unsure, and Skip starts from the beginning without answering.
+ * second, quieter option that is always there for anyone unsure (from the picked level, or HSK 2 before a pick, stepping down if that is too high), and Skip starts from the beginning without answering.
  */
 function LevelStep(props: LevelStepProps) {
   const { locale } = props;
@@ -121,15 +121,12 @@ function LevelStep(props: LevelStepProps) {
       }
       footer={
         <>
+          <Button label={pt(locale, 'testInstead')} tone={ButtonTone.Quiet} onPress={() => props.onTest(level ?? 2)} />
           <Button
             label={level === null ? pt(locale, 'startNow') : pt(locale, 'startAt', { n: level })}
             disabled={!picked}
             onPress={() => (fresh ? props.onBrandNew() : props.onStartAt(level))}
           />
-          {!fresh && <TextLink label={pt(locale, 'testInstead')} onPress={() => props.onTest(level)} />}
-          <Text style={styles.note}>
-            {fresh ? pt(locale, 'welcomeNote') : pt(locale, 'startAtNote', { from: level > 2 ? `1–${level - 1}` : '1' })}
-          </Text>
         </>
       }
     >
@@ -170,7 +167,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     paddingHorizontal: 16,
-    paddingVertical: 15,
+    paddingVertical: 12,
+    minHeight: 84,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: UI.line,
@@ -179,7 +177,7 @@ const styles = StyleSheet.create({
   optionOn: { borderWidth: 2, borderColor: UI.primary, backgroundColor: UI.primarySoft },
   radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: UI.lineEdge, alignItems: 'center', justifyContent: 'center' },
   radioOn: { borderColor: UI.primary, backgroundColor: UI.primary },
-  badge: { width: 52, height: 52, borderRadius: 12, backgroundColor: UI.locked, alignItems: 'center', justifyContent: 'center' },
+  badge: { width: 48, height: 48, borderRadius: 12, backgroundColor: UI.locked, alignItems: 'center', justifyContent: 'center' },
   badgeOn: { backgroundColor: UI.primary },
   badgeHsk: { fontSize: 10, fontWeight: '800', letterSpacing: 0.5, color: UI.muted },
   badgeNumber: { fontSize: 22, fontWeight: '800', color: UI.ink, lineHeight: 24 },
@@ -188,5 +186,4 @@ const styles = StyleSheet.create({
   sample: { fontFamily: FONT.hanzi, fontSize: 15, color: UI.ink },
   optionTitle: { fontSize: 16, fontWeight: '700', color: UI.ink },
   optionHint: { fontSize: 13, color: UI.muted, marginTop: 2 },
-  note: { textAlign: 'center', fontSize: 12, color: UI.muted, marginTop: 6 },
 });

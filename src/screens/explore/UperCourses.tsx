@@ -1,11 +1,15 @@
+import { Cover } from './Cover';
 import { useState } from 'react';
-import { Linking, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { ChipRow } from '../../components/ChipRow';
 import { Text } from '../../components/Text';
 import type { Gloss, Locale } from '../../content/types';
 import { UperLink, uperUrl } from '../../partners/uper';
-import { ClassSize, UPER_CLASSES_CHECKED, upcomingClasses, uperClassUrl, type UperClass } from '../../partners/uperClasses';
+import { ClassSize, upcomingClasses, uperClassUrl, type UperClass } from '../../partners/uperClasses';
+import { useUperData } from '../../partners/uperFeed';
 import { UI } from '../../theme';
+import { openOutbound } from '../../analytics/usageData';
+import { Outbound } from '../../analytics/events';
 
 const COPY = {
   partner: { en: 'Official partner', id: 'Mitra resmi' },
@@ -32,6 +36,7 @@ const COPY = {
     id: 'Jadwal diatur bersama konsultan',
   },
   lessons: { en: '{n} lessons × 45 min', id: '{n} pertemuan × 45 menit' },
+  perLesson: { en: '{p} per lesson', id: '{p} per pertemuan' },
   view: { en: 'View class', id: 'Lihat kelas' },
   all_classes: {
     en: 'All classes on UPER’s site',
@@ -63,7 +68,6 @@ const DAY: Record<Locale, readonly string[]> = {
 /** ALL is the level filter value that keeps every class. */
 const ALL = 'all';
 type LevelFilter = UperClass['level'] | typeof ALL;
-const LEVELS: readonly LevelFilter[] = [ALL, 1, 2, 3, 4];
 type SizeFilter = ClassSize | typeof ALL;
 const SIZES: readonly SizeFilter[] = [ALL, ClassSize.Standard, ClassSize.Small, ClassSize.OneToOne];
 const SIZE_SHORT: Record<ClassSize, Gloss> = {
@@ -87,7 +91,10 @@ const today = () => new Date().toISOString().slice(0, 10);
 export function UperCourses(props: { locale: Locale }) {
   const { locale } = props;
   const [filters, setFilters] = useState<Filters>({ level: ALL, size: ALL });
-  const shown = upcomingClasses(today()).filter(
+  const { classes, classesChecked } = useUperData();
+  const upcoming = upcomingClasses(classes, today());
+  const levels: readonly LevelFilter[] = [ALL, ...[...new Set(upcoming.map((c) => c.level))].sort((a, b) => a - b)];
+  const shown = upcoming.filter(
     (c) => (filters.level === ALL || c.level === filters.level) && (filters.size === ALL || c.size === filters.size),
   );
   return (
@@ -101,7 +108,7 @@ export function UperCourses(props: { locale: Locale }) {
       <Text style={styles.body}>{COPY.intro[locale]}</Text>
       <ChipRow
         label={COPY.level[locale]}
-        values={LEVELS}
+        values={levels}
         selected={filters.level}
         name={(v) => (v === ALL ? COPY.all[locale] : `HSK ${v}`)}
         onSelect={(level) => setFilters({ ...filters, level })}
@@ -117,19 +124,19 @@ export function UperCourses(props: { locale: Locale }) {
         <ClassCard key={c.path} item={c} locale={locale} />
       ))}
       {shown.length === 0 && <Text style={styles.none}>{COPY.none[locale]}</Text>}
-      <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(uperUrl(UperLink.Classes, locale))} style={styles.linkRow}>
+      <Pressable accessibilityRole="link" onPress={() => openOutbound(Outbound.UperCourses, uperUrl(UperLink.Classes, locale))} style={styles.linkRow}>
         <Text style={styles.link}>{COPY.all_classes[locale]} →</Text>
       </Pressable>
       <Pressable
         accessibilityRole="link"
-        onPress={() => void Linking.openURL(uperUrl(UperLink.CourseAdvice, locale))}
+        onPress={() => openOutbound(Outbound.UperCourseAdvice, uperUrl(UperLink.CourseAdvice, locale))}
         style={styles.linkRow}
       >
         <Text style={styles.link}>{COPY.advice[locale]} →</Text>
       </Pressable>
       <Text style={styles.note}>
         {fill(COPY.checked[locale], {
-          d: dayLabel(UPER_CLASSES_CHECKED, locale),
+          d: dayLabel(classesChecked, locale),
         })}
       </Text>
     </View>
@@ -144,21 +151,33 @@ function ClassCard(props: { item: UperClass; locale: Locale }) {
     <Pressable
       accessibilityRole="link"
       accessibilityLabel={`HSK ${c.level} · ${SIZE_LABEL[c.size][locale]} · ${COPY.view[locale]}`}
-      onPress={() => void Linking.openURL(uperClassUrl(c, locale))}
+      onPress={() => openOutbound(Outbound.UperClass, uperClassUrl(c, locale))}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
-      <View style={styles.cardTop}>
-        <Text style={styles.level}>HSK {c.level}</Text>
-        <Text style={styles.size}>{SIZE_LABEL[c.size][locale]}</Text>
+      <View style={styles.summary}>
+        <View style={styles.details}>
+          <View style={styles.cardTop}>
+            <Text style={styles.level}>HSK {c.level}</Text>
+            <Text style={styles.size}>{SIZE_LABEL[c.size][locale]}</Text>
+          </View>
+          {c.teacherFromChina && (
+            <View style={styles.teacher}>
+              <Text style={styles.teacherText}>{COPY.teacher[locale]}</Text>
+            </View>
+          )}
+          <Text style={styles.when}>{c.starts ? fill(COPY.starts[locale], { d: dayLabel(c.starts, locale) }) : COPY.flexible[locale]}</Text>
+          {when && <Text style={styles.meta}>{when} WIB</Text>}
+          <Text style={styles.meta}>
+            {fill(COPY.lessons[locale], { n: c.lessons })}
+          </Text>
+        </View>
+        <Cover kind={c.size} />
       </View>
-      <Text style={styles.when}>{c.starts ? fill(COPY.starts[locale], { d: dayLabel(c.starts, locale) }) : COPY.flexible[locale]}</Text>
-      {when && <Text style={styles.meta}>{when} WIB</Text>}
-      <Text style={styles.meta}>
-        {fill(COPY.lessons[locale], { n: c.lessons })}
-        {c.teacherFromChina ? ` · ${COPY.teacher[locale]}` : ''}
-      </Text>
       <View style={styles.cardFoot}>
-        <Text style={styles.price}>{rupiah(c.price)}</Text>
+        <View>
+          <Text style={styles.price}>{rupiah(c.price)}</Text>
+          <Text style={styles.meta}>{fill(COPY.perLesson[locale], { p: rupiah(Math.round(c.price / c.lessons)) })}</Text>
+        </View>
         <Text style={styles.view}>{COPY.view[locale]} →</Text>
       </View>
     </Pressable>
@@ -187,20 +206,25 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: UI.line,
     backgroundColor: UI.surface,
-    padding: 12,
-    gap: 3,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
   },
   pressed: { opacity: 0.85 },
+  summary: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingTop: 4 },
+  details: { flex: 1 },
   cardTop: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
   level: { fontSize: 17, fontWeight: '800', color: UI.ink },
   size: { fontSize: 13, fontWeight: '700', color: UI.muted },
+  // Teachers from China are what sets these classes apart (Hui 12-17), so it is a tag, not a line of small print.
+  teacher: { alignSelf: 'flex-start', marginTop: 3, borderRadius: 999, borderWidth: 1, borderColor: UI.primary, paddingHorizontal: 8, paddingVertical: 1, backgroundColor: UI.primarySoft },
+  teacherText: { fontSize: 12, fontWeight: '800', color: UI.ink },
   when: { fontSize: 14, fontWeight: '700', color: UI.ink, marginTop: 2 },
   meta: { fontSize: 13, color: UI.muted },
   cardFoot: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 6,
+    marginTop: 2,
   },
   price: { fontSize: 15, fontWeight: '800', color: UI.ink },
   view: { fontSize: 14, fontWeight: '800', color: UI.primaryEdge },

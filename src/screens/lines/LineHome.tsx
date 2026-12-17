@@ -39,7 +39,10 @@ const LINE_COPY = {
   forkWork: { en: 'Work line is open', id: 'Jalur kerja sudah terbuka' },
   forkStudy: { en: 'Study in China line is open', id: 'Jalur kuliah di Tiongkok sudah terbuka' },
   campus: { en: 'Haichuan University · Hangzhou', id: 'Universitas Haichuan · Hangzhou' },
-  exploreTitle: { en: 'Express Line: 3–6 months of Chinese in China before your degree', id: 'Jalur Ekspres: 3–6 bulan belajar Mandarin di Tiongkok sebelum kuliah' },
+  exploreTitle: {
+    en: 'Free scholarship check, universities, scholarships and advisors',
+    id: 'Cek beasiswa gratis, universitas, beasiswa, dan konsultan',
+  },
   exploreLink: { en: 'Open in', id: 'Buka di' },
   story: { en: "Rizky and Ayu's year", id: 'Setahun Rizky dan Ayu' },
   cscaTitle: { en: 'CSCA · China Scholastic Competency Assessment', id: 'CSCA · Tes Kompetensi Akademik Tiongkok' },
@@ -196,7 +199,7 @@ export function LineMap(props: {
         </Text>
         <Text style={styles.sheetHint}>{LINE_COPY.mapHint[locale]}</Text>
         <ScrollView contentContainerStyle={styles.sheetScroll}>
-          <MetroMap hskLevel={props.hskLevel} line={props.line} locale={locale} />
+          <MetroMap hskLevel={props.hskLevel} locale={locale} />
           {rows.map((r) => {
             const on = r.id === props.line;
             const color = colorOf(r.id);
@@ -228,19 +231,23 @@ export function LineMap(props: {
   );
 }
 
-/** MetroMap draws the line network: the HSK trunk top to bottom, branches leaving it to the right. */
-export function MetroMap(props: { hskLevel: HskLevel; line: LineId; locale: Locale }) {
+/**
+ * MetroMap draws the line network: the HSK trunk top to bottom, branches leaving it to the right.
+ * hskLevel marks where the learner is; the first-run intro leaves it out to show the network alone.
+ * height defaults to the map's own 340 and may be "100%" to fit a box.
+ */
+export function MetroMap(props: { hskLevel?: HskLevel; locale: Locale; height?: number | string }) {
   const x0 = 34;
   const ys = [34, 104, 174, 244];
   const life = LIFE.sections.map((s) => s.name[props.locale]);
   const label = { fontFamily: FONT.ui, fontWeight: '800' as const };
   return (
-    <Svg width="100%" height={340} viewBox="0 0 340 340" accessibilityLabel={LINE_COPY.mapTitle[props.locale]}>
+    <Svg width="100%" height={props.height ?? 340} viewBox="0 0 340 340" accessibilityLabel={LINE_COPY.mapTitle[props.locale]}>
       <SvgLine x1={x0} y1={ys[0]} x2={x0} y2={ys[3]} stroke={HSK_RED} strokeWidth={9} strokeLinecap="round" />
       <SvgLine x1={x0} y1={ys[3]} x2={x0} y2={330} stroke={HSK_RED} strokeWidth={9} strokeDasharray="2 12" strokeLinecap="round" opacity={0.45} />
       {/* Daily life branches off at HSK 1. */}
       <Path d={`M${x0} ${ys[0]} H322`} stroke={LIFE.color} strokeWidth={9} strokeLinecap="round" />
-      <SvgText x={112} y={18} fontSize={11.5} fill={LIFE.edge} {...label}>
+      <SvgText x={x0 + 22} y={18} fontSize={11.5} fill={LIFE.edge} {...label}>
         {LIFE.name[props.locale]}
       </SvgText>
       {life.map((name, i) => {
@@ -310,7 +317,7 @@ export function MetroMap(props: { hskLevel: HskLevel; line: LineId; locale: Loca
             <Circle cx={x0} cy={y} r={here ? 11 : 9} fill={here ? HSK_RED : '#fff'} stroke={here ? '#fff' : HSK_RED} strokeWidth={here ? 3 : 4} />
             {here && <Circle cx={x0} cy={y} r={15} fill="none" stroke={HSK_RED} strokeWidth={2} opacity={0.4} />}
             <SvgText x={x0 + 22} y={y + (i === 0 || i === 2 || i === 3 ? 22 : 5)} fontSize={12.5} fill={UI.ink} {...label}>
-              HSK {level}
+              {`HSK ${level}`}
             </SvgText>
           </G>
         );
@@ -764,8 +771,8 @@ export function ExamHall(props: LineHomeProps) {
 }
 
 /**
- * ExploreLink is the campus home's one line pointing to Explore's Express Line, where pathway
- * programmes and study advice live, so Learn stays about lessons.
+ * ExploreLink is the campus home's one line pointing to Explore's Study in China, where the
+ * scholarship check, UPER's advice and the study library live, so Learn stays about lessons.
  */
 function ExploreLink(props: { line: Line; locale: Locale; onPress: () => void }) {
   return (

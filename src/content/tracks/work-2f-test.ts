@@ -144,7 +144,7 @@ export const WORK_2F_TEST: Unit = {
           history: [they(FOUND), me(WRONG_DAY)],
           prompt: say(['很', '好', '。', '那', '星期', '三', '几', '点', '去', '机场', '比较', '好', '？'], 'Good. So what time on Wednesday should you go to the airport?', 'Bagus. Jadi hari Rabu sebaiknya ke bandara jam berapa?'),
           options: [
-            { reply: say(['飞机', '三', '点', '到', '，', '路', '上', '要', '一', '个', '小时', '，', '一', '点', '半', '出发', '比较', '好', '。'], "The flight lands at three and the drive takes an hour, so leaving at half past one is best.", 'Pesawat tiba jam tiga, perjalanan satu jam, jadi sebaiknya berangkat jam setengah dua.') },
+            { reply: say(['飞机', '三', '点', '到', '，', '路上', '要', '一', '个', '小时', '，', '一', '点', '半', '出发', '比较', '好', '。'], "The flight lands at three and the drive takes an hour, so leaving at half past one is best.", 'Pesawat tiba jam tiga, perjalanan satu jam, jadi sebaiknya berangkat jam setengah dua.') },
             {
               reply: say(['三', '点', '出发', '。'], 'Leave at three.', 'Berangkat jam tiga.'),
               reaction: say(['三', '点', '出发', '，', '客人', '要', '等', '一', '个', '小时', '啊', '。'], 'Leave at three and the visitor waits an hour.', 'Berangkat jam tiga, tamunya harus menunggu satu jam.'),

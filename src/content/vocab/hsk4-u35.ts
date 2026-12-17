@@ -20,7 +20,7 @@ export const HSK4_U35_WORDS = {
   减轻: { hanzi: '减轻', pinyin: 'jiǎnqīng', level: 4, gloss: { en: 'to lighten; to ease', id: 'meringankan; mengurangi' } },
   降低: { hanzi: '降低', pinyin: 'jiàngdī', level: 4, gloss: { en: 'to lower; to reduce', id: 'menurunkan' } },
   减: { hanzi: '减', pinyin: 'jiǎn', level: 4, gloss: { en: 'to subtract; to cut down', id: 'mengurangi; dikurangi' } },
-  值得: { hanzi: '值得', pinyin: 'zhíde', level: 4, gloss: { en: 'to be worth (doing)', id: 'layak; patut' } },
+  值得: { hanzi: '值得', pinyin: 'zhídé', level: 4, gloss: { en: 'to be worth (doing)', id: 'layak; patut' } },
   值: { hanzi: '值', pinyin: 'zhí', level: 4, gloss: { en: 'to be worth (a price)', id: 'bernilai; seharga' } },
   人生: { hanzi: '人生', pinyin: 'rénshēng', level: 4, gloss: { en: 'life (one’s whole life)', id: 'hidup; kehidupan' } },
   骄傲: { hanzi: '骄傲', pinyin: "jiāo'ào", level: 4, gloss: { en: 'proud; arrogant', id: 'bangga; sombong' } },

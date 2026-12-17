@@ -840,7 +840,7 @@ export const HSK3_UNIT1: Unit = {
         {
           kind: K.Tone,
           word: "聪明",
-          options: ["cōngming", "cóngming", "cōngmíng"],
+          options: ["cōngming", "cóngmíng", "cōngmíng"],
         },
         {
           kind: K.Speak,

@@ -4,6 +4,8 @@ import type { HskLevel, Locale } from '../content/types';
 import type { Progress } from '../state/progress';
 import { FIREBASE_CONFIG } from './config';
 import { accountUsedBefore, forgetAccountUse, GOOGLE_SIGN_IN, rememberAccountUse } from './usage';
+import { usageData } from '../analytics/usageData';
+import { EventName } from '../analytics/events';
 
 /** AccountStatus says whether accounts exist at all and, if so, whether someone is signed in. */
 export const AccountStatus = { Off: 'off', Loading: 'loading', Guest: 'guest', SignedIn: 'signedIn' } as const;
@@ -107,6 +109,12 @@ const OFF: AccountSnapshot = { account: { status: AccountStatus.Off }, revision:
  * before, otherwise on the first account action. Guests on the web therefore never contact Google,
  * which keeps the app usable where Google is blocked. If Firebase cannot load, accounts stay off.
  */
+/** counted records a successful sign-in or sign-up as a usage event and passes the result on. */
+function counted(method: string, created: boolean, result: AuthResult): AuthResult {
+  if (result.ok) usageData.track({ name: EventName.SignIn, item: method, props: { created } });
+  return result;
+}
+
 class DeferredAccounts implements AccountService {
   private real: AccountService | null = null;
   private state: AccountSnapshot;
@@ -152,9 +160,9 @@ class DeferredAccounts implements AccountService {
   get googleAvailable() {
     return this.real?.googleAvailable ?? GOOGLE_SIGN_IN;
   }
-  signUp = async (email: string, password: string) => (await this.start()).signUp(email, password);
-  signIn = async (email: string, password: string) => (await this.start()).signIn(email, password);
-  signInWithGoogle = async () => (await this.start()).signInWithGoogle();
+  signUp = async (email: string, password: string) => counted('email', true, await (await this.start()).signUp(email, password));
+  signIn = async (email: string, password: string) => counted('email', false, await (await this.start()).signIn(email, password));
+  signInWithGoogle = async () => counted('google', false, await (await this.start()).signInWithGoogle());
   sendPasswordReset = async (email: string) => (await this.start()).sendPasswordReset(email);
   signOut = async (locale: Locale) => {
     await (await this.start()).signOut(locale);

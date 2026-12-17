@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { BounceIn, FadeIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { Panda } from '../components/characters';
 import { useCompact } from '../components/ExerciseLayout';
@@ -18,6 +18,7 @@ import { ShareSheet } from '../sharing/ShareSheet';
 import { levelUnits, unitStudyMs, unitWords, type Badge, type Moment } from '../state/achievements';
 import type { Progress } from '../state/progress';
 import { COLORS, UI, FONT } from '../theme';
+import { popIn, riseIn } from '../components/motion';
 
 /** MOMENT_SOUND is the sound each celebration opens with. */
 const MOMENT_SOUND: Record<Moment['kind'], SoundEffect> = {
@@ -127,7 +128,7 @@ function StatRow(props: { stats: readonly { label: string; value: string }[]; li
       {props.stats.map((s, i) => (
         <Animated.View
           key={s.label}
-          entering={FadeInDown.delay(700 + i * 120).springify()}
+          entering={riseIn(700 + i * 120)}
           style={[styles.stat, cardShape, props.light && styles.statLight]}
         >
           <Text style={[styles.statValue, props.light && { color: '#fff' }]}>{s.value}</Text>
@@ -166,10 +167,10 @@ function UnitMoment(props: { unit: Unit; progress: Progress; onShared: () => voi
       footer={<ShareFooter locale={locale} card={unitCard(unit, progress)} onShared={props.onShared} onContinue={props.onContinue} />}
     >
       <Hero rays={COLORS.gold}>
-        <Animated.View entering={ZoomIn.delay(100).springify().damping(9)}>
+        <Animated.View entering={popIn(100)}>
           <Medal emblem={unit.emblem} tone={tone} size={compact ? 130 : 168} />
         </Animated.View>
-        <Animated.View entering={BounceIn.delay(700)} style={styles.sidePanda}>
+        <Animated.View entering={popIn(700)} style={styles.sidePanda}>
           <Panda size={compact ? 70 : 92} mood="cheer" decorative />
         </Animated.View>
       </Hero>
@@ -220,7 +221,7 @@ function HskMoment(props: { level: HskLevel; byTest: boolean; progress: Progress
       }
     >
       <Hero rays="#fff" raysOpacity={0.45}>
-        <Animated.View entering={ZoomIn.delay(150).springify().damping(8)}>
+        <Animated.View entering={popIn(150)}>
           <Trophy level={level} size={compact ? 140 : 180} />
         </Animated.View>
       </Hero>
@@ -255,7 +256,7 @@ function LevelUpMoment(props: { level: number; locale: Locale; onContinue: () =>
       footer={<Button label={t(locale, 'continue')} onPress={props.onContinue} />}
     >
       <Hero rays={COLORS.sky} raysOpacity={0.4}>
-        <Animated.View entering={ZoomIn.springify().damping(9)}>
+        <Animated.View entering={popIn()}>
           <Pulse scale={1.05}>
             <View style={[styles.ring, { width: ring, height: ring, borderRadius: ring / 2 }]}>
               <Text style={styles.ringLabel}>LV</Text>
@@ -268,7 +269,7 @@ function LevelUpMoment(props: { level: number; locale: Locale; onContinue: () =>
         <Text style={[styles.title, { color: COLORS.skyEdge }]}>{ct(locale, 'levelUp')}</Text>
         <Text style={styles.hint}>{ct(locale, 'levelUpHint', { n: level })}</Text>
       </Animated.View>
-      <Animated.View entering={BounceIn.delay(600)}>
+      <Animated.View entering={popIn(600)}>
         <Panda size={compact ? 80 : 110} mood="cheer" decorative />
       </Animated.View>
     </Stage>
@@ -295,8 +296,8 @@ function BadgesMoment(props: { badges: readonly Badge[]; locale: Locale; onConti
       <Hero rays={lead.main} raysOpacity={0.4}>
         <View style={styles.badgeRow}>
           {shown.map((b, i) => (
-            <Animated.View key={b.id} entering={ZoomIn.delay(150 + i * 220).springify().damping(8)}>
-              <BadgeSeal glyph={b.glyph} tone={b.tone} size={size} />
+            <Animated.View key={b.id} entering={popIn(150 + i * 220)}>
+              <BadgeSeal id={b.id} glyph={b.glyph} tone={b.tone} size={size} />
             </Animated.View>
           ))}
         </View>
@@ -342,7 +343,7 @@ function StreakMoment(props: { days: number; progress: Progress; onShared: () =>
       }
     >
       <Hero rays={COLORS.flame} raysOpacity={0.35}>
-        <Animated.View entering={ZoomIn.springify().damping(7)}>
+        <Animated.View entering={popIn()}>
           <Pulse scale={1.1}>
             <Flame lit size={compact ? 120 : 150} />
           </Pulse>
@@ -357,7 +358,7 @@ function StreakMoment(props: { days: number; progress: Progress; onShared: () =>
           <View key={i} style={styles.weekDay}>
             <Text style={[styles.weekLabel, d.isToday && { color: COLORS.flame }]}>{weekday(locale, d.day)}</Text>
             <Animated.View
-              entering={d.isToday ? ZoomIn.delay(900).springify().damping(7) : FadeIn.delay(200 + i * 60)}
+              entering={d.isToday ? popIn(900) : FadeIn.delay(200 + i * 60)}
               style={[styles.weekDot, d.lit && styles.weekDotLit]}
             >
               {d.lit && (

@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { popIn, turnIn } from '../components/motion';
 import Svg, { Path } from 'react-native-svg';
 import { WordPicture } from '../components/pictures';
+import { PictureStyle } from '../appearance/pictureStyle';
 import { Text } from '../components/Text';
 import { getWord, type WordId } from '../content/words';
 import type { Locale } from '../content/types';
@@ -40,7 +43,7 @@ type PartProps = {
   mode: PartMode;
   /**
    * The one question to show: while the recording plays, the one being read; while
-   * answering, the current page (with the board's example before its first question).
+   * answering, the current page. A part's example is a page of its own, never mixed with questions.
    */
   focus?: Question;
   responses: Readonly<Record<number, Response>>;
@@ -50,6 +53,15 @@ type PartProps = {
   ruby: boolean;
   /** The paper's level, for wording that differs by level (an essay task is phrased one way in 四级, another in 五六级). */
   level: ExamLevel;
+  /** In review, show only the questions the learner missed. */
+  wrongOnly?: boolean;
+  /**
+   * The recording just moved on to a question with the same options as the last (a shared A–F
+   * board), so the question slides in and its number pops: otherwise only the number would change.
+   */
+  turn?: boolean;
+  /** Shown at the top right of the question card while the recording plays: which play is on, or the seconds left to answer. */
+  corner?: ReactNode;
 };
 
 /** CLOSING marks punctuation that must not begin a printed line. */
@@ -95,6 +107,16 @@ export function RubyLine(props: { line: Line; size?: number; star?: boolean; inv
 }
 
 /**
+ * ExamPicture shows a picture option the way the paper does, as a picture with no writing on it:
+ * the painted illustration when the word has one, whatever set the learner picked for lessons, because
+ * some drawings carry a sign or a blackboard with hanzi (车站, 老师) that would hand over a reading answer.
+ * `npm run check:exams` holds the drawings that still stand in to the same rule.
+ */
+const ExamPicture = (props: { word: WordId; width: number }) => (
+  <WordPicture word={props.word} width={props.width} style={PictureStyle.Illustrations} />
+);
+
+/**
  * PartView shows a part of a paper: its heading, any shared board and its questions. With a
  * focus it shows just that question, so a page fits one screen and the board stays beside it.
  */
@@ -102,9 +124,10 @@ export function PartView(props: PartProps) {
   const { part, mode, focus } = props;
   const questions = partQuestions(part, props.section, props.index, props.first);
   const focused = focus ? questions.find((q) => same(q, focus)) : undefined;
-  const opensBoard = !!focused && focused.no > 0 && questions.find((q) => q.no > 0 && q.board === focused.board) === focused;
-  const isExampleShown = (q: Question) => mode === PartMode.Answer && opensBoard && q.no === 0 && q.board === focused?.board;
-  const shown = focused ? questions.filter((q) => q === focused || isExampleShown(q)) : questions;
+  // Review leaves the examples out: their answer is printed, so there is nothing to look back on.
+  const isReviewed = (q: Question) => q.no > 0 && !(props.wrongOnly && isCorrect(q.expected, props.responses[q.no]));
+  const shown = focused ? [focused] : mode === PartMode.Review ? questions.filter(isReviewed) : questions;
+  if (shown.length === 0) return null;
   const last = props.first + questions.filter((q) => q.no > 0).length - 1;
   return (
     <View style={styles.part}>
@@ -123,7 +146,9 @@ export function PartView(props: PartProps) {
               <View key={b} style={styles.boardBlock}>
                 <BoardOptions part={part} board={b} ruby={props.ruby} />
                 {mine.map((q) => (
-                  <QuestionRow key={`${q.board}-${q.item}`} q={q} {...props} />
+                  <Animated.View key={`${q.board}-${q.item}`} entering={props.turn ? turnIn : undefined}>
+                    <QuestionRow q={q} {...props} />
+                  </Animated.View>
                 ))}
               </View>
             );
@@ -147,7 +172,7 @@ function BoardOptions(props: { part: Part; board: number; ruby: boolean }) {
         {(options as readonly WordId[]).map((word, i) => (
           <View key={i} style={styles.pictureCell}>
             <Text style={styles.letter}>{LETTERS[i]}</Text>
-            <WordPicture word={word} width={92} />
+            <ExamPicture word={word} width={92} />
           </View>
         ))}
       </View>
@@ -198,19 +223,23 @@ function QuestionRow(props: PartProps & { q: Question }) {
   const head = (
     <View style={styles.qHead}>
       {example ? (
-        <View style={styles.exampleChip}>
-          <Text style={styles.exampleText}>例如 · {et(props.locale, 'example')}</Text>
+        <View style={styles.exampleHead}>
+          <View style={styles.exampleChip}>
+            <Text style={styles.exampleText}>例如 · {et(props.locale, 'example')}</Text>
+          </View>
+          <Text style={styles.exampleNote}>{et(props.locale, 'exampleNote')}</Text>
         </View>
       ) : (
-        <View style={styles.qBadge}>
+        <Animated.View entering={props.turn ? popIn(120) : undefined} style={styles.qBadge}>
           <Text style={styles.qNo}>{q.no}</Text>
-        </View>
+        </Animated.View>
       )}
       {mark && (
         <View style={[styles.markBadge, { backgroundColor: mark === 'good' ? COLORS.jade : COLORS.bad }]}>
           <Text style={styles.markText}>{mark === 'good' ? '✓' : '✗'}</Text>
         </View>
       )}
+      {!example && props.corner && <View style={styles.qCorner}>{props.corner}</View>}
     </View>
   );
 
@@ -224,6 +253,7 @@ function QuestionRow(props: PartProps & { q: Question }) {
         response={response}
         onAnswer={answer}
         locked={locked}
+        example={example}
         mode={mode}
         locale={props.locale}
         ruby={props.ruby}
@@ -257,7 +287,8 @@ function Prompt(props: PartProps & { q: Question }) {
   // One question per page: a passage's later questions reprint it, so the text is always beside its question.
   const showsText = opensPassage || props.focus !== undefined;
   if (heard) {
-    const reveal = mode === PartMode.Review || q.no === 0;
+    // The paper prints no script, not even for the 示例: the example is heard, and only its answer is marked.
+    const reveal = mode === PartMode.Review;
     return (
       <View style={styles.readBlock}>
         {opensPassage &&
@@ -299,7 +330,7 @@ function Prompt(props: PartProps & { q: Question }) {
       const it = itemOf(part, q);
       return (
         <View style={styles.sentenceTask}>
-          <WordPicture word={it.picture} width={140} />
+          <ExamPicture word={it.picture} width={140} />
           <Text style={styles.givenWord}>{getWord(it.word).hanzi}</Text>
         </View>
       );
@@ -367,7 +398,7 @@ function Prompt(props: PartProps & { q: Question }) {
               {essay.pictures.map((word, i) => (
                 <View key={i} style={styles.storyCell}>
                   <Text style={styles.letterSmall}>{i + 1}</Text>
-                  <WordPicture word={word} width={72} />
+                  <ExamPicture word={word} width={72} />
                 </View>
               ))}
             </View>
@@ -476,6 +507,8 @@ function Answer(props: {
   response?: Response;
   onAnswer: (r: Response) => void;
   locked: boolean;
+  /** Whether this is the part's 例如, whose printed answer must not look like a pick. */
+  example: boolean;
   mode: PartMode;
   locale: Locale;
   ruby: boolean;
@@ -483,6 +516,7 @@ function Answer(props: {
   const { part, q } = props;
   const toneOf = (i: number): ChoiceTone => {
     const picked = props.response === i;
+    if (props.example) return picked ? ChoiceTone.Printed : ChoiceTone.Idle;
     if (props.mode !== PartMode.Review || q.expected.kind !== 'choice') return picked ? ChoiceTone.Picked : ChoiceTone.Idle;
     if (i === q.expected.index) return ChoiceTone.Right;
     return picked ? ChoiceTone.Wrong : ChoiceTone.Dim;
@@ -567,7 +601,7 @@ function Answer(props: {
       <View style={styles.picks}>
         {it.options.map((word, i) => (
           <Choice key={i} tone={toneOf(i)} locked={props.locked} onPress={() => props.onAnswer(i)} fill>
-            <WordPicture word={word} width={88} />
+            <ExamPicture word={word} width={88} />
             <Text style={[styles.letter, isInverse(toneOf(i)) && { color: '#fff' }]}>{LETTERS[i]}</Text>
           </Choice>
         ))}
@@ -607,9 +641,10 @@ function pickOptions(part: Part, q: Question): readonly Line[] {
 /**
  * ChoiceTone is how an option is painted: picked while answering, or, in
  * review, the right answer in green, the learner's wrong pick in red and the
- * rest faded so the two stand out at a glance.
+ * rest faded so the two stand out at a glance. Printed is the example's answer:
+ * outlined and ticked, never filled, so it cannot be taken for the learner's pick.
  */
-const ChoiceTone = { Idle: 'idle', Picked: 'picked', Right: 'right', Wrong: 'wrong', Dim: 'dim' } as const;
+const ChoiceTone = { Idle: 'idle', Picked: 'picked', Printed: 'printed', Right: 'right', Wrong: 'wrong', Dim: 'dim' } as const;
 type ChoiceTone = (typeof ChoiceTone)[keyof typeof ChoiceTone];
 
 /** isInverse tells whether an option's text sits on a filled colour and must turn white. */
@@ -618,6 +653,7 @@ const isInverse = (tone: ChoiceTone) => tone === ChoiceTone.Picked || tone === C
 const TONE_STYLE = {
   [ChoiceTone.Idle]: null,
   [ChoiceTone.Picked]: { backgroundColor: COLORS.sky, borderColor: COLORS.skyEdge },
+  [ChoiceTone.Printed]: { borderColor: COLORS.jadeEdge, borderWidth: 3 },
   [ChoiceTone.Right]: { backgroundColor: COLORS.jade, borderColor: COLORS.jadeEdge, borderWidth: 3 },
   [ChoiceTone.Wrong]: { backgroundColor: COLORS.bad, borderColor: COLORS.badEdge, borderWidth: 3 },
   [ChoiceTone.Dim]: { opacity: 0.45 },
@@ -625,7 +661,8 @@ const TONE_STYLE = {
 
 /** Choice is one selectable answer; the picked one fills sky blue like the app's other exercises. */
 function Choice(props: { tone: ChoiceTone; locked: boolean; onPress: () => void; children: ReactNode; wide?: boolean; fill?: boolean }) {
-  const corner = props.tone === ChoiceTone.Right ? '✓' : props.tone === ChoiceTone.Wrong ? '✗' : null;
+  const ticked = props.tone === ChoiceTone.Right || props.tone === ChoiceTone.Printed;
+  const corner = ticked ? '✓' : props.tone === ChoiceTone.Wrong ? '✗' : null;
   return (
     <Pressable
       accessibilityRole="button"
@@ -636,8 +673,8 @@ function Choice(props: { tone: ChoiceTone; locked: boolean; onPress: () => void;
     >
       {props.children}
       {corner && (
-        <View style={[styles.corner, { borderColor: props.tone === ChoiceTone.Right ? COLORS.jadeEdge : COLORS.badEdge }]}>
-          <Text style={[styles.cornerText, { color: props.tone === ChoiceTone.Right ? COLORS.jadeEdge : COLORS.badEdge }]}>{corner}</Text>
+        <View style={[styles.corner, { borderColor: ticked ? COLORS.jadeEdge : COLORS.badEdge }]}>
+          <Text style={[styles.cornerText, { color: ticked ? COLORS.jadeEdge : COLORS.badEdge }]}>{corner}</Text>
         </View>
       )}
     </Pressable>
@@ -681,6 +718,7 @@ const styles = StyleSheet.create({
   exampleBox: { backgroundColor: UI.goldSoft, borderColor: COLORS.gold },
   wrongBox: { borderColor: COLORS.bad, backgroundColor: UI.badSoft },
   qHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  qCorner: { marginLeft: 'auto' },
   qBadge: { minWidth: 30, height: 30, borderRadius: 15, backgroundColor: UI.ink, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
   qNo: { fontWeight: '900', fontSize: 14, color: '#fff' },
   rightBox: { borderColor: COLORS.jade },
@@ -699,8 +737,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   cornerText: { fontWeight: '900', fontSize: 14, lineHeight: 16 },
-  exampleChip: { backgroundColor: COLORS.gold, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 },
-  exampleText: { color: '#fff', fontWeight: '900', fontSize: 12 },
+  exampleHead: { flex: 1, gap: 6, alignItems: 'flex-start' },
+  exampleChip: { backgroundColor: COLORS.gold, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 3 },
+  exampleText: { color: '#fff', fontWeight: '900', fontSize: 14 },
+  exampleNote: { fontSize: 14, color: UI.muted, lineHeight: 19 },
   readBlock: { gap: 6 },
   turn: { flexDirection: 'row', alignItems: 'flex-end', gap: 2 },
   speaker: { fontFamily: FONT.hanzi, fontSize: 16, color: UI.muted, lineHeight: 22 },

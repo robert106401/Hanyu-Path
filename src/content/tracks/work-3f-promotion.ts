@@ -14,7 +14,7 @@ const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ t
 const they = (sentence: Sentence): ChatLine => ({ mine: false, sentence });
 const me = (sentence: Sentence): ChatLine => ({ mine: true, sentence });
 
-/** NEW_ROLE is the short note Mr Lin hands Dewi describing the new team she is offered. */
+/** NEW_ROLE is the short note Manager Zhang hands Dewi describing the new team she is offered. */
 const NEW_ROLE: Material = {
   kind: MaterialKind.Notice,
   title: say(['印度尼西亚', '顾客', '小组'], 'Indonesian customer team', 'Tim pelanggan Indonesia'),
@@ -32,9 +32,9 @@ const OFFER = say(
   'Dewi, bulan depan perusahaan punya tim pelanggan Indonesia yang baru, dan kami ingin kamu menjadi penanggung jawabnya.',
 );
 const THANKS = say(
-  ['谢谢', '林总', '，', '谢谢', '张经理', '！', '我', '没有', '想', '到', '，', '我', '一定', '努力', '。'],
-  "Thank you, Mr Lin, thank you, Manager Zhang! I didn't expect this. I'll give it my all.",
-  'Terima kasih, Pak Lin, terima kasih, Manajer Zhang! Saya tidak menyangka. Saya pasti berusaha keras.',
+  ['谢谢', '张经理', '！', '我', '没有', '想', '到', '，', '我', '一定', '努力', '。'],
+  "Thank you, Manager Zhang! I didn't expect this. I'll give it my all.",
+  'Terima kasih, Manajer Zhang! Saya tidak menyangka. Saya pasti berusaha keras.',
 );
 const QUESTIONS = say(
   ['你', '有', '什么', '问题', '吗', '？'],
@@ -58,18 +58,18 @@ const PAY = say(
 );
 
 /**
- * WORK_3F_PROMOTION is the challenge that closes floor 3 of the work line. Mr Lin is back in
- * Jakarta and, with Manager Zhang, offers Dewi the lead of a new Indonesian customer team. She
- * thanks them, asks what the role involves, raises pay politely, and sets out her first month.
- * Mr Lin closes with the app's motto, 你的路，你来走. Scene words: 升职, 加薪. All text is original.
+ * WORK_3F_PROMOTION is the challenge that closes floor 3 of the work line. Manager Zhang, her
+ * own boss, offers Dewi the lead of a new Indonesian customer team (Mr Lin is a client, so he
+ * has no say in promotions; Hui 12-16). She thanks him, asks what the role involves, raises pay
+ * politely, and sets out her first month. Manager Zhang closes with the app's motto, 你的路，你来走. Scene words: 升职, 加薪. All text is original.
  */
 export const WORK_3F_PROMOTION: Unit = {
   id: 'work-3f-promotion',
   level: 4,
   title: { en: 'Challenge: promotion talk', id: 'Tantangan: bicara promosi' },
   scene: {
-    en: 'Mr Lin and Manager Zhang offer Dewi a team of her own: she asks the right questions and sets out her plan',
-    id: 'Pak Lin dan Manajer Zhang menawari Dewi tim sendiri: dia mengajukan pertanyaan yang tepat dan memaparkan rencananya',
+    en: 'Manager Zhang offers Dewi a team of her own: she asks the right questions and sets out her plan',
+    id: 'Manajer Zhang menawari Dewi tim sendiri: dia mengajukan pertanyaan yang tepat dan memaparkan rencananya',
   },
   goal: {
     en: 'I can respond to a promotion: say thank you, ask what the new role involves, raise pay politely, and set out my plan.',
@@ -124,15 +124,15 @@ export const WORK_3F_PROMOTION: Unit = {
           setting: OverhearSetting.VoiceMessage,
           speaker: Character.Manager,
           audio: say(
-            ['黛薇', '，', '明天', '上午', '林总', '想', '见', '你', '，', '是', '好', '事', '，', '别', '紧张', '。'],
-            "Dewi, Mr Lin wants to see you tomorrow morning. It's good news, don't be nervous.",
-            'Dewi, besok pagi Pak Lin ingin bertemu denganmu. Kabar baik, jangan gugup.',
+            ['黛薇', '，', '明天', '上午', '来', '我', '办公室', '一下', '，', '是', '好', '事', '，', '别', '紧张', '。'],
+            "Dewi, come to my office tomorrow morning. It's good news, don't be nervous.",
+            'Dewi, besok pagi datang ke ruanganku sebentar. Kabar baik, jangan gugup.',
           ),
           question: { en: 'What does the manager tell Dewi?', id: 'Apa kata manajer kepada Dewi?' },
           options: [
-            { en: "Mr Lin wants to see her tomorrow; it's good news", id: 'Pak Lin ingin bertemu besok; kabar baik' },
+            { en: "Come to his office tomorrow; it's good news", id: 'Datang ke ruangannya besok; kabar baik' },
             { en: 'She has made a serious mistake', id: 'Dia membuat kesalahan serius' },
-            { en: 'Mr Lin has cancelled his visit', id: 'Pak Lin membatalkan kunjungannya' },
+            { en: "Tomorrow's meeting is cancelled", id: 'Rapat besok dibatalkan' },
           ],
           answer: 0,
         },
@@ -162,7 +162,7 @@ export const WORK_3F_PROMOTION: Unit = {
       exercises: [
         {
           kind: K.Chat,
-          speaker: Character.Client,
+          speaker: Character.Manager,
           history: [],
           prompt: OFFER,
           options: [
@@ -173,14 +173,14 @@ export const WORK_3F_PROMOTION: Unit = {
             },
             {
               reply: say(['我', '不', '行', '，', '您', '找', '别人', '吧', '。'], "I can't do it. Find someone else.", 'Saya tidak sanggup, cari orang lain saja.'),
-              reaction: say(['别', '这么', '说', '，', '张经理', '说', '你', '做', '得', '很', '好', '。'], "Don't say that. Manager Zhang says you've done very well.", 'Jangan bilang begitu, kata Manajer Zhang kamu bagus sekali.'),
+              reaction: say(['别', '这么', '说', '，', '你', '这', '一', '年', '做', '得', '很', '好', '。'], "Don't say that. You've done very well this year.", 'Jangan bilang begitu, tahun ini kerjamu bagus sekali.'),
             },
           ],
           answer: 0,
         },
         {
           kind: K.Chat,
-          speaker: Character.Client,
+          speaker: Character.Manager,
           history: [they(OFFER), me(THANKS)],
           prompt: QUESTIONS,
           options: [
@@ -235,7 +235,7 @@ export const WORK_3F_PROMOTION: Unit = {
       exercises: [
         {
           kind: K.Chat,
-          speaker: Character.Client,
+          speaker: Character.Manager,
           history: [],
           prompt: say(['当', '了', '负责人', '，', '第', '一', '个', '月', '你', '打算', '做', '什么', '？'], 'As team lead, what do you plan to do in your first month?', 'Sebagai penanggung jawab, apa rencanamu di bulan pertama?'),
           options: [
@@ -269,10 +269,10 @@ export const WORK_3F_PROMOTION: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Client,
+          speaker: Character.Manager,
           prompt: say(['你', '从', '助理', '到', '负责人', '，', '走', '得', '很', '好', '。', '你', '的', '路', '，', '你', '来', '走', '。'], "From assistant to team lead: you've walked it well. Your path, your way.", 'Dari asisten menjadi penanggung jawab, langkahmu bagus. Jalurmu, pilihanmu.'),
           options: [
-            say(['谢谢', '林总', '，', '我', '会', '继续', '努力', '的', '。'], "Thank you, Mr Lin. I'll keep working hard.", 'Terima kasih, Pak Lin. Saya akan terus berusaha.'),
+            say(['谢谢', '张经理', '，', '我', '会', '继续', '努力', '的', '。'], "Thank you, Manager Zhang. I'll keep working hard.", 'Terima kasih, Manajer Zhang. Saya akan terus berusaha.'),
             say(['路', '太', '远', '了', '，', '我', '想', '坐', '车', '。'], "The road's too long, I'd rather ride.", 'Jalannya terlalu jauh, saya mau naik mobil saja.'),
             say(['那', '加薪', '多少', '？'], 'So how much is the rise?', 'Jadi naik berapa?'),
           ],

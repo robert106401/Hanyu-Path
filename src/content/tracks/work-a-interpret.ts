@@ -49,7 +49,7 @@ const ASK_THEM = say(
   'Saya kurang dengar jelas, saya tanyakan lagi.',
 );
 const ONLY_THEIR_WORDS = say(
-  ['我', '现在', '只', '翻译', '原话', '，', '看法', '以后', '再', '说', '。'],
+  ['我', '现在', '只_zhi', '翻译', '原话', '，', '看法', '以后', '再', '说', '。'],
   "Right now I only translate the exact words. My view can wait till later.",
   'Sekarang saya hanya menerjemahkan kata-kata aslinya. Pendapat saya nanti saja.',
 );
@@ -183,7 +183,7 @@ export const WORK_A_INTERPRET: Unit = {
             },
             {
               reply: say(['他们', '听', '得', '懂', '中文', '，', '不', '用', '翻译', '。'], 'They understand Chinese; no need to translate.', 'Mereka paham bahasa Mandarin, tidak perlu diterjemahkan.'),
-              reaction: say(['他们', '只', '会', '一点儿', '中文', '，', '你', '还是', '翻译', '吧', '。'], 'They only know a little Chinese. Translate, please.', 'Mereka cuma bisa sedikit bahasa Mandarin, tetap terjemahkan.'),
+              reaction: say(['他们', '只_zhi', '会', '一点儿', '中文', '，', '你', '还是', '翻译', '吧', '。'], 'They only know a little Chinese. Translate, please.', 'Mereka cuma bisa sedikit bahasa Mandarin, tetap terjemahkan.'),
             },
           ],
           answer: 0,
@@ -267,7 +267,7 @@ export const WORK_A_INTERPRET: Unit = {
         },
         {
           kind: K.Build,
-          sentence: say(['不', '便宜', '的话', '，', '我们', '只', '买', '一', '百', '辆', '。'], 'Interpret the dealer: "If it isn\'t cheaper, we will only buy 100 cars."', 'Terjemahkan ucapan dealer: "Kalau tidak lebih murah, kami hanya beli 100 mobil."'),
+          sentence: say(['不', '便宜', '的话', '，', '我们', '只_zhi', '买', '一', '百', '辆', '。'], 'Interpret the dealer: "If it isn\'t cheaper, we will only buy 100 cars."', 'Terjemahkan ucapan dealer: "Kalau tidak lebih murah, kami hanya beli 100 mobil."'),
           distractors: ['两', '千'],
         },
         {

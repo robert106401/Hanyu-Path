@@ -42,12 +42,15 @@ npm run check:content     # 内容规则（大纲级别、场景词、配图注�
 
 再按改动范围加跑：
 
+- 改了界面（页面、组件、主题、界面文字、图标）：`npm run check:design`，并在浏览器里（`npx expo start --web`）用 390×844 和 375×667 两种手机尺寸看一遍，截图放进 PR
+- 改了语法手册、语法卡：`npm run check:grammar`（必须 0 issues）
 - 改了模拟考试：`npm run check:exams`
 - 改了定级/跳级：`npm run check:placement`
 - 改了分享卡：`npm run check:share`
-- 改了 `.web.ts(x)` 平台文件或原生相关代码：`npm run check:platform`、`npm run check:native`（这两条随 iPhone App 的改动加入；`package.json` 里有就必须跑）
+- 改了 `.web.ts(x)` 平台文件或原生相关代码：`npm run check:platform`、`npm run check:native`
+- 改了使用数据（`functions/api/events.ts`、`server/`）：`npm run check:usage`
+- 改了 UPER 数据读取：`npm run check:uper-feed`
 - 改了课程内容：`npx tsx scripts/audit-syllabus.ts`
-- 改了界面：在浏览器里（`npx expo start --web`）用 390×844 和 375×667 两种手机尺寸看一遍，截图放进 PR
 
 有任何一项报错就先修，修不好就在 PR 里写明，不要带着报错推上去说“做完了”。
 
@@ -57,6 +60,8 @@ npm run check:content     # 内容规则（大纲级别、场景词、配图注�
 - 正文写：改了什么、为什么、怎么验证的（跑了哪些检查）、还没做的事。
 - 界面或图片改动必须附截图（改前/改后）。
 - 一个 PR 只做一个任务。顺手发现的别的问题，记在 PR 里或另开分支，不要混进来。
+- 改界面的 PR 会被 GitHub 检查 `design-review` 拦住，改内容的 PR 会被 `content-review` 拦住，由专门的审核线程审完后加标签放行。**永远不要自己加 `design-review-passed` / `content-review-passed` 标签。**
+- 不改版本号和更新说明（`app.json`、`package.json` 的 version，`src/release/notes.ts`），这些由合并人在上线时统一改。
 - 开完 PR 就停在这里，等 Hui 或协调者合并。
 
 ## 5. main 更新后怎么同步、解决冲突
@@ -85,18 +90,15 @@ git merge origin/main      # 分支已经推送过，就用 merge
 - 平台差异只放在成对的平台文件里：`name.web.ts(x)` 给网页，`name.ts(x)` 给手机。页面只 `import name`，不在页面里写 `Platform.OS` 判断。
 - 每个 `.web` 文件都要有导出相同的手机版文件。
 
-## 8. 内容硬规则
+## 8. 设计和内容规则
 
-写或改任何中文学习内容前，先读对应文档：
+所有规则从 [RULES.md](RULES.md) 进：设计规范 `docs/design-system.md`，内容规范 `docs/content-rules/`。动手前先读和任务相关的那几份。最硬的几条：
 
-- **只用 2025 新版 HSK 大纲**（`data/hsk-levels-2025.json`、`data/hsk-grammar-2025.md`）。HSK 主线零超纲：词和语法都不能超出本级，HSK N 只用 1–N 级，级别不交叉，单元之间生词不重复。旧版（2021）词表不要用。
-- 单元分工和写法：`docs/hsk1-plan.md`、`docs/hsk2-plan.md`、`docs/hsk3-plan.md`、`docs/hsk4-plan.md`、`docs/hsk5-6-writing-guide.md`。人物和剧情：`docs/story-bible.md`。
-- 专线（生活、职场、留学）可以教大纲外的“场景词”：每单元最多 6 个，只能是 2025 大纲 1–6 级里查不到、也拆不成表内词的词，单独标注，不计入 HSK 进度和模拟题。其余用词仍守本单元级别。各专线文档：`docs/work-*-plan.md`、`docs/study-plan*.md`。
-- 给学习者看的界面中文也要守级别。
-- 内容原创，不照抄教材、新闻或网页原文。
-- 单词配图：照 `docs/art-guide.md` 做。
-
-`npm run check:content` 会自动查大部分规则，但它查不到的（语法点、原创性）也要遵守。
+- **只用 2025 新版 HSK 大纲**。HSK 主线零超纲：词和语法都不能超出本级，HSK N 只用 1–N 级，级别不交叉，单元之间生词不重复。旧版（2021）词表不要用。
+- 专线（生活、职场、留学）每单元最多 6 个大纲外“场景词”，规则见 `docs/content-rules/tracks.md`。
+- 给学习者看的界面中文也要守级别。内容原创，不照抄教材、新闻或网页原文。
+- 单词配图照 `docs/art-guide.md`，其他图片照 `docs/image-spec.md`。
+- Hui 提出的新要求如果现有规则没覆盖，在同一个 PR 里把规则补进对应文件。
 
 ## 9. 不要提交
 

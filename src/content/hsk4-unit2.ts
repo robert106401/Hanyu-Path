@@ -118,7 +118,7 @@ export const HSK4_UNIT2: Unit = {
           ),
           options: [
             say(
-              ['口语', '，', '听力', '和', '阅读', '。'],
+              ['口语', '、', '听力', '和', '阅读', '。'],
               'Speaking, listening and reading.',
               'Berbicara, menyimak, dan membaca.',
             ),
@@ -827,7 +827,7 @@ export const HSK4_UNIT2: Unit = {
                 '课程',
                 '分为',
                 '口语',
-                '，',
+                '、',
                 '听力',
                 '和',
                 '阅读',
