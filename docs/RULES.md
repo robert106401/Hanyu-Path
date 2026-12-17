@@ -35,7 +35,8 @@
 - [story-bible.md](story-bible.md)：人物、固定事实、各级剧情线。
 - [csca/README.md](csca/README.md)：CSCA 官方大纲和样题（仓库内部参考，禁止外传原文）；核对结论 [csca/syllabus-check.md](csca/syllabus-check.md)。
 - [hsk5-6-writing-guide.md](hsk5-6-writing-guide.md)：HSK 5–6 写课约定和验收。
-- [study-advice.md](study-advice.md)：留学咨询（奖学金自测、UPER 定制报告、留学资料库）的分工、不编造规则、给 UPER 后台的数据接口草案。
+- [study-advice.md](study-advice.md)：留学咨询（奖学金自测、UPER 定制报告、留学资料库）的分工、不编造规则、UPER 数据接口。
+- [uper-data.md](uper-data.md)：UPER 数据表（课程表+留学资料库）每列规则、读取方式、怎么打开。
 
 使用数据
 - [analytics.md](analytics.md)：后台看哪些指标、每个事件什么时候记、隐私说明和开关、新增入口要同时加事件、外链用 `openOutbound`。检查脚本 `npm run check:usage`。

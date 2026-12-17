@@ -6,10 +6,10 @@ import { NavButton, NavKind } from '../../components/NavButton';
 import { Text } from '../../components/Text';
 import { Button, Chip } from '../../components/ui';
 import type { Gloss, Locale } from '../../content/types';
-import { Degree, LibraryKind, libraryCount, type CheckResult, type Scholarship, type StudyLibrary } from '../../partners/studyAdvice';
+import { DeadlineKind, Degree, LibraryKind, libraryCount, type CheckResult, type Scholarship, type StudyLibrary } from '../../partners/studyAdvice';
 import { uperWhatsApp } from '../../partners/uper';
 import { SAMPLE_STUDY_LIBRARY } from '../../partners/studyAdviceSample';
-import { STUDY_LIBRARY } from '../../partners/studyAdvice';
+import { useUperData } from '../../partners/uperFeed';
 import { UI } from '../../theme';
 import type { LearnerFacts } from './ScholarshipCheck';
 import { openOutbound } from '../../analytics/usageData';
@@ -136,8 +136,9 @@ export const STUDY_IN_CHINA: Gloss = { en: 'Study in China', id: 'Kuliah di Tion
  * the made-up sample set, so designs can be reviewed before UPER's data arrives.
  */
 export function useStudyLibrary(): StudyLibrary {
+  const { library } = useUperData();
   const search = (globalThis as { location?: { search?: string } }).location?.search ?? '';
-  return search.includes('preview=study') ? SAMPLE_STUDY_LIBRARY : STUDY_LIBRARY;
+  return search.includes('preview=study') ? SAMPLE_STUDY_LIBRARY : library;
 }
 
 /** StudyPage is the part of Study in China on screen: the hub, the personal report page, or one library shelf. */
@@ -361,7 +362,8 @@ function ScholarshipCard(props: { item: Scholarship; locale: Locale; sample: boo
       {props.sample && <Chip label={COPY.sample[locale]} bg={UI.line} ink={UI.muted} />}
       <View style={styles.titleRow}>
         <Text style={[styles.cardTitle, styles.flex]}>{s.name[locale]}</Text>
-        <Text style={styles.deadline}>{s.deadline ? fill(COPY.applyBy[locale], { d: dayLabel(s.deadline, locale) }) : COPY.rolling[locale]}</Text>
+        {s.deadline.kind === DeadlineKind.Date && <Text style={styles.deadline}>{fill(COPY.applyBy[locale], { d: dayLabel(s.deadline.date, locale) })}</Text>}
+        {s.deadline.kind === DeadlineKind.Rolling && <Text style={styles.deadline}>{COPY.rolling[locale]}</Text>}
       </View>
       <Text style={styles.rowDetail}>
         {s.sponsor[locale]} · {s.degrees.map((d) => DEGREE_LABEL[d][locale]).join(', ')}
@@ -375,7 +377,7 @@ function ScholarshipCard(props: { item: Scholarship; locale: Locale; sample: boo
           locale={locale}
           onPress={() => setMarks({ ...marks, saved: !marks.saved })}
         />
-        {s.deadline && (
+        {s.deadline.kind === DeadlineKind.Date && (
           <PlusToggle
             label={(marks.remind ? COPY.reminding : COPY.remind)[locale]}
             on={marks.remind}

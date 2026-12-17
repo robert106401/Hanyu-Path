@@ -14,33 +14,11 @@ Explore 第一个分区 **Study in China · Kuliah di Tiongkok**。Hui 2026-12-1
 - 报告里的说法只用已核实或已审过的：“很多中国大学要求本科国际申请者参加 CSCA”（内容审核定的措辞）；“中文授课学位常要求 HSK 4 或以上，具体由 UPER 顾问按学校确认”（同事给模板时请确认或替换）。
 - 资料库 `STUDY_LIBRARY` 在 UPER 数据接入前是空的，页面显示“即将上线 · UPER Education 正在添加”。设计预览用 `src/partners/studyAdviceSample.ts` 的示例数据（虚构的海川大学，每条标“Sample/Contoh”），**只在网页地址带 `?preview=study` 时出现**，学习者默认看不到。
 
-## 给 UPER 后台的数据接口（草案，待 UPER 确认）
+## UPER 数据接口
 
-App 读一个 JSON（UPER 后台导出或 UPER 维护的表格转出），结构与 `StudyLibrary` 类型一致。每条都要有 `checked`（UPER 最后核实日期）和官方链接；英文、印尼文两种文字。
+课程表和资料库共用一套：UPER 维护一个 Google 表格（四个分页 classes / scholarships / universities / news，各自“发布到网络”成 CSV），或 UPER 开发放一个固定地址的 JSON。每列含义、示例和读取方式见 `docs/uper-data.md`；发给 UPER 的说明是 Claude Doc https://claude.ai/artifact/CiZdcXgLhuBGJwg78J3qtk 。App 端读取已做好（`src/partners/uperFeed.ts`），`UPER_FEED_SOURCE` 现在是 Off，拿到 UPER 的链接后再打开（打开算学习者可见改动，要过两审、写发布说明）。
 
-```json
-{
-  "updated": "2027-01-10",
-  "scholarships": [
-    { "id": "…", "name": { "en": "…", "id": "…" }, "sponsor": { "en": "…", "id": "…" },
-      "degrees": ["bachelor", "master", "doctorate", "language"],
-      "covers": { "en": "…", "id": "…" }, "minHsk": 4, "deadline": "2027-03-31",
-      "url": "https://…", "checked": "2027-01-10" }
-  ],
-  "universities": [
-    { "id": "…", "zh": "…大学", "name": { "en": "…", "id": "…" }, "city": { "en": "…", "id": "…" },
-      "majors": [{ "en": "…", "id": "…" }], "teaching": { "en": "…", "id": "…" },
-      "minHsk": 4, "url": "https://…", "checked": "2027-01-10" }
-  ],
-  "news": [
-    { "id": "…", "title": { "en": "…", "id": "…" }, "summary": { "en": "…", "id": "…" },
-      "date": "2027-01-10", "source": "https://官方通知" }
-  ]
-}
-```
-
-- `minHsk`、`deadline` 不确定就填 `null`，App 显示“无固定截止日”或不显示，不猜。
-- 接入方式待定（UPER 有没有后台 API；没有的话先用共享表格，由我们定时转成 JSON 放到网站上）。接好后 App 启动时读取并缓存，离线显示上次的版本。
+- `min_hsk` 不确定就留空；`deadline` 填日期、`rolling`（无固定截止日，显示“No fixed deadline”）或留空（未公布，不显示），不猜。
 
 ## 入口
 
@@ -52,4 +30,4 @@ App 读一个 JSON（UPER 后台导出或 UPER 维护的表格转出），结构
 
 - 自测结果存进学习进度（登录后随账号同步），现在只在本次打开期间保留。
 - 收藏和提醒接入 `src/membership/plans.ts`（新增 Plus 权益行，Hui 点头后改会员对比表）。
-- UPER 数据接口接入；Pro 会员的咨询折扣等 Hui 和 UPER 定了再加。
+- 拿到 UPER 发布的链接后打开 `UPER_FEED_SOURCE`；Pro 会员的咨询折扣等 Hui 和 UPER 定了再加。

@@ -8,6 +8,9 @@ export const ClassSize = {
 } as const;
 export type ClassSize = (typeof ClassSize)[keyof typeof ClassSize];
 
+/** UperLevel is the HSK level a UPER class prepares for. */
+export type UperLevel = 1 | 2 | 3 | 4 | 5 | 6;
+
 /** ClassSession is one weekly slot: weekdays (0 is Sunday) and the time in WIB. */
 export type ClassSession = { days: readonly number[]; time: string };
 
@@ -16,7 +19,7 @@ export type ClassSession = { days: readonly number[]; time: string };
  * start date and weekly sessions; one-to-one courses are scheduled with an advisor instead.
  */
 export type UperClass = {
-  level: 1 | 2 | 3 | 4;
+  level: UperLevel;
   size: ClassSize;
   teacherFromChina: boolean;
   starts?: string;
@@ -30,9 +33,9 @@ export type UperClass = {
 };
 
 /**
- * UPER_CLASSES_CHECKED is when UPER_CLASSES was copied from uperedu.com/enrollment. UPER has no
- * public feed yet, so the list is a snapshot refreshed by hand; classes that have started drop
- * out on their own. An API from UPER can replace this file without touching the screen.
+ * UPER_CLASSES_CHECKED is when UPER_CLASSES was copied from uperedu.com/enrollment. The list is the
+ * snapshot the app shows until UPER's data feed is switched on (src/partners/uperFeed.ts); classes
+ * that have started drop out on their own.
  */
 export const UPER_CLASSES_CHECKED = '2026-12-14';
 
@@ -246,7 +249,8 @@ export const UPER_CLASSES: readonly UperClass[] = [
 ];
 
 /** upcomingClasses keeps the classes a learner can still join on a given day: group classes not yet started, and every one-to-one course. */
-export const upcomingClasses = (today: string): readonly UperClass[] => UPER_CLASSES.filter((c) => !c.starts || c.starts >= today);
+export const upcomingClasses = (classes: readonly UperClass[], today: string): readonly UperClass[] =>
+  classes.filter((c) => !c.starts || c.starts >= today);
 
 /** uperClassUrl opens a class's own page in the learner's language, tagged as coming from Mandarin Lines. */
 export const uperClassUrl = (c: UperClass, locale: Locale): string =>
