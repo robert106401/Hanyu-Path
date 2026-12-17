@@ -1,8 +1,9 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { UI } from '../theme';
+import { FilterChip } from './ShelfControls';
 import { Text } from './Text';
 
-/** ChipRow is one filter: an optional label and a row of choices, exactly one selected. */
+/** ChipRow is one filter: an optional label and a row of the shared FilterChip, exactly one selected. */
 export function ChipRow<T extends string | number>(props: {
   label?: string;
   values: readonly T[];
@@ -13,21 +14,10 @@ export function ChipRow<T extends string | number>(props: {
   return (
     <View style={styles.filter}>
       {props.label && <Text style={styles.filterLabel}>{props.label}</Text>}
-      <View style={styles.chips}>
-        {props.values.map((v) => {
-          const on = v === props.selected;
-          return (
-            <Pressable
-              key={v}
-              accessibilityRole="radio"
-              accessibilityState={{ selected: on }}
-              onPress={() => props.onSelect(v)}
-              style={[styles.chip, on && styles.chipOn]}
-            >
-              <Text style={[styles.chipText, on && styles.chipTextOn]}>{props.name(v)}</Text>
-            </Pressable>
-          );
-        })}
+      <View style={styles.chips} accessibilityRole="radiogroup">
+        {props.values.map((v) => (
+          <FilterChip key={v} label={props.name(v)} on={v === props.selected} onPress={() => props.onSelect(v)} />
+        ))}
       </View>
     </View>
   );
@@ -37,15 +27,4 @@ const styles = StyleSheet.create({
   filter: { gap: 6, marginTop: 4 },
   filterLabel: { fontSize: 12, fontWeight: '700', color: UI.muted },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: {
-    borderRadius: 999,
-    borderWidth: 1.5,
-    borderColor: UI.line,
-    backgroundColor: UI.surface,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-  },
-  chipOn: { borderColor: UI.primary, backgroundColor: UI.primarySoft },
-  chipTextOn: { color: UI.primaryInk },
-  chipText: { fontSize: 13, fontWeight: '700', color: UI.muted },
 });

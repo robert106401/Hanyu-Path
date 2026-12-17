@@ -6,10 +6,11 @@ import { Text } from './Text';
 import { useCardShape } from './ui';
 
 /**
- * ShelfTab is one level or line tab of a Review page (Words, Grammar) with how much of it is learned,
- * so every Review page picks its shelf the same way.
+ * ShelfTab is one level or line tab of a page that keeps a shelf per level (Words, Grammar, Exams), with a
+ * short note under the name such as how much of it is learned, so every such page picks its shelf the same way.
+ * `fit` shares the row's width between the tabs, for a row that must show every shelf without scrolling.
  */
-export function ShelfTab(props: { name: string; learned: number; total: number; on: boolean; onPress: () => void; onLayout?: (e: LayoutChangeEvent) => void }) {
+export function ShelfTab(props: { name: string; note: string; on: boolean; fit?: boolean; onPress: () => void; onLayout?: (e: LayoutChangeEvent) => void }) {
   return (
     <Pressable
       accessibilityRole="tab"
@@ -17,13 +18,13 @@ export function ShelfTab(props: { name: string; learned: number; total: number; 
       accessibilityLabel={props.name}
       onPress={props.onPress}
       onLayout={props.onLayout}
-      style={[styles.shelf, props.on && styles.shelfOn]}
+      style={[styles.shelf, props.fit && styles.shelfFit, props.on && styles.shelfOn]}
     >
-      <Text style={[styles.shelfName, props.on && styles.shelfNameOn]} numberOfLines={1}>
+      <Text style={[styles.shelfName, props.fit && styles.shelfNameFit, props.on && styles.shelfNameOn]} numberOfLines={1}>
         {props.name}
       </Text>
-      <Text style={[styles.shelfCount, props.on && styles.shelfCountOn]}>
-        {props.learned}/{props.total}
+      <Text style={[styles.shelfCount, props.on && styles.shelfCountOn]} numberOfLines={1}>
+        {props.note}
       </Text>
     </Pressable>
   );
@@ -59,21 +60,28 @@ export function SearchBox(props: { query: string; placeholder: string; clearLabe
   );
 }
 
-/** FilterChip is one of a Review page's filter chips (All / Learned / …), with how many items it would show. */
-export function FilterChip(props: { label: string; count: number; on: boolean; onPress: () => void }) {
+/**
+ * FilterChip is the app's one filter chip (All / Learned / …, a class level, a city), with how many items it
+ * would show when the page knows. ChipRow lays a labelled row of them out.
+ */
+export function FilterChip(props: { label: string; count?: number; on: boolean; onPress: () => void }) {
   return (
     <Pressable
       accessibilityRole="radio"
       accessibilityState={{ checked: props.on }}
       accessibilityLabel={props.label}
       onPress={props.onPress}
+      hitSlop={FILTER_SLOP}
       style={[styles.filter, props.on && styles.filterOn]}
     >
       <Text style={[styles.filterText, props.on && styles.filterTextOn]}>{props.label}</Text>
-      <Text style={[styles.filterCount, props.on && styles.filterTextOn]}>{props.count}</Text>
+      {props.count !== undefined && <Text style={[styles.filterCount, props.on && styles.filterTextOn]}>{props.count}</Text>}
     </Pressable>
   );
 }
+
+/** FILTER_SLOP lifts a 36pt chip to a 44pt touch target without making the row taller. */
+const FILTER_SLOP = { top: 4, bottom: 4 };
 
 const styles = StyleSheet.create({
   shelf: {
@@ -86,11 +94,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 6,
   },
-  shelfOn: { backgroundColor: UI.ink, borderColor: UI.ink },
+  shelfFit: { flex: 1, minWidth: 0, paddingHorizontal: 1 },
+  // Chosen like a FilterChip (soft primary), so the app has one selected look for levels and filters (G3).
+  shelfOn: { backgroundColor: UI.primarySoft, borderColor: UI.primaryLine },
   shelfName: { fontSize: 14, fontWeight: '900' },
-  shelfNameOn: { color: UI.surface },
+  shelfNameFit: { fontSize: 13, letterSpacing: -0.3 },
+  shelfNameOn: { color: UI.primaryInk },
   shelfCount: { fontSize: 11, fontWeight: '700', color: UI.muted },
-  shelfCountOn: { color: UI.surface, opacity: 0.75 },
+  shelfCountOn: { color: UI.primaryInk },
   search: {
     flex: 1,
     flexDirection: 'row',
@@ -105,7 +116,7 @@ const styles = StyleSheet.create({
     height: 42,
   },
   searchInput: { flex: 1, backgroundColor: 'transparent', fontFamily: UI_FONT, fontSize: 15, color: UI.ink, outlineWidth: 0, outlineColor: 'transparent', minWidth: 0, height: '100%' },
-  filter: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 5, backgroundColor: UI.locked },
+  filter: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 999, paddingHorizontal: 12, minHeight: 36, backgroundColor: UI.locked },
   filterOn: { backgroundColor: UI.primarySoft },
   filterText: { fontSize: 13, fontWeight: '800', color: UI.muted },
   filterCount: { fontSize: 12, fontWeight: '700', color: UI.muted, opacity: 0.8 },

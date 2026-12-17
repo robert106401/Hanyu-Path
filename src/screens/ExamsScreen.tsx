@@ -3,6 +3,7 @@ import { EventName, LevelArea } from '../analytics/events';
 import { usageData } from '../analytics/usageData';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { levelTint, themeOf } from '../components/levelTheme';
+import { ShelfTab } from '../components/ShelfControls';
 import { Text } from '../components/Text';
 import { Button, ButtonTone, Press3D, ScreenHeader } from '../components/ui';
 import { useThemeStyle } from '../appearance/store';
@@ -70,21 +71,23 @@ export function ExamsScreen(props: Props) {
   );
 }
 
-/** ShelfTabs is the HSK 1–6 · CSCA switch; each level tab counts the papers taken out of those offered. */
+/**
+ * ShelfTabs is the HSK 1–6 · CSCA switch; each tab counts the papers taken out of those offered. The refined
+ * look uses the shared ShelfTab, as Words and Grammar do; the Kids look keeps its level-coloured blocks.
+ */
 function ShelfTabs(props: { selected: ExamShelf; exams: Progress['exams']; locale: Locale; onSelect: (shelf: ExamShelf) => void }) {
-  // The refined look outlines the chosen tab instead of filling it, as the home level tabs do.
-  const solid = useThemeStyle() !== ThemeStyle.Refined;
+  const refined = useThemeStyle() === ThemeStyle.Refined;
   const shelves: readonly ExamShelf[] = [...LEVELS, CSCA_SHELF];
   return (
     <View style={styles.tabs} accessibilityRole="tablist">
       {shelves.map((s) => {
         const on = s === props.selected;
-        const colors = s === CSCA_SHELF ? { bg: CSCA.color, edge: CSCA.edge, soft: lineSoft(CSCA.id, CSCA.soft) } : themeOf(s);
-        const filled = on && solid;
         const label = s === CSCA_SHELF ? 'CSCA' : `HSK ${s}`;
         const papers = s === CSCA_SHELF ? CSCA_PAPERS : papersOf(s);
         const taken = papers.filter((p) => (props.exams[p.id] ?? []).length > 0).length;
         const count = papers.length === 0 ? et(props.locale, 'soon') : `${taken}/${papers.length}`;
+        if (refined) return <ShelfTab key={s} name={label} note={count} on={on} fit onPress={() => props.onSelect(s)} />;
+        const colors = s === CSCA_SHELF ? { bg: CSCA.color, edge: CSCA.edge } : themeOf(s);
         return (
           <Pressable
             key={s}
@@ -92,20 +95,12 @@ function ShelfTabs(props: { selected: ExamShelf; exams: Progress['exams']; local
             accessibilityState={{ selected: on }}
             accessibilityLabel={label}
             onPress={() => props.onSelect(s)}
-            style={[
-              styles.tab,
-              {
-                borderColor: on ? colors.edge : UI.line,
-                backgroundColor: filled ? colors.bg : UI.surface,
-              },
-              !solid && styles.tabFlat,
-              on && !solid && { backgroundColor: colors.soft },
-            ]}
+            style={[styles.tab, { borderColor: on ? colors.edge : UI.line, backgroundColor: on ? colors.bg : UI.surface }]}
           >
-            <Text numberOfLines={1} style={[styles.tabText, { color: filled ? '#fff' : colors.edge }]}>
+            <Text numberOfLines={1} style={[styles.tabText, { color: on ? '#fff' : colors.edge }]}>
               {label}
             </Text>
-            <Text numberOfLines={1} style={[styles.tabCount, { color: filled ? '#fff' : UI.muted }]}>
+            <Text numberOfLines={1} style={[styles.tabCount, { color: on ? '#fff' : UI.muted }]}>
               {count}
             </Text>
           </Pressable>
@@ -304,7 +299,6 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderBottomWidth: 4,
   },
-  tabFlat: { borderWidth: 1.5, borderBottomWidth: 1.5 },
   tabText: { fontSize: 13, fontWeight: '700', letterSpacing: -0.3 },
   tabCount: { fontSize: 11, fontWeight: '600' },
   body: { padding: 16, paddingTop: 2, paddingBottom: 40 },

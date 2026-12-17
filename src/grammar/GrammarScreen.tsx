@@ -91,8 +91,7 @@ export function GrammarScreen(props: { record: LearnerRecord; locale: Locale; st
               <ShelfTab
                 key={level}
                 name={`HSK ${level}`}
-                learned={inLevel.filter((r) => r.status !== PointStatus.Locked).length}
-                total={inLevel.length}
+                note={`${inLevel.filter((r) => r.status !== PointStatus.Locked).length}/${inLevel.length}`}
                 on={!searching && level === view.level}
                 onPress={() => setView({ ...view, level, query: '' })}
               />
