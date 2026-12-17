@@ -21,7 +21,7 @@ const csv = (rows: string[][]) => rows.map((r) => r.map(quote).join(',')).join('
 const schedule = (c: UperClass) =>
   (c.sessions ?? []).map((s) => `${s.days.map((d) => WEEKDAYS[d]).join(', ')} ${s.time.replace('–', '-')}`).join('; ');
 const classesCsv = csv([
-  ['level', 'size', 'teacher_from_china', 'starts', 'schedule', 'lessons', 'price', 'url', 'notes'],
+  ['level', 'size', 'teacher_from_china', 'starts', 'schedule', 'lessons', 'price', 'standard_price', 'url', 'notes'],
   ...UPER_CLASSES.map((c) => [
     String(c.level),
     c.size === 'oneToOne' ? 'one-to-one' : c.size,
@@ -30,6 +30,7 @@ const classesCsv = csv([
     schedule(c),
     String(c.lessons),
     String(c.price),
+    c.standardPrice ? String(c.standardPrice) : '',
     `https://uperedu.com/${c.path}`,
     'internal note, ignored',
   ]),
