@@ -12,11 +12,13 @@ import { answerOf, levelOfItem, skillOf, type Answer, type SessionItem } from '.
 import { ExerciseKind as K, type Exercise, type HskLevel, type Lesson, type Locale } from '../content/types';
 import { pinyinModeFor, ReadingProvider, type ReadingSettings } from '../components/readingMode';
 import { Burst, Confetti, Odometer } from '../celebration/effects';
+import { EarnedList } from '../celebration/EarnedList';
 import { LevelBar } from '../celebration/LevelBar';
 import { ct } from '../celebration/strings';
 import { ExerciseView } from '../exercises/ExerciseView';
 import { t, type StringKey } from '../i18n';
 import { playSound, SoundEffect } from '../sfx';
+import type { Moment } from '../state/achievements';
 import { sessionAccuracy, sessionReducer, sessionStars, sessionXp, startSession, type Session } from '../state/session';
 import { COLORS, ThemeStyle, UI } from '../theme';
 import { useThemeStyle } from '../appearance/store';
@@ -46,6 +48,9 @@ export type AfterSession = (typeof AfterSession)[keyof typeof AfterSession];
 /** SessionResult is what a finished session reports back to saved progress. */
 export type SessionResult = { xp: number; ms: number; missed: readonly string[]; keys: readonly string[]; after: AfterSession };
 
+/** SessionOutcome is what a session's summary knows before the learner picks where to go next. */
+export type SessionOutcome = Omit<SessionResult, 'after'>;
+
 /** SessionLeft says where a learner left a session early: the question they were on, of how many, and whether hearts ran out. */
 export type SessionLeft = { at: number; of: number; key: string; failed: boolean };
 
@@ -59,6 +64,8 @@ type Props = {
   /** onAnswer hears every graded answer of an exercise from the course (not word reviews, whose keys are words). */
   onAnswer?: (key: string, correct: boolean) => void;
   onComplete: (result: SessionResult) => void;
+  /** earned lists what saving this outcome would earn besides XP (streak day, level, badges), for the summary to name. */
+  earned?: (outcome: SessionOutcome) => readonly Moment[];
   /** weak is the round being played in weak-spot mode, for its results page. */
   weak?: WeakRoundStart;
   /** weakTags are the learner's weak spots as they stand now; a lesson's results name any that are new since it began. */
@@ -121,6 +128,7 @@ export function SessionScreen(props: Props) {
         totalXp={props.totalXp}
         next={props.next ?? null}
         checking={props.checking ?? []}
+        earned={props.earned}
         onDone={props.onComplete}
       />
     );
@@ -371,6 +379,7 @@ function Results(props: {
   /** next is the lesson to go on to; with one, the results lead there and home becomes the quiet choice. */
   next: Lesson | null;
   checking: readonly SkippedCheck[];
+  earned?: (outcome: SessionOutcome) => readonly Moment[];
   onDone: (result: SessionResult) => void;
 }) {
   const { session, locale } = props;
@@ -385,7 +394,11 @@ function Results(props: {
   const listed = review ? keys.filter((k) => !session.missed.includes(k)) : session.missed;
   const listTitle = review ? t(locale, 'cleared') : `${t(locale, 'yourMistakes')} · ${session.missed.length}`;
 
-  const finish = (after: AfterSession) => props.onDone({ xp, ms, missed: session.missed, keys, after });
+  const outcome: SessionOutcome = { xp, ms, missed: session.missed, keys };
+  // Worked out once, when the summary opens: the session is over, so what it earns no longer changes.
+  const [gains] = useState(() => props.earned?.(outcome) ?? []);
+
+  const finish = (after: AfterSession) => props.onDone({ ...outcome, after });
 
   return (
     <View style={styles.screen}>
@@ -438,6 +451,7 @@ function Results(props: {
         <Animated.View entering={FadeInDown.delay(820)} style={styles.levelBar}>
           <LevelBar xp={props.totalXp + xp} gained={xp} locale={locale} delay={1000} />
         </Animated.View>
+        <EarnedList moments={gains} locale={locale} delay={840} />
 
         {props.checking.length > 0 && <SkippedReport checks={props.checking} missed={session.missed} locale={locale} delay={840} />}
         {listed.length === 0 && !review ? (

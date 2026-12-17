@@ -32,7 +32,7 @@ import { GrammarScreen } from './src/grammar/GrammarScreen';
 import { MistakesScreen } from './src/screens/MistakesScreen';
 import { FirstRun, type LevelSlot } from './src/screens/onboarding/FirstRun';
 import { PathScreen } from './src/screens/PathScreen';
-import { AfterSession, SessionMode, SessionScreen, type SessionResult } from './src/screens/SessionScreen';
+import { AfterSession, SessionMode, SessionScreen, type SessionOutcome, type SessionResult } from './src/screens/SessionScreen';
 import { WordsScreen } from './src/screens/WordsScreen';
 import { OnboardingFlow } from './src/screens/onboarding/OnboardingFlow';
 import { TestScreen, type SkipChoice } from './src/screens/placement/TestScreen';
@@ -51,6 +51,7 @@ import {
   type Progress,
   type ProgressAction,
 } from './src/state/progress';
+import { isMilestone } from './src/celebration/milestones';
 import { momentsBetween, type Moment } from './src/state/achievements';
 import { changesBetween, type Changes } from './src/state/changes';
 import { buildConfirm, buildReview, CHECK_UNIT_MAX, CONFIRM_PER_REVIEW, dueWords, wordOfSrsKey } from './src/state/srs';
@@ -182,18 +183,38 @@ function Main() {
   const onAnswer = (key: string, correct: boolean) => apply({ type: 'answered', key, correct, today: today() });
 
   /**
-   * Finishing a session saves it, then plays whatever it earned (a unit, a level, badges, the streak) before going
-   * home; then, when given, replaces going home when nothing was earned (another weak-spot round).
+   * Finishing a session saves it, then plays the milestones it reached (a unit, a level, a streak worth sharing)
+   * before going home; then, when given, replaces going home when there is none (another weak-spot round). The
+   * smaller gains are already named on the session's summary, unless `summarised` is false (a level test has none).
    */
-  const finishSession = (action: ProgressAction, tab: Tab, then?: (next: Progress) => void, nextLesson?: Lesson) => {
+  const finishSession = (action: ProgressAction, tab: Tab, then?: (next: Progress) => void, nextLesson?: Lesson, summarised = true) => {
     const next = progressReducer(progress, action);
-    const moments = momentsBetween(progress, next);
+    const all = momentsBetween(progress, next);
+    const moments = summarised ? all.filter(isMilestone) : all;
     const changes = changesBetween(progress, next, action);
     apply(action);
     if (moments.length === 0) return then ? then(next) : goHome(tab, changes);
     playMomentSound(moments[0]);
     go({ screen: 'celebrate', moments, tab, next: nextLesson, changes });
   };
+  /** earnedBy lists what saving an action would earn that is not a milestone, for the session summary to name. */
+  const earnedBy = (action: ProgressAction) => momentsBetween(progress, progressReducer(progress, action)).filter((m) => !isMilestone(m));
+  /** reviewAction saves a mistake, weak-spot or grammar round: the questions answered right first time are mastered. */
+  const reviewAction = (r: SessionOutcome): ProgressAction => ({
+    type: 'reviewFinished',
+    mastered: r.keys.filter((k) => !r.missed.includes(k)),
+    xp: r.xp,
+    today: today(),
+    now: new Date(),
+  });
+  /** wordsAction saves a word review: each word is remembered unless it was missed. */
+  const wordsAction = (r: SessionOutcome): ProgressAction => ({
+    type: 'wordsReviewed',
+    results: r.keys.map((k) => ({ word: wordOfSrsKey(k), remembered: !r.missed.includes(k) })),
+    xp: r.xp,
+    today: today(),
+    now: new Date(),
+  });
   const startLesson = (lesson: Lesson) => go({ screen: 'lesson', lesson, attempt: Date.now() });
 
   // A weak-spot round is built from the progress it starts from; with no questions to ask it stays on the mistakes page.
@@ -246,7 +267,7 @@ function Main() {
           onAccept={(choice) => {
             usageData.track({ name: EventName.TestDone, item: spec.kind, value: choice.units.length });
             if (choice.units.length === 0) go({ screen: 'home', tab: Tab.Learn });
-            else finishSession(placedAction(choice), Tab.Learn);
+            else finishSession(placedAction(choice), Tab.Learn, undefined, undefined, false);
           }}
         />
       );
@@ -342,6 +363,16 @@ function Main() {
 
     if (route.screen === 'lesson') {
       const next = nextLessonAfter({ ...progress, completed: [...progress.completed, route.lesson.id] }, route.lesson);
+      const lessonAction = (r: SessionOutcome): ProgressAction => ({
+        type: 'lessonFinished',
+        lessonId: route.lesson.id,
+        teaches: reviewableWords(route.lesson),
+        xp: r.xp,
+        perfect: r.missed.length === 0,
+        ms: r.ms,
+        today: today(),
+        now: new Date(),
+      });
       return (
         <SessionScreen
           key={`${route.lesson.id}-${route.attempt}`}
@@ -356,24 +387,11 @@ function Main() {
             goHome(Tab.Learn);
           }}
           onAnswer={onAnswer}
+          earned={(r) => earnedBy(lessonAction(r))}
           onComplete={(r: SessionResult) => {
             usageData.track({ name: EventName.LessonDone, item: route.lesson.id, value: seconds(r), props: { n: r.keys.length, missed: r.missed } });
             const goNext = r.after === AfterSession.Next && next ? next : undefined;
-            finishSession(
-              {
-                type: 'lessonFinished',
-                lessonId: route.lesson.id,
-                teaches: reviewableWords(route.lesson),
-                xp: r.xp,
-                perfect: r.missed.length === 0,
-                ms: r.ms,
-                today: today(),
-                now: new Date(),
-              },
-              r.after === AfterSession.WeakSpots ? Tab.Mistakes : Tab.Learn,
-              goNext && (() => startLesson(goNext)),
-              goNext,
-            );
+            finishSession(lessonAction(r), r.after === AfterSession.WeakSpots ? Tab.Mistakes : Tab.Learn, goNext && (() => startLesson(goNext)), goNext);
           }}
         />
       );
@@ -389,10 +407,10 @@ function Main() {
           totalXp={progress.xp}
           onExit={() => go({ screen: 'home', tab: Tab.Mistakes })}
           onAnswer={onAnswer}
+          earned={(r) => earnedBy(reviewAction(r))}
           onComplete={(r: SessionResult) => {
             usageData.track(practiceDone(Practice.Mistakes, r));
-            const mastered = r.keys.filter((k) => !r.missed.includes(k));
-            finishSession({ type: 'reviewFinished', mastered, xp: r.xp, today: today(), now: new Date() }, Tab.Mistakes);
+            finishSession(reviewAction(r), Tab.Mistakes);
           }}
         />
       );
@@ -410,11 +428,11 @@ function Main() {
           totalXp={progress.xp}
           onExit={() => go({ screen: 'home', tab: Tab.Mistakes })}
           onAnswer={onAnswer}
+          earned={(r) => earnedBy(reviewAction(r))}
           onComplete={(r: SessionResult) => {
             usageData.track(practiceDone(Practice.Weak, r));
-            const mastered = r.keys.filter((k) => !r.missed.includes(k));
             const again = r.after === AfterSession.Again ? (next: Progress) => startWeak(next, round.focus.map((f) => f.tag)) : undefined;
-            finishSession({ type: 'reviewFinished', mastered, xp: r.xp, today: today(), now: new Date() }, Tab.Mistakes, again);
+            finishSession(reviewAction(r), Tab.Mistakes, again);
             }}
           />
         );
@@ -431,10 +449,10 @@ function Main() {
           totalXp={progress.xp}
           onExit={() => go({ screen: 'home', tab: Tab.Grammar, point })}
           onAnswer={onAnswer}
+          earned={(r) => earnedBy(reviewAction(r))}
           onComplete={(r: SessionResult) => {
             usageData.track(practiceDone(Practice.Grammar, r));
-            const mastered = r.keys.filter((k) => !r.missed.includes(k));
-            finishSession({ type: 'reviewFinished', mastered, xp: r.xp, today: today(), now: new Date() }, Tab.Grammar);
+            finishSession(reviewAction(r), Tab.Grammar);
           }}
         />
       );
@@ -484,10 +502,10 @@ function Main() {
           locale={progress.locale}
           totalXp={progress.xp}
           onExit={() => go({ screen: 'home', tab: Tab.Words })}
+          earned={(r) => earnedBy(wordsAction(r))}
           onComplete={(r: SessionResult) => {
             usageData.track(practiceDone(Practice.Words, r));
-            const results = r.keys.map((k) => ({ word: wordOfSrsKey(k), remembered: !r.missed.includes(k) }));
-            finishSession({ type: 'wordsReviewed', results, xp: r.xp, today: today(), now: new Date() }, Tab.Words);
+            finishSession(wordsAction(r), Tab.Words);
           }}
         />
       );
