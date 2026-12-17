@@ -179,11 +179,11 @@ const styles = StyleSheet.create({
   radioOn: { borderColor: UI.primary, backgroundColor: UI.primary },
   badge: { width: 48, height: 48, borderRadius: 12, backgroundColor: UI.locked, alignItems: 'center', justifyContent: 'center' },
   badgeOn: { backgroundColor: UI.primary },
-  badgeHsk: { fontSize: 10, fontWeight: '800', letterSpacing: 0.5, color: UI.muted },
+  badgeHsk: { fontSize: 11, fontWeight: '800', letterSpacing: 0.5, color: UI.muted },
   badgeNumber: { fontSize: 22, fontWeight: '800', color: UI.ink, lineHeight: 24 },
   reads: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', columnGap: 8, marginTop: 6 },
   readsLabel: { fontSize: 11, fontWeight: '700', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.4 },
   sample: { fontFamily: FONT.hanzi, fontSize: 15, color: UI.ink },
-  optionTitle: { fontSize: 16, fontWeight: '700', color: UI.ink },
+  optionTitle: { fontSize: 15, fontWeight: '700', color: UI.ink },
   optionHint: { fontSize: 13, color: UI.muted, marginTop: 2 },
 });

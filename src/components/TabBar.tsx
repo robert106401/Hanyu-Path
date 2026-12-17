@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  badgeText: { color: '#fff', fontSize: 10.5, fontWeight: '800', lineHeight: 13 },
+  badgeText: { color: '#fff', fontSize: 11, fontWeight: '800', lineHeight: 13 },
   dot: {
     position: 'absolute',
     top: 0,

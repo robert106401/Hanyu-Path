@@ -57,10 +57,10 @@ const styles = StyleSheet.create({
   switch: { flexDirection: 'row', backgroundColor: UI.locked, borderRadius: 12, padding: 3 },
   item: { flexGrow: 1, flexBasis: 'auto', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, borderRadius: 10, paddingVertical: 8, paddingHorizontal: 2 },
   itemOn: { backgroundColor: UI.surface },
-  label: { fontSize: 13.5, fontWeight: '800', color: UI.muted },
+  label: { fontSize: 13, fontWeight: '800', color: UI.muted },
   labelOn: { color: UI.ink },
   count: { minWidth: 20, borderRadius: 10, paddingHorizontal: 6, paddingVertical: 1, backgroundColor: UI.lineEdge },
   countOn: { backgroundColor: UI.primary },
-  countText: { fontSize: 11.5, fontWeight: '900', color: '#fff', textAlign: 'center' },
+  countText: { fontSize: 11, fontWeight: '900', color: '#fff', textAlign: 'center' },
   countTextOn: { color: '#fff' },
 });

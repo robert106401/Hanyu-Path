@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
   segment: { width: 22, height: 5, borderRadius: 3, backgroundColor: UI.line },
   segmentOn: { backgroundColor: UI.primary },
   title: { fontSize: 26, lineHeight: 32, fontWeight: '700', color: UI.ink },
-  hint: { fontSize: 14.5, lineHeight: 20, color: UI.muted, marginBottom: 6 },
+  hint: { fontSize: 14, lineHeight: 20, color: UI.muted, marginBottom: 6 },
   cta: { paddingHorizontal: 20, paddingTop: 10, paddingBottom: 18, borderTopWidth: 1, borderTopColor: UI.line, backgroundColor: UI.bg },
   card: {
     flexDirection: 'row',
@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
   },
   badge: { width: 50, height: 50, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   badgeText: { fontFamily: FONT.hanzi, fontSize: 22, fontWeight: '700', color: '#fff' },
-  cardTitle: { fontSize: 16, fontWeight: '700', color: UI.ink },
+  cardTitle: { fontSize: 15, fontWeight: '700', color: UI.ink },
   cardDetail: { fontSize: 13, lineHeight: 18, color: UI.muted, marginTop: 2 },
   tick: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   tickRound: { borderRadius: 11 },

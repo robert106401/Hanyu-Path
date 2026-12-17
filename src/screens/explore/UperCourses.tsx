@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
     gap: 8,
     flexWrap: 'wrap',
   },
-  provider: { fontSize: 16, fontWeight: '800', color: UI.ink },
+  provider: { fontSize: 15, fontWeight: '800', color: UI.ink },
   badge: {
     borderRadius: 999,
     paddingHorizontal: 8,

@@ -305,8 +305,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: 4,
   },
   tabFlat: { borderWidth: 1.5, borderBottomWidth: 1.5 },
-  tabText: { fontSize: 12.5, fontWeight: '700', letterSpacing: -0.3 },
-  tabCount: { fontSize: 10, fontWeight: '600' },
+  tabText: { fontSize: 13, fontWeight: '700', letterSpacing: -0.3 },
+  tabCount: { fontSize: 11, fontWeight: '600' },
   body: { padding: 16, paddingTop: 2, paddingBottom: 40 },
   shelf: { gap: 14 },
   levelLine: {
@@ -331,7 +331,7 @@ const styles = StyleSheet.create({
     color: UI.muted,
     fontFamily: FONT.ui,
   },
-  sectionMeta: { fontSize: 11.5, color: UI.muted, fontWeight: '500' },
+  sectionMeta: { fontSize: 11, color: UI.muted, fontWeight: '500' },
   nameRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 4 },
   soonLine: {
     fontSize: 14,
@@ -363,7 +363,7 @@ const styles = StyleSheet.create({
   bestText: { fontSize: 14, fontWeight: '700', color: UI.goldInk },
   scores: { gap: 18 },
   lastText: { fontSize: 14, fontWeight: '700', color: UI.ink },
-  historyLink: { fontSize: 13.5, fontWeight: '700', color: UI.muted },
+  historyLink: { fontSize: 13, fontWeight: '700', color: UI.muted },
   overlay: { flex: 1, justifyContent: 'flex-end' },
   dim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(34,33,42,0.42)' },
   sheet: {
@@ -380,7 +380,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   grab: { width: 40, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, alignSelf: 'center' },
-  sheetTitle: { fontSize: 18, fontWeight: '700', color: UI.ink },
+  sheetTitle: { fontSize: 17, fontWeight: '700', color: UI.ink },
   sheetList: { gap: 12 },
   attempt: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, paddingHorizontal: 16, paddingVertical: 14, gap: 10 },
   attemptHead: { flexDirection: 'row', alignItems: 'center', gap: 6 },

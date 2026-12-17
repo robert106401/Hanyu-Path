@@ -43,6 +43,6 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.7 },
   icon: { width: 36, height: 36, borderRadius: 18, backgroundColor: UI.primarySoft, alignItems: 'center', justifyContent: 'center' },
   text: { flex: 1, gap: 2 },
-  title: { fontSize: 16, fontWeight: '700', color: UI.ink },
+  title: { fontSize: 15, fontWeight: '700', color: UI.ink },
   detail: { fontSize: 13, color: UI.muted },
 });

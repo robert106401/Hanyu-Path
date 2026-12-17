@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
   gloss: { fontSize: 14, fontWeight: '700', color: UI.muted, marginTop: 2 },
   center: { alignItems: 'center', gap: 16 },
   mic: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 26, paddingVertical: 16 },
-  micText: { color: '#fff', fontSize: 18, fontWeight: '900' },
+  micText: { color: '#fff', fontSize: 17, fontWeight: '900' },
   heard: { fontFamily: FONT.hanzi, fontSize: 22, fontWeight: '700' },
   result: {
     alignSelf: 'stretch',

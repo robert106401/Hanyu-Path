@@ -205,7 +205,7 @@ function MailMark() {
 const styles = StyleSheet.create({
   options: { gap: 10 },
   provider: { height: 50, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
-  providerText: { fontSize: 16, fontWeight: '700', color: UI.ink },
+  providerText: { fontSize: 15, fontWeight: '700', color: UI.ink },
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'flex-end', zIndex: 30 },
   dim: { flex: 1, backgroundColor: 'rgba(34,33,42,0.42)' },
   sheet: {
@@ -232,7 +232,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: UI.surface,
     paddingHorizontal: 14,
-    fontSize: 16,
+    fontSize: 15,
     color: UI.ink,
   },
   notice: { fontSize: 14, fontWeight: '600', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10 },
