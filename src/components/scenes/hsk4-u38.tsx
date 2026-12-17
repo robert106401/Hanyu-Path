@@ -194,7 +194,7 @@ export const HSK4_U38_SCENES: Record<keyof typeof HSK4_U38_WORDS, () => ReactNod
       <Path d="M12 32 L80 8 L148 32 Z" fill={COLORS.red} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
       <Person who="li" x={22} y={56} size={42} />
       <Person who="rina" x={58} y={52} size={46} />
-      <Person who="wang" x={98} y={56} size={42} />
+      <Person who="liu" x={98} y={56} size={42} />
       <Rect x={18} y={92} width={124} height={12} fill="#C9884E" stroke={INK} strokeWidth={2} />
     </G>
   ),
@@ -271,7 +271,7 @@ export const HSK4_U38_SCENES: Record<keyof typeof HSK4_U38_WORDS, () => ReactNod
       <Person who="rina" x={44} y={36} size={72} />
       <Tear x={66} y={80} />
       <Person who="li" x={-2} y={50} size={56} />
-      <Person who="wang" x={106} y={50} size={56} />
+      <Person who="liu" x={106} y={50} size={56} />
       <Heart x={80} y={24} />
     </G>
   ),

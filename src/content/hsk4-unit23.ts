@@ -23,11 +23,11 @@ const U23_TEXT: Passage = {
 const U23_TALK: Passage = {
   title: { en: 'Signing up', id: 'Mendaftar' },
   lines: [
-    { speaker: Character.Wang, sentence: say(['丽娜', '，', '学校', '要', '举办', '中文', '比赛', '，', '你们', '班', '报名', '了', '吗', '？'], 'Rina, the school is holding a Chinese contest. Has your class signed up?', 'Rina, sekolah akan mengadakan lomba bahasa Mandarin. Kelasmu sudah mendaftar?') },
-    { speaker: Character.Rina, sentence: say(['报名', '了', '，', '王', '老师', '。', '同学', '们', '选', '我', '做', '队长', '。'], 'Yes, Teacher Wang. The class chose me as captain.', 'Sudah, Pak Wang. Teman-teman memilihku jadi kapten.') },
-    { speaker: Character.Wang, sentence: say(['太', '好', '了', '！', '你们', '准备', '得', '怎么样', '了', '？'], 'Great! How are your preparations going?', 'Bagus! Bagaimana persiapan kalian?') },
+    { speaker: Character.Liu, sentence: say(['丽娜', '，', '学校', '要', '举办', '中文', '比赛', '，', '你们', '班', '报名', '了', '吗', '？'], 'Rina, the school is holding a Chinese contest. Has your class signed up?', 'Rina, sekolah akan mengadakan lomba bahasa Mandarin. Kelasmu sudah mendaftar?') },
+    { speaker: Character.Rina, sentence: say(['报名', '了', '，', '刘', '老师', '。', '同学', '们', '选', '我', '做', '队长', '。'], 'Yes, Teacher Liu. The class chose me as captain.', 'Sudah, Pak Liu. Teman-teman memilihku jadi kapten.') },
+    { speaker: Character.Liu, sentence: say(['太', '好', '了', '！', '你们', '准备', '得', '怎么样', '了', '？'], 'Great! How are your preparations going?', 'Bagus! Bagaimana persiapan kalian?') },
     { speaker: Character.Rina, sentence: say(['我们', '每', '天', '练习', '一', '个', '小时', '，', '可是', '我', '还是', '有点儿', '担心', '。'], 'We practise an hour every day, but I\'m still a bit worried.', 'Kami berlatih satu jam setiap hari, tapi aku masih agak khawatir.') },
-    { speaker: Character.Wang, sentence: say(['别', '担心', '，', '不管', '结果', '怎么样', '，', '参加', '就', '很', '好', '。'], 'Don\'t worry. Whatever the result, taking part is great.', 'Jangan khawatir. Apa pun hasilnya, ikut saja sudah bagus.') },
+    { speaker: Character.Liu, sentence: say(['别', '担心', '，', '不管', '结果', '怎么样', '，', '参加', '就', '很', '好', '。'], 'Don\'t worry. Whatever the result, taking part is great.', 'Jangan khawatir. Apa pun hasilnya, ikut saja sudah bagus.') },
     { speaker: Character.Rina, sentence: say(['谢谢', '老师', '，', '我们', '一定', '努力', '。'], 'Thank you, Teacher. We\'ll do our best.', 'Terima kasih, Pak. Kami pasti berusaha.') },
   ],
 };
@@ -336,7 +336,7 @@ export const HSK4_UNIT23: Unit = {
         { kind: K.Listen, word: '成为', options: ['成为', '成功', '城市'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '上', '个', '月', '，', '学校', '举办', '了', '中文', '比赛', '。', '报名', '的', '人数', '是', '三', '十', '。', '丽娜', '进入', '了', '最后', '一', '场', '，',
@@ -397,9 +397,9 @@ export const HSK4_UNIT23: Unit = {
           say(['获得', '了', '第', '二', '名'], 'Won second place', 'Juara dua')], answer: 3 }, part: { index: 3, of: 3 } },
         { kind: K.ListenPassage, passage: U23_TALK, question: { prompt: say(['丽娜', '的', '班', '报名', '了', '吗', '？'], 'Has Rina\'s class signed up?', 'Apakah kelas Rina sudah mendaftar?'), options: [say(['报名', '了', '，', '丽娜', '做', '队长'], 'Yes, with Rina as captain', 'Sudah, Rina jadi kapten'),
           say(['还', '没有', '报名'], 'Not yet', 'Belum'),
-          say(['王', '老师', '不', '让', '报名'], 'Teacher Wang won\'t let them', 'Pak Wang tidak mengizinkan'),
+          say(['刘', '老师', '不', '让', '报名'], 'Teacher Liu won\'t let them', 'Pak Liu tidak mengizinkan'),
           say(['同学', '们', '不', '想', '参加'], 'The class doesn\'t want to', 'Teman-teman tidak mau ikut')], answer: 0 }, part: { index: 1, of: 2 } },
-        { kind: K.ListenPassage, passage: U23_TALK, question: { prompt: say(['王', '老师', '对', '丽娜', '说', '了', '什么', '？'], 'What did Teacher Wang tell Rina?', 'Apa kata Pak Wang kepada Rina?'), options: [say(['一定', '要', '得_get', '第', '一', '名'], 'You must win first place', 'Harus juara satu'),
+        { kind: K.ListenPassage, passage: U23_TALK, question: { prompt: say(['刘', '老师', '对', '丽娜', '说', '了', '什么', '？'], 'What did Teacher Liu tell Rina?', 'Apa kata Pak Liu kepada Rina?'), options: [say(['一定', '要', '得_get', '第', '一', '名'], 'You must win first place', 'Harus juara satu'),
           say(['每', '天', '要', '练习', '三', '个', '小时'], 'Practise three hours a day', 'Berlatih tiga jam sehari'),
           say(['不管', '结果', '怎么样', '，', '参加', '就', '很', '好'], 'Whatever the result, taking part is great', 'Apa pun hasilnya, ikut saja sudah bagus'),
           say(['她', '不', '应该', '做', '队长'], 'She shouldn\'t be captain', 'Dia tidak seharusnya jadi kapten')], answer: 2 }, part: { index: 2, of: 2 } },
@@ -443,7 +443,7 @@ export const HSK4_UNIT23: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '学校', '的', '活动', '很', '丰富', '。', '这', '期', '中文', '班', '的', '所有', '学生', '都', '报名', '了', '比赛', '。', '多数', '学生', '选', '了', '讲', '故事', '，',

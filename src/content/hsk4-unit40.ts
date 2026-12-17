@@ -238,7 +238,7 @@ export const HSK4_UNIT40: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '李明', '和', '丽娜', '之间', '有', '一', '个', '误会', '。', '李明', '以为', '丽娜', '生气', '了', '。',
@@ -344,7 +344,7 @@ export const HSK4_UNIT40: Unit = {
         { kind: K.Study, passage: U40_TEXT },
         { kind: K.ReadPassage, passage: U40_TEXT, question: { prompt: say(['第', '二', '学期', '丽娜', '住', '在', '哪儿', '？'], 'Where did Rina live in the second term?', 'Di mana Rina tinggal pada semester kedua?'), options: [say(['李明', '家'], 'At Li Ming\'s', 'Di rumah Li Ming'),
           say(['在', '学校', '外面', '租', '的', '房子'], 'In a flat she rented off campus', 'Di rumah sewa di luar kampus'),
-          say(['王', '老师', '家'], 'At Teacher Wang\'s', 'Di rumah Pak Wang'),
+          say(['刘', '老师', '家'], 'At Teacher Liu\'s', 'Di rumah Pak Liu'),
           say(['公司'], 'At the company', 'Di kantor')], answer: 1 }, part: { index: 1, of: 3 } },
         { kind: K.ReadPassage, passage: U40_TEXT, question: { prompt: say(['丽娜', '在', '中文', '比赛', '中', '怎么样', '？'], 'How did Rina do in the Chinese contest?', 'Bagaimana hasil Rina di lomba bahasa Mandarin?'), options: [say(['获得', '了', '第', '一', '名'], 'Won first place', 'Juara satu'),
           say(['没有', '参加'], 'Didn\'t take part', 'Tidak ikut'),
@@ -430,7 +430,7 @@ export const HSK4_UNIT40: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(['这', '一', '年', '，', '你', '最', '想', '感谢', '谁', '？'], 'This year, who do you most want to thank?', 'Tahun ini, siapa yang paling ingin kamu terima kasihi?'),
           options: [
             say(['我', '偶尔', '戴', '帽子', '。'], 'I wear a hat now and then.', 'Saya kadang-kadang memakai topi.'),

@@ -6,7 +6,7 @@ const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ t
 const U25_TEXT: Passage = {
   title: { en: 'Our class survey', id: 'Survei kelas kami' },
   lines: [
-    { sentence: say(['上', '个', '星期', '，', '王', '老师', '让', '我们', '做', '一', '个', '小', '调查', '，', '研究', '手机', '对', '学生', '生活', '的', '影响', '。'], 'Last week Teacher Wang had us do a small survey on how phones affect students\' lives.', 'Minggu lalu Pak Wang menyuruh kami membuat survei kecil tentang pengaruh ponsel pada kehidupan siswa.') },
+    { sentence: say(['上', '个', '星期', '，', '刘', '老师', '让', '我们', '做', '一', '个', '小', '调查', '，', '研究', '手机', '对', '学生', '生活', '的', '影响', '。'], 'Last week Teacher Liu had us do a small survey on how phones affect students\' lives.', 'Minggu lalu Pak Liu menyuruh kami membuat survei kecil tentang pengaruh ponsel pada kehidupan siswa.') },
     { sentence: say(['我们', '一共', '问', '了', '四', '十', '个', '同学', '。'], 'We asked forty classmates in total.', 'Kami bertanya kepada empat puluh teman.') },
     { sentence: say(['调查', '发现', '，', '大家', '每', '天', '用', '手机', '的', '时间', '差不多', '是', '五', '个', '小时', '，', '是', '十', '年', '前', '的', '两', '倍', '。'], 'The survey found that everyone uses their phone about five hours a day, twice as much as ten years ago.', 'Survei menemukan orang memakai ponsel sekitar lima jam sehari, dua kali lipat dibanding sepuluh tahun lalu.') },
     { sentence: say(['很', '多', '同学', '说', '，', '手机', '不仅', '可以', '用来', '学习', '，', '还', '便于', '和', '家人', '在', '网上', '见面', '聊', '天', '。'], 'Many classmates said phones are not only useful for studying but also make it easy to video chat with family.', 'Banyak teman bilang ponsel tidak hanya bisa dipakai belajar, tetapi juga memudahkan mengobrol dengan keluarga lewat video.') },
@@ -185,7 +185,7 @@ export const HSK4_UNIT25: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['这', '条', '鱼', '还', '活', '着', '吗', '？'],
             'Is this fish still alive?',
@@ -359,7 +359,7 @@ export const HSK4_UNIT25: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['这', '个', '学习', '方法', '有效', '吗', '？'],
             'Is this way of studying effective?',
@@ -621,7 +621,7 @@ export const HSK4_UNIT25: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['你们', '的', '调查', '有', '什么', '发现', '？'],
             'What did your survey find?',
@@ -681,7 +681,7 @@ export const HSK4_UNIT25: Unit = {
           say(['她', '换', '了', '新', '手机'], 'She got a new phone', 'Dia ganti ponsel baru'),
           say(['她', '十', '点', '以后', '不用', '手机', '了'], 'She stopped using her phone after ten', 'Dia tidak memakai ponsel setelah jam sepuluh'),
           say(['她', '晚上', '不', '学习', '了'], 'She stopped studying at night', 'Dia berhenti belajar malam hari')], answer: 2 }, part: { index: 2, of: 2 } },
-        { kind: K.Order, items: [say(['王', '老师', '让', '我们', '做', '一', '个', '小', '调查', '。'], 'Teacher Wang had us do a small survey.', 'Pak Wang menyuruh kami membuat survei kecil.'),
+        { kind: K.Order, items: [say(['刘', '老师', '让', '我们', '做', '一', '个', '小', '调查', '。'], 'Teacher Liu had us do a small survey.', 'Pak Liu menyuruh kami membuat survei kecil.'),
           say(['我们', '一共', '问', '了', '四', '十', '个', '同学', '。'], 'We asked forty classmates in total.', 'Kami bertanya kepada empat puluh teman.'),
           say(['很', '多', '同学', '说', '手机', '便于', '和', '家人', '在', '网上', '见面', '聊', '天', '。'], 'Many said phones make it easy to video chat with family.', 'Banyak yang bilang ponsel memudahkan mengobrol dengan keluarga lewat video.'),
           say(['然而', '，', '手机', '也', '产生', '了', '一些', '新', '问题', '。'], 'However, phones have also brought some new problems.', 'Namun, ponsel juga memunculkan masalah baru.'),
@@ -704,7 +704,7 @@ export const HSK4_UNIT25: Unit = {
         { kind: K.ChooseMeaning, word: '便于', options: ['便于', '加快', '有效'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '我们',

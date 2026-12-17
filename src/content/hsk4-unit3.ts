@@ -316,9 +316,9 @@ export const HSK4_UNIT3: Unit = {
           kind: K.NewWord,
           word: '标准',
           example: say(
-            ['王', '老师', '的', '普通话', '说', '得', '很', '标准', '。'],
-            'Teacher Wang speaks very standard Mandarin.',
-            'Bahasa Mandarin Guru Wang sangat baku.',
+            ['刘', '老师', '的', '普通话', '说', '得', '很', '标准', '。'],
+            'Teacher Liu speaks very standard Mandarin.',
+            'Bahasa Mandarin Guru Liu sangat baku.',
           ),
         },
         { kind: K.Listen, word: '判断', options: ['判断', '盘子', '旁边'] },
@@ -358,9 +358,9 @@ export const HSK4_UNIT3: Unit = {
         {
           kind: K.Speak,
           sentence: say(
-            ['王', '老师', '的', '普通话', '说', '得', '很', '标准', '。'],
-            'Teacher Wang speaks very standard Mandarin.',
-            'Bahasa Mandarin Guru Wang sangat baku.',
+            ['刘', '老师', '的', '普通话', '说', '得', '很', '标准', '。'],
+            'Teacher Liu speaks very standard Mandarin.',
+            'Bahasa Mandarin Guru Liu sangat baku.',
           ),
         },
         { kind: K.Write, word: '正确', char: '正' },
@@ -524,7 +524,7 @@ export const HSK4_UNIT3: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['你', '的', '期中', '考试', '怎么样', '？'],
             'How were your midterms?',
@@ -685,7 +685,7 @@ export const HSK4_UNIT3: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '李明',

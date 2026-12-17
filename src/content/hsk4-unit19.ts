@@ -352,7 +352,7 @@ export const HSK4_UNIT19: Unit = {
         {
           kind: K.NewWord,
           word: '中年',
-          example: say(['王', '老师', '已经', '是', '中年', '人', '了', '。'], 'Teacher Wang is already middle-aged.', 'Guru Wang sudah paruh baya.'),
+          example: say(['刘', '老师', '已经', '是', '中年', '人', '了', '。'], 'Teacher Liu is already middle-aged.', 'Guru Liu sudah paruh baya.'),
         },
         {
           kind: K.NewWord,
@@ -376,7 +376,7 @@ export const HSK4_UNIT19: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(['你', '弟弟', '多', '大', '了', '？'], 'How old is your little brother?', 'Adikmu umur berapa?'),
           options: [
             say(['他', '十', '四', '岁', '，', '是', '一', '个', '少年', '了', '。'], "He's fourteen, a teenager now.", 'Dia empat belas tahun, sudah remaja.'),
@@ -607,7 +607,7 @@ export const HSK4_UNIT19: Unit = {
         { kind: K.ChooseHanzi, word: '童年', options: ['童年', '儿童', '青年'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '丽娜', '的', '童年', '是', '在', '雅加达', '过', '的', '。',

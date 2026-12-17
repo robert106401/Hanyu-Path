@@ -96,6 +96,13 @@ function Block(props: { x: number; y: number; w: number; h: number; color: strin
 
 /** HSK4_U1_SCENES draws every word taught in HSK 4 unit 1 (new semester & study habits). */
 export const HSK4_U1_SCENES: Record<keyof typeof HSK4_U1_WORDS, () => ReactNode> = {
+  刘: () => (
+    <G>
+      <Backdrop color={COLORS.skySoft} />
+      <Board x={86} y={18} w={62} h={46} text="刘" size={24} />
+      <Person who="liu" x={8} y={30} size={80} />
+    </G>
+  ),
   寒假: () => (
     <G>
       <Backdrop color={COLORS.skySoft} />
@@ -323,7 +330,7 @@ export const HSK4_U1_SCENES: Record<keyof typeof HSK4_U1_WORDS, () => ReactNode>
       <Board x={64} y={12} w={86} h={62} />
       <Circle cx={96} cy={42} r={12} fill={COLORS.red} stroke="#fff" strokeWidth={2} />
       <Circle cx={126} cy={42} r={10} fill={COLORS.gold} stroke="#fff" strokeWidth={2} />
-      <Person who="wang" x={2} y={34} size={80} />
+      <Person who="liu" x={2} y={34} size={80} />
       <Path d="M66 74 L86 48" stroke="#8B5A2B" strokeWidth={4} strokeLinecap="round" />
     </G>
   ),

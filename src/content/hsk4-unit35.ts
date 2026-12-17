@@ -240,7 +240,7 @@ export const HSK4_UNIT35: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['你', '来', '中国', '的', '目的', '是', '什么', '？'],
             'What is your purpose in coming to China?',
@@ -510,7 +510,7 @@ export const HSK4_UNIT35: Unit = {
         { kind: K.Listen, word: '加强', options: ['加强', '降低', '值得'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '丽娜',

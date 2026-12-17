@@ -49,8 +49,17 @@ export const HSK4_UNIT1: Unit = {
     {
       id: 'hsk4-u1-l1',
       title: { en: 'Winter break is over', id: 'Libur musim dingin selesai' },
-      teaches: ['寒假', '日记', '继续', '重新', '再次'],
+      teaches: ['刘', '寒假', '日记', '继续', '重新', '再次'],
       exercises: [
+        {
+          kind: K.NewWord,
+          word: '刘',
+          example: say(
+            ['刘', '老师', '是', '丽娜', '在', '北京', '的', '中文', '老师', '。'],
+            "Teacher Liu is Rina's Chinese teacher in Beijing.",
+            'Pak Liu adalah guru bahasa Mandarin Rina di Beijing.',
+          ),
+        },
         {
           kind: K.NewWord,
           word: '寒假',
@@ -572,7 +581,7 @@ export const HSK4_UNIT1: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['你', '是', '怎么', '学习', '中文', '的', '？'],
             'How do you study Chinese?',
@@ -734,7 +743,7 @@ export const HSK4_UNIT1: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '寒假',

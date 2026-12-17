@@ -423,7 +423,7 @@ export const HSK4_U4_SCENES: Record<keyof typeof HSK4_U4_WORDS, () => ReactNode>
   线下: () => (
     <G>
       <Backdrop color={COLORS.goldSoft} />
-      <Person who="wang" x={6} y={30} size={70} />
+      <Person who="liu" x={6} y={30} size={70} />
       <Person who="rina" x={84} y={30} size={70} />
       <Rect x={20} y={96} width={120} height={10} rx={3} fill="#C98B4E" stroke={INK} strokeWidth={1.6} />
       <Book x={66} y={78} w={28} h={18} color={COLORS.red} />

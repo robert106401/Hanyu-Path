@@ -366,7 +366,7 @@ export const HSK4_UNIT5: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '顾客', '您', '好', '！', '您', '的', '快递', '明天', '上午', '送', '到', '。',

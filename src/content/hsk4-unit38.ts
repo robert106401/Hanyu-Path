@@ -371,7 +371,7 @@ export const HSK4_UNIT38: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(['你', '班', '里', '的', '同学', '都', '是', '中国', '人', '吗', '？'], 'Are all your classmates Chinese?', 'Apakah semua teman sekelasmu orang Tiongkok?'),
           options: [
             say(['新年', '前后', '很', '忙', '。'], "It's busy around New Year.", 'Sekitar tahun baru sibuk.'),

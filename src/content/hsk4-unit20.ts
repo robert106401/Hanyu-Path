@@ -6,7 +6,7 @@ const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ t
 const HSK4_U20_TEXT: Passage = {
   title: { en: 'A class discussion', id: 'Diskusi kelas' },
   lines: [
-    { sentence: say(['今天', '的', '口语', '课', '上', '，', '王', '老师', '让', '我们', '讨论', '一', '个', '问题', '。'], 'In today\'s speaking class, Teacher Wang had us discuss a question.', 'Di kelas berbicara hari ini, Guru Wang menyuruh kami mendiskusikan satu pertanyaan.') },
+    { sentence: say(['今天', '的', '口语', '课', '上', '，', '刘', '老师', '让', '我们', '讨论', '一', '个', '问题', '。'], 'In today\'s speaking class, Teacher Liu had us discuss a question.', 'Di kelas berbicara hari ini, Guru Liu menyuruh kami mendiskusikan satu pertanyaan.') },
     { sentence: say(['父母', '应该', '严格', '，', '还是', '应该', '多', '理解', '孩子', '？'], 'Should parents be strict, or more understanding?', 'Orang tua sebaiknya ketat, atau lebih memahami anak?') },
     { sentence: say(['我', '的', '看法', '是', '父母', '应该', '严格', '一点儿', '。'], 'My view is that parents should be a bit strict.', 'Pendapatku, orang tua sebaiknya agak ketat.') },
     { sentence: say(['我', '小时候', '，', '父母', '规定', '我', '每', '天', '九', '点', '以前', '必须', '睡觉', '，', '不', '允许', '在', '房间', '里', '玩', '手机', '。'], 'When I was little, my parents ruled that I had to be in bed by nine and weren\'t allowed to play on my phone in my room.', 'Waktu kecil, orang tuaku menetapkan aku harus tidur sebelum jam sembilan dan tidak boleh main ponsel di kamar.') },
@@ -14,7 +14,7 @@ const HSK4_U20_TEXT: Passage = {
     { sentence: say(['李明', '的', '意见', '跟', '我', '相反', '。'], 'Li Ming\'s opinion was the opposite of mine.', 'Pendapat Li Ming kebalikan dariku.') },
     { sentence: say(['他', '说', '，', '对于', '孩子', '来说', '，', '最', '重要', '的', '是', '父母', '的', '理解', '和', '尊重', '。'], 'He said that for children the most important thing is their parents\' understanding and respect.', 'Dia bilang, bagi anak yang paling penting adalah pengertian dan rasa hormat orang tua.') },
     { sentence: say(['父母', '应该', '多', '和', '孩子', '交流', '，', '不', '应该', '总是', '说', '，', '让', '你', '做', '你', '就', '做', '。'], 'Parents should talk with their children more, not always say "just do as you\'re told".', 'Orang tua harus lebih banyak berkomunikasi dengan anak, jangan selalu bilang "lakukan saja yang disuruh".') },
-    { sentence: say(['王', '老师', '说', '，', '每', '个', '家庭', '都', '不', '一样', '，', '两', '种', '做法', '都', '有', '优点', '和', '缺点', '。'], 'Teacher Wang said every family is different, and both approaches have strengths and weaknesses.', 'Guru Wang bilang setiap keluarga berbeda, kedua cara punya kelebihan dan kekurangan.') },
+    { sentence: say(['刘', '老师', '说', '，', '每', '个', '家庭', '都', '不', '一样', '，', '两', '种', '做法', '都', '有', '优点', '和', '缺点', '。'], 'Teacher Liu said every family is different, and both approaches have strengths and weaknesses.', 'Guru Liu bilang setiap keluarga berbeda, kedua cara punya kelebihan dan kekurangan.') },
     { sentence: say(['在', '教育', '方面', '，', '最好', '的', '办法', '是', '又', '有', '耐心', '又', '有', '要求', '。'], 'When it comes to education, the best way is to be both patient and demanding.', 'Dalam hal pendidikan, cara terbaik adalah sabar sekaligus menuntut.') },
     { sentence: say(['这', '次', '讨论', '让', '我', '更', '了解', '了', '中国', '和', '印度尼西亚', '的', '家庭', '。'], 'This discussion helped me understand Chinese and Indonesian families better.', 'Diskusi ini membuatku lebih memahami keluarga Tiongkok dan Indonesia.') },
   ],
@@ -90,7 +90,7 @@ export const HSK4_UNIT20: Unit = {
         {
           kind: K.NewWord,
           word: '耐心',
-          example: say(['王', '老师', '对', '学生', '很', '有', '耐心', '。'], 'Teacher Wang is very patient with students.', 'Guru Wang sangat sabar terhadap murid.'),
+          example: say(['刘', '老师', '对', '学生', '很', '有', '耐心', '。'], 'Teacher Liu is very patient with students.', 'Guru Liu sangat sabar terhadap murid.'),
         },
         {
           kind: K.NewWord,
@@ -130,7 +130,7 @@ export const HSK4_UNIT20: Unit = {
           speaker: Character.Li,
           prompt: say(['你', '父母', '对', '你', '严格', '吗', '？'], 'Are your parents strict with you?', 'Apakah orang tuamu tegas padamu?'),
           options: [
-            say(['王', '老师', '很', '有', '耐心', '。'], 'Teacher Wang is very patient.', 'Guru Wang sangat sabar.'),
+            say(['刘', '老师', '很', '有', '耐心', '。'], 'Teacher Liu is very patient.', 'Guru Liu sangat sabar.'),
             say(
               ['很', '严格', '，', '他们', '不', '允许', '我', '每', '天', '玩', '游戏', '。'],
               "Very strict. They don't allow me to play games every day.",
@@ -143,7 +143,7 @@ export const HSK4_UNIT20: Unit = {
         { kind: K.Tone, word: '允许', options: ['yǔnxǔ', 'yúnxǔ', 'yǔnxū'] },
         {
           kind: K.Speak,
-          sentence: say(['王', '老师', '对', '学生', '很', '有', '耐心', '。'], 'Teacher Wang is very patient with students.', 'Guru Wang sangat sabar terhadap murid.'),
+          sentence: say(['刘', '老师', '对', '学生', '很', '有', '耐心', '。'], 'Teacher Liu is very patient with students.', 'Guru Liu sangat sabar terhadap murid.'),
         },
         { kind: K.Write, word: '教育', char: '育' },
         { kind: K.Match, words: ['教育', '严格', '允许', '规定', '态度'] },
@@ -206,9 +206,9 @@ export const HSK4_UNIT20: Unit = {
                 'Dalam hal kehidupan, dia masih belum terbiasa dengan musim dingin Beijing.',
               ),
               say(
-                ['在', '教育', '孩子', '方面', '，', '王', '老师', '很', '有', '办法', '。'],
-                'When it comes to bringing up children, Teacher Wang knows what to do.',
-                'Dalam hal mendidik anak, Guru Wang punya banyak cara.',
+                ['在', '教育', '孩子', '方面', '，', '刘', '老师', '很', '有', '办法', '。'],
+                'When it comes to bringing up children, Teacher Liu knows what to do.',
+                'Dalam hal mendidik anak, Guru Liu punya banyak cara.',
               ),
             ],
           },
@@ -282,7 +282,7 @@ export const HSK4_UNIT20: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(['你', '觉得', '孩子', '最', '应该', '学', '什么', '？'], 'What do you think children most need to learn?', 'Menurutmu anak paling perlu belajar apa?'),
           options: [
             say(['他', '一', '个', '人', '去', '了', '。'], 'He went on his own.', 'Dia pergi sendirian.'),
@@ -497,7 +497,7 @@ export const HSK4_UNIT20: Unit = {
           kind: K.ReadPassage,
           passage: HSK4_U20_TEXT,
           question: {
-            prompt: say(['王', '老师', '觉得', '在', '教育', '方面', '，', '最好', '的', '办法', '是', '什么', '？'], 'What does Teacher Wang think is the best way in education?', 'Menurut Guru Wang cara terbaik dalam pendidikan apa?'),
+            prompt: say(['刘', '老师', '觉得', '在', '教育', '方面', '，', '最好', '的', '办法', '是', '什么', '？'], 'What does Teacher Liu think is the best way in education?', 'Menurut Guru Liu cara terbaik dalam pendidikan apa?'),
             options: [
               say(['非常', '严格'], 'Very strict', 'Sangat ketat'),
               say(['什么', '都', '允许'], 'Allow everything', 'Mengizinkan semuanya'),
@@ -541,7 +541,7 @@ export const HSK4_UNIT20: Unit = {
         {
           kind: K.Insert,
           lines: [
-            say(['王', '老师', '让', '大家', '讨论', '一', '个', '问题', '。'], 'Teacher Wang had everyone discuss a question.', 'Guru Wang menyuruh semua mendiskusikan satu pertanyaan.'),
+            say(['刘', '老师', '让', '大家', '讨论', '一', '个', '问题', '。'], 'Teacher Liu had everyone discuss a question.', 'Guru Liu menyuruh semua mendiskusikan satu pertanyaan.'),
             say(['丽娜', '觉得', '父母', '应该', '严格', '一点儿', '。'], 'Rina thought parents should be a bit strict.', 'Rina berpendapat orang tua sebaiknya agak ketat.'),
             say(['她', '小时候', '，', '父母', '不', '允许', '她', '在', '房间', '里', '玩', '手机', '。'], 'When she was little, her parents didn\'t let her play on her phone in her room.', 'Waktu kecil orang tuanya tidak mengizinkannya main ponsel di kamar.'),
             say(['李明', '的', '意见', '跟', '她', '相反', '。'], 'Li Ming\'s opinion was the opposite.', 'Pendapat Li Ming kebalikannya.'),
@@ -587,7 +587,7 @@ export const HSK4_UNIT20: Unit = {
         { kind: K.ChooseHanzi, word: '教育', options: ['教育', '态度', '性格'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '今天', '上课', '的', '时候', '，', '同学', '们', '讨论', '了', '教育', '孩子', '的', '问题', '。',

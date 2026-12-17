@@ -11,9 +11,9 @@ const HSK4_U4_TEXT: Passage = {
     { sentence: say(['可是', '我', '住', '的', '地方', '信号', '不', '太', '好', '，', '视频', '常常', '打', '不', '通', '。'], 'But the signal where I live isn\'t very good, so the video call often won\'t connect.', 'Tapi sinyal di tempat tinggalku kurang bagus, jadi video call sering tidak tersambung.') },
     { sentence: say(['上', '个', '星期', '，', '我', '遇到', '了', '一', '件', '很', '有意思', '的', '事', '。'], 'Last week something funny happened to me.', 'Minggu lalu aku mengalami kejadian lucu.') },
     { sentence: say(['我', '想', '给', '李明', '发', '短信', '，', '问', '他', '明天', '几', '点', '去', '打印', '文件', '。'], 'I wanted to text Li Ming to ask him what time we\'d go and print the files tomorrow.', 'Aku ingin mengirim SMS ke Li Ming untuk bertanya jam berapa besok kami mencetak dokumen.') },
-    { sentence: say(['发送', '以后', '，', '我', '才', '发现', '发', '给', '了', '王', '老师', '。'], 'After sending it I realised I had sent it to Teacher Wang.', 'Setelah terkirim, aku baru sadar pesannya terkirim ke Guru Wang.') },
-    { sentence: say(['我', '很', '不好意思', '，', '马上', '给', '王', '老师', '打电话', '。'], 'I was so embarrassed and phoned Teacher Wang right away.', 'Aku malu sekali dan langsung menelepon Guru Wang.') },
-    { sentence: say(['电话', '响', '了', '很', '久', '，', '王', '老师', '才', '接', '。'], 'The phone rang for a long time before Teacher Wang answered.', 'Telepon berdering lama sebelum Guru Wang mengangkatnya.') },
+    { sentence: say(['发送', '以后', '，', '我', '才', '发现', '发', '给', '了', '刘', '老师', '。'], 'After sending it I realised I had sent it to Teacher Liu.', 'Setelah terkirim, aku baru sadar pesannya terkirim ke Guru Liu.') },
+    { sentence: say(['我', '很', '不好意思', '，', '马上', '给', '刘', '老师', '打电话', '。'], 'I was so embarrassed and phoned Teacher Liu right away.', 'Aku malu sekali dan langsung menelepon Guru Liu.') },
+    { sentence: say(['电话', '响', '了', '很', '久', '，', '刘', '老师', '才', '接', '。'], 'The phone rang for a long time before Teacher Liu answered.', 'Telepon berdering lama sebelum Guru Liu mengangkatnya.') },
     { sentence: say(['他', '笑', '着', '说', '没关系', '，', '还', '回复', '我', '说', '，', '学校', '的', '打印机', '就', '可以', '用', '。'], 'He laughed and said it was fine, and replied that we could use the school printer.', 'Dia tertawa dan bilang tidak apa-apa, lalu membalas bahwa kami bisa memakai printer sekolah.') },
     { sentence: say(['从', '那', '天', '以后', '，', '我', '发', '消息', '以前', '都', '会', '先', '查看', '一下', '名字', '。'], 'Since that day I always check the name before I send a message.', 'Sejak hari itu aku selalu memeriksa nama dulu sebelum mengirim pesan.') },
   ],
@@ -582,7 +582,7 @@ export const HSK4_UNIT4: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(['你', '的', '视频', '怎么', '了', '？'], "What's wrong with your video?", 'Videomu kenapa?'),
           options: [
             say(
@@ -641,7 +641,7 @@ export const HSK4_UNIT4: Unit = {
             options: [
               say(['李明'], 'Li Ming', 'Li Ming'),
               say(['她', '的', '妈妈'], 'Her mum', 'Ibunya'),
-              say(['王', '老师'], 'Teacher Wang', 'Guru Wang'),
+              say(['刘', '老师'], 'Teacher Liu', 'Guru Liu'),
               say(['她', '的', '同学'], 'Her classmate', 'Teman sekelasnya'),
             ],
             answer: 2,
@@ -697,9 +697,9 @@ export const HSK4_UNIT4: Unit = {
           kind: K.Order,
           items: [
             say(['丽娜', '想', '给', '李明', '发', '短信', '。'], 'Rina wanted to text Li Ming.', 'Rina ingin mengirim SMS ke Li Ming.'),
-            say(['发送', '以后', '，', '她', '发现', '发', '给', '了', '王', '老师', '。'], 'After sending, she realised it went to Teacher Wang.', 'Setelah terkirim, dia sadar pesannya ke Guru Wang.'),
-            say(['她', '马上', '给', '王', '老师', '打电话', '。'], 'She phoned Teacher Wang right away.', 'Dia langsung menelepon Guru Wang.'),
-            say(['王', '老师', '笑', '着', '说', '没关系', '。'], 'Teacher Wang laughed and said it was fine.', 'Guru Wang tertawa dan bilang tidak apa-apa.'),
+            say(['发送', '以后', '，', '她', '发现', '发', '给', '了', '刘', '老师', '。'], 'After sending, she realised it went to Teacher Liu.', 'Setelah terkirim, dia sadar pesannya ke Guru Liu.'),
+            say(['她', '马上', '给', '刘', '老师', '打电话', '。'], 'She phoned Teacher Liu right away.', 'Dia langsung menelepon Guru Liu.'),
+            say(['刘', '老师', '笑', '着', '说', '没关系', '。'], 'Teacher Liu laughed and said it was fine.', 'Guru Liu tertawa dan bilang tidak apa-apa.'),
           ],
           hint: { en: 'Put the story of the wrong message in order.', id: 'Urutkan cerita pesan yang salah kirim.' },
         },

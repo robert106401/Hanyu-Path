@@ -7,12 +7,12 @@ import { COLORS, FONT, ThemeStyle, UI, SPACE } from '../theme';
 import { Text } from './Text';
 import { SpeechBubble } from './ui';
 
-const SKIN = { rina: '#E9B48C', wang: '#F1C9A5', li: '#F3CFAE' } as const;
+const SKIN = { rina: '#E9B48C', wang: '#F1C9A5', li: '#F3CFAE', liu: '#EDC29E' } as const;
 
 /** Portraited lists the characters drawn as cartoon busts in the playful look. */
-type Portraited = typeof Character.Rina | typeof Character.Wang | typeof Character.Li;
+type Portraited = typeof Character.Rina | typeof Character.Wang | typeof Character.Li | typeof Character.Liu;
 const isPortraited = (who: Character): who is Portraited =>
-  who === Character.Rina || who === Character.Wang || who === Character.Li;
+  who === Character.Rina || who === Character.Wang || who === Character.Li || who === Character.Liu;
 
 /** MONOGRAM_SCALE is how much of a portrait's box its monogram disc fills, so layouts keep their size. */
 const MONOGRAM_SCALE = 0.62;
@@ -57,6 +57,7 @@ export function Speaker(props: { who: Character | typeof Mascot; size: number; c
           {props.who === Character.Rina && <RinaArt />}
           {props.who === Character.Wang && <WangArt />}
           {props.who === Character.Li && <LiArt />}
+          {props.who === Character.Liu && <LiuArt />}
         </Svg>
       )}
       <SpeechBubble>{props.children}</SpeechBubble>
@@ -105,6 +106,23 @@ export function WangArt() {
       <Circle cx={41} cy={50} r={7} stroke={COLORS.ink} strokeWidth={2} fill="none" />
       <Circle cx={59} cy={50} r={7} stroke={COLORS.ink} strokeWidth={2} fill="none" />
       <Path d="M48 50 L52 50" stroke={COLORS.ink} strokeWidth={2} />
+    </G>
+  );
+}
+
+/** LiuArt draws 刘老师, Rina's teacher in Beijing: younger than 王老师, dark hair, square glasses, a blue shirt. */
+export function LiuArt() {
+  return (
+    <G>
+      <Path d="M16 100 Q18 74 50 72 Q82 74 84 100 Z" fill="#3E6B8A" />
+      <Path d="M44 72 L50 84 L56 72 Z" fill={COLORS.card} />
+      <Rect x={44} y={66} width={12} height={10} fill={SKIN.liu} />
+      <Ellipse cx={50} cy={50} rx={21} ry={23} fill={SKIN.liu} />
+      <Path d="M29 44 Q27 22 50 21 Q73 22 71 44 Q66 32 50 31 Q38 31 29 44 Z" fill="#2B2730" />
+      <Face skin={SKIN.liu} />
+      <Rect x={34} y={44} width={14} height={11} rx={3} stroke={COLORS.ink} strokeWidth={2} fill="none" />
+      <Rect x={52} y={44} width={14} height={11} rx={3} stroke={COLORS.ink} strokeWidth={2} fill="none" />
+      <Path d="M48 49 L52 49" stroke={COLORS.ink} strokeWidth={2} />
     </G>
   );
 }

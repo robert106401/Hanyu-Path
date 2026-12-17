@@ -406,7 +406,7 @@ export const HSK4_UNIT22: Unit = {
         { kind: K.Listen, word: '火', options: ['火', '和', '喝'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '昨天', '晚上', '，', '马路', '上', '一', '辆', '车', '着火', '了', '。', '交警', '说', '，', '司机', '的', '车速', '太', '快', '了', '。',

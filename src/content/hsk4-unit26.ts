@@ -197,7 +197,7 @@ export const HSK4_UNIT26: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['你', '住', '在', '市区', '还是', '郊区', '？'],
             'Do you live downtown or in the suburbs?',
@@ -379,7 +379,7 @@ export const HSK4_UNIT26: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['你', '平常', '怎么', '去', '学校', '？'],
             'How do you usually get to school?',
@@ -665,7 +665,7 @@ export const HSK4_UNIT26: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['中国', '各地', '的', '生活', '习惯', '一样', '吗', '？'],
             'Are living habits the same all over China?',
@@ -751,7 +751,7 @@ export const HSK4_UNIT26: Unit = {
         { kind: K.Listen, word: '提供', options: ['提供', '推出', '普通'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '记者',

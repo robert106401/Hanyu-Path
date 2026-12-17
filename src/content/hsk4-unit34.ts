@@ -240,7 +240,7 @@ export const HSK4_UNIT34: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['请问', '，', '您', '的', '国籍', '是', '？'],
             'Excuse me, what is your nationality?',
@@ -432,7 +432,7 @@ export const HSK4_UNIT34: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['你们', '的', '服务', '太', '差', '了', '！'],
             'Your service is terrible!',
@@ -511,7 +511,7 @@ export const HSK4_UNIT34: Unit = {
         { kind: K.Listen, word: '保证', options: ['保证', '报纸', '包子'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '上',

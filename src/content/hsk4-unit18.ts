@@ -172,7 +172,7 @@ export const HSK4_UNIT18: Unit = {
         {
           kind: K.NewWord,
           word: '爱心',
-          example: say(['王', '老师', '是', '一', '个', '有', '爱心', '的', '人', '。'], 'Teacher Wang is a caring person.', 'Guru Wang adalah orang yang penuh kasih sayang.'),
+          example: say(['刘', '老师', '是', '一', '个', '有', '爱心', '的', '人', '。'], 'Teacher Liu is a caring person.', 'Guru Liu adalah orang yang penuh kasih sayang.'),
         },
         {
           kind: K.Build,
@@ -363,9 +363,9 @@ export const HSK4_UNIT18: Unit = {
           kind: K.NewWord,
           word: '鼓励',
           example: say(
-            ['王', '老师', '常常', '鼓励', '我们', '多', '说', '中文', '。'],
-            'Teacher Wang often encourages us to speak more Chinese.',
-            'Guru Wang sering menyemangati kami untuk lebih banyak berbicara bahasa Mandarin.',
+            ['刘', '老师', '常常', '鼓励', '我们', '多', '说', '中文', '。'],
+            'Teacher Liu often encourages us to speak more Chinese.',
+            'Guru Liu sering menyemangati kami untuk lebih banyak berbicara bahasa Mandarin.',
           ),
         },
         { kind: K.ChooseMeaning, word: '鼓励', options: ['鼓励', '支持', '想法'] },
@@ -436,9 +436,9 @@ export const HSK4_UNIT18: Unit = {
         {
           kind: K.Speak,
           sentence: say(
-            ['王', '老师', '常常', '鼓励', '我们', '多', '说', '中文', '。'],
-            'Teacher Wang often encourages us to speak more Chinese.',
-            'Guru Wang sering menyemangati kami untuk lebih banyak berbicara bahasa Mandarin.',
+            ['刘', '老师', '常常', '鼓励', '我们', '多', '说', '中文', '。'],
+            'Teacher Liu often encourages us to speak more Chinese.',
+            'Guru Liu sering menyemangati kami untuk lebih banyak berbicara bahasa Mandarin.',
           ),
         },
         { kind: K.Write, word: '支持', char: '支' },
@@ -574,7 +574,7 @@ export const HSK4_UNIT18: Unit = {
         { kind: K.ChooseHanzi, word: '误会', options: ['误会', '约会', '原谅'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '上', '个', '星期', '是', '李明', '的', '生日', '，', '可是', '丽娜', '病', '了', '，', '没有', '去', '晚会', '。',

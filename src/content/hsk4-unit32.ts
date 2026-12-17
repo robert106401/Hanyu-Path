@@ -340,7 +340,7 @@ export const HSK4_UNIT32: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['各位', '同事', '，', '这', '是', '新', '来', '的', '丽娜', '。'],
             'Everyone, this is Rina, who has just joined us.',
@@ -641,7 +641,7 @@ export const HSK4_UNIT32: Unit = {
         { kind: K.Listen, word: '印象', options: ['印象', '表示', '性别'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '丽娜', '的', '组', '里', '有', '各种', '性格', '的', '同事', '。',

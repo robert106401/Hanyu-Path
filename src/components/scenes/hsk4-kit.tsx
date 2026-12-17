@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { COLORS, FONT } from '../../theme';
-import { LiArt, RinaArt, WangArt } from '../characters';
+import { LiArt, LiuArt, RinaArt, WangArt } from '../characters';
 import { INK, Place } from '../sceneKit';
 
 /** Shared drawing pieces for HSK 4 word pictures (160×120 box); unit files compose these. */
@@ -12,9 +12,9 @@ export function Backdrop(props: { color?: string }) {
 }
 
 /** Who names a story character for Person. */
-export type Who = 'rina' | 'li' | 'wang';
+export type Who = 'rina' | 'li' | 'wang' | 'liu';
 
-const ART: Record<Who, () => ReactNode> = { rina: RinaArt, li: LiArt, wang: WangArt };
+const ART: Record<Who, () => ReactNode> = { rina: RinaArt, li: LiArt, wang: WangArt, liu: LiuArt };
 
 /** Person places a story character's bust at x,y with the given size. */
 export function Person(props: { who: Who; x: number; y: number; size: number; flip?: boolean }) {

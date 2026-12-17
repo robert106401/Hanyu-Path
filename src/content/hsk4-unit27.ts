@@ -207,7 +207,7 @@ export const HSK4_UNIT27: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(['你', '什么', '时候', '毕业', '？'], 'When will you graduate?', 'Kapan kamu lulus?'),
           options: [
             say(
@@ -393,7 +393,7 @@ export const HSK4_UNIT27: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['你', '有', '工作', '经验', '吗', '？'],
             'Do you have work experience?',
@@ -625,7 +625,7 @@ export const HSK4_UNIT27: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['我', '怕', '竞争', '太', '大', '，', '还', '去', '吗', '？'],
             "I'm afraid the competition is too tough. Should I still go?",
@@ -707,7 +707,7 @@ export const HSK4_UNIT27: Unit = {
         { kind: K.Listen, word: '目前', options: ['目前', '面前', '以前'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '这',

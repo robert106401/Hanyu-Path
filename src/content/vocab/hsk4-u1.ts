@@ -1,7 +1,8 @@
 import type { WordEntry } from '../types';
 
-/** HSK4_U1_WORDS is the vocabulary of HSK 4 unit 1 (new semester & study habits). Every word is 2025 HSK level 4. */
+/** HSK4_U1_WORDS is the vocabulary of HSK 4 unit 1 (new semester & study habits). Every word is 2025 HSK level 4, plus the surname 刘 (刘老师, a syllabus proper noun, 初等). */
 export const HSK4_U1_WORDS = {
+  刘: { hanzi: '刘', pinyin: 'Liú', level: 4, proper: true, gloss: { en: 'Liu (surname)', id: 'Liu (marga)' } },
   寒假: { hanzi: '寒假', pinyin: 'hánjià', level: 4, gloss: { en: 'winter vacation', id: 'libur musim dingin' } },
   日记: { hanzi: '日记', pinyin: 'rìjì', level: 4, gloss: { en: 'diary', id: 'buku harian' } },
   继续: { hanzi: '继续', pinyin: 'jìxù', level: 4, gloss: { en: 'to continue', id: 'melanjutkan' } },

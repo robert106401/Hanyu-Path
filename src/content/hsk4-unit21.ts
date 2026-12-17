@@ -524,7 +524,7 @@ export const HSK4_UNIT21: Unit = {
         { kind: K.Listen, word: '剩', options: ['剩', '省', '上'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '银行', '通知', '。', '办理', '银行卡', '要', '带', '护照', '。', '先', '排队', '，', '再', '写', '表格', '。',
