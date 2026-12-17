@@ -30,6 +30,14 @@ export const EventName = {
   SignIn: 'sign_in',
   LineChange: 'line_change',
   LocaleChange: 'locale_change',
+  ScreenTime: 'screen_time',
+  LevelView: 'level_view',
+  GrammarOpen: 'grammar_open',
+  WordOpen: 'word_open',
+  VideoPlay: 'video_play',
+  ExamPart: 'exam_part',
+  OnboardStep: 'onboard_step',
+  ThemeChange: 'theme_change',
 } as const;
 export type EventName = (typeof EventName)[keyof typeof EventName];
 
@@ -40,6 +48,10 @@ export type Practice = (typeof Practice)[keyof typeof Practice];
 /** StartMode is how a new learner set where they begin: from zero, by saying their level, or by a test. */
 export const StartMode = { Beginner: 'beginner', Self: 'self', Test: 'test' } as const;
 export type StartMode = (typeof StartMode)[keyof typeof StartMode];
+
+/** LevelArea names the screens that have an HSK level switch, for level_view. */
+export const LevelArea = { Learn: 'learn', Exams: 'exams' } as const;
+export type LevelArea = (typeof LevelArea)[keyof typeof LevelArea];
 
 /** Outbound names the links that leave the app, mostly to partners, so their clicks can be counted. */
 export const Outbound = {
@@ -95,7 +107,30 @@ export type AnalyticsEvent =
   /** sign_in: item is the method; created is true for a new account. */
   | { name: typeof EventName.SignIn; item: string; props: { created: boolean } }
   | { name: typeof EventName.LineChange; item: string }
-  | { name: typeof EventName.LocaleChange; item: string };
+  | { name: typeof EventName.LocaleChange; item: string }
+  /**
+   * screen_time is time spent on one screen during a visit, summed on the device and sent when the
+   * app is put away: item is the screen's key (src/analytics/screens.ts), value seconds, n how many times it was opened.
+   */
+  | { name: typeof EventName.ScreenTime; item: string; value: number; props: { n: number } }
+  /** level_view is a tap on an HSK level tab; value is the level. */
+  | { name: typeof EventName.LevelView; item: LevelArea; value: number }
+  /** grammar_open is a grammar point opened in the handbook; item is its syllabus number. */
+  | { name: typeof EventName.GrammarOpen; item: string }
+  /** word_open is a word card opened on the Words page; item is the word id. */
+  | { name: typeof EventName.WordOpen; item: string }
+  /** video_play is a video watched; value is the seconds it stayed open. */
+  | { name: typeof EventName.VideoPlay; item: string; value: number }
+  /** exam_part is one part of a mock paper (listening, reading, writing); value is the seconds it took. */
+  | { name: typeof EventName.ExamPart; item: string; value: number; props: { part: string; at: number } }
+  /** onboard_step is a step of the first-run flow reached: intro, account, goal, level or tour. */
+  | { name: typeof EventName.OnboardStep; item: string }
+  /** theme_change is a new look picked under Me › Appearance. */
+  | { name: typeof EventName.ThemeChange; item: string };
 
-/** Learner is what every event is sent with: the interface language, the current line and level, and whether signed in. */
-export type Learner = { lang: string; line: string; level: number; signedIn: boolean; streak: number };
+/**
+ * Learner is what every event is sent with: the interface language, the current line and level,
+ * whether signed in, and the learning goals picked on the first run (joined with "+"). The look in
+ * use is added by usageData, which hears of it from the appearance store.
+ */
+export type Learner = { lang: string; line: string; level: number; signedIn: boolean; streak: number; goals: string };

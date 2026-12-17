@@ -2,8 +2,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 import { Linking } from 'react-native';
 import { APP_VERSION } from '../appVersion';
-import { arrivalSource, browserOptsOut, ENDPOINT, onLeave, PLATFORM, reachable } from './device';
+import { arrivalSource, browserOptsOut, ENDPOINT, onVisibility, PLATFORM, reachable } from './device';
 import { EventName, type AnalyticsEvent, type Learner, type Outbound } from './events';
+import { screenOf } from './screens';
 
 /**
  * UsageData records what learners do in the app, anonymously, so Hui can see how the product is
@@ -16,6 +17,13 @@ export interface UsageData {
   track(event: AnalyticsEvent): void;
   /** noteLearner updates the language, line, level and streak that later events are sent with. */
   noteLearner(learner: Learner): void;
+  /** noteTheme records the look in use, sent with later events. */
+  noteTheme(theme: string): void;
+  /**
+   * enterScreen starts timing a screen that no event names, such as going back to the Me overview.
+   * Events that open a screen start its timing themselves (src/analytics/screens.ts).
+   */
+  enterScreen(key: string): void;
   /** enabled says whether events are recorded; the offline single-file build never records. */
   enabled(): boolean;
   /** setEnabled turns recording on or off; turning it off also deletes this device's events on the server. */
@@ -36,6 +44,8 @@ const SESSION_GAP_MS = 30 * 60 * 1000;
 const FLUSH_MS = 15_000;
 /** BATCH is the most events sent in one request; the server accepts up to 50. */
 const BATCH = 40;
+/** MAX_STRETCH_MS caps one unbroken stretch on a screen, so a tab left open overnight counts as half an hour. */
+const MAX_STRETCH_MS = 30 * 60 * 1000;
 /** QUEUE_CAP bounds what is kept while offline; the oldest events are dropped first. */
 const QUEUE_CAP = 300;
 
@@ -64,6 +74,11 @@ class BatchedUsageData implements UsageData {
   private stored: Stored | null = null;
   private queue: Queued[] = [];
   private learner: Learner | null = null;
+  private theme = '';
+  /** screen is the screen being looked at and when its current stretch began; since is 0 while the app is put away. */
+  private screen = { key: '', since: 0 };
+  /** dwell sums each screen's time and openings in this stretch of use, sent as screen_time when the app is put away. */
+  private dwell = new Map<string, { ms: number; n: number }>();
   private session = { id: '', last: 0 };
   private timer: ReturnType<typeof setTimeout> | null = null;
   private listeners = new Set<() => void>();
@@ -74,7 +89,14 @@ class BatchedUsageData implements UsageData {
       return;
     }
     void this.load();
-    onLeave(() => this.flush());
+    onVisibility((visible) => {
+      if (visible) {
+        if (this.screen.key) this.screen.since = Date.now();
+        return;
+      }
+      this.sendDwell();
+      this.flush();
+    });
   }
 
   private async load(): Promise<void> {
@@ -113,6 +135,8 @@ class BatchedUsageData implements UsageData {
     const now = Date.now();
     const sid = this.sessionId(now);
     this.queue.push({ ...event, at: now, sid });
+    const screen = screenOf(event, this.learner?.line ?? '');
+    if (screen) this.enterScreen(screen);
     if (this.queue.length > QUEUE_CAP) this.queue.splice(0, this.queue.length - QUEUE_CAP);
     if (this.queue.length >= BATCH) this.flush();
     else this.schedule();
@@ -121,6 +145,41 @@ class BatchedUsageData implements UsageData {
   noteLearner = (learner: Learner): void => {
     this.learner = learner;
   };
+
+  noteTheme = (theme: string): void => {
+    this.theme = theme;
+  };
+
+  enterScreen = (key: string): void => {
+    if (key === this.screen.key) return;
+    const now = Date.now();
+    this.closeStretch(now);
+    this.screen = { key, since: now };
+    const d = this.dwell.get(key) ?? { ms: 0, n: 0 };
+    this.dwell.set(key, { ms: d.ms, n: d.n + 1 });
+  };
+
+  /** closeStretch adds the time since the current screen's stretch began to its sum, and starts a new stretch. */
+  private closeStretch(now: number): void {
+    const { key, since } = this.screen;
+    if (!key || since === 0) return;
+    const d = this.dwell.get(key) ?? { ms: 0, n: 0 };
+    this.dwell.set(key, { ms: d.ms + Math.min(now - since, MAX_STRETCH_MS), n: d.n });
+    this.screen.since = now;
+  }
+
+  /** sendDwell queues one screen_time event per screen used since the last time the app was put away. */
+  private sendDwell(): void {
+    const now = Date.now();
+    this.closeStretch(now);
+    this.screen.since = 0;
+    if (this.stored?.on === false) return this.dwell.clear();
+    const sid = this.session.id || this.sessionId(now);
+    this.dwell.forEach(({ ms, n }, key) => {
+      if (ms >= 1000) this.queue.push({ name: EventName.ScreenTime, item: key, value: Math.round(ms / 1000), props: { n }, at: now, sid });
+    });
+    this.dwell.clear();
+  }
 
   private schedule(): void {
     if (this.timer || this.queue.length === 0) return;
@@ -133,7 +192,8 @@ class BatchedUsageData implements UsageData {
     this.timer = null;
     if (!this.stored?.on || !this.learner || this.queue.length === 0) return;
     const events = this.queue.splice(0, BATCH);
-    const body = JSON.stringify({ id: this.stored.id, platform: PLATFORM, ver: APP_VERSION, learner: this.learner, sent: Date.now(), events });
+    const learner = { ...this.learner, theme: this.theme };
+    const body = JSON.stringify({ id: this.stored.id, platform: PLATFORM, ver: APP_VERSION, learner, sent: Date.now(), events });
     fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true })
       .then((r) => {
         if (r.status >= 500) this.requeue(events);

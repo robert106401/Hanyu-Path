@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { EventName } from '../analytics/events';
+import { usageData } from '../analytics/usageData';
 import { Image, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from '../components/Text';
@@ -19,7 +21,14 @@ const COPY = {
  */
 export function VideoShelf(props: { locale: Locale }) {
   const { locale } = props;
-  const [playing, setPlaying] = useState<VideoItem | null>(null);
+  // The video playing and when it was opened.
+  const [open, setOpen] = useState<{ video: VideoItem; since: number } | null>(null);
+  const playing = open?.video ?? null;
+  // Opening a video starts its clock; closing it counts how long it stayed open.
+  const setPlaying = (video: VideoItem | null) => {
+    if (open) usageData.track({ name: EventName.VideoPlay, item: open.video.id, value: Math.round((Date.now() - open.since) / 1000) });
+    setOpen(video ? { video, since: Date.now() } : null);
+  };
   return (
     <View style={styles.wrap}>
       {VIDEOS.map((v) => (

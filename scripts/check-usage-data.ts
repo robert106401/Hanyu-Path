@@ -45,7 +45,7 @@ const post = (body: unknown, country = 'ID') =>
     env: { STATS: db },
   });
 
-const learner = { lang: 'en', line: 'hsk', level: 1, signedIn: false, streak: 0 };
+const learner = { lang: 'en', line: 'hsk', level: 1, signedIn: false, streak: 0, goals: 'hsk+work', theme: 'standard' };
 const device = 'abcdefghij0123456789';
 const visit = 'visit00000000000001x';
 
@@ -69,6 +69,8 @@ async function checkEndpoint() {
   expect(stored.n === 3, `unknown event names are dropped (stored ${stored.n} of 4)`);
   const row = sqlite.prepare('SELECT source, country FROM devices WHERE aid = ?').get(device) as { source: string; country: string };
   expect(row?.source === 'invite' && row.country === 'ID', 'the device row keeps its source and country');
+  const tagged = sqlite.prepare('SELECT goals, theme FROM events WHERE aid = ? LIMIT 1').get(device) as { goals: string; theme: string };
+  expect(tagged?.goals === 'hsk+work' && tagged.theme === 'standard', 'events carry the learner’s goals and look');
   expect((await post({ id: 'Bad Id!', events: [], learner, sent: now })).status === 400, 'a malformed device id is refused');
   expect((await post({ id: device, events: new Array(51).fill({}), learner, sent: now })).status === 400, 'over-long batches are refused');
   const deleted = await onRequestDelete({
@@ -82,8 +84,8 @@ async function checkEndpoint() {
 /** seed fills the database with a month of made-up learners, so every dashboard section has rows. */
 function seed() {
   const insert = sqlite.prepare(
-    `INSERT INTO events (at, day, aid, sid, name, country, lang, platform, ver, line, level, signed, item, value, props)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO events (at, day, aid, sid, name, country, lang, platform, ver, line, level, signed, item, value, props, goals, theme)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   const deviceRow = sqlite.prepare('INSERT INTO devices (aid, first_day, last_day, source, country, lang, platform) VALUES (?, ?, ?, ?, ?, ?, ?)');
   const DAY = 86_400_000;
@@ -91,7 +93,8 @@ function seed() {
   let r = 7;
   const rand = () => ((r = (r * 48271) % 2147483647) / 2147483647);
   const pick = <T,>(list: readonly T[]): T => list[Math.floor(rand() * list.length)];
-  const lessons = ['hsk1-u1-l1', 'hsk1-u1-l2', 'hsk1-u2-l1', 'hsk2-u3-l2', 'life-eat-menu-l1', 'work-first-day-l2', 'study-apply-fair-l1'];
+  const lessons = ['hsk1-u1-l1', 'hsk1-u1-l2', 'hsk1-u2-l1', 'hsk1-u5-l1', 'hsk1-u9-l2', 'hsk2-u3-l2', 'hsk2-u7-l1', 'hsk3-u2-l1', 'life-eat-menu-l1', 'life-go-metro-l2', 'work-first-day-l2', 'study-apply-fair-l1'];
+  const screens = ['learn.hsk', 'learn.hsk.lesson', 'learn.life', 'learn.life.lesson', 'learn.work.lesson', 'review.words', 'review.words.practice', 'review.grammar', 'review.grammar.point', 'review.mistakes', 'review.mistakes.weak', 'review.videos', 'exams', 'exams.paper', 'explore.courses', 'explore.study', 'explore.study.check', 'me', 'me.achievements', 'me.privacy', 'talk'];
   for (let u = 0; u < 160; u++) {
     const aid = `seed${String(u).padStart(12, '0')}`;
     const firstAgo = Math.floor(rand() * 40);
@@ -100,9 +103,14 @@ function seed() {
     const platform = pick(['web', 'web', 'web', 'ios', 'android']);
     const source = pick(['direct', 'invite', 'uper', 'instagram.com', 'tiktok.com', 'direct']);
     const stay = rand();
+    const ver = firstAgo > 12 ? '1.3.0' : '1.4.0';
+    const line = pick(['hsk', 'hsk', 'hsk', 'life', 'work', 'study']);
+    const level = pick([1, 1, 1, 2, 2, 3, 4]);
+    const goals = pick(['hsk', 'hsk+life', 'work', 'hsk+study', 'life']);
+    const theme = pick(['standard', 'standard', 'classic', 'malam']);
     const row = (ago: number, sid: string, name: string, item: string | null, value: number | null, props: unknown) => {
       const at = today - ago * DAY - Math.floor(rand() * 3600_000);
-      insert.run(at, new Date(at).toISOString().slice(0, 10), aid, sid, name, country, lang, platform, '1.2.0', 'hsk', 1, rand() < 0.3 ? 1 : 0, item, value, props === null ? null : JSON.stringify(props));
+      insert.run(at, new Date(at).toISOString().slice(0, 10), aid, sid, name, country, lang, platform, ver, line, level, rand() < 0.3 ? 1 : 0, item, value, props === null ? null : JSON.stringify(props), goals, theme);
     };
     let last = firstAgo;
     for (let ago = firstAgo; ago >= 0; ago--) {
@@ -111,6 +119,7 @@ function seed() {
       const sid = `s${aid}${ago}`.slice(0, 30);
       if (ago === firstAgo) {
         row(ago, sid, 'first_open', source, null, null);
+        for (const step of ['goal', 'level', 'tour'].slice(0, 1 + Math.floor(rand() * 3))) row(ago, sid, 'onboard_step', step, null, null);
         if (rand() < 0.85) row(ago, sid, 'goals_chosen', 'hsk', null, { goals: ['hsk'] });
       }
       row(ago, sid, 'session_start', null, firstAgo - ago, null);
@@ -129,20 +138,48 @@ function seed() {
       }
       if (rand() < 0.1) row(ago, sid, 'link_open', pick(['uper_courses', 'uper_whatsapp', 'uper_class']), null, null);
       if (rand() < 0.05) row(ago, sid, 'plan_pick', pick(['Plus', 'Pro']), null, null);
+      for (let k = 0; k < 4; k++) row(ago, sid, 'screen_time', pick(screens), 5 + Math.floor(rand() * 400), { n: 1 + Math.floor(rand() * 3) });
+      if (rand() < 0.3) row(ago, sid, 'level_view', pick(['learn', 'exams']), pick([1, 2, 3, 4]), null);
+      if (rand() < 0.2) row(ago, sid, 'grammar_open', pick(['1', '2', '15', '42']), null, null);
+      if (rand() < 0.25) row(ago, sid, 'word_open', pick(['ni3hao3', 'xie4xie', 'peng2you']), null, null);
+      if (rand() < 0.1) row(ago, sid, 'video_play', pick(['lina-1', 'lina-2']), 20 + Math.floor(rand() * 200), null);
+      if (rand() < 0.03) row(ago, sid, 'theme_change', pick(['classic', 'malam']), null, null);
+      if (rand() < 0.05) {
+        row(ago, sid, 'exam_part', 'hsk1-set1', 600 + Math.floor(rand() * 200), { part: 'listening', at: 0 });
+        row(ago, sid, 'exam_part', 'hsk1-set1', 900 + Math.floor(rand() * 400), { part: 'reading', at: 1 });
+      }
     }
     const day = (ago: number) => new Date(today - ago * DAY).toISOString().slice(0, 10);
     deviceRow.run(aid, day(firstAgo), day(last), source, country, lang, platform);
   }
 }
 
+const ALL = { days: 30, country: '', lang: '', platform: '', ver: '', level: '', line: '', signed: '', cohort: '' };
+
 async function main() {
+  // A table made by 1.3.0, before the goals and look columns, must gain them.
+  sqlite.exec(`CREATE TABLE events (at INTEGER NOT NULL, day TEXT NOT NULL, aid TEXT NOT NULL, sid TEXT NOT NULL, name TEXT NOT NULL,
+    country TEXT NOT NULL, lang TEXT NOT NULL, platform TEXT NOT NULL, ver TEXT NOT NULL, line TEXT NOT NULL, level INTEGER NOT NULL,
+    signed INTEGER NOT NULL, item TEXT, value REAL, props TEXT)`);
   await ensureUsageSchema(db);
+  const columns = (sqlite.prepare('PRAGMA table_info(events)').all() as { name: string }[]).map((c) => c.name);
+  expect(columns.includes('goals') && columns.includes('theme'), 'an older events table gains the goals and theme columns');
   await checkEndpoint();
   seed();
-  const data = await dashboard(db, { days: 30, country: '', lang: '', platform: '' });
+  const data = await dashboard(db, ALL);
   for (const [name, rows] of Object.entries(data.sections)) expect(rows.length > 0, `dashboard section ${name} has rows`);
-  const sliced = await dashboard(db, { days: 7, country: 'ID', lang: 'id', platform: 'web' });
-  expect(Number(sliced.sections.totals[0].active) < Number(data.sections.totals[0].active), 'filters narrow the dashboard');
+  const active = (d: typeof data) => Number(d.sections.totals[0].active);
+  const sliced = await dashboard(db, { ...ALL, days: 7, country: 'ID', lang: 'id', platform: 'web' });
+  expect(active(sliced) < active(data), 'filters narrow the dashboard');
+  for (const filter of [{ ver: '1.4.0' }, { level: '2' }, { line: 'life' }, { signed: '1' }, { cohort: 'new' }, { cohort: 'old' }]) {
+    const one = await dashboard(db, { ...ALL, ...filter });
+    expect(active(one) > 0 && active(one) < active(data), `the ${JSON.stringify(filter)} filter narrows the dashboard`);
+  }
+  const areas = data.sections.areas.map((r) => r.k);
+  expect(['learn', 'review', 'exams', 'explore', 'me', 'talk'].every((a) => areas.includes(a)), 'screen time is ranked by area');
+  expect(data.sections.parts.some((r) => r.k === 'review.grammar'), 'screen time is ranked by part');
+  expect(data.sections.areaBy.some((r) => r.d === 'level' && r.v === '2'), 'the cross table splits areas by level');
+  expect(data.sections.examParts.length === 2, `exam part times are grouped by part (got ${data.sections.examParts.length} rows)`);
   const out = process.argv[2];
   if (out) writeFileSync(out, JSON.stringify({ admin: 'demo@example.com', ...data }, null, 1));
   console.log(failures === 0 ? `✓ usage data: endpoint checks and ${Object.keys(data.sections).length} dashboard sections OK` : `${failures} problem(s)`);

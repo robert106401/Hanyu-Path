@@ -83,7 +83,9 @@ export function AccountScreen(props: {
   const [page, setPageState] = useState<MePage>(MePage.Overview);
   // Me's pages are counted as views, like tabs (docs/analytics.md).
   const setPage = (next: MePage) => {
-    if (next !== MePage.Overview) usageData.track({ name: EventName.View, item: `me.${next}` });
+    // Going back to the overview is timed but not counted as a view again.
+    if (next === MePage.Overview) usageData.enterScreen('me');
+    else usageData.track({ name: EventName.View, item: `me.${next}` });
     setPageState(next);
   };
   const passed = passedLessons(props.progress);

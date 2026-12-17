@@ -9,6 +9,7 @@ export const learnerOf = (p: Progress, signedIn: boolean): Learner => ({
   level: currentLevel(p),
   signedIn,
   streak: p.streak.days,
+  goals: [...p.goals].sort().join('+'),
 });
 
 /**

@@ -5,22 +5,66 @@ import type { D1, D1Statement } from './d1';
  * for one period and one slice of learners, in a single round trip to D1.
  */
 
-/** Filters choose the period (the last `days` UTC days up to today) and the slice of learners; empty strings mean all. */
-export type Filters = { days: number; country: string; lang: string; platform: string };
+/**
+ * Filters choose the period (the last `days` UTC days up to today) and the slice of learners; empty
+ * strings mean all. ver, level and line are those the learner was on when the event happened; signed
+ * is "1" or "0"; cohort is "new" (events on a device's first day) or "old" (every later day).
+ */
+export type Filters = {
+  days: number;
+  country: string;
+  lang: string;
+  platform: string;
+  ver: string;
+  level: string;
+  line: string;
+  signed: string;
+  cohort: string;
+};
+
+/** Cohort is the new-or-returning filter's values. */
+export const Cohort = { New: 'new', Old: 'old' } as const;
 
 /** Row is one result row; columns are named in each query. */
 type Row = Record<string, string | number | null>;
 
-/** Dashboard is what the endpoint returns: the period, then one list of rows per section. */
-export type Dashboard = { from: string; to: string; sections: Record<string, Row[]> };
+/** Dashboard is what the endpoint returns: the period, the period before it (for the totals' change), then one list of rows per section. */
+export type Dashboard = { from: string; to: string; prevFrom: string; prevTo: string; sections: Record<string, Row[]> };
 
 /** LEARNING is the events whose value is seconds spent learning. */
 const LEARNING = "('lesson_done','practice_done')";
 
-/** F filters events (alias e) to the period and slice; every query binds ?1 from, ?2 to, ?3 country, ?4 lang, ?5 platform. */
-const F = "e.day >= ?1 AND e.day <= ?2 AND (?3 = '' OR e.country = ?3) AND (?4 = '' OR e.lang = ?4) AND (?5 = '' OR e.platform = ?5)";
-/** DF filters devices (alias d) that first opened the app in the period, in the slice. */
-const DF = "d.first_day >= ?1 AND d.first_day <= ?2 AND (?3 = '' OR d.country = ?3) AND (?4 = '' OR d.lang = ?4) AND (?5 = '' OR d.platform = ?5)";
+/**
+ * SLICE filters events (alias e) to the slice of learners, without the period. Every query binds
+ * ?1 from, ?2 to, ?3 country, ?4 lang, ?5 platform, ?6 version, ?7 level, ?8 line, ?9 signed in,
+ * ?10 cohort, and must use ?10, since SQLite rejects values bound past the highest one used.
+ */
+const SLICE = `(?3 = '' OR e.country = ?3) AND (?4 = '' OR e.lang = ?4) AND (?5 = '' OR e.platform = ?5)
+  AND (?6 = '' OR e.ver = ?6) AND (?7 = '' OR e.level = CAST(?7 AS INTEGER)) AND (?8 = '' OR e.line = ?8)
+  AND (?9 = '' OR e.signed = CAST(?9 AS INTEGER))
+  AND (?10 = '' OR (e.day = (SELECT v.first_day FROM devices v WHERE v.aid = e.aid)) = (?10 = 'new'))`;
+/** F filters events (alias e) to the period and slice. */
+const F = `e.day >= ?1 AND e.day <= ?2 AND ${SLICE}`;
+/**
+ * DF filters devices (alias d) that first opened the app in the period, in the slice: version, level,
+ * line and sign-in are matched on any of the device's events in the period; returning learners have none.
+ */
+const DF = `d.first_day >= ?1 AND d.first_day <= ?2 AND (?3 = '' OR d.country = ?3) AND (?4 = '' OR d.lang = ?4) AND (?5 = '' OR d.platform = ?5)
+  AND ?10 <> 'old'
+  AND (?6 || ?7 || ?8 || ?9 = '' OR EXISTS (SELECT 1 FROM events x WHERE x.aid = d.aid AND x.day >= ?1 AND x.day <= ?2
+    AND (?6 = '' OR x.ver = ?6) AND (?7 = '' OR x.level = CAST(?7 AS INTEGER)) AND (?8 = '' OR x.line = ?8) AND (?9 = '' OR x.signed = CAST(?9 AS INTEGER))))`;
+
+/** AREA is a screen_time key's first level ("review" of "review.grammar.point"). */
+const AREA = "CASE WHEN instr(item, '.') = 0 THEN item ELSE substr(item, 1, instr(item, '.') - 1) END";
+/** PART is a screen_time key's first two levels ("review.grammar" of "review.grammar.point"). */
+const PART = `CASE WHEN instr(item, '.') = 0 OR instr(substr(item, instr(item, '.') + 1), '.') = 0 THEN item
+  ELSE substr(item, 1, instr(item, '.') + instr(substr(item, instr(item, '.') + 1), '.') - 1) END`;
+/** CROSS_DIMENSIONS are the columns the area cross table can be split by. */
+const CROSS_DIMENSIONS = ['level', 'line', 'ver', 'platform', 'lang', 'signed', 'goals', 'theme'];
+
+/** screenTime is a ranking of screen_time by one key expression: people, openings, total and average seconds. */
+const screenTime = (key: string) => `SELECT ${key} AS k, COUNT(DISTINCT aid) AS users, SUM(json_extract(props, '$.n')) AS opens, SUM(value) AS seconds
+    FROM events e WHERE ${F} AND name = 'screen_time' GROUP BY k ORDER BY seconds DESC LIMIT 200`;
 
 /** did is an SQL test that device d has at least one event named in names, for funnels and activation. */
 const did = (names: string) => `EXISTS (SELECT 1 FROM events x WHERE x.aid = d.aid AND x.name IN (${names}))`;
@@ -40,7 +84,7 @@ const QUERIES: Record<string, string> = {
     FROM events e WHERE ${F} GROUP BY day ORDER BY day`,
   stickiness: `SELECT COUNT(DISTINCT CASE WHEN day = ?2 THEN aid END) AS dau, COUNT(DISTINCT CASE WHEN day > date(?2, '-7 day') THEN aid END) AS wau,
       COUNT(DISTINCT aid) AS mau
-    FROM events e WHERE e.day > date(?2, '-30 day') AND e.day <= ?2 AND ?1 = ?1 AND (?3 = '' OR e.country = ?3) AND (?4 = '' OR e.lang = ?4) AND (?5 = '' OR e.platform = ?5)`,
+    FROM events e WHERE e.day > date(?2, '-30 day') AND e.day <= ?2 AND ?1 = ?1 AND ${SLICE}`,
   depth: `SELECT CASE WHEN n = 1 THEN '1' WHEN n <= 3 THEN '2-3' WHEN n <= 7 THEN '4-7' WHEN n <= 14 THEN '8-14' ELSE '15+' END AS bucket, COUNT(*) AS users
     FROM (SELECT aid, COUNT(DISTINCT day) AS n FROM events e WHERE ${F} GROUP BY aid) GROUP BY bucket ORDER BY MIN(n)`,
   visits: `SELECT COUNT(*) AS visits, AVG(span) AS avgMs, AVG(n) AS avgEvents
@@ -62,7 +106,37 @@ const QUERIES: Record<string, string> = {
   languages: `SELECT lang AS k, COUNT(DISTINCT aid) AS users, SUM(name = 'lesson_done') AS lessons FROM events e WHERE ${F} GROUP BY k ORDER BY users DESC`,
   platforms: `SELECT platform AS k, COUNT(DISTINCT aid) AS users, SUM(name = 'lesson_done') AS lessons FROM events e WHERE ${F} GROUP BY k ORDER BY users DESC`,
   levels: `SELECT level AS k, COUNT(DISTINCT aid) AS users FROM events e WHERE ${F} GROUP BY k ORDER BY k`,
-  versions: `SELECT ver AS k, COUNT(DISTINCT aid) AS users FROM events e WHERE ${F} GROUP BY k ORDER BY users DESC LIMIT 8`,
+  versions: `SELECT e.ver AS k, COUNT(DISTINCT e.aid) AS users, COUNT(DISTINCT CASE WHEN e.name = 'first_open' THEN e.aid END) AS newUsers,
+      SUM(e.name = 'lesson_done') * 1.0 / COUNT(DISTINCT e.aid) AS lessonsPer,
+      SUM(CASE WHEN e.name = 'screen_time' THEN e.value ELSE 0 END) * 1.0 / COUNT(DISTINCT e.aid) AS secondsPer,
+      (SELECT COUNT(*) FROM events f WHERE f.name = 'first_open' AND f.ver = e.ver AND f.day >= ?1 AND f.day < ?2) AS d1Due,
+      (SELECT COUNT(*) FROM events f WHERE f.name = 'first_open' AND f.ver = e.ver AND f.day >= ?1 AND f.day < ?2
+        AND EXISTS (SELECT 1 FROM events x WHERE x.aid = f.aid AND x.day = date(f.day, '+1 day'))) AS d1
+    FROM events e WHERE ${F} GROUP BY e.ver ORDER BY e.ver DESC LIMIT 12`,
+  areas: screenTime(AREA),
+  parts: screenTime(PART),
+  screens: screenTime('item'),
+  areaBy: `WITH s AS (SELECT aid, value, ${AREA} AS area, ${CROSS_DIMENSIONS.join(', ')} FROM events e WHERE ${F} AND name = 'screen_time')
+    ${CROSS_DIMENSIONS.map((d) => `SELECT '${d}' AS d, CAST(${d} AS TEXT) AS v, area AS k, COUNT(DISTINCT aid) AS users, SUM(value) AS seconds FROM s GROUP BY v, k`).join('\n    UNION ALL ')}`,
+  lessons: `SELECT item AS k, SUM(name = 'lesson_start') AS starts, SUM(name = 'lesson_done') AS done, SUM(name = 'lesson_quit') AS quits,
+      COUNT(DISTINCT aid) AS learners, AVG(CASE WHEN name = 'lesson_done' THEN value END) AS avgSeconds
+    FROM events e WHERE ${F} AND name IN ('lesson_start','lesson_done','lesson_quit') GROUP BY item ORDER BY item LIMIT 3000`,
+  reach: `WITH r AS (SELECT aid, substr(item, 4, 1) AS lv, MAX(CAST(substr(item, instr(item, '-u') + 2) AS INTEGER)) AS u
+      FROM events e WHERE ${F} AND name = 'lesson_done' AND item GLOB 'hsk[1-6]-u*' GROUP BY aid, lv)
+    SELECT lv, u, COUNT(*) AS users FROM r GROUP BY lv, u ORDER BY lv, u`,
+  levelViews: `SELECT item AS area, CAST(value AS INTEGER) AS k, COUNT(*) AS times, COUNT(DISTINCT aid) AS users
+    FROM events e WHERE ${F} AND name = 'level_view' GROUP BY area, k ORDER BY area, k`,
+  grammar: `SELECT item AS k, COUNT(*) AS times, COUNT(DISTINCT aid) AS users FROM events e WHERE ${F} AND name = 'grammar_open'
+    GROUP BY k ORDER BY users DESC, times DESC LIMIT 20`,
+  words: `SELECT item AS k, COUNT(*) AS times, COUNT(DISTINCT aid) AS users FROM events e WHERE ${F} AND name = 'word_open'
+    GROUP BY k ORDER BY users DESC, times DESC LIMIT 20`,
+  videos: `SELECT item AS k, COUNT(*) AS plays, COUNT(DISTINCT aid) AS users, AVG(value) AS avgSeconds, SUM(value) AS seconds
+    FROM events e WHERE ${F} AND name = 'video_play' GROUP BY k ORDER BY users DESC`,
+  examParts: `SELECT item AS k, json_extract(props, '$.part') AS part, json_extract(props, '$.at') AS idx, COUNT(*) AS n, AVG(value) AS avgSeconds
+    FROM events e WHERE ${F} AND name = 'exam_part' GROUP BY k, part, idx ORDER BY k, idx`,
+  onboarding: `SELECT item AS k, COUNT(DISTINCT aid) AS users FROM events e WHERE ${F} AND name = 'onboard_step' GROUP BY k`,
+  goals: `SELECT goals AS k, COUNT(DISTINCT aid) AS users FROM events e WHERE ${F} GROUP BY k ORDER BY users DESC LIMIT 20`,
+  themes: `SELECT theme AS k, COUNT(DISTINCT aid) AS users, SUM(name = 'theme_change') AS picks FROM events e WHERE ${F} GROUP BY k ORDER BY users DESC`,
   courses: `SELECT substr(item, 1, instr(item, '-') - 1) AS k, SUM(name = 'lesson_start') AS starts, SUM(name = 'lesson_done') AS done,
       SUM(name = 'lesson_quit') AS quits, COUNT(DISTINCT CASE WHEN name = 'lesson_done' THEN aid END) AS learners,
       AVG(CASE WHEN name = 'lesson_done' THEN value END) AS avgSeconds
@@ -88,23 +162,33 @@ const QUERIES: Record<string, string> = {
   options: `SELECT 'country' AS f, country AS v, COUNT(DISTINCT aid) AS users FROM events e WHERE e.day > date(?2, '-90 day') AND ?1 = ?1 GROUP BY country
     UNION ALL SELECT 'lang', lang, COUNT(DISTINCT aid) FROM events e WHERE e.day > date(?2, '-90 day') GROUP BY lang
     UNION ALL SELECT 'platform', platform, COUNT(DISTINCT aid) FROM events e WHERE e.day > date(?2, '-90 day') GROUP BY platform
+    UNION ALL SELECT 'ver', ver, COUNT(DISTINCT aid) FROM events e WHERE e.day > date(?2, '-90 day') GROUP BY ver
+    UNION ALL SELECT 'level', CAST(level AS TEXT), COUNT(DISTINCT aid) FROM events e WHERE e.day > date(?2, '-90 day') GROUP BY level
+    UNION ALL SELECT 'line', line, COUNT(DISTINCT aid) FROM events e WHERE e.day > date(?2, '-90 day') GROUP BY line
     ORDER BY f, users DESC`,
+  /** quota counts today's events, each about three rows written in D1 (the row and its two indexes). */
+  quota: `SELECT COUNT(*) AS events FROM events WHERE day = ?2 AND ?1 = ?1`,
 };
 
+/** UNSLICED are the sections that take only the period (?1, ?2), not the slice. */
+const UNSLICED = new Set(['options', 'quota']);
+
+const DAY_MS = 24 * 60 * 60 * 1000;
 const utcDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 
-/** dashboard runs every section's query for the filters and returns their rows by section. */
+/** dashboard runs every section's query for the filters and returns their rows by section, plus the totals of the period before. */
 export async function dashboard(db: D1, filters: Filters): Promise<Dashboard> {
   const now = Date.now();
   const to = utcDay(now);
-  const from = utcDay(now - (filters.days - 1) * 24 * 60 * 60 * 1000);
+  const from = utcDay(now - (filters.days - 1) * DAY_MS);
+  const prevTo = utcDay(now - filters.days * DAY_MS);
+  const prevFrom = utcDay(now - (2 * filters.days - 1) * DAY_MS);
+  const slice = [filters.country, filters.lang, filters.platform, filters.ver, filters.level, filters.line, filters.signed, filters.cohort];
   const names = Object.keys(QUERIES);
-  const statements: D1Statement[] = names.map((name) => {
-    const sql = QUERIES[name];
-    // The options list uses only the first two values; SQLite rejects binding past the highest one used.
-    const binds = name === 'options' ? [from, to] : [from, to, filters.country, filters.lang, filters.platform];
-    return db.prepare(sql).bind(...binds);
-  });
+  const statements: D1Statement[] = names.map((name) => db.prepare(QUERIES[name]).bind(from, to, ...(UNSLICED.has(name) ? [] : slice)));
+  statements.push(db.prepare(QUERIES.totals).bind(prevFrom, prevTo, ...slice));
   const results = await db.batch<Row>(statements);
-  return { from, to, sections: Object.fromEntries(names.map((name, i) => [name, results[i].results])) };
+  const sections = Object.fromEntries(names.map((name, i) => [name, results[i].results]));
+  sections.prevTotals = results[names.length].results;
+  return { from, to, prevFrom, prevTo, sections };
 }
