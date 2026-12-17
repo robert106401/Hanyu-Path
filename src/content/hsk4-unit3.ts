@@ -688,7 +688,7 @@ export const HSK4_UNIT3: Unit = {
           speaker: Character.Li,
           prompt: say(
             [
-              '丽娜',
+              '李明',
               '，',
               '你',
               '好',
@@ -722,7 +722,7 @@ export const HSK4_UNIT3: Unit = {
               '不',
               '合格',
               '。',
-              '丽娜',
+              '李明',
               '的',
               '口语',
               '考',
@@ -731,8 +731,8 @@ export const HSK4_UNIT3: Unit = {
               '分',
               '？',
             ],
-            'Hello Rina! Your midterm results are out. Written exam: 80; speaking: 90. Both are passes. Below 60 is a fail. What did Rina get in speaking?',
-            'Halo Rina! Hasil ujian tengah semestermu sudah keluar. Ujian tertulis 80, berbicara 90, keduanya lulus. Di bawah 60 tidak lulus. Berapa nilai berbicara Rina?',
+            'Hello Li Ming! Your midterm results are out. Written exam: 80; speaking: 90. Both are passes. Below 60 is a fail. What did Li Ming get in speaking?',
+            'Halo Li Ming! Hasil ujian tengah semestermu sudah keluar. Ujian tertulis 80, berbicara 90, keduanya lulus. Di bawah 60 tidak lulus. Berapa nilai berbicara Li Ming?',
           ),
           options: [
             say(['九', '十', '分', '。'], 'Ninety.', 'Sembilan puluh.'),
