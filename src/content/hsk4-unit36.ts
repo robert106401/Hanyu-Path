@@ -253,7 +253,7 @@ export const HSK4_UNIT36: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['你', '觉得', '自己', '适合', '做', '什么', '？'],
             'What do you think you are suited to do?',
@@ -525,7 +525,7 @@ export const HSK4_UNIT36: Unit = {
         { kind: K.Listen, word: '能力', options: ['能力', '努力', '经理'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '丽娜',

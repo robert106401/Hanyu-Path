@@ -252,7 +252,7 @@ export const HSK4_U2_SCENES: Record<keyof typeof HSK4_U2_WORDS, () => ReactNode>
     <G>
       <Backdrop color={COLORS.goldSoft} />
       <Board x={50} y={10} w={100} h={56} text="一 二 三" size={16} />
-      <Person who="wang" x={0} y={30} size={76} />
+      <Person who="liu" x={0} y={30} size={76} />
       <Path d="M62 66 L84 44" stroke="#8B5A2B" strokeWidth={4} strokeLinecap="round" />
       <Person who="rina" x={92} y={70} size={50} />
     </G>
@@ -260,7 +260,7 @@ export const HSK4_U2_SCENES: Record<keyof typeof HSK4_U2_WORDS, () => ReactNode>
   教师: () => (
     <G>
       <Backdrop color={COLORS.redSoft} />
-      <Person who="wang" x={30} y={20} size={92} />
+      <Person who="liu" x={30} y={20} size={92} />
       <Book x={110} y={70} w={30} h={38} color={COLORS.jade} />
       <Sparkle x={24} y={30} r={7} />
     </G>
@@ -269,14 +269,14 @@ export const HSK4_U2_SCENES: Record<keyof typeof HSK4_U2_WORDS, () => ReactNode>
     <G>
       <Backdrop color={COLORS.jadeSoft} />
       <Person who="li" x={0} y={50} size={62} />
-      <Person who="wang" x={46} y={28} size={70} />
+      <Person who="liu" x={46} y={28} size={70} />
       <Person who="rina" x={98} y={50} size={62} />
     </G>
   ),
   点名: () => (
     <G>
       <Backdrop color={COLORS.skySoft} />
-      <Person who="wang" x={0} y={36} size={72} />
+      <Person who="liu" x={0} y={36} size={72} />
       <Rect x={58} y={60} width={34} height={44} rx={4} fill="#fff" stroke={INK} strokeWidth={1.8} />
       {[0, 1, 2].map((i) => (
         <Path key={i} d={`M64 ${72 + i * 10} h22`} stroke={COLORS.lineEdge} strokeWidth={2.4} />
@@ -299,7 +299,7 @@ export const HSK4_U2_SCENES: Record<keyof typeof HSK4_U2_WORDS, () => ReactNode>
   教授: () => (
     <G>
       <Backdrop color="#E9E4F7" />
-      <Person who="wang" x={30} y={30} size={90} />
+      <Person who="liu" x={30} y={30} size={90} />
       <Cap x={75} y={30} s={0.8} />
       <Book x={120} y={66} w={28} h={40} color={COLORS.red} />
     </G>
@@ -318,7 +318,7 @@ export const HSK4_U2_SCENES: Record<keyof typeof HSK4_U2_WORDS, () => ReactNode>
   院长: () => (
     <G>
       <Backdrop color={COLORS.goldSoft} />
-      <Person who="wang" x={36} y={16} size={88} />
+      <Person who="liu" x={36} y={16} size={88} />
       <Rect x={14} y={84} width={132} height={26} rx={4} fill="#8B5A2B" stroke={INK} strokeWidth={2} />
       <Rect x={56} y={76} width={48} height={14} rx={3} fill={COLORS.gold} stroke={INK} strokeWidth={1.6} />
       <Path d="M64 83 h32" stroke={INK} strokeWidth={2} />

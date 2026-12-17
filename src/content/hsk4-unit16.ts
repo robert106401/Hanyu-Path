@@ -6,12 +6,12 @@ const say = (tokens: readonly Token[], en: string, id: string): Sentence => ({ t
 const HSK4_U16_TEXT: Passage = {
   title: { en: 'My first Peking opera', id: 'Opera Peking pertamaku' },
   lines: [
-    { sentence: say(['从', '云南', '回', '到', '北京', '以后', '，', '王', '老师', '请', '我们', '去', '剧院', '看', '京剧', '。'], 'After we got back to Beijing from Yunnan, Teacher Wang took us to the theatre to see Peking opera.', 'Setelah kembali dari Yunnan ke Beijing, Guru Wang mengajak kami ke teater menonton opera Peking.') },
+    { sentence: say(['从', '云南', '回', '到', '北京', '以后', '，', '刘', '老师', '请', '我们', '去', '剧院', '看', '京剧', '。'], 'After we got back to Beijing from Yunnan, Teacher Liu took us to the theatre to see Peking opera.', 'Setelah kembali dari Yunnan ke Beijing, Guru Liu mengajak kami ke teater menonton opera Peking.') },
     { sentence: say(['以前', '我', '只_zhi', '在', '电视', '上', '看', '过_guo', '，', '这', '是', '我', '第', '一', '次', '在', '剧院', '观看', '京剧', '演出', '。'], 'I\'d only seen it on TV before; this was my first time watching a live performance in a theatre.', 'Dulu aku hanya pernah melihatnya di TV; ini pertama kalinya aku menonton pertunjukan opera Peking di teater.') },
     { sentence: say(['我们', '的', '座位', '在', '第', '三', '排', '，', '离', '演员', '很', '近', '。'], 'Our seats were in the third row, very close to the actors.', 'Kursi kami di baris ketiga, sangat dekat dengan para pemain.') },
     { sentence: say(['演员', '的', '衣服', '非常', '漂亮', '，', '颜色', '非常', '多', '，', '好看', '极', '了', '。'], 'The actors\' costumes were beautiful, in so many colours, absolutely gorgeous.', 'Kostum para pemain sangat indah, warnanya banyak sekali, cantik sekali.') },
     { sentence: say(['虽然', '我', '听', '不', '太', '懂', '他们', '唱', '的', '是', '什么', '，', '可是', '我', '觉得', '很', '精彩', '。'], 'Although I couldn\'t really understand what they were singing, I thought it was wonderful.', 'Meskipun aku kurang mengerti apa yang mereka nyanyikan, aku merasa pertunjukannya luar biasa.') },
-    { sentence: say(['王', '老师', '说', '，', '唱', '京剧', '要', '从小', '练习', '，', '这', '是', '真', '功夫', '。'], 'Teacher Wang said you have to practise Peking opera from childhood; it\'s real skill.', 'Guru Wang bilang menyanyi opera Peking harus berlatih sejak kecil; itu keterampilan sejati.') },
+    { sentence: say(['刘', '老师', '说', '，', '唱', '京剧', '要', '从小', '练习', '，', '这', '是', '真', '功夫', '。'], 'Teacher Liu said you have to practise Peking opera from childhood; it\'s real skill.', 'Guru Liu bilang menyanyi opera Peking harus berlatih sejak kecil; itu keterampilan sejati.') },
     { sentence: say(['演出', '结束', '的', '时候', '，', '观众', '都', '站_stand', '起来', '了', '，', '我', '也', '非常', '激动', '。'], 'When the show ended, the audience all stood up, and I was very moved too.', 'Saat pertunjukan selesai, semua penonton berdiri, aku juga sangat terharu.') },
     { sentence: say(['回', '家', '的', '路上', '，', '我', '一直', '在', '想', '，', '这么', '美', '的', '艺术', '，', '谁', '会', '不', '喜欢', '呢', '？'], 'On the way home I kept thinking: who wouldn\'t love such beautiful art?', 'Di jalan pulang aku terus berpikir: seni seindah ini, siapa yang tidak suka?') },
     { sentence: say(['这个', '学期', '我', '开始', '学', '钢琴', '了', '，', '每', '个', '星期', '上', '两', '次', '课', '。'], 'This term I\'ve started piano lessons, twice a week.', 'Semester ini aku mulai belajar piano, dua kali seminggu.') },
@@ -551,7 +551,7 @@ export const HSK4_UNIT16: Unit = {
               say(['在', '剧院'], 'At a theatre', 'Di teater'),
               say(['在', '电视', '上'], 'On TV', 'Di TV'),
               say(['在', '学校'], 'At school', 'Di sekolah'),
-              say(['在', '王', '老师', '家'], 'At Teacher Wang\'s home', 'Di rumah Guru Wang'),
+              say(['在', '刘', '老师', '家'], 'At Teacher Liu\'s home', 'Di rumah Guru Liu'),
             ],
             answer: 1,
           },
@@ -561,7 +561,7 @@ export const HSK4_UNIT16: Unit = {
           kind: K.ReadPassage,
           passage: HSK4_U16_TEXT,
           question: {
-            prompt: say(['王', '老师', '说', '唱', '京剧', '要', '怎么样', '？'], 'What did Teacher Wang say about singing Peking opera?', 'Apa kata Guru Wang tentang menyanyi opera Peking?'),
+            prompt: say(['刘', '老师', '说', '唱', '京剧', '要', '怎么样', '？'], 'What did Teacher Liu say about singing Peking opera?', 'Apa kata Guru Liu tentang menyanyi opera Peking?'),
             options: [
               say(['要', '从小', '练习'], 'You must practise from childhood', 'Harus berlatih sejak kecil'),
               say(['很', '容易', '学'], 'It\'s easy to learn', 'Mudah dipelajari'),
@@ -620,7 +620,7 @@ export const HSK4_UNIT16: Unit = {
         {
           kind: K.Order,
           items: [
-            say(['王', '老师', '请', '他们', '去', '剧院', '看', '京剧', '。'], 'Teacher Wang took them to see Peking opera.', 'Guru Wang mengajak mereka menonton opera Peking.'),
+            say(['刘', '老师', '请', '他们', '去', '剧院', '看', '京剧', '。'], 'Teacher Liu took them to see Peking opera.', 'Guru Liu mengajak mereka menonton opera Peking.'),
             say(['他们', '坐', '在', '第', '三', '排', '，', '离', '演员', '很', '近', '。'], 'They sat in the third row, close to the actors.', 'Mereka duduk di baris ketiga, dekat para pemain.'),
             say(['演出', '非常', '精彩', '。'], 'The performance was wonderful.', 'Pertunjukannya luar biasa.'),
             say(['演出', '结束', '的', '时候', '，', '观众', '都', '站_stand', '起来', '了', '。'], 'When it ended, the audience all stood up.', 'Saat selesai, semua penonton berdiri.'),

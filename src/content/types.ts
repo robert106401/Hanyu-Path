@@ -43,6 +43,8 @@ export type Token = WordId | Punct;
 export const Character = {
   Rina: 'rina',
   Wang: 'wang',
+  /** Liu is 刘老师, Rina's Chinese teacher in Beijing (HSK 4); 王老师 stays in Jakarta. */
+  Liu: 'liu',
   Li: 'li',
   /** Waiter is the restaurant server of the life line's eating scenes. */
   Waiter: 'waiter',

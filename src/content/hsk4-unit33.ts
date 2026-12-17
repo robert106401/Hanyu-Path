@@ -528,7 +528,7 @@ export const HSK4_UNIT33: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['你', '究竟', '为什么', '想', '放弃', '？'],
             'Why exactly do you want to give up?',
@@ -622,7 +622,7 @@ export const HSK4_UNIT33: Unit = {
         { kind: K.Listen, word: '积极', options: ['积极', '复杂', '即使'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '丽娜',

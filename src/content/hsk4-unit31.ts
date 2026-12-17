@@ -634,7 +634,7 @@ export const HSK4_UNIT31: Unit = {
         { kind: K.Listen, word: '毛巾', options: ['毛巾', '纸巾', '牙膏'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '丽娜', '跟', '经理', '去', '南方', '出差', '了', '一', '趟', '。',

@@ -23,13 +23,13 @@ const HSK4_U8_TEXT: Passage = {
 const HSK4_U8_TALK: Passage = {
   title: { en: 'At the clinic', id: 'Di klinik' },
   lines: [
-    { speaker: Character.Wang, sentence: say(['丽娜', '，', '你', '哪儿', '不', '舒服', '？'], 'Rina, where does it hurt?', 'Rina, bagian mana yang sakit?') },
-    { speaker: Character.Rina, sentence: say(['王', '老师', '，', '我', '今天', '早上', '踢', '球', '的', '时候', '受伤', '了', '。'], 'Teacher Wang, I got hurt playing football this morning.', 'Guru Wang, aku cedera waktu main bola tadi pagi.') },
-    { speaker: Character.Wang, sentence: say(['让', '我', '看', '看', '。', '你', '的', '胳膊', '流', '血', '了', '！'], 'Let me see. Your arm is bleeding!', 'Coba kulihat. Lenganmu berdarah!') },
+    { speaker: Character.Liu, sentence: say(['丽娜', '，', '你', '哪儿', '不', '舒服', '？'], 'Rina, where does it hurt?', 'Rina, bagian mana yang sakit?') },
+    { speaker: Character.Rina, sentence: say(['刘', '老师', '，', '我', '今天', '早上', '踢', '球', '的', '时候', '受伤', '了', '。'], 'Teacher Liu, I got hurt playing football this morning.', 'Guru Liu, aku cedera waktu main bola tadi pagi.') },
+    { speaker: Character.Liu, sentence: say(['让', '我', '看', '看', '。', '你', '的', '胳膊', '流', '血', '了', '！'], 'Let me see. Your arm is bleeding!', 'Coba kulihat. Lenganmu berdarah!') },
     { speaker: Character.Rina, sentence: say(['不', '太', '痛', '，', '只是', '流', '了', '一点儿', '血', '。'], 'It doesn\'t hurt much; it\'s just bleeding a little.', 'Tidak terlalu sakit, cuma sedikit berdarah.') },
-    { speaker: Character.Wang, sentence: say(['还是', '去', '医院', '看', '看', '吧', '，', '要', '注意', '卫生', '。'], 'You\'d better have it looked at in hospital. You must keep it clean.', 'Sebaiknya diperiksa di rumah sakit, harus dijaga kebersihannya.') },
+    { speaker: Character.Liu, sentence: say(['还是', '去', '医院', '看', '看', '吧', '，', '要', '注意', '卫生', '。'], 'You\'d better have it looked at in hospital. You must keep it clean.', 'Sebaiknya diperiksa di rumah sakit, harus dijaga kebersihannya.') },
     { speaker: Character.Rina, sentence: say(['好', '的', '，', '我', '下', '了', '课', '就', '去', '。'], 'OK, I\'ll go after class.', 'Baik, aku pergi sesudah kelas.') },
-    { speaker: Character.Wang, sentence: say(['别', '等', '了', '，', '现在', '就', '去', '吧', '，', '我', '和', '你', '一起', '去', '。'], 'Don\'t wait. Go now; I\'ll go with you.', 'Jangan tunggu, pergi sekarang saja, aku temani.') },
+    { speaker: Character.Liu, sentence: say(['别', '等', '了', '，', '现在', '就', '去', '吧', '，', '我', '和', '你', '一起', '去', '。'], 'Don\'t wait. Go now; I\'ll go with you.', 'Jangan tunggu, pergi sekarang saja, aku temani.') },
   ],
 };
 
@@ -354,7 +354,7 @@ export const HSK4_UNIT8: Unit = {
           kind: K.ListenPassage,
           passage: HSK4_U8_TALK,
           question: {
-            prompt: say(['王', '老师', '让', '丽娜', '什么', '时候', '去', '医院', '？'], 'When does Teacher Wang tell Rina to go to hospital?', 'Kapan Guru Wang menyuruh Rina ke rumah sakit?'),
+            prompt: say(['刘', '老师', '让', '丽娜', '什么', '时候', '去', '医院', '？'], 'When does Teacher Liu tell Rina to go to hospital?', 'Kapan Guru Liu menyuruh Rina ke rumah sakit?'),
             options: [
               say(['下课', '以后'], 'After class', 'Sesudah kelas'),
               say(['明天'], 'Tomorrow', 'Besok'),

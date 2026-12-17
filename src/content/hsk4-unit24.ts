@@ -13,7 +13,7 @@ const U24_TEXT: Passage = {
     { sentence: say(['丽娜', '想', '让', '妈妈', '也', '看', '一', '看', '，', '可是', '妈妈', '不', '懂', '中文', '。'], 'Rina wanted her mum to read it too, but her mum doesn\'t understand Chinese.', 'Rina ingin ibunya juga membacanya, tapi ibunya tidak mengerti bahasa Mandarin.') },
     { sentence: say(['所以', '她', '决定', '把', '第', '一', '个', '故事', '翻译', '给', '妈妈', '看', '。'], 'So she decided to translate the first story for her mum.', 'Jadi dia memutuskan menerjemahkan cerita pertama untuk ibunya.') },
     { sentence: say(['翻译', '比', '她', '想', '的', '难', '多', '了', '，', '有的', '说法', '她', '不', '知道', '怎么', '翻译', '。'], 'Translating was much harder than she thought; she didn\'t know how to put some expressions.', 'Menerjemahkan jauh lebih sulit dari dugaannya; ada ungkapan yang dia tidak tahu cara menerjemahkannya.') },
-    { sentence: say(['她', '去', '问', '王', '老师', '，', '王', '老师', '一', '句', '一', '句', '地', '帮', '她', '看', '，', '还', '帮', '她', '改', '了', '几', '个', '地方', '。'], 'She asked Teacher Wang, who went through it sentence by sentence with her and corrected a few places.', 'Dia bertanya ke Pak Wang, yang memeriksanya kalimat demi kalimat dan memperbaiki beberapa bagian.') },
+    { sentence: say(['她', '去', '问', '刘', '老师', '，', '刘', '老师', '一', '句', '一', '句', '地', '帮', '她', '看', '，', '还', '帮', '她', '改', '了', '几', '个', '地方', '。'], 'She asked Teacher Liu, who went through it sentence by sentence with her and corrected a few places.', 'Dia bertanya ke Pak Liu, yang memeriksanya kalimat demi kalimat dan memperbaiki beberapa bagian.') },
     { sentence: say(['一', '个', '星期', '以后', '，', '她', '终于', '翻译', '完', '了', '。'], 'A week later she finally finished.', 'Seminggu kemudian akhirnya selesai.') },
     { sentence: say(['妈妈', '看', '了', '以后', '说', '，', '这', '是', '她', '看', '过_guo', '的', '最', '有意思', '的', '文章', '。'], 'After reading it, her mum said it was the most interesting piece she had ever read.', 'Setelah membacanya, ibunya bilang itu tulisan paling menarik yang pernah dia baca.') },
   ],
@@ -21,13 +21,13 @@ const U24_TEXT: Passage = {
 
 /** U24_TALK is the dialogue learners only hear in the reading & writing lesson. */
 const U24_TALK: Passage = {
-  title: { en: 'Teacher Wang reads Rina\'s essay', id: 'Pak Wang membaca karangan Rina' },
+  title: { en: 'Teacher Liu reads Rina\'s essay', id: 'Pak Liu membaca karangan Rina' },
   lines: [
-    { speaker: Character.Wang, sentence: say(['丽娜', '，', '你', '这', '篇', '文章', '写', '得', '很', '好', '，', '内容', '很', '丰富', '。'], 'Rina, this essay of yours is well written, with rich content.', 'Rina, karanganmu ini bagus, isinya kaya.') },
-    { speaker: Character.Rina, sentence: say(['谢谢', '王', '老师', '！', '我', '写', '了', '三', '个', '晚上', '。'], 'Thank you, Teacher Wang! It took me three evenings.', 'Terima kasih, Pak Wang! Aku menulisnya tiga malam.') },
-    { speaker: Character.Wang, sentence: say(['不过', '有', '几', '个', '字', '写', '错', '了', '，', '我', '帮', '你', '改', '了', '。'], 'But a few characters are wrong; I\'ve corrected them for you.', 'Tapi ada beberapa karakter yang salah, sudah saya perbaiki.') },
+    { speaker: Character.Liu, sentence: say(['丽娜', '，', '你', '这', '篇', '文章', '写', '得', '很', '好', '，', '内容', '很', '丰富', '。'], 'Rina, this essay of yours is well written, with rich content.', 'Rina, karanganmu ini bagus, isinya kaya.') },
+    { speaker: Character.Rina, sentence: say(['谢谢', '刘', '老师', '！', '我', '写', '了', '三', '个', '晚上', '。'], 'Thank you, Teacher Liu! It took me three evenings.', 'Terima kasih, Pak Liu! Aku menulisnya tiga malam.') },
+    { speaker: Character.Liu, sentence: say(['不过', '有', '几', '个', '字', '写', '错', '了', '，', '我', '帮', '你', '改', '了', '。'], 'But a few characters are wrong; I\'ve corrected them for you.', 'Tapi ada beberapa karakter yang salah, sudah saya perbaiki.') },
     { speaker: Character.Rina, sentence: say(['我', '写', '字', '的', '时候', '太', '着急', '了', '。'], 'I was in too much of a hurry when I wrote.', 'Aku terlalu terburu-buru waktu menulis.') },
-    { speaker: Character.Wang, sentence: say(['还', '有', '，', '这个', '说法', '不', '太', '对', '，', '中国', '人', '一般', '不', '这么', '说', '。'], 'Also, this expression isn\'t quite right; Chinese people don\'t usually say it this way.', 'Selain itu, ungkapan ini kurang tepat; orang Tiongkok biasanya tidak bilang begitu.') },
+    { speaker: Character.Liu, sentence: say(['还', '有', '，', '这个', '说法', '不', '太', '对', '，', '中国', '人', '一般', '不', '这么', '说', '。'], 'Also, this expression isn\'t quite right; Chinese people don\'t usually say it this way.', 'Selain itu, ungkapan ini kurang tepat; orang Tiongkok biasanya tidak bilang begitu.') },
     { speaker: Character.Rina, sentence: say(['我', '明白', '了', '，', '以后', '我', '会', '多', '看', '一些', '杂志', '，', '多', '学', '一些', '新', '说法', '。'], 'I see. From now on I\'ll read more magazines and learn more new expressions.', 'Aku paham. Mulai sekarang aku akan lebih banyak membaca majalah dan belajar ungkapan baru.') },
   ],
 };
@@ -36,7 +36,7 @@ const U24_TALK: Passage = {
  * words planned for units 1–23 and this unit's level-4 words.
  * Grammar: 〔四级 247〕专用名量词 袋、棵、台、幅 (打 dá is not taught: it has no
  * separate entry in the word list), 〔四级 269〕一A一B, 〔四级 266〕等2、者、之、就是.
- * Story: Rina reads Chinese novels and magazines, writes an essay that Teacher Wang
+ * Story: Rina reads Chinese novels and magazines, writes an essay that Teacher Liu
  * corrects word by word, and translates a story for her family. All text is original.
  */
 export const HSK4_UNIT24: Unit = {
@@ -305,7 +305,7 @@ export const HSK4_UNIT24: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(['你', '的', '作文', '写', '得', '不', '错', '，', '可是', '这', '句', '的', '说法', '不', '对', '。'], 'Your essay is good, but this sentence is phrased wrongly.', 'Karanganmu bagus, tapi kalimat ini cara mengatakannya salah.'),
           options: [
             say(['我', '不', '喜欢', '汉字', '。'], 'I don’t like Chinese characters.', 'Saya tidak suka hanzi.'),
@@ -373,7 +373,7 @@ export const HSK4_UNIT24: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '丽娜', '很', '喜欢', '读', '书', '。', '她', '看', '小说', '、', '杂志', '等', '。', '上', '个', '月', '，', '她', '把', '一', '本', '中国', '小说', '翻译', '给',
@@ -417,22 +417,22 @@ export const HSK4_UNIT24: Unit = {
           say(['她', '要', '参加', '比赛'], 'For a contest', 'Untuk lomba'),
           say(['作者', '请', '她', '翻译'], 'The writer asked her', 'Penulisnya memintanya'),
           say(['她', '想', '让', '妈妈', '也', '看', '一', '看'], 'She wanted her mum to read it', 'Dia ingin ibunya juga membacanya')], answer: 3 }, part: { index: 2, of: 3 } },
-        { kind: K.ReadPassage, passage: U24_TEXT, question: { prompt: say(['翻译', '的', '时候', '，', '王', '老师', '怎么', '帮', '她', '？'], 'How did Teacher Wang help with the translation?', 'Bagaimana Pak Wang membantunya menerjemahkan?'), options: [say(['一', '句', '一', '句', '地', '看', '，', '还', '改', '了', '几', '个', '地方'], 'Went through it sentence by sentence and corrected a few places', 'Memeriksa kalimat demi kalimat dan memperbaiki beberapa bagian'),
+        { kind: K.ReadPassage, passage: U24_TEXT, question: { prompt: say(['翻译', '的', '时候', '，', '刘', '老师', '怎么', '帮', '她', '？'], 'How did Teacher Liu help with the translation?', 'Bagaimana Pak Liu membantunya menerjemahkan?'), options: [say(['一', '句', '一', '句', '地', '看', '，', '还', '改', '了', '几', '个', '地方'], 'Went through it sentence by sentence and corrected a few places', 'Memeriksa kalimat demi kalimat dan memperbaiki beberapa bagian'),
           say(['帮', '她', '翻译', '了', '所有', '的', '故事'], 'Translated the whole story for her', 'Menerjemahkan seluruh cerita untuknya'),
           say(['给', '她', '借', '了', '一', '本', '书'], 'Lent her a book', 'Meminjaminya buku'),
           say(['让', '她', '不要', '翻译', '了'], 'Told her to stop', 'Menyuruhnya berhenti')], answer: 0 }, part: { index: 3, of: 3 } },
-        { kind: K.ListenPassage, passage: U24_TALK, question: { prompt: say(['王', '老师', '觉得', '丽娜', '的', '文章', '怎么样', '？'], 'What does Teacher Wang think of Rina\'s essay?', 'Apa pendapat Pak Wang tentang karangan Rina?'), options: [say(['太', '短', '了'], 'Too short', 'Terlalu pendek'),
+        { kind: K.ListenPassage, passage: U24_TALK, question: { prompt: say(['刘', '老师', '觉得', '丽娜', '的', '文章', '怎么样', '？'], 'What does Teacher Liu think of Rina\'s essay?', 'Apa pendapat Pak Liu tentang karangan Rina?'), options: [say(['太', '短', '了'], 'Too short', 'Terlalu pendek'),
           say(['很', '无聊'], 'Very boring', 'Sangat membosankan'),
           say(['写', '得', '很', '好', '，', '内容', '很', '丰富'], 'Well written, with rich content', 'Bagus, isinya kaya'),
           say(['都', '是', '错', '字'], 'Full of wrong characters', 'Penuh salah tulis')], answer: 2 }, part: { index: 1, of: 2 } },
         { kind: K.ListenPassage, passage: U24_TALK, question: { prompt: say(['丽娜', '以后', '打算', '怎么', '做', '？'], 'What does Rina plan to do from now on?', 'Apa rencana Rina selanjutnya?'), options: [say(['不', '再', '写', '文章', '了'], 'Stop writing essays', 'Tidak menulis karangan lagi'),
           say(['多', '看', '杂志', '，', '多', '学', '新', '说法'], 'Read more magazines and learn new expressions', 'Banyak membaca majalah dan belajar ungkapan baru'),
-          say(['请', '王', '老师', '帮', '她', '写'], 'Ask Teacher Wang to write for her', 'Meminta Pak Wang menuliskan'),
+          say(['请', '刘', '老师', '帮', '她', '写'], 'Ask Teacher Liu to write for her', 'Meminta Pak Liu menuliskan'),
           say(['每', '天', '写', '一', '篇', '小说'], 'Write a novel every day', 'Menulis satu novel setiap hari')], answer: 1 }, part: { index: 2, of: 2 } },
         { kind: K.Insert, lines: [say(['丽娜', '看', '了', '一', '本', '很', '有趣', '的', '小说', '。'], 'Rina read a very interesting novel.', 'Rina membaca novel yang sangat menarik.'),
           say(['她', '想', '让', '妈妈', '也', '看', '一', '看', '，', '可是', '妈妈', '不', '懂', '中文', '。'], 'She wanted her mum to read it too, but her mum doesn\'t understand Chinese.', 'Dia ingin ibunya juga membacanya, tapi ibunya tidak mengerti bahasa Mandarin.'),
           say(['所以', '她', '决定', '把', '第', '一', '个', '故事', '翻译', '给', '妈妈', '看', '。'], 'So she decided to translate the first story for her mum.', 'Jadi dia memutuskan menerjemahkannya untuk ibunya.'),
-          say(['有的', '说法', '她', '不', '知道', '怎么', '翻译', '，', '就', '去', '问', '王', '老师', '。'], 'She didn\'t know how to put some expressions, so she asked Teacher Wang.', 'Ada ungkapan yang dia tidak tahu cara menerjemahkannya, jadi dia bertanya ke Pak Wang.'),
+          say(['有的', '说法', '她', '不', '知道', '怎么', '翻译', '，', '就', '去', '问', '刘', '老师', '。'], 'She didn\'t know how to put some expressions, so she asked Teacher Liu.', 'Ada ungkapan yang dia tidak tahu cara menerjemahkannya, jadi dia bertanya ke Pak Liu.'),
           say(['一', '个', '星期', '以后', '，', '她', '终于', '翻译', '完', '了', '。'], 'A week later she finally finished.', 'Seminggu kemudian akhirnya selesai.')], removed: [1, 3], extra: [say(['图书馆', '星期', '一', '不', '开', '门', '。'], 'The library is closed on Mondays.', 'Perpustakaan tutup hari Senin.')] },
         { kind: K.Compose, word: '有趣', model: say(['这', '本', '杂志', '的', '内容', '很', '有趣', '，', '我', '每', '个', '月', '都', '买', '。'], 'This magazine is very interesting; I buy it every month.', 'Isi majalah ini sangat menarik, aku membelinya setiap bulan.'), minChars: 8 },
         { kind: K.Essay, prompt: { en: 'Introduce a book or article you like: who wrote it, what is it about, and why do you like it? Write at least 80 characters.', id: 'Perkenalkan buku atau tulisan yang kamu sukai: siapa penulisnya, isinya tentang apa, dan kenapa kamu menyukainya? Tulis minimal 80 karakter.' }, minChars: 80, targets: ['作者', '内容', '有趣'], checklist: [{ en: 'I named the book and its writer.', id: 'Aku menyebutkan judul buku dan penulisnya.' }, { en: 'I said what it is about.', id: 'Aku menyebutkan isinya.' }, { en: 'I gave at least one reason I like it.', id: 'Aku memberi minimal satu alasan aku menyukainya.' }], model: [say(['我', '最', '喜欢', '的', '书', '是', '一', '本', '中国', '小说', '，', '作者', '是', '一', '位', '老', '作家', '。'], 'My favourite book is a Chinese novel by an old writer.', 'Buku favoritku adalah novel Tiongkok karya seorang penulis tua.'),

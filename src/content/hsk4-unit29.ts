@@ -655,7 +655,7 @@ export const HSK4_UNIT29: Unit = {
         { kind: K.Listen, word: '工人', options: ['工人', '熟悉', '按照'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '丽娜', '在', '海天', '公司', '的', '一', '个', '部', '工作', '。',

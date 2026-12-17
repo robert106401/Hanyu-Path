@@ -413,9 +413,9 @@ export const HSK4_UNIT17: Unit = {
           kind: K.Respond,
           speaker: Character.Li,
           prompt: say(
-            ['新年', '快要', '到来', '了', '，', '你', '想', '对', '王', '老师', '说', '什么', '？'],
-            'New Year is nearly here. What would you like to say to Teacher Wang?',
-            'Tahun baru hampir tiba. Kamu ingin bilang apa kepada Guru Wang?',
+            ['新年', '快要', '到来', '了', '，', '你', '想', '对', '刘', '老师', '说', '什么', '？'],
+            'New Year is nearly here. What would you like to say to Teacher Liu?',
+            'Tahun baru hampir tiba. Kamu ingin bilang apa kepada Guru Liu?',
           ),
           options: [
             say(['一', '年', '有', '十', '二', '个', '月份', '。'], 'A year has twelve months.', 'Satu tahun ada dua belas bulan.'),
@@ -572,7 +572,7 @@ export const HSK4_UNIT17: Unit = {
         { kind: K.ChooseHanzi, word: '月饼', options: ['月饼', '红包', '亲戚'] },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             [
               '八', '月', '十', '五', '那', '天', '，', '李明', '带', '丽娜', '回', '老家', '。',

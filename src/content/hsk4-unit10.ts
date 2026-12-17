@@ -24,13 +24,13 @@ const HSK4_U10_TALK: Passage = {
   title: { en: 'Looking at a flat', id: 'Melihat apartemen' },
   lines: [
     { speaker: Character.Rina, sentence: say(['您', '好', '，', '我们', '想', '看', '看', '这个', '出租', '的', '房子', '。'], 'Hello, we\'d like to see this flat for rent.', 'Halo, kami ingin melihat apartemen yang disewakan ini.') },
-    { speaker: Character.Wang, sentence: say(['丽娜', '，', '你们', '也', '在', '找', '房子', '吗', '？'], 'Rina, are you looking for a flat too?', 'Rina, kalian juga sedang cari apartemen?') },
-    { speaker: Character.Rina, sentence: say(['王', '老师', '！', '这', '是', '您', '的', '房子', '吗', '？'], 'Teacher Wang! Is this your flat?', 'Pak Wang! Ini apartemen Bapak?') },
-    { speaker: Character.Wang, sentence: say(['不', '是', '，', '是', '我', '朋友', '的', '。', '房租', '一', '个', '月', '三', '千', '块', '。'], 'No, it\'s my friend\'s. The rent is three thousand a month.', 'Bukan, punya teman saya. Sewanya tiga ribu sebulan.') },
+    { speaker: Character.Liu, sentence: say(['丽娜', '，', '你们', '也', '在', '找', '房子', '吗', '？'], 'Rina, are you looking for a flat too?', 'Rina, kalian juga sedang cari apartemen?') },
+    { speaker: Character.Rina, sentence: say(['刘', '老师', '！', '这', '是', '您', '的', '房子', '吗', '？'], 'Teacher Liu! Is this your flat?', 'Pak Liu! Ini apartemen Bapak?') },
+    { speaker: Character.Liu, sentence: say(['不', '是', '，', '是', '我', '朋友', '的', '。', '房租', '一', '个', '月', '三', '千', '块', '。'], 'No, it\'s my friend\'s. The rent is three thousand a month.', 'Bukan, punya teman saya. Sewanya tiga ribu sebulan.') },
     { speaker: Character.Rina, sentence: say(['房间', '够', '大', '吗', '？', '我们', '有', '三', '个', '人', '。'], 'Are the rooms big enough? There are three of us.', 'Kamarnya cukup besar? Kami bertiga.') },
-    { speaker: Character.Wang, sentence: say(['够', '了', '，', '有', '三', '个', '房间', '，', '还', '有', '一', '个', '小', '院子', '。'], 'Yes, there are three bedrooms and a small yard.', 'Cukup, ada tiga kamar dan halaman kecil.') },
+    { speaker: Character.Liu, sentence: say(['够', '了', '，', '有', '三', '个', '房间', '，', '还', '有', '一', '个', '小', '院子', '。'], 'Yes, there are three bedrooms and a small yard.', 'Cukup, ada tiga kamar dan halaman kecil.') },
     { speaker: Character.Rina, sentence: say(['要是', '房租', '可以', '便宜', '一点儿', '，', '我们', '今天', '就', '租', '。'], 'If the rent can be a bit lower, we\'ll take it today.', 'Kalau sewanya bisa sedikit lebih murah, kami sewa hari ini juga.') },
-    { speaker: Character.Wang, sentence: say(['我', '帮', '你们', '问', '问', '吧', '。'], 'I\'ll ask for you.', 'Saya bantu tanyakan.') },
+    { speaker: Character.Liu, sentence: say(['我', '帮', '你们', '问', '问', '吧', '。'], 'I\'ll ask for you.', 'Saya bantu tanyakan.') },
   ],
 };
 
@@ -616,8 +616,8 @@ export const HSK4_UNIT10: Unit = {
           question: {
             prompt: say(['这个', '房子', '是', '谁', '的', '？'], 'Whose flat is it?', 'Apartemen siapa ini?'),
             options: [
-              say(['王', '老师', '的'], 'Teacher Wang\'s', 'Milik Guru Wang'),
-              say(['王', '老师', '朋友', '的'], 'Teacher Wang\'s friend\'s', 'Milik teman Guru Wang'),
+              say(['刘', '老师', '的'], 'Teacher Liu\'s', 'Milik Guru Liu'),
+              say(['刘', '老师', '朋友', '的'], 'Teacher Liu\'s friend\'s', 'Milik teman Guru Liu'),
               say(['李明', '的'], 'Li Ming\'s', 'Milik Li Ming'),
               say(['学校', '的'], 'The school\'s', 'Milik kampus'),
             ],

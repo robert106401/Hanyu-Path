@@ -15,7 +15,6 @@ export const EXAM_NAMES = {
   长江: { hanzi: '长江', pinyin: 'Cháng Jiāng', level: 5, proper: true, gloss: { en: 'the Yangtze River', id: 'Sungai Yangtze' } },
   黄河: { hanzi: '黄河', pinyin: 'Huáng Hé', level: 5, proper: true, gloss: { en: 'the Yellow River', id: 'Sungai Kuning' } },
   春节: { hanzi: '春节', pinyin: 'Chūn Jié', level: 5, proper: true, gloss: { en: 'Spring Festival', id: 'Tahun Baru Imlek' } },
-  刘: { hanzi: '刘', pinyin: 'Liú', level: 5, proper: true, gloss: { en: 'Liu (surname)', id: 'Liu (marga)' } },
   陈: { hanzi: '陈', pinyin: 'Chén', level: 5, proper: true, gloss: { en: 'Chen (surname)', id: 'Chen (marga)' } },
   赵: { hanzi: '赵', pinyin: 'Zhào', level: 5, proper: true, gloss: { en: 'Zhao (surname)', id: 'Zhao (marga)' } },
 } as const satisfies Record<string, WordEntry>;

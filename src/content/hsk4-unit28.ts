@@ -180,7 +180,7 @@ export const HSK4_UNIT28: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['你', '做', '事', '细心', '吗', '？'],
             'Are you careful in your work?',
@@ -362,7 +362,7 @@ export const HSK4_UNIT28: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['请', '稍', '等', '一下', '，', '经理', '马上', '来', '。'],
             'Please wait a moment; the manager will be right here.',
@@ -468,7 +468,7 @@ export const HSK4_UNIT28: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['你', '是否', '能够', '周末', '工作', '？'],
             'Are you able to work at weekends?',
@@ -608,7 +608,7 @@ export const HSK4_UNIT28: Unit = {
         },
         {
           kind: K.Respond,
-          speaker: Character.Wang,
+          speaker: Character.Liu,
           prompt: say(
             ['你', '为什么', '想', '来', '我们', '公司', '打工', '？'],
             'Why do you want to work part-time at our company?',
