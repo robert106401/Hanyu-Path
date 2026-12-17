@@ -410,15 +410,15 @@ export const HSK4_UNIT22: Unit = {
           prompt: say(
             [
               '昨天', '晚上', '，', '马路', '上', '一', '辆', '车', '着火', '了', '。', '交警', '说', '，', '司机', '的', '车速', '太', '快', '了', '。',
-              '还', '好', '，', '没有', '人', '受伤', '。', '车', '为什么', '着火', '？',
+              '还', '好', '，', '没有', '人', '受伤', '。', '交警', '说', '什么', '？',
             ],
-            'Last night a car caught fire on the road. The traffic police said the driver was going too fast. Luckily, nobody was hurt. Why did the car catch fire?',
-            'Tadi malam sebuah mobil terbakar di jalan. Polisi lalu lintas bilang kecepatan sopirnya terlalu tinggi. Untung tidak ada yang terluka. Kenapa mobilnya terbakar?',
+            'Last night a car caught fire on the road. The traffic police said the driver was going too fast. Luckily, nobody was hurt. What did the traffic police say?',
+            'Tadi malam sebuah mobil terbakar di jalan. Polisi lalu lintas bilang kecepatan sopirnya terlalu tinggi. Untung tidak ada yang terluka. Polisi lalu lintas bilang apa?',
           ),
           options: [
-            say(['因为', '司机', '的', '车速', '太', '快', '了', '。'], 'Because the driver was going too fast.', 'Karena kecepatan sopirnya terlalu tinggi.'),
-            say(['因为', '交警', '受伤', '了', '。'], 'Because the traffic police officer was hurt.', 'Karena polisi lalu lintasnya terluka.'),
-            say(['因为', '下', '雨', '了', '。'], 'Because it rained.', 'Karena hujan.'),
+            say(['司机', '的', '车速', '太', '快', '了', '。'], 'The driver was going too fast.', 'Kecepatan sopirnya terlalu tinggi.'),
+            say(['交警', '受伤', '了', '。'], 'The traffic police officer was hurt.', 'Polisi lalu lintasnya terluka.'),
+            say(['路上', '下', '雨', '了', '。'], 'It was raining on the road.', 'Di jalan sedang hujan.'),
           ],
           answer: 0,
         },
