@@ -1,12 +1,12 @@
 import { adminOf, type AdminEnv } from '../../../server/adminAuth';
 import type { D1 } from '../../../server/d1';
-import { dashboard } from '../../../server/dashboard';
+import { Cohort, dashboard } from '../../../server/dashboard';
 import { ensureUsageSchema } from '../../../server/usageSchema';
 
 /**
  * admin/dashboard is the Pages Function behind the admin dashboard (mandarinlines.com/admin): it
  * returns every usage metric for a period and a slice of learners, to signed-in admins only.
- * Query: days (1–180), country, lang, platform.
+ * Query: days (1–180), country, lang, platform, ver, level, line, signed (1 or 0), cohort (new or old).
  */
 
 type Env = AdminEnv & { STATS?: D1 };
@@ -34,6 +34,11 @@ export async function onRequestGet({ request, env }: Context): Promise<Response>
     country: param(url, 'country').toUpperCase(),
     lang: param(url, 'lang'),
     platform: param(url, 'platform'),
+    ver: param(url, 'ver'),
+    level: /^[0-6]$/.test(param(url, 'level')) ? param(url, 'level') : '',
+    line: param(url, 'line'),
+    signed: /^[01]$/.test(param(url, 'signed')) ? param(url, 'signed') : '',
+    cohort: (Object.values(Cohort) as string[]).includes(param(url, 'cohort')) ? param(url, 'cohort') : '',
   });
   return json({ admin: admin.email, ...data });
 }

@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react';
+import { EventName } from '../analytics/events';
+import { usageData } from '../analytics/usageData';
 import { Pressable, ScrollView, type LayoutChangeEvent, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { useAnimatedStyle, withDelay, withTiming } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
@@ -242,7 +244,10 @@ export function WordsScreen(props: {
             toConfirm={confirm}
             lit={lit}
             onToggle={expandAll ? undefined : () => toggleUnit(b.id)}
-            onPreview={setPreview}
+            onPreview={(word) => {
+              usageData.track({ name: EventName.WordOpen, item: word });
+              setPreview(word);
+            }}
             onConfirm={() => props.onConfirm(b.words.filter((w) => !b.known.has(w) && confirm.has(w)))}
           />
         ))}

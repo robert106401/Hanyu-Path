@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from 'react';
+import { EventName } from '../analytics/events';
+import { usageData } from '../analytics/usageData';
 import { cssVar, ThemeStyle, UiToken, type UiPalette } from '../theme';
 import { DEFAULT_THEME, HomeLayout, ThemeId, THEMES, type Theme } from './themes';
 
@@ -47,9 +49,12 @@ const paint = (id: ThemeId) => {
 
 // Paint before the first render so a saved theme never flashes the classic look.
 paint(current);
+usageData.noteTheme(current);
 
 /** setTheme switches the whole app to a look at once and remembers it on this device. */
 export function setTheme(id: ThemeId): void {
+  if (id !== current) usageData.track({ name: EventName.ThemeChange, item: id });
+  usageData.noteTheme(id);
   if (THEMES[id].style === ThemeStyle.Refined) lastColour = id;
   current = id;
   paint(id);

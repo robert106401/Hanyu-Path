@@ -59,6 +59,7 @@ import { grammarTag, typeTag, type Tag } from './src/content/grammarTags';
 import { COLORS, UI } from './src/theme';
 import { EventName, Practice, StartMode, type AnalyticsEvent } from './src/analytics/events';
 import { eventOfAction, learnerOf } from './src/analytics/progressEvents';
+import { screenOf } from './src/analytics/screens';
 import { usageData } from './src/analytics/usageData';
 
 /** Started once at module load so the first render can suspend on it instead of using an effect. */
@@ -122,9 +123,14 @@ function Main() {
       ? { ...saved, locale: browserLocale(), referral: landing.ref ? { code: landing.ref, hidden: false } : saved.referral }
       : saved,
   );
-  const [route, setRoute] = useState<Route>(
-    landing ? { screen: 'landing', invite: landing } : fresh ? { screen: 'firstRun' } : { screen: 'home', tab: Tab.Learn },
-  );
+  const [route, setRoute] = useState<Route>(() => {
+    const first: Route = landing ? { screen: 'landing', invite: landing } : fresh ? { screen: 'firstRun' } : { screen: 'home', tab: Tab.Learn };
+    // The first screen is timed like any other, though it is not counted as a view (docs/analytics.md).
+    const event = eventOfRoute(first);
+    const screen = event && screenOf(event, saved.line);
+    if (screen) usageData.enterScreen(screen);
+    return first;
+  });
   // Every move between screens goes through go, which also counts it as a usage event (docs/analytics.md).
   const go = (next: Route) => {
     const event = eventOfRoute(next);
@@ -212,8 +218,10 @@ function Main() {
         next();
       }}
       onPlaced={(choice) => {
-        usageData.track({ name: EventName.StartSet, item: StartMode.Test, value: choice.units.length });
-        apply(placedAction(choice));
+        // Starting from zero ends here too; it is counted as a beginner start by its startChosen action.
+        const action = placedAction(choice);
+        if (action.type === 'testPassed') usageData.track({ name: EventName.StartSet, item: StartMode.Test, value: choice.units.length });
+        apply(action);
         next();
       }}
     />
@@ -659,6 +667,7 @@ const practiceDone = (item: Practice, r: SessionResult): AnalyticsEvent => ({
 function eventOfRoute(route: Route): AnalyticsEvent | null {
   switch (route.screen) {
     case 'home':
+      if (route.tab === Tab.Grammar && route.point !== undefined) return { name: EventName.GrammarOpen, item: String(route.point) };
       return { name: EventName.View, item: route.tab === Tab.Explore ? `explore.${route.section ?? ExploreSection.Study}` : route.tab };
     case 'lesson':
       return { name: EventName.LessonStart, item: route.lesson.id };

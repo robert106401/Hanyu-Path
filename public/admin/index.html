@@ -28,10 +28,9 @@
   body { margin: 0; background: var(--surface-0); color: var(--text-primary); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; }
   header { background: var(--surface-0); border-bottom: 1px solid var(--line); }
   @media (min-width: 760px) { header { position: sticky; top: 0; z-index: 5; } }
-  .bar { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .bar { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
   .brand { font-weight: 700; font-size: 16px; margin-right: auto; }
   .brand small { color: var(--text-secondary); font-weight: 500; margin-left: 6px; }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface-1); }
   .seg button { border: 0; background: none; padding: 6px 12px; font: inherit; color: var(--text-secondary); cursor: pointer; }
   .seg button[aria-pressed="true"] { background: var(--series-1-soft); color: var(--text-primary); font-weight: 600; }
@@ -71,6 +70,20 @@
   .gate { max-width: 420px; margin: 18vh auto; text-align: center; }
   .gate p { color: var(--text-secondary); }
   .gate .btn { padding: 10px 18px; }
+  .filters { padding-top: 0; }
+  .tabs { padding-top: 0; padding-bottom: 0; gap: 4px; }
+  .tabs button { border: 0; background: none; font: inherit; padding: 8px 12px 10px; color: var(--text-secondary); cursor: pointer; border-bottom: 2px solid transparent; }
+  .tabs button[aria-selected="true"] { color: var(--text-primary); font-weight: 600; border-bottom-color: var(--series-1); }
+  .btn.quiet { border-color: transparent; background: none; color: var(--series-1); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .delta { font-size: 12px; margin-left: 6px; color: var(--text-secondary); }
+  tr.node { cursor: pointer; }
+  tr.node:hover td { background: var(--seq-0); }
+  tr.node td:first-child::before { content: "▸"; display: inline-block; width: 1em; color: var(--text-secondary); }
+  tr.node.open td:first-child::before { content: "▾"; }
+  tr.leaf td:first-child::before { content: ""; display: inline-block; width: 1em; }
+  td.thin { color: var(--text-secondary); opacity: .6; }
+  .pad1 td:first-child { padding-left: 22px; } .pad2 td:first-child { padding-left: 40px; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -78,17 +91,30 @@
 <header>
   <div class="bar">
     <div class="brand">Mandarin Lines<small>使用数据后台</small></div>
-    <div class="filters" id="filters" hidden>
-      <div class="seg" id="days" role="group" aria-label="时间范围">
-        <button data-days="7">7 天</button><button data-days="30" aria-pressed="true">30 天</button><button data-days="90">90 天</button>
-      </div>
-      <select id="country" aria-label="国家"><option value="">全部国家</option></select>
-      <select id="lang" aria-label="界面语言"><option value="">全部语言</option></select>
-      <select id="platform" aria-label="平台"><option value="">全部平台</option></select>
-    </div>
     <span class="who" id="who"></span>
     <button class="btn" id="signout" hidden>退出</button>
   </div>
+  <div class="bar filters" id="filters" hidden>
+    <div class="seg" id="days" role="group" aria-label="时间范围">
+      <button data-days="1">今天</button><button data-days="7">7 天</button><button data-days="30" aria-pressed="true">30 天</button><button data-days="90">90 天</button>
+    </div>
+    <select id="ver" aria-label="版本"><option value="">全部版本</option></select>
+    <select id="level" aria-label="级别"><option value="">全部级别</option></select>
+    <select id="line" aria-label="线路"><option value="">全部线路</option></select>
+    <select id="lang" aria-label="界面语言"><option value="">全部语言</option></select>
+    <select id="country" aria-label="国家"><option value="">全部国家</option></select>
+    <select id="platform" aria-label="平台"><option value="">全部平台</option></select>
+    <select id="signed" aria-label="登录"><option value="">登录和游客</option><option value="1">已登录</option><option value="0">游客</option></select>
+    <select id="cohort" aria-label="新老用户"><option value="">新老用户</option><option value="new">新用户（首次使用当天）</option><option value="old">老用户</option></select>
+    <button class="btn quiet" id="clear" hidden>清除筛选</button>
+  </div>
+  <nav class="bar tabs" id="tabs" role="tablist" hidden>
+    <button role="tab" data-tab="overview" aria-selected="true">总览</button>
+    <button role="tab" data-tab="modules">模块</button>
+    <button role="tab" data-tab="content">学习内容</button>
+    <button role="tab" data-tab="versions">版本对比</button>
+    <button role="tab" data-tab="users">用户与来源</button>
+  </nav>
 </header>
 
 <div class="gate" id="gate">
@@ -100,58 +126,97 @@
 <main id="main" hidden>
   <p class="lead" id="period"></p>
 
-  <section class="tiles" id="kpis"></section>
+  <section data-panel="overview">
+    <section class="tiles" id="kpis"></section>
+    <h2>每天有多少人在学</h2>
+    <p class="lead">活跃 = 当天打开过 App 的设备；新增 = 第一次打开。时间按 UTC 计。</p>
+    <div class="grid">
+      <div class="card wide"><div class="legend"><span><i style="background:var(--series-1)"></i>活跃人数</span><span><i style="background:var(--series-2)"></i>新增人数</span></div><div id="chart-daily"></div></div>
+      <div class="card wide"><h3>每天完成的课数</h3><div id="chart-lessons"></div></div>
+    </div>
+    <p class="lead" id="quota"></p>
+  </section>
 
-  <h2>增长：每天有多少人在学</h2>
-  <p class="lead">活跃 = 当天打开过 App 的设备；新增 = 第一次打开。时间按 UTC 计。</p>
-  <div class="grid">
-    <div class="card wide"><div class="legend"><span><i style="background:var(--series-1)"></i>活跃人数</span><span><i style="background:var(--series-2)"></i>新增人数</span></div><div id="chart-daily"></div></div>
-    <div class="card wide"><h3>每天完成的课数</h3><div id="chart-lessons"></div></div>
-  </div>
+  <section data-panel="modules" hidden>
+    <h2>哪个模块用得多</h2>
+    <p class="lead">按停留时长排序。点一行展开下一层：板块 → 子板块 → 具体页面。停留时长只算页面在屏幕上的时间，一段不动超过 30 分钟按 30 分钟算。细分统计上线（2026-12）后才有。</p>
+    <div class="grid"><div class="card wide scroll" id="areas"></div></div>
+    <h2>模块 × 人群</h2>
+    <p class="lead">行是板块，列按所选维度分开。颜色越深数字越大；不到 5 人的格子灰显，数字还不具代表性。</p>
+    <div class="grid">
+      <div class="card wide scroll">
+        <div class="controls">
+          <div class="seg" id="cross-dim" role="group" aria-label="按什么分">
+            <button data-dim="level" aria-pressed="true">级别</button><button data-dim="line">线路</button><button data-dim="ver">版本</button><button data-dim="platform">平台</button><button data-dim="lang">语言</button><button data-dim="signed">登录</button><button data-dim="goals">学习目的</button><button data-dim="theme">外观</button>
+          </div>
+          <div class="seg" id="cross-metric" role="group" aria-label="看什么">
+            <button data-metric="users" aria-pressed="true">人数</button><button data-metric="seconds">人均时长</button>
+          </div>
+        </div>
+        <div id="cross-table"></div>
+      </div>
+    </div>
+    <h2>页面打开与操作</h2>
+    <div class="grid">
+      <div class="card scroll" id="views"></div>
+      <div class="card scroll" id="levelViews"></div>
+      <div class="card wide scroll" id="actions"></div>
+    </div>
+  </section>
 
-  <h2>激活：新用户走到了哪一步</h2>
-  <p class="lead">本时段内第一次打开的设备，后来做到了哪一步（不论哪天做到）。</p>
-  <div class="grid">
-    <div class="card wide" id="funnel"></div>
-  </div>
+  <section data-panel="content" hidden>
+    <h2>哪几级、哪条线路在被学</h2>
+    <p class="lead">点一行展开：课程 → 单元 → 课。完课率 = 完成 ÷ 开始。</p>
+    <div class="grid">
+      <div class="card wide scroll" id="lessons"></div>
+      <div class="card wide scroll" id="reach"></div>
+    </div>
+    <h2>卡在哪</h2>
+    <div class="grid">
+      <div class="card scroll" id="dropLessons"></div>
+      <div class="card scroll" id="quitPoints"></div>
+      <div class="card wide scroll" id="hardest"></div>
+    </div>
+    <h2>复习、模拟考和视频</h2>
+    <div class="grid">
+      <div class="card scroll" id="practice"></div>
+      <div class="card scroll" id="grammar"></div>
+      <div class="card scroll" id="words"></div>
+      <div class="card scroll" id="videos"></div>
+      <div class="card wide scroll" id="exams"></div>
+      <div class="card wide scroll" id="examParts"></div>
+    </div>
+  </section>
 
-  <h2>留存：回来的人有多少</h2>
-  <p class="lead">按首次打开所在周分组。次日/7 日/30 日 = 恰好那天又来了；首周 = 第 1–7 天内任意一天回来。还没到期的格子显示 –。</p>
-  <div class="grid">
-    <div class="card wide scroll" id="retention"></div>
-    <div class="card" id="depth"></div>
-  </div>
+  <section data-panel="versions" hidden>
+    <h2>新版本有没有变好</h2>
+    <p class="lead">每个版本一行，只算用这个版本时发生的事。新用户次日回访 = 在这个版本第一次打开、第二天又来的比例（还没到第二天的不算）。人均使用时长 细分统计上线（2026-12）后才有。</p>
+    <div class="grid"><div class="card wide scroll" id="versions"></div></div>
+  </section>
 
-  <h2>用户从哪来、是谁</h2>
-  <div class="grid">
-    <div class="card" id="sources"></div>
-    <div class="card" id="countries"></div>
-    <div class="card" id="languages"></div>
-    <div class="card" id="platforms"></div>
-    <div class="card" id="levels"></div>
-    <div class="card" id="versions"></div>
-  </div>
-
-  <h2>学习：哪些内容在被学、卡在哪</h2>
-  <div class="grid">
-    <div class="card wide scroll" id="courses"></div>
-    <div class="card scroll" id="dropLessons"></div>
-    <div class="card scroll" id="quitPoints"></div>
-    <div class="card wide scroll" id="hardest"></div>
-  </div>
-
-  <h2>功能使用</h2>
-  <div class="grid">
-    <div class="card scroll" id="views"></div>
-    <div class="card scroll" id="practice"></div>
-    <div class="card wide scroll" id="exams"></div>
-  </div>
-
-  <h2>转化与收入相关</h2>
-  <p class="lead">Explore 合作方链接、会员页选方案、分享、注册登录、定级等动作。</p>
-  <div class="grid">
-    <div class="card wide scroll" id="actions"></div>
-  </div>
+  <section data-panel="users" hidden>
+    <h2>新用户走到了哪一步</h2>
+    <div class="grid">
+      <div class="card" id="onboarding"></div>
+      <div class="card" id="funnel"></div>
+    </div>
+    <h2>回来的人有多少</h2>
+    <p class="lead">按首次打开所在周分组。次日/7 日/30 日 = 恰好那天又来了；首周 = 第 1–7 天内任意一天回来。还没到期的格子显示 –。</p>
+    <div class="grid">
+      <div class="card wide scroll" id="retention"></div>
+      <div class="card" id="depth"></div>
+    </div>
+    <h2>用户是谁、从哪来</h2>
+    <div class="grid">
+      <div class="card" id="sources"></div>
+      <div class="card" id="goals"></div>
+      <div class="card" id="levels"></div>
+      <div class="card" id="countries"></div>
+      <div class="card" id="languages"></div>
+      <div class="card" id="platforms"></div>
+      <div class="card" id="themes"></div>
+    </div>
+  </section>
 </main>
 <div class="tip" id="tip" role="status"></div>
 <script type="module" src="./admin.js"></script>

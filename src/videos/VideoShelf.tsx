@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { EventName } from '../analytics/events';
+import { usageData } from '../analytics/usageData';
 import { Image, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from '../components/Text';
@@ -19,21 +21,27 @@ const COPY = {
  */
 export function VideoShelf(props: { locale: Locale }) {
   const { locale } = props;
-  const [playing, setPlaying] = useState<VideoItem | null>(null);
+  // The video playing and when it was opened, so the time it stayed open can be counted when it closes.
+  const [open, setOpen] = useState<{ video: VideoItem; since: number } | null>(null);
+  const playing = open?.video ?? null;
+  const closePlayer = () => {
+    if (open) usageData.track({ name: EventName.VideoPlay, item: open.video.id, value: Math.round((Date.now() - open.since) / 1000) });
+    setOpen(null);
+  };
   return (
     <View style={styles.wrap}>
       {VIDEOS.map((v) => (
-        <VideoCard key={v.id} video={v} locale={locale} onPlay={() => setPlaying(v)} />
+        <VideoCard key={v.id} video={v} locale={locale} onPlay={() => setOpen({ video: v, since: Date.now() })} />
       ))}
       <Text style={styles.more}>{COPY.more[locale]}</Text>
-      <Modal animationType="fade" visible={playing !== null} onRequestClose={() => setPlaying(null)}>
+      <Modal animationType="fade" visible={playing !== null} onRequestClose={closePlayer}>
         {playing && (
           <SafeAreaView style={styles.player}>
             <VideoPlayer source={playing.source[locale]} poster={playing.poster[locale]} label={playing.title[locale]} />
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={COPY.close[locale]}
-              onPress={() => setPlaying(null)}
+              onPress={closePlayer}
               style={styles.close}
             >
               <Text style={styles.closeText}>✕</Text>

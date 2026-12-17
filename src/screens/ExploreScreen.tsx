@@ -85,7 +85,10 @@ export function ExploreScreen(props: {
   };
   const library = useStudyLibrary();
   if (section === ExploreSection.Study && page !== StudyPage.Hub) {
-    const back = () => setPage(StudyPage.Hub);
+    const back = () => {
+      usageData.enterScreen(`explore.study.${StudyPage.Hub}`);
+      setPage(StudyPage.Hub);
+    };
     return (
       <View style={styles.screen}>
         <ScrollView contentContainerStyle={styles.body}>

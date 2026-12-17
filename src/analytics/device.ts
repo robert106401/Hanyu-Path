@@ -20,9 +20,7 @@ export const arrivalSource = (): string => 'app';
 /** browserOptsOut is false in the phone apps: there is no Global Privacy Control signal. */
 export const browserOptsOut = (): boolean => false;
 
-/** onLeave calls back when the app goes to the background. */
-export function onLeave(callback: () => void): void {
-  AppState.addEventListener('change', (state) => {
-    if (state !== 'active') callback();
-  });
+/** onVisibility calls back when the app goes to the background (false) and when it comes back (true). */
+export function onVisibility(callback: (visible: boolean) => void): void {
+  AppState.addEventListener('change', (state) => callback(state === 'active'));
 }
