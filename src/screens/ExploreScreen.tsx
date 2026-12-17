@@ -8,7 +8,7 @@ import { EXPLORE_LABEL } from '../components/TabBar';
 import { ScreenHeader } from '../components/ui';
 import type { Gloss, Locale } from '../content/types';
 import { UperLink, uperUrl } from '../partners/uper';
-import { UI } from '../theme';
+import { UI, SPACE } from '../theme';
 import { PathwayList } from './explore/PathwayList';
 import { UperCourses } from './explore/UperCourses';
 import type { CheckResult } from '../partners/studyAdvice';
@@ -145,6 +145,6 @@ export function ExploreScreen(props: {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  sections: { paddingHorizontal: 16, paddingBottom: 4 },
-  body: { padding: 16, paddingTop: 8, paddingBottom: 40 },
+  sections: { paddingHorizontal: SPACE.lg, paddingBottom: SPACE.xs },
+  body: { padding: SPACE.lg, paddingTop: SPACE.sm, paddingBottom: 40 },
 });

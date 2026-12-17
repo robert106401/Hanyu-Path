@@ -4,7 +4,7 @@ import { Text } from '../../components/Text';
 import { Button, ButtonTone } from '../../components/ui';
 import type { HskLevel, Locale } from '../../content/types';
 import type { Progress } from '../../state/progress';
-import { FONT, UI, RADIUS } from '../../theme';
+import { FONT, UI, RADIUS, SPACE } from '../../theme';
 import { pt, type PlacementKey } from '../placement/copy';
 import { firstStageOfLevel } from '../../content/stages';
 import { unitsBeforeStage } from '../../state/course';
@@ -165,9 +165,9 @@ const styles = StyleSheet.create({
   option: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    gap: SPACE.md,
+    paddingHorizontal: SPACE.lg,
+    paddingVertical: SPACE.md,
     minHeight: 84,
     borderRadius: 14,
     borderWidth: 1,
@@ -181,9 +181,9 @@ const styles = StyleSheet.create({
   badgeOn: { backgroundColor: UI.primary },
   badgeHsk: { fontSize: 11, fontWeight: '800', letterSpacing: 0.5, color: UI.muted },
   badgeNumber: { fontSize: 22, fontWeight: '800', color: UI.ink, lineHeight: 24 },
-  reads: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', columnGap: 8, marginTop: 6 },
+  reads: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', columnGap: SPACE.sm, marginTop: 6 },
   readsLabel: { fontSize: 11, fontWeight: '700', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.4 },
   sample: { fontFamily: FONT.hanzi, fontSize: 15, color: UI.ink },
   optionTitle: { fontSize: 15, fontWeight: '700', color: UI.ink },
-  optionHint: { fontSize: 13, color: UI.muted, marginTop: 2 },
+  optionHint: { fontSize: 13, color: UI.muted, marginTop: SPACE.xxs },
 });

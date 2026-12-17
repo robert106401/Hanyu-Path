@@ -12,7 +12,7 @@ import { ScoreSummary } from '../exam/ScoreSummary';
 import { et } from '../exam/strings';
 import { CscaSource, PaperLanguage, type Bi, type CscaOption, type CscaPaper, type CscaQuestion, type Figure } from '../exam/csca/types';
 import type { ExamAttempt } from '../state/progress';
-import { COLORS, FONT, UI, RADIUS } from '../theme';
+import { COLORS, FONT, UI, RADIUS, SPACE } from '../theme';
 import { clockText, QuestionStrip } from './ExamScreen';
 
 /**
@@ -438,14 +438,14 @@ function FigureView(props: { figure: Figure; language: PaperLanguage; centered?:
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: UI.bg },
-  body: { padding: 16, gap: 16, paddingBottom: 32, maxWidth: 640, width: '100%', alignSelf: 'center' },
+  body: { padding: SPACE.lg, gap: SPACE.lg, paddingBottom: SPACE.xxxl, maxWidth: 640, width: '100%', alignSelf: 'center' },
   title: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
   subtitle: { fontSize: 15, color: UI.muted, marginTop: -10 },
   hint: { fontSize: 14, color: UI.muted, lineHeight: 20 },
   label: { fontSize: 14, fontWeight: '800', color: UI.ink },
-  facts: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, padding: 14, gap: 4 },
+  facts: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, padding: 14, gap: SPACE.xs },
   factMain: { fontSize: 17, fontWeight: '900', color: UI.ink },
-  languages: { flexDirection: 'row', gap: 8, marginTop: -6 },
+  languages: { flexDirection: 'row', gap: SPACE.sm, marginTop: -6 },
   language: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: RADIUS.md, borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface },
   languageOn: { borderColor: UI.primary, backgroundColor: UI.primarySoft },
   languageText: { fontSize: 15, fontWeight: '800', color: UI.muted },
@@ -454,30 +454,30 @@ const styles = StyleSheet.create({
   tagOfficial: { borderColor: COLORS.jade, backgroundColor: UI.goodSoft },
   tagOriginal: { borderColor: UI.line, backgroundColor: UI.surface },
   tagText: { fontSize: 13, fontWeight: '800' },
-  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, gap: 10 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: SPACE.md, paddingVertical: SPACE.sm, gap: 10 },
   headerTitle: { fontWeight: '900', fontSize: 15, fontFamily: FONT.hanzi },
   progress: { color: UI.muted, fontSize: 12 },
   timer: { fontWeight: '900', fontSize: 20, fontVariant: ['tabular-nums'] },
   close: { width: 44, height: 44, borderRadius: 22, marginLeft: -6, alignItems: 'center', justifyContent: 'center' },
   closeText: { fontSize: 20, color: UI.muted, fontWeight: '900' },
   pressed: { opacity: 0.7 },
-  footer: { padding: 16, maxWidth: 640, width: '100%', alignSelf: 'center' },
-  footerRow: { flexDirection: 'row', gap: 10, padding: 12, borderTopWidth: 1, borderColor: UI.line, backgroundColor: UI.bg },
+  footer: { padding: SPACE.lg, maxWidth: 640, width: '100%', alignSelf: 'center' },
+  footerRow: { flexDirection: 'row', gap: 10, padding: SPACE.md, borderTopWidth: 1, borderColor: UI.line, backgroundColor: UI.bg },
   flex: { flex: 1 },
   wide: { flex: 2 },
   question: { gap: 14 },
   stem: { flexDirection: 'row', gap: 6, alignItems: 'flex-start' },
   number: { fontSize: 17, lineHeight: 26, fontWeight: '900', color: UI.ink },
   options: { gap: 10 },
-  explanation: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, padding: 14, gap: 8 },
+  explanation: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, padding: 14, gap: SPACE.sm },
   centered: { alignSelf: 'center' },
   oursNote: { fontSize: 13, color: UI.muted },
-  option: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1.5, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10, minHeight: 52 },
+  option: { flexDirection: 'row', alignItems: 'center', gap: SPACE.md, borderWidth: 1.5, borderRadius: 14, paddingHorizontal: SPACE.md, paddingVertical: 10, minHeight: 52 },
   optionBody: { flex: 1, gap: 6 },
   badge: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   badgeText: { fontSize: 14, fontWeight: '900' },
-  figure: { alignSelf: 'flex-start', backgroundColor: FIGURE_PAPER, borderRadius: 10, borderWidth: 1, borderColor: UI.line, padding: 8 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  figure: { alignSelf: 'flex-start', backgroundColor: FIGURE_PAPER, borderRadius: 10, borderWidth: 1, borderColor: UI.line, padding: SPACE.sm },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.sm },
   cell: { width: 56, height: 56, borderRadius: RADIUS.md, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   cellRight: { borderColor: COLORS.jade, backgroundColor: UI.goodSoft },
   cellWrong: { borderColor: COLORS.bad, backgroundColor: UI.badSoft },

@@ -21,7 +21,7 @@ import { et, sectionName } from '../exam/strings';
 import type { ExamPaper } from '../exam/types';
 import { unitPassed, type CourseProgress } from '../state/course';
 import type { ExamAttempt, Progress } from '../state/progress';
-import { COLORS, UI, FONT, lineSoft, ThemeStyle, RADIUS } from '../theme';
+import { COLORS, UI, FONT, lineSoft, ThemeStyle, RADIUS, SPACE } from '../theme';
 import { SourceTag } from './CscaExamScreen';
 
 /** LEVELS lists the HSK levels the course covers; each gets a shelf, with or without papers yet. */
@@ -285,8 +285,8 @@ const styles = StyleSheet.create({
   tabs: {
     flexDirection: 'row',
     gap: 6,
-    paddingHorizontal: 16,
-    paddingTop: 4,
+    paddingHorizontal: SPACE.lg,
+    paddingTop: SPACE.xs,
     paddingBottom: 10,
   },
   tab: {
@@ -301,15 +301,15 @@ const styles = StyleSheet.create({
   },
   tabText: { fontSize: 13, fontWeight: '700', letterSpacing: -0.3 },
   tabCount: { fontSize: 11, fontWeight: '600' },
-  body: { padding: 16, paddingTop: 2, paddingBottom: 40 },
+  body: { padding: SPACE.lg, paddingTop: SPACE.xxs, paddingBottom: 40 },
   shelf: { gap: 14 },
   levelLine: {
     fontSize: 13,
     color: UI.muted,
     fontWeight: '500',
-    paddingHorizontal: 2,
+    paddingHorizontal: SPACE.xxs,
   },
-  sections: { flexDirection: 'row', gap: 8 },
+  sections: { flexDirection: 'row', gap: SPACE.sm },
   section: { flex: 1, gap: 3, minWidth: 0 },
   sectionTrack: { height: 6, borderRadius: 3, overflow: 'hidden' },
   sectionFill: { height: '100%', borderRadius: 3 },
@@ -326,20 +326,20 @@ const styles = StyleSheet.create({
     fontFamily: FONT.ui,
   },
   sectionMeta: { fontSize: 11, color: UI.muted, fontWeight: '500' },
-  nameRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 4 },
+  nameRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: SPACE.sm, rowGap: SPACE.xs },
   soonLine: {
     fontSize: 14,
     fontWeight: '500',
     color: UI.muted,
-    paddingVertical: 4,
+    paddingVertical: SPACE.xs,
   },
   paper: {
     backgroundColor: UI.surface,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: UI.line,
-    paddingHorizontal: 16,
-    paddingVertical: 16,
+    paddingHorizontal: SPACE.lg,
+    paddingVertical: SPACE.lg,
     gap: 14,
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
@@ -364,10 +364,10 @@ const styles = StyleSheet.create({
     backgroundColor: UI.bg,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    paddingHorizontal: 20,
+    paddingHorizontal: SPACE.xl,
     paddingTop: 10,
     paddingBottom: 18,
-    gap: 12,
+    gap: SPACE.md,
     width: '100%',
     maxWidth: 520,
     maxHeight: '80%',
@@ -375,8 +375,8 @@ const styles = StyleSheet.create({
   },
   grab: { width: 40, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, alignSelf: 'center' },
   sheetTitle: { fontSize: 17, fontWeight: '700', color: UI.ink },
-  sheetList: { gap: 12 },
-  attempt: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, paddingHorizontal: 16, paddingVertical: 14, gap: 10 },
+  sheetList: { gap: SPACE.md },
+  attempt: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, paddingHorizontal: SPACE.lg, paddingVertical: 14, gap: 10 },
   attemptHead: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   dateRight: { textAlign: 'right' },
   attemptTotal: { fontSize: 17, fontWeight: '700', color: UI.ink },
@@ -395,6 +395,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   scoreText: { fontSize: 13, fontWeight: '700', color: UI.ink },
-  cscaGroup: { gap: 8 },
-  cscaHead: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 },
+  cscaGroup: { gap: SPACE.sm },
+  cscaHead: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: SPACE.xs },
 });

@@ -4,7 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { Text } from '../../components/Text';
 import type { Locale } from '../../content/types';
 import { srsKey } from '../../state/srs';
-import { COLORS, UI } from '../../theme';
+import { COLORS, UI, SPACE } from '../../theme';
 import { pt } from '../placement/copy';
 import { unitTag, type SkippedCheck } from './wordShelves';
 
@@ -64,11 +64,11 @@ function Loop() {
 }
 
 const styles = StyleSheet.create({
-  card: { alignSelf: 'stretch', gap: 8, padding: 14, borderRadius: 14, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
+  card: { alignSelf: 'stretch', gap: SPACE.sm, padding: 14, borderRadius: 14, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   title: { fontSize: 15, fontWeight: '900' },
-  line: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  line: { flexDirection: 'row', alignItems: 'center', gap: SPACE.sm },
   lineText: { flex: 1, fontSize: 13, fontWeight: '700' },
-  units: { gap: 6, marginTop: 4, paddingTop: 10, borderTopWidth: 1, borderTopColor: UI.line },
+  units: { gap: 6, marginTop: SPACE.xs, paddingTop: 10, borderTopWidth: 1, borderTopColor: UI.line },
   unit: { gap: 1 },
   unitName: { fontSize: 13, fontWeight: '700' },
   unitTag: { fontSize: 12, fontWeight: '900', color: UI.primaryInk },

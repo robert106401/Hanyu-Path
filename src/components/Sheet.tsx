@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { useUiPalette } from '../appearance/store';
 import type { Locale } from '../content/types';
-import { UI } from '../theme';
+import { UI, SPACE } from '../theme';
 import { Text } from './Text';
 
 /** SHEET_COPY is the wording every sheet shares. */
@@ -127,13 +127,13 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     overflow: 'hidden',
   },
-  head: { paddingTop: 8, paddingHorizontal: 20 },
+  head: { paddingTop: SPACE.sm, paddingHorizontal: SPACE.xl },
   grab: { width: 36, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, alignSelf: 'center', marginBottom: 6 },
-  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 40 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: SPACE.md, minHeight: 40 },
   title: { flex: 1, fontSize: 20, lineHeight: 26, fontWeight: '800', color: UI.ink },
   close: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: UI.surface },
   closePressed: { opacity: 0.6 },
   scroll: { flexGrow: 0, flexShrink: 1 },
-  body: { paddingHorizontal: 20, paddingTop: 8, gap: 12 },
-  footer: { paddingHorizontal: 20, paddingTop: 12, gap: 10, borderTopWidth: 1, borderTopColor: UI.line, backgroundColor: UI.bg },
+  body: { paddingHorizontal: SPACE.xl, paddingTop: SPACE.sm, gap: SPACE.md },
+  footer: { paddingHorizontal: SPACE.xl, paddingTop: SPACE.md, gap: 10, borderTopWidth: 1, borderTopColor: UI.line, backgroundColor: UI.bg },
 });

@@ -5,7 +5,7 @@ import { Text } from '../../components/Text';
 import { Button } from '../../components/ui';
 import { Locale } from '../../content/types';
 import { LOCALE_LABELS } from '../../i18n';
-import { COLORS, FONT, UI, RADIUS } from '../../theme';
+import { COLORS, FONT, UI, RADIUS, SPACE } from '../../theme';
 
 /** StepCount is where a question sits in the first run: the at-th of `of` questions, counted from 1. */
 export type StepCount = { at: number; of: number };
@@ -155,8 +155,8 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.85 },
   frame: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center', backgroundColor: UI.bg },
   // The question sits a little above the middle: centred, with more room left below than above.
-  body: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 20, paddingTop: 12, paddingBottom: 44, gap: 10 },
-  qTop: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 14, minHeight: 50, gap: 12 },
+  body: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: SPACE.xl, paddingTop: SPACE.md, paddingBottom: 44, gap: 10 },
+  qTop: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: SPACE.lg, paddingTop: 14, minHeight: 50, gap: SPACE.md },
   qSide: { flex: 1, flexDirection: 'row', alignItems: 'center' },
   qRight: { justifyContent: 'flex-end', gap: 14 },
   back: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', marginLeft: -6 },
@@ -165,12 +165,12 @@ const styles = StyleSheet.create({
   segmentOn: { backgroundColor: UI.primary },
   title: { fontSize: 26, lineHeight: 32, fontWeight: '700', color: UI.ink },
   hint: { fontSize: 14, lineHeight: 20, color: UI.muted, marginBottom: 6 },
-  cta: { paddingHorizontal: 20, paddingTop: 10, paddingBottom: 18, borderTopWidth: 1, borderTopColor: UI.line, backgroundColor: UI.bg },
+  cta: { paddingHorizontal: SPACE.xl, paddingTop: 10, paddingBottom: 18, borderTopWidth: 1, borderTopColor: UI.line, backgroundColor: UI.bg },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
-    padding: 16,
+    padding: SPACE.lg,
     borderWidth: 1,
     borderColor: UI.line,
     borderRadius: 14,
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
   badge: { width: 50, height: 50, borderRadius: RADIUS.md, alignItems: 'center', justifyContent: 'center' },
   badgeText: { fontFamily: FONT.hanzi, fontSize: 22, fontWeight: '700', color: '#fff' },
   cardTitle: { fontSize: 15, fontWeight: '700', color: UI.ink },
-  cardDetail: { fontSize: 13, lineHeight: 18, color: UI.muted, marginTop: 2 },
+  cardDetail: { fontSize: 13, lineHeight: 18, color: UI.muted, marginTop: SPACE.xxs },
   tick: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   tickRound: { borderRadius: 11 },
 });

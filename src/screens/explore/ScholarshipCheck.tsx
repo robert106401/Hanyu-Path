@@ -20,7 +20,7 @@ import {
   type CheckResult,
   type StudyLibrary,
 } from '../../partners/studyAdvice';
-import { UI } from '../../theme';
+import { UI, SPACE } from '../../theme';
 import { AuthSheet } from '../account/AuthPanel';
 import { StepFrame } from '../onboarding/parts';
 
@@ -298,32 +298,32 @@ function StepRow(props: { step: Step }) {
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1, gap: 4 },
+  flex: { flex: 1, gap: SPACE.xs },
   pressed: { opacity: 0.85 },
-  options: { gap: 10, marginTop: 8 },
+  options: { gap: 10, marginTop: SPACE.sm },
   option: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: SPACE.md,
     borderRadius: 14,
     borderWidth: 1.5,
     borderColor: UI.line,
     backgroundColor: UI.surface,
-    paddingHorizontal: 16,
+    paddingHorizontal: SPACE.lg,
     paddingVertical: 14,
   },
   optionOn: { borderColor: UI.primary, backgroundColor: UI.primarySoft },
   optionText: { flex: 1, fontSize: 15, fontWeight: '600', color: UI.ink },
   tick: { width: 22, height: 22, borderRadius: 11, borderWidth: 1.5, borderColor: UI.muted, alignItems: 'center', justifyContent: 'center' },
   tickOn: { backgroundColor: UI.primary, borderColor: UI.primary },
-  draft: { marginTop: 16, fontSize: 12, color: UI.muted, textAlign: 'center' },
+  draft: { marginTop: SPACE.lg, fontSize: 12, color: UI.muted, textAlign: 'center' },
   page: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  top: { paddingHorizontal: 8, paddingTop: 6 },
-  body: { paddingHorizontal: 20, paddingBottom: 40 },
+  top: { paddingHorizontal: SPACE.sm, paddingTop: 6 },
+  body: { paddingHorizontal: SPACE.xl, paddingBottom: 40 },
   reportTitle: { fontSize: 26, fontWeight: '800', color: UI.ink },
-  meta: { marginTop: 2, fontSize: 13, color: UI.muted },
+  meta: { marginTop: SPACE.xxs, fontSize: 13, color: UI.muted },
   draftNote: {
-    marginTop: 12,
+    marginTop: SPACE.md,
     fontSize: 12,
     lineHeight: 17,
     color: UI.muted,
@@ -336,13 +336,13 @@ const styles = StyleSheet.create({
   answers: { marginTop: 14, gap: 6 },
   answersText: { fontSize: 14, lineHeight: 20, color: UI.ink },
   link: { fontSize: 14, fontWeight: '700', color: UI.primaryInk },
-  sectionHead: { marginTop: 24, marginBottom: 4, fontSize: 13, fontWeight: '700', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.4 },
-  step: { flexDirection: 'row', gap: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: UI.line },
-  mark: { marginTop: 2, width: 20, height: 20, borderRadius: 10, borderWidth: 1.5, borderColor: UI.muted, alignItems: 'center', justifyContent: 'center' },
+  sectionHead: { marginTop: SPACE.xxl, marginBottom: SPACE.xs, fontSize: 13, fontWeight: '700', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.4 },
+  step: { flexDirection: 'row', gap: SPACE.md, paddingVertical: SPACE.md, borderBottomWidth: 1, borderBottomColor: UI.line },
+  mark: { marginTop: SPACE.xxs, width: 20, height: 20, borderRadius: 10, borderWidth: 1.5, borderColor: UI.muted, alignItems: 'center', justifyContent: 'center' },
   markDone: { backgroundColor: UI.primary, borderColor: UI.primary },
   stepTitle: { fontSize: 15, fontWeight: '700', color: UI.ink },
   stepBody: { fontSize: 14, lineHeight: 20, color: UI.muted },
-  keep: { marginTop: 20, gap: 8 },
+  keep: { marginTop: SPACE.xl, gap: SPACE.sm },
   keepTitle: { fontSize: 15, fontWeight: '700', color: UI.ink },
-  kept: { marginTop: 20, fontSize: 13, color: UI.muted },
+  kept: { marginTop: SPACE.xl, fontSize: 13, color: UI.muted },
 });

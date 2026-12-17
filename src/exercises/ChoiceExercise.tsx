@@ -8,7 +8,7 @@ import { Text } from '../components/Text';
 import { Button, Press3D, RubyLine } from '../components/ui';
 import { shuffled } from '../content/sentence';
 import type { Sentence } from '../content/types';
-import { COLORS, UI, FONT } from '../theme';
+import { COLORS, UI, FONT, SPACE } from '../theme';
 
 /** Choice is one tappable answer: a main line plus an optional small line (pinyin or translation). */
 /**
@@ -180,21 +180,21 @@ function Verdict(props: { right: boolean; size: number }) {
 
 const styles = StyleSheet.create({
   prompt: { marginBottom: 18 },
-  list: { gap: 12 },
-  compactList: { gap: 8 },
-  compactCard: { paddingVertical: 8, gap: 12 },
+  list: { gap: SPACE.md },
+  compactList: { gap: SPACE.sm },
+  compactCard: { paddingVertical: SPACE.sm, gap: SPACE.md },
   compactMain: { fontSize: 15 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'center' },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.md, justifyContent: 'center' },
   gridCell: { flexGrow: 1, flexBasis: 100, maxWidth: 190 },
-  listCard: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, paddingHorizontal: 14 },
-  hanziCard: { alignItems: 'center', justifyContent: 'center', paddingVertical: 12, minHeight: 96 },
+  listCard: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: SPACE.md, paddingHorizontal: 14 },
+  hanziCard: { alignItems: 'center', justifyContent: 'center', paddingVertical: SPACE.md, minHeight: 96 },
   index: { width: 30, height: 30, borderRadius: 9, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   indexText: { fontSize: 14, fontWeight: '900' },
   flexShrink: { flexShrink: 1 },
   main: { fontSize: 17, fontWeight: '700' },
   cjk: { fontFamily: FONT.hanzi },
   hanzi: { fontSize: 36, fontWeight: '700', textAlign: 'center' },
-  sub: { fontSize: 14, color: UI.muted, marginTop: 2, fontWeight: '600' },
+  sub: { fontSize: 14, color: UI.muted, marginTop: SPACE.xxs, fontWeight: '600' },
   center: { textAlign: 'center' },
   corner: { position: 'absolute', top: -7, right: -7, width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
 });

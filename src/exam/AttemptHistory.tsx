@@ -5,7 +5,7 @@ import { Text } from '../components/Text';
 import { Sheet } from '../components/Sheet';
 import { Locale } from '../content/types';
 import type { ExamAttempt } from '../state/progress';
-import { COLORS, FONT, UI } from '../theme';
+import { COLORS, FONT, UI, SPACE } from '../theme';
 import { et } from './strings';
 
 /** AttemptPart names one part of a paper's score, as attempts store it, and its full marks. */
@@ -138,8 +138,8 @@ const styles = StyleSheet.create({
   meta: { fontSize: 13, color: UI.muted, fontWeight: '500' },
   record: { flexDirection: 'row', alignItems: 'flex-start', borderTopWidth: 1.5, borderStyle: 'dashed', borderColor: UI.line, paddingTop: 10, gap: 10 },
   lastText: { fontSize: 14, fontWeight: '700', color: UI.ink },
-  compare: { gap: 5, marginTop: 8 },
-  compareRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  compare: { gap: 5, marginTop: SPACE.sm },
+  compareRow: { flexDirection: 'row', alignItems: 'center', gap: SPACE.sm },
   compareLabel: { width: 76, fontSize: 12, fontWeight: '600', color: UI.muted },
   compareTrack: { flex: 1, height: 6, borderRadius: 3, overflow: 'hidden' },
   compareFill: { height: '100%', borderRadius: 3 },
@@ -147,8 +147,8 @@ const styles = StyleSheet.create({
   best: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   bestText: { fontSize: 14, fontWeight: '700', color: UI.goldInk },
   historyLink: { fontSize: 13, fontWeight: '700', color: UI.muted },
-  sheetList: { gap: 12 },
-  attempt: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, paddingHorizontal: 16, paddingVertical: 14, gap: 10 },
+  sheetList: { gap: SPACE.md },
+  attempt: { backgroundColor: UI.surface, borderRadius: 14, borderWidth: 1, borderColor: UI.line, paddingHorizontal: SPACE.lg, paddingVertical: 14, gap: 10 },
   attemptHead: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   dateRight: { textAlign: 'right' },
   attemptTotal: { fontSize: 17, fontWeight: '700', color: UI.ink },

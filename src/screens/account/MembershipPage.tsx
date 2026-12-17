@@ -4,7 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { Text } from '../../components/Text';
 import { Button, ButtonTone, Chip, ScreenHeader, useCardShape } from '../../components/ui';
 import type { Gloss, Locale } from '../../content/types';
-import { COLORS, UI, RADIUS } from '../../theme';
+import { COLORS, UI, RADIUS, SPACE } from '../../theme';
 import { Link } from './AuthPanel';
 import { ALL, FEATURES, Feature, FEATURE_ORDER, PlanId, quotaText, type Allowance } from '../../membership/plans';
 import { openOutbound, usageData } from '../../analytics/usageData';
@@ -283,7 +283,7 @@ function Tick(props: { color: string }) {
 const styles = StyleSheet.create({
   trial: {
     gap: 10,
-    padding: 16,
+    padding: SPACE.lg,
     borderRadius: 22,
     borderWidth: 2,
     borderBottomWidth: 4,
@@ -293,16 +293,16 @@ const styles = StyleSheet.create({
   },
   head: { fontSize: 20, lineHeight: 26, fontWeight: '800', color: UI.ink },
   body: { fontSize: 15, lineHeight: 22, color: UI.ink },
-  joined: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: RADIUS.md, backgroundColor: UI.surface },
+  joined: { flexDirection: 'row', alignItems: 'center', gap: SPACE.sm, padding: SPACE.md, borderRadius: RADIUS.md, backgroundColor: UI.surface },
   joinedText: { flex: 1, fontSize: 14, lineHeight: 20, fontWeight: '700', color: UI.ink },
   note: { fontSize: 13, lineHeight: 18, color: UI.muted },
   feedback: { fontSize: 14, lineHeight: 20, color: UI.ink },
-  links: { alignItems: 'center', paddingTop: 2 },
-  plansHead: { gap: 2, paddingTop: 6, paddingHorizontal: 4 },
+  links: { alignItems: 'center', paddingTop: SPACE.xxs },
+  plansHead: { gap: SPACE.xxs, paddingTop: 6, paddingHorizontal: SPACE.xs },
   sectionTitle: { fontSize: 17, fontWeight: '800', color: UI.ink },
   plan: { borderRadius: 18, borderWidth: 2, backgroundColor: UI.surface, overflow: 'hidden' },
-  band: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingVertical: 12 },
-  bandText: { flex: 1, gap: 2 },
+  band: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: SPACE.lg, paddingVertical: SPACE.md },
+  bandText: { flex: 1, gap: SPACE.xxs },
   planName: { fontSize: 20, fontWeight: '800' },
   price: { fontSize: 13 },
   label: { fontSize: 13, fontWeight: '700', color: UI.muted },
@@ -310,14 +310,14 @@ const styles = StyleSheet.create({
   tickDot: { width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   mark: { width: 26, height: 26, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
   markText: { fontSize: 13, fontWeight: '700' },
-  table: { paddingHorizontal: 12, paddingBottom: 8 },
+  table: { paddingHorizontal: SPACE.md, paddingBottom: SPACE.sm },
   row: { flexDirection: 'row', alignItems: 'stretch' },
   rowLine: { borderTopWidth: 1, borderTopColor: UI.line },
   rowTitle: { flex: 1, paddingVertical: 10, paddingRight: 6, alignSelf: 'center' },
-  rowHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  rowHead: { flexDirection: 'row', alignItems: 'center', gap: SPACE.sm },
   rowText: { flex: 1, fontSize: 13, lineHeight: 18, color: UI.ink },
-  cell: { width: 58, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3, paddingVertical: 8 },
-  headCell: { borderTopLeftRadius: 10, borderTopRightRadius: 10, marginTop: 8 },
+  cell: { width: 58, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3, paddingVertical: SPACE.sm },
+  headCell: { borderTopLeftRadius: 10, borderTopRightRadius: 10, marginTop: SPACE.sm },
   colName: { fontSize: 14, fontWeight: '800', color: UI.ink },
   cellText: { fontSize: 11, lineHeight: 14, textAlign: 'center', color: UI.ink },
   none: { fontSize: 15, color: UI.muted },

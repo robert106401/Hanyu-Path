@@ -4,6 +4,7 @@ import { CSCA, LIFE, LineId, STUDY, WORK } from '../../content/lines';
 import type { Gloss, Locale } from '../../content/types';
 import { colorOf } from '../lines/LineHome';
 import { ChoiceCard, StepFrame, type StepCount } from './parts';
+import { SPACE } from '../../palette';
 
 /** GOAL_COPY is the wording of the first-run goal question. */
 const GOAL_COPY = {
@@ -99,4 +100,4 @@ export function GoalStep(props: {
   );
 }
 
-const styles = StyleSheet.create({ list: { gap: 12, marginTop: 4 } });
+const styles = StyleSheet.create({ list: { gap: SPACE.md, marginTop: SPACE.xs } });

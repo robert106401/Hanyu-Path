@@ -4,7 +4,7 @@ import { Text } from '../components/Text';
 import { Button, SentenceView, useCardShape } from '../components/ui';
 import { sentenceText } from '../content/sentence';
 import type { Locale, Sentence } from '../content/types';
-import { COLORS, FONT, UI, RADIUS } from '../theme';
+import { COLORS, FONT, UI, RADIUS, SPACE } from '../theme';
 import { missedCount, pointStatus, PointStatus, PRACTICE_SIZE, showsItem, splitsVerbs, syllabusItems, type GrammarPoint, type LearnerRecord } from './book';
 import { CATEGORY_NAMES, gt, localPattern } from './strings';
 
@@ -150,19 +150,19 @@ export function PatternBlocks(props: { pattern: string; locale: Locale; compact?
 
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center', backgroundColor: UI.bg },
-  top: { flexDirection: 'row', paddingHorizontal: 8, paddingTop: 6 },
+  top: { flexDirection: 'row', paddingHorizontal: SPACE.sm, paddingTop: 6 },
   body: { flex: 1 },
-  content: { paddingHorizontal: 20, paddingBottom: 28 },
+  content: { paddingHorizontal: SPACE.xl, paddingBottom: 28 },
   pointBody: { gap: 14 },
   kicker: { fontSize: 13, fontWeight: '700', color: UI.muted },
   title: { fontSize: 24, lineHeight: 31, fontWeight: '900', color: UI.ink, marginTop: -6 },
-  pattern: { gap: 8 },
-  patternRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 8 },
+  pattern: { gap: SPACE.sm },
+  patternRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: SPACE.sm },
   patternPiece: { flexDirection: 'row', alignItems: 'center' },
-  comma: { color: UI.muted, fontSize: 17, fontWeight: '800', marginRight: 2, fontFamily: FONT.hanzi },
+  comma: { color: UI.muted, fontSize: 17, fontWeight: '800', marginRight: SPACE.xxs, fontFamily: FONT.hanzi },
   plus: { color: UI.muted, fontSize: 15, fontWeight: '700', marginHorizontal: 6 },
   block: { borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6 },
-  blockCompact: { paddingHorizontal: 8, paddingVertical: 4 },
+  blockCompact: { paddingHorizontal: SPACE.sm, paddingVertical: SPACE.xs },
   blockHanzi: { backgroundColor: UI.goldSoft, borderColor: UI.goldSoft },
   blockText: { fontSize: 15, fontWeight: '700', color: UI.ink },
   blockTextHanzi: { fontFamily: FONT.hanzi, color: UI.goldInk, fontWeight: '800' },
@@ -176,15 +176,15 @@ const styles = StyleSheet.create({
   examples: { backgroundColor: UI.surface, borderWidth: 2, borderColor: UI.line, borderRadius: RADIUS.lg, paddingHorizontal: 14, paddingVertical: 6 },
   example: { paddingVertical: 6 },
   exampleDivider: { borderTopWidth: 1, borderTopColor: UI.line },
-  watch: { backgroundColor: UI.badSoft, borderRadius: RADIUS.lg, padding: 14, gap: 4 },
+  watch: { backgroundColor: UI.badSoft, borderRadius: RADIUS.lg, padding: 14, gap: SPACE.xs },
   watchLabel: { fontSize: 13, fontWeight: '900', color: UI.badInk },
   wrong: { fontFamily: FONT.hanzi, fontSize: 17, color: UI.badInk, textDecorationLine: 'line-through' },
   right: { fontFamily: FONT.hanzi, fontSize: 17, color: UI.goodInk, fontWeight: '700' },
-  why: { fontSize: 14, lineHeight: 21, color: UI.ink, marginTop: 2 },
-  fact: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, borderTopWidth: 1, borderTopColor: UI.line, paddingTop: 12 },
+  why: { fontSize: 14, lineHeight: 21, color: UI.ink, marginTop: SPACE.xxs },
+  fact: { flexDirection: 'row', justifyContent: 'space-between', gap: SPACE.md, borderTopWidth: 1, borderTopColor: UI.line, paddingTop: SPACE.md },
   factLabel: { flexShrink: 0, fontSize: 14, color: UI.muted, fontWeight: '700' },
   factValue: { flexShrink: 1, textAlign: 'right', fontSize: 14, color: UI.goodInk, fontWeight: '800' },
   factBad: { color: UI.badInk },
-  footer: { paddingHorizontal: 20, paddingTop: 10, paddingBottom: 16, borderTopWidth: 1, borderTopColor: UI.line, backgroundColor: UI.bg },
-  footerHint: { textAlign: 'center', fontSize: 14, fontWeight: '700', color: UI.muted, paddingVertical: 8 },
+  footer: { paddingHorizontal: SPACE.xl, paddingTop: 10, paddingBottom: SPACE.lg, borderTopWidth: 1, borderTopColor: UI.line, backgroundColor: UI.bg },
+  footerHint: { textAlign: 'center', fontSize: 14, fontWeight: '700', color: UI.muted, paddingVertical: SPACE.sm },
 });

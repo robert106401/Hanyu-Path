@@ -17,7 +17,7 @@ import { levelCard, STREAK_MILESTONES, streakCard, unitCard, type ShareCard } fr
 import { ShareSheet } from '../sharing/ShareSheet';
 import { levelUnits, unitStudyMs, unitWords, type Badge, type Moment } from '../state/achievements';
 import type { Progress } from '../state/progress';
-import { COLORS, UI, FONT, RADIUS } from '../theme';
+import { COLORS, UI, FONT, RADIUS, SPACE } from '../theme';
 import { popIn, riseIn } from '../components/motion';
 
 /** MOMENT_SOUND is the sound each celebration opens with. */
@@ -386,13 +386,13 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 24,
-    gap: 12,
+    paddingHorizontal: SPACE.xxl,
+    gap: SPACE.md,
   },
-  footer: { width: '100%', maxWidth: 520, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 8, paddingBottom: 16, gap: 10 },
+  footer: { width: '100%', maxWidth: 520, alignSelf: 'center', paddingHorizontal: SPACE.xl, paddingTop: SPACE.sm, paddingBottom: SPACE.lg, gap: 10 },
   hero: { alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
   sidePanda: { position: 'absolute', right: 0, bottom: -6 },
-  words: { alignItems: 'center', gap: 4 },
+  words: { alignItems: 'center', gap: SPACE.xs },
   title: { fontSize: 30, fontWeight: '900', textAlign: 'center' },
   titleBig: { fontSize: 34 },
   subtitle: { fontSize: 20, fontWeight: '900', textAlign: 'center' },
@@ -422,7 +422,7 @@ const styles = StyleSheet.create({
   },
   ringLabel: { color: '#fff', fontWeight: '900', fontSize: 15, letterSpacing: 2, marginBottom: -8 },
   badgeRow: { flexDirection: 'row', gap: 10, alignItems: 'center' },
-  badgeList: { alignSelf: 'stretch', gap: 8 },
+  badgeList: { alignSelf: 'stretch', gap: SPACE.sm },
   badgeLine: { alignItems: 'center' },
   badgeName: { fontSize: 17, fontWeight: '900', textAlign: 'center' },
   badgeDetail: { fontSize: 14, fontWeight: '700', color: UI.muted, textAlign: 'center' },
@@ -431,7 +431,7 @@ const styles = StyleSheet.create({
   week: {
     flexDirection: 'row',
     gap: 6,
-    padding: 12,
+    padding: SPACE.md,
     borderRadius: 18,
     borderWidth: 2,
     borderColor: UI.line,

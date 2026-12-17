@@ -15,7 +15,7 @@ import type { Locale } from '../content/types';
 import { t } from '../i18n';
 import type { MistakeEntry, Progress } from '../state/progress';
 import { errorRate, WEAK_ROUND, weakSpots, type TagRecord } from '../state/weakSpots';
-import { COLORS, UI, RADIUS } from '../theme';
+import { COLORS, UI, RADIUS, SPACE } from '../theme';
 import { tagCategory, tagName, wt } from './mistakes/strings';
 
 /** REVIEW_SIZE caps how many mistakes one review session practises. */
@@ -303,23 +303,23 @@ const ROW_GAP = 10;
 
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  content: { padding: 16, paddingTop: 14, gap: 22, paddingBottom: 32 },
+  content: { padding: SPACE.lg, paddingTop: 14, gap: 22, paddingBottom: SPACE.xxxl },
   section: { gap: ROW_GAP },
   cleared: { overflow: 'hidden' },
   title: { fontSize: 22, fontWeight: '900' },
-  subtitle: { fontSize: 13, fontWeight: '600', color: UI.muted, marginTop: 2 },
+  subtitle: { fontSize: 13, fontWeight: '600', color: UI.muted, marginTop: SPACE.xxs },
   card: { backgroundColor: UI.surface, borderRadius: RADIUS.lg, borderWidth: 1.5, borderColor: UI.line, overflow: 'hidden' },
   cardFooter: { padding: 14, paddingTop: 10 },
-  none: { padding: 16, gap: 4 },
+  none: { padding: SPACE.lg, gap: SPACE.xs },
   noneTitle: { fontSize: 15, fontWeight: '800' },
   noneHint: { fontSize: 14, lineHeight: 20, fontWeight: '600', color: UI.muted },
-  spot: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingVertical: 12 },
+  spot: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: SPACE.lg, paddingVertical: SPACE.md },
   spotDivided: { borderTopWidth: 1, borderTopColor: UI.line },
   pressed: { backgroundColor: UI.locked },
   flex: { flex: 1 },
   category: { fontSize: 12, fontWeight: '700', color: UI.muted },
   spotName: { fontSize: 15, fontWeight: '800', marginTop: 1 },
-  spotStats: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8 },
+  spotStats: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: SPACE.sm },
   bar: { flex: 1, height: 5, borderRadius: 3, backgroundColor: UI.locked, overflow: 'hidden' },
   barFill: { height: '100%', borderRadius: 3 },
   spotCount: { fontSize: 13, fontWeight: '700', color: UI.muted, marginLeft: 'auto' },
@@ -327,8 +327,8 @@ const styles = StyleSheet.create({
   bookTitle: { fontSize: 17, fontWeight: '900' },
   bookCount: { fontSize: 15, fontWeight: '800', color: UI.muted },
   row: { gap: 6 },
-  rowHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  rowHead: { flexDirection: 'row', alignItems: 'center', gap: SPACE.sm },
   lesson: { fontSize: 13, fontWeight: '700', color: UI.muted, flexShrink: 1 },
   times: { fontSize: 13, fontWeight: '900', color: COLORS.bad, flexShrink: 0 },
-  grammarLine: { fontSize: 13, fontWeight: '700', color: UI.primaryInk, paddingHorizontal: 4 },
+  grammarLine: { fontSize: 13, fontWeight: '700', color: UI.primaryInk, paddingHorizontal: SPACE.xs },
 });

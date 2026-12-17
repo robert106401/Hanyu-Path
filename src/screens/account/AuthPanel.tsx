@@ -7,7 +7,7 @@ import { at, errorText } from '../../account/strings';
 import { Text } from '../../components/Text';
 import { Button, Press3D } from '../../components/ui';
 import type { Locale } from '../../content/types';
-import { COLORS, UI, RADIUS } from '../../theme';
+import { COLORS, UI, RADIUS, SPACE } from '../../theme';
 import { SHEET_IN } from '../../components/motion';
 
 /** Notice is the one message under a form: a failure to explain, or confirmation that the reset email went out. */
@@ -217,9 +217,9 @@ const styles = StyleSheet.create({
     maxHeight: '92%',
     alignSelf: 'center',
   },
-  sheetBody: { paddingHorizontal: 20, paddingTop: 10, paddingBottom: 22, gap: 12 },
-  grab: { width: 40, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, alignSelf: 'center', marginBottom: 4 },
-  heading: { gap: 4 },
+  sheetBody: { paddingHorizontal: SPACE.xl, paddingTop: 10, paddingBottom: 22, gap: SPACE.md },
+  grab: { width: 40, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, alignSelf: 'center', marginBottom: SPACE.xs },
+  heading: { gap: SPACE.xs },
   title: { fontSize: 22, fontWeight: '800', color: UI.ink },
   hint: { fontSize: 14, lineHeight: 20, color: UI.muted },
   orRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
@@ -235,9 +235,9 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: UI.ink,
   },
-  notice: { fontSize: 14, fontWeight: '600', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10 },
+  notice: { fontSize: 14, fontWeight: '600', paddingHorizontal: SPACE.md, paddingVertical: SPACE.sm, borderRadius: 10 },
   noticeOk: { color: UI.goodInk, backgroundColor: UI.goodSoft },
   noticeBad: { color: UI.badInk, backgroundColor: UI.badSoft },
-  links: { alignItems: 'center', gap: 12, paddingTop: 2 },
+  links: { alignItems: 'center', gap: SPACE.md, paddingTop: SPACE.xxs },
   link: { fontSize: 15, fontWeight: '700' },
 });

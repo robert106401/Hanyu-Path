@@ -7,7 +7,7 @@ import type { Gloss, Locale } from '../../content/types';
 import { UperLink, uperUrl } from '../../partners/uper';
 import { ClassSize, upcomingClasses, uperClassUrl, type UperClass } from '../../partners/uperClasses';
 import { useUperData } from '../../partners/uperFeed';
-import { UI, RADIUS } from '../../theme';
+import { UI, RADIUS, SPACE } from '../../theme';
 import { openOutbound } from '../../analytics/usageData';
 import { Outbound } from '../../analytics/events';
 
@@ -202,14 +202,14 @@ const styles = StyleSheet.create({
   providerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: SPACE.sm,
     flexWrap: 'wrap',
   },
   provider: { fontSize: 15, fontWeight: '800', color: UI.ink },
   badge: {
     borderRadius: RADIUS.pill,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
+    paddingHorizontal: SPACE.sm,
+    paddingVertical: SPACE.xxs,
     backgroundColor: UI.primarySoft,
   },
   badgeText: { fontSize: 11, fontWeight: '700', color: UI.primaryInk },
@@ -223,35 +223,35 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   pressed: { opacity: 0.85 },
-  summary: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingTop: 4 },
+  summary: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingTop: SPACE.xs },
   details: { flex: 1 },
-  cardTop: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
+  cardTop: { flexDirection: 'row', alignItems: 'baseline', gap: SPACE.sm },
   level: { fontSize: 17, fontWeight: '800', color: UI.ink },
   size: { fontSize: 13, fontWeight: '700', color: UI.muted },
   // Teachers from China are what sets these classes apart (Hui 12-17), so it is a tag, not a line of small print.
-  teacher: { alignSelf: 'flex-start', marginTop: 3, borderRadius: RADIUS.pill, borderWidth: 1, borderColor: UI.primary, paddingHorizontal: 8, paddingVertical: 1, backgroundColor: UI.primarySoft },
+  teacher: { alignSelf: 'flex-start', marginTop: 3, borderRadius: RADIUS.pill, borderWidth: 1, borderColor: UI.primary, paddingHorizontal: SPACE.sm, paddingVertical: 1, backgroundColor: UI.primarySoft },
   teacherText: { fontSize: 12, fontWeight: '800', color: UI.ink },
-  when: { fontSize: 14, fontWeight: '700', color: UI.ink, marginTop: 2 },
+  when: { fontSize: 14, fontWeight: '700', color: UI.ink, marginTop: SPACE.xxs },
   meta: { fontSize: 13, color: UI.muted },
   cardFoot: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 2,
+    marginTop: SPACE.xxs,
   },
   price: { fontSize: 15, fontWeight: '800', color: UI.ink },
   saving: { flexDirection: 'row', alignItems: 'baseline', gap: 6, flexWrap: 'wrap', marginTop: 1 },
   standardPrice: { fontSize: 12, color: UI.muted, textDecorationLine: 'line-through' },
   save: { fontSize: 12, fontWeight: '800', color: UI.goldInk },
   view: { fontSize: 14, fontWeight: '800', color: UI.primaryInk },
-  linkRow: { paddingVertical: 4 },
+  linkRow: { paddingVertical: SPACE.xs },
   link: { fontSize: 14, fontWeight: '700', color: UI.primaryInk },
   none: {
     fontSize: 14,
     lineHeight: 20,
     color: UI.muted,
     textAlign: 'center',
-    paddingVertical: 16,
+    paddingVertical: SPACE.lg,
   },
   note: { fontSize: 12, lineHeight: 17, color: UI.muted },
 });

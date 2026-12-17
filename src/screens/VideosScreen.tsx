@@ -2,6 +2,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { ScreenHeader } from '../components/ui';
 import type { Gloss, Locale } from '../content/types';
 import { VideoShelf } from '../videos/VideoShelf';
+import { SPACE } from '../palette';
 
 const COPY = {
   title: { en: 'Videos', id: 'Video' },
@@ -25,5 +26,5 @@ export function VideosScreen(props: { locale: Locale }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  body: { padding: 16, paddingTop: 8, paddingBottom: 40 },
+  body: { padding: SPACE.lg, paddingTop: SPACE.sm, paddingBottom: 40 },
 });

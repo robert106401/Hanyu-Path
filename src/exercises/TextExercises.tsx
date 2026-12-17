@@ -10,7 +10,7 @@ import type { Gap, Gloss, Locale, Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
 import { playSound, SoundEffect } from '../sfx';
-import { COLORS, FONT, UI, RADIUS } from '../theme';
+import { COLORS, FONT, UI, RADIUS, SPACE } from '../theme';
 import { ChoiceExercise, ChoiceLayout } from './ChoiceExercise';
 
 type Graded = { locale: Locale; graded: boolean; onGraded: (correct: boolean) => void };
@@ -386,15 +386,15 @@ const styles = StyleSheet.create({
     borderBottomWidth: 4,
     borderColor: UI.line,
     borderRadius: 18,
-    padding: 16,
-    gap: 8,
+    padding: SPACE.lg,
+    gap: SPACE.sm,
     marginBottom: 14,
   },
   para: { fontFamily: FONT.hanzi, fontSize: 17, lineHeight: 34, color: UI.ink },
   slot: { borderWidth: 2, borderRadius: RADIUS.sm, fontWeight: '700', overflow: 'hidden' },
   // A blank keeps its width but hides its word while the word is still flying in.
   waiting: { opacity: 0 },
-  answers: { gap: 4 },
+  answers: { gap: SPACE.xs },
   answerLine: { fontFamily: FONT.hanzi, fontSize: 15, fontWeight: '600', color: UI.muted },
   optionGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   optionCell: { flexBasis: '46%', flexGrow: 1 },
@@ -403,18 +403,18 @@ const styles = StyleSheet.create({
   pool: { gap: 10 },
   poolCard: { paddingHorizontal: 14, paddingVertical: 11 },
   poolText: { fontFamily: FONT.hanzi, fontSize: 15, lineHeight: 24, flexShrink: 1, color: UI.ink },
-  orderCard: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', paddingHorizontal: 12, paddingVertical: 10 },
+  orderCard: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', paddingHorizontal: SPACE.md, paddingVertical: 10 },
   number: { width: 28, height: 28, borderRadius: 9, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
   numberEmpty: { borderWidth: 2, borderStyle: 'dashed', borderColor: UI.lineEdge },
   numberText: { color: '#fff', fontWeight: '900', fontSize: 14 },
-  hint: { fontSize: 13, fontWeight: '700', color: UI.muted, textAlign: 'center', marginTop: 12 },
+  hint: { fontSize: 13, fontWeight: '700', color: UI.muted, textAlign: 'center', marginTop: SPACE.md },
   noteCard: { backgroundColor: UI.plumSoft, borderRadius: RADIUS.lg, padding: 14, gap: 6 },
   notePair: { fontFamily: FONT.hanzi, fontSize: 22, fontWeight: '800', color: COLORS.plum },
   noteText: { fontSize: 14, lineHeight: 21, fontWeight: '600', color: UI.ink },
   contrastSentence: { fontFamily: FONT.hanzi, fontSize: 20, lineHeight: 32, fontWeight: '600' },
   blank: { color: COLORS.sky, fontWeight: '800' },
   columns: { flexDirection: 'row', gap: 14 },
-  column: { flex: 1, gap: 12 },
-  colloc: { minHeight: 56, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
+  column: { flex: 1, gap: SPACE.md },
+  colloc: { minHeight: 56, alignItems: 'center', justifyContent: 'center', paddingHorizontal: SPACE.sm },
   collocText: { fontFamily: FONT.hanzi, fontSize: 22, fontWeight: '700' },
 });

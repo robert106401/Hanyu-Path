@@ -4,7 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { Text } from '../../components/Text';
 import { LINES, type LineId } from '../../content/lines';
 import type { Gloss, Locale } from '../../content/types';
-import { COLORS, FONT, UI } from '../../theme';
+import { COLORS, FONT, UI, SPACE } from '../../theme';
 import { currentHskLevel, levelDone, MetroMap, SLOGAN } from '../lines/LineHome';
 import { StepFrame, type StepCount } from './parts';
 
@@ -85,8 +85,8 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    padding: 12,
+    gap: SPACE.md,
+    padding: SPACE.md,
     borderWidth: 1.5,
     borderColor: UI.line,
     borderRadius: 14,

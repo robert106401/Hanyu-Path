@@ -5,7 +5,7 @@ import { useUiPalette } from '../appearance/store';
 import { Text } from '../components/Text';
 import { Locale } from '../content/types';
 import { t } from '../i18n';
-import { UI } from '../theme';
+import { UI, SPACE } from '../theme';
 import { BRAND_COLORS, ICON_RADIUS, iconTransform, MARK_VIEWBOX, markParts } from './mark';
 
 /** BRAND_NAME is the wordmark. It is the English app name in every language, like any brand. */
@@ -103,6 +103,6 @@ export function BrandLockup() {
 const styles = StyleSheet.create({
   signature: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, paddingVertical: 10 },
   signatureText: { fontSize: 12, color: UI.muted },
-  lockup: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  lockup: { flexDirection: 'row', alignItems: 'center', gap: SPACE.sm },
   lockupText: { fontSize: 16, fontWeight: '700', color: UI.ink, letterSpacing: -0.2 },
 });

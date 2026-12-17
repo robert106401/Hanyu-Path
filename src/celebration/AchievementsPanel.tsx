@@ -13,7 +13,7 @@ import {
   unitComplete,
 } from '../state/achievements';
 import type { Progress } from '../state/progress';
-import { COLORS, UI } from '../theme';
+import { COLORS, UI, SPACE } from '../theme';
 import { BadgeSeal, BADGE_TONES, levelTone, Medal, Trophy } from './art';
 import { ct } from './strings';
 
@@ -185,13 +185,13 @@ function Stat(props: { icon: ReactNode; value: number; label: string; note?: str
 const styles = StyleSheet.create({
   panel: { gap: 14 },
   flex: { flex: 1 },
-  stats: { flexDirection: 'row', gap: 8 },
+  stats: { flexDirection: 'row', gap: SPACE.sm },
   stat: {
     flex: 1,
     alignItems: 'center',
-    gap: 2,
-    paddingVertical: 12,
-    paddingHorizontal: 4,
+    gap: SPACE.xxs,
+    paddingVertical: SPACE.md,
+    paddingHorizontal: SPACE.xs,
     borderWidth: 2,
     borderBottomWidth: 4,
     borderColor: UI.line,
@@ -203,10 +203,10 @@ const styles = StyleSheet.create({
   statValue: { fontSize: 20, fontWeight: '900' },
   statLabel: { fontSize: 11, fontWeight: '700', color: UI.muted, textAlign: 'center', lineHeight: 13 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 14 },
-  badge: { width: '33.33%', alignItems: 'center', gap: 4, paddingHorizontal: 4 },
+  badge: { width: '33.33%', alignItems: 'center', gap: SPACE.xs, paddingHorizontal: SPACE.xs },
   badgeName: { fontSize: 13, fontWeight: '900', color: UI.muted, textAlign: 'center' },
   badgeDetail: { fontSize: 11, fontWeight: '700', color: UI.muted, textAlign: 'center', lineHeight: 14 },
-  goal: { alignSelf: 'stretch', alignItems: 'center', gap: 2, paddingHorizontal: 8 },
+  goal: { alignSelf: 'stretch', alignItems: 'center', gap: SPACE.xxs, paddingHorizontal: SPACE.sm },
   goalTrack: { alignSelf: 'stretch', height: 6, borderRadius: 3, backgroundColor: UI.locked, overflow: 'hidden' },
   goalFill: { height: '100%', backgroundColor: COLORS.gold, borderRadius: 3 },
   goalText: { fontSize: 11, fontWeight: '800', color: UI.muted },
@@ -214,10 +214,10 @@ const styles = StyleSheet.create({
   trophy: { alignItems: 'center' },
   medalLevel: { gap: 6 },
   medalLevelTitle: { fontSize: 13, fontWeight: '900', letterSpacing: 0.5 },
-  medals: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  statNote: { fontSize: 11, color: UI.muted, textAlign: 'center', marginTop: 2 },
+  medals: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.sm },
+  statNote: { fontSize: 11, color: UI.muted, textAlign: 'center', marginTop: SPACE.xxs },
   pressed: { opacity: 0.85 },
-  summary: { gap: 12, padding: 16, borderRadius: 22, borderWidth: 2, borderBottomWidth: 4, borderColor: UI.line, backgroundColor: UI.surface },
+  summary: { gap: SPACE.md, padding: SPACE.lg, borderRadius: 22, borderWidth: 2, borderBottomWidth: 4, borderColor: UI.line, backgroundColor: UI.surface },
   summaryHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   summaryTitle: { fontSize: 17, fontWeight: '900' },
   seeAll: { fontSize: 14, fontWeight: '700', color: UI.primaryInk },

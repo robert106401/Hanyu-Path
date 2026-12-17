@@ -7,7 +7,7 @@ import { SentenceView, SpeakButton } from '../../components/ui';
 import { unitNumber } from '../../content/course';
 import type { Locale, Unit } from '../../content/types';
 import { getWord, type WordId } from '../../content/words';
-import { UI } from '../../theme';
+import { UI, SPACE } from '../../theme';
 import { pt } from '../placement/copy';
 import { exampleOf, wordHome } from './wordShelves';
 
@@ -54,11 +54,11 @@ export function WordPreview(props: { word: WordId; locale: Locale; onClose: () =
 
 const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  words: { flex: 1, gap: 2, alignItems: 'flex-start' },
+  words: { flex: 1, gap: SPACE.xxs, alignItems: 'flex-start' },
   pinyin: { fontSize: 15, color: UI.muted },
   hanzi: { fontSize: 34, fontWeight: '800', color: UI.ink },
   meaning: { fontSize: 15, color: UI.ink },
   level: { fontSize: 12, fontWeight: '700', color: UI.muted },
-  example: { borderRadius: 14, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, padding: 12 },
+  example: { borderRadius: 14, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, padding: SPACE.md },
   where: { fontSize: 14, lineHeight: 20, color: UI.muted },
 });

@@ -5,7 +5,7 @@ import { Text } from '../../components/Text';
 import { Button, ButtonTone } from '../../components/ui';
 import type { Locale } from '../../content/types';
 import { roundResults, type WeakFocus } from '../../state/weakSpots';
-import { COLORS, UI, RADIUS } from '../../theme';
+import { COLORS, UI, RADIUS, SPACE } from '../../theme';
 import { tagName, wt } from './strings';
 
 /** GOOD_ROUND is the share right that reads as getting better for a weak spot with no earlier answers. */
@@ -96,21 +96,21 @@ export function WeakResults(props: Props) {
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
   flex: { flex: 1 },
-  body: { paddingHorizontal: 20, paddingTop: 56, paddingBottom: 24, gap: 6 },
+  body: { paddingHorizontal: SPACE.xl, paddingTop: 56, paddingBottom: SPACE.xxl, gap: 6 },
   kicker: { fontSize: 14, fontWeight: '700', color: UI.muted },
   title: { fontSize: 30, fontWeight: '900' },
   score: { fontSize: 17, fontWeight: '700', color: UI.ink, marginBottom: 18 },
   card: { backgroundColor: UI.surface, borderRadius: RADIUS.lg, borderWidth: 1.5, borderColor: UI.line, overflow: 'hidden' },
-  row: { paddingHorizontal: 16, paddingVertical: 14, gap: 8 },
+  row: { paddingHorizontal: SPACE.lg, paddingVertical: 14, gap: SPACE.sm },
   rowDivided: { borderTopWidth: 1, borderTopColor: UI.line },
   rowHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   name: { flex: 1, fontSize: 15, fontWeight: '800' },
-  trend: { fontSize: 13, fontWeight: '800', marginTop: 2 },
+  trend: { fontSize: 13, fontWeight: '800', marginTop: SPACE.xxs },
   stats: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   bar: { flex: 1, height: 5, borderRadius: 3, backgroundColor: UI.locked, overflow: 'hidden' },
   barFill: { height: '100%', borderRadius: 3, backgroundColor: COLORS.jade },
   count: { fontSize: 13, fontWeight: '700', color: UI.muted },
-  cleared: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14, paddingHorizontal: 4 },
+  cleared: { flexDirection: 'row', alignItems: 'center', gap: SPACE.sm, marginTop: 14, paddingHorizontal: SPACE.xs },
   clearedText: { fontSize: 15, fontWeight: '700' },
-  footer: { flexDirection: 'row', gap: 12, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, borderTopWidth: 2, borderTopColor: UI.line },
+  footer: { flexDirection: 'row', gap: SPACE.md, paddingHorizontal: SPACE.xl, paddingTop: SPACE.md, paddingBottom: SPACE.lg, borderTopWidth: 2, borderTopColor: UI.line },
 });

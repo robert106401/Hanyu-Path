@@ -5,7 +5,7 @@ import { Text } from '../../components/Text';
 import { COURSE, unitNumber } from '../../content/course';
 import { STAGES } from '../../content/stages';
 import type { Locale, Unit } from '../../content/types';
-import { UI, RADIUS } from '../../theme';
+import { UI, RADIUS, SPACE } from '../../theme';
 import { pt } from './copy';
 
 /**
@@ -107,17 +107,17 @@ export function stageName(locale: Locale, stage: number): string {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   page: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center', backgroundColor: UI.bg },
-  body: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 20, paddingBottom: 16, gap: 10 },
-  bodyCentered: { justifyContent: 'center', paddingTop: 12, paddingBottom: 44 },
-  footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, gap: 4, borderTopWidth: 1, borderTopColor: UI.line },
-  head: { gap: 6, marginBottom: 8 },
+  body: { flexGrow: 1, paddingHorizontal: SPACE.xl, paddingTop: SPACE.xl, paddingBottom: SPACE.lg, gap: 10 },
+  bodyCentered: { justifyContent: 'center', paddingTop: SPACE.md, paddingBottom: 44 },
+  footer: { paddingHorizontal: SPACE.xl, paddingTop: SPACE.md, paddingBottom: SPACE.lg, gap: SPACE.xs, borderTopWidth: 1, borderTopColor: UI.line },
+  head: { gap: 6, marginBottom: SPACE.sm },
   kicker: { fontSize: 13, fontWeight: '700', color: UI.muted },
   title: { fontSize: 25, fontWeight: '800', color: UI.ink, lineHeight: 31 },
   hint: { fontSize: 15, color: UI.muted, lineHeight: 21 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: SPACE.md,
     paddingHorizontal: 14,
     paddingVertical: 11,
     borderRadius: 14,
@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
   markerStart: { borderColor: UI.primary, backgroundColor: UI.primary },
   markerText: { fontSize: 13, fontWeight: '800', color: UI.muted },
   rowTitle: { fontSize: 15, fontWeight: '700', color: UI.ink },
-  rowDetail: { fontSize: 13, color: UI.muted, marginTop: 2 },
+  rowDetail: { fontSize: 13, color: UI.muted, marginTop: SPACE.xxs },
   tag: { borderRadius: RADIUS.pill, paddingHorizontal: 9, paddingVertical: 3, backgroundColor: UI.primarySoft },
   tagText: { fontSize: 12, fontWeight: '700', color: UI.primaryInk },
   note: { borderRadius: 14, padding: 14, backgroundColor: UI.goldSoft, marginTop: 6 },

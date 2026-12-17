@@ -4,7 +4,7 @@ import { Text } from '../../components/Text';
 import { Button } from '../../components/ui';
 import type { Locale, Unit } from '../../content/types';
 import { jumpQuestionCount, passMark } from '../../state/levelTest';
-import { UI, RADIUS } from '../../theme';
+import { UI, RADIUS, SPACE } from '../../theme';
 import { pt } from './copy';
 import { levelSpan, stageName, TextLink, unitRange } from './parts';
 import { SHEET_IN } from '../../components/motion';
@@ -64,10 +64,10 @@ const styles = StyleSheet.create({
     backgroundColor: UI.bg,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    paddingHorizontal: 20,
+    paddingHorizontal: SPACE.xl,
     paddingTop: 10,
-    paddingBottom: 16,
-    gap: 8,
+    paddingBottom: SPACE.lg,
+    gap: SPACE.sm,
     width: '100%',
     maxWidth: 640,
     alignSelf: 'center',
@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
   title: { fontSize: 22, fontWeight: '800', color: UI.ink },
   hint: { fontSize: 14, lineHeight: 20, color: UI.muted },
   table: { borderRadius: 14, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: 14, marginTop: 6 },
-  row: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, paddingVertical: 10 },
+  row: { flexDirection: 'row', justifyContent: 'space-between', gap: SPACE.md, paddingVertical: 10 },
   rowLine: { borderTopWidth: 1, borderTopColor: UI.line },
   rowLabel: { fontSize: 14, color: UI.muted },
   rowValue: { fontSize: 14, fontWeight: '700', color: UI.ink, flexShrink: 1, textAlign: 'right' },

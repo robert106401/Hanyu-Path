@@ -18,7 +18,7 @@ import { ScoreSummary } from '../exam/ScoreSummary';
 import { EXAM_SPECS } from '../exam/spec';
 import { et, LEVEL_NAMES, SECTION_NAMES, sectionName, SET_NAMES } from '../exam/strings';
 import { SectionKind, type ExamPaper } from '../exam/types';
-import { COLORS, UI, FONT, RADIUS } from '../theme';
+import { COLORS, UI, FONT, RADIUS, SPACE } from '../theme';
 import { Skill } from '../content/lookup';
 import { wt } from './mistakes/strings';
 
@@ -573,18 +573,18 @@ const URGENT_MS = 3000;
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: UI.bg },
-  body: { padding: 16, gap: 16, paddingBottom: 32, maxWidth: 640, width: '100%', alignSelf: 'center' },
+  body: { padding: SPACE.lg, gap: SPACE.lg, paddingBottom: SPACE.xxxl, maxWidth: 640, width: '100%', alignSelf: 'center' },
   title: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
   subtitle: { fontSize: 15, color: UI.muted, fontFamily: FONT.hanzi, marginTop: -10 },
   hint: { fontSize: 14, color: UI.muted, lineHeight: 20 },
-  tiles: { flexDirection: 'row', gap: 8 },
-  tile: { flex: 1, alignItems: 'center', backgroundColor: UI.surface, borderRadius: RADIUS.lg, borderWidth: 2, borderColor: UI.line, paddingVertical: 12, gap: 1 },
+  tiles: { flexDirection: 'row', gap: SPACE.sm },
+  tile: { flex: 1, alignItems: 'center', backgroundColor: UI.surface, borderRadius: RADIUS.lg, borderWidth: 2, borderColor: UI.line, paddingVertical: SPACE.md, gap: 1 },
   tileName: { fontSize: 17, fontWeight: '900', fontFamily: FONT.hanzi },
   tileGloss: { fontSize: 12, color: UI.muted, fontWeight: '700' },
   tileValue: { fontSize: 30, fontWeight: '900', color: UI.primaryInk, marginTop: 6 },
   tileTime: { fontSize: 13, fontWeight: '800', color: UI.ink, marginTop: 6 },
   total: { fontSize: 14, fontWeight: '800', color: UI.ink, textAlign: 'center' },
-  strip: { flexDirection: 'row', gap: 3, paddingHorizontal: 12, paddingVertical: 8, borderBottomWidth: 1, borderColor: UI.line },
+  strip: { flexDirection: 'row', gap: 3, paddingHorizontal: SPACE.md, paddingVertical: SPACE.sm, borderBottomWidth: 1, borderColor: UI.line },
   segment: { flex: 1, height: 6, borderRadius: 3, backgroundColor: UI.line },
   segmentDone: { backgroundColor: COLORS.sky },
   segmentOn: { backgroundColor: UI.ink },
@@ -595,13 +595,13 @@ const styles = StyleSheet.create({
   drainUrgent: { backgroundColor: COLORS.bad },
   urgentText: { color: UI.badInk },
   cornerText: { fontSize: 13, fontWeight: '700', color: UI.muted },
-  clock: { borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: 4, backgroundColor: UI.locked },
+  clock: { borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: SPACE.xs, backgroundColor: UI.locked },
   clockUrgent: { backgroundColor: UI.badSoft },
   clockText: { fontSize: 14, fontWeight: '800', color: UI.ink, fontVariant: ['tabular-nums'] },
-  footer: { padding: 16, gap: 10, maxWidth: 640, width: '100%', alignSelf: 'center' },
-  footerRow: { flexDirection: 'row', gap: 10, padding: 12, borderTopWidth: 1, borderColor: UI.line, backgroundColor: UI.bg },
+  footer: { padding: SPACE.lg, gap: 10, maxWidth: 640, width: '100%', alignSelf: 'center' },
+  footerRow: { flexDirection: 'row', gap: 10, padding: SPACE.md, borderTopWidth: 1, borderColor: UI.line, backgroundColor: UI.bg },
   flex: { flex: 1 },
-  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, gap: 10 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: SPACE.md, paddingVertical: SPACE.sm, gap: 10 },
   close: { width: 44, height: 44, borderRadius: 22, marginLeft: -6, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.6, backgroundColor: UI.locked },
   closeText: { fontSize: 20, color: UI.muted, fontWeight: '900' },
@@ -609,12 +609,12 @@ const styles = StyleSheet.create({
   sectionName: { fontWeight: '900', fontSize: 15, fontFamily: FONT.hanzi },
   progress: { color: UI.muted, fontSize: 12 },
   timer: { fontWeight: '900', fontSize: 20, fontVariant: ['tabular-nums'] },
-  waiting: { alignItems: 'center', gap: 8, paddingVertical: 40 },
+  waiting: { alignItems: 'center', gap: SPACE.sm, paddingVertical: 40 },
   waitingTitle: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
-  scoreRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  lost: { borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface, borderRadius: 14, padding: 14, gap: 8 },
+  scoreRow: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.sm },
+  lost: { borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface, borderRadius: 14, padding: 14, gap: SPACE.sm },
   lostTitle: { fontSize: 15, fontWeight: '900' },
-  lostRow: { flexDirection: 'row', alignItems: 'center', gap: 10, borderTopWidth: 1, borderTopColor: UI.line, paddingTop: 8 },
+  lostRow: { flexDirection: 'row', alignItems: 'center', gap: 10, borderTopWidth: 1, borderTopColor: UI.line, paddingTop: SPACE.sm },
   lostName: { flex: 1, fontSize: 15, fontWeight: '700' },
   lostPoints: { fontSize: 15, fontWeight: '900', color: COLORS.bad },
   lostButton: { borderRadius: RADIUS.pill, borderWidth: 1.5, borderColor: UI.primary, paddingHorizontal: 14, paddingVertical: 5 },
@@ -624,8 +624,8 @@ const styles = StyleSheet.create({
   scoreName: { fontWeight: '900', fontFamily: FONT.hanzi },
   scoreValue: { fontSize: 30, fontWeight: '900' },
   scoreSub: { fontSize: 12, color: UI.muted },
-  reviewSection: { gap: 16 },
-  reportTop: { gap: 16 },
-  filters: { flexDirection: 'row', gap: 8, paddingVertical: 10, marginVertical: -10, backgroundColor: UI.bg, borderBottomWidth: 1, borderColor: UI.line },
-  reviewTitle: { fontSize: 20, fontWeight: '900', fontFamily: FONT.hanzi, marginTop: 8 },
+  reviewSection: { gap: SPACE.lg },
+  reportTop: { gap: SPACE.lg },
+  filters: { flexDirection: 'row', gap: SPACE.sm, paddingVertical: 10, marginVertical: -10, backgroundColor: UI.bg, borderBottomWidth: 1, borderColor: UI.line },
+  reviewTitle: { fontSize: 20, fontWeight: '900', fontFamily: FONT.hanzi, marginTop: SPACE.sm },
 });

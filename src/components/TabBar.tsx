@@ -6,7 +6,7 @@ import { TALK_LABEL } from '../screens/TalkScreen';
 import type { Locale } from '../content/types';
 import { t } from '../i18n';
 import { markTabSeen, useTabNews } from '../state/tabNews';
-import { UI, FROSTED } from '../theme';
+import { UI, FROSTED, SPACE } from '../theme';
 import { Text } from './Text';
 
 /** Tab lists the home screen's sections reachable from the bottom bar. */
@@ -195,9 +195,9 @@ const styles = StyleSheet.create({
     borderTopColor: UI.line,
     backgroundColor: UI.bar,
     paddingTop: 6,
-    paddingBottom: 8,
+    paddingBottom: SPACE.sm,
   },
-  item: { flex: 1, alignItems: 'center', gap: 2, minHeight: 52 },
+  item: { flex: 1, alignItems: 'center', gap: SPACE.xxs, minHeight: 52 },
   pressed: { opacity: 0.7, transform: [{ scale: 0.94 }] },
   // The selected tab lights a short stretch of line along the bar's top edge, like a lit segment on a metro map.
   lineOn: { position: 'absolute', top: -7, width: 28, height: 3, borderRadius: 2, backgroundColor: UI.primary },
@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
     minWidth: 18,
     height: 18,
     borderRadius: 9,
-    paddingHorizontal: 4,
+    paddingHorizontal: SPACE.xs,
     backgroundColor: UI.primary,
     borderWidth: 2,
     borderColor: UI.bar,

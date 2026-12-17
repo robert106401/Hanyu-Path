@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import { UI } from '../theme';
+import { UI, SPACE } from '../theme';
 import { Text } from './Text';
 
 /**
@@ -69,7 +69,7 @@ export function StationStrip(props: {
 const styles = StyleSheet.create({
   strip: { flexDirection: 'row', paddingTop: 6 },
   track: { position: 'absolute', top: 24, height: 6, borderRadius: 3 },
-  station: { flex: 1, alignItems: 'center', gap: 4 },
+  station: { flex: 1, alignItems: 'center', gap: SPACE.xs },
   pressed: { opacity: 0.85 },
   dot: { width: 34, height: 34, borderRadius: 17, borderWidth: 4, backgroundColor: UI.surface, alignItems: 'center', justifyContent: 'center' },
   dotOn: { width: 40, height: 40, borderRadius: 20, marginVertical: -3, borderColor: '#fff', shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },

@@ -12,7 +12,7 @@ import { EXAM_PAPERS } from '../../exam/papers';
 import { GRAMMAR_BOOK } from '../../grammar/book';
 import { LIFE, LineId, STUDY, WORK, type Line } from '../../content/lines';
 import { Locale, type Gloss, type HskLevel } from '../../content/types';
-import { FONT, UI, UI_FONT, type UiPalette, RADIUS } from '../../theme';
+import { FONT, UI, UI_FONT, type UiPalette, RADIUS, SPACE } from '../../theme';
 import { colorOf, MetroMap, SLOGAN } from '../lines/LineHome';
 
 /** FRAME_WIDTH matches StepFrame, so the intro and the questions after it share one column. */
@@ -658,23 +658,23 @@ function ExploreArt({ locale, ui }: ArtProps) {
 
 const styles = StyleSheet.create({
   frame: { flex: 1, width: '100%', maxWidth: FRAME_WIDTH, alignSelf: 'center', backgroundColor: UI.bg },
-  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 18, minHeight: 50 },
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: SPACE.xl, paddingTop: 18, minHeight: 50 },
   topRight: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   skip: { fontSize: 15, fontWeight: '700', color: UI.muted },
   pager: { flex: 1 },
   // The brand page's network map takes the height left above the slogan and scales to fit it.
   hero: { flex: 1, minHeight: 150, maxHeight: 340, marginBottom: 40, justifyContent: 'center' },
-  slogan: { fontFamily: FONT.hanzi, fontSize: 34, lineHeight: 44, fontWeight: '700', color: UI.ink, paddingHorizontal: 4 },
-  sloganGloss: { fontSize: 20, lineHeight: 26, fontWeight: '700', color: UI.ink, marginTop: 2, paddingHorizontal: 4 },
-  value: { fontSize: 15, lineHeight: 23, color: UI.muted, marginTop: 10, paddingHorizontal: 4, minHeight: 88 },
+  slogan: { fontFamily: FONT.hanzi, fontSize: 34, lineHeight: 44, fontWeight: '700', color: UI.ink, paddingHorizontal: SPACE.xs },
+  sloganGloss: { fontSize: 20, lineHeight: 26, fontWeight: '700', color: UI.ink, marginTop: SPACE.xxs, paddingHorizontal: SPACE.xs },
+  value: { fontSize: 15, lineHeight: 23, color: UI.muted, marginTop: 10, paddingHorizontal: SPACE.xs, minHeight: 88 },
   talkPicture: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  slide: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 },
+  slide: { paddingHorizontal: SPACE.xl, paddingTop: SPACE.md, paddingBottom: SPACE.sm },
   // The illustration takes whatever height is left and scales to fit it.
-  art: { flex: 1, minHeight: 150, maxHeight: 360, marginBottom: 20, justifyContent: 'center' },
-  kicker: { fontSize: 13, fontWeight: '700', color: UI.primaryInk, letterSpacing: 0.3, paddingHorizontal: 4 },
-  title: { fontSize: 25, lineHeight: 31, fontWeight: '700', color: UI.ink, marginTop: 4, paddingHorizontal: 4 },
-  body: { fontSize: 15, lineHeight: 22, color: UI.muted, marginTop: 8, paddingHorizontal: 4, minHeight: 88 },
-  footer: { paddingHorizontal: 20, paddingTop: 6, paddingBottom: 18, gap: 14 },
+  art: { flex: 1, minHeight: 150, maxHeight: 360, marginBottom: SPACE.xl, justifyContent: 'center' },
+  kicker: { fontSize: 13, fontWeight: '700', color: UI.primaryInk, letterSpacing: 0.3, paddingHorizontal: SPACE.xs },
+  title: { fontSize: 25, lineHeight: 31, fontWeight: '700', color: UI.ink, marginTop: SPACE.xs, paddingHorizontal: SPACE.xs },
+  body: { fontSize: 15, lineHeight: 22, color: UI.muted, marginTop: SPACE.sm, paddingHorizontal: SPACE.xs, minHeight: 88 },
+  footer: { paddingHorizontal: SPACE.xl, paddingTop: 6, paddingBottom: 18, gap: 14 },
   route: { alignSelf: 'center', width: '72%', maxWidth: 300, height: 24 },
   routeHits: { ...StyleSheet.absoluteFill, flexDirection: 'row' },
   routeHit: { flex: 1 },

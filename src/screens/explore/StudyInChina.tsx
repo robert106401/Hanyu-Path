@@ -10,7 +10,7 @@ import { DeadlineKind, Degree, LibraryKind, libraryCount, type CheckResult, type
 import { uperWhatsApp } from '../../partners/uper';
 import { SAMPLE_STUDY_LIBRARY } from '../../partners/studyAdviceSample';
 import { useUperData } from '../../partners/uperFeed';
-import { UI, RADIUS } from '../../theme';
+import { UI, RADIUS, SPACE } from '../../theme';
 import type { LearnerFacts } from './ScholarshipCheck';
 import { openOutbound } from '../../analytics/usageData';
 import { Outbound } from '../../analytics/events';
@@ -421,25 +421,25 @@ function CardFoot(props: { locale: Locale; url: string; label: string; checked?:
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   pressed: { opacity: 0.85 },
-  sectionHead: { marginTop: 24, marginBottom: 6, fontSize: 13, fontWeight: '700', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.4 },
+  sectionHead: { marginTop: SPACE.xxl, marginBottom: 6, fontSize: 13, fontWeight: '700', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.4 },
   rows: { borderRadius: RADIUS.lg, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: UI.line },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: SPACE.md, borderBottomWidth: 1, borderBottomColor: UI.line },
   rowTitle: { fontSize: 15, fontWeight: '700', color: UI.ink },
-  rowDetail: { marginTop: 2, fontSize: 13, lineHeight: 18, color: UI.muted },
+  rowDetail: { marginTop: SPACE.xxs, fontSize: 13, lineHeight: 18, color: UI.muted },
   rowCount: { fontSize: 12, color: UI.muted },
   chevron: { fontSize: 20, color: UI.muted },
   footer: { marginTop: 10, fontSize: 12, lineHeight: 17, color: UI.muted },
-  subTop: { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: -10, marginBottom: 6 },
+  subTop: { flexDirection: 'row', alignItems: 'center', gap: SPACE.xs, marginLeft: -10, marginBottom: 6 },
   subTitle: { flex: 1, fontSize: 20, fontWeight: '800', color: UI.ink },
   lead: { fontSize: 14, lineHeight: 20, color: UI.muted },
-  assess: { flexDirection: 'row', gap: 12, padding: 14, borderBottomWidth: 1, borderBottomColor: UI.line },
+  assess: { flexDirection: 'row', gap: SPACE.md, padding: 14, borderBottomWidth: 1, borderBottomColor: UI.line },
   num: { width: 22, fontSize: 17, fontWeight: '800', color: UI.primaryInk },
   tagLine: { fontSize: 12, fontWeight: '700', color: UI.primaryInk },
   how: { fontSize: 14, lineHeight: 22, color: UI.ink },
-  shareRow: { marginTop: 18, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  shareRow: { marginTop: 18, flexDirection: 'row', alignItems: 'center', gap: SPACE.md },
   cta: { marginTop: 18 },
   sampleNote: {
-    marginBottom: 4,
+    marginBottom: SPACE.xs,
     fontSize: 12,
     lineHeight: 17,
     color: UI.muted,
@@ -449,15 +449,15 @@ const styles = StyleSheet.create({
     borderColor: UI.lineEdge,
     padding: 10,
   },
-  empty: { marginTop: 12, padding: 16, borderRadius: RADIUS.lg, borderWidth: 1, borderStyle: 'dashed', borderColor: UI.lineEdge },
-  card: { marginTop: 12, gap: 4, padding: 14, borderRadius: RADIUS.lg, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
+  empty: { marginTop: SPACE.md, padding: SPACE.lg, borderRadius: RADIUS.lg, borderWidth: 1, borderStyle: 'dashed', borderColor: UI.lineEdge },
+  card: { marginTop: SPACE.md, gap: SPACE.xs, padding: 14, borderRadius: RADIUS.lg, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface },
   titleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   cardTitle: { fontSize: 15, fontWeight: '800', color: UI.ink },
   zh: { fontSize: 15, fontWeight: '600', color: UI.muted },
   cardBody: { fontSize: 14, lineHeight: 20, color: UI.ink },
   deadline: { fontSize: 12, fontWeight: '700', color: UI.muted, textAlign: 'right' },
   meta: { fontSize: 12, color: UI.muted },
-  plusRow: { flexDirection: 'row', gap: 8, marginTop: 6 },
+  plusRow: { flexDirection: 'row', gap: SPACE.sm, marginTop: 6 },
   plusToggle: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -465,13 +465,13 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.pill,
     borderWidth: 1.5,
     borderColor: UI.line,
-    paddingHorizontal: 12,
+    paddingHorizontal: SPACE.md,
     paddingVertical: 5,
   },
   plusToggleOn: { borderColor: UI.primary, backgroundColor: UI.primarySoft },
   plusLabel: { fontSize: 13, fontWeight: '700', color: UI.ink },
   plusLabelOn: { color: UI.primaryInk },
   plusTag: { fontSize: 11, fontWeight: '800', color: UI.primaryInk },
-  foot: { marginTop: 8, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  foot: { marginTop: SPACE.sm, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   link: { fontSize: 14, fontWeight: '700', color: UI.primaryInk },
 });

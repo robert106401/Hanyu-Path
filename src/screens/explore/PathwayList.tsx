@@ -6,7 +6,7 @@ import { Text } from '../../components/Text';
 import { Button, ButtonTone } from '../../components/ui';
 import type { Gloss, Locale } from '../../content/types';
 import { PREP_PROGRAMS, PrepFocus, PrepFormat, PrepKind, providerOf, type PrepProgram } from '../../partners/prep';
-import { UI, RADIUS } from '../../theme';
+import { UI, RADIUS, SPACE } from '../../theme';
 import { openOutbound } from '../../analytics/usageData';
 import { Outbound } from '../../analytics/events';
 
@@ -193,20 +193,20 @@ const styles = StyleSheet.create({
     borderColor: UI.line,
     backgroundColor: UI.surface,
     padding: 14,
-    gap: 8,
+    gap: SPACE.sm,
     marginTop: 6,
   },
   providerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: SPACE.sm,
     flexWrap: 'wrap',
   },
   provider: { fontSize: 13, fontWeight: '800', color: UI.ink },
   badge: {
     borderRadius: RADIUS.pill,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
+    paddingHorizontal: SPACE.sm,
+    paddingVertical: SPACE.xxs,
     backgroundColor: UI.primarySoft,
   },
   badgeText: { fontSize: 11, fontWeight: '700', color: UI.primaryInk },
@@ -215,8 +215,8 @@ const styles = StyleSheet.create({
   fact: {
     borderRadius: RADIUS.sm,
     backgroundColor: UI.bg,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    paddingHorizontal: SPACE.sm,
+    paddingVertical: SPACE.xs,
   },
   factText: { fontSize: 12, fontWeight: '600', color: UI.ink },
   checked: { fontSize: 11, color: UI.muted, textAlign: 'right' },
@@ -225,13 +225,13 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     color: UI.muted,
     textAlign: 'center',
-    paddingVertical: 24,
+    paddingVertical: SPACE.xxl,
   },
   footer: {
     fontSize: 12,
     lineHeight: 17,
     color: UI.muted,
     textAlign: 'center',
-    marginTop: 8,
+    marginTop: SPACE.sm,
   },
 });

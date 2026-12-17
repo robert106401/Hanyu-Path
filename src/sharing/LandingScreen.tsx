@@ -7,7 +7,7 @@ import { Text } from '../components/Text';
 import { unitNumber } from '../content/course';
 import type { Locale } from '../content/types';
 import { LocaleSwitch } from '../screens/onboarding/parts';
-import { UI, RADIUS } from '../theme';
+import { UI, RADIUS, SPACE } from '../theme';
 import { ShareKind, unitLine, zh, ZH, type Invite } from './card';
 import { inAppBrowser } from './invite';
 import { st } from './strings';
@@ -131,30 +131,30 @@ function Way(props: { title: string; hint: string; primary?: boolean; onPress: (
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: UI.bg, width: '100%', maxWidth: 560, alignSelf: 'center' },
-  hint: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: UI.goldSoft, paddingHorizontal: 16, paddingVertical: 8 },
+  hint: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: UI.goldSoft, paddingHorizontal: SPACE.lg, paddingVertical: SPACE.sm },
   hintText: { flex: 1, fontSize: 12, lineHeight: 17, color: UI.goldInk },
   hintLink: { fontSize: 13, fontWeight: '800', color: UI.goldInk },
-  body: { paddingHorizontal: 20, paddingTop: 14, paddingBottom: 12, gap: 22 },
+  body: { paddingHorizontal: SPACE.xl, paddingTop: 14, paddingBottom: SPACE.md, gap: 22 },
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   sent: { borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, borderRadius: RADIUS.lg, padding: 14, gap: 10 },
   sentText: { fontSize: 13, color: UI.muted },
-  sentence: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  sentence: { flexDirection: 'row', alignItems: 'center', gap: SPACE.md },
   play: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#FCE7E4', alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1 },
   sentenceZh: { fontSize: 24, fontWeight: '700', color: UI.ink, fontFamily: SERIF },
-  sentenceSub: { fontSize: 12, color: UI.muted, marginTop: 2 },
+  sentenceSub: { fontSize: 12, color: UI.muted, marginTop: SPACE.xxs },
   pitch: { gap: 6 },
   slogan: { fontSize: 34, lineHeight: 44, fontWeight: '700', color: UI.ink, fontFamily: SERIF },
   sloganSub: { fontSize: 13, color: UI.muted, fontFamily: SERIF },
   pitchText: { fontSize: 15, lineHeight: 22, color: UI.muted, marginTop: 6 },
-  actions: { paddingHorizontal: 16, paddingBottom: 18, paddingTop: 6, gap: 10 },
-  way: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: RADIUS.lg, paddingHorizontal: 16, paddingVertical: 14 },
+  actions: { paddingHorizontal: SPACE.lg, paddingBottom: 18, paddingTop: 6, gap: 10 },
+  way: { flexDirection: 'row', alignItems: 'center', gap: SPACE.md, borderRadius: RADIUS.lg, paddingHorizontal: SPACE.lg, paddingVertical: 14 },
   wayPrimary: { backgroundColor: UI.primary, borderBottomWidth: 3, borderBottomColor: UI.primaryEdge },
   wayQuiet: { backgroundColor: UI.surface, borderWidth: 1.5, borderColor: UI.line },
   pressed: { opacity: 0.85 },
   wayTitle: { fontSize: 15, fontWeight: '800', color: UI.ink },
-  wayHint: { fontSize: 13, color: UI.muted, marginTop: 2 },
+  wayHint: { fontSize: 13, color: UI.muted, marginTop: SPACE.xxs },
   onPrimary: { color: '#fff' },
   onPrimarySoft: { color: 'rgba(255,255,255,0.85)' },
-  signIn: { textAlign: 'center', fontSize: 13, color: UI.muted, fontWeight: '600', paddingTop: 2 },
+  signIn: { textAlign: 'center', fontSize: 13, color: UI.muted, fontWeight: '600', paddingTop: SPACE.xxs },
 });

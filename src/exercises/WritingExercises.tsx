@@ -8,7 +8,7 @@ import { sentenceText } from '../content/sentence';
 import type { Gloss, Locale, Sentence } from '../content/types';
 import { getWord, type WordId } from '../content/words';
 import { t } from '../i18n';
-import { COLORS, FONT, UI, RADIUS } from '../theme';
+import { COLORS, FONT, UI, RADIUS, SPACE } from '../theme';
 
 type Graded = { locale: Locale; graded: boolean; onGraded: (correct: boolean) => void };
 
@@ -177,7 +177,7 @@ export function EssayExercise(
 }
 
 const styles = StyleSheet.create({
-  stack: { gap: 12 },
+  stack: { gap: SPACE.md },
   flex: { flex: 1 },
   flexShrink: { flexShrink: 1 },
   footerRow: { flexDirection: 'row', gap: 10 },
@@ -206,14 +206,14 @@ const styles = StyleSheet.create({
   track: { flex: 1, height: 10, borderRadius: 5, backgroundColor: UI.line, overflow: 'hidden' },
   fillBar: { height: '100%', borderRadius: 5 },
   goal: { fontSize: 13, fontWeight: '800', color: UI.muted },
-  checks: { gap: 4 },
-  checkRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
+  checks: { gap: SPACE.xs },
+  checkRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: SPACE.xs },
   box: { width: 22, height: 22, borderRadius: 7, borderWidth: 2, borderColor: UI.lineEdge, alignItems: 'center', justifyContent: 'center' },
   boxDone: { backgroundColor: COLORS.jade, borderColor: COLORS.jade },
   tick: { color: '#fff', fontSize: 13, fontWeight: '900' },
   checkText: { fontSize: 14, fontWeight: '700', color: UI.ink },
   chips: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
-  chip: { backgroundColor: UI.plumSoft, borderRadius: RADIUS.sm, paddingHorizontal: 8, paddingVertical: 2 },
+  chip: { backgroundColor: UI.plumSoft, borderRadius: RADIUS.sm, paddingHorizontal: SPACE.sm, paddingVertical: SPACE.xxs },
   chipDone: { backgroundColor: UI.goodSoft },
   chipText: { fontFamily: FONT.hanzi, fontSize: 14, color: COLORS.plum, fontWeight: '700' },
   chipTextDone: { color: UI.goodInk },

@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import type { Locale } from '../content/types';
 import { gt } from '../grammar/strings';
 import { t } from '../i18n';
-import { UI } from '../theme';
+import { UI, SPACE } from '../theme';
 import { SegmentedTabs } from './SegmentedTabs';
 import { Text } from './Text';
 import { Tab, type ReviewTab } from './TabBar';
@@ -45,7 +45,7 @@ export function ReviewSwitch(props: { tab: ReviewTab; locale: Locale; due: numbe
 }
 
 const styles = StyleSheet.create({
-  wrap: { paddingHorizontal: 16, paddingTop: 12, width: '100%', maxWidth: 640, alignSelf: 'center' },
+  wrap: { paddingHorizontal: SPACE.lg, paddingTop: SPACE.md, width: '100%', maxWidth: 640, alignSelf: 'center' },
   count: { minWidth: 20, borderRadius: 10, paddingHorizontal: 6, paddingVertical: 1, backgroundColor: UI.lineEdge },
   countOn: { backgroundColor: UI.primary },
   countText: { fontSize: 11, fontWeight: '900', color: '#fff', textAlign: 'center' },

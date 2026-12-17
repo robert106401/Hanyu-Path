@@ -8,7 +8,7 @@ import type { Gloss, Locale } from '../../content/types';
 import type { Moment } from '../../state/achievements';
 import type { Progress } from '../../state/progress';
 import { dayLater, presetProgress, relockTestTools, sampleMoments, TestPreset } from '../../state/testTools';
-import { UI, RADIUS } from '../../theme';
+import { UI, RADIUS, SPACE } from '../../theme';
 
 /** TOOLS_COPY is the wording of the testing tools page; testers read it in either language. */
 const TOOLS_COPY = {
@@ -133,8 +133,8 @@ export function TestTools(props: {
 }
 
 const styles = StyleSheet.create({
-  group: { fontSize: 13, fontWeight: '700', color: UI.muted, marginBottom: -6, marginLeft: 4, textTransform: 'uppercase', letterSpacing: 0.5 },
-  note: { fontSize: 14, lineHeight: 20, color: UI.muted, paddingHorizontal: 4 },
-  notice: { padding: 12, borderRadius: RADIUS.md, backgroundColor: UI.goodSoft },
+  group: { fontSize: 13, fontWeight: '700', color: UI.muted, marginBottom: -6, marginLeft: SPACE.xs, textTransform: 'uppercase', letterSpacing: 0.5 },
+  note: { fontSize: 14, lineHeight: 20, color: UI.muted, paddingHorizontal: SPACE.xs },
+  notice: { padding: SPACE.md, borderRadius: RADIUS.md, backgroundColor: UI.goodSoft },
   noticeText: { fontSize: 14, fontWeight: '600', color: UI.ink },
 });
