@@ -107,7 +107,7 @@ export const WORK_2F_OFFER: Unit = {
         {
           kind: K.NewWord,
           word: '入职',
-          example: say(['我', '一', '月', '五', '号', '入职', '，', '那', '天', '是', '星期', '一', '。'], 'I start on 5 January, which is a Monday.', 'Saya mulai kerja 5 Januari, hari Senin.'),
+          example: say(['我', '一', '月', '五', '号', '入职', '，', '那', '天', '是', '星期', '二', '。'], 'I start on 5 January, which is a Tuesday.', 'Saya mulai kerja 5 Januari, hari Selasa.'),
         },
         { kind: K.ChooseMeaning, word: '入职', options: ['入职', '跳槽', '复试'] },
         { kind: K.Listen, word: '入职', options: ['入职', '月薪', '印尼文'] },
