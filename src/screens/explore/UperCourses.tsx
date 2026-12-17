@@ -33,7 +33,7 @@ const COPY = {
     id: 'Jadwal diatur bersama konsultan',
   },
   lessons: { en: '{n} lessons × 45 min', id: '{n} pertemuan × 45 menit' },
-  perLesson: { en: '≈ {p} per lesson', id: '≈ {p} per pertemuan' },
+  perLesson: { en: '{p} per lesson', id: '{p} per pertemuan' },
   view: { en: 'View class', id: 'Lihat kelas' },
   all_classes: {
     en: 'All classes on UPER’s site',
@@ -150,24 +150,28 @@ function ClassCard(props: { item: UperClass; locale: Locale }) {
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
       <View style={styles.summary}>
-        <Cover kind={c.size} />
         <View style={styles.details}>
           <View style={styles.cardTop}>
             <Text style={styles.level}>HSK {c.level}</Text>
             <Text style={styles.size}>{SIZE_LABEL[c.size][locale]}</Text>
           </View>
+          {c.teacherFromChina && (
+            <View style={styles.teacher}>
+              <Text style={styles.teacherText}>{COPY.teacher[locale]}</Text>
+            </View>
+          )}
           <Text style={styles.when}>{c.starts ? fill(COPY.starts[locale], { d: dayLabel(c.starts, locale) }) : COPY.flexible[locale]}</Text>
           {when && <Text style={styles.meta}>{when} WIB</Text>}
           <Text style={styles.meta}>
             {fill(COPY.lessons[locale], { n: c.lessons })}
-            {c.teacherFromChina ? ` · ${COPY.teacher[locale]}` : ''}
           </Text>
         </View>
+        <Cover kind={c.size} />
       </View>
       <View style={styles.cardFoot}>
         <View>
           <Text style={styles.price}>{rupiah(c.price)}</Text>
-          <Text style={styles.meta}>{fill(COPY.perLesson[locale], { p: rupiah(Math.round(c.price / c.lessons / 1000) * 1000) })}</Text>
+          <Text style={styles.meta}>{fill(COPY.perLesson[locale], { p: rupiah(Math.round(c.price / c.lessons)) })}</Text>
         </View>
         <Text style={styles.view}>{COPY.view[locale]} →</Text>
       </View>
@@ -201,11 +205,14 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   pressed: { opacity: 0.85 },
-  summary: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  summary: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingTop: 4 },
   details: { flex: 1 },
   cardTop: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
   level: { fontSize: 17, fontWeight: '800', color: UI.ink },
   size: { fontSize: 13, fontWeight: '700', color: UI.muted },
+  // Teachers from China are what sets these classes apart (Hui 12-17), so it is a tag, not a line of small print.
+  teacher: { alignSelf: 'flex-start', marginTop: 3, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2, backgroundColor: UI.primarySoft },
+  teacherText: { fontSize: 12, fontWeight: '800', color: UI.primaryEdge },
   when: { fontSize: 14, fontWeight: '700', color: UI.ink, marginTop: 2 },
   meta: { fontSize: 13, color: UI.muted },
   cardFoot: {
