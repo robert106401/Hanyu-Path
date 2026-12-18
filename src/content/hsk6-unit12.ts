@@ -138,7 +138,7 @@ const TALKS: Passage = {
     {
       sentence: say(
         [
-          '李明',
+          '小', '刘',
           '的',
           '想法',
           '跟',
@@ -157,8 +157,8 @@ const TALKS: Passage = {
           '闯',
           '。',
         ],
-        "Li Ming's idea is different from theirs: he wants to go back to his hometown and try his luck.",
-        'Pemikiran Li Ming berbeda dari mereka: dia ingin pulang ke kampung halaman dan mencoba peruntungan.',
+        "Xiao Liu's idea is different from theirs: he wants to go back to his hometown and try his luck.",
+        'Pemikiran Xiao Liu berbeda dari mereka: dia ingin pulang ke kampung halaman dan mencoba peruntungan.',
       ),
     },
     {
@@ -297,7 +297,7 @@ const TALKS: Passage = {
   ],
 };
 
-/** CHOICE is Li Ming telling Rina about a job offer, the unit's listening dialogue. */
+/** CHOICE is Xiao Liu telling Rina about a job offer, the unit's listening dialogue. */
 const CHOICE: Passage = {
   title: { en: 'Should I take it?', id: 'Haruskah aku menerimanya?' },
   lines: [
@@ -310,7 +310,7 @@ const CHOICE: Passage = {
       ),
     },
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         ['对', '，', '是', '一', '家', '大', '公司', '的', '人事', '部门', '，', '岗位', '是', '经理', '助理', '。'],
         "Yes, it's the HR department of a big company. The post is assistant to the manager.",
@@ -319,7 +319,7 @@ const CHOICE: Passage = {
     },
     { speaker: Character.Rina, sentence: say(['薪水', '怎么样', '？'], "How's the salary?", 'Gajinya bagaimana?') },
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         ['薪水', '挺', '高', '的', '，', '可是', '我', '有点儿', '为难', '。'],
         "It's quite high, but I'm a bit torn.",
@@ -335,7 +335,7 @@ const CHOICE: Passage = {
       ),
     },
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         [
           '我',
@@ -369,7 +369,7 @@ const CHOICE: Passage = {
       ),
     },
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         [
           '我',
@@ -851,9 +851,9 @@ export const HSK6_UNIT12: Unit = {
           kind: K.NewWord,
           word: '助手',
           example: say(
-            ['李明', '是', '王', '老师', '的', '好', '助手', '。'],
-            "Li Ming is Teacher Wang's good helper.",
-            'Li Ming adalah pembantu yang baik bagi Guru Wang.',
+            ['小', '张', '是', '经理', '的', '好', '助手', '。'],
+            'Xiao Zhang is a good helper to the manager.',
+            'Xiao Zhang adalah pembantu yang baik bagi manajer.',
           ),
         },
         { kind: K.Listen, word: '助手', options: ['助手', '主要', '祝贺'] },
@@ -1251,9 +1251,9 @@ export const HSK6_UNIT12: Unit = {
           passage: TALKS,
           question: {
             prompt: say(
-              ['李明', '最', '看重', '什么', '？'],
-              'What does Li Ming value most?',
-              'Apa yang paling dipentingkan Li Ming?',
+              ['小', '刘', '最', '看重', '什么', '？'],
+              'What does Xiao Liu value most?',
+              'Apa yang paling dipentingkan Xiao Liu?',
             ),
             options: [
               say(['薪水', '高'], 'A high salary', 'Gaji tinggi'),
@@ -1356,9 +1356,9 @@ export const HSK6_UNIT12: Unit = {
           passage: CHOICE,
           question: {
             prompt: say(
-              ['公司', '给', '李明', '的', '是', '什么', '岗位', '？'],
-              'What post did the company offer Li Ming?',
-              'Posisi apa yang ditawarkan perusahaan kepada Li Ming?',
+              ['公司', '给', '小', '刘', '的', '是', '什么', '岗位', '？'],
+              'What post did the company offer Xiao Liu?',
+              'Posisi apa yang ditawarkan perusahaan kepada Xiao Liu?',
             ),
             options: [
               say(['会计'], 'Accountant', 'Akuntan'),
@@ -1374,7 +1374,7 @@ export const HSK6_UNIT12: Unit = {
           kind: K.ListenPassage,
           passage: CHOICE,
           question: {
-            prompt: say(['李明', '为什么', '为难', '？'], 'Why is Li Ming torn?', 'Mengapa Li Ming serba salah?'),
+            prompt: say(['小', '刘', '为什么', '为难', '？'], 'Why is Xiao Liu torn?', 'Mengapa Xiao Liu serba salah?'),
             options: [
               say(['薪水', '太', '低'], 'The salary is too low', 'Gajinya terlalu rendah'),
               say(
@@ -1398,9 +1398,9 @@ export const HSK6_UNIT12: Unit = {
           passage: CHOICE,
           question: {
             prompt: say(
-              ['李明', '什么', '时候', '给', '公司', '回答', '？'],
-              'When will Li Ming give the company an answer?',
-              'Kapan Li Ming memberi jawaban kepada perusahaan?',
+              ['小', '刘', '什么', '时候', '给', '公司', '回答', '？'],
+              'When will Xiao Liu give the company an answer?',
+              'Kapan Xiao Liu memberi jawaban kepada perusahaan?',
             ),
             options: [
               say(['今天'], 'Today', 'Hari ini'),
@@ -1416,9 +1416,9 @@ export const HSK6_UNIT12: Unit = {
           kind: K.Order,
           items: [
             say(
-              ['李明', '快要', '研究生', '毕业', '了', '。'],
-              'Li Ming is about to finish graduate school.',
-              'Li Ming hampir lulus pascasarjana.',
+              ['小', '刘', '快要', '研究生', '毕业', '了', '。'],
+              'Xiao Liu is about to finish graduate school.',
+              'Xiao Liu hampir lulus pascasarjana.',
             ),
             say(
               ['一', '家', '大', '公司', '想', '录用', '他', '做', '经理', '助理', '。'],
@@ -1441,7 +1441,7 @@ export const HSK6_UNIT12: Unit = {
               'Rina menyuruhnya memikirkan baik-baik apa yang paling dia pentingkan.',
             ),
           ],
-          hint: { en: "Put Li Ming's story in order.", id: 'Urutkan cerita Li Ming.' },
+          hint: { en: "Put Xiao Liu's story in order.", id: 'Urutkan cerita Xiao Liu.' },
         },
         {
           kind: K.Speak,
@@ -1624,8 +1624,8 @@ export const HSK6_UNIT12: Unit = {
                 '打交道',
                 '。',
               ],
-              'My strength is languages: I speak Chinese, English and Indonesian, and I like dealing with people.',
-              'Keahlianku bahasa: aku bisa berbahasa Mandarin, Inggris, dan Indonesia, dan suka berurusan dengan orang.',
+              'My strength is languages: I speak several languages, and I like dealing with people.',
+              'Keahlianku bahasa: aku bisa beberapa bahasa, dan suka berurusan dengan orang.',
             ),
             say(
               [
@@ -1707,8 +1707,8 @@ export const HSK6_UNIT12: Unit = {
                 '了',
                 '。',
               ],
-              "But I value the industry's prospects more: more and more Chinese people travel to Indonesia now.",
-              'Tetapi aku lebih mementingkan prospek bidang ini: sekarang makin banyak orang Tiongkok berwisata ke Indonesia.',
+              "But I value the industry's prospects more: more and more Chinese people travel to my country now.",
+              'Tetapi aku lebih mementingkan prospek bidang ini: sekarang makin banyak orang Tiongkok berwisata ke negara kami.',
             ),
             say(
               [

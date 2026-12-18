@@ -61,8 +61,8 @@ const MONTH: Passage = {
           '了',
           '。',
         ],
-        'Last week the shops had a sale, and on impulse I bought lots of clothes.',
-        'Minggu lalu toko-toko diskon, karena impulsif aku membeli banyak baju.',
+        'Last week the shops had a sale, and on impulse I bought lots of clothes. Now I bitterly regret it.',
+        'Minggu lalu toko-toko diskon, karena impulsif aku membeli banyak baju. Sekarang aku sangat menyesal.',
       ),
     },
     {

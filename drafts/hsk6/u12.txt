@@ -15,23 +15,23 @@ ptitle Where will we go after graduation? | Ke mana kita setelah lulus?
 = 小王却左想右想，一直定不下来。 | Xiao Wang, however, has thought it over again and again and still can't decide. | Xiao Wang justru berpikir bolak-balik dan belum bisa memutuskan.
 = 她的特长是写文章，可是这一行的工作机会不多。 | Her strong point is writing, but there aren't many jobs in that line. | Keahliannya menulis, tetapi di bidang itu lowongan kerjanya tidak banyak.
 = 我说，现在很多公司也需要会写文章的人，她想了想说，那倒也是。 | I said many companies now need people who can write too. She thought for a moment and said, that's true. | Aku bilang sekarang banyak perusahaan juga butuh orang yang pandai menulis. Dia berpikir sebentar lalu berkata, benar juga.
-= 李明的想法跟他们都不一样，他想回老家去闯一闯。 | Li Ming's idea is different from theirs: he wants to go back to his hometown and try his luck. | Pemikiran Li Ming berbeda dari mereka: dia ingin pulang ke kampung halaman dan mencoba peruntungan.
+= 小刘的想法跟他们都不一样，他想回老家去闯一闯。 | Xiao Liu's idea is different from theirs: he wants to go back to his hometown and try his luck. | Pemikiran Xiao Liu berbeda dari mereka: dia ingin pulang ke kampung halaman dan mencoba peruntungan.
 = 他说，大城市机会多，可是同行也多，小城市的机遇不一定少。 | He said big cities have more chances but also more competitors, and small cities don't necessarily have fewer opportunities. | Katanya kota besar banyak kesempatan tetapi pesaingnya juga banyak, dan kota kecil belum tentu sedikit peluang.
 = 他看重的不是薪水，而是自己的潜力能不能得到很好的发展。 | What he values is not the salary but whether his potential can be put to use. | Yang dia pentingkan bukan gaji, melainkan apakah potensinya bisa berkembang.
 = 三个人的选择不同，但是都认真想过_guo自己的定位。 | The three made different choices, but all of them thought seriously about where they fit. | Pilihan ketiganya berbeda, tetapi semuanya sudah memikirkan posisi diri mereka dengan serius.
 = 他们都知道自己的特长和弱点，也知道自己最看重什么。 | They all know their strengths and weaknesses, and they know what they value most. | Mereka semua tahu keahlian dan kelemahan masing-masing, dan tahu apa yang paling mereka pentingkan.
 = 我觉得，找工作不能太被动，要把握时机，也要用心准备。 | I think you can't be too passive when looking for work: seize the right moment and prepare with care. | Menurutku, mencari kerja tidak boleh terlalu pasif; raihlah saat yang tepat dan bersiaplah dengan sungguh-sungguh.
 
-const CHOICE | is Li Ming telling Rina about a job offer, the unit's listening dialogue.
+const CHOICE | is Xiao Liu telling Rina about a job offer, the unit's listening dialogue.
 ptitle Should I take it? | Haruskah aku menerimanya?
 = Rina: 听说有一家公司要录用你？ | I heard a company wants to hire you? | Kudengar ada perusahaan yang mau menerimamu bekerja?
-= Li: 对，是一家大公司的人事部门，岗位是经理助理。 | Yes, it's the HR department of a big company. The post is assistant to the manager. | Ya, bagian personalia sebuah perusahaan besar. Posisinya asisten manajer.
+= Friend: 对，是一家大公司的人事部门，岗位是经理助理。 | Yes, it's the HR department of a big company. The post is assistant to the manager. | Ya, bagian personalia sebuah perusahaan besar. Posisinya asisten manajer.
 = Rina: 薪水怎么样？ | How's the salary? | Gajinya bagaimana?
-= Li: 薪水挺高的，可是我有点儿为难。 | It's quite high, but I'm a bit torn. | Gajinya cukup tinggi, tapi aku agak serba salah.
+= Friend: 薪水挺高的，可是我有点儿为难。 | It's quite high, but I'm a bit torn. | Gajinya cukup tinggi, tapi aku agak serba salah.
 = Rina: 为什么？这样的机会不多啊。 | Why? Chances like this don't come often. | Kenapa? Kesempatan seperti ini jarang, lho.
-= Li: 我更想回老家闯一闯，那里的发展前景其实也不错。 | I'd rather go back home and try my luck. The prospects there are actually good too. | Aku lebih ingin pulang kampung dan mencoba peruntungan. Prospek di sana sebenarnya juga bagus.
+= Friend: 我更想回老家闯一闯，那里的发展前景其实也不错。 | I'd rather go back home and try my luck. The prospects there are actually good too. | Aku lebih ingin pulang kampung dan mencoba peruntungan. Prospek di sana sebenarnya juga bagus.
 = Rina: 那倒也是，你家乡这几年变化很大。 | That's true, your hometown has changed a lot in recent years. | Benar juga, kampung halamanmu banyak berubah beberapa tahun ini.
-= Li: 我已经答应他们下星期给回答，不能让人家等太久。 | I've promised them an answer next week. I can't keep them waiting too long. | Aku sudah berjanji memberi jawaban minggu depan. Aku tidak boleh membuat mereka menunggu terlalu lama.
+= Friend: 我已经答应他们下星期给回答，不能让人家等太久。 | I've promised them an answer next week. I can't keep them waiting too long. | Aku sudah berjanji memberi jawaban minggu depan. Aku tidak boleh membuat mereka menunggu terlalu lama.
 = Rina: 别着急，好好想想自己最看重什么。 | Don't rush. Think carefully about what you value most. | Jangan terburu-buru. Pikirkan baik-baik apa yang paling kamu pentingkan.
 
 const OFFER | is the short story learners retell aloud.
@@ -110,7 +110,7 @@ new 职务 | 他在公司的职务是经理。 | He holds the post of manager in
 new 职责 | 照顾好客人是我们的职责。 | Looking after guests well is our duty. | Melayani tamu dengan baik adalah tanggung jawab kami.
 mean 职责 | 职责 职务 职员
 new 助理 | 她现在是经理的助理。 | She is now the manager's assistant. | Sekarang dia asisten manajer.
-new 助手 | 李明是王老师的好助手。 | Li Ming is Teacher Wang's good helper. | Li Ming adalah pembantu yang baik bagi Guru Wang.
+new 助手 | 小张是经理的好助手。 | Xiao Zhang is a good helper to the manager. | Xiao Zhang adalah pembantu yang baik bagi manajer.
 listen 助手 | 助手 主要 祝贺
 new 同行 | 我们两家公司是同行。 | Our two companies are in the same trade. | Dua perusahaan kami bergerak di bidang yang sama.
 new 从业 | 他在这一行已经从业十年了。 | He has worked in this line for ten years. | Dia sudah bekerja di bidang ini sepuluh tahun.
@@ -182,7 +182,7 @@ read TALKS 2/4 | 小王为什么定不下来？ | Why can't Xiao Wang decide? | 
 - 公司没有录用她 | No company hired her | Tidak ada perusahaan yang menerimanya
 * 她的特长这一行工作机会不多 | There aren't many jobs in the line that fits her strength | Lowongan di bidang keahliannya tidak banyak
 - 薪水太低 | The salary is too low | Gajinya terlalu rendah
-read TALKS 3/4 | 李明最看重什么？ | What does Li Ming value most? | Apa yang paling dipentingkan Li Ming?
+read TALKS 3/4 | 小刘最看重什么？ | What does Xiao Liu value most? | Apa yang paling dipentingkan Xiao Liu?
 - 薪水高 | A high salary | Gaji tinggi
 - 在大城市生活 | Living in a big city | Tinggal di kota besar
 - 同行少 | Few competitors | Sedikit pesaing
@@ -201,23 +201,23 @@ gap 1 岗位 | 岗位 时机 特长 弱点
 gap 1 前景 | 前景 潜力 眼光 机遇
 
 lesson Listening: a job offer | Mendengar: tawaran kerja
-hear CHOICE 1/3 | 公司给李明的是什么岗位？ | What post did the company offer Li Ming? | Posisi apa yang ditawarkan perusahaan kepada Li Ming?
+hear CHOICE 1/3 | 公司给小刘的是什么岗位？ | What post did the company offer Xiao Liu? | Posisi apa yang ditawarkan perusahaan kepada Xiao Liu?
 - 会计 | Accountant | Akuntan
 * 经理助理 | Assistant to the manager | Asisten manajer
 - 人事经理 | HR manager | Manajer personalia
 - 老师 | Teacher | Guru
-hear CHOICE 2/3 | 李明为什么为难？ | Why is Li Ming torn? | Mengapa Li Ming serba salah?
+hear CHOICE 2/3 | 小刘为什么为难？ | Why is Xiao Liu torn? | Mengapa Xiao Liu serba salah?
 - 薪水太低 | The salary is too low | Gajinya terlalu rendah
 - 他不喜欢那家公司 | He doesn't like that company | Dia tidak suka perusahaan itu
 * 他更想回老家闯一闯 | He'd rather go home and try his luck | Dia lebih ingin pulang kampung mencoba peruntungan
 - 他还没有毕业 | He hasn't graduated yet | Dia belum lulus
-hear CHOICE 3/3 | 李明什么时候给公司回答？ | When will Li Ming give the company an answer? | Kapan Li Ming memberi jawaban kepada perusahaan?
+hear CHOICE 3/3 | 小刘什么时候给公司回答？ | When will Xiao Liu give the company an answer? | Kapan Xiao Liu memberi jawaban kepada perusahaan?
 - 今天 | Today | Hari ini
 - 明天 | Tomorrow | Besok
 - 下个月 | Next month | Bulan depan
 * 下星期 | Next week | Minggu depan
-order Put Li Ming's story in order. | Urutkan cerita Li Ming.
-> 李明快要研究生毕业了。 | Li Ming is about to finish graduate school. | Li Ming hampir lulus pascasarjana.
+order Put Xiao Liu's story in order. | Urutkan cerita Xiao Liu.
+> 小刘快要研究生毕业了。 | Xiao Liu is about to finish graduate school. | Xiao Liu hampir lulus pascasarjana.
 > 一家大公司想录用他做经理助理。 | A big company wants to hire him as assistant to the manager. | Sebuah perusahaan besar ingin menerimanya sebagai asisten manajer.
 > 薪水很高，可是他有点儿为难。 | The pay is high, but he is a bit torn. | Gajinya tinggi, tetapi dia agak serba salah.
 > 他告诉丽娜，他更想回老家闯一闯。 | He tells Rina he'd rather go home and try his luck. | Dia memberi tahu Rina bahwa dia lebih ingin pulang kampung mencoba peruntungan.
@@ -242,10 +242,10 @@ check I said what I value most and why. | Aku menyebutkan apa yang paling kupent
 check I used 左A右B or 那倒也是. | Aku memakai 左A右B atau 那倒也是.
 > 再过_guo一年，我就要毕业了，最近我常常想毕业以后做什么。 | In another year I'll graduate, and lately I often think about what to do afterwards. | Setahun lagi aku akan lulus, dan akhir-akhir ini aku sering memikirkan apa yang akan kulakukan setelahnya.
 > 我左想右想，觉得自己最适合在旅游业工作。 | After thinking it over and over, I feel I'm best suited to working in tourism. | Setelah berpikir bolak-balik, aku merasa paling cocok bekerja di bidang pariwisata.
-> 我的特长是语言，会说好几种语言，也喜欢跟人打交道。 | My strength is languages: I speak Chinese, English and Indonesian, and I like dealing with people. | Keahlianku bahasa: aku bisa berbahasa Mandarin, Inggris, dan Indonesia, dan suka berurusan dengan orang.
+> 我的特长是语言，会说好几种语言，也喜欢跟人打交道。 | My strength is languages: I speak several languages, and I like dealing with people. | Keahlianku bahasa: aku bisa beberapa bahasa, dan suka berurusan dengan orang.
 > 我的弱点是有时候不够踏实，做事太着急，以后我要更用心。 | My weakness is that sometimes I'm not steady enough and rush things; I'll work with more care from now on. | Kelemahanku kadang kurang tekun dan terlalu terburu-buru; ke depan aku harus lebih sungguh-sungguh.
 > 有人说旅游业的薪水不高，工作也很累，那倒也是。 | Some say tourism doesn't pay well and the work is tiring, and that's true. | Ada yang bilang gaji di bidang pariwisata tidak tinggi dan pekerjaannya melelahkan, dan itu benar juga.
-> 可是我更看重这一行的发展前景，现在来我们国家旅游的中国人越来越多了。 | But I value the industry's prospects more: more and more Chinese people travel to Indonesia now. | Tetapi aku lebih mementingkan prospek bidang ini: sekarang makin banyak orang Tiongkok berwisata ke Indonesia.
+> 可是我更看重这一行的发展前景，现在来我们国家旅游的中国人越来越多了。 | But I value the industry's prospects more: more and more Chinese people travel to my country now. | Tetapi aku lebih mementingkan prospek bidang ini: sekarang makin banyak orang Tiongkok berwisata ke negara kami.
 > 我相信只要用心做，就一定能找到适合自己的工作。 | I believe that as long as I work with care, I will find my place. | Aku yakin asal bekerja dengan sungguh-sungguh, aku pasti bisa menemukan tempatku.
 
 lesson Review: finding your place | Ulasan: menemukan posisimu
