@@ -12,6 +12,8 @@ import { Character, type Locale, type Sentence } from '../content/types';
 import { t } from '../i18n';
 import { inAppBrowserName } from '../inAppBrowser';
 import { getRecognizer } from '../speech';
+import { recordSpoken } from '../state/spokenLog';
+import { localDay } from '../state/progress';
 import { COLORS, UI, FONT, SPACE, RADIUS } from '../theme';
 import { EASE_OUT } from '../components/motion';
 
@@ -68,6 +70,7 @@ export function SpeakExercise(props: Props) {
       onError: () => setState({ kind: 'failed', tries }),
       onFinal: (heard) => {
         const reading = checkReading(target, heard);
+        recordSpoken(target, reading.score, localDay(new Date()));
         setState({ kind: 'idle', tries, last: { ...reading, heard } });
         if (reading.score >= PASS_SCORE) props.onGraded(true);
       },

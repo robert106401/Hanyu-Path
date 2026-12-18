@@ -20,6 +20,7 @@ import type { CscaPaper } from './src/exam/csca/types';
 import { reportHandIn } from './src/exam/stats';
 import { ExploreScreen, ExploreSection } from './src/screens/ExploreScreen';
 import { TalkScreen } from './src/screens/TalkScreen';
+import { speakItems } from './src/talk/sentences';
 import { CheckReport, learnerFacts, ScholarshipCheck } from './src/screens/explore/ScholarshipCheck';
 import { StudyPage, useStudyLibrary } from './src/screens/explore/StudyInChina';
 import { chineseBandFor, LibraryKind, type CheckResult } from './src/partners/studyAdvice';
@@ -79,6 +80,8 @@ type Route =
   | { screen: 'review'; items: readonly SessionItem[]; attempt: number }
   /** grammarPractice drills one grammar book point and comes back to its page. */
   | { screen: 'grammarPractice'; point: number; items: readonly SessionItem[]; attempt: number }
+  /** speakPractice is a read-aloud round started from Talk, and comes back to Talk. */
+  | { screen: 'speakPractice'; items: readonly SessionItem[]; attempt: number }
   /** checking groups the skipped words this review checks by unit, for the results' report. */
   | { screen: 'srs'; items: readonly SessionItem[]; checking: readonly SkippedCheck[]; attempt: number }
   | { screen: 'weak'; round: WeakRoundStart; attempt: number }
@@ -439,6 +442,25 @@ function Main() {
       );
     }
 
+    if (route.screen === 'speakPractice') {
+      return (
+        <SessionScreen
+          key={`speak-${route.attempt}`}
+          items={route.items}
+          mode={SessionMode.Review}
+          locale={progress.locale}
+          totalXp={progress.xp}
+          onExit={() => go({ screen: 'home', tab: Tab.Talk })}
+          onAnswer={onAnswer}
+          onComplete={(r: SessionResult) => {
+            usageData.track(practiceDone(Practice.Speak, r));
+            const mastered = r.keys.filter((k) => !r.missed.includes(k));
+            finishSession({ type: 'reviewFinished', mastered, xp: r.xp, today: today(), now: new Date() }, Tab.Talk);
+          }}
+        />
+      );
+    }
+
     if (route.screen === 'cscaExam') {
       return (
         <CscaExamScreen
@@ -562,10 +584,12 @@ function Main() {
           {tab === Tab.Talk && (
             <TalkScreen
               locale={progress.locale}
+              completed={progress.completed}
               waiting={progress.talkWaitlist}
               signedIn={session.account.status === AccountStatus.SignedIn}
               onNotify={() => apply({ type: 'talkWaitlistJoined' })}
               onPractise={() => go({ screen: 'home', tab: Tab.Learn })}
+              onSpeak={(lines) => go({ screen: 'speakPractice', items: speakItems(lines), attempt: Date.now() })}
             />
           )}
           {tab === Tab.Videos && <VideosScreen locale={progress.locale} />}
@@ -686,6 +710,8 @@ function eventOfRoute(route: Route): AnalyticsEvent | null {
       return { name: EventName.PracticeStart, item: Practice.Weak, value: route.round.items.length };
     case 'grammarPractice':
       return { name: EventName.PracticeStart, item: Practice.Grammar, value: route.items.length };
+    case 'speakPractice':
+      return { name: EventName.PracticeStart, item: Practice.Speak, value: route.items.length };
     case 'srs':
       return { name: EventName.PracticeStart, item: Practice.Words, value: route.items.length };
     case 'exam':
