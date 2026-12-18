@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { tabScrollRef } from '../components/tabScroll';
 import Animated, { FadeInDown, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { FlipAnchor, FlipDirection, FlipText } from '../components/FlipText';
 import { COLLAPSE, fadeIn } from '../components/motion';
@@ -101,7 +102,7 @@ export function MistakesScreen(props: Props) {
     .sort((a, b) => b.entry.count - a.entry.count || b.entry.lastDay.localeCompare(a.entry.lastDay));
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <ScrollView ref={tabScrollRef} style={styles.screen} contentContainerStyle={styles.content}>
       <WeakSpots spots={spots} locale={locale} onPractise={props.onPractiseWeak} />
       <MistakeBook rows={rows} locale={locale} onPractise={props.onPractiseMistakes} />
     </ScrollView>

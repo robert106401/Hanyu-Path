@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { EventName } from '../analytics/events';
 import { usageData } from '../analytics/usageData';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { tabScrollRef } from '../components/tabScroll';
 import Animated, { useAnimatedStyle, withDelay, withTiming } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { useAnimateOnLayout } from '../celebration/effects';
@@ -183,7 +184,7 @@ export function WordsScreen(props: {
 
   return (
     <View style={styles.screen} onLayout={recordVisit}>
-      <ScrollView style={styles.body} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={tabScrollRef} style={styles.body} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {(learned.size > 0 || confirm.size > 0) && (
           <ReviewStrip
             due={due}

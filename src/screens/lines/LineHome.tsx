@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { tabScrollRef } from '../../components/tabScroll';
 import Svg, { Circle, G, Line as SvgLine, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { BrandGlyph } from '../../brand/Brand';
 import { Text } from '../../components/Text';
@@ -384,7 +385,7 @@ export function LifeTown(props: LineHomeProps) {
           onSelect={setDistrict}
         />
       </View>
-      <ScrollView key={section.id} contentContainerStyle={styles.scroll}>
+      <ScrollView ref={tabScrollRef} key={section.id} contentContainerStyle={styles.scroll}>
         <StationArt line={line} section={section} fallback={<Street section={section} index={district} line={line} />} />
         <EarlyNote line={line} completed={completed} locale={locale} />
         <Stops section={section} {...props} />
@@ -565,7 +566,7 @@ export function WorkTower(props: LineHomeProps) {
   if (packs.length > 0) stations.push(stationOf('packs', String(floors.length + 1), LINE_COPY.packs[locale], packs, completed));
   const openPacks = () => setFloor(line.sections.indexOf(packs[Math.max(0, packs.findIndex((s) => s.stops.some((st) => st.unit && !unitDone(st.unit, completed))))]));
   return (
-    <ScrollView contentContainerStyle={styles.scroll}>
+    <ScrollView ref={tabScrollRef} contentContainerStyle={styles.scroll}>
       {/* A role pack follows someone else, such as Adi at the Sulawesi factory, so the story line names them. */}
       <Text style={styles.story}>{section.pack ? section.pack.hint[locale] : LINE_COPY.workStory[locale]}</Text>
       <StationStrip
@@ -621,7 +622,7 @@ export function CampusMap(props: LineHomeProps & { onExplore: () => void; onCsca
   const [place, setPlace] = useState(Math.max(0, firstOpen));
   const section = line.sections[place];
   return (
-    <ScrollView contentContainerStyle={styles.scroll}>
+    <ScrollView ref={tabScrollRef} contentContainerStyle={styles.scroll}>
       <Text style={styles.story}>{LINE_COPY.studyStory[locale]}</Text>
       <StationStrip
         color={line.color}
@@ -669,7 +670,7 @@ export function ExamHall(props: LineHomeProps) {
   const section = line.sections[subject];
   const built = section.stops.length > 0;
   return (
-    <ScrollView contentContainerStyle={styles.scroll}>
+    <ScrollView ref={tabScrollRef} contentContainerStyle={styles.scroll}>
       <View style={styles.subjects} accessibilityRole="tablist">
         {line.sections.map((s, i) => {
           const on = i === subject;

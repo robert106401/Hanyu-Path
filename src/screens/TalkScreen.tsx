@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { tabScrollRef } from '../components/tabScroll';
 import { Text } from '../components/Text';
 import { Button, ButtonTone, ScreenHeader } from '../components/ui';
 import { AboutButton } from '../components/AboutButton';
@@ -176,7 +177,7 @@ export function TalkScreen(props: {
         subtitle={COPY.short[locale]}
         about={<AboutButton locale={locale} title={TALK_LABEL[locale]} text={COPY.subtitle[locale]} />}
       />
-      <ScrollView contentContainerStyle={styles.body}>
+      <ScrollView ref={tabScrollRef} contentContainerStyle={styles.body}>
         {lines.length ? (
           <TodayCard locale={locale} lines={lines} log={log} onSpeak={props.onSpeak} onAll={() => setPage({ kind: 'all', by: Grouping.Unit })} />
         ) : (
@@ -298,7 +299,7 @@ function AllSentences(props: {
   return (
     <View style={styles.screen}>
       <PageTop locale={locale} title={COPY.all[locale]} onBack={props.onBack} />
-      <ScrollView contentContainerStyle={styles.body}>
+      <ScrollView ref={tabScrollRef} contentContainerStyle={styles.body}>
         <Text style={styles.text}>{COPY.allNote[locale]}</Text>
         <SegmentedTabs
           segments={[

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { tabScrollRef } from '../components/tabScroll';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { useUiPalette } from '../appearance/store';
 import { FilterChip, SearchBox, ShelfTab } from '../components/ShelfControls';
@@ -75,7 +76,7 @@ export function GrammarScreen(props: { record: LearnerRecord; locale: Locale; st
 
   return (
     <View style={styles.screen}>
-      <ScrollView style={styles.body} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={tabScrollRef} style={styles.body} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <View style={styles.toolRow}>
           <SearchBox
             query={view.query}

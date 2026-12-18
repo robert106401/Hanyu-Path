@@ -1,4 +1,5 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { tabScrollRef } from '../components/tabScroll';
 import { Text } from '../components/Text';
 import type { Gloss, Locale } from '../content/types';
 import { VideoShelf } from '../videos/VideoShelf';
@@ -16,7 +17,7 @@ const COPY = {
 export function VideosScreen(props: { locale: Locale }) {
   return (
     <View style={styles.screen}>
-      <ScrollView contentContainerStyle={styles.body}>
+      <ScrollView ref={tabScrollRef} contentContainerStyle={styles.body}>
         <Text style={styles.hint} numberOfLines={1}>{COPY.subtitle[props.locale]}</Text>
         <VideoShelf locale={props.locale} />
       </ScrollView>

@@ -1,6 +1,7 @@
 import { Cover } from './explore/Cover';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { tabScrollRef } from '../components/tabScroll';
 import { ActionCard, PRIMARY_TONE } from '../components/ActionCard';
 import { Text } from '../components/Text';
 import { SegmentedTabs } from '../components/SegmentedTabs';
@@ -95,7 +96,7 @@ export function ExploreScreen(props: {
     };
     return (
       <View style={styles.screen}>
-        <ScrollView contentContainerStyle={styles.body}>
+        <ScrollView ref={tabScrollRef} contentContainerStyle={styles.body}>
           {page === StudyPage.Advice ? (
             <AdvicePage locale={locale} facts={props.facts} onBack={back} />
           ) : (
@@ -120,7 +121,7 @@ export function ExploreScreen(props: {
           onSelect={openSection}
         />
       </View>
-      <ScrollView contentContainerStyle={styles.body}>
+      <ScrollView ref={tabScrollRef} contentContainerStyle={styles.body}>
         {section === ExploreSection.Study && (
           <StudyHub
             locale={locale}
