@@ -452,7 +452,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: SPACE.md, paddingVertical: SPACE.sm, gap: 10 },
   headerTitle: { fontWeight: '900', fontSize: 15, fontFamily: FONT.hanzi },
   progress: { color: UI.muted, fontSize: 13 },
-  timer: { fontWeight: '900', fontSize: 20, fontVariant: ['tabular-nums'] },
+  timer: { fontWeight: '900', fontSize: 22, fontVariant: ['tabular-nums'] },
   close: { width: 44, height: 44, borderRadius: 22, marginLeft: -6, alignItems: 'center', justifyContent: 'center' },
   closeText: { fontSize: 20, color: UI.muted, fontWeight: '900' },
   pressed: { opacity: 0.7 },

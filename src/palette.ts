@@ -149,6 +149,9 @@ export const STANDARD_LEVEL_TINTS = ['#FBEEEC', '#E9F5EE', '#E8F1FA', '#F1ECFA']
  * RADIUS is the corner scale for cards, chips and buttons, so the same kind of box has the same corner on
  * every screen. A round dot or avatar uses half its size instead, and a pill uses RADIUS.pill.
  */
+/** SCRIM is the one dim layer behind every sheet and pop-over, the same on every theme. */
+export const SCRIM = 'rgba(29,28,36,0.45)';
+
 export const RADIUS = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, pill: 999 } as const;
 
 /**

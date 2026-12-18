@@ -17,7 +17,7 @@ import { CSCA, HSK_RED, LIFE, LineId, LINES, lineOf, STUDY, WORK, type Line, typ
 import type { Gloss, HskLevel, Lesson, Locale, Unit } from '../../content/types';
 import { STATION_IMAGES } from '../../art/stationImages';
 import { useThemeStyle } from '../../appearance/store';
-import { COLORS, FONT, lineInk, lineSoft, ThemeStyle, UI, RADIUS, SPACE } from '../../theme';
+import { COLORS, FONT, SCRIM, lineInk, lineSoft, ThemeStyle, UI, RADIUS, SPACE } from '../../theme';
 
 /** LINE_COPY holds the wording of the line chip, the line map and the branch-line homes. */
 export const LINE_COPY = {
@@ -747,7 +747,7 @@ const styles = StyleSheet.create({
   },
   mapButtonText: { fontSize: 13, fontWeight: '800', color: UI.ink },
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 20 },
-  dim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#1D1C2477' },
+  dim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: SCRIM },
   sheet: {
     position: 'absolute',
     left: 0,

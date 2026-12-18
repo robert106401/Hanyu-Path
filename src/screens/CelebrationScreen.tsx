@@ -395,7 +395,7 @@ const styles = StyleSheet.create({
   words: { alignItems: 'center', gap: SPACE.xs },
   title: { fontSize: 30, fontWeight: '900', textAlign: 'center' },
   titleBig: { fontSize: 34 },
-  subtitle: { fontSize: 20, fontWeight: '900', textAlign: 'center' },
+  subtitle: { fontSize: 22, fontWeight: '900', textAlign: 'center' },
   cheer: { fontFamily: FONT.hanzi, fontSize: 17, fontWeight: '800', color: UI.primaryInk },
   hint: { fontSize: 15, fontWeight: '700', color: UI.muted, textAlign: 'center', lineHeight: 22 },
   statRow: { flexDirection: 'row', gap: 10, alignSelf: 'stretch', justifyContent: 'center' },
@@ -427,7 +427,7 @@ const styles = StyleSheet.create({
   badgeName: { fontSize: 17, fontWeight: '900', textAlign: 'center' },
   badgeDetail: { fontSize: 14, fontWeight: '700', color: UI.muted, textAlign: 'center' },
   streakNumber: { alignItems: 'center', marginTop: -8 },
-  streakLabel: { fontSize: 20, fontWeight: '900', color: COLORS.flame, marginTop: -6 },
+  streakLabel: { fontSize: 22, fontWeight: '900', color: COLORS.flame, marginTop: -6 },
   week: {
     flexDirection: 'row',
     gap: 6,

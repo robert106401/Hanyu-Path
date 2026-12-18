@@ -396,7 +396,7 @@ function Tile(props: { word: WordId; onPress: () => void; disabled: boolean; ton
 
 const styles = StyleSheet.create({
   speaker: { marginBottom: SPACE.lg },
-  prompt: { fontSize: 20, fontWeight: '700' },
+  prompt: { fontSize: 22, fontWeight: '700' },
   testPrompt: { marginBottom: SPACE.lg },
   answerArea: { minHeight: 140, marginBottom: SPACE.xxl, zIndex: 1 },
   answerShort: { minHeight: 64, marginBottom: 10 },

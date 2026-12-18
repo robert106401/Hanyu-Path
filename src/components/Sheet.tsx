@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { useUiPalette } from '../appearance/store';
 import type { Locale } from '../content/types';
-import { UI, SPACE } from '../theme';
+import { SCRIM, UI, SPACE } from '../theme';
 import { Text } from './Text';
 
 /** SHEET_COPY is the wording every sheet shares. */
@@ -116,7 +116,7 @@ export function Sheet(props: {
 
 const styles = StyleSheet.create({
   overlay: { flex: 1, justifyContent: 'flex-end' },
-  dim: { flex: 1, backgroundColor: 'rgba(29,28,36,0.45)' },
+  dim: { flex: 1, backgroundColor: SCRIM },
   sheet: {
     backgroundColor: UI.bg,
     borderTopLeftRadius: 20,
@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
   head: { paddingTop: SPACE.sm, paddingHorizontal: SPACE.xl },
   grab: { width: 36, height: 5, borderRadius: 3, backgroundColor: UI.lineEdge, alignSelf: 'center', marginBottom: 6 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: SPACE.md, minHeight: 40 },
-  title: { flex: 1, fontSize: 20, lineHeight: 26, fontWeight: '800', color: UI.ink },
+  title: { flex: 1, fontSize: 22, lineHeight: 28, fontWeight: '800', color: UI.ink },
   close: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: UI.surface },
   closePressed: { opacity: 0.6 },
   scroll: { flexGrow: 0, flexShrink: 1 },

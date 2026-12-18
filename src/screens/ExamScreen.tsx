@@ -617,7 +617,7 @@ const styles = StyleSheet.create({
   headerMid: { flex: 1 },
   sectionName: { fontWeight: '900', fontSize: 15, fontFamily: FONT.hanzi },
   progress: { color: UI.muted, fontSize: 13 },
-  timer: { fontWeight: '900', fontSize: 20, fontVariant: ['tabular-nums'] },
+  timer: { fontWeight: '900', fontSize: 22, fontVariant: ['tabular-nums'] },
   waiting: { alignItems: 'center', gap: SPACE.sm, paddingVertical: 40 },
   waitingTitle: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
   scoreRow: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.sm },
@@ -636,5 +636,5 @@ const styles = StyleSheet.create({
   reviewSection: { gap: SPACE.lg },
   reportTop: { gap: SPACE.lg },
   filters: { flexDirection: 'row', gap: SPACE.sm, paddingVertical: 10, marginVertical: -10, backgroundColor: UI.bg, borderBottomWidth: 1, borderColor: UI.line },
-  reviewTitle: { fontSize: 20, fontWeight: '900', fontFamily: FONT.hanzi, marginTop: SPACE.sm },
+  reviewTitle: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi, marginTop: SPACE.sm },
 });

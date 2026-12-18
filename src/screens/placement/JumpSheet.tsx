@@ -4,7 +4,7 @@ import { Text } from '../../components/Text';
 import { Button } from '../../components/ui';
 import type { Locale, Unit } from '../../content/types';
 import { jumpQuestionCount, passMark } from '../../state/levelTest';
-import { UI, RADIUS, SPACE } from '../../theme';
+import { SCRIM, UI, RADIUS, SPACE } from '../../theme';
 import { pt } from './copy';
 import { levelSpan, stageName, TextLink, unitRange } from './parts';
 import { SHEET_IN } from '../../components/motion';
@@ -59,7 +59,7 @@ export function JumpSheet(props: { target: number; units: readonly Unit[]; local
 
 const styles = StyleSheet.create({
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'flex-end', zIndex: 20 },
-  dim: { flex: 1, backgroundColor: 'rgba(34,33,42,0.42)' },
+  dim: { flex: 1, backgroundColor: SCRIM },
   sheet: {
     backgroundColor: UI.bg,
     borderTopLeftRadius: 24,

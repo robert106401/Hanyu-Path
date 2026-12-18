@@ -578,7 +578,7 @@ const styles = StyleSheet.create({
   fill: { height: '100%', backgroundColor: COLORS.jade, borderRadius: RADIUS.sm },
   shine: { position: 'absolute', top: 4, left: 8, right: 8, height: 4, borderRadius: 2, backgroundColor: '#ffffff55' },
   hearts: { flexDirection: 'row', alignItems: 'center', gap: SPACE.xs, minWidth: 48 },
-  heartCount: { color: UI.primaryInk, fontWeight: '900', fontSize: 20 },
+  heartCount: { color: UI.primaryInk, fontWeight: '900', fontSize: 22 },
   body: { flex: 1 },
   feedback: {
     position: 'absolute',

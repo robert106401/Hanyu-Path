@@ -430,7 +430,7 @@ const styles = StyleSheet.create({
   chevron: { fontSize: 20, color: UI.muted },
   footer: { marginTop: 10, fontSize: 13, lineHeight: 17, color: UI.muted },
   subTop: { flexDirection: 'row', alignItems: 'center', gap: SPACE.xs, marginLeft: -10, marginBottom: 6 },
-  subTitle: { flex: 1, fontSize: 20, fontWeight: '800', color: UI.ink },
+  subTitle: { flex: 1, fontSize: 22, fontWeight: '800', color: UI.ink },
   lead: { fontSize: 14, lineHeight: 20, color: UI.muted },
   assess: { flexDirection: 'row', gap: SPACE.md, padding: 14, borderBottomWidth: 1, borderBottomColor: UI.line },
   num: { width: 22, fontSize: 17, fontWeight: '800', color: UI.primaryInk },
