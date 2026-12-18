@@ -6,7 +6,7 @@ import { Text } from './Text';
 /**
  * TagTone is what a small label means, and so its colour (Hui 12-18, F4): Emphasis for a value
  * worth noticing (Official partner, Teacher from China, 官方样题, Free · 5 questions), Neutral for a
- * plain fact or state (Unofficial, Coming soon, User Trial), Scene for words outside HSK.
+ * plain fact or state (Coming soon, User Trial), Scene for words outside HSK.
  */
 export const TagTone = { Emphasis: 'emphasis', Neutral: 'neutral', Scene: 'scene' } as const;
 export type TagTone = (typeof TagTone)[keyof typeof TagTone];

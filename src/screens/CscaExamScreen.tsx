@@ -270,12 +270,12 @@ export function CscaExamScreen(props: Props) {
   );
 }
 
-/** SourceTag says whose questions a paper holds: CSC's own sample, or our unofficial practice; `short` is the card's version, beside a title that already names the paper. */
+/** SourceTag marks a paper that is CSC's own sample; `short` is the card's version, beside a title that already names the paper. */
 export function SourceTag(props: { paper: CscaPaper; locale: Locale; short?: boolean }) {
-  const official = props.paper.source === CscaSource.OfficialSample;
-  const label = props.short ? (official ? 'sampleTag' : 'originalTag') : official ? 'officialSample' : 'original';
+  // Our own practice papers carry no tag: only CSC's sample is marked (Hui 12-18: "Unofficial" is not needed).
+  if (props.paper.source !== CscaSource.OfficialSample) return null;
   return (
-    <Tag label={ct(props.locale, label)} tone={official ? TagTone.Emphasis : TagTone.Neutral} />
+    <Tag label={ct(props.locale, props.short ? 'sampleTag' : 'officialSample')} tone={TagTone.Emphasis} />
   );
 }
 
