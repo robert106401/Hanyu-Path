@@ -441,6 +441,10 @@ export const HSK5_UNIT7: Unit = {
     en: 'Rina shops online during a big sale and reads product reviews',
     id: 'Rina belanja daring saat diskon besar dan membaca ulasan produk',
   },
+  goal: {
+    en: 'I can talk about style, shop online in a sale and judge whether something is worth buying from reviews.',
+    id: 'Saya bisa membicarakan gaya, belanja online saat diskon, dan menilai apakah barang layak dibeli dari ulasan.',
+  },
   emblem: '优惠',
   lessons: [
     {

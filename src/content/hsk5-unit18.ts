@@ -59,6 +59,10 @@ export const HSK5_UNIT18: Unit = {
   level: 5,
   title: { en: 'Import and export', id: 'Ekspor dan impor' },
   scene: { en: 'Rina writes about Indonesian coffee and fruit sold to China', id: 'Rina menulis tentang kopi dan buah Indonesia yang dijual ke Tiongkok' },
+  goal: {
+    en: 'I can explain how goods are traded between countries: production, prices, taxes and transport.',
+    id: 'Saya bisa menjelaskan perdagangan barang antarnegara: produksi, harga, pajak, dan pengiriman.',
+  },
   emblem: '进口',
   lessons: [
     {

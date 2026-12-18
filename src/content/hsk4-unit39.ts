@@ -46,6 +46,10 @@ export const HSK4_UNIT39: Unit = {
     en: 'Rina gets a job offer in Jakarta, and her Beijing friends write her good wishes',
     id: 'Rina mendapat tawaran kerja di Jakarta, dan teman-teman di Beijing menulis ucapan untuknya',
   },
+  goal: {
+    en: 'I can say goodbye, thank people and give good wishes.',
+    id: 'Saya bisa berpamitan, berterima kasih, dan menyampaikan doa yang baik.',
+  },
   emblem: '祝福',
   lessons: [
     {

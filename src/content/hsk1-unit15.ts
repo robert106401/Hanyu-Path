@@ -17,6 +17,10 @@ export const HSK1_UNIT15: Unit = {
     en: 'Ask who someone is, say which school they go to or where they work, and talk about groups of people',
     id: 'Menanyakan siapa seseorang, sekolah atau tempat kerjanya, dan membicarakan sekelompok orang',
   },
+  goal: {
+    en: 'I can ask who someone is and say which school they go to or where they work.',
+    id: 'Saya bisa menanyakan siapa seseorang dan menyebutkan sekolah atau tempat kerjanya.',
+  },
   emblem: '谁',
   lessons: [
     {

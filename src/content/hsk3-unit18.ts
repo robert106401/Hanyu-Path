@@ -18,6 +18,10 @@ export const HSK3_UNIT18: Unit = {
     en: 'At the weekend Rina sees giant pandas at the zoo and climbs the Great Wall',
     id: 'Akhir pekan Rina melihat panda raksasa di kebun binatang dan mendaki Tembok Besar',
   },
+  goal: {
+    en: 'I can talk about a weekend out: animals at the zoo, a boat in the park and the Great Wall.',
+    id: 'Saya bisa bercerita tentang akhir pekan: hewan di kebun binatang, naik perahu di taman, dan Tembok Besar.',
+  },
   emblem: '长城',
   lessons: [
     {

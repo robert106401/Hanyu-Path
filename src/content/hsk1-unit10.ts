@@ -15,6 +15,10 @@ export const HSK1_UNIT10: Unit = {
     en: 'Go to the shops, ask if it is cheap, count big numbers and give money',
     id: 'Pergi ke toko, bertanya murah atau tidak, menghitung angka besar, dan memberi uang',
   },
+  goal: {
+    en: 'I can shop, ask if something is cheap, understand big numbers and pay.',
+    id: 'Saya bisa berbelanja, bertanya apakah barang murah, memahami angka besar, dan membayar.',
+  },
   emblem: '超市',
   lessons: [
     {

@@ -47,6 +47,10 @@ export const HSK4_UNIT24: Unit = {
     en: 'Rina reads Chinese novels, writes an essay and translates a story for her family',
     id: 'Rina membaca novel Mandarin, menulis karangan, dan menerjemahkan cerita untuk keluarganya',
   },
+  goal: {
+    en: 'I can talk about books and magazines and say what I think of what I read.',
+    id: 'Saya bisa membicarakan buku dan majalah serta menyampaikan pendapat tentang bacaan saya.',
+  },
   emblem: '读书',
   lessons: [
     {

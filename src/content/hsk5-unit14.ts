@@ -60,6 +60,10 @@ export const HSK5_UNIT14: Unit = {
   level: 5,
   title: { en: 'Campus life', id: 'Kehidupan kampus' },
   scene: { en: 'Rina joins a university’s Chinese evening and writes about it', id: 'Rina menghadiri malam budaya Mandarin di kampus dan menuliskannya' },
+  goal: {
+    en: 'I can talk about clubs, performances and events on campus.',
+    id: 'Saya bisa membicarakan klub, pertunjukan, dan acara di kampus.',
+  },
   emblem: '舞台',
   lessons: [
     {

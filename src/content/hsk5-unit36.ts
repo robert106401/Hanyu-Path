@@ -466,6 +466,10 @@ export const HSK5_UNIT36: Unit = {
     en: "Rina reports on Jakarta's city race and remembers the Asian Games",
     id: 'Rina meliput lomba lari kota Jakarta dan mengenang Asian Games',
   },
+  goal: {
+    en: 'I can report on a big sports event: the race, the ceremonies and the records.',
+    id: 'Saya bisa melaporkan acara olahraga besar: lombanya, upacaranya, dan rekornya.',
+  },
   emblem: '赛场',
   lessons: [
     {

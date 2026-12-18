@@ -97,6 +97,10 @@ export const HSK2_UNIT13: Unit = {
     en: 'Everyone comes to Rina’s home for her birthday: a present, wishes and lots of laughing',
     id: 'Semua datang ke rumah Rina untuk ulang tahunnya: hadiah, ucapan, dan banyak tawa',
   },
+  goal: {
+    en: 'I can invite friends to a birthday party and give birthday wishes.',
+    id: 'Saya bisa mengundang teman ke pesta ulang tahun dan mengucapkan selamat ulang tahun.',
+  },
   emblem: '生日',
   lessons: [
     {

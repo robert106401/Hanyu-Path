@@ -43,6 +43,10 @@ export const HSK4_UNIT3: Unit = {
     en: 'Midterms make everyone nervous; after the exam they check answers and scores, and some pass while others are disappointed',
     id: 'Ujian tengah semester membuat semua orang tegang; setelah ujian mereka mencocokkan jawaban dan nilai, ada yang lulus dan ada yang kecewa',
   },
+  goal: {
+    en: 'I can talk about exams: getting nervous, checking answers and how my scores turned out.',
+    id: 'Saya bisa membicarakan ujian: rasa gugup, mencocokkan jawaban, dan hasil nilai saya.',
+  },
   emblem: '考试',
   lessons: [
     {

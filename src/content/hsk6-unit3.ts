@@ -459,6 +459,10 @@ export const HSK6_UNIT3: Unit = {
     en: 'Rina’s supervisor tells her to keep her thesis topic small',
     id: 'Dosen pembimbing meminta Rina mempersempit topik tesisnya',
   },
+  goal: {
+    en: 'I can talk with a supervisor about a thesis topic, reading and drafts.',
+    id: 'Saya bisa berdiskusi dengan dosen pembimbing tentang topik tesis, bacaan, dan draf.',
+  },
   emblem: '导师',
   lessons: [
     {

@@ -429,6 +429,10 @@ export const HSK5_UNIT1: Unit = {
     en: 'Rina accepts a job in Jakarta and says goodbye to Beijing',
     id: 'Rina menerima pekerjaan di Jakarta dan berpamitan dengan Beijing',
   },
+  goal: {
+    en: 'I can talk about a big decision, a job contract and saying goodbye to a place.',
+    id: 'Saya bisa membicarakan keputusan besar, kontrak kerja, dan berpamitan dengan sebuah tempat.',
+  },
   emblem: '未来',
   lessons: [
     {

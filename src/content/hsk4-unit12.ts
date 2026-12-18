@@ -48,6 +48,10 @@ export const HSK4_UNIT12: Unit = {
     en: 'Before the summer holiday everyone plans a trip: where to go, booking a hotel, finding a guide and making a timetable',
     id: 'Sebelum libur musim panas semua merencanakan perjalanan: ke mana, memesan penginapan, mencari pemandu, dan membuat jadwal',
   },
+  goal: {
+    en: 'I can plan a trip: choose where to go, book a place to stay and make a timetable.',
+    id: 'Saya bisa merencanakan perjalanan: memilih tujuan, memesan penginapan, dan membuat jadwal.',
+  },
   emblem: '旅',
   lessons: [
     {

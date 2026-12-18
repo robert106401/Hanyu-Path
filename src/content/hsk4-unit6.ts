@@ -50,6 +50,10 @@ export const HSK4_UNIT6: Unit = {
     en: 'Taste Beijing snacks, describe flavours, and explain how a dish is made',
     id: 'Mencicipi jajanan Beijing, menggambarkan rasa, dan menjelaskan cara membuat masakan',
   },
+  goal: {
+    en: 'I can describe flavours and explain simply how a dish is made.',
+    id: 'Saya bisa menggambarkan rasa makanan dan menjelaskan secara sederhana cara membuat sebuah masakan.',
+  },
   emblem: '美食',
   lessons: [
     {

@@ -25,6 +25,10 @@ export const HSK3_UNIT6: Unit = {
     en: 'Move into a new flat, describe the estate and meet the neighbours',
     id: 'Pindah ke rumah baru, menjelaskan kompleks, dan berkenalan dengan tetangga',
   },
+  goal: {
+    en: 'I can talk about moving house, describe a new flat and meet the neighbours.',
+    id: 'Saya bisa bercerita tentang pindah rumah, menggambarkan apartemen baru, dan berkenalan dengan tetangga.',
+  },
   emblem: '搬家',
   lessons: [
     {

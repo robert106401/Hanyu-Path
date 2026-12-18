@@ -49,6 +49,10 @@ export const HSK4_UNIT10: Unit = {
     en: 'Rina and her classmates rent a flat near school: meeting the landlord, moving in and tidying up',
     id: 'Rina dan teman sekelasnya menyewa rumah dekat kampus: bertemu pemilik, pindah, dan beres-beres',
   },
+  goal: {
+    en: 'I can rent a flat, talk to the landlord and describe the rooms.',
+    id: 'Saya bisa menyewa apartemen, berbicara dengan pemilik, dan menggambarkan ruangan-ruangannya.',
+  },
   emblem: '租',
   lessons: [
     {

@@ -45,6 +45,10 @@ export const HSK4_UNIT30: Unit = {
     en: 'The team meets to talk over a new task: what matters most, who is responsible, and a summary at the end',
     id: 'Tim rapat membahas tugas baru: apa yang paling penting, siapa yang bertanggung jawab, dan ringkasan di akhir',
   },
+  goal: {
+    en: 'I can take part in a team meeting: say what matters most and who will do what.',
+    id: 'Saya bisa ikut rapat tim: menyampaikan apa yang paling penting dan siapa mengerjakan apa.',
+  },
   emblem: '开会',
   lessons: [
     {

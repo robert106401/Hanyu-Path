@@ -49,6 +49,10 @@ export const HSK4_UNIT33: Unit = {
     en: 'Work at the company gets hard and Rina almost gives up, but she learns to face it',
     id: 'Pekerjaan di kantor jadi berat dan Rina hampir menyerah, tetapi ia belajar menghadapinya',
   },
+  goal: {
+    en: 'I can talk about pressure and setbacks and how I keep going.',
+    id: 'Saya bisa membicarakan tekanan dan kegagalan, serta cara saya terus berusaha.',
+  },
   emblem: '压力',
   lessons: [
     {

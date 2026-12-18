@@ -44,6 +44,10 @@ export const HSK4_UNIT1: Unit = {
     en: 'Back in Beijing after winter break, Rina writes a diary, makes a plan and swaps study tips with Li Ming',
     id: 'Kembali ke Beijing setelah libur musim dingin, Rina menulis buku harian, membuat rencana, dan bertukar tips belajar dengan Li Ming',
   },
+  goal: {
+    en: 'I can make a study plan for a new term, give examples and swap study tips.',
+    id: 'Saya bisa membuat rencana belajar untuk semester baru, memberi contoh, dan bertukar tips belajar.',
+  },
   emblem: '计划',
   lessons: [
     {

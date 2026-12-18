@@ -20,6 +20,10 @@ export const HSK3_UNIT9: Unit = {
     en: 'Say what hurts, follow the doctor’s advice and visit Grandpa in hospital',
     id: 'Menyebut bagian yang sakit, mengikuti saran dokter, dan menjenguk Kakek di rumah sakit',
   },
+  goal: {
+    en: 'I can tell a doctor what hurts and follow simple medical advice.',
+    id: 'Saya bisa memberi tahu dokter bagian yang sakit dan mengikuti saran medis yang sederhana.',
+  },
   emblem: '病',
   lessons: [
     {

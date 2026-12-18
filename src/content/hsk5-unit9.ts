@@ -295,6 +295,10 @@ export const HSK5_UNIT9: Unit = {
     en: 'Rina deals with the bank, the post office and the police after losing her wallet',
     id: 'Rina berurusan dengan bank, kantor pos, dan polisi setelah kehilangan dompet',
   },
+  goal: {
+    en: 'I can deal with a bank, a post office and customer service, and report a lost wallet.',
+    id: 'Saya bisa mengurus keperluan di bank, kantor pos, dan layanan pelanggan, serta melaporkan dompet yang hilang.',
+  },
   emblem: '手续',
   lessons: [
     {

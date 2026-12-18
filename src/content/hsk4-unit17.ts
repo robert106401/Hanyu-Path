@@ -47,6 +47,10 @@ export const HSK4_UNIT17: Unit = {
     en: 'Mooncakes and lanterns at Li Ming’s family home, and festivals back in Indonesia',
     id: 'Kue bulan dan lampion di rumah keluarga Li Ming, dan hari raya di Indonesia',
   },
+  goal: {
+    en: 'I can talk about Chinese festivals and compare them with festivals at home.',
+    id: 'Saya bisa membicarakan hari raya Tiongkok dan membandingkannya dengan hari raya di negara saya.',
+  },
   emblem: '月饼',
   lessons: [
     {

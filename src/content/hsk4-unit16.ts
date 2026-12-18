@@ -47,6 +47,10 @@ export const HSK4_UNIT16: Unit = {
     en: 'Back in Beijing the friends see Peking opera and a play at the theatre, and Rina starts piano lessons',
     id: 'Kembali di Beijing mereka menonton opera Peking dan drama di teater, dan Rina mulai belajar piano',
   },
+  goal: {
+    en: 'I can talk about a night at the theatre and say what I think of a show.',
+    id: 'Saya bisa bercerita tentang menonton pertunjukan dan menyampaikan pendapat saya tentangnya.',
+  },
   emblem: '京剧',
   lessons: [
     {

@@ -490,6 +490,10 @@ export const HSK5_UNIT40: Unit = {
     en: 'Rina looks back on a year of articles before she leaves for Beijing',
     id: 'Rina menengok kembali setahun tulisannya sebelum berangkat ke Beijing',
   },
+  goal: {
+    en: 'I can use what I learned in HSK 5 to look back on a year and talk about plans ahead.',
+    id: 'Saya bisa memakai materi HSK 5 untuk mengenang satu tahun dan membicarakan rencana ke depan.',
+  },
   emblem: '回忆',
   lessons: [
     {

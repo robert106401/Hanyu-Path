@@ -527,6 +527,10 @@ export const HSK6_UNIT23: Unit = {
     en: 'Rina asks whether smart homes really make life easier',
     id: 'Rina bertanya apakah rumah pintar benar-benar memudahkan hidup',
   },
+  goal: {
+    en: 'I can talk about home appliances and smart homes, and report something broken.',
+    id: 'Saya bisa membicarakan peralatan rumah dan rumah pintar, serta melaporkan barang yang rusak.',
+  },
   emblem: '智能',
   lessons: [
     {

@@ -45,6 +45,10 @@ export const HSK4_UNIT31: Unit = {
     en: 'Rina goes on a three-day business trip with the manager: packing, the bullet train and a change of trains',
     id: 'Rina dinas tiga hari bersama manajer: berkemas, naik kereta cepat, dan ganti kereta',
   },
+  goal: {
+    en: 'I can talk about a business trip: packing, taking the train and changing trains.',
+    id: 'Saya bisa bercerita tentang perjalanan dinas: berkemas, naik kereta, dan pindah kereta.',
+  },
   emblem: '出差',
   lessons: [
     {

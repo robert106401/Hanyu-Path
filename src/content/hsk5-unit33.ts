@@ -505,6 +505,10 @@ export const HSK5_UNIT33: Unit = {
     en: "Rina reviews a documentary about Jakarta's old town and her grandpa's old photos",
     id: 'Rina mengulas film dokumenter tentang kota tua Jakarta dan foto-foto lama kakeknya',
   },
+  goal: {
+    en: 'I can talk about films, TV and photography and give my opinion of a work.',
+    id: 'Saya bisa membicarakan film, TV, dan fotografi, serta menilai sebuah karya.',
+  },
   emblem: '画面',
   lessons: [
     {

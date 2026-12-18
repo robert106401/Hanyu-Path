@@ -477,6 +477,10 @@ export const HSK5_UNIT34: Unit = {
     en: 'Rina interviews her old Chinese teacher about a new book of stories from two countries',
     id: 'Rina mewawancarai guru Mandarinnya tentang buku baru berisi kisah dari dua negara',
   },
+  goal: {
+    en: 'I can talk about books, writers and characters, and old stories and poems.',
+    id: 'Saya bisa membicarakan buku, penulis, dan tokoh, serta cerita dan puisi lama.',
+  },
   emblem: '文学',
   lessons: [
     {

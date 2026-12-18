@@ -18,6 +18,10 @@ export const HSK2_UNIT7: Unit = {
     en: 'Order fish and meat, talk about tea and coffee, and finish a meal together',
     id: 'Memesan ikan dan daging, membicarakan teh dan kopi, dan menghabiskan makanan bersama',
   },
+  goal: {
+    en: 'I can order fish and meat in a restaurant and talk about tea and coffee.',
+    id: 'Saya bisa memesan ikan dan daging di restoran serta membicarakan teh dan kopi.',
+  },
   emblem: '饭馆',
   lessons: [
     {

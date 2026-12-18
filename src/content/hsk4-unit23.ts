@@ -47,6 +47,10 @@ export const HSK4_UNIT23: Unit = {
     en: 'The class picks Rina for the school Chinese contest, and she wins second place',
     id: 'Teman sekelas memilih Rina untuk lomba bahasa Mandarin sekolah, dan dia meraih juara dua',
   },
+  goal: {
+    en: 'I can talk about signing up for a contest, practising as a team and how it went.',
+    id: 'Saya bisa bercerita tentang mendaftar lomba, berlatih bersama tim, dan hasilnya.',
+  },
   emblem: '比赛',
   lessons: [
     {

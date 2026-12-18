@@ -482,6 +482,10 @@ export const HSK5_UNIT35: Unit = {
     en: 'Rina writes about a young Indonesian badminton player and her Chinese rival',
     id: 'Rina menulis tentang atlet bulu tangkis muda Indonesia dan lawannya dari Tiongkok',
   },
+  goal: {
+    en: "I can describe a sports match, a player's training and how they played.",
+    id: 'Saya bisa menggambarkan pertandingan olahraga, latihan seorang atlet, dan permainannya.',
+  },
   emblem: '冠军',
   lessons: [
     {

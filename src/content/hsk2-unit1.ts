@@ -18,6 +18,10 @@ export const HSK2_UNIT1: Unit = {
     en: 'Meet new classmates, ask surnames and describe people',
     id: 'Berkenalan dengan teman baru, menanyakan marga, dan menggambarkan orang',
   },
+  goal: {
+    en: "I can ask someone's surname and describe what people look like.",
+    id: 'Saya bisa menanyakan nama keluarga seseorang dan menggambarkan penampilan orang.',
+  },
   emblem: '开学',
   lessons: [
     {

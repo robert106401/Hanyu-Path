@@ -15,6 +15,10 @@ export const HSK1_UNIT4: Unit = {
     en: 'Introduce your family, say where you live and what people do',
     id: 'Memperkenalkan keluarga, menyebut tempat tinggal dan pekerjaan',
   },
+  goal: {
+    en: 'I can introduce my family, say where I live and say what people do.',
+    id: 'Saya bisa memperkenalkan keluarga, menyebutkan tempat tinggal saya, dan pekerjaan orang.',
+  },
   emblem: '我家',
   lessons: [
     {

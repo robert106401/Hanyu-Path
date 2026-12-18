@@ -305,6 +305,10 @@ export const HSK6_UNIT11: Unit = {
     en: 'Li Ming helps Rina get her spending under control',
     id: 'Li Ming membantu Rina mengatur pengeluarannya',
   },
+  goal: {
+    en: 'I can talk about spending, saving and investing, and how I manage money.',
+    id: 'Saya bisa membicarakan pengeluaran, menabung, dan investasi, serta cara saya mengatur uang.',
+  },
   emblem: '理财',
   lessons: [
     {

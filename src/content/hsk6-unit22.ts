@@ -436,6 +436,10 @@ export const HSK6_UNIT22: Unit = {
     en: 'Rina writes about a new sea bridge and rail line that link two cities',
     id: 'Rina menulis tentang jembatan laut dan jalur kereta baru yang menghubungkan dua kota',
   },
+  goal: {
+    en: 'I can talk about large building projects: planning, materials and what they connect.',
+    id: 'Saya bisa membicarakan proyek pembangunan besar: perencanaan, bahan, dan apa yang dihubungkannya.',
+  },
   emblem: '桥梁',
   lessons: [
     {

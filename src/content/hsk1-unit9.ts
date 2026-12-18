@@ -17,6 +17,10 @@ export const HSK1_UNIT9: Unit = {
     en: 'Talk about the weather in Jakarta and Beijing and buy something new to wear',
     id: 'Membicarakan cuaca di Jakarta dan Beijing, lalu membeli baju baru',
   },
+  goal: {
+    en: 'I can talk about the weather and buy something new to wear.',
+    id: 'Saya bisa membicarakan cuaca dan membeli pakaian baru.',
+  },
   emblem: '天气',
   lessons: [
     {

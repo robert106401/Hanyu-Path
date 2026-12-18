@@ -15,6 +15,10 @@ export const HSK1_UNIT3: Unit = {
     en: 'Say the date, the day of the week and the time, and when you go to school',
     id: 'Menyebut tanggal, hari, dan jam, serta kapan kamu pergi ke sekolah',
   },
+  goal: {
+    en: 'I can say the date, the day of the week and the time, and say when I go to school.',
+    id: 'Saya bisa menyebutkan tanggal, hari, dan jam, serta kapan saya pergi ke sekolah.',
+  },
   emblem: '几点',
   lessons: [
     {

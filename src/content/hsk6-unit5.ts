@@ -452,6 +452,10 @@ export const HSK6_UNIT5: Unit = {
     en: 'Rina volunteers at a neighbourhood service centre in Beijing',
     id: 'Rina menjadi relawan di pusat layanan lingkungan di Beijing',
   },
+  goal: {
+    en: 'I can deal with neighbourhood services, a problem with neighbours and warnings about scams.',
+    id: 'Saya bisa mengurus layanan lingkungan, masalah dengan tetangga, dan peringatan penipuan.',
+  },
   emblem: '秩序',
   lessons: [
     {

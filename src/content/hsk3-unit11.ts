@@ -20,6 +20,10 @@ export const HSK3_UNIT11: Unit = {
     en: 'Ride across town, read a map, follow directions at junctions and say roughly how long it takes',
     id: 'Bersepeda keliling kota, membaca peta, mengikuti arah di persimpangan, dan mengatakan kira-kira berapa lama',
   },
+  goal: {
+    en: 'I can read a map, give and follow directions and say roughly how long it takes.',
+    id: 'Saya bisa membaca peta, memberi dan mengikuti petunjuk arah, dan memperkirakan lama perjalanan.',
+  },
   emblem: '骑',
   lessons: [
     {

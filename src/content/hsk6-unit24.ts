@@ -562,6 +562,10 @@ export const HSK6_UNIT24: Unit = {
     en: 'Rina asks whether artificial intelligence can replace translators',
     id: 'Rina bertanya apakah kecerdasan buatan bisa menggantikan penerjemah',
   },
+  goal: {
+    en: 'I can discuss what AI can and cannot do, online data and privacy.',
+    id: 'Saya bisa membahas apa yang bisa dan tidak bisa dilakukan AI, data online, dan privasi.',
+  },
   emblem: '智力',
   lessons: [
     {

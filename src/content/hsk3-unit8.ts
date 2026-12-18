@@ -19,6 +19,10 @@ export const HSK3_UNIT8: Unit = {
     en: 'Try on clothes, compare sizes and prices, and pay at the shop and the market',
     id: 'Mencoba pakaian, membandingkan ukuran dan harga, lalu membayar di toko dan pasar',
   },
+  goal: {
+    en: 'I can try on clothes, compare sizes and prices, and pay in a shop or market.',
+    id: 'Saya bisa mencoba pakaian, membandingkan ukuran dan harga, dan membayar di toko atau pasar.',
+  },
   emblem: '衣',
   lessons: [
     {

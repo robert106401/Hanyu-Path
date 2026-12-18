@@ -46,6 +46,10 @@ export const HSK4_UNIT29: Unit = {
     en: 'Rina starts working at a Chinese company that trades with Indonesia: the manager shows her around',
     id: 'Rina mulai bekerja di perusahaan Tiongkok yang berdagang dengan Indonesia: manajer mengajaknya berkeliling',
   },
+  goal: {
+    en: 'I can talk about a new workplace: the team, who is in charge and the rules.',
+    id: 'Saya bisa membicarakan tempat kerja baru: timnya, siapa yang bertanggung jawab, dan aturannya.',
+  },
   emblem: '上班',
   lessons: [
     {

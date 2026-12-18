@@ -15,6 +15,10 @@ export const HSK1_UNIT2: Unit = {
     en: 'Count to 99, say how old you are and talk about brothers and sisters',
     id: 'Berhitung sampai 99, menyebut umur, dan bercerita tentang saudara',
   },
+  goal: {
+    en: 'I can count to 99, say how old I am and talk about my brothers and sisters.',
+    id: 'Saya bisa berhitung sampai 99, menyebutkan umur saya, dan bercerita tentang saudara saya.',
+  },
   emblem: '几岁',
   lessons: [
     {

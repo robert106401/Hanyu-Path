@@ -59,6 +59,10 @@ export const HSK5_UNIT12: Unit = {
   level: 5,
   title: { en: 'Raising children', id: 'Mendidik anak' },
   scene: { en: 'Rina writes a column on how parents in two countries raise their children', id: 'Rina menulis kolom tentang cara orang tua di dua negara mendidik anak' },
+  goal: {
+    en: 'I can compare ways of raising children and give my opinion.',
+    id: 'Saya bisa membandingkan cara mendidik anak dan menyampaikan pendapat saya.',
+  },
   emblem: '培养',
   lessons: [
     {

@@ -513,6 +513,10 @@ export const HSK6_UNIT13: Unit = {
     en: 'Rina reports on how Indonesian coffee reaches Chinese buyers online',
     id: 'Rina meliput bagaimana kopi Indonesia sampai ke pembeli Tiongkok lewat internet',
   },
+  goal: {
+    en: 'I can talk about international trade: orders, deals, shipping and expos.',
+    id: 'Saya bisa membicarakan perdagangan internasional: pesanan, kesepakatan, pengiriman, dan pameran.',
+  },
   emblem: '贸易',
   lessons: [
     {

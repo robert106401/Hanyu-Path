@@ -386,6 +386,10 @@ export const HSK5_UNIT5: Unit = {
     en: 'Rina and her colleagues stop staying up late and start a fitness group',
     id: 'Rina dan rekan-rekannya berhenti begadang dan membentuk kelompok kebugaran',
   },
+  goal: {
+    en: 'I can talk about healthy habits and exercise, and describe symptoms and treatment.',
+    id: 'Saya bisa membicarakan kebiasaan sehat dan olahraga, serta menjelaskan gejala dan pengobatan.',
+  },
   emblem: '健康',
   lessons: [
     {

@@ -60,6 +60,10 @@ export const HSK5_UNIT17: Unit = {
   level: 5,
   title: { en: 'Hiring and training', id: 'Rekrutmen dan pelatihan' },
   scene: { en: 'The company hires new staff and Rina helps train them', id: 'Perusahaan merekrut karyawan baru dan Rina membantu melatih mereka' },
+  goal: {
+    en: 'I can talk about hiring, training and what makes a good employee.',
+    id: 'Saya bisa membicarakan perekrutan, pelatihan, dan ciri karyawan yang baik.',
+  },
   emblem: '人才',
   lessons: [
     {

@@ -37,6 +37,10 @@ export const HSK3_UNIT4: Unit = {
     en: 'Read the match list, talk about sports, train hard and cheer the winners',
     id: 'Membaca daftar pertandingan, membicarakan olahraga, berlatih keras, dan menyoraki pemenang',
   },
+  goal: {
+    en: 'I can sign up for a sports event, talk about training and cheer the winners.',
+    id: 'Saya bisa mendaftar lomba olahraga, membicarakan latihan, dan memberi semangat kepada pemenang.',
+  },
   emblem: '比赛',
   lessons: [
     {

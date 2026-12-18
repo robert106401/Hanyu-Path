@@ -499,6 +499,10 @@ export const HSK5_UNIT38: Unit = {
     en: 'Rina interviews the technical lead on the high-speed railway between Jakarta and Bandung',
     id: 'Rina mewawancarai seorang penanggung jawab teknis kereta cepat Jakarta–Bandung',
   },
+  goal: {
+    en: 'I can talk about a project built by two countries together and what it brings.',
+    id: 'Saya bisa membicarakan proyek yang dibangun dua negara bersama dan manfaatnya.',
+  },
   emblem: '合作',
   lessons: [
     {

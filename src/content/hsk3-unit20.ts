@@ -18,6 +18,10 @@ export const HSK3_UNIT20: Unit = {
     en: 'Rina follows the news, pays by phone and card, and rides the high-speed train',
     id: 'Rina mengikuti berita, membayar dengan ponsel dan kartu, dan naik kereta cepat',
   },
+  goal: {
+    en: 'I can talk about the news, paying by phone or card and travelling by high-speed train.',
+    id: 'Saya bisa membicarakan berita, membayar dengan ponsel atau kartu, dan naik kereta cepat.',
+  },
   emblem: '新闻',
   lessons: [
     {

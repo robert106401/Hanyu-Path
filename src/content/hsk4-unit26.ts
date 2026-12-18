@@ -46,6 +46,10 @@ export const HSK4_UNIT26: Unit = {
     en: 'A reporter looks at how villages, suburbs and the city have changed, and the class compares daily life',
     id: 'Seorang wartawan melihat perubahan desa, pinggiran dan kota, dan kelas membandingkan kehidupan sehari-hari',
   },
+  goal: {
+    en: 'I can compare life in the city, the suburbs and the countryside.',
+    id: 'Saya bisa membandingkan kehidupan di kota, pinggiran kota, dan desa.',
+  },
   emblem: '新闻',
   lessons: [
     {

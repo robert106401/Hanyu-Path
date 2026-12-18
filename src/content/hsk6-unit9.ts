@@ -489,6 +489,10 @@ export const HSK6_UNIT9: Unit = {
     en: 'Rina writes about young renters and care in old age',
     id: 'Rina menulis tentang penyewa muda dan masa tua',
   },
+  goal: {
+    en: 'I can discuss housing for young people and care for the elderly.',
+    id: 'Saya bisa membahas tempat tinggal anak muda dan perawatan lansia.',
+  },
   emblem: '养老',
   lessons: [
     {

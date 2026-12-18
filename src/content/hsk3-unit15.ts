@@ -19,6 +19,10 @@ export const HSK3_UNIT15: Unit = {
     en: 'Rina gets the chance to study in Beijing and decides to go',
     id: 'Rina mendapat kesempatan kuliah di Beijing dan memutuskan untuk pergi',
   },
+  goal: {
+    en: 'I can talk about a big decision and how I get ready for it.',
+    id: 'Saya bisa membicarakan sebuah keputusan besar dan cara saya mempersiapkannya.',
+  },
   emblem: '留学',
   lessons: [
     {

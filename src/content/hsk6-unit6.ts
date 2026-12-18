@@ -438,6 +438,10 @@ export const HSK6_UNIT6: Unit = {
     en: 'Rina writes about reading food packaging',
     id: 'Rina menulis tentang cara membaca kemasan makanan',
   },
+  goal: {
+    en: 'I can read food packaging and talk about food safety and cooking.',
+    id: 'Saya bisa membaca kemasan makanan dan membicarakan keamanan pangan serta memasak.',
+  },
   emblem: '原料',
   lessons: [
     {

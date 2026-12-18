@@ -49,6 +49,10 @@ export const HSK4_UNIT19: Unit = {
     en: 'Rina tells Li Ming about her family, her childhood dream and growing up in Jakarta',
     id: 'Rina bercerita kepada Li Ming tentang keluarganya, mimpi masa kecilnya, dan tumbuh besar di Jakarta',
   },
+  goal: {
+    en: 'I can talk about my family, my childhood and my childhood dream.',
+    id: 'Saya bisa bercerita tentang keluarga, masa kecil, dan cita-cita masa kecil saya.',
+  },
   emblem: '童年',
   lessons: [
     {

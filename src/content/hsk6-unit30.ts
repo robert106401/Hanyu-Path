@@ -549,6 +549,10 @@ export const HSK6_UNIT30: Unit = {
     en: "Rina helps plan her university's international arts evening and goes on stage herself",
     id: 'Rina membantu merencanakan malam seni internasional kampusnya dan ikut naik panggung',
   },
+  goal: {
+    en: 'I can talk about planning and rehearsing a show and different kinds of performance.',
+    id: 'Saya bisa membicarakan perencanaan dan latihan sebuah pertunjukan serta berbagai jenis pentas.',
+  },
   emblem: '排练',
   lessons: [
     {

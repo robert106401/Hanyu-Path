@@ -500,6 +500,10 @@ export const HSK6_UNIT16: Unit = {
     en: 'Rina reports on a book drive for a poor village school in the mountains',
     id: 'Rina meliput penggalangan buku untuk sekolah desa miskin di pegunungan',
   },
+  goal: {
+    en: 'I can talk about a charity drive: who needs help and how people give.',
+    id: 'Saya bisa membicarakan kegiatan amal: siapa yang membutuhkan bantuan dan cara orang menyumbang.',
+  },
   emblem: '公益',
   lessons: [
     {

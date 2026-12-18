@@ -462,6 +462,10 @@ export const HSK6_UNIT20: Unit = {
     en: 'Rina reports for her column on solar power, wind power and new-energy cars',
     id: 'Rina menulis laporan untuk kolomnya tentang tenaga surya, tenaga angin, dan mobil energi baru',
   },
+  goal: {
+    en: 'I can discuss energy sources, solar and wind power, and new-energy cars.',
+    id: 'Saya bisa membahas sumber energi, tenaga surya dan angin, serta mobil energi baru.',
+  },
   emblem: '能源',
   lessons: [
     {

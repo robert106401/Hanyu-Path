@@ -50,6 +50,10 @@ export const HSK4_UNIT13: Unit = {
     en: 'Off to the airport for the summer trip: security, a rush to the gate and a flight that almost leaves without them',
     id: 'Ke bandara untuk liburan musim panas: pemeriksaan keamanan, buru-buru ke gerbang, dan pesawat yang hampir berangkat tanpa mereka',
   },
+  goal: {
+    en: 'I can get through an airport: check-in, security, the gate and changing planes.',
+    id: 'Saya bisa melewati bandara: check-in, pemeriksaan keamanan, gerbang, dan transit.',
+  },
   emblem: '登机',
   lessons: [
     {

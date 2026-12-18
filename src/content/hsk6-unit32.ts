@@ -527,6 +527,10 @@ export const HSK6_UNIT32: Unit = {
     en: 'Rina volunteers at a youth exchange between China and Indonesia',
     id: 'Rina menjadi relawan di program pertukaran pemuda Tiongkok–Indonesia',
   },
+  goal: {
+    en: 'I can talk about cultural exchange, hosting guests and getting along across differences.',
+    id: 'Saya bisa membicarakan pertukaran budaya, menjamu tamu, dan bergaul di tengah perbedaan.',
+  },
   emblem: '交流',
   lessons: [
     {

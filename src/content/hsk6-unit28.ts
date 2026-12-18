@@ -524,6 +524,10 @@ export const HSK6_UNIT28: Unit = {
     en: 'A news video sparks a heated online debate before the truth comes out',
     id: 'Sebuah video berita memicu perdebatan sengit di internet sebelum kebenarannya terungkap',
   },
+  goal: {
+    en: 'I can discuss how news spreads online and why checking the facts matters.',
+    id: 'Saya bisa membahas cara berita menyebar di internet dan pentingnya memeriksa fakta.',
+  },
   emblem: '真相',
   lessons: [
     {

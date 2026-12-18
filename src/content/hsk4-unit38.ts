@@ -46,6 +46,10 @@ export const HSK4_UNIT38: Unit = {
     en: 'Her job is over, and Rina looks back on her year in Beijing',
     id: 'Pekerjaannya selesai, dan Rina mengenang setahun di Beijing',
   },
+  goal: {
+    en: 'I can look back on a year and talk about my memories and feelings.',
+    id: 'Saya bisa mengenang satu tahun dan membicarakan kenangan serta perasaan saya.',
+  },
   emblem: '回忆',
   lessons: [
     {

@@ -17,6 +17,10 @@ export const HSK1_UNIT14: Unit = {
     en: 'Answer the phone, arrange where to meet and say you are ill',
     id: 'Menjawab telepon, menentukan tempat bertemu, dan mengatakan sedang sakit',
   },
+  goal: {
+    en: 'I can answer the phone, arrange where to meet and say I am ill.',
+    id: 'Saya bisa menjawab telepon, membuat janji tempat bertemu, dan mengatakan bahwa saya sakit.',
+  },
   emblem: '喂',
   lessons: [
     {

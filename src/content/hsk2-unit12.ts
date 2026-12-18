@@ -16,6 +16,10 @@ export const HSK2_UNIT12: Unit = {
     en: 'Li Ming talks about Beijing, and Rina says where she hopes to study',
     id: 'Li Ming bercerita tentang Beijing, dan Rina bilang ke mana ia ingin belajar',
   },
+  goal: {
+    en: 'I can talk about a big city and say where I hope to study.',
+    id: 'Saya bisa bercerita tentang kota besar dan menyebutkan di mana saya ingin belajar.',
+  },
   emblem: '希望',
   lessons: [
     {

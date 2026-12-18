@@ -33,6 +33,10 @@ export const HSK3_UNIT5: Unit = {
     en: 'Clean the house, talk about habits and family, and say who looks after whom',
     id: 'Membersihkan rumah, membicarakan kebiasaan dan keluarga, dan siapa merawat siapa',
   },
+  goal: {
+    en: 'I can talk about housework, habits and how family members look after each other.',
+    id: 'Saya bisa membicarakan pekerjaan rumah, kebiasaan, dan bagaimana anggota keluarga saling menjaga.',
+  },
   emblem: '家',
   lessons: [
     {

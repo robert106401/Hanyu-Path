@@ -17,6 +17,10 @@ export const HSK2_UNIT3: Unit = {
     en: 'Take the metro and the bus, ask the way and say how long the trip takes',
     id: 'Naik MRT dan bus, bertanya arah, dan menyebut lama perjalanan',
   },
+  goal: {
+    en: 'I can take the metro or a bus, ask the way and say how long the trip takes.',
+    id: 'Saya bisa naik MRT atau bus, bertanya arah, dan menyebutkan berapa lama perjalanannya.',
+  },
   emblem: '地铁',
   lessons: [
     {

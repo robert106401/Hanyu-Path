@@ -18,6 +18,10 @@ export const HSK2_UNIT5: Unit = {
     en: 'Talk about sports, how often you do them and who is faster',
     id: 'Berbicara tentang olahraga, seberapa sering, dan siapa yang lebih cepat',
   },
+  goal: {
+    en: 'I can talk about sports, say how often I do them and compare who is faster.',
+    id: 'Saya bisa membicarakan olahraga, seberapa sering saya melakukannya, dan membandingkan siapa yang lebih cepat.',
+  },
   emblem: '运动',
   lessons: [
     {

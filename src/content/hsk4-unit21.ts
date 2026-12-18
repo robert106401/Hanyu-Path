@@ -50,6 +50,10 @@ export const HSK4_UNIT21: Unit = {
     en: 'Rina goes to the bank, sends a parcel home and gets the air conditioner fixed',
     id: 'Rina pergi ke bank, mengirim paket ke rumah, dan memperbaiki AC',
   },
+  goal: {
+    en: 'I can run errands: queue at a bank, fill in a form, send a parcel and get something repaired.',
+    id: 'Saya bisa mengurus keperluan: antre di bank, mengisi formulir, mengirim paket, dan memperbaiki barang.',
+  },
   emblem: '办事',
   lessons: [
     {

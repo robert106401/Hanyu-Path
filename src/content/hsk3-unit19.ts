@@ -19,6 +19,10 @@ export const HSK3_UNIT19: Unit = {
     en: 'Rina eats a festival dinner in Beijing and learns about Chinese food and culture',
     id: 'Rina makan malam hari raya di Beijing dan belajar tentang makanan dan budaya Tiongkok',
   },
+  goal: {
+    en: 'I can talk about Chinese food, a festival dinner and how people eat at the table.',
+    id: 'Saya bisa membicarakan makanan Tiongkok, makan malam hari raya, dan cara makan di meja.',
+  },
   emblem: '中秋',
   lessons: [
     {

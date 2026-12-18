@@ -496,6 +496,10 @@ export const HSK6_UNIT17: Unit = {
     en: "Rina writes a popular-science piece on how China's regions differ",
     id: 'Rina menulis artikel sains populer tentang perbedaan wilayah-wilayah Tiongkok',
   },
+  goal: {
+    en: "I can describe how China's regions differ in land, towns and people.",
+    id: 'Saya bisa menjelaskan perbedaan wilayah Tiongkok dari segi daratan, kota, dan penduduk.',
+  },
   emblem: '地形',
   lessons: [
     {

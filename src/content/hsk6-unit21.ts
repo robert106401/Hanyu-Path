@@ -528,6 +528,10 @@ export const HSK6_UNIT21: Unit = {
     en: "Rina writes about how the river by her grandmother's village was polluted and brought back",
     id: 'Rina menulis tentang sungai di desa neneknya yang tercemar lalu dipulihkan',
   },
+  goal: {
+    en: 'I can discuss pollution in a river and how it can be cleaned up.',
+    id: 'Saya bisa membahas pencemaran sungai dan cara memulihkannya.',
+  },
   emblem: '生态',
   lessons: [
     {

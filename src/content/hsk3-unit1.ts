@@ -28,6 +28,10 @@ export const HSK3_UNIT1: Unit = {
     en: "Rina’s third year begins and new classmates join: who is tall, who is short, and who looks like whom",
     id: "Tahun ketiga Rina dimulai dan ada teman baru: siapa yang tinggi, siapa yang pendek, dan siapa mirip siapa",
   },
+  goal: {
+    en: 'I can describe people: tall or short, young or old, and who looks like whom.',
+    id: 'Saya bisa menggambarkan orang: tinggi atau pendek, muda atau tua, dan siapa mirip siapa.',
+  },
   emblem: "像",
   lessons: [
     {

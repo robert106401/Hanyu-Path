@@ -18,6 +18,10 @@ export const HSK3_UNIT21: Unit = {
     en: "On New Year's Eve the international students put on a show, and Rina looks back on her year",
     id: 'Pada malam Tahun Baru para mahasiswa asing tampil, dan Rina mengenang tahunnya',
   },
+  goal: {
+    en: "I can talk about a New Year's Eve party and look back on my year.",
+    id: 'Saya bisa bercerita tentang pesta malam Tahun Baru dan mengenang tahun saya.',
+  },
   emblem: '新年',
   lessons: [
     {

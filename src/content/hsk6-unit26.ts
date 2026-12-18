@@ -506,6 +506,10 @@ export const HSK6_UNIT26: Unit = {
     en: 'Li Ming explains the human body to a class of children',
     id: 'Li Ming menjelaskan tubuh manusia kepada sekelas anak-anak',
   },
+  goal: {
+    en: 'I can explain simple science, such as the body and solids, liquids and gases.',
+    id: 'Saya bisa menjelaskan sains sederhana, seperti tubuh manusia serta benda padat, cair, dan gas.',
+  },
   emblem: '科普',
   lessons: [
     {

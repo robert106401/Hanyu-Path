@@ -17,6 +17,10 @@ export const HSK2_UNIT10: Unit = {
     en: 'Buy tickets, go in and out, up and down, and say how the trip was',
     id: 'Membeli tiket, masuk dan keluar, naik dan turun, dan bercerita tentang perjalanan',
   },
+  goal: {
+    en: 'I can buy tickets for a day out, say coming in and going out, up and down, and say how the trip was.',
+    id: 'Saya bisa membeli tiket untuk jalan-jalan, menyebutkan masuk-keluar dan naik-turun, dan menceritakan perjalanannya.',
+  },
   emblem: '旅游',
   lessons: [
     {

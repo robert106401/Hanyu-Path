@@ -62,6 +62,10 @@ export const HSK5_UNIT19: Unit = {
   level: 5,
   title: { en: 'At the trade fair', id: 'Di pameran dagang' },
   scene: { en: 'Rina welcomes guests and shows her company’s products at a big trade fair', id: 'Rina menyambut tamu dan memperkenalkan produk perusahaannya di pameran dagang besar' },
+  goal: {
+    en: 'I can welcome guests at a trade fair and introduce products and a programme.',
+    id: 'Saya bisa menyambut tamu di pameran dagang dan memperkenalkan produk serta acaranya.',
+  },
   emblem: '展览',
   lessons: [
     {

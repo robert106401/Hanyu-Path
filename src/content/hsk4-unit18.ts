@@ -48,6 +48,10 @@ export const HSK4_UNIT18: Unit = {
     en: 'A romantic film, a misunderstanding, and two friends who make up',
     id: 'Film romantis, salah paham, dan dua sahabat yang berbaikan',
   },
+  goal: {
+    en: 'I can talk about feelings, explain a misunderstanding and say sorry to a friend.',
+    id: 'Saya bisa membicarakan perasaan, menjelaskan salah paham, dan meminta maaf kepada teman.',
+  },
   emblem: '友情',
   lessons: [
     {

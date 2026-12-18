@@ -46,6 +46,10 @@ export const HSK4_UNIT32: Unit = {
     en: 'Each new colleague has a different personality; little by little Rina gets to know them all',
     id: 'Setiap rekan baru punya kepribadian yang berbeda; perlahan Rina mengenal mereka semua',
   },
+  goal: {
+    en: "I can describe colleagues' personalities and first impressions.",
+    id: 'Saya bisa menggambarkan sifat rekan kerja dan kesan pertama.',
+  },
   emblem: '同事',
   lessons: [
     {
