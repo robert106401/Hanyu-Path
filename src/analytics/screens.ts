@@ -30,6 +30,7 @@ const PRACTICE_PLACE: Record<Practice, string> = {
   [Practice.Weak]: `${Area.Review}.mistakes.weak`,
   [Practice.Grammar]: `${Area.Review}.grammar.practice`,
   [Practice.Words]: `${Area.Review}.words.practice`,
+  [Practice.Speak]: `${Area.Talk}.speak`,
 };
 
 /** lineOfLesson is the line a lesson id belongs to: "hsk3-u2-l1" is on the HSK line, "life-eat-l1" on the life line. */

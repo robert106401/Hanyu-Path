@@ -42,7 +42,7 @@ export const EventName = {
 export type EventName = (typeof EventName)[keyof typeof EventName];
 
 /** Practice names the kinds of practice that are not a course lesson. */
-export const Practice = { Mistakes: 'mistakes', Weak: 'weak', Words: 'words', Grammar: 'grammar' } as const;
+export const Practice = { Mistakes: 'mistakes', Weak: 'weak', Words: 'words', Grammar: 'grammar', Speak: 'speak' } as const;
 export type Practice = (typeof Practice)[keyof typeof Practice];
 
 /** StartMode is how a new learner set where they begin: from zero, by saying their level, or by a test. */

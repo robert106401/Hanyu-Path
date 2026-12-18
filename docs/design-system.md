@@ -208,6 +208,7 @@ Hui 12-17 同时定：
   - Courses 筛选一行：级别气泡（`FilterChip`）+ 班型下拉（`DropdownChip`，点开半屏面板选）。第二个筛选条件不单独占一行。
   - 某个分区还没有内容时（如 Express Line 没有项目），先一句说明 + 现在就能用的东西（顾问卡），“即将上线”放后面，不用大段说明和配图开头。
   - 卡片里的行动入口统一用 `ActionRow`（主色字 + 右边圆形箭头，整行），课程卡 View class、Study in China、Talk 卡都一样；整条大按钮只留给页面的主操作（如开始一课、交卷）。
+  - Talk 开口练（12-18 Hui 第五轮 K1–K3 采纳）：AI 对话上线前，Talk 顶部是“今天 5 句”卡，句子全部来自已完成课的跟读题（`src/talk/sentences.ts`）：上次没说好的优先，其次没说过的、很久没说的，留 1 句给最近一课的新句；按当天早上的记录挑，一天内不换。每句右边一个状态字（Said well 绿 / Try again 红 / New 灰），全部说过后写“✓ Done for today”，按钮变成次要的 Practise again。卡下一行 `ActionRow` “All sentences”进二级页：顶部分段“By unit / By scene”，按单元时按 HSK 级别和专线分组，按场景时用 Words 页同一套 10 个主题；每行写“N sentences · M said well”，点一行就练这一组（最多 10 句，弱的先）。成绩只记在本机（`mandarinlines.spokenLog`，课里的跟读题也记）。练完算复习，计入连续天数。没学过课时卡片改成一句说明 + “Go to my lesson”。AI 三种模式卡留在下面，订阅提醒单独一张小卡。
   - 小标签统一用 `Tag`，形状字号一样，只有三种颜色：强调（主色浅底主色字：Official partner、Teacher from China、官方样题、Free · 5 questions、Unlocked now）、中性（浅灰底灰字：Coming soon、User Trial）、场景词（琥珀）。不用描边、实心色块或其他颜色做标签。CSCA 原创练习卷不加“Unofficial”标签（Hui 12-18：不需要），只有官方样题标“官方样题”。
 - 单元列表默认折叠（12-17 Hui 定）：HSK 主线和各专线一样，只有当前单元展开，其他单元收成一行（单元号、进度、标题、奖牌/印章、箭头），点单元卡片展开或收起。打开页面直接定位到当前单元。这样既一眼看清全级结构，也不用一次画出整级的所有课（见 `PathScreen.tsx` 的 `LevelPath`、`LineHome.tsx` 的 `StopCard`）。
 - 首次打开的顺序：介绍页（品牌+产品价值）→ 登录前门（Google / 邮箱 / 游客）→ 学习目的（可多选）→ 选级别 → 线路图 → 首页。登录页之前的介绍页不放“Already have an account? Sign in”。
