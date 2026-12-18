@@ -246,7 +246,7 @@ colloc 极端 天气 | 野生 动物 | 适宜 温度 | 一阵 风
 contrast 潮湿 干燥 | 潮湿 means damp, with a lot of water in the air, like the south in spring. 干燥 is the opposite: dry, with little water in the air, like a northern winter. | 潮湿 berarti lembap, udaranya banyak mengandung air, seperti selatan di musim semi. 干燥 sebaliknya: kering, udaranya sedikit air, seperti musim dingin di utara.
 > 南方的春天特别潮湿。 | Spring in the south is especially damp. | Musim semi di selatan sangat lembap.
 compose 异常 8 | 今年夏天异常炎热，很多人都中暑了。 | This summer was unusually hot, and many people got heatstroke. | Musim panas tahun ini luar biasa panas, banyak orang terkena sengatan panas.
-build 一阵大雨把我们的衣服淋了。 | A burst of heavy rain soaked our clothes. | Hujan lebat sebentar membasahi pakaian kami. | 闪电 露
+build 一阵大雨把我们的衣服淋湿了。 | A burst of heavy rain soaked our clothes. | Hujan lebat sebentar membasahi pakaian kami. | 闪电 露
 respond Rina | 今天出去要带什么？ | What should I take when I go out today? | Apa yang harus kubawa keluar hari ini?
 * 带把伞吧，下午可能有阵雨。 | Take an umbrella; there may be showers this afternoon. | Bawa payung, sore nanti mungkin hujan sebentar.
 - 我昨天看了一个电影。 | I watched a film yesterday. | Kemarin aku menonton film.
