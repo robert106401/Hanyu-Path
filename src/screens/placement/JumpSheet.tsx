@@ -78,10 +78,11 @@ const styles = StyleSheet.create({
   title: { fontSize: 22, fontWeight: '800', color: UI.ink },
   hint: { fontSize: 14, lineHeight: 20, color: UI.muted },
   table: { borderRadius: RADIUS.lg, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.surface, paddingHorizontal: 14, marginTop: 6 },
-  row: { flexDirection: 'row', justifyContent: 'space-between', gap: SPACE.md, paddingVertical: 10 },
+  // A value too long to sit beside its label wraps under it, left-aligned (Hui 12-18, J1); short ones stay on the right.
+  row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: SPACE.md, rowGap: SPACE.xxs, paddingVertical: 10 },
   rowLine: { borderTopWidth: 1, borderTopColor: UI.line },
   rowLabel: { fontSize: 14, color: UI.muted },
-  rowValue: { fontSize: 14, fontWeight: '700', color: UI.ink, flexShrink: 1, textAlign: 'right' },
+  rowValue: { fontSize: 14, fontWeight: '700', color: UI.ink },
   note: { fontSize: 13, lineHeight: 18, color: UI.muted },
   actions: { marginTop: 6 },
 });

@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import type { Gloss, Locale } from '../content/types';
-import { FROSTED, UI, RADIUS, SPACE } from '../theme';
+import { UI, RADIUS, SPACE } from '../theme';
 import { Text } from './Text';
 import { isReviewTab, Tab } from './TabBar';
 import { Intro, markIntroSeen, useIntroSeen } from '../state/introsSeen';
@@ -50,55 +50,47 @@ const pageOf = (tab: Tab): IntroPage | null => {
 };
 
 /**
- * TabIntro floats a one-line explanation of a main tab above the bottom bar the first time the
- * learner opens it, so features such as the mistake book or mock-paper history are found
- * without a long tutorial up front. It decides on its own whether to show.
+ * TabIntro is a short explanation of a main tab, shown as a banner at the top of the page the first
+ * time the learner opens it (Hui 12-18, T2: it sits in the page and covers nothing), so features
+ * such as the mistake book or mock-paper history are found without a long tutorial up front.
+ * Closing it hides it for good. It decides on its own whether to show.
  */
-export function TabIntro(props: { tab: Tab; locale: Locale }) {
+export function TabIntro(props: { tab: Tab; locale: Locale; /** flush drops the side margin, for a page that already pads its header. */ flush?: boolean }) {
   const page = pageOf(props.tab);
   const done = useIntroSeen(page ?? Intro.Learn);
   if (!page || done) return null;
   const intro = INTROS[page];
   return (
-    <Animated.View key={page} entering={FadeInDown.delay(300)} style={[styles.card, FROSTED]} accessibilityRole="summary">
+    <Animated.View key={page} entering={FadeIn} style={[styles.banner, props.flush && styles.flush]} accessibilityRole="summary">
       <View style={styles.text}>
         <Text style={styles.title}>{intro.title[props.locale]}</Text>
         <Text style={styles.body}>{intro.body[props.locale]}</Text>
       </View>
-      <Pressable accessibilityRole="button" onPress={() => markIntroSeen(page)} style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
-        <Text style={styles.buttonText}>{GOT_IT[props.locale]}</Text>
+      <Pressable accessibilityRole="button" accessibilityLabel={GOT_IT[props.locale]} onPress={() => markIntroSeen(page)} hitSlop={10} style={({ pressed }) => [styles.close, pressed && styles.pressed]}>
+        <Text style={styles.closeText}>✕</Text>
       </Pressable>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
-    position: 'absolute',
-    left: 12,
-    right: 12,
-    bottom: 10,
-    maxWidth: 560,
-    alignSelf: 'center',
-    marginHorizontal: 'auto',
+  banner: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACE.md,
-    padding: 14,
-    borderRadius: RADIUS.lg,
-    borderWidth: 2,
+    alignItems: 'flex-start',
+    gap: SPACE.sm,
+    marginHorizontal: SPACE.xl,
+    marginVertical: SPACE.sm,
+    padding: SPACE.md,
+    borderRadius: RADIUS.md,
+    borderWidth: 1,
     borderColor: UI.primaryLine,
-    backgroundColor: UI.surface,
-    shadowColor: '#000',
-    shadowOpacity: 0.12,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 6,
+    backgroundColor: UI.primarySoft,
   },
-  text: { flex: 1, gap: SPACE.xs },
-  title: { fontSize: 15, fontWeight: '900', color: UI.ink },
-  body: { fontSize: 13, lineHeight: 18, fontWeight: '600', color: UI.muted },
-  button: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: RADIUS.md, backgroundColor: UI.primary },
-  pressed: { opacity: 0.7 },
-  buttonText: { fontSize: 14, fontWeight: '900', color: '#fff' },
+  flush: { marginHorizontal: 0 },
+  text: { flex: 1, gap: SPACE.xxs },
+  title: { fontSize: 14, fontWeight: '700', color: UI.ink },
+  body: { fontSize: 13, lineHeight: 18, color: UI.ink },
+  close: { width: 28, height: 28, borderRadius: RADIUS.pill, alignItems: 'center', justifyContent: 'center', marginTop: -4, marginRight: -4 },
+  pressed: { opacity: 0.6 },
+  closeText: { fontSize: 15, fontWeight: '700', color: UI.primaryInk },
 });

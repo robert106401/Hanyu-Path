@@ -9,7 +9,6 @@ import type { Lesson } from './src/content/types';
 import { accounts, AccountStatus, useAccount } from './src/account/account';
 import { AudioHelpSheet, VolumeHint } from './src/components/AudioHelpSheet';
 import { ReviewSwitch } from './src/components/ReviewSwitch';
-import { TabIntro } from './src/components/TabIntro';
 import { isReviewTab, Tab, TabBar } from './src/components/TabBar';
 import type { ExamPaper } from './src/exam/types';
 import { AccountScreen } from './src/screens/AccountScreen';
@@ -621,7 +620,6 @@ function Main() {
               onCelebrate={(moments) => go({ screen: 'celebrate', moments, tab: Tab.Learn })}
             />
           )}
-          <TabIntro tab={tab} locale={progress.locale} />
         </View>
         <TabBar
           tab={tab}

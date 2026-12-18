@@ -61,7 +61,7 @@ const answerRight = () => p.evaluate(() => {
 
 // First run: the goal step comes first (pick HSK and Work), then this flow's level step.
 // A fresh start opens with the swipeable intro; skip it to reach the goal question.
-await p.evaluate(() => [...document.querySelectorAll('[role=button]')].find((e) => e.innerText.trim() === 'Skip')?.click());
+await p.evaluate(() => [...document.querySelectorAll('[role=button]')].find((e) => e.innerText.trim() === 'Start learning')?.click());
 await sleep(300);
 await click('Continue as guest', { contains: true });
 await sleep(400);

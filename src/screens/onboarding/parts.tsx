@@ -4,7 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { Text } from '../../components/Text';
 import { Button } from '../../components/ui';
 import { Locale } from '../../content/types';
-import { COLORS, FONT, UI, RADIUS, SPACE } from '../../theme';
+import { UI, RADIUS, SPACE } from '../../theme';
 
 /** StepCount is where a question sits in the first run: the at-th of `of` questions, counted from 1. */
 export type StepCount = { at: number; of: number };
@@ -75,14 +75,12 @@ export function StepFrame(props: {
 }
 
 /**
- * ChoiceCard is one option on a first-run screen: a coloured badge with a single hanzi, a title
- * and a one-line description of what the learner will be able to do. Picking it outlines the
- * whole card in its colour and fills the tick box, so the choice reads at a glance.
+ * ChoiceCard is one option on a first-run screen: the line's colour as a small dot, a title and a
+ * one-line description of what the learner will be able to do. Picking it outlines the card in the
+ * primary colour and ticks the box (Hui 12-18, S5): line colour stays a dot, as on the line switch.
  */
 export function ChoiceCard(props: {
-  badge: string;
   color: string;
-  soft: string;
   title: string;
   detail: string;
   picked: boolean;
@@ -90,7 +88,7 @@ export function ChoiceCard(props: {
   multi: boolean;
   onPress: () => void;
 }) {
-  const { color, picked } = props;
+  const { picked } = props;
   return (
     <Pressable
       accessibilityRole={props.multi ? 'checkbox' : 'radio'}
@@ -99,13 +97,11 @@ export function ChoiceCard(props: {
       onPress={props.onPress}
       style={({ pressed }) => [
         styles.card,
-        picked && { borderWidth: 2, padding: 15, borderColor: color, backgroundColor: props.soft },
+        picked && styles.cardPicked,
         pressed && styles.pressed,
       ]}
     >
-      <View style={[styles.badge, { backgroundColor: color }]}>
-        <Text style={styles.badgeText}>{props.badge}</Text>
-      </View>
+      <View style={[styles.dot, { backgroundColor: props.color }]} />
       <View style={styles.flex}>
         <Text style={styles.cardTitle}>{props.title}</Text>
         <Text style={styles.cardDetail}>{props.detail}</Text>
@@ -114,7 +110,7 @@ export function ChoiceCard(props: {
         style={[
           styles.tick,
           !props.multi && styles.tickRound,
-          picked ? { backgroundColor: color, borderColor: color } : { borderColor: UI.stroke },
+          picked ? styles.tickOn : { borderColor: UI.stroke },
         ]}
       >
         {picked && (
@@ -153,10 +149,11 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.lg,
     backgroundColor: UI.surface,
   },
-  badge: { width: 50, height: 50, borderRadius: RADIUS.md, alignItems: 'center', justifyContent: 'center' },
-  badgeText: { fontFamily: FONT.hanzi, fontSize: 22, fontWeight: '700', color: '#fff' },
+  cardPicked: { borderWidth: 2, padding: 15, borderColor: UI.primary },
+  dot: { width: 10, height: 10, borderRadius: 5 },
   cardTitle: { fontSize: 15, fontWeight: '700', color: UI.ink },
   cardDetail: { fontSize: 13, lineHeight: 18, color: UI.muted, marginTop: SPACE.xxs },
   tick: { width: 22, height: 22, borderRadius: RADIUS.sm, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   tickRound: { borderRadius: RADIUS.md },
+  tickOn: { backgroundColor: UI.primary, borderColor: UI.primary },
 });
