@@ -451,8 +451,8 @@ export const HSK5_UNIT2: Unit = {
           word: '阳台',
           example: say(
             ['阳台', '上', '放', '着', '很', '多', '花', '。'],
-            'There are a few pots of flowers on the balcony.',
-            'Di balkon ada beberapa pot bunga.',
+            'There are lots of flowers on the balcony.',
+            'Di balkon ada banyak bunga.',
           ),
         },
         { kind: K.ChooseMeaning, word: '阳台', options: ['阳台', '卧室', '厨房'] },
@@ -627,8 +627,8 @@ export const HSK5_UNIT2: Unit = {
           word: '窗台',
           example: say(
             ['窗台', '上', '放', '着', '一些', '小', '花', '。'],
-            'There is a small pot of flowers on the windowsill.',
-            'Di ambang jendela ada pot bunga kecil.',
+            'There are some small flowers on the windowsill.',
+            'Di ambang jendela ada beberapa bunga kecil.',
           ),
         },
         {
