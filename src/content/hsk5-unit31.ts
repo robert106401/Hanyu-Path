@@ -58,6 +58,10 @@ export const HSK5_UNIT31: Unit = {
   level: 5,
   title: { en: 'Changing attitudes', id: 'Pandangan yang berubah' },
   scene: { en: 'Rina writes an opinion column on how ideas about women and personal choice are changing, and talks with Li Ming about a photo spreading online', id: 'Rina menulis kolom opini tentang berubahnya pandangan soal perempuan dan pilihan pribadi, lalu berbincang dengan Li Ming tentang foto yang tersebar di internet' },
+  goal: {
+    en: 'I can discuss changing ideas, rights and personal choice, and separate facts from opinions.',
+    id: 'Saya bisa membahas perubahan pandangan, hak, dan pilihan pribadi, serta membedakan fakta dan pendapat.',
+  },
   emblem: '观念',
   lessons: [
     {

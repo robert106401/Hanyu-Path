@@ -19,6 +19,10 @@ export const HSK2_UNIT8: Unit = {
     en: 'Talk about sunny and cloudy days, say what hurts and read how to take medicine',
     id: 'Membicarakan hari cerah dan mendung, mengatakan apa yang sakit, dan membaca aturan minum obat',
   },
+  goal: {
+    en: 'I can talk about the weather, say what hurts and understand how to take medicine.',
+    id: 'Saya bisa membicarakan cuaca, mengatakan bagian yang sakit, dan memahami cara minum obat.',
+  },
   emblem: '药',
   lessons: [
     {

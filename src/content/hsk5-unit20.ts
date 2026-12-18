@@ -59,6 +59,10 @@ export const HSK5_UNIT20: Unit = {
   level: 5,
   title: { en: 'Brands and stories', id: 'Merek dan cerita' },
   scene: { en: 'Rina writes about how a small brand wins people over with a true story', id: 'Rina menulis tentang merek kecil yang memikat orang dengan cerita nyata' },
+  goal: {
+    en: 'I can talk about brands, advertising, sales and customer trust.',
+    id: 'Saya bisa membicarakan merek, iklan, penjualan, dan kepercayaan pelanggan.',
+  },
   emblem: '品牌',
   lessons: [
     {

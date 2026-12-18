@@ -15,6 +15,10 @@ export const HSK1_UNIT1: Unit = {
     en: 'First day of Chinese class: greet people and introduce yourself',
     id: 'Hari pertama kelas bahasa Mandarin: menyapa dan memperkenalkan diri',
   },
+  goal: {
+    en: 'I can say hello, thank someone, say sorry and tell people my name.',
+    id: 'Saya bisa menyapa, berterima kasih, minta maaf, dan menyebutkan nama saya.',
+  },
   emblem: '你好',
   lessons: [
     {

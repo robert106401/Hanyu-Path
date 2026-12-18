@@ -19,6 +19,10 @@ export const HSK3_UNIT14: Unit = {
     en: "Rina's phone goes missing, and her friends help her look for it",
     id: 'Ponsel Rina hilang, dan teman-temannya membantu mencarinya',
   },
+  goal: {
+    en: 'I can say I have lost something and ask friends to help me look for it.',
+    id: 'Saya bisa mengatakan bahwa saya kehilangan sesuatu dan meminta teman membantu mencarinya.',
+  },
   emblem: '丢',
   lessons: [
     {

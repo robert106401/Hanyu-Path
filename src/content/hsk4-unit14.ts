@@ -47,6 +47,10 @@ export const HSK4_UNIT14: Unit = {
     en: 'In Yunnan the friends walk through forests, watch the stars by the river and take lots of photos',
     id: 'Di Yunnan mereka berjalan di hutan, melihat bintang di tepi sungai, dan banyak memotret',
   },
+  goal: {
+    en: 'I can describe scenery and nature on a trip.',
+    id: 'Saya bisa menggambarkan pemandangan dan alam saat bepergian.',
+  },
   emblem: '风景',
   lessons: [
     {

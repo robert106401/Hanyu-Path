@@ -50,6 +50,10 @@ export const HSK4_UNIT20: Unit = {
     en: 'Strict or relaxed? The class compares how parents in China and Indonesia bring up children',
     id: 'Tegas atau santai? Kelas membandingkan cara orang tua di Tiongkok dan Indonesia mendidik anak',
   },
+  goal: {
+    en: 'I can compare how parents bring up children and share my own view politely.',
+    id: 'Saya bisa membandingkan cara orang tua mendidik anak dan menyampaikan pendapat saya dengan sopan.',
+  },
   emblem: '教育',
   lessons: [
     {

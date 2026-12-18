@@ -48,6 +48,10 @@ export const HSK4_UNIT11: Unit = {
     en: 'Subway or taxi? Rina learns how Beijing gets around: traffic jams, bullet trains, e-bikes and asking the way',
     id: 'Kereta bawah tanah atau taksi? Rina belajar cara berkeliling Beijing: macet, kereta cepat, sepeda listrik, dan bertanya jalan',
   },
+  goal: {
+    en: 'I can choose how to get around a city, talk about traffic and ask the way at a crossroads.',
+    id: 'Saya bisa memilih cara berkeliling kota, membicarakan lalu lintas, dan bertanya arah di perempatan.',
+  },
   emblem: '路',
   lessons: [
     {

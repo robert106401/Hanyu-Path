@@ -444,6 +444,10 @@ export const HSK5_UNIT4: Unit = {
     en: 'A new city and a new job keep Rina awake; she learns how to handle stress',
     id: 'Kota dan pekerjaan baru membuat Rina susah tidur; dia belajar mengatasi stres',
   },
+  goal: {
+    en: 'I can talk about stress, moods and sleep, and suggest ways to cope.',
+    id: 'Saya bisa membicarakan stres, suasana hati, dan tidur, serta menyarankan cara mengatasinya.',
+  },
   emblem: '心态',
   lessons: [
     {

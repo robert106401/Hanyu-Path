@@ -60,6 +60,10 @@ export const HSK5_UNIT15: Unit = {
   level: 5,
   title: { en: 'The art of translation', id: 'Seni menerjemahkan' },
   scene: { en: 'Rina learns that translating her column is more than swapping words', id: 'Rina belajar bahwa menerjemahkan kolomnya bukan sekadar mengganti kata' },
+  goal: {
+    en: 'I can talk about how languages differ and why translation is more than swapping words.',
+    id: 'Saya bisa membicarakan perbedaan bahasa dan mengapa menerjemahkan bukan sekadar mengganti kata.',
+  },
   emblem: '表达',
   lessons: [
     {

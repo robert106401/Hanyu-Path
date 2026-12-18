@@ -520,6 +520,10 @@ export const HSK6_UNIT19: Unit = {
     en: 'Rina writes a popular-science column on typhoons, floods and how to stay safe',
     id: 'Rina menulis kolom sains populer tentang topan, banjir, dan cara tetap selamat',
   },
+  goal: {
+    en: 'I can talk about natural disasters, rescue work and how to stay safe.',
+    id: 'Saya bisa membicarakan bencana alam, penyelamatan, dan cara tetap aman.',
+  },
   emblem: '灾害',
   lessons: [
     {

@@ -16,6 +16,10 @@ export const HSK1_UNIT6: Unit = {
     en: 'Say how you travel, when you arrive and where things are',
     id: 'Menyebut cara bepergian, waktu tiba, dan letak tempat',
   },
+  goal: {
+    en: 'I can say how I travel, when I arrive and where things are.',
+    id: 'Saya bisa menyebutkan cara saya bepergian, kapan saya tiba, dan di mana sesuatu berada.',
+  },
   emblem: '坐车',
   lessons: [
     {

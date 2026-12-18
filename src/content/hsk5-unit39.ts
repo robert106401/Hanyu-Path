@@ -507,6 +507,10 @@ export const HSK5_UNIT39: Unit = {
     en: "A year after starting her column, Rina decides to apply for a master's degree in China",
     id: 'Setahun setelah memulai kolomnya, Rina memutuskan mendaftar S2 di Tiongkok',
   },
+  goal: {
+    en: 'I can talk about wishes, luck and a new life choice, and write a letter about it.',
+    id: 'Saya bisa membicarakan harapan, nasib, dan pilihan hidup baru, serta menulis surat tentangnya.',
+  },
   emblem: '追求',
   lessons: [
     {

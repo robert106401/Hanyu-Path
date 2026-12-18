@@ -18,6 +18,10 @@ export const HSK1_UNIT13: Unit = {
     en: 'Talk about songs and films, and say what you can and can’t do',
     id: 'Membicarakan lagu dan film, serta menyebut hal yang bisa dan tidak bisa kamu lakukan',
   },
+  goal: {
+    en: "I can talk about songs and films and say what I can and can't do.",
+    id: 'Saya bisa membicarakan lagu dan film, serta apa yang bisa dan tidak bisa saya lakukan.',
+  },
   emblem: '唱歌',
   lessons: [
     {

@@ -44,6 +44,10 @@ export const HSK4_UNIT2: Unit = {
     en: 'Rina picks her courses for the term: speaking, listening, reading and grammar, and learns about professors, degrees and scholarships',
     id: 'Rina memilih mata kuliah semester ini: berbicara, menyimak, membaca, dan tata bahasa, lalu mengenal profesor, gelar, dan beasiswa',
   },
+  goal: {
+    en: 'I can choose courses and talk about professors, degrees, fees and scholarships.',
+    id: 'Saya bisa memilih mata kuliah dan membicarakan dosen, gelar, biaya, dan beasiswa.',
+  },
   emblem: '课程',
   lessons: [
     {

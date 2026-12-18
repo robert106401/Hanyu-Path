@@ -17,6 +17,10 @@ export const HSK1_UNIT7: Unit = {
     en: 'Say what is in a room and where things are, talk about pets and look for something',
     id: 'Menyebut isi ruangan dan letak barang, membicarakan hewan peliharaan, dan mencari sesuatu',
   },
+  goal: {
+    en: 'I can say what is in a room and where things are, and talk about pets.',
+    id: 'Saya bisa menyebutkan isi sebuah ruangan dan letak barang, serta bercerita tentang hewan peliharaan.',
+  },
   emblem: '房间',
   lessons: [
     {

@@ -19,6 +19,10 @@ export const HSK2_UNIT6: Unit = {
     en: 'Choose colours, compare prices and buy a present at the mall',
     id: 'Memilih warna, membandingkan harga, dan membeli hadiah di mal',
   },
+  goal: {
+    en: 'I can choose colours, compare prices and buy a present.',
+    id: 'Saya bisa memilih warna, membandingkan harga, dan membeli hadiah.',
+  },
   emblem: '颜色',
   lessons: [
     {

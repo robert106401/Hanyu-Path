@@ -16,6 +16,10 @@ export const HSK1_UNIT11: Unit = {
     en: 'Welcome a guest, offer food and drink, ask if you may, and talk about what tastes good',
     id: 'Menyambut tamu, menawarkan makanan dan minuman, minta izin, dan membicarakan makanan yang enak',
   },
+  goal: {
+    en: 'I can welcome a guest, offer food and drink, ask if I may do something and say what tastes good.',
+    id: 'Saya bisa menyambut tamu, menawarkan makanan dan minuman, meminta izin, dan mengatakan apa yang enak.',
+  },
   emblem: '饺子',
   lessons: [
     {

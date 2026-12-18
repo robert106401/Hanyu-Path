@@ -59,6 +59,10 @@ export const HSK5_UNIT16: Unit = {
   level: 5,
   title: { en: 'A start-up story', id: 'Kisah merintis usaha' },
   scene: { en: 'Rina writes about a classmate who turned a small coffee shop into a company', id: 'Rina menulis tentang teman kuliah yang mengubah kedai kopi kecil menjadi perusahaan' },
+  goal: {
+    en: 'I can tell the story of a small business: starting out, taking risks and growing.',
+    id: 'Saya bisa menceritakan kisah usaha kecil: memulai, mengambil risiko, dan berkembang.',
+  },
   emblem: '创业',
   lessons: [
     {

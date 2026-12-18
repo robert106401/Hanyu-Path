@@ -487,6 +487,10 @@ export const HSK6_UNIT10: Unit = {
     en: 'Rina writes about how parents and children see marriage',
     id: 'Rina menulis tentang pandangan orang tua dan anak soal pernikahan',
   },
+  goal: {
+    en: 'I can discuss marriage, family relations and how generations see things differently.',
+    id: 'Saya bisa membahas pernikahan, hubungan keluarga, dan perbedaan pandangan antargenerasi.',
+  },
   emblem: '婚姻',
   lessons: [
     {

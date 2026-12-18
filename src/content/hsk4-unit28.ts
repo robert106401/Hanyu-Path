@@ -47,6 +47,10 @@ export const HSK4_UNIT28: Unit = {
     en: 'Rina goes to her job interview, stays calm, answers carefully and the manager is very pleased',
     id: 'Rina pergi wawancara kerja, tetap tenang, menjawab dengan cermat dan manajernya sangat puas',
   },
+  goal: {
+    en: 'I can answer questions in a job interview calmly and carefully.',
+    id: 'Saya bisa menjawab pertanyaan wawancara kerja dengan tenang dan teliti.',
+  },
   emblem: '面试',
   lessons: [
     {

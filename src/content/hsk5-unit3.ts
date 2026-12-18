@@ -424,6 +424,10 @@ export const HSK5_UNIT3: Unit = {
     en: 'Rina joins her team at the Jakarta office and learns how they work together',
     id: 'Rina bergabung dengan timnya di kantor Jakarta dan belajar cara mereka bekerja sama',
   },
+  goal: {
+    en: 'I can talk about my team, speak up in meetings and describe how we work together.',
+    id: 'Saya bisa membicarakan tim saya, menyampaikan pendapat dalam rapat, dan menjelaskan cara kami bekerja sama.',
+  },
   emblem: '团队',
   lessons: [
     {

@@ -47,6 +47,10 @@ export const HSK4_UNIT15: Unit = {
     en: 'A heatwave, then a sudden cool change on the trip; the friends talk about clean air and protecting the Earth',
     id: 'Gelombang panas lalu suhu tiba-tiba turun; mereka mengobrol soal udara bersih dan menjaga bumi',
   },
+  goal: {
+    en: 'I can talk about the climate and temperature, and about clean air and protecting the environment.',
+    id: 'Saya bisa membicarakan iklim dan suhu, serta udara bersih dan menjaga lingkungan.',
+  },
   emblem: '气候',
   lessons: [
     {

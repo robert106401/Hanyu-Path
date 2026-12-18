@@ -60,6 +60,10 @@ export const HSK5_UNIT28: Unit = {
   level: 5,
   title: { en: 'Research that changes things', id: 'Riset yang membawa perubahan' },
   scene: { en: 'Rina reports on a lab in Jakarta that makes bamboo straws and fills in a survey for Li Ming', id: 'Rina meliput laboratorium di Jakarta yang membuat sedotan bambu dan mengisi survei untuk Li Ming' },
+  goal: {
+    en: 'I can talk about research, inventions and what the data show.',
+    id: 'Saya bisa membicarakan penelitian, penemuan, dan apa yang ditunjukkan data.',
+  },
   emblem: '成果',
   lessons: [
     {

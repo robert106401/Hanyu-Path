@@ -61,6 +61,10 @@ export const HSK5_UNIT29: Unit = {
   level: 5,
   title: { en: 'New ways of living', id: 'Cara hidup baru' },
   scene: { en: 'Rina writes an opinion piece on live-stream shopping, delivery apps and shared bikes, and helps Teacher Wang get online', id: 'Rina menulis opini tentang belanja lewat siaran langsung, aplikasi pesan antar dan sepeda sewa, serta membantu Guru Wang online' },
+  goal: {
+    en: 'I can talk about online life: apps, live-stream shopping and sharing services.',
+    id: 'Saya bisa membicarakan kehidupan online: aplikasi, belanja lewat siaran langsung, dan layanan berbagi.',
+  },
   emblem: '直播',
   lessons: [
     {

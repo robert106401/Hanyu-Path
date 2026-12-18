@@ -597,6 +597,10 @@ export const HSK6_UNIT31: Unit = {
     en: 'Rina interviews a diver who came back from injury to win gold',
     id: 'Rina mewawancarai atlet loncat indah yang bangkit dari cedera dan meraih emas',
   },
+  goal: {
+    en: "I can describe a sports competition, an athlete's comeback and their skill.",
+    id: 'Saya bisa menggambarkan sebuah kompetisi olahraga, kebangkitan seorang atlet, dan kemampuannya.',
+  },
   emblem: '金牌',
   lessons: [
     {

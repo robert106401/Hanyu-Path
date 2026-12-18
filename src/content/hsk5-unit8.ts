@@ -332,6 +332,10 @@ export const HSK5_UNIT8: Unit = {
     en: 'Rina compares getting around Beijing and Jakarta and plans a trip',
     id: 'Rina membandingkan cara bepergian di Beijing dan Jakarta serta merencanakan perjalanan',
   },
+  goal: {
+    en: 'I can compare ways of getting around, talk about road rules and plan a trip.',
+    id: 'Saya bisa membandingkan cara bepergian, membicarakan aturan lalu lintas, dan merencanakan perjalanan.',
+  },
   emblem: '行程',
   lessons: [
     {

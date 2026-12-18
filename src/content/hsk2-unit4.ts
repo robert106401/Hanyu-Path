@@ -16,6 +16,10 @@ export const HSK2_UNIT4: Unit = {
     en: "Describe Rina's new room and say where things are",
     id: 'Menggambarkan kamar baru Rina dan menyebut letak barang',
   },
+  goal: {
+    en: 'I can describe a room and say exactly where things are: in front, behind, on, under, left or right.',
+    id: 'Saya bisa menggambarkan sebuah kamar dan menyebutkan letak barang dengan tepat: depan, belakang, atas, bawah, kiri, atau kanan.',
+  },
   emblem: '旁边',
   lessons: [
     {

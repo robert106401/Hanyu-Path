@@ -44,6 +44,10 @@ export const HSK4_UNIT4: Unit = {
     en: "Rina sends videos home, the signal drops, a page won't load and a text goes to the wrong person",
     id: 'Rina mengirim video ke rumah, sinyal hilang, halaman web tidak terbuka, dan SMS terkirim ke orang yang salah',
   },
+  goal: {
+    en: 'I can talk about using my phone and the internet, and explain when something goes wrong online.',
+    id: 'Saya bisa membicarakan penggunaan ponsel dan internet, serta menjelaskan masalah saat online.',
+  },
   emblem: '网',
   lessons: [
     {

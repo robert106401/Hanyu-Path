@@ -46,6 +46,10 @@ export const HSK4_UNIT25: Unit = {
     en: 'A class talk about technology: what it changes, what problems it brings, and a survey with numbers',
     id: 'Diskusi kelas tentang teknologi: apa yang diubahnya, masalah yang ditimbulkannya, dan survei dengan angka',
   },
+  goal: {
+    en: 'I can talk about how technology changes life and describe the results of a simple survey.',
+    id: 'Saya bisa membicarakan bagaimana teknologi mengubah hidup dan menjelaskan hasil survei sederhana.',
+  },
   emblem: '科技',
   lessons: [
     {

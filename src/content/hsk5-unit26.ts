@@ -59,6 +59,10 @@ export const HSK5_UNIT26: Unit = {
   level: 5,
   title: { en: 'New products', id: 'Produk baru' },
   scene: { en: 'Rina\'s company launches a small washing machine, and she writes the manual and helps her mum with a new phone', id: 'Perusahaan Rina meluncurkan mesin cuci kecil, dan dia menulis buku panduannya serta membantu ibunya dengan ponsel baru' },
+  goal: {
+    en: 'I can introduce a new product, explain how to use it and read a simple manual.',
+    id: 'Saya bisa memperkenalkan produk baru, menjelaskan cara memakainya, dan membaca petunjuk sederhana.',
+  },
   emblem: '产品',
   lessons: [
     {

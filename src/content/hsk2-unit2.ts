@@ -19,6 +19,10 @@ export const HSK2_UNIT2: Unit = {
     en: 'Get ready for a test, ask what words mean and talk about how you study',
     id: 'Bersiap untuk ujian, menanyakan arti kata, dan bercerita tentang cara belajar',
   },
+  goal: {
+    en: 'I can ask what a word means, talk about how I study and get ready for a test.',
+    id: 'Saya bisa menanyakan arti kata, bercerita tentang cara saya belajar, dan bersiap untuk ujian.',
+  },
   emblem: '考试',
   lessons: [
     {

@@ -450,6 +450,10 @@ export const HSK6_UNIT7: Unit = {
     en: 'Rina writes a holiday guide to the countryside around Beijing',
     id: 'Rina menulis panduan liburan ke pinggiran Beijing',
   },
+  goal: {
+    en: 'I can write a simple travel guide: getting there, driving, rules and what to pack.',
+    id: 'Saya bisa menulis panduan wisata sederhana: cara ke sana, menyetir, aturan, dan barang bawaan.',
+  },
   emblem: '旅程',
   lessons: [
     {

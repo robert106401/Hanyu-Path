@@ -44,6 +44,10 @@ export const HSK4_UNIT37: Unit = {
     en: 'Rina shows her family photos of her Beijing friends and colleagues',
     id: 'Rina menunjukkan foto teman dan rekan kerjanya di Beijing kepada keluarga',
   },
+  goal: {
+    en: 'I can describe what people look like and what they are wearing.',
+    id: 'Saya bisa menggambarkan penampilan orang dan pakaian yang dikenakannya.',
+  },
   emblem: '样子',
   lessons: [
     {

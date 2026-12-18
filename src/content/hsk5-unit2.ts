@@ -363,6 +363,10 @@ export const HSK5_UNIT2: Unit = {
     en: 'Rina rents a flat in Jakarta and meets her neighbours',
     id: 'Rina menyewa apartemen di Jakarta dan berkenalan dengan tetangga',
   },
+  goal: {
+    en: 'I can rent and furnish a flat, read a building notice and report a problem to property management.',
+    id: 'Saya bisa menyewa dan menata apartemen, membaca pengumuman gedung, dan melaporkan masalah ke pengelola.',
+  },
   emblem: '社区',
   lessons: [
     {

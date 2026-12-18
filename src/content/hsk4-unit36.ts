@@ -44,6 +44,10 @@ export const HSK4_UNIT36: Unit = {
     en: 'Lawyer, translator or business? Rina weighs interest, ability and income',
     id: 'Pengacara, penerjemah, atau bisnis? Rina menimbang minat, kemampuan, dan penghasilan',
   },
+  goal: {
+    en: 'I can compare careers and say which suits my interests and abilities.',
+    id: 'Saya bisa membandingkan berbagai pekerjaan dan menyebutkan mana yang cocok dengan minat dan kemampuan saya.',
+  },
   emblem: '职业',
   lessons: [
     {

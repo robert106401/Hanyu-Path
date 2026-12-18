@@ -61,6 +61,10 @@ export const HSK5_UNIT23: Unit = {
   level: 5,
   title: { en: 'Animals and plants', id: 'Hewan dan tumbuhan' },
   scene: { en: 'Rina visits a botanic garden and writes about elephants, bamboo and tropical fruit', id: 'Rina mengunjungi kebun raya dan menulis tentang gajah, bambu dan buah tropis' },
+  goal: {
+    en: 'I can talk about animals, insects and plants.',
+    id: 'Saya bisa membicarakan hewan, serangga, dan tumbuhan.',
+  },
   emblem: '竹子',
   lessons: [
     {

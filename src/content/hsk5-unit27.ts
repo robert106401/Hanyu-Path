@@ -61,6 +61,10 @@ export const HSK5_UNIT27: Unit = {
   level: 5,
   title: { en: 'Everyday science', id: 'Sains sehari-hari' },
   scene: { en: 'Rina writes a science column on what the brain does in sleep and helps at a children’s science day', id: 'Rina menulis kolom sains tentang kerja otak saat tidur dan membantu di hari sains anak-anak' },
+  goal: {
+    en: 'I can talk about everyday science: the body, materials and measurement.',
+    id: 'Saya bisa membicarakan sains sehari-hari: tubuh, bahan, dan pengukuran.',
+  },
   emblem: '大脑',
   lessons: [
     {

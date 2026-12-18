@@ -586,6 +586,10 @@ export const HSK6_UNIT33: Unit = {
     en: 'On a winter night in Beijing, Rina reads a famous moonlight poem and thinks of home',
     id: 'Pada malam musim dingin di Beijing, Rina membaca puisi terkenal tentang cahaya bulan dan teringat rumah',
   },
+  goal: {
+    en: 'I can read a short classical poem and talk about its feelings and images.',
+    id: 'Saya bisa membaca puisi klasik pendek dan membicarakan perasaan serta gambarannya.',
+  },
   emblem: '诗词',
   lessons: [
     {

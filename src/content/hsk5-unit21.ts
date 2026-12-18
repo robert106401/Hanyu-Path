@@ -60,6 +60,10 @@ export const HSK5_UNIT21: Unit = {
   level: 5,
   title: { en: 'A land of many islands', id: 'Negeri seribu pulau' },
   scene: { en: 'Rina writes about Indonesia’s volcanoes, seas, forests and natural resources', id: 'Rina menulis tentang gunung api, laut, hutan, dan sumber daya alam Indonesia' },
+  goal: {
+    en: "I can describe a country's land, seas and natural resources, and plan sightseeing.",
+    id: 'Saya bisa menggambarkan daratan, laut, dan sumber daya alam sebuah negara, serta merencanakan wisata.',
+  },
   emblem: '资源',
   lessons: [
     {

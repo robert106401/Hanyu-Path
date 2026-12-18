@@ -16,6 +16,10 @@ export const HSK2_UNIT9: Unit = {
     en: 'Talk about husband and wife, your childhood, and who helps with what at home',
     id: 'Bercerita tentang suami istri, masa kecil, dan siapa membantu apa di rumah',
   },
+  goal: {
+    en: 'I can talk about my family, my childhood and who helps with what at home.',
+    id: 'Saya bisa bercerita tentang keluarga, masa kecil saya, dan siapa membantu apa di rumah.',
+  },
   emblem: '自己',
   lessons: [
     {

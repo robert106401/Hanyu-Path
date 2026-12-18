@@ -59,6 +59,10 @@ export const HSK5_UNIT13: Unit = {
   level: 5,
   title: { en: 'School and skills', id: 'Sekolah dan keterampilan' },
   scene: { en: 'Rina reports on a vocational school, and her brother chooses his path', id: 'Rina meliput sekolah kejuruan, dan adiknya memilih jalannya' },
+  goal: {
+    en: 'I can talk about subjects, admissions and practical skills, and fill in an application.',
+    id: 'Saya bisa membicarakan mata pelajaran, penerimaan siswa, dan keterampilan praktis, serta mengisi formulir pendaftaran.',
+  },
   emblem: '实践',
   lessons: [
     {

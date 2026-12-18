@@ -352,6 +352,10 @@ export const HSK5_UNIT6: Unit = {
     en: 'Rina starts a bilingual column with an article on Chinese and Indonesian food',
     id: 'Rina memulai kolom dwibahasa dengan artikel tentang makanan Tiongkok dan Indonesia',
   },
+  goal: {
+    en: 'I can describe and compare dishes and flavours, and read a food label.',
+    id: 'Saya bisa menggambarkan dan membandingkan masakan dan rasa, serta membaca label makanan.',
+  },
   emblem: '美味',
   lessons: [
     {

@@ -360,6 +360,10 @@ export const HSK5_UNIT10: Unit = {
     en: "Rina's brother chooses a university, Mum stops working and the family learns to talk things out",
     id: 'Adik Rina memilih universitas, Ibu berhenti bekerja, dan keluarga belajar membicarakan masalah',
   },
+  goal: {
+    en: 'I can talk about family life, weddings and how families settle arguments.',
+    id: 'Saya bisa membicarakan kehidupan keluarga, pernikahan, dan cara keluarga menyelesaikan pertengkaran.',
+  },
   emblem: '亲情',
   lessons: [
     {

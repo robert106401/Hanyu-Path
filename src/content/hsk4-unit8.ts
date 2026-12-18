@@ -49,6 +49,10 @@ export const HSK4_UNIT8: Unit = {
     en: 'Describe how you feel, see a doctor and a nurse, and follow their advice',
     id: 'Jelaskan keluhanmu, temui dokter dan perawat, lalu ikuti saran mereka',
   },
+  goal: {
+    en: 'I can describe how I feel to a doctor or nurse and follow their advice.',
+    id: 'Saya bisa menjelaskan keluhan saya kepada dokter atau perawat dan mengikuti saran mereka.',
+  },
   emblem: '大夫',
   lessons: [
     {

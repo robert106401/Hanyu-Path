@@ -17,6 +17,10 @@ export const HSK2_UNIT11: Unit = {
     en: 'Say what you have done before, what was happening, and how you spend the New Year',
     id: 'Bercerita tentang pengalaman, apa yang sedang terjadi, dan cara merayakan Tahun Baru',
   },
+  goal: {
+    en: 'I can say what I have done before and what was happening at a time, and talk about New Year.',
+    id: 'Saya bisa menyebutkan pengalaman saya, apa yang sedang terjadi pada suatu waktu, dan bercerita tentang Tahun Baru.',
+  },
   emblem: '过年',
   lessons: [
     {

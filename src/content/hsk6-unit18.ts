@@ -380,6 +380,10 @@ export const HSK6_UNIT18: Unit = {
     en: 'Rina writes about the tides, the seasons and birds that fly south',
     id: 'Rina menulis tentang pasang surut, musim, dan burung yang terbang ke selatan',
   },
+  goal: {
+    en: 'I can describe natural cycles such as tides, seasons and bird migration.',
+    id: 'Saya bisa menjelaskan siklus alam seperti pasang surut, musim, dan migrasi burung.',
+  },
   emblem: '周期',
   lessons: [
     {

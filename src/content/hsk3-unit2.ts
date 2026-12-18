@@ -22,6 +22,10 @@ export const HSK3_UNIT2: Unit = {
     en: 'In Teacher Wang’s class Rina reads the text, stands up to answer, takes notes and looks words up',
     id: 'Di kelas Guru Wang, Rina membaca teks, berdiri untuk menjawab, mencatat, dan mencari kata di kamus',
   },
+  goal: {
+    en: 'I can follow a Chinese class: read a text aloud, answer questions, take notes and look up words.',
+    id: 'Saya bisa mengikuti kelas bahasa Mandarin: membaca teks, menjawab pertanyaan, mencatat, dan mencari kata.',
+  },
   emblem: '课',
   lessons: [
     {

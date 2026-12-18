@@ -441,6 +441,10 @@ export const HSK6_UNIT25: Unit = {
     en: 'Rina interviews young scientists in a Beijing lab',
     id: 'Rina mewawancarai ilmuwan muda di sebuah laboratorium di Beijing',
   },
+  goal: {
+    en: 'I can talk about scientific research, from an idea to a breakthrough.',
+    id: 'Saya bisa membicarakan penelitian ilmiah, dari ide sampai terobosan.',
+  },
   emblem: '探索',
   lessons: [
     {

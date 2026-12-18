@@ -50,6 +50,10 @@ export const HSK4_UNIT22: Unit = {
     en: 'Rina loses her purse on the bus and asks the police for help',
     id: 'Rina kehilangan dompet di bus dan minta tolong polisi',
   },
+  goal: {
+    en: 'I can report something lost to the police and ask for help.',
+    id: 'Saya bisa melaporkan barang hilang ke polisi dan meminta bantuan.',
+  },
   emblem: '警察',
   lessons: [
     {

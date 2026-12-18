@@ -20,6 +20,10 @@ export const HSK3_UNIT12: Unit = {
     en: 'Meet the manager and colleagues, read a meeting schedule, send emails and talk about getting work done',
     id: 'Berkenalan dengan manajer dan rekan kerja, membaca jadwal rapat, mengirim surel, dan membicarakan pekerjaan',
   },
+  goal: {
+    en: 'I can meet colleagues, read a meeting schedule and talk about getting work done.',
+    id: 'Saya bisa berkenalan dengan rekan kerja, membaca jadwal rapat, dan membicarakan penyelesaian pekerjaan.',
+  },
   emblem: '办',
   lessons: [
     {

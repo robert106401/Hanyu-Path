@@ -17,6 +17,10 @@ export const HSK1_UNIT12: Unit = {
     en: 'Talk about your Chinese class: lessons, reading and writing characters, listening, speaking and asking questions',
     id: 'Membicarakan kelas bahasa Mandarin: pelajaran, membaca dan menulis aksara, mendengar, berbicara, dan bertanya',
   },
+  goal: {
+    en: 'I can talk about my Chinese class and ask questions in class.',
+    id: 'Saya bisa bercerita tentang kelas bahasa Mandarin saya dan bertanya di kelas.',
+  },
   emblem: '汉字',
   lessons: [
     {

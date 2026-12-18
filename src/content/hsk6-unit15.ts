@@ -531,6 +531,10 @@ export const HSK6_UNIT15: Unit = {
     en: 'Rina profiles a woman who built a small furniture shop into a group',
     id: 'Rina menulis profil seorang perempuan yang membangun toko mebel kecil menjadi grup perusahaan',
   },
+  goal: {
+    en: 'I can talk about running a company: leading people, making decisions and results.',
+    id: 'Saya bisa membicarakan cara mengelola perusahaan: memimpin orang, mengambil keputusan, dan hasilnya.',
+  },
   emblem: '管理',
   lessons: [
     {

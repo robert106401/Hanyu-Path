@@ -297,6 +297,6 @@ export type Unit = {
   /** Large decorative hanzi shown on the unit banner. */
   emblem: string;
   lessons: readonly Lesson[];
-  /** goal is the can-do line of a life or work unit: what the learner can do once it is finished. */
+  /** goal is the can-do line of a unit (HSK and branch lines): what the learner can do once it is finished. */
   goal?: Gloss;
 };

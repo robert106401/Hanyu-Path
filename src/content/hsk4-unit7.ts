@@ -50,6 +50,10 @@ export const HSK4_UNIT7: Unit = {
     en: 'Plan a class dinner, order for the table, raise a toast, and waste nothing',
     id: 'Merencanakan makan bersama kelas, memesan untuk semeja, bersulang, dan tidak membuang makanan',
   },
+  goal: {
+    en: 'I can invite people to a meal, order for the table and make a toast.',
+    id: 'Saya bisa mengundang orang makan, memesan untuk satu meja, dan bersulang.',
+  },
   emblem: '聚餐',
   lessons: [
     {

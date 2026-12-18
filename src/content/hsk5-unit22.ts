@@ -60,6 +60,10 @@ export const HSK5_UNIT22: Unit = {
   level: 5,
   title: { en: 'Rain and sky', id: 'Hujan dan langit' },
   scene: { en: 'Rina writes about Jakarta storms, heat and the patterns behind the weather', id: 'Rina menulis tentang badai Jakarta, panas dan pola di balik cuaca' },
+  goal: {
+    en: 'I can describe weather patterns, storms and heat, and their effects.',
+    id: 'Saya bisa menggambarkan pola cuaca, badai, dan panas, serta dampaknya.',
+  },
   emblem: '暴雨',
   lessons: [
     {

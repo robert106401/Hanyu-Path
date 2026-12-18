@@ -48,6 +48,10 @@ export const HSK4_UNIT27: Unit = {
     en: 'Rina reads a job ad from a Chinese company with customers in Indonesia and gets ready to apply',
     id: 'Rina membaca lowongan dari perusahaan Tiongkok yang pelanggannya di Indonesia dan bersiap melamar',
   },
+  goal: {
+    en: 'I can read a job ad and talk about requirements, pay, hours and my experience.',
+    id: 'Saya bisa membaca iklan lowongan dan membicarakan persyaratan, gaji, jam kerja, dan pengalaman saya.',
+  },
   emblem: '招聘',
   lessons: [
     {

@@ -497,6 +497,10 @@ export const HSK6_UNIT14: Unit = {
     en: 'Rina writes a commentary on how a southern city found new industries',
     id: 'Rina menulis ulasan tentang bagaimana sebuah kota di selatan menemukan industri baru',
   },
+  goal: {
+    en: "I can discuss a city's economy: growth, markets and risks.",
+    id: 'Saya bisa membahas ekonomi sebuah kota: pertumbuhan, pasar, dan risiko.',
+  },
   emblem: '经济',
   lessons: [
     {

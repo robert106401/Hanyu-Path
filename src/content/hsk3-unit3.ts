@@ -19,6 +19,10 @@ export const HSK3_UNIT3: Unit = {
     en: 'Exam results are out, Li Ming shares how he learns languages, and little brother starts junior high',
     id: 'Nilai ujian sudah keluar, Li Ming berbagi cara belajar bahasa, dan adik mulai masuk SMP',
   },
+  goal: {
+    en: 'I can talk about my exam results and how I study a language.',
+    id: 'Saya bisa membicarakan hasil ujian saya dan cara saya belajar bahasa.',
+  },
   emblem: '学',
   lessons: [
     {

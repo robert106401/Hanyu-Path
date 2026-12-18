@@ -50,6 +50,10 @@ export const HSK4_UNIT5: Unit = {
     en: 'Compare prices and quality, wait for a parcel, and pay by phone or in cash',
     id: 'Bandingkan harga dan kualitas, tunggu paket, lalu bayar dengan ponsel atau tunai',
   },
+  goal: {
+    en: 'I can compare prices and quality when I shop online, follow a delivery and choose how to pay.',
+    id: 'Saya bisa membandingkan harga dan kualitas saat belanja online, memantau kiriman, dan memilih cara bayar.',
+  },
   emblem: '网购',
   lessons: [
     {

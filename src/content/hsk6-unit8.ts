@@ -338,6 +338,10 @@ export const HSK6_UNIT8: Unit = {
     en: 'Flu season in Beijing, and Rina takes Li Ming to hospital',
     id: 'Musim flu di Beijing, dan Rina mengantar Li Ming ke rumah sakit',
   },
+  goal: {
+    en: 'I can describe symptoms, find the right hospital department and talk about public health.',
+    id: 'Saya bisa menjelaskan gejala, menemukan bagian rumah sakit yang tepat, dan membicarakan kesehatan masyarakat.',
+  },
   emblem: '康复',
   lessons: [
     {

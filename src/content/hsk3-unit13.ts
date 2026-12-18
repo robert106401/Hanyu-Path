@@ -18,6 +18,10 @@ export const HSK3_UNIT13: Unit = {
     en: 'Rina and her friends talk about music, painting and games',
     id: 'Rina dan teman-temannya mengobrol tentang musik, melukis, dan permainan',
   },
+  goal: {
+    en: 'I can talk about my hobbies: music, painting and games.',
+    id: 'Saya bisa membicarakan hobi saya: musik, melukis, dan permainan.',
+  },
   emblem: '音乐',
   lessons: [
     {

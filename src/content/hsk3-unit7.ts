@@ -20,6 +20,10 @@ export const HSK3_UNIT7: Unit = {
     en: 'Read a menu, order takeaway and drinks, and share a cake with friends',
     id: 'Membaca menu, memesan makanan dan minuman, dan berbagi kue dengan teman',
   },
+  goal: {
+    en: 'I can read a menu, order takeaway and drinks, and treat friends.',
+    id: 'Saya bisa membaca menu, memesan makanan dan minuman untuk dibawa pulang, dan mentraktir teman.',
+  },
   emblem: '外卖',
   lessons: [
     {

@@ -410,6 +410,10 @@ export const HSK6_UNIT2: Unit = {
     en: 'Rina starts her master’s courses: discussion, reading and self-discipline',
     id: 'Rina mulai kuliah S2: diskusi, membaca dan disiplin diri',
   },
+  goal: {
+    en: 'I can talk about choosing postgraduate courses, study habits and class discussion.',
+    id: 'Saya bisa membicarakan pemilihan mata kuliah pascasarjana, kebiasaan belajar, dan diskusi kelas.',
+  },
   emblem: '学问',
   lessons: [
     {

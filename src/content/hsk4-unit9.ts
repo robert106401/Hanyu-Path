@@ -47,6 +47,10 @@ export const HSK4_UNIT9: Unit = {
     en: 'Rina joins the school volleyball team; each match is harder than the last, and in the end they win a prize',
     id: 'Rina masuk tim voli kampus; tiap pertandingan makin sulit, dan akhirnya mereka meraih penghargaan',
   },
+  goal: {
+    en: 'I can talk about joining a team, playing matches, winning and losing.',
+    id: 'Saya bisa bercerita tentang bergabung dengan tim, bertanding, menang, dan kalah.',
+  },
   emblem: '赛',
   lessons: [
     {

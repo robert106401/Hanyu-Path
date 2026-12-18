@@ -450,6 +450,10 @@ export const HSK6_UNIT27: Unit = {
     en: 'Rina writes about the new trends young people follow in Beijing',
     id: 'Rina menulis tentang tren baru anak muda di Beijing',
   },
+  goal: {
+    en: 'I can talk about trends, style and what young people are into.',
+    id: 'Saya bisa membicarakan tren, gaya, dan minat anak muda.',
+  },
   emblem: '潮流',
   lessons: [
     {

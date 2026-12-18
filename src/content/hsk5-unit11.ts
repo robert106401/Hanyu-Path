@@ -434,6 +434,10 @@ export const HSK5_UNIT11: Unit = {
     en: 'Rina gives a talk at her old university about learning Chinese',
     id: 'Rina memberi ceramah di kampus lamanya tentang belajar bahasa Mandarin',
   },
+  goal: {
+    en: 'I can talk about how I learn a language and what helps me improve.',
+    id: 'Saya bisa membicarakan cara saya belajar bahasa dan apa yang membantu saya berkembang.',
+  },
   emblem: '进步',
   lessons: [
     {

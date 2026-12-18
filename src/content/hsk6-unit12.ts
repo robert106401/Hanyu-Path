@@ -461,6 +461,10 @@ export const HSK6_UNIT12: Unit = {
     en: 'Rina asks fellow graduate students where they will go after graduation',
     id: 'Rina bertanya kepada sesama mahasiswa pascasarjana ke mana mereka setelah lulus',
   },
+  goal: {
+    en: 'I can talk about job hunting, knowing my strengths and life at the office.',
+    id: 'Saya bisa membicarakan mencari kerja, mengenal kelebihan diri, dan kehidupan di kantor.',
+  },
   emblem: '定位',
   lessons: [
     {

@@ -46,6 +46,10 @@ export const HSK4_UNIT35: Unit = {
     en: 'Rina’s task succeeds, and she gets closer to her dream of working for a Chinese company',
     id: 'Tugas Rina berhasil, dan ia makin dekat dengan impiannya bekerja di perusahaan Tiongkok',
   },
+  goal: {
+    en: 'I can talk about my goals and dreams and whether the effort was worth it.',
+    id: 'Saya bisa membicarakan tujuan dan impian saya, serta apakah usaha saya sepadan.',
+  },
   emblem: '梦想',
   lessons: [
     {

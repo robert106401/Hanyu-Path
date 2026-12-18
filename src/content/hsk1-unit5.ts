@@ -15,6 +15,10 @@ export const HSK1_UNIT5: Unit = {
     en: 'Say what you eat and like, order at a restaurant and ask how much it costs',
     id: 'Menyebut makanan kesukaan, memesan di restoran, dan menanyakan harga',
   },
+  goal: {
+    en: 'I can say what I like to eat and drink, order in a restaurant and ask how much it costs.',
+    id: 'Saya bisa menyebutkan makanan dan minuman kesukaan, memesan di restoran, dan menanyakan harga.',
+  },
   emblem: '好吃',
   lessons: [
     {

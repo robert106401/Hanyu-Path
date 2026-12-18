@@ -19,6 +19,10 @@ export const HSK3_UNIT17: Unit = {
     en: 'Rina meets students from many countries, gets used to Beijing and sees Li Ming again',
     id: 'Rina bertemu mahasiswa dari banyak negara, terbiasa dengan Beijing, dan bertemu Li Ming lagi',
   },
+  goal: {
+    en: 'I can chat with classmates from other countries and talk about getting used to a new place.',
+    id: 'Saya bisa mengobrol dengan teman sekelas dari negara lain dan bercerita tentang menyesuaikan diri di tempat baru.',
+  },
   emblem: '校园',
   lessons: [
     {

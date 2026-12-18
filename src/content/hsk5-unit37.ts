@@ -426,6 +426,10 @@ export const HSK5_UNIT37: Unit = {
     en: "Rina writes about Zheng He's voyages and how Chinese New Year is celebrated in Jakarta",
     id: 'Rina menulis tentang pelayaran Zheng He dan perayaan Tahun Baru Imlek di Jakarta',
   },
+  goal: {
+    en: 'I can talk about history between two countries and New Year customs.',
+    id: 'Saya bisa membicarakan sejarah hubungan dua negara dan adat Tahun Baru.',
+  },
   emblem: '交往',
   lessons: [
     {

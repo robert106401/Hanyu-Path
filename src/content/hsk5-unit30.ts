@@ -60,6 +60,10 @@ export const HSK5_UNIT30: Unit = {
   level: 5,
   title: { en: 'A changing population', id: 'Penduduk yang berubah' },
   scene: { en: 'Rina reports on how Indonesia’s population is changing and talks with Li Ming about young people’s lives', id: 'Rina melaporkan perubahan penduduk Indonesia dan berbincang dengan Li Ming tentang kehidupan anak muda' },
+  goal: {
+    en: 'I can describe population trends and discuss their causes and effects.',
+    id: 'Saya bisa menjelaskan tren penduduk dan membahas sebab dan akibatnya.',
+  },
   emblem: '时代',
   lessons: [
     {

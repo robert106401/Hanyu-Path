@@ -45,6 +45,10 @@ export const HSK4_UNIT40: Unit = {
     en: "Before leaving Beijing, Rina looks back on everything she learned this year",
     id: 'Sebelum meninggalkan Beijing, Rina mengulang semua yang ia pelajari tahun ini',
   },
+  goal: {
+    en: 'I can use the main HSK 4 grammar to talk about study, travel, feelings and work.',
+    id: 'Saya bisa memakai tata bahasa utama HSK 4 untuk membicarakan belajar, perjalanan, perasaan, dan pekerjaan.',
+  },
   emblem: '复习',
   lessons: [
     {

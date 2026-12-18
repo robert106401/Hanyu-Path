@@ -17,6 +17,10 @@ export const HSK1_UNIT8: Unit = {
     en: 'Talk about your day: when you get up, eat, go to school or work, rest and go to bed',
     id: 'Bercerita tentang harimu: kapan bangun, makan, sekolah atau bekerja, istirahat, dan tidur',
   },
+  goal: {
+    en: 'I can talk about my day: when I get up, eat, go to school or work, rest and go to bed.',
+    id: 'Saya bisa bercerita tentang hari saya: kapan bangun, makan, sekolah atau kerja, istirahat, dan tidur.',
+  },
   emblem: '起床',
   lessons: [
     {

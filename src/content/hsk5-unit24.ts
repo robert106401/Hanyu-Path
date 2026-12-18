@@ -61,6 +61,10 @@ export const HSK5_UNIT24: Unit = {
   level: 5,
   title: { en: 'Protecting the sea', id: 'Menjaga laut' },
   scene: { en: 'Rina joins volunteers picking plastic off a Jakarta beach and reports on what they found', id: 'Rina ikut sukarelawan memungut plastik di pantai Jakarta dan melaporkan temuan mereka' },
+  goal: {
+    en: 'I can talk about pollution and what we can do about it, such as sorting and reusing rubbish.',
+    id: 'Saya bisa membicarakan polusi dan apa yang bisa kita lakukan, seperti memilah dan memakai ulang sampah.',
+  },
   emblem: '海洋',
   lessons: [
     {

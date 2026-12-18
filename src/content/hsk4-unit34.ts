@@ -46,6 +46,10 @@ export const HSK4_UNIT34: Unit = {
     en: 'Rina goes to the embassy for a colleague’s visa and explains a problem to a customer',
     id: 'Rina ke kedutaan untuk visa rekan kerjanya dan menjelaskan masalah kepada pelanggan',
   },
+  goal: {
+    en: 'I can deal with visa paperwork and explain a problem to a customer.',
+    id: 'Saya bisa mengurus dokumen visa dan menjelaskan masalah kepada pelanggan.',
+  },
   emblem: '签证',
   lessons: [
     {

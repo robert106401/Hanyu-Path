@@ -367,6 +367,10 @@ export const HSK6_UNIT1: Unit = {
     en: 'Rina is accepted for a master’s degree in Beijing',
     id: 'Rina diterima kuliah S2 di Beijing',
   },
+  goal: {
+    en: 'I can talk about applying to a university, admission letters and getting ready to enrol.',
+    id: 'Saya bisa membicarakan pendaftaran universitas, surat penerimaan, dan persiapan daftar ulang.',
+  },
   emblem: '学位',
   lessons: [
     {

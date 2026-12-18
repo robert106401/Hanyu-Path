@@ -18,6 +18,10 @@ export const HSK3_UNIT16: Unit = {
     en: 'Rina flies to Beijing, Li Ming picks her up, and she takes photos at Tiananmen',
     id: 'Rina terbang ke Beijing, Li Ming menjemputnya, dan ia berfoto di Tiananmen',
   },
+  goal: {
+    en: 'I can talk about arriving in a new city: the flight, being picked up and the first sights.',
+    id: 'Saya bisa bercerita tentang tiba di kota baru: penerbangan, dijemput, dan tempat pertama yang dikunjungi.',
+  },
   emblem: '北京',
   lessons: [
     {

@@ -61,6 +61,10 @@ export const HSK5_UNIT25: Unit = {
   level: 5,
   title: { en: 'City and countryside', id: 'Kota dan desa' },
   scene: { en: 'Rina compares Jakarta\'s growth with her grandparents\' village and asks what both can learn', id: 'Rina membandingkan pertumbuhan Jakarta dengan desa kakek-neneknya' },
+  goal: {
+    en: 'I can compare life in the city and the countryside and discuss the gap between them.',
+    id: 'Saya bisa membandingkan kehidupan di kota dan desa serta membahas kesenjangan di antaranya.',
+  },
   emblem: '乡村',
   lessons: [
     {

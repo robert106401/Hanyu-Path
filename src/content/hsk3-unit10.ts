@@ -20,6 +20,10 @@ export const HSK3_UNIT10: Unit = {
     en: 'Describe the four seasons, the weather and nature, and say what to do if it rains or turns cold',
     id: 'Menggambarkan empat musim, cuaca dan alam, serta mengatakan apa yang dilakukan kalau hujan atau dingin',
   },
+  goal: {
+    en: 'I can describe the four seasons and the weather, and say what to do if it rains or turns cold.',
+    id: 'Saya bisa menggambarkan empat musim dan cuaca, serta apa yang harus dilakukan kalau hujan atau dingin.',
+  },
   emblem: '季',
   lessons: [
     {

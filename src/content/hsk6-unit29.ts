@@ -492,6 +492,10 @@ export const HSK6_UNIT29: Unit = {
     en: 'Rina interviews a writer whose novel became a TV series',
     id: 'Rina mewawancarai penulis yang novelnya diangkat menjadi serial TV',
   },
+  goal: {
+    en: 'I can talk about novels, plots and characters, and adapting a book for the screen.',
+    id: 'Saya bisa membicarakan novel, alur, dan tokoh, serta adaptasi buku ke layar.',
+  },
   emblem: '情节',
   lessons: [
     {

@@ -541,6 +541,10 @@ export const HSK5_UNIT32: Unit = {
     en: "Rina writes about Jakarta's new metro line, airport rail and a new bridge",
     id: 'Rina menulis tentang jalur MRT baru, kereta bandara, dan jembatan baru',
   },
+  goal: {
+    en: 'I can talk about city building projects such as a new metro line and what they bring.',
+    id: 'Saya bisa membicarakan proyek pembangunan kota seperti jalur MRT baru dan manfaatnya.',
+  },
   emblem: '铁路',
   lessons: [
     {

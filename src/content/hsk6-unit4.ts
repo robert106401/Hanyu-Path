@@ -465,6 +465,10 @@ export const HSK6_UNIT4: Unit = {
     en: 'Rina writes a news article on what worries parents and students',
     id: 'Rina menulis artikel berita tentang kekhawatiran orang tua dan siswa',
   },
+  goal: {
+    en: 'I can discuss education issues that worry parents and students.',
+    id: 'Saya bisa membahas masalah pendidikan yang mengkhawatirkan orang tua dan siswa.',
+  },
   emblem: '素质',
   lessons: [
     {
