@@ -27,7 +27,7 @@ import { JumpSheet } from './placement/JumpSheet';
 import { pt } from './placement/copy';
 import { at } from '../account/strings';
 import { AccountAvatar } from './account/AccountAvatar';
-import { CampusMap, colorOf, ExamHall, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
+import { CampusMap, colorOf, ExamHall, StationBanner, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
 import { StationStrip } from '../components/StationStrip';
 import { fadeIn, popIn } from '../components/motion';
 import { Arrival, CheckIcon, LessonStep, LockIcon, STEP, STEP_CARD } from '../components/LessonStep';
@@ -363,6 +363,9 @@ const LevelPath = memo(function LevelPath(props: {
       contentContainerStyle={styles.scroll}
       onLayout={(e) => centreCurrentStop({ viewport: e.nativeEvent.layout.height })}
     >
+      <View style={styles.levelArt}>
+        <StationBanner artKey={`hsk-hsk${level}`} />
+      </View>
       {level > currentLevel && <JumpLevelCard level={level} locale={locale} onPress={() => props.onOffer(STAGES.findIndex((s) => s.level === level))} />}
       {COURSE.map((unit, ui) => {
         if (unit.level !== level) return null;
@@ -814,6 +817,7 @@ function NodeIcon(props: { state: NodeState; review: boolean; color: string }) {
 
 const styles = StyleSheet.create({
   flexFill: { flex: 1 },
+  levelArt: { marginBottom: SPACE.md },
   stale: { opacity: 0.35 },
   pathSlot: { flex: 1 },
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },

@@ -398,8 +398,16 @@ export function LifeTown(props: LineHomeProps) {
  * theme keeps its drawn look: the life line's little street there, and no picture on the other lines.
  */
 function StationArt(props: { line: Line; section: LineSection; fallback?: ReactNode }) {
+  return <StationBanner artKey={`${props.line.id}-${props.section.id}`} fallback={props.fallback} />;
+}
+
+/**
+ * StationBanner is a station's 3:1 picture by its file name in assets/art/stations, such as "life-eat" or
+ * "hsk-hsk2" for an HSK level. The Kids theme shows the fallback instead (or nothing).
+ */
+export function StationBanner(props: { artKey: string; fallback?: ReactNode }) {
   const kids = useThemeStyle() === ThemeStyle.Kids;
-  const source = STATION_IMAGES[`${props.line.id}-${props.section.id}`];
+  const source = STATION_IMAGES[props.artKey];
   if (kids || !source) return props.fallback ?? null;
   return (
     <View style={styles.stationArt}>
