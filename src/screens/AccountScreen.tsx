@@ -14,6 +14,8 @@ import { Text } from '../components/Text';
 import { AchievementsCard, StatsRow, TrophyRoom } from '../celebration/AchievementsPanel';
 import { ct } from '../celebration/strings';
 import { MenuGroup, MenuRow } from '../components/MenuList';
+import { LocaleSwitch } from '../components/LocaleSwitch';
+
 import { LevelBar } from '../celebration/LevelBar';
 import { Button, ButtonTone, useCardShape } from '../components/ui';
 import { useThemeStyle } from '../appearance/store';
@@ -35,6 +37,12 @@ import { usageData, useUsageDataEnabled } from '../analytics/usageData';
 import { PRIVACY_COPY, privacyRowDetail, PrivacyPage } from './account/PrivacyPage';
 import { EventName } from '../analytics/events';
 import { Toggle } from '../components/Toggle';
+
+/** LANGUAGE_COPY names Me's language row: the interface language moved here from Learn's top bar (Hui 12-18, L1). */
+const LANGUAGE_COPY = {
+  title: { en: 'App language', id: 'Bahasa aplikasi' },
+  detail: { en: 'Menus and meanings', id: 'Menu dan arti kata' },
+} as const satisfies Record<string, Gloss>;
 
 /** MeSheet is the sheet open over the Me tab: the sign-up / sign-in form, a signed-in learner's account settings, or inviting friends. */
 const MeSheet = { Auth: 'auth', Settings: 'settings', Invite: 'invite', StartOver: 'startOver' } as const;
@@ -87,6 +95,8 @@ export function AccountScreen(props: {
   onHideProgress: (hidden: boolean) => void;
   /** onTestProgress swaps in progress built by the hidden testing tools. */
   onTestProgress: (progress: Progress) => void;
+  /** onLocale changes the interface language from Me's App language row. */
+  onLocale: (locale: Locale) => void;
   /** onCelebrate plays celebration screens from the testing tools. */
   onCelebrate: (moments: readonly Moment[]) => void;
 }) {
@@ -174,6 +184,12 @@ export function AccountScreen(props: {
             <MenuGroup>
               <MenuRow
                 first
+                icon={<GlobeMark />}
+                title={LANGUAGE_COPY.title[locale]}
+                detail={LANGUAGE_COPY.detail[locale]}
+                trailing={<LocaleSwitch locale={locale} onLocale={props.onLocale} />}
+              />
+              <MenuRow
                 icon={<InfoMark />}
                 title={RELEASE_COPY.title[locale]}
                 detail={releaseRowDetail(locale)}
@@ -497,6 +513,16 @@ function TicketMark() {
         strokeLinejoin="round"
       />
       <Path d="M14 7v10" stroke={UI.primaryEdge} strokeWidth={1.7} strokeDasharray="2 2" />
+    </Svg>
+  );
+}
+
+/** GlobeMark is the App language row's icon: a globe. */
+function GlobeMark() {
+  return (
+    <Svg width={20} height={20} viewBox="0 0 24 24">
+      <Circle cx={12} cy={12} r={9} stroke={UI.primaryEdge} strokeWidth={1.7} fill="none" />
+      <Path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z" stroke={UI.primaryEdge} strokeWidth={1.5} strokeLinejoin="round" fill="none" />
     </Svg>
   );
 }

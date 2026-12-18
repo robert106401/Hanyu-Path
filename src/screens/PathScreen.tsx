@@ -15,7 +15,6 @@ import { COURSE, unitNumber } from '../content/course';
 import { Locale, type Gloss, type HskLevel, type Lesson, type Unit } from '../content/types';
 import { themeOf } from '../components/levelTheme';
 import { t } from '../i18n';
-import { LocaleSwitch } from '../components/LocaleSwitch';
 import type { Progress } from '../state/progress';
 import { COLORS, lineInk, lineSoft, UI, FONT, ThemeStyle, RADIUS, SPACE } from '../theme';
 import { useHomeLayout, useThemeStyle, useUiPalette } from '../appearance/store';
@@ -147,7 +146,6 @@ type Props = {
   arrived?: string;
   /** streakFrom is the streak before the session just finished; the head turns the streak over from it once. */
   streakFrom?: number;
-  onLocale: (locale: Locale) => void;
   onLine: (line: LineId) => void;
   onStart: (lesson: Lesson) => void;
   /** onExplore opens the Explore tab, where the study line's courses and partner help live. */
@@ -220,7 +218,6 @@ export function PathScreen(props: Props) {
         </Pressable>
         <View style={[styles.topRight, narrow && styles.topRightNarrow]}>
           <MapButton locale={locale} iconOnly={narrow} onPress={() => setMapOpen(true)} />
-          <LocaleSwitch locale={locale} onLocale={props.onLocale} narrow={narrow} />
         </View>
       </View>
       <LineSwitch line={line} goals={goals} locale={locale} onSelect={props.onLine} />

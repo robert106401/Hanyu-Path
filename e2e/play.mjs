@@ -63,7 +63,8 @@ for (const [li, lesson] of lessons.entries()) {
 }
 await p.screenshot({ path: 'path-after.png' });
 await click('Review'); await click('Words'); await sleep(500); await p.screenshot({ path: `${tag}-words.png` }); await click('Learn');
-await click('ID');
+// The language switch lives in Me's App language row (Hui 12-18, L1).
+await click('Me'); await click('ID'); await click('Belajar');
 await p.screenshot({ path: 'path-id.png' });
 console.log(tag, 'all lessons passed; offscreen CTA:', offscreen.length ? offscreen.join(' ') : 'none');
 console.log(errs.join('\n') || 'no errors');
