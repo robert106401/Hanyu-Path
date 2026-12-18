@@ -215,7 +215,7 @@ insert 1 4
 > 后来，一家公司开始在网上推销我们的咖啡。 | Later a company began selling our coffee online. | Kemudian sebuah perusahaan mulai memasarkan kopi kami lewat internet.
 > 经过一番努力，他们找到了中国的代理。 | After a lot of effort they found an agent in China. | Setelah berusaha keras, mereka menemukan agen di Tiongkok.
 > 现在，家乡的咖啡每个月都坐船运送到中国。 | Now coffee from my hometown goes to China by ship every month. | Sekarang kopi dari kampung halamanku dikirim ke Tiongkok dengan kapal setiap bulan.
-x 中国的冬天比印度尼西亚冷多了。 | Winter in China is much colder than in Indonesia. | Musim dingin di Tiongkok jauh lebih dingin daripada di Indonesia.
+x 北京的冬天常常下雪。 | It often snows in Beijing in winter. | Di Beijing sering turun salju saat musim dingin.
 retell DEAL | 委托 代理 谈判 成交 港口
 compose 诚信 8 | 我觉得做生意最重要的是讲诚信。 | I think honesty matters most in business. | Menurutku yang paling penting dalam berbisnis adalah kejujuran.
 essay 150 | Write a short report about a product from your hometown or country that is sold abroad: what it is, how it gets to buyers, and what makes it sell well. Write at least 150 characters. | Tulis laporan singkat tentang produk dari kampung halaman atau negaramu yang dijual ke luar negeri: produk apa, bagaimana sampai ke pembeli, dan apa yang membuatnya laris. Tulis minimal 150 karakter. | 农产品 渠道 诚信
@@ -223,8 +223,8 @@ check I said what the product is and where it comes from. | Aku menyebutkan prod
 check I explained how it reaches buyers (channels, shipping). | Aku menjelaskan bagaimana produk itu sampai ke pembeli (saluran, pengiriman).
 check I said why it sells well. | Aku menyebutkan mengapa produk itu laris.
 check I used 于 or 一番. | Aku memakai 于 atau 一番.
-> 我的家乡在印度尼西亚的一个小地方，那里的咖啡非常有名。 | My hometown is on a small island in Indonesia, and its coffee is very famous. | Kampung halamanku ada di sebuah pulau kecil di Indonesia, dan kopinya sangat terkenal.
-> 咖啡是当地最重要的农产品，很多人家都种咖啡。 | Coffee is the area's most important farm product, and many families live on growing it. | Kopi adalah hasil pertanian terpenting di sana, dan banyak keluarga hidup dari menanam kopi.
+> 我的家乡在印度尼西亚的一个小地方，那里的咖啡非常有名。 | My hometown is a small place in Indonesia, and its coffee is very famous. | Kampung halamanku ada di sebuah tempat kecil di Indonesia, dan kopinya sangat terkenal.
+> 咖啡是当地最重要的农产品，很多人家都种咖啡。 | Coffee is the area's most important farm product, and many families grow it. | Kopi adalah hasil pertanian terpenting di sana, dan banyak keluarga menanam kopi.
 > 以前，种咖啡的人只能把咖啡卖给本土的厂家，价格很低。 | In the past farmers could only sell coffee to local firms, at low prices. | Dulu petani hanya bisa menjual kopi kepada produsen lokal dengan harga rendah.
 > 几年前，一家年轻的公司开始在网上推销我们的咖啡，有了新的渠道，还找到了中国的代理。 | A few years ago a young company began selling our coffee online, opened new channels and found an agent in China. | Beberapa tahun lalu sebuah perusahaan muda mulai memasarkan kopi kami lewat internet, membuka saluran baru, dan menemukan agen di Tiongkok.
 > 现在，咖啡从港口坐船运送到中国，再用货车送到顾客手里。 | Now the coffee goes by ship from the port to China and then by truck to the customers. | Sekarang kopi dikirim dengan kapal dari pelabuhan ke Tiongkok, lalu diantar dengan truk ke tangan pelanggan.

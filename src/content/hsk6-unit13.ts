@@ -1520,9 +1520,9 @@ export const HSK6_UNIT13: Unit = {
           removed: [1, 4],
           extra: [
             say(
-              ['中国', '的', '冬天', '比', '印度尼西亚', '冷', '多', '了', '。'],
-              'Winter in China is much colder than in Indonesia.',
-              'Musim dingin di Tiongkok jauh lebih dingin daripada di Indonesia.',
+              ['北京', '的', '冬天', '常常', '下', '雪', '。'],
+              'It often snows in Beijing in winter.',
+              'Di Beijing sering turun salju saat musim dingin.',
             ),
           ],
         },
@@ -1575,8 +1575,8 @@ export const HSK6_UNIT13: Unit = {
                 '有名',
                 '。',
               ],
-              'My hometown is on a small island in Indonesia, and its coffee is very famous.',
-              'Kampung halamanku ada di sebuah pulau kecil di Indonesia, dan kopinya sangat terkenal.',
+              'My hometown is a small place in Indonesia, and its coffee is very famous.',
+              'Kampung halamanku ada di sebuah tempat kecil di Indonesia, dan kopinya sangat terkenal.',
             ),
             say(
               [
@@ -1597,8 +1597,8 @@ export const HSK6_UNIT13: Unit = {
                 '咖啡',
                 '。',
               ],
-              "Coffee is the area's most important farm product, and many families live on growing it.",
-              'Kopi adalah hasil pertanian terpenting di sana, dan banyak keluarga hidup dari menanam kopi.',
+              "Coffee is the area's most important farm product, and many families grow it.",
+              'Kopi adalah hasil pertanian terpenting di sana, dan banyak keluarga menanam kopi.',
             ),
             say(
               [
