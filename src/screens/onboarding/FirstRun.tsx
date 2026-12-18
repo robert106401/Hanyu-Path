@@ -9,7 +9,8 @@ import { AccountStep } from './AccountStep';
 import { GoalStep } from './GoalStep';
 import { IntroStep } from './IntroStep';
 import { LinesTourStep } from './LinesTourStep';
-import { LocaleSwitch, type StepCount } from './parts';
+import { type StepCount } from './parts';
+import { LocaleSwitch } from '../../components/LocaleSwitch';
 
 /**
  * FirstRunStep is where a new learner is in the first-run flow. Every step after the intro

@@ -9,7 +9,8 @@ import { pt, type PlacementKey } from '../placement/copy';
 import { firstStageOfLevel } from '../../content/stages';
 import { unitsBeforeStage } from '../../state/course';
 import { PageFrame, PageHead, TextLink, Tick } from '../placement/parts';
-import { LocaleSwitch, QuestionTop, type StepCount } from './parts';
+import { QuestionTop, type StepCount } from './parts';
+import { LocaleSwitch } from '../../components/LocaleSwitch';
 import { TestScreen, type SkipChoice } from '../placement/TestScreen';
 
 /** Step is where a new learner is in the first-run flow: choosing their level, or taking the placement test. */

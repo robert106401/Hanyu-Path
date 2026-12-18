@@ -18,9 +18,10 @@ import { ExerciseView } from '../exercises/ExerciseView';
 import { t, type StringKey } from '../i18n';
 import { playSound, SoundEffect } from '../sfx';
 import { sessionAccuracy, sessionReducer, sessionStars, sessionXp, startSession, type Session } from '../state/session';
-import { COLORS, ThemeStyle, UI, RADIUS, SPACE } from '../theme';
+import { COLORS, FONT, ThemeStyle, UI, RADIUS, SPACE } from '../theme';
 import { useThemeStyle } from '../appearance/store';
-import { tagsOf, type Tag } from '../content/grammarTags';
+import { grammarPointsOf, isUmbrella, tagsOf, type Tag } from '../content/grammarTags';
+import { MistakeGrammarLink } from '../grammar/GrammarBookLink';
 import { isUmbrellaTag, type WeakRoundStart } from '../state/weakSpots';
 import { tagName, wt } from './mistakes/strings';
 import { WeakResults } from './mistakes/WeakResults';
@@ -128,17 +129,12 @@ export function SessionScreen(props: Props) {
 
   if (phase.kind === 'failed') {
     return (
-      <View style={[styles.screen, styles.end]}>
-        <Animated.View entering={popIn()}>
-          <Panda size={170} mood="sad" decorative />
-        </Animated.View>
-        <Text style={styles.endTitle}>{t(locale, 'outOfHearts')}</Text>
-        <Text style={styles.endHint}>{t(locale, 'outOfHeartsHint')}</Text>
-        <View style={styles.endButtons}>
-          <Button label={t(locale, 'retry')} onPress={() => dispatch({ type: 'restarted', items: props.items })} />
-          <Button label={t(locale, 'backToPath')} tone={ButtonTone.Quiet} onPress={() => leave(true)} />
-        </View>
-      </View>
+      <OutOfHearts
+        missed={session.missed.flatMap((key) => props.items.find((i) => i.key === key) ?? [])}
+        locale={locale}
+        onRetry={() => dispatch({ type: 'restarted', items: props.items })}
+        onLeave={() => leave(true)}
+      />
     );
   }
 
@@ -195,6 +191,7 @@ export function SessionScreen(props: Props) {
         <Feedback
           correct={phase.correct}
           answer={phase.correct ? null : labelledAnswer(item.exercise)}
+          grammar={phase.correct ? null : grammarOf(item.key)}
           praise={PRAISE[session.position % PRAISE.length]}
           locale={locale}
           onContinue={advance}
@@ -262,7 +259,7 @@ function FocusTag(props: { weak: WeakRoundStart; itemKey: string; locale: Locale
  * learner never has to guess which highlight above was right (design rule G8: every mistake teaches).
  * The streak rides on the progress bar, not here.
  */
-function Feedback(props: { correct: boolean; answer: Answer | null; praise: StringKey; locale: Locale; onContinue: () => void }) {
+function Feedback(props: { correct: boolean; answer: Answer | null; grammar: number | null; praise: StringKey; locale: Locale; onContinue: () => void }) {
   const { correct, locale } = props;
   const compact = useCompact();
   const tone = correct
@@ -294,6 +291,7 @@ function Feedback(props: { correct: boolean; answer: Answer | null; praise: Stri
               </Text>
             </View>
           )}
+          {!correct && props.grammar !== null && <MistakeGrammarLink point={props.grammar} locale={locale} />}
         </View>
         {!compact && (
           <Animated.View entering={MARK_IN} style={styles.reaction}>
@@ -305,6 +303,60 @@ function Feedback(props: { correct: boolean; answer: Answer | null; praise: Stri
     </Animated.View>
   );
 }
+
+/** MISSED_SHOWN caps the words the out-of-hearts page lists, so the retry button stays on screen. */
+const MISSED_SHOWN = 3;
+
+/**
+ * OutOfHearts ends a session that ran out of lives. Before the retry it lists the words the learner just missed,
+ * so the second try starts from what went wrong; the title stays in ink, since amber is the reward colour.
+ */
+function OutOfHearts(props: { missed: readonly SessionItem[]; locale: Locale; onRetry: () => void; onLeave: () => void }) {
+  const refined = useThemeStyle() === ThemeStyle.Refined;
+  const answers = props.missed.flatMap((i) => answerOf(i.exercise) ?? []);
+  const shown = answers.filter((a, i) => answers.findIndex((b) => b.hanzi === a.hanzi) === i).slice(0, MISSED_SHOWN);
+  return (
+    <View style={[styles.screen, styles.end]}>
+      <Animated.View entering={popIn()}>
+        {refined ? (
+          <Svg width={72} height={72} viewBox="0 0 24 24" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <Path d={HEART_PATH} stroke={COLORS.red} strokeWidth={1.6} strokeLinejoin="round" fill="none" />
+          </Svg>
+        ) : (
+          <Panda size={170} mood="sad" decorative />
+        )}
+      </Animated.View>
+      <Text style={[styles.endTitle, refined && { color: UI.ink }]}>{t(props.locale, 'outOfHearts')}</Text>
+      <Text style={styles.endHint}>{t(props.locale, 'outOfHeartsHint')}</Text>
+      {shown.length > 0 && (
+        <View style={styles.missedCard}>
+          <Text style={styles.missedLabel}>{t(props.locale, 'reviewTheseFirst')}</Text>
+          {shown.map((a) => (
+            <View key={a.hanzi} style={styles.missedRow}>
+              <Text style={styles.missedHanzi}>{a.hanzi}</Text>
+              <Text style={styles.missedGloss} numberOfLines={1}>
+                {a.pinyin} · {a.meaning[props.locale]}
+              </Text>
+            </View>
+          ))}
+        </View>
+      )}
+      <View style={styles.endButtons}>
+        <Button label={t(props.locale, 'retry')} onPress={props.onRetry} />
+        <Button label={t(props.locale, 'backToPath')} tone={ButtonTone.Quiet} onPress={props.onLeave} />
+      </View>
+    </View>
+  );
+}
+
+/** HEART_PATH is the life icon's outline, drawn empty on the out-of-hearts page. */
+const HEART_PATH = 'M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z';
+
+/** grammarOf is the grammar point a wrong answer links to: the question's narrowest point, or null when it practises none. */
+const grammarOf = (key: string): number | null => {
+  const points = grammarPointsOf(key);
+  return points.find((p) => !isUmbrella(p)) ?? points[0] ?? null;
+};
 
 /** STREAK_SHOWN is the run of correct answers at which the streak tag appears on the progress bar. */
 const STREAK_SHOWN = 3;
@@ -570,6 +622,11 @@ const styles = StyleSheet.create({
   end: { alignItems: 'center', justifyContent: 'center', padding: SPACE.xxl, gap: 18 },
   endTitle: { fontSize: 30, fontWeight: '900', textAlign: 'center', color: UI.goldInk },
   endHint: { fontSize: 17, color: UI.muted, textAlign: 'center', fontWeight: '700' },
+  missedCard: { alignSelf: 'stretch', maxWidth: 420, backgroundColor: UI.surface, borderWidth: 1, borderColor: UI.line, borderRadius: RADIUS.lg, padding: SPACE.lg, gap: SPACE.sm },
+  missedLabel: { fontSize: 13, fontWeight: '700', color: UI.muted, letterSpacing: 0.5, textTransform: 'uppercase' },
+  missedRow: { flexDirection: 'row', alignItems: 'baseline', gap: SPACE.md },
+  missedHanzi: { fontFamily: FONT.hanzi, fontSize: 20, fontWeight: '700', color: UI.ink },
+  missedGloss: { flex: 1, fontSize: 15, color: UI.muted },
   endButtons: { alignSelf: 'stretch', gap: SPACE.md, marginTop: SPACE.sm },
   results: { alignItems: 'center', paddingHorizontal: SPACE.xl, paddingTop: SPACE.xl, paddingBottom: SPACE.xxl, gap: 14 },
   bestRun: {

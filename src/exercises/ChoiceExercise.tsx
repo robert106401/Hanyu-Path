@@ -100,6 +100,17 @@ export function ChoiceExercise(props: Props) {
                       </>
                     )}
                     {!hanzi && props.graded && c.meaning && <Text style={styles.sub}>{c.meaning}</Text>}
+                    {hanzi && c.meaning && (
+                      // The tile keeps room for its meaning from the start, so grading never moves the grid.
+                      <Text
+                        style={[styles.tileMeaning, { color: tone.ink }, !props.graded && styles.unseen]}
+                        numberOfLines={2}
+                        accessibilityElementsHidden={!props.graded}
+                        importantForAccessibility={props.graded ? 'auto' : 'no-hide-descendants'}
+                      >
+                        {c.meaning}
+                      </Text>
+                    )}
                   </View>
                 </View>
               </Press3D>
@@ -196,5 +207,7 @@ const styles = StyleSheet.create({
   hanzi: { fontSize: 36, fontWeight: '700', textAlign: 'center' },
   sub: { fontSize: 14, color: UI.muted, marginTop: SPACE.xxs, fontWeight: '600' },
   center: { textAlign: 'center' },
+  tileMeaning: { fontSize: 13, lineHeight: 17, fontWeight: '600', textAlign: 'center', marginTop: SPACE.xxs, paddingHorizontal: SPACE.xs },
+  unseen: { opacity: 0 },
   corner: { position: 'absolute', top: -7, right: -7, width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
 });
