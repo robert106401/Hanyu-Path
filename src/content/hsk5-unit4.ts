@@ -1512,9 +1512,9 @@ export const HSK5_UNIT4: Unit = {
           removed: [1, 3],
           extra: [
             say(
-              ['雅加达', '的', '夏天', '非常', '热', '。'],
-              'Summer in Jakarta is very hot.',
-              'Musim panas di Jakarta sangat panas.',
+              ['雅加达', '的', '天气', '非常', '热', '。'],
+              'The weather in Jakarta is very hot.',
+              'Cuaca di Jakarta sangat panas.',
             ),
           ],
         },

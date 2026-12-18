@@ -52,7 +52,7 @@ export const HSK4_UNIT21: Unit = {
   },
   goal: {
     en: 'I can run errands: queue at a bank, fill in a form, send a parcel and get something repaired.',
-    id: 'Saya bisa mengurus keperluan: antre di bank, mengisi formulir, mengirim paket, dan memperbaiki barang.',
+    id: 'Saya bisa mengurus keperluan: antre di bank, mengisi formulir, mengirim paket, dan meminta tukang memperbaiki barang.',
   },
   emblem: '办事',
   lessons: [
