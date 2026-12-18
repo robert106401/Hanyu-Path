@@ -527,7 +527,6 @@ function Main() {
               progress={progress}
               arrived={route.changes?.arrived}
               streakFrom={route.changes?.streakFrom}
-              onLocale={(locale) => apply({ type: 'localeChanged', locale })}
               onLine={(line) => apply({ type: 'lineChanged', line })}
               onStart={(lesson) => startLesson(lesson)}
               onExplore={() => go({ screen: 'home', tab: Tab.Explore, section: ExploreSection.Study })}
@@ -631,6 +630,7 @@ function Main() {
           {tab === Tab.Me && (
             <AccountScreen
               progress={progress}
+              onLocale={(locale) => apply({ type: 'localeChanged', locale })}
               onLine={(line) => {
                 apply({ type: 'lineChanged', line });
                 go({ screen: 'home', tab: Tab.Learn });

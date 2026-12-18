@@ -12,9 +12,24 @@ export function MenuGroup(props: { children: ReactNode }) {
 
 /**
  * MenuRow is one line of a MenuGroup: an icon, a title, a short line saying what is set or what is
- * inside, and a chevron. It keeps long pages short by moving each topic one tap away.
+ * inside, and a chevron. It keeps long pages short by moving each topic one tap away. A row with a
+ * trailing control (such as the language switch) is set right there, so it has no chevron and no tap of its own.
  */
-export function MenuRow(props: { icon?: ReactNode; title: string; detail: string; onPress: () => void; first?: boolean }) {
+export function MenuRow(props: { icon?: ReactNode; title: string; detail: string; onPress?: () => void; first?: boolean; trailing?: ReactNode }) {
+  if (props.trailing) {
+    return (
+      <View style={[styles.row, !props.first && styles.divided]}>
+        {props.icon && <View style={styles.icon}>{props.icon}</View>}
+        <View style={styles.text}>
+          <Text style={styles.title}>{props.title}</Text>
+          <Text style={styles.detail} numberOfLines={1}>
+            {props.detail}
+          </Text>
+        </View>
+        {props.trailing}
+      </View>
+    );
+  }
   return (
     <Pressable
       accessibilityRole="button"
