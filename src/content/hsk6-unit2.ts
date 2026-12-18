@@ -576,7 +576,7 @@ export const HSK6_UNIT2: Unit = {
           word: '学问',
           example: say(
             ['王', '老师', '常', '说', '，', '做', '学问', '要', '有', '耐心', '。'],
-            'Wang Laoshi always says scholarship takes patience.',
+            'Teacher Wang always says scholarship takes patience.',
             'Guru Wang sering bilang, menekuni ilmu butuh kesabaran.',
           ),
           collocations: [say(['做', '学问'], 'pursue scholarship', 'menekuni ilmu')],
