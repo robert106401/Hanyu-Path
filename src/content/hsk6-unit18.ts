@@ -1634,7 +1634,7 @@ export const HSK6_UNIT18: Unit = {
         {
           kind: K.Build,
           sentence: say(
-            ['一阵', '大', '雨', '把', '我们', '的', '衣服', '淋', '了', '。'],
+            ['一阵', '大', '雨', '把', '我们', '的', '衣服', '淋', '湿', '了', '。'],
             'A burst of heavy rain soaked our clothes.',
             'Hujan lebat sebentar membasahi pakaian kami.',
           ),

@@ -219,7 +219,7 @@ check I described the terrain. | Aku menggambarkan bentuk muka bumi.
 check I said where people live and how many. | Aku menyebutkan di mana orang tinggal dan berapa banyak.
 check I explained how the geography shapes life. | Aku menjelaskan bagaimana geografi memengaruhi kehidupan.
 check I used a word with a prefix such as 无— or 多—. | Aku memakai kata berawalan seperti 无— atau 多—.
-> 我的老家在一个大岛上。 | My hometown is on a big island in Indonesia. | Kampung halamanku ada di sebuah pulau besar di Indonesia.
+> 我的老家在一个大岛上。 | My hometown is on a big island. | Kampung halamanku ada di sebuah pulau besar.
 > 这个岛的地形很有特点，中间是高山，四周是比较低的地方，离海很近。 | The island's terrain is distinctive: high mountains in the middle and lower land near the sea all around. | Bentuk muka bumi pulau ini khas: gunung tinggi di tengah dan daerah rendah dekat laut di sekelilingnya.
 > 山上常年下雨，空气很新鲜，可是交通不太方便，村庄也很分散。 | It rains all year in the mountains and the air is fresh, but transport is poor and villages are scattered. | Di pegunungan hujan sepanjang tahun dan udaranya segar, tetapi transportasi kurang lancar dan desanya tersebar.
 > 沿海一带城镇密集，大部分人都住在那里。 | Towns are packed along the coast, and most people live there. | Kota-kota padat di sepanjang pesisir, dan sebagian besar orang tinggal di sana.

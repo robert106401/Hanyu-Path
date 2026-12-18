@@ -1469,8 +1469,8 @@ export const HSK6_UNIT17: Unit = {
           model: [
             say(
               ['我', '的', '老家', '在', '一', '个', '大', '岛', '上', '。'],
-              'My hometown is on a big island in Indonesia.',
-              'Kampung halamanku ada di sebuah pulau besar di Indonesia.',
+              'My hometown is on a big island.',
+              'Kampung halamanku ada di sebuah pulau besar.',
             ),
             say(
               [
