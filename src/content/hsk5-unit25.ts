@@ -41,7 +41,7 @@ const HUTONG: Passage = {
 const COUSIN: Passage = {
   title: { en: 'Going home to farm', id: 'Pulang kampung untuk bertani' },
   lines: [
-    { sentence: say(['丽娜', '的', '一', '个', '同学', '大学', '毕业', '以后', '，', '在', '城', '里', '工作', '了', '三', '年', '。'], 'A classmate of Rina\'s worked in the city for three years after university.', 'Teman sekelas Rina bekerja di kota tiga tahun setelah lulus kuliah.') },
+    { sentence: say(['丽娜', '的', '一', '个', '朋友', '大学', '毕业', '以后', '，', '在', '城', '里', '工作', '了', '三', '年', '。'], 'A friend of Rina\'s worked in the city for three years after university.', 'Seorang teman Rina bekerja di kota tiga tahun setelah lulus kuliah.') },
     { sentence: say(['后来', '，', '他', '决定', '回', '到', '乡村', '，', '帮', '家', '里', '种植', '番茄', '。'], 'Later he decided to go back to the countryside and help his family grow tomatoes.', 'Kemudian dia memutuskan kembali ke desa untuk membantu keluarganya menanam tomat.') },
     { sentence: say(['他', '用', '新', '方法', '种', '菜', '，', '番茄', '又', '大', '又', '甜', '。'], 'He used new methods, and the tomatoes were big and sweet.', 'Dia memakai cara baru, dan tomatnya besar dan manis.') },
     { sentence: say(['他', '还', '在', '网上', '卖', '菜', '，', '从而', '带动', '了', '村', '里', '的', '农民', '。'], 'He also sold vegetables online, which got the other farmers in the village going too.', 'Dia juga menjual sayur secara daring, sehingga mendorong petani lain di desa.') },
