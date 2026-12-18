@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { CSCA, HSK_SOFT, LIFE, LineId, STUDY, WORK } from '../../content/lines';
+import { LineId } from '../../content/lines';
 import type { Gloss, Locale } from '../../content/types';
 import { colorOf } from '../lines/LineHome';
 import { ChoiceCard, StepFrame, type StepCount } from './parts';
@@ -14,39 +14,29 @@ const GOAL_COPY = {
 } satisfies Record<string, Gloss>;
 
 /** GOALS lists one choice per learning line, in the order the lines appear on the home screen. */
-const GOALS: readonly { line: LineId; badge: string; soft: string; title: Gloss; detail: Gloss }[] = [
+const GOALS: readonly { line: LineId; title: Gloss; detail: Gloss }[] = [
   {
     line: LineId.Hsk,
-    badge: '考',
-    soft: HSK_SOFT,
     title: { en: 'Pass HSK exams', id: 'Lulus ujian HSK' },
     detail: { en: 'Words and grammar, level by level', id: 'Kosakata dan tata bahasa, level demi level' },
   },
   {
     line: LineId.Life,
-    badge: '生',
-    soft: LIFE.soft,
     title: { en: 'Daily life', id: 'Hidup sehari-hari' },
     detail: { en: 'Order food, ride the metro, pay by phone', id: 'Pesan makanan, naik MRT, bayar pakai HP' },
   },
   {
     line: LineId.Work,
-    badge: '职',
-    soft: WORK.soft,
     title: { en: 'Work at a Chinese company', id: 'Kerja di perusahaan Tiongkok' },
     detail: { en: 'Meetings, work chats, clients', id: 'Rapat, chat kerja, klien' },
   },
   {
     line: LineId.Study,
-    badge: '留',
-    soft: STUDY.soft,
     title: { en: 'Study in China', id: 'Kuliah di Tiongkok' },
     detail: { en: 'Apply, settle in, degree classes in Chinese', id: 'Mendaftar, beradaptasi, kuliah dalam bahasa Mandarin' },
   },
   {
     line: LineId.Csca,
-    badge: '测',
-    soft: CSCA.soft,
     title: { en: 'Prepare for the CSCA', id: 'Persiapan CSCA' },
     detail: { en: "China's entrance test for bachelor's degrees", id: 'Tes masuk kuliah S1 di Tiongkok' },
   },
@@ -85,9 +75,7 @@ export function GoalStep(props: {
         {GOALS.map((g) => (
           <ChoiceCard
             key={g.line}
-            badge={g.badge}
             color={colorOf(g.line)}
-            soft={g.soft}
             title={g.title[locale]}
             detail={g.detail[locale]}
             picked={picked.includes(g.line)}

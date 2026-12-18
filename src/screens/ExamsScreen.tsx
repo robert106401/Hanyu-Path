@@ -3,6 +3,8 @@ import { EventName, LevelArea } from '../analytics/events';
 import { usageData } from '../analytics/usageData';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { levelTint, themeOf } from '../components/levelTheme';
+import { Tab } from '../components/TabBar';
+import { TabIntro } from '../components/TabIntro';
 import { ShelfTab } from '../components/ShelfControls';
 import { Text } from '../components/Text';
 import { Button, ButtonTone, Press3D, ScreenHeader } from '../components/ui';
@@ -70,6 +72,7 @@ export function ExamsScreen(props: Props) {
           />
         }
       />
+      <TabIntro tab={Tab.Exams} locale={props.locale} />
       <ShelfTabs selected={shelf} exams={props.exams} locale={props.locale} onSelect={showShelf} />
       <ScrollView contentContainerStyle={styles.body}>
         {shelf === CSCA_SHELF ? (

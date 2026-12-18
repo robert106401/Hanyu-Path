@@ -30,6 +30,8 @@ import { AccountAvatar } from './account/AccountAvatar';
 import { CampusMap, colorOf, ExamHall, StationBanner, ForkSign, levelDone, LifeTown, LINE_COPY, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
 import { StationStrip } from '../components/StationStrip';
 import { fadeIn, popIn } from '../components/motion';
+import { Tab } from '../components/TabBar';
+import { TabIntro } from '../components/TabIntro';
 import { Arrival, CheckIcon, LessonStep, LockIcon, STEP, STEP_CARD } from '../components/LessonStep';
 
 /** NodeState is a lesson stop's look; it is the lesson's place in the course (done, tested out, next, locked). */
@@ -242,6 +244,7 @@ export function PathScreen(props: Props) {
           showLevel(next);
         }}
       />
+      <TabIntro tab={Tab.Learn} locale={locale} />
 
       {shownLevel === null ? (
         <View style={styles.pathSlot} />

@@ -7,6 +7,7 @@ import { SegmentedTabs } from './SegmentedTabs';
 import { Text } from './Text';
 import { REVIEW_LABEL, Tab, type ReviewTab } from './TabBar';
 import { ScreenHeader } from './ui';
+import { TabIntro } from './TabIntro';
 
 /** VIDEOS_LABEL names the videos page on the switch. */
 const VIDEOS_LABEL: Record<Locale, string> = { en: 'Videos', id: 'Video' };
@@ -35,6 +36,7 @@ export function ReviewSwitch(props: { tab: ReviewTab; locale: Locale; due: numbe
   return (
     <View style={styles.wrap}>
       <ScreenHeader title={REVIEW_LABEL[props.locale]} subtitle={REVIEW_HINT[props.locale]} flush />
+      <TabIntro tab={props.tab} locale={props.locale} flush />
       <SegmentedTabs
         segments={items.map((item) => ({
           id: item.tab,

@@ -26,7 +26,7 @@ const tap = async (name) => {
 };
 await p.goto('http://localhost:8088');
 await sleep(1500);
-for (const step of ['Skip', 'Continue as guest →', 'Pass HSK exams', 'Continue', 'HSK 1', 'Start at HSK 1', 'Start learning']) await tap(step);
+for (const step of ['Start learning', 'Continue as guest →', 'Pass HSK exams', 'Continue', 'HSK 1', 'Start at HSK 1', 'Start learning']) await tap(step);
 await sleep(1000);
 await tap('HSK 2');
 await sleep(1200);

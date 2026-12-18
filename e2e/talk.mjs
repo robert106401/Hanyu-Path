@@ -8,8 +8,8 @@ const [size = '390x844', shots = '/tmp/talk-shots', locale = 'en'] = process.arg
 const [width, height] = size.split('x').map(Number);
 mkdirSync(shots, { recursive: true });
 const L = {
-  en: { skip: 'Skip', steps: ['Continue', 'Start learning', 'Continue as guest'], tab: 'Talk' },
-  id: { skip: 'Lewati', steps: ['Lanjut', 'Mulai belajar', 'Lanjut sebagai tamu'], tab: 'Bicara' },
+  en: { skip: 'Start learning', steps: ['Continue', 'Start learning', 'Continue as guest'], tab: 'Talk' },
+  id: { skip: 'Mulai belajar', steps: ['Lanjut', 'Mulai belajar', 'Lanjut sebagai tamu'], tab: 'Bicara' },
 }[locale];
 const browser = await chromium.launch();
 const p = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: Number(process.env.DPR ?? 2) });

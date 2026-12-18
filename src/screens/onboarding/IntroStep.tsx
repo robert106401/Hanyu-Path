@@ -14,13 +14,14 @@ import { HSK_INK, LIFE, LineId, STUDY, WORK, type Line } from '../../content/lin
 import { Locale, type Gloss, type HskLevel } from '../../content/types';
 import { FONT, UI, UI_FONT, type UiPalette, RADIUS, SPACE } from '../../theme';
 import { colorOf, MetroMap, SLOGAN } from '../lines/LineHome';
+import { TextLink } from '../placement/parts';
 
 /** FRAME_WIDTH matches StepFrame, so the intro and the questions after it share one column. */
 const FRAME_WIDTH = 560;
 
 /** INTRO_COPY is the wording around the slides. */
 const INTRO_COPY = {
-  skip: { en: 'Skip', id: 'Lewati' },
+  skip: { en: 'Start learning', id: 'Mulai belajar' },
   next: { en: 'Next', id: 'Lanjut' },
   start: { en: 'Choose my line', id: 'Pilih jalurku' },
   units: { en: 'units', id: 'unit' },
@@ -145,8 +146,9 @@ const STOPS = SLIDES.length + 1;
 /**
  * IntroStep is the first thing a new learner sees, laid out as a metro ride: the brand page with
  * the slogan, then one stop per thing the app gives them, and the goal question as the next stop.
- * Skip and the last page's button both lead to that question; the button stays pinned below the
- * pages so it never leaves the screen.
+ * "Start learning" under Next (Hui 12-18, S8) and the last page's button both lead to that question;
+ * both stay pinned below the pages so they never leave the screen. On the last page the link keeps its
+ * room but hides, so the button does not jump.
  */
 export function IntroStep(props: {
   locale: Locale;
@@ -169,9 +171,6 @@ export function IntroStep(props: {
         <BrandLockup />
         <View style={styles.topRight}>
           {props.top}
-          <Pressable accessibilityRole="button" onPress={props.onDone} hitSlop={8}>
-            <Text style={styles.skip}>{INTRO_COPY.skip[locale]}</Text>
-          </Pressable>
         </View>
       </View>
       <ScrollView
@@ -208,6 +207,9 @@ export function IntroStep(props: {
       <View style={styles.footer}>
         <Route page={page} ui={ui} onStop={goTo} />
         <Button label={last ? INTRO_COPY.start[locale] : INTRO_COPY.next[locale]} onPress={() => (last ? props.onDone() : goTo(page + 1))} />
+        <View style={last && styles.hidden} pointerEvents={last ? 'none' : 'auto'} accessibilityElementsHidden={last}>
+          <TextLink label={INTRO_COPY.skip[locale]} onPress={props.onDone} />
+        </View>
       </View>
     </View>
   );
@@ -658,7 +660,7 @@ const styles = StyleSheet.create({
   frame: { flex: 1, width: '100%', maxWidth: FRAME_WIDTH, alignSelf: 'center', backgroundColor: UI.bg },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: SPACE.xl, paddingTop: 18, minHeight: 50 },
   topRight: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  skip: { fontSize: 15, fontWeight: '700', color: UI.muted },
+  hidden: { opacity: 0 },
   pager: { flex: 1 },
   // The brand page's network map takes the height left above the slogan and scales to fit it.
   hero: { flex: 1, minHeight: 150, maxHeight: 340, marginBottom: 40, justifyContent: 'center' },

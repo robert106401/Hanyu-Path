@@ -4,7 +4,8 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { ActionCard, PRIMARY_TONE } from '../components/ActionCard';
 import { Text } from '../components/Text';
 import { SegmentedTabs } from '../components/SegmentedTabs';
-import { EXPLORE_LABEL } from '../components/TabBar';
+import { EXPLORE_LABEL, Tab } from '../components/TabBar';
+import { TabIntro } from '../components/TabIntro';
 import { ScreenHeader } from '../components/ui';
 import { AboutButton } from '../components/AboutButton';
 import type { Gloss, Locale } from '../content/types';
@@ -111,6 +112,7 @@ export function ExploreScreen(props: {
         subtitle={COPY.short[locale]}
         about={<AboutButton locale={locale} title={EXPLORE_LABEL[locale]} text={COPY.subtitle[locale]} />}
       />
+      <TabIntro tab={Tab.Explore} locale={locale} />
       <View style={styles.sections}>
         <SegmentedTabs
           segments={Object.values(ExploreSection).map((id) => ({ id, name: SECTION_LABEL[id][locale] }))}

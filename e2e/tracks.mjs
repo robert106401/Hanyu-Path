@@ -23,7 +23,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 await sleep(1500);
 // A fresh start opens the first-run flow: pick the HSK goal and go straight to Learn.
 // A fresh start opens with the swipeable intro; skip it to reach the goal question.
-await p.evaluate(() => [...document.querySelectorAll('[role=button]')].find((e) => e.innerText.trim() === 'Skip')?.click());
+await p.evaluate(() => [...document.querySelectorAll('[role=button]')].find((e) => e.innerText.trim() === 'Start learning')?.click());
 await sleep(300);
 await p.evaluate(() => document.querySelector('[role=checkbox][aria-label="Pass HSK exams"]')?.click());
 await sleep(200);
