@@ -92,6 +92,7 @@
 
 | 文件名 | 场景 |
 | --- | --- |
+| `hsk-hsk1.webp`、`hsk-hsk2.webp`、`hsk-hsk3.webp`、`hsk-hsk4.webp`、`hsk-hsk5.webp`、`hsk-hsk6.webp` | 12-18 Hui 定：HSK 主线每级一张，随级别切换，点缀色为 HSK 红 `#E5534B`。依次为丽娜在雅加达初上中文课、购物聚餐、准备赴京，在北京跟刘老师做调查，回雅加达工作，再赴北京读新闻专业研究生。 |
 | `life-eat.webp` | 街边小饭馆或奶茶店点菜，清真标志只用绿色新月 |
 | `life-go.webp` | 地铁站台、出租车或高铁出行 |
 | `life-stay.webp` | 酒店前台或租住的小公寓，钥匙和行李 |
