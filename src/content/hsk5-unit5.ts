@@ -679,9 +679,9 @@ export const HSK5_UNIT5: Unit = {
           kind: K.NewWord,
           word: '极其',
           example: say(
-            ['今天', '的', '天气', '极其', '热', '。'],
-            "Today's weather is extremely hot.",
-            'Cuaca hari ini sangat panas.',
+            ['睡眠', '对', '健康', '极其', '重要', '。'],
+            'Sleep is extremely important for health.',
+            'Tidur sangat penting bagi kesehatan.',
           ),
         },
         { kind: K.ChooseMeaning, word: '避免', options: ['选择', '避免', '预防'] },
@@ -1109,9 +1109,9 @@ export const HSK5_UNIT5: Unit = {
                 'Olahraga di luar ruangan hasilnya sangat baik.',
               ),
               say(
-                ['今天', '的', '天气', '极其', '热', '。'],
-                "Today's weather is extremely hot.",
-                'Cuaca hari ini amat sangat panas.',
+                ['睡眠', '对', '健康', '极其', '重要', '。'],
+                'Sleep is extremely important for health.',
+                'Tidur amat sangat penting bagi kesehatan.',
               ),
             ],
           },
@@ -1662,9 +1662,9 @@ export const HSK5_UNIT5: Unit = {
         {
           kind: K.Build,
           sentence: say(
-            ['长', '时间', '熬夜', '对', '身体', '的', '影响', '极其', '大', '。'],
-            'Staying up late for a long time is extremely bad for you.',
-            'Begadang dalam waktu lama sangat merugikan tubuh.',
+            ['长', '时间', '熬夜', '对', '身体', '的', '影响', '极其', '严重', '。'],
+            'Staying up late for a long time does extremely serious harm to the body.',
+            'Begadang dalam waktu lama berdampak sangat serius bagi tubuh.',
           ),
           distractors: ['格外', '较'],
         },
