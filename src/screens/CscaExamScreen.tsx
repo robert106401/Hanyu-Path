@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useRef, useState, type ElementRef } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Tag, TagTone } from '../components/Tag';
 import { Text } from '../components/Text';
 import { Button, ButtonTone } from '../components/ui';
 import { LeaveSheet } from '../components/LeaveSheet';
@@ -274,9 +275,7 @@ export function SourceTag(props: { paper: CscaPaper; locale: Locale; short?: boo
   const official = props.paper.source === CscaSource.OfficialSample;
   const label = props.short ? (official ? 'sampleTag' : 'originalTag') : official ? 'officialSample' : 'original';
   return (
-    <View style={[styles.tag, official ? styles.tagOfficial : styles.tagOriginal]}>
-      <Text style={[styles.tagText, { color: official ? UI.goodInk : UI.muted }]}>{ct(props.locale, label)}</Text>
-    </View>
+    <Tag label={ct(props.locale, label)} tone={official ? TagTone.Emphasis : TagTone.Neutral} />
   );
 }
 
@@ -450,10 +449,6 @@ const styles = StyleSheet.create({
   languageOn: { borderColor: UI.primary, backgroundColor: UI.primarySoft },
   languageText: { fontSize: 15, fontWeight: '800', color: UI.muted },
   languageTextOn: { color: UI.ink },
-  tag: { alignSelf: 'flex-start', borderRadius: RADIUS.pill, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 3 },
-  tagOfficial: { borderColor: COLORS.jade, backgroundColor: UI.goodSoft },
-  tagOriginal: { borderColor: UI.line, backgroundColor: UI.surface },
-  tagText: { fontSize: 13, fontWeight: '800' },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: SPACE.md, paddingVertical: SPACE.sm, gap: 10 },
   headerTitle: { fontWeight: '900', fontSize: 15, fontFamily: FONT.hanzi },
   progress: { color: UI.muted, fontSize: 13 },

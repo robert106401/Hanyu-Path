@@ -131,18 +131,20 @@ export function ExploreScreen(props: {
         )}
         {section === ExploreSection.Courses && <UperCourses locale={locale} />}
         {section === ExploreSection.Express && (
-          <>
-            <PathwayList locale={locale} />
-            <ActionCard
-              artwork={<Cover kind="advisor" />}
-              tag={COPY.adviceTag[locale]}
-              title={COPY.adviceTitle[locale]}
-              body={COPY.adviceBody[locale]}
-              action={COPY.adviceCta[locale]}
-              tone={PRIMARY_TONE}
-              onPress={() => openOutbound(Outbound.UperAdvisor, uperUrl(UperLink.Advisor, locale))}
-            />
-          </>
+          <PathwayList
+            locale={locale}
+            advisor={
+              <ActionCard
+                artwork={<Cover kind="advisor" />}
+                tag={COPY.adviceTag[locale]}
+                title={COPY.adviceTitle[locale]}
+                body={COPY.adviceBody[locale]}
+                action={COPY.adviceCta[locale]}
+                tone={PRIMARY_TONE}
+                onPress={() => openOutbound(Outbound.UperAdvisor, uperUrl(UperLink.Advisor, locale))}
+              />
+            }
+          />
         )}
       </ScrollView>
     </View>

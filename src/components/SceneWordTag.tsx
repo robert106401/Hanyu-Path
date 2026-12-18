@@ -37,8 +37,6 @@ const styles = StyleSheet.create({
   wrap: { alignItems: 'center', gap: 6 },
   pill: {
     backgroundColor: SCENE_INK.bg,
-    borderColor: SCENE_INK.edge,
-    borderWidth: 1.5,
     borderRadius: RADIUS.pill,
     paddingHorizontal: 10,
     paddingVertical: 3,

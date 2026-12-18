@@ -1,7 +1,10 @@
 import { Cover } from './Cover';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { ChipRow } from '../../components/ChipRow';
+import { DropdownChip } from '../../components/DropdownChip';
+import { Tag, TagTone } from '../../components/Tag';
+import { ActionRow } from '../../components/ActionCard';
+import { FilterChip } from '../../components/ShelfControls';
 import { Text } from '../../components/Text';
 import type { Gloss, Locale } from '../../content/types';
 import { UperLink, uperUrl } from '../../partners/uper';
@@ -17,7 +20,6 @@ const COPY = {
     en: 'Live online HSK 1–4 classes in WIB evenings and weekends. Tap a class to see it and enrol on UPER’s site.',
     id: 'Kelas HSK 1–4 online live pada malam hari dan akhir pekan (WIB). Ketuk kelas untuk melihat dan mendaftar di situs UPER.',
   },
-  level: { en: 'Level', id: 'Level' },
   format: { en: 'Class type', id: 'Jenis kelas' },
   standardShort: { en: 'Standard (10–15)', id: 'Standar (10–15)' },
   smallShort: { en: 'Small group (4–6)', id: 'Kelompok kecil (4–6)' },
@@ -26,6 +28,7 @@ const COPY = {
     id: 'Tidak ada kelas yang cocok. Coba level atau jenis kelas lain.',
   },
   all: { en: 'All', id: 'Semua' },
+  anyClass: { en: 'Any class', id: 'Semua kelas' },
   standard: { en: 'Class of 10–15', id: 'Kelas 10–15 orang' },
   small: { en: 'Small group of 4–6', id: 'Kelompok kecil 4–6 orang' },
   oneToOne: { en: 'One-to-one', id: 'Privat' },
@@ -103,25 +106,29 @@ export function UperCourses(props: { locale: Locale }) {
     <View style={styles.wrap}>
       <View style={styles.providerRow}>
         <Text style={styles.provider}>UPER Education</Text>
-        <View style={styles.badge}>
-          <Text style={styles.badgeText}>{COPY.partner[locale]}</Text>
-        </View>
+        <Tag label={COPY.partner[locale]} tone={TagTone.Emphasis} />
       </View>
       <Text style={styles.body}>{COPY.intro[locale]}</Text>
-      <ChipRow
-        label={COPY.level[locale]}
-        values={levels}
-        selected={filters.level}
-        name={(v) => (v === ALL ? COPY.all[locale] : `HSK ${v}`)}
-        onSelect={(level) => setFilters({ ...filters, level })}
-      />
-      <ChipRow
-        label={COPY.format[locale]}
-        values={SIZES}
-        selected={filters.size}
-        name={(v) => (v === ALL ? COPY.all : SIZE_SHORT[v])[locale]}
-        onSelect={(size) => setFilters({ ...filters, size })}
-      />
+      {/* Level chips and the class-type dropdown share one row (Hui 12-18, F1). */}
+      <View style={styles.filters} accessibilityRole="radiogroup">
+        {levels.map((v) => (
+          <FilterChip
+            key={v}
+            label={v === ALL ? COPY.all[locale] : `HSK ${v}`}
+            on={v === filters.level}
+            onPress={() => setFilters({ ...filters, level: v })}
+          />
+        ))}
+        <DropdownChip
+          locale={locale}
+          title={COPY.format[locale]}
+          values={SIZES}
+          selected={filters.size}
+          on={filters.size !== ALL}
+          name={(v) => (v === ALL ? COPY.anyClass : SIZE_SHORT[v])[locale]}
+          onSelect={(size) => setFilters({ ...filters, size })}
+        />
+      </View>
       {shown.map((c) => (
         <ClassCard key={c.path} item={c} locale={locale} />
       ))}
@@ -163,9 +170,7 @@ function ClassCard(props: { item: UperClass; locale: Locale }) {
             <Text style={styles.size}>{SIZE_LABEL[c.size][locale]}</Text>
           </View>
           {c.teacherFromChina && (
-            <View style={styles.teacher}>
-              <Text style={styles.teacherText}>{COPY.teacher[locale]}</Text>
-            </View>
+            <Tag label={COPY.teacher[locale]} tone={TagTone.Emphasis} />
           )}
           <Text style={styles.when}>{c.starts ? fill(COPY.starts[locale], { d: dayLabel(c.starts, locale) }) : COPY.flexible[locale]}</Text>
           {when && <Text style={styles.meta}>{when} WIB</Text>}
@@ -191,13 +196,16 @@ function ClassCard(props: { item: UperClass; locale: Locale }) {
           )}
           <Text style={styles.meta}>{fill(COPY.perLesson[locale], { p: rupiah(Math.round(c.price / c.lessons)) })}</Text>
         </View>
-        <Text style={styles.view}>{COPY.view[locale]} →</Text>
+        <View style={styles.viewAction}>
+          <ActionRow label={COPY.view[locale]} />
+        </View>
       </View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
+  filters: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: SPACE.sm, marginTop: SPACE.xs },
   wrap: { gap: 10 },
   providerRow: {
     flexDirection: 'row',
@@ -206,13 +214,6 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   provider: { fontSize: 15, fontWeight: '800', color: UI.ink },
-  badge: {
-    borderRadius: RADIUS.pill,
-    paddingHorizontal: SPACE.sm,
-    paddingVertical: SPACE.xxs,
-    backgroundColor: UI.primarySoft,
-  },
-  badgeText: { fontSize: 11, fontWeight: '700', color: UI.primaryInk },
   body: { fontSize: 14, lineHeight: 20, color: UI.muted },
   card: {
     borderRadius: RADIUS.lg,
@@ -229,8 +230,6 @@ const styles = StyleSheet.create({
   level: { fontSize: 17, fontWeight: '800', color: UI.ink },
   size: { fontSize: 13, fontWeight: '700', color: UI.muted },
   // Teachers from China are what sets these classes apart (Hui 12-17), so it is a tag, not a line of small print.
-  teacher: { alignSelf: 'flex-start', marginTop: 3, borderRadius: RADIUS.pill, borderWidth: 1, borderColor: UI.primary, paddingHorizontal: SPACE.sm, paddingVertical: 1, backgroundColor: UI.primarySoft },
-  teacherText: { fontSize: 13, fontWeight: '800', color: UI.ink },
   when: { fontSize: 14, fontWeight: '700', color: UI.ink, marginTop: SPACE.xxs },
   meta: { fontSize: 13, color: UI.muted },
   cardFoot: {
@@ -243,7 +242,7 @@ const styles = StyleSheet.create({
   saving: { flexDirection: 'row', alignItems: 'baseline', gap: 6, flexWrap: 'wrap', marginTop: 1 },
   standardPrice: { fontSize: 13, color: UI.muted, textDecorationLine: 'line-through' },
   save: { fontSize: 13, fontWeight: '800', color: UI.goldInk },
-  view: { fontSize: 14, fontWeight: '800', color: UI.primaryInk },
+  viewAction: { alignSelf: 'flex-end' },
   linkRow: { paddingVertical: SPACE.xs },
   link: { fontSize: 14, fontWeight: '700', color: UI.primaryInk },
   none: {
