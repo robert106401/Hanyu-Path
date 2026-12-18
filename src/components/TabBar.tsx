@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
+import { scrollTabToTop } from './tabScroll';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { useUiPalette } from '../appearance/store';
 import { et } from '../exam/strings';
@@ -67,7 +68,9 @@ export function TabBar(props: {
     if (item === BarItem.Explore || item === BarItem.Exams) return news[item] ? 'dot' : 0;
     return 0;
   };
+  // A tap on the tab already open brings its page back to the top, as on iPhone (Hui 12-18).
   const press = (item: BarItem, on: boolean) => {
+    if (on) scrollTabToTop();
     if (item === BarItem.Explore || item === BarItem.Exams) markTabSeen(item);
     props.onChange(on && item === BarItem.Review ? props.tab : tabOf(item));
   };

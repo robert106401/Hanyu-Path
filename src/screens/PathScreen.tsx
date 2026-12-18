@@ -2,6 +2,7 @@ import { memo, useDeferredValue, useRef, useState } from 'react';
 import { EventName, LevelArea } from '../analytics/events';
 import { usageData } from '../analytics/usageData';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
+import { tabScrollRef } from '../components/tabScroll';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { levelTone, Medal } from '../celebration/art';
 import Svg, { Circle, Path } from 'react-native-svg';
@@ -362,7 +363,10 @@ const LevelPath = memo(function LevelPath(props: {
   return (
     <ScrollView
       key={viewKey}
-      ref={scrollRef}
+      ref={(view) => {
+        scrollRef.current = view;
+        return tabScrollRef(view);
+      }}
       contentContainerStyle={styles.scroll}
       onLayout={(e) => centreCurrentStop({ viewport: e.nativeEvent.layout.height })}
     >
