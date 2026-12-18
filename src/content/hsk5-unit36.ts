@@ -994,7 +994,7 @@ export const HSK5_UNIT36: Unit = {
           kind: K.NewWord,
           word: '前进',
           example: say(
-            ['队伍', '慢', '慢', '地', '向', '前', '前进', '。'],
+            ['队伍', '慢', '慢', '地', '前进', '。'],
             'The ranks slowly moved forward.',
             'Barisan perlahan bergerak maju.',
           ),
