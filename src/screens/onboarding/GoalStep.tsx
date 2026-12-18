@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { CSCA, LIFE, LineId, STUDY, WORK } from '../../content/lines';
+import { CSCA, HSK_SOFT, LIFE, LineId, STUDY, WORK } from '../../content/lines';
 import type { Gloss, Locale } from '../../content/types';
 import { colorOf } from '../lines/LineHome';
 import { ChoiceCard, StepFrame, type StepCount } from './parts';
@@ -18,7 +18,7 @@ const GOALS: readonly { line: LineId; badge: string; soft: string; title: Gloss;
   {
     line: LineId.Hsk,
     badge: '考',
-    soft: '#FDECEB',
+    soft: HSK_SOFT,
     title: { en: 'Pass HSK exams', id: 'Lulus ujian HSK' },
     detail: { en: 'Words and grammar, level by level', id: 'Kosakata dan tata bahasa, level demi level' },
   },

@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
   },
   statIcon: { height: 30, alignItems: 'center', justifyContent: 'center' },
   glyph: { fontSize: 20, fontWeight: '900', color: UI.primaryInk },
-  statValue: { fontSize: 20, fontWeight: '900' },
+  statValue: { fontSize: 22, fontWeight: '900' },
   statLabel: { fontSize: 11, fontWeight: '700', color: UI.muted, textAlign: 'center', lineHeight: 13 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 14 },
   badge: { width: '33.33%', alignItems: 'center', gap: SPACE.xs, paddingHorizontal: SPACE.xs },

@@ -115,7 +115,7 @@ const RULES: Rule[] = [
     pattern: /fontSize:\s*(?!(11|13|14|15|17|20|22|24|26|28|30|34|40)\b(?!\.))\d/,
     files: UI_CODE,
     skip: ART,
-    message: 'Font sizes come from the type scale: 11, 13, 14, 15, 17, 22, 28 for text (20 only where it already is), 20/28/40 for hanzi, 24–34 for big numbers.',
+    message: 'Font sizes come from the type scale: 11, 13, 14, 15, 17, 22, 28 for text (20 only for hanzi and glyph icons such as ✕ › ✓), 20/28/40 for hanzi, 24–34 for big numbers.',
     source: 'design-system.md §3 字号',
   },
   {

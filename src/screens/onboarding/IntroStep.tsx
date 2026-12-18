@@ -10,7 +10,7 @@ import { Button } from '../../components/ui';
 import { COURSE } from '../../content/course';
 import { EXAM_PAPERS } from '../../exam/papers';
 import { GRAMMAR_BOOK } from '../../grammar/book';
-import { LIFE, LineId, STUDY, WORK, type Line } from '../../content/lines';
+import { HSK_INK, LIFE, LineId, STUDY, WORK, type Line } from '../../content/lines';
 import { Locale, type Gloss, type HskLevel } from '../../content/types';
 import { FONT, UI, UI_FONT, type UiPalette, RADIUS, SPACE } from '../../theme';
 import { colorOf, MetroMap, SLOGAN } from '../lines/LineHome';
@@ -43,8 +43,6 @@ type Slide = {
   art: (locale: Locale, ui: UiPalette) => ReactNode;
 };
 
-/** HSK_INK is the HSK red dark enough to read as small text. */
-const HSK_INK = '#B83A32';
 
 /** VALUE is the brand page's one-line promise under the slogan. */
 const VALUE: Gloss = {
@@ -665,7 +663,7 @@ const styles = StyleSheet.create({
   // The brand page's network map takes the height left above the slogan and scales to fit it.
   hero: { flex: 1, minHeight: 150, maxHeight: 340, marginBottom: 40, justifyContent: 'center' },
   slogan: { fontFamily: FONT.hanzi, fontSize: 34, lineHeight: 44, fontWeight: '700', color: UI.ink, paddingHorizontal: SPACE.xs },
-  sloganGloss: { fontSize: 20, lineHeight: 26, fontWeight: '700', color: UI.ink, marginTop: SPACE.xxs, paddingHorizontal: SPACE.xs },
+  sloganGloss: { fontSize: 22, lineHeight: 28, fontWeight: '700', color: UI.ink, marginTop: SPACE.xxs, paddingHorizontal: SPACE.xs },
   value: { fontSize: 15, lineHeight: 23, color: UI.muted, marginTop: 10, paddingHorizontal: SPACE.xs, minHeight: 88 },
   talkPicture: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   slide: { paddingHorizontal: SPACE.xl, paddingTop: SPACE.md, paddingBottom: SPACE.sm },

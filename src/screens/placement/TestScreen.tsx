@@ -164,5 +164,5 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
   },
-  verdict: { fontSize: 20, fontWeight: '800' },
+  verdict: { fontSize: 24, fontWeight: '800' },
 });
