@@ -20,6 +20,7 @@ const STRINGS = {
   },
   realSize: { en: 'Real test: {q} questions · {m} min', id: 'Tes asli: {q} soal · {m} mnt' },
   chineseSoon: { en: 'Practice papers coming soon', id: 'Paket latihan segera hadir' },
+  shelfShort: { en: 'Practice papers for the CSCA.', id: 'Paket latihan untuk CSCA.' },
   shelfHint: {
     en: "Practice for the CSCA, the academic test many Chinese universities ask international bachelor's applicants to take. Maths, physics and chemistry can be taken in Chinese or English; check the official CSCA notice for current rules.",
     id: 'Latihan untuk CSCA, tes kemampuan akademik yang diminta banyak universitas di Tiongkok dari pendaftar S1 internasional. Matematika, fisika, dan kimia bisa dikerjakan dalam bahasa Mandarin atau Inggris; cek pengumuman resmi CSCA untuk aturan terbaru.',

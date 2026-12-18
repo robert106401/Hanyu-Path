@@ -21,6 +21,7 @@ const STRINGS = {
   courseUnits: { en: 'Your course: {done}/{total} units of this level', id: 'Kursusmu: {done}/{total} unit di level ini' },
   sectionSize: { en: '{q} Q · {m} min', id: '{q} soal · {m} mnt' },
   comingSoon: { en: 'Mock papers coming soon', id: 'Simulasi segera hadir' },
+  mockExamsShort: { en: 'Full papers in the new HSK format.', id: 'Soal lengkap format HSK baru.' },
   mockExamsHint: {
     en: 'Full papers in the new HSK format (2026): same parts, question counts and times as the real test.',
     id: 'Soal lengkap format HSK baru (2026): bagian, jumlah soal, dan waktu sama dengan ujian asli.',

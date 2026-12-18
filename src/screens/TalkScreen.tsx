@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../components/Text';
 import { Button, ButtonTone, ScreenHeader } from '../components/ui';
+import { AboutButton } from '../components/AboutButton';
 import type { Gloss, Locale } from '../content/types';
 import { COLORS, UI, RADIUS, SPACE } from '../theme';
 
@@ -9,6 +10,7 @@ import { COLORS, UI, RADIUS, SPACE } from '../theme';
 export const TALK_LABEL: Record<Locale, string> = { en: 'Talk', id: 'Bicara' };
 
 const COPY = {
+  short: { en: 'Speak out loud; the AI talks back.', id: 'Bicara nyaring; AI menjawabmu.' },
   subtitle: {
     en: 'Speak Chinese out loud. The AI listens, checks every tone and talks back at your level.',
     id: 'Bicara bahasa Mandarin dengan suara. AI mendengarkan, mengecek setiap nada, dan menjawab sesuai levelmu.',
@@ -101,7 +103,11 @@ export function TalkScreen(props: {
   const { locale } = props;
   return (
     <View style={styles.screen}>
-      <ScreenHeader title={TALK_LABEL[locale]} subtitle={COPY.subtitle[locale]} />
+      <ScreenHeader
+        title={TALK_LABEL[locale]}
+        subtitle={COPY.short[locale]}
+        about={<AboutButton locale={locale} title={TALK_LABEL[locale]} text={COPY.subtitle[locale]} />}
+      />
       <ScrollView contentContainerStyle={styles.body}>
         <View style={[styles.card, styles.nowCard]}>
           <Text style={styles.title}>{COPY.nowTitle[locale]}</Text>

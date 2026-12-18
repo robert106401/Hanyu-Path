@@ -134,7 +134,7 @@ export function MapButton(props: { locale: Locale; onPress: () => void; /** icon
       accessibilityRole="button"
       accessibilityLabel={LINE_COPY.mapTitle[props.locale]}
       onPress={props.onPress}
-      hitSlop={6}
+      hitSlop={8}
       style={({ pressed }) => [styles.mapButton, pressed && styles.pressed]}
     >
       <BrandGlyph size={16} />

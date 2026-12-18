@@ -1,12 +1,12 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { ScreenHeader } from '../components/ui';
+import { Text } from '../components/Text';
 import type { Gloss, Locale } from '../content/types';
 import { VideoShelf } from '../videos/VideoShelf';
 import { SPACE } from '../palette';
+import { UI } from '../theme';
 
 const COPY = {
-  title: { en: 'Videos', id: 'Video' },
-  subtitle: { en: 'Short dramas and explainers to watch again what you learned.', id: 'Drama pendek dan video penjelasan untuk mengulang yang sudah dipelajari.' },
+  subtitle: { en: 'Short dramas and explainers on what you learned.', id: 'Drama pendek dan penjelasan materi yang sudah dipelajari.' },
 } as const satisfies Record<string, Gloss>;
 
 /**
@@ -16,8 +16,8 @@ const COPY = {
 export function VideosScreen(props: { locale: Locale }) {
   return (
     <View style={styles.screen}>
-      <ScreenHeader title={COPY.title[props.locale]} subtitle={COPY.subtitle[props.locale]} />
       <ScrollView contentContainerStyle={styles.body}>
+        <Text style={styles.hint} numberOfLines={1}>{COPY.subtitle[props.locale]}</Text>
         <VideoShelf locale={props.locale} />
       </ScrollView>
     </View>
@@ -26,5 +26,6 @@ export function VideosScreen(props: { locale: Locale }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  body: { padding: SPACE.lg, paddingTop: SPACE.sm, paddingBottom: 40 },
+  body: { padding: SPACE.lg, paddingTop: SPACE.md, paddingBottom: 40, gap: SPACE.md },
+  hint: { fontSize: 14, lineHeight: 20, color: UI.muted },
 });

@@ -5,17 +5,24 @@ import { t } from '../i18n';
 import { UI, SPACE, RADIUS } from '../theme';
 import { SegmentedTabs } from './SegmentedTabs';
 import { Text } from './Text';
-import { Tab, type ReviewTab } from './TabBar';
+import { REVIEW_LABEL, Tab, type ReviewTab } from './TabBar';
+import { ScreenHeader } from './ui';
 
 /** VIDEOS_LABEL names the videos page on the switch. */
 const VIDEOS_LABEL: Record<Locale, string> = { en: 'Videos', id: 'Video' };
+
+/** REVIEW_HINT says in one line what the Review page holds, under its title. */
+const REVIEW_HINT: Record<Locale, string> = {
+  en: 'Go over words, grammar and mistakes.',
+  id: 'Ulangi kata, tata bahasa, dan kesalahan.',
+};
 
 /** MISTAKES_LABEL is the mistake book's short name on the switch, so four pages fit in one row. */
 const MISTAKES_LABEL: Record<Locale, string> = { en: 'Mistakes', id: 'Kesalahan' };
 
 
 /**
- * ReviewSwitch sits at the top of the Review button's page and, on the shared SegmentedTabs, flips between word review, the grammar book,
+ * ReviewSwitch heads the Review button's page: its title, one line on what it holds, then on the shared SegmentedTabs, flips between word review, the grammar book,
  * the mistake book and videos, with counts where something is waiting, so the four share one place in the bottom bar.
  */
 export function ReviewSwitch(props: { tab: ReviewTab; locale: Locale; due: number; mistakes: number; onChange: (tab: ReviewTab) => void }) {
@@ -27,6 +34,7 @@ export function ReviewSwitch(props: { tab: ReviewTab; locale: Locale; due: numbe
   ];
   return (
     <View style={styles.wrap}>
+      <ScreenHeader title={REVIEW_LABEL[props.locale]} subtitle={REVIEW_HINT[props.locale]} flush />
       <SegmentedTabs
         segments={items.map((item) => ({
           id: item.tab,

@@ -633,7 +633,7 @@ function JumpLevelCard(props: { level: HskLevel; locale: Locale; onPress: () => 
         <Text style={styles.jumpCardTitle}>{pt(props.locale, 'jumpLevelCard', { n: props.level })}</Text>
         <Text style={styles.jumpCardHint}>{pt(props.locale, 'jumpLevelHint')}</Text>
       </View>
-      <Pressable accessibilityRole="button" onPress={props.onPress} style={({ pressed }) => [styles.jumpButton, pressed && { opacity: 0.85 }]}>
+      <Pressable accessibilityRole="button" onPress={props.onPress} hitSlop={6} style={({ pressed }) => [styles.jumpButton, pressed && { opacity: 0.85 }]}>
         <Text style={styles.jumpButtonText}>{pt(props.locale, 'jumpTest')}</Text>
       </Pressable>
     </View>

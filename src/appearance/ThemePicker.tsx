@@ -24,7 +24,7 @@ const COLOUR_THEMES: readonly ThemeId[] = [ThemeId.Standard, ThemeId.Malam];
 export function ThemePicker(props: { locale: Locale }) {
   if (!THEMES_SUPPORTED && !hasIllustrations()) return null;
   return (
-    <Section title={APPEARANCE_STRINGS.title[props.locale]}>
+    <Section>
       <StylePicker locale={props.locale} />
       <PicturePicker locale={props.locale} />
     </Section>

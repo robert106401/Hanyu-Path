@@ -6,6 +6,7 @@ import { levelTint, themeOf } from '../components/levelTheme';
 import { ShelfTab } from '../components/ShelfControls';
 import { Text } from '../components/Text';
 import { Button, ButtonTone, Press3D, ScreenHeader } from '../components/ui';
+import { AboutButton } from '../components/AboutButton';
 import { useThemeStyle } from '../appearance/store';
 import { COURSE } from '../content/course';
 import { CSCA } from '../content/lines';
@@ -58,7 +59,17 @@ export function ExamsScreen(props: Props) {
   };
   return (
     <View style={styles.screen}>
-      <ScreenHeader title={et(props.locale, 'mockExams')} subtitle={shelf === CSCA_SHELF ? ct(props.locale, 'shelfHint') : et(props.locale, 'mockExamsHint')} />
+      <ScreenHeader
+        title={et(props.locale, 'mockExams')}
+        subtitle={shelf === CSCA_SHELF ? ct(props.locale, 'shelfShort') : et(props.locale, 'mockExamsShort')}
+        about={
+          <AboutButton
+            locale={props.locale}
+            title={shelf === CSCA_SHELF ? 'CSCA' : et(props.locale, 'mockExams')}
+            text={shelf === CSCA_SHELF ? ct(props.locale, 'shelfHint') : et(props.locale, 'mockExamsHint')}
+          />
+        }
+      />
       <ShelfTabs selected={shelf} exams={props.exams} locale={props.locale} onSelect={showShelf} />
       <ScrollView contentContainerStyle={styles.body}>
         {shelf === CSCA_SHELF ? (

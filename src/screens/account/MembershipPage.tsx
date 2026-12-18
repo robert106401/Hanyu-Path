@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { Text } from '../../components/Text';
-import { Button, ButtonTone, Chip, ScreenHeader, useCardShape } from '../../components/ui';
+import { Button, ButtonTone, Chip, useCardShape } from '../../components/ui';
 import type { Gloss, Locale } from '../../content/types';
 import { COLORS, UI, RADIUS, SPACE } from '../../theme';
 import { Link } from './AuthPanel';
@@ -144,7 +144,6 @@ export function MembershipPage(props: { locale: Locale; signedIn: boolean; onSig
   const { locale } = props;
   return (
     <>
-      <ScreenHeader title={MEMBERSHIP_COPY.title[locale]} />
       <View style={[styles.trial, useCardShape()]}>
         <Chip label={MEMBERSHIP_COPY.trial[locale]} bg={UI.primary} ink={UI.surface} />
         <Text style={styles.head} accessibilityRole="header">

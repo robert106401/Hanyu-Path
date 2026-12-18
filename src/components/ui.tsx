@@ -413,19 +413,27 @@ export function SpeechBubble(props: { children: ReactNode; tail?: boolean }) {
 }
 
 /**
- * ScreenHeader is the large title at the top of each home tab, so Words, the
- * mistake book and Exams share one size, spacing and place for a counter.
+ * ScreenHeader is the large title at the top of each tab page (every tab but Learn), so they share
+ * one size, spacing and place for a counter. Its description is one line at most; a longer one goes
+ * behind the optional about button.
  */
-export function ScreenHeader(props: { title: string; subtitle?: string; right?: ReactNode }) {
+export function ScreenHeader(props: { title: string; subtitle?: string; right?: ReactNode; /** flush drops the side padding, for a header inside a padded block. */ flush?: boolean; /** about sits after the one-line subtitle, such as an AboutButton for the longer story. */ about?: ReactNode }) {
   return (
-    <View style={styles.screenHeader}>
+    <View style={[styles.screenHeader, props.flush && styles.flush]}>
       <View style={styles.screenHeaderRow}>
         <Text style={styles.screenTitle} accessibilityRole="header">
           {props.title}
         </Text>
         {props.right}
       </View>
-      {props.subtitle && <Text style={styles.screenSubtitle}>{props.subtitle}</Text>}
+      {props.subtitle && (
+        <View style={styles.screenSubtitleRow}>
+          <Text style={styles.screenSubtitle} numberOfLines={1}>
+            {props.subtitle}
+          </Text>
+          {props.about}
+        </View>
+      )}
     </View>
   );
 }
@@ -541,9 +549,11 @@ const styles = StyleSheet.create({
     paddingVertical: SPACE.md,
   },
   screenHeader: { paddingHorizontal: SPACE.xl, paddingTop: SPACE.lg, paddingBottom: 10, gap: SPACE.xs },
+  flush: { paddingHorizontal: 0, paddingTop: 0 },
   screenHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 36 },
   screenTitle: { flex: 1, fontSize: 26, lineHeight: 34, fontWeight: '900' },
-  screenSubtitle: { fontSize: 14, lineHeight: 20, color: UI.muted, fontWeight: '600' },
+  screenSubtitleRow: { flexDirection: 'row', alignItems: 'center' },
+  screenSubtitle: { flexShrink: 1, fontSize: 14, lineHeight: 20, color: UI.muted, fontWeight: '600' },
   title: { fontSize: 22, lineHeight: 30, fontWeight: '900', marginBottom: SPACE.lg },
   chip: { borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: SPACE.xs, alignSelf: 'flex-start' },
   chipText: { fontSize: 13, fontWeight: '900', letterSpacing: 0.5, textTransform: 'uppercase' },

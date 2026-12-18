@@ -38,7 +38,7 @@
 | G2 | 主按钮唯一 | 每屏最多一个实心主按钮，颜色永远是主色，不随线路、级别、主题改变色相。 |
 | G3 | 选中态只有两种 | 同级视图切换用 `SegmentedTabs`（白色浮起）；筛选和级别选择用 `FilterChip` 一种画法。不再出现黑底实心、彩色描边等第三种。 |
 | G4 | 位置用站点条 | “我在这条线的哪一段”只用一个站点条组件表示，HSK（HSK 1–6 六站）和各专线共用；线路色只在这里出现。 |
-| G5 | 页面骨架 | 标签页 = 页头（标题行 + 可选右侧动作）+ 最多两行控件 + 内容；二级页 = ‹ + 标题。 |
+| G5 | 页面骨架 | 标签页 = 页头（标题行 + 可选右侧动作）+ 最多两行控件 + 内容；二级页 = ‹ + 标题（同一行，`PageTop`）。 |
 | G6 | 字号七级、字重三档 | Display 28 / Title 22 / Headline 17 / Body 15 / Callout 14 / Caption 13 / Micro 11；汉字另有 40 / 28 / 20。字重 400 / 600 / 700，800 只给数字。不用半号字号（12.5 等）。 |
 | G7 | 间距和圆角 | 间距 4 · 8 · 12 · 16 · 24 · 32 · 48；圆角 8 · 12 · 16 · 全圆。颜色只用 `UI.*` 令牌，不写死色值。 |
 | G8 | 反馈三段 | 答错 = 判定 + 正确答案（带拼音、可播放）+ 一句为什么（可进语法卡）。答案已在屏上（如选择题标出正确项）时可省略第二段。答对只给判定。 |
@@ -190,7 +190,12 @@ Hui 12-17 同时定：
 - 首页顶部常驻线路切换（`LineSwitch`，HSK 与各专线并列，选为目标的线带小星），线路图从顶栏 Map 按钮打开。
 - 分段标签（12-17 Hui 定）：标签页顶部在同级视图之间切换，一律用共用组件 `SegmentedTabs`（灰色轨道、选中段白底浮起），Learn 的线路切换和 Explore 的分区（Courses · Express Line · Study in China）都用它，不再用描边气泡。Review 顶部的 Words · Grammar · Mistakes · Videos 也用它（`ReviewSwitch` 只负责数字角标）。
 - 级别标签和筛选气泡（G3）：选“哪一级/哪条线的架子”用共用 `ShelfTab`（名称 + 一行小字，如 0/306、0/3），Words、Grammar、Exams 都用它；一行必须全部露出时传 `fit`（Exams 的 HSK 1–6 + CSCA）。列表筛选只用 `FilterChip`（`ChipRow` 是带小标题的一排 `FilterChip`），Review、考后回顾、Explore 课程和院校筛选同一种画法。两者选中都是主色浅底 + 主色文字（`UI.primarySoft` / `UI.primaryInk`），不用黑底实心、级别彩色描边或绿色描边。Kids 主题的 Exams 保留彩色级别块。
-- 触控高度（G12）：分段标签每段和筛选气泡本体 36pt，用 `hitSlop` 上下各补 4pt 到 44pt；新做的可点元素不到 44pt 时同样补足，不靠缩小间距。
+- 触控高度（G12）：分段标签每段和筛选气泡本体 36pt，用 `hitSlop` 上下各补 4pt 到 44pt；新做的可点元素不到 44pt 时同样补足，不靠缩小间距。12-18 Hui 定（H1）：外观不变，只扩大点按区域，顶栏 Map、Jump test 按钮、文字链接 `Link` 都用 `hitSlop` 补到 ≥44pt；返回箭头一律用 `NavButton`（本体 44pt）。
+
+- 页头（12-18 Hui 定 D1–D4、C1）：
+  - Learn 以外的每个标签页（Review、Exams、Explore、Talk）顶部都有大标题 `ScreenHeader`；Review 的大标题在 Words · Grammar · Mistakes · Videos 分段上面，四个子页自己不再放大标题（Videos 只留一行灰字说明）。
+  - 页头说明最多一行（`ScreenHeader` 的 subtitle 只显示一行）；更长的说明（考试是什么、规则来源等）放在行尾 ⓘ（`AboutButton`），点开半屏面板看完整文字。Explore 的说明只在页头出现一次，三个分区不重复。
+  - 从别处进入的页面（Me 和 Me 的所有二级页：Achievements、Membership、My learning lines、Appearance、Software version、Privacy）顶部用 `PageTop`：返回箭头和页面标题在同一行，右侧可放一个动作（如 My learning lines 的 Map）。页面内容里不再重复放标题。
 - 单元列表默认折叠（12-17 Hui 定）：HSK 主线和各专线一样，只有当前单元展开，其他单元收成一行（单元号、进度、标题、奖牌/印章、箭头），点单元卡片展开或收起。打开页面直接定位到当前单元。这样既一眼看清全级结构，也不用一次画出整级的所有课（见 `PathScreen.tsx` 的 `LevelPath`、`LineHome.tsx` 的 `StopCard`）。
 - 首次打开的顺序：介绍页（品牌+产品价值）→ 登录前门（Google / 邮箱 / 游客）→ 学习目的（可多选）→ 选级别 → 线路图 → 首页。登录页之前的介绍页不放“Already have an account? Sign in”。
 
