@@ -2,25 +2,25 @@ import { memo, useDeferredValue, useRef, useState } from 'react';
 import { EventName, LevelArea } from '../analytics/events';
 import { usageData } from '../analytics/usageData';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
-import Animated, { Easing, FadeIn, FadeInDown, Keyframe } from 'react-native-reanimated';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import { levelTone, Medal } from '../celebration/art';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { Lantern } from '../components/characters';
 import { Decor, PandaPose, PathDecor, PathPanda } from '../components/pathArt';
 import { FlipText, flipDirection } from '../components/FlipText';
 import { Text } from '../components/Text';
-import { Chip, Coin, Flame, Press3D, SpeechBubble } from '../components/ui';
+import { Chip, Coin, Flame, Press3D, SpeechBubble, useCardShape } from '../components/ui';
 import { COURSE, unitNumber } from '../content/course';
 import { Locale, type Gloss, type HskLevel, type Lesson, type Unit } from '../content/types';
 import { themeOf } from '../components/levelTheme';
 import { t } from '../i18n';
 import { LocaleSwitch } from '../components/LocaleSwitch';
 import type { Progress } from '../state/progress';
-import { COLORS, lineInk, UI, FONT, ThemeStyle, RADIUS, SPACE } from '../theme';
+import { COLORS, lineInk, lineSoft, UI, FONT, ThemeStyle, RADIUS, SPACE } from '../theme';
 import { useHomeLayout, useThemeStyle, useUiPalette } from '../appearance/store';
 import { HomeLayout } from '../appearance/themes';
-import { getWord } from '../content/words';
-import { CSCA, LIFE, LineId, STUDY, WORK } from '../content/lines';
+import { CSCA, HSK_INK, HSK_RED, HSK_SOFT, LIFE, LineId, STUDY, WORK } from '../content/lines';
+import { UnitHead, UnitTone } from '../components/UnitHead';
 import { STAGES } from '../content/stages';
 import { currentLesson, currentLevel, currentStageIndex, LessonState, lessonState, levelPassed, passedLessons, unitFinished, unitPassed, unitsToSkip } from '../state/course';
 import { JumpSheet } from './placement/JumpSheet';
@@ -29,7 +29,8 @@ import { at } from '../account/strings';
 import { AccountAvatar } from './account/AccountAvatar';
 import { CampusMap, colorOf, ExamHall, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
 import { StationStrip } from '../components/StationStrip';
-import { EASE_OUT, fadeIn, popIn } from '../components/motion';
+import { fadeIn, popIn } from '../components/motion';
+import { Arrival, CheckIcon, LessonStep, LockIcon, STEP, STEP_CARD } from '../components/LessonStep';
 
 /** NodeState is a lesson stop's look; it is the lesson's place in the course (done, tested out, next, locked). */
 const NodeState = LessonState;
@@ -82,8 +83,6 @@ const LEVEL_NAMES: Record<number, Gloss> = {
 /** LEVEL_COPY holds the home screen's level wording. */
 const LEVEL_COPY = {
   nextLevel: { en: 'Next level', id: 'Level berikutnya' },
-  mixedPractice: { en: 'Mixed practice of the whole unit', id: 'Latihan campuran satu unit' },
-  words: { en: 'words', id: 'kata' },
 } satisfies Record<string, Gloss>;
 
 /** LEVELS lists the HSK levels the course covers, in order. */
@@ -126,10 +125,6 @@ const TRAIL_WIDTH = 320;
 /** NODE_CENTER is how far below its row's top a lesson stop's circle centre sits (ring margin + half ring). */
 const NODE_CENTER = 70;
 
-/** STEP is the height of one lesson row in the refined look's timeline, gap included. */
-const STEP = 74;
-/** STEP_CARD is the height of a timeline lesson card; its middle is where the stop is centred. */
-const STEP_CARD = 62;
 
 /** GEOMETRY is where each layout puts its lesson stops, for centring the current one on screen. */
 const GEOMETRY: Record<HomeLayout, { row: number; center: number }> = {
@@ -674,66 +669,28 @@ function NextLevel(props: { level: HskLevel; locale: Locale; onSelect: (level: H
   );
 }
 
-function LockIcon(props: { color: string; size?: number }) {
-  const size = props.size ?? 12;
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24">
-      <Path d="M7 10V7a5 5 0 0 1 10 0v3" stroke={props.color} strokeWidth={3} fill="none" />
-      <Path d="M5 10h14v11H5z" fill={props.color} />
-    </Svg>
-  );
-}
-
-function CheckIcon(props: { color: string; size?: number }) {
-  const size = props.size ?? 12;
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24">
-      <Path d="M5 12.5l4.5 4.5L19 7.5" stroke={props.color} strokeWidth={3.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-    </Svg>
-  );
-}
-
 /**
- * UnitCard is the refined look's unit header: a plain card with the level tag, the
- * unit's title and scene, a slim progress bar and the unit's emblem as a small seal at the top right.
+ * UnitCard is the refined look's unit header, in the same UnitHead as every line's units (Hui 12-18, B2):
+ * the emblem in a square, the title, and level, unit number and progress on one line. A closed unit is
+ * that one row; the open one adds its scene underneath (HSK units have no "after this you can" line yet).
  */
 function UnitCard(props: { unit: Unit; index: number; done: number; skipped: boolean; open: boolean; locale: Locale }) {
   const { unit, locale } = props;
-  const theme = themeOf(unit.level);
   const total = unit.lessons.length;
-  const complete = props.done === total;
-  // A closed unit is a slim row, so a level's units read as a table of contents; the open one shows its scene too.
-  const closed = !props.open;
+  const skipped = props.skipped ? ` · ${pt(locale, 'skippedTag')}` : '';
   return (
-    <View style={[styles.unitCard, closed && styles.unitCardClosed]}>
-      <View style={styles.bannerText}>
-        <Text style={[styles.unitKicker, { color: theme.edge }]}>
-          HSK {unit.level} · {t(locale, 'unit')} {unitNumber(unit) ?? props.index + 1}
-          {props.skipped && <Text style={{ color: UI.muted }}> · {pt(locale, 'skippedTag')}</Text>}
-          {closed && <Text style={{ color: UI.muted }}> · {props.done}/{total}</Text>}
-        </Text>
-        <Text style={[styles.unitTitle, closed && styles.unitTitleClosed]}>{unit.title[locale]}</Text>
-        {!closed && <Text style={styles.unitScene}>{unit.scene[locale]}</Text>}
-        {!closed && (
-        <View style={styles.unitMeter}>
-          <View style={styles.unitMeterTrack}>
-            <View style={[styles.unitMeterFill, { width: `${(props.done / total) * 100}%`, backgroundColor: theme.bg }]} />
-          </View>
-          <Text style={styles.unitMeterCount}>
-            {props.done}/{total}
-          </Text>
-          <UnitChevron open={props.open} color={UI.muted} />
-        </View>
-        )}
-      </View>
-      {complete ? (
-        <Medal emblem={unit.emblem} tone={levelTone(unit.level)} size={closed ? 36 : 48} />
-      ) : (
-        <View style={[styles.emblemTile, closed && styles.emblemTileClosed, { borderColor: theme.edge }]}>
-          <Text style={[styles.emblemText, { color: theme.edge }]}>{unit.emblem}</Text>
-        </View>
-      )}
-      {closed && <UnitChevron open={false} color={UI.muted} />}
+    <View style={[styles.unitCard, useCardShape()]}>
+      <UnitHead
+        emblem={unit.emblem}
+        title={unit.title[locale]}
+        detail={`HSK ${unit.level} · ${t(locale, 'unit')} ${unitNumber(unit) ?? props.index + 1} · ${props.done}/${total}${skipped}`}
+        tone={props.done === total ? UnitTone.Done : UnitTone.Open}
+        color={HSK_RED}
+        soft={lineSoft(LineId.Hsk, HSK_SOFT)}
+        ink={lineInk(LineId.Hsk, HSK_INK)}
+        right={<UnitChevron open={props.open} color={UI.muted} />}
+      />
+      {props.open && <Text style={styles.unitScene}>{unit.scene[locale]}</Text>}
     </View>
   );
 }
@@ -746,148 +703,6 @@ function UnitChevron(props: { open: boolean; color: string }) {
     </Svg>
   );
 }
-
-/**
- * LessonStep is one lesson in the refined look's timeline: a numbered stop on a rail
- * beside a card with the lesson's title and the words it teaches. The current lesson
- * is outlined and carries the start button; locked ones are greyed out.
- */
-function LessonStep(props: {
-  lesson: Lesson;
-  number: number;
-  last: boolean;
-  locale: Locale;
-  state: NodeState;
-  /** arrival marks the stop just left or just reached, when the learner comes back from finishing a lesson. */
-  arrival?: Arrival;
-  /** onPress starts the lesson, or offers a jump test past a locked one; without it the step does nothing. */
-  onPress?: () => void;
-}) {
-  const { lesson, locale, state } = props;
-  const done = state === NodeState.Done;
-  const leaving = done && props.arrival === Arrival.Left;
-  const reaching = state === NodeState.Current && props.arrival === Arrival.Reached;
-  // A stop being reached starts plain and lights up as the dot arrives.
-  const current = state === NodeState.Current && !reaching;
-  const locked = state === NodeState.Locked;
-  const skipped = state === NodeState.Skipped;
-  const words = lesson.teaches.map((id) => getWord(id).hanzi);
-  const about = words.length === 0
-    ? LEVEL_COPY.mixedPractice[locale]
-    : `${words.length} ${LEVEL_COPY.words[locale]} · ${words.slice(0, 4).join(' ')}${words.length > 4 ? ' …' : ''}`;
-  const detail = skipped ? `${pt(locale, 'skippedTag')} · ${about}` : about;
-  return (
-    <View style={styles.step}>
-      <View style={styles.rail}>
-        {!props.last && <View style={[styles.railLine, done && !leaving && { backgroundColor: UI.primary }]} />}
-        {!props.last && leaving && (
-          <View style={[styles.railLine, styles.railClip]}>
-            <Animated.View entering={RAIL_FILL} style={styles.railFill} />
-          </View>
-        )}
-        {!props.last && leaving && <Animated.View entering={RIDER} style={styles.rider} />}
-        <View
-          style={[
-            styles.stop,
-            done && !leaving && { backgroundColor: UI.primary, borderColor: UI.primary },
-            (current || leaving) && { borderColor: UI.primary, backgroundColor: UI.surface },
-            skipped && styles.stopSkipped,
-          ]}
-        >
-          {skipped ? (
-            <CheckIcon color={UI.primary} />
-          ) : done && !leaving ? (
-            <CheckIcon color="#fff" />
-          ) : (
-            <Text style={[styles.stopText, current && { color: UI.primaryInk }]}>{props.number}</Text>
-          )}
-          {leaving && (
-            <Animated.View entering={popIn(ARRIVAL.start)} style={[styles.stopCover, { backgroundColor: UI.primary }]}>
-              <CheckIcon color="#fff" />
-            </Animated.View>
-          )}
-          {reaching && (
-            <Animated.View entering={LIGHT_UP} style={[styles.stopCover, styles.stopCoverRing]}>
-              <Text style={[styles.stopText, { color: UI.primaryInk }]}>{props.number}</Text>
-            </Animated.View>
-          )}
-        </View>
-      </View>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={lesson.title[locale]}
-        disabled={!props.onPress}
-        onPress={props.onPress}
-        style={({ pressed }) => [
-          styles.stepCard,
-          current && styles.stepCardOn,
-          locked && styles.stepCardLocked,
-          pressed && { opacity: 0.85 },
-        ]}
-      >
-        {leaving && <Animated.View entering={GLOW_OFF} pointerEvents="none" style={[styles.stepGlow, styles.stepCardOn, styles.gone]} />}
-        {reaching && <Animated.View entering={LIGHT_UP} pointerEvents="none" style={[styles.stepGlow, styles.stepCardOn]} />}
-        <View style={styles.stepText}>
-          <Text numberOfLines={1} style={[styles.stepTitle, locked && { color: UI.muted }]}>
-            {lesson.title[locale]}
-          </Text>
-          <Text numberOfLines={1} style={styles.stepDetail}>
-            {detail}
-          </Text>
-        </View>
-        {(current || reaching) && (
-          <Animated.View entering={reaching ? LIGHT_UP : undefined} style={styles.stepStart}>
-            <Text style={styles.stepStartText}>{t(locale, 'start')}</Text>
-          </Animated.View>
-        )}
-        {locked && <LockIcon color={UI.lockedEdge} />}
-      </Pressable>
-    </View>
-  );
-}
-
-/**
- * Arrival is a stop's part in the move after a first-time finish: the stop just left fills and ticks,
- * a dot runs down the rail to the next stop, and that stop and its card light up as the dot arrives.
- */
-const Arrival = { Left: 'left', Reached: 'reached' } as const;
-type Arrival = (typeof Arrival)[keyof typeof Arrival];
-
-/**
- * ARRIVAL is the move's timing in ms: a pause for the screen to settle, the tick, the run down the rail and
- * the light-up. It all eases to a stop with no overshoot, in about a second and a half.
- */
-const ARRIVAL = { start: 250, tick: 240, run: 640, light: 320 };
-const RUN_AT = ARRIVAL.start + ARRIVAL.tick;
-const REACH_AT = RUN_AT + ARRIVAL.run;
-/** RUN eases in and out, like a train leaving one station and pulling into the next. */
-const RUN = Easing.inOut(Easing.cubic);
-
-/** RAIL_FILL draws the line between the two stops, top to bottom, behind the running dot. */
-const RAIL_FILL = new Keyframe({
-  0: { transform: [{ translateY: -STEP }] },
-  100: { transform: [{ translateY: 0 }], easing: RUN },
-})
-  .delay(RUN_AT)
-  .duration(ARRIVAL.run);
-
-/** RIDER is the dot that runs from the stop just left to the next one, then fades into it. */
-const RIDER = new Keyframe({
-  0: { opacity: 0, transform: [{ translateY: 0 }] },
-  8: { opacity: 1, transform: [{ translateY: STEP * 0.04 }] },
-  80: { opacity: 1, transform: [{ translateY: STEP }], easing: RUN },
-  100: { opacity: 0, transform: [{ translateY: STEP }] },
-})
-  .delay(RUN_AT)
-  .duration(ARRIVAL.run * 1.25);
-
-/** LIGHT_UP fades in the reached stop's ring, card outline and Start button as the dot arrives. */
-const LIGHT_UP = FadeIn.delay(REACH_AT).duration(ARRIVAL.light).easing(EASE_OUT);
-
-/** GLOW_OFF lets the outline leave the card just finished as its stop ticks; the glow's own style keeps it gone afterwards. */
-const GLOW_OFF = new Keyframe({ 0: { opacity: 1 }, 100: { opacity: 0, easing: EASE_OUT } })
-  .delay(ARRIVAL.start)
-  .duration(ARRIVAL.tick + ARRIVAL.run / 2);
 
 /** Trail draws the winding dotted road that links the lesson stops; the walked part is gold. */
 function Trail(props: { offsets: readonly number[]; doneCount: number }) {
@@ -1002,7 +817,6 @@ const styles = StyleSheet.create({
   stale: { opacity: 0.35 },
   pathSlot: { flex: 1 },
   screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  stopSkipped: { borderColor: UI.primary, borderStyle: 'dashed', backgroundColor: UI.surface },
   jumpCard: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1098,84 +912,12 @@ const styles = StyleSheet.create({
   bannerHanzi: { fontSize: 46, lineHeight: 56, fontFamily: FONT.hanzi, color: '#ffffff55', fontWeight: '900' },
   bannerLantern: { position: 'absolute', top: -4, right: -4 },
   path: { alignItems: 'center', marginTop: SPACE.xxl },
-  unitCard: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 14,
-    padding: SPACE.lg,
-    borderRadius: RADIUS.lg,
-    borderWidth: 1.5,
-    borderColor: UI.line,
-    backgroundColor: UI.surface,
-  },
-  unitCardClosed: { alignItems: 'center', paddingVertical: SPACE.md, marginBottom: 10 },
-  unitTitleClosed: { fontSize: 17, lineHeight: 23 },
-  emblemTileClosed: { minWidth: 38, height: 38 },
-  unitKicker: { fontSize: 13, fontWeight: '700' },
-  unitTitle: { fontSize: 22, lineHeight: 28, fontWeight: '700' },
-  unitScene: { fontSize: 14, lineHeight: 20, color: UI.muted },
-  unitMeter: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 6 },
-  unitMeterTrack: { flex: 1, height: 6, borderRadius: 3, backgroundColor: UI.line, overflow: 'hidden' },
-  unitMeterFill: { height: '100%', borderRadius: 3 },
-  unitMeterCount: { fontSize: 13, fontWeight: '600', color: UI.muted },
+  unitCard: { borderRadius: RADIUS.lg, borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface, marginBottom: 10, overflow: 'hidden' },
+  unitScene: { fontSize: 14, lineHeight: 20, color: UI.muted, paddingHorizontal: SPACE.md, paddingBottom: SPACE.md, marginTop: -SPACE.xs },
   // A small seal in the card's top-right corner: a thin level-coloured frame around the unit's hanzi.
-  emblemTile: { minWidth: 46, height: 46, paddingHorizontal: 6, borderRadius: RADIUS.md, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', opacity: 0.9 },
-  emblemText: { fontFamily: FONT.hanzi, fontSize: 17, lineHeight: 24, fontWeight: '700' },
   timeline: { marginTop: 14, marginBottom: 18 },
   chevronOpen: { transform: [{ rotate: '90deg' }] },
   unitCountRow: { flexDirection: 'row', alignItems: 'center', gap: SPACE.sm },
-  step: { flexDirection: 'row', height: STEP },
-  rail: { width: 40, alignItems: 'center' },
-  railLine: { position: 'absolute', top: STEP_CARD / 2, bottom: -STEP_CARD / 2, width: 2, backgroundColor: UI.line },
-  railClip: { backgroundColor: 'transparent', overflow: 'hidden' },
-  railFill: { position: 'absolute', top: 0, left: 0, right: 0, height: STEP, backgroundColor: UI.primary },
-  // The running dot starts on the stop just left: its centre on the rail, level with the stop's centre.
-  rider: {
-    position: 'absolute',
-    top: STEP_CARD / 2 - 5,
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: UI.primary,
-    borderWidth: 2,
-    borderColor: UI.surface,
-  },
-  stopCover: { position: 'absolute', top: -2, left: -2, right: -2, bottom: -2, borderRadius: RADIUS.lg, alignItems: 'center', justifyContent: 'center' },
-  stopCoverRing: { borderWidth: 2, borderColor: UI.primary, backgroundColor: UI.surface },
-  gone: { opacity: 0 },
-  stepGlow: { position: 'absolute', top: -1.5, left: -1.5, right: -1.5, bottom: -1.5, borderRadius: RADIUS.lg },
-  stop: {
-    marginTop: STEP_CARD / 2 - 14,
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    borderWidth: 2,
-    borderColor: UI.stroke,
-    backgroundColor: UI.locked,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  stopText: { fontSize: 13, fontWeight: '700', color: UI.muted },
-  stepCard: {
-    flex: 1,
-    height: STEP_CARD,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACE.md,
-    marginLeft: SPACE.sm,
-    paddingHorizontal: 14,
-    borderRadius: RADIUS.lg,
-    borderWidth: 1.5,
-    borderColor: UI.line,
-    backgroundColor: UI.surface,
-  },
-  stepCardOn: { borderColor: UI.primary, borderWidth: 2, backgroundColor: UI.primarySoft },
-  stepCardLocked: { backgroundColor: 'transparent' },
-  stepText: { flex: 1, gap: SPACE.xxs },
-  stepTitle: { fontSize: 15, fontWeight: '600' },
-  stepDetail: { fontSize: 13, color: UI.muted },
-  stepStart: { backgroundColor: UI.primary, borderRadius: RADIUS.md, paddingHorizontal: 14, paddingVertical: SPACE.sm },
-  stepStartText: { color: '#fff', fontSize: 14, fontWeight: '700' },
   trail: { position: 'absolute', top: 0, left: '50%', marginLeft: -TRAIL_WIDTH / 2 },
   node: { alignItems: 'center', width: 150, height: ROW, justifyContent: 'flex-start' },
   ring: { width: 92, height: 92, borderRadius: 46, alignItems: 'center', justifyContent: 'center', marginTop: SPACE.xxl },

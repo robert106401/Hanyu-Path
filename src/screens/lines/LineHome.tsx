@@ -5,6 +5,9 @@ import { BrandGlyph } from '../../brand/Brand';
 import { Text } from '../../components/Text';
 import { StationStrip, type Station } from '../../components/StationStrip';
 import { SegmentedTabs } from '../../components/SegmentedTabs';
+import { UnitGoal, UnitHead, UnitTone } from '../../components/UnitHead';
+import { LessonStep } from '../../components/LessonStep';
+import { LessonState } from '../../state/course';
 import { useCardShape } from '../../components/ui';
 import { EXPLORE_LABEL } from '../../components/TabBar';
 import { SCENE_INK, SceneWordTag } from '../../components/SceneWordTag';
@@ -32,7 +35,6 @@ const LINE_COPY = {
   units: { en: 'units', id: 'unit' },
   goal: { en: 'After this you can', id: 'Setelah ini kamu bisa' },
   start: { en: 'Start', id: 'Mulai' },
-  review: { en: 'Review', id: 'Ulang' },
   suggest: { en: 'Suggested level', id: 'Level yang disarankan' },
   early: {
     en: 'This line works best once you finish HSK',
@@ -42,22 +44,19 @@ const LINE_COPY = {
   forkLife: { en: 'Daily life line is open', id: 'Jalur hidup sehari-hari sudah terbuka' },
   forkWork: { en: 'Work line is open', id: 'Jalur kerja sudah terbuka' },
   forkStudy: { en: 'Study in China line is open', id: 'Jalur kuliah di Tiongkok sudah terbuka' },
-  campus: { en: 'Haichuan University · Hangzhou', id: 'Universitas Haichuan · Hangzhou' },
   exploreTitle: {
     en: 'Free scholarship check, universities, scholarships and advisors',
     id: 'Cek beasiswa gratis, universitas, beasiswa, dan konsultan',
   },
   exploreLink: { en: 'Open in', id: 'Buka di' },
-  story: { en: "Rizky and Ayu's year", id: 'Setahun Rizky dan Ayu' },
-  cscaTitle: { en: 'CSCA · China Scholastic Competency Assessment', id: 'CSCA · Tes Kompetensi Akademik Tiongkok' },
+  studyStory: { en: "Rizky and Ayu's year · Haichuan University, Hangzhou", id: 'Setahun Rizky dan Ayu · Universitas Haichuan, Hangzhou' },
   cscaSoon: { en: 'Practice for this subject is coming soon.', id: 'Latihan untuk mata uji ini segera hadir.' },
   cscaLink: { en: 'Applying to a degree? CSCA prep is its own line', id: 'Mau daftar S1? Persiapan CSCA ada di jalurnya sendiri' },
   cscaOpen: { en: 'Open CSCA', id: 'Buka CSCA' },
   forkHint: { en: 'Put what you learned to use →', id: 'Pakai yang sudah kamu pelajari →' },
-  company: { en: 'Haixing Tech · Jakarta office', id: 'Haixing Tech · Kantor Jakarta' },
+  workStory: { en: "Dewi's story · Haixing Tech, Jakarta", id: 'Kisah Dewi · Haixing Tech, Jakarta' },
   packs: { en: 'Role packs', id: 'Paket peran' },
   departments: { en: 'departments', id: 'departemen' },
-  dewi: { en: "Dewi's story", id: 'Kisah Dewi' },
   lessons: { en: 'lessons', id: 'pelajaran' },
 } satisfies Record<string, Gloss>;
 
@@ -349,12 +348,16 @@ type StopState = (typeof StopState)[keyof typeof StopState];
 
 type LineHomeProps = { line: Line; completed: readonly string[]; locale: Locale; onStart: (lesson: Lesson) => void };
 
-/** EarlyNote tells a learner who has not finished the suggested HSK level yet that the line may feel hard. */
+/**
+ * EarlyNote tells a learner who has not finished the suggested HSK level yet that the line may feel hard.
+ * It is a quiet grey note with the line's colour as a dot (Hui 12-18, B4): advice, not a warning.
+ */
 function EarlyNote(props: { line: Line; completed: readonly string[]; locale: Locale }) {
   if (levelDone(props.line.opensAfter, props.completed)) return null;
   return (
-    <View style={[styles.early, { backgroundColor: lineSoft(props.line.id, props.line.soft) }]}>
-      <Text style={[styles.earlyText, { color: lineInk(props.line.id, props.line.edge) }]}>
+    <View style={styles.early}>
+      <View style={[styles.earlyDot, { backgroundColor: props.line.color }]} />
+      <Text style={styles.earlyText}>
         {LINE_COPY.early[props.locale]} {props.line.opensAfter}. {LINE_COPY.earlyTail[props.locale]}
       </Text>
     </View>
@@ -492,64 +495,47 @@ function StopCard(props: LineHomeProps & { stop: LineStop; state: StopState }) {
         accessibilityLabel={stop.title[locale]}
         disabled={soon}
         onPress={() => setExpanded((e) => !e)}
-        style={styles.stopHead}
       >
-        <View style={[styles.stopIcon, { backgroundColor: soon ? UI.locked : state === StopState.Done ? line.color : lineSoft(line.id, line.soft) }]}>
-          <Text style={[styles.stopEmblem, { color: state === StopState.Done ? '#fff' : soon ? UI.muted : lineInk(line.id, line.edge) }]}>
-            {unit?.emblem ?? '·'}
-          </Text>
-        </View>
-        <View style={styles.flex}>
-          <Text style={[styles.stopTitle, soon && { color: UI.muted }]}>{stop.title[locale]}</Text>
-          <Text style={styles.stopDetail}>
-            HSK {stop.level}
-            {unit ? ` · ${done}/${unit.lessons.length} ${LINE_COPY.lessons[locale]}` : ` · ${LINE_COPY.soon[locale]}`}
-          </Text>
-        </View>
-        {state === StopState.Next && !expanded && (
-          <View style={styles.pill}>
-            <Text style={styles.pillText}>{LINE_COPY.start[locale]}</Text>
-          </View>
-        )}
-        {state === StopState.Done && <Text style={styles.tick}>✓</Text>}
+        <UnitHead
+          emblem={unit?.emblem ?? '·'}
+          title={stop.title[locale]}
+          detail={`HSK ${stop.level}${unit ? ` · ${done}/${unit.lessons.length} ${LINE_COPY.lessons[locale]}` : ` · ${LINE_COPY.soon[locale]}`}`}
+          tone={soon ? UnitTone.Soon : state === StopState.Done ? UnitTone.Done : UnitTone.Open}
+          color={line.color}
+          soft={lineSoft(line.id, line.soft)}
+          ink={lineInk(line.id, line.edge)}
+          right={
+            state === StopState.Next && !expanded ? (
+              <View style={styles.pill}>
+                <Text style={styles.pillText}>{LINE_COPY.start[locale]}</Text>
+              </View>
+            ) : state === StopState.Done ? (
+              <Text style={styles.tick}>✓</Text>
+            ) : undefined
+          }
+        />
       </Pressable>
       {unit && expanded && (
         <View style={styles.stopBody}>
-          {unit.goal && (
-            <View style={styles.goal}>
-              <Text style={styles.goalLabel}>{LINE_COPY.goal[locale]}</Text>
-              <Text style={styles.goalText}>{unit.goal[locale]}</Text>
-            </View>
-          )}
+          {unit.goal && <UnitGoal label={LINE_COPY.goal[locale]} text={unit.goal[locale]} />}
           <SceneWordsRow unit={unit} locale={locale} />
-          {unit.lessons.map((lesson, i) => {
-            const finished = completed.includes(lesson.id);
-            const current = !finished && unit.lessons.slice(0, i).every((l) => completed.includes(l.id));
-            const locked = !finished && !current;
-            return (
-              <Pressable
-                key={lesson.id}
-                accessibilityRole="button"
-                accessibilityLabel={lesson.title[locale]}
-                disabled={locked}
-                onPress={() => props.onStart(lesson)}
-                style={({ pressed }) => [styles.lesson, current && styles.lessonCurrent, pressed && styles.pressed]}
-              >
-                <View style={[styles.lessonNo, finished && styles.lessonNoDone, current && styles.lessonNoCurrent]}>
-                  <Text style={[styles.lessonNoText, finished && { color: '#fff' }, current && { color: UI.primaryInk }]}>{finished ? '✓' : i + 1}</Text>
-                </View>
-                <Text numberOfLines={1} style={[styles.lessonTitle, locked && { color: UI.muted }]}>
-                  {lesson.title[locale]}
-                </Text>
-                {current && (
-                  <View style={styles.pill}>
-                    <Text style={styles.pillText}>{LINE_COPY.start[locale]}</Text>
-                  </View>
-                )}
-                {finished && <Text style={styles.again}>{LINE_COPY.review[locale]}</Text>}
-              </Pressable>
-            );
-          })}
+          <View style={styles.timeline}>
+            {unit.lessons.map((lesson, i) => {
+              const finished = completed.includes(lesson.id);
+              const current = !finished && unit.lessons.slice(0, i).every((l) => completed.includes(l.id));
+              return (
+                <LessonStep
+                  key={lesson.id}
+                  lesson={lesson}
+                  number={i + 1}
+                  last={i === unit.lessons.length - 1}
+                  locale={locale}
+                  state={finished ? LessonState.Done : current ? LessonState.Current : LessonState.Locked}
+                  onPress={finished || current ? () => props.onStart(lesson) : undefined}
+                />
+              );
+            })}
+          </View>
         </View>
       )}
     </View>
@@ -572,7 +558,8 @@ export function WorkTower(props: LineHomeProps) {
   const openPacks = () => setFloor(line.sections.indexOf(packs[Math.max(0, packs.findIndex((s) => s.stops.some((st) => st.unit && !unitDone(st.unit, completed))))]));
   return (
     <ScrollView contentContainerStyle={styles.scroll}>
-      <Text style={[styles.company, { color: lineInk(line.id, line.edge) }]}>{LINE_COPY.company[locale]}</Text>
+      {/* A role pack follows someone else, such as Adi at the Sulawesi factory, so the story line names them. */}
+      <Text style={styles.story}>{section.pack ? section.pack.hint[locale] : LINE_COPY.workStory[locale]}</Text>
       <StationStrip
         color={line.color}
         ink={lineInk(line.id, line.edge)}
@@ -610,9 +597,6 @@ export function WorkTower(props: LineHomeProps) {
       )}
       <StationArt line={line} section={section} />
       <EarlyNote line={line} completed={completed} locale={locale} />
-      <Text style={styles.sectionLabel}>
-        {section.pack ? section.pack.hint[locale] : LINE_COPY.dewi[locale]} · {section.name[locale]}
-      </Text>
       <Stops section={section} {...props} />
     </ScrollView>
   );
@@ -630,7 +614,7 @@ export function CampusMap(props: LineHomeProps & { onExplore: () => void; onCsca
   const section = line.sections[place];
   return (
     <ScrollView contentContainerStyle={styles.scroll}>
-      <Text style={[styles.company, { color: lineInk(line.id, line.edge) }]}>{LINE_COPY.campus[locale]}</Text>
+      <Text style={styles.story}>{LINE_COPY.studyStory[locale]}</Text>
       <StationStrip
         color={line.color}
         ink={lineInk(line.id, line.edge)}
@@ -640,9 +624,6 @@ export function CampusMap(props: LineHomeProps & { onExplore: () => void; onCsca
       />
       <StationArt line={line} section={section} />
       <EarlyNote line={line} completed={completed} locale={locale} />
-      <Text style={styles.sectionLabel}>
-        {LINE_COPY.story[locale]} · {section.name[locale]}
-      </Text>
       <Stops section={section} {...props} />
       <CscaLink locale={locale} onPress={props.onCsca} />
       <ExploreLink line={line} locale={locale} onPress={props.onExplore} />
@@ -681,7 +662,6 @@ export function ExamHall(props: LineHomeProps) {
   const built = section.stops.length > 0;
   return (
     <ScrollView contentContainerStyle={styles.scroll}>
-      <Text style={[styles.company, { color: lineInk(line.id, line.edge) }]}>{LINE_COPY.cscaTitle[locale]}</Text>
       <View style={styles.subjects} accessibilityRole="tablist">
         {line.sections.map((s, i) => {
           const on = i === subject;
@@ -798,54 +778,30 @@ const styles = StyleSheet.create({
   tabText: { fontSize: 11, fontWeight: '800', color: UI.muted },
   street: { borderRadius: RADIUS.xl, overflow: 'hidden', paddingTop: 6 },
   scroll: { padding: SPACE.lg, paddingBottom: 48, gap: SPACE.md },
-  early: { borderRadius: RADIUS.md, paddingHorizontal: SPACE.md, paddingVertical: 9 },
-  earlyText: { fontSize: 13, fontWeight: '700', lineHeight: 18 },
+  early: { flexDirection: 'row', alignItems: 'center', gap: SPACE.sm, borderRadius: RADIUS.md, paddingHorizontal: SPACE.md, paddingVertical: 9, backgroundColor: UI.line },
+  earlyDot: { width: 8, height: 8, borderRadius: RADIUS.pill },
+  earlyText: { flex: 1, fontSize: 13, fontWeight: '600', lineHeight: 18, color: UI.ink },
   stops: { gap: 10 },
   stopCard: { borderWidth: 1.5, borderColor: UI.line, borderRadius: RADIUS.lg, backgroundColor: UI.surface, overflow: 'hidden' },
   stopSoon: { backgroundColor: 'transparent' },
-  stopHead: { flexDirection: 'row', alignItems: 'center', gap: SPACE.md, padding: SPACE.md },
-  stopIcon: { width: 44, height: 44, borderRadius: RADIUS.md, alignItems: 'center', justifyContent: 'center' },
-  stopEmblem: { fontFamily: FONT.hanzi, fontSize: 22, fontWeight: '900' },
-  stopTitle: { fontSize: 15, fontWeight: '800' },
-  stopDetail: { fontSize: 13, color: UI.muted, marginTop: SPACE.xxs },
   tick: { fontSize: 20, fontWeight: '900', color: UI.primaryInk },
   // Start is the app's one primary action on every line; the line colour stays on the station strip (rule G2).
   pill: { borderRadius: RADIUS.md, paddingHorizontal: SPACE.md, paddingVertical: 7, backgroundColor: UI.primary },
   pillText: { color: '#fff', fontSize: 13, fontWeight: '800' },
+  timeline: { marginTop: SPACE.xs },
   stopBody: { paddingHorizontal: SPACE.md, paddingBottom: SPACE.md, gap: SPACE.sm },
   stationArt: { alignSelf: 'stretch', aspectRatio: 3, borderRadius: RADIUS.lg, overflow: 'hidden', backgroundColor: UI.locked },
   // The image takes the frame's size, not the file's 720×240, so it scales down instead of overflowing.
   stationArtImage: { width: '100%', height: '100%' },
-  goal: { borderRadius: RADIUS.md, padding: 10, gap: SPACE.xxs, backgroundColor: UI.bg, borderWidth: 1, borderColor: UI.line },
   sceneRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: SPACE.sm, paddingHorizontal: SPACE.xxs },
   sceneWords: { fontFamily: FONT.hanzi, fontSize: 15, fontWeight: '800', color: SCENE_INK.ink },
-  goalLabel: { fontSize: 11, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 0.5, color: UI.muted },
-  goalText: { fontSize: 14, fontWeight: '700', lineHeight: 20 },
-  lesson: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    borderWidth: 1.5,
-    borderColor: UI.line,
-    borderRadius: RADIUS.md,
-    paddingVertical: SPACE.sm,
-    paddingHorizontal: 10,
-  },
-  lessonCurrent: { borderColor: UI.primary, backgroundColor: UI.primarySoft },
-  lessonNoDone: { backgroundColor: UI.primary, borderColor: UI.primary },
-  lessonNoCurrent: { borderColor: UI.primary },
-  lessonNo: { width: 26, height: 26, borderRadius: 13, borderWidth: 1.5, borderColor: UI.stroke, alignItems: 'center', justifyContent: 'center' },
-  lessonNoText: { fontSize: 13, fontWeight: '800', color: UI.muted },
-  lessonTitle: { flex: 1, fontSize: 15, fontWeight: '700' },
-  again: { fontSize: 13, fontWeight: '700', color: UI.muted },
-  company: { textAlign: 'center', fontSize: 13, fontWeight: '900', letterSpacing: 0.5 },
+  story: { fontSize: 14, lineHeight: 20, fontWeight: '600', color: UI.muted },
   subjects: { flexDirection: 'row', gap: SPACE.sm },
   subject: { flex: 1, alignItems: 'center', gap: SPACE.xxs, borderWidth: 1.5, borderRadius: RADIUS.lg, paddingVertical: 10, backgroundColor: UI.surface },
   subjectGlyph: { fontSize: 22, fontWeight: '900', fontFamily: FONT.hanzi },
   examNote: { fontSize: 13, color: UI.muted, lineHeight: 17 },
   examSoon: { alignItems: 'center', gap: 6, borderWidth: 1.5, borderStyle: 'dashed', borderRadius: RADIUS.lg, padding: SPACE.xxl },
   examSoonGlyph: { fontSize: 44, fontWeight: '900', fontFamily: FONT.hanzi },
-  sectionLabel: { fontSize: 13, fontWeight: '900', color: UI.muted, textTransform: 'uppercase', letterSpacing: 0.5, marginTop: SPACE.xs },
   packGrid: { flexDirection: 'row', gap: 6 },
   pack: { flex: 1, borderWidth: 1.5, borderColor: UI.line, borderRadius: RADIUS.md, paddingVertical: SPACE.sm, paddingHorizontal: 6, gap: SPACE.xs, backgroundColor: UI.surface },
   packBadge: { width: 26, height: 26, borderRadius: RADIUS.sm, alignItems: 'center', justifyContent: 'center' },

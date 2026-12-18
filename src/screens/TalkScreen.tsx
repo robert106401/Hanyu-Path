@@ -10,7 +10,7 @@ import { COLORS, UI, RADIUS, SPACE } from '../theme';
 export const TALK_LABEL: Record<Locale, string> = { en: 'Talk', id: 'Bicara' };
 
 const COPY = {
-  short: { en: 'Speak out loud; the AI talks back.', id: 'Bicara nyaring; AI menjawabmu.' },
+  short: { en: 'Speak out loud; the AI talks back.', id: 'Bicara dengan suara; AI menjawabmu.' },
   subtitle: {
     en: 'Speak Chinese out loud. The AI listens, checks every tone and talks back at your level.',
     id: 'Bicara bahasa Mandarin dengan suara. AI mendengarkan, mengecek setiap nada, dan menjawab sesuai levelmu.',

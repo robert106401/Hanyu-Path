@@ -196,6 +196,11 @@ Hui 12-17 同时定：
   - Learn 以外的每个标签页（Review、Exams、Explore、Talk）顶部都有大标题 `ScreenHeader`；Review 的大标题在 Words · Grammar · Mistakes · Videos 分段上面，四个子页自己不再放大标题（Videos 只留一行灰字说明）。
   - 页头说明最多一行（`ScreenHeader` 的 subtitle 只显示一行）；更长的说明（考试是什么、规则来源等）放在行尾 ⓘ（`AboutButton`），点开半屏面板看完整文字。Explore 的说明只在页头出现一次，三个分区不重复。
   - 从别处进入的页面（Me 和 Me 的所有二级页：Achievements、Membership、My learning lines、Appearance、Software version、Privacy）顶部用 `PageTop`：返回箭头和页面标题在同一行，右侧可放一个动作（如 My learning lines 的 Map）。页面内容里不再重复放标题。
+- 单元卡和课列表（12-18 Hui 定 B2–B5）：
+  - 单元卡全 App 一种样子（共用 `UnitHead`）：左边方块图标（线路浅色底 + 单元字；学完变线路实色、白字），标题，一行灰字“HSK n · 单元 · 进度”，右边箭头 / Start / ✓。HSK 主线也用它（线路色 HSK 红），展开后下面一行单元场景；专线展开后有“After this you can”框（`UnitGoal`）。HSK 单元的“学完能做什么”还没写，写好前不放这个框。
+  - 课列表全 App 用 HSK 时间线（共用 `LessonStep`）：左边编号圈和竖线，卡里写课名 + “N words · 生词预览”，当前课描边 + Start，没解锁的灰底带锁。专线也一样。
+  - 专线“Best after HSK N”提示条（`EarlyNote`）用浅灰底 + 线路色小圆点，深色字，不整块染线路色。
+  - 线路首页只在有故事的线（职场、留学）顶部放一行左对齐灰字“谁的故事 · 地点”（岗位包换成该包的人物和地点），站点下面不再放小标题；CSCA 不放全称，HSK、生活线不加。
 - 单元列表默认折叠（12-17 Hui 定）：HSK 主线和各专线一样，只有当前单元展开，其他单元收成一行（单元号、进度、标题、奖牌/印章、箭头），点单元卡片展开或收起。打开页面直接定位到当前单元。这样既一眼看清全级结构，也不用一次画出整级的所有课（见 `PathScreen.tsx` 的 `LevelPath`、`LineHome.tsx` 的 `StopCard`）。
 - 首次打开的顺序：介绍页（品牌+产品价值）→ 登录前门（Google / 邮箱 / 游客）→ 学习目的（可多选）→ 选级别 → 线路图 → 首页。登录页之前的介绍页不放“Already have an account? Sign in”。
 

@@ -146,7 +146,7 @@ export const THEMES: Readonly<Record<ThemeId, Theme>> = {
     style: ThemeStyle.Refined,
     font: FONT_SYSTEM,
     levelTints: ['#2E1D33', '#15302A', '#172A44', '#261E44'],
-    lineSofts: { life: '#15332F', work: '#1C2748', study: '#2A2148', csca: '#2B2F1C' },
+    lineSofts: { hsk: '#3A1F24', life: '#15332F', work: '#1C2748', study: '#2A2148', csca: '#2B2F1C' },
     lineInks: { hsk: '#FF9A8F', life: '#5FD3BF', work: '#9DB4EE', study: '#C3A2EA', csca: '#C6D27A' },
     swatch: ['#12142A', '#1D874F', '#3DDCFF'],
   },
