@@ -20,7 +20,7 @@ import { useThemeStyle } from '../../appearance/store';
 import { COLORS, FONT, lineInk, lineSoft, ThemeStyle, UI, RADIUS, SPACE } from '../../theme';
 
 /** LINE_COPY holds the wording of the line chip, the line map and the branch-line homes. */
-const LINE_COPY = {
+export const LINE_COPY = {
   hsk: { en: 'HSK path', id: 'Jalur HSK' },
   hskTagline: { en: 'The system: words and grammar, level by level', id: 'Sistemnya: kosakata dan tata bahasa, level demi level' },
   mapTitle: { en: 'Your learning lines', id: 'Jalur belajarmu' },
