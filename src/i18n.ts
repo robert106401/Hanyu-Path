@@ -31,6 +31,7 @@ const STRINGS = {
   xpEarned: { en: 'XP earned', id: 'XP didapat' },
   accuracy: { en: 'Accuracy', id: 'Akurasi' },
   outOfHearts: { en: 'Out of hearts', id: 'Nyawa habis' },
+  reviewTheseFirst: { en: 'Look at these first', id: 'Lihat ini dulu' },
   outOfHeartsHint: {
     en: 'Mistakes are how you learn. Try the lesson again.',
     id: 'Kesalahan adalah bagian dari belajar. Coba lagi pelajaran ini.',

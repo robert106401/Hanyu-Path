@@ -15,6 +15,7 @@ const STRINGS = {
   missedQuestions: { en: '{n} questions', id: '{n} soal' },
   practise: { en: 'Practise this point · {n} questions', id: 'Latih poin ini · {n} soal' },
   inBook: { en: 'In your grammar book', id: 'Di buku tata bahasamu' },
+  grammarCard: { en: 'Grammar card', id: 'Kartu tata bahasa' },
   back: { en: 'Back', id: 'Kembali' },
   close: { en: 'Close', id: 'Tutup' },
   examples: { en: 'Examples', id: 'Contoh' },

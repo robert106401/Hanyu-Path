@@ -449,6 +449,9 @@ export const CSCA: Line = {
 };
 
 /** LINES lists the branch lines in the order they branch off the HSK trunk. */
+/** HSK_RED is the trunk HSK line's colour on the map and wherever an HSK word shows its line: the app's lantern red. */
+export const HSK_RED = '#E5534B';
+
 export const LINES: readonly Line[] = [LIFE, WORK, STUDY, CSCA];
 
 /** lineOf returns the branch line with the given id. */

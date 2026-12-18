@@ -4,7 +4,6 @@ import Svg, { Path } from 'react-native-svg';
 import { Text } from '../../components/Text';
 import { Button } from '../../components/ui';
 import { Locale } from '../../content/types';
-import { LOCALE_LABELS } from '../../i18n';
 import { COLORS, FONT, UI, RADIUS, SPACE } from '../../theme';
 
 /** StepCount is where a question sits in the first run: the at-th of `of` questions, counted from 1. */
@@ -128,29 +127,7 @@ export function ChoiceCard(props: {
   );
 }
 
-/** LocaleSwitch is the small EN / ID toggle at the top of the first screens a new learner sees. */
-export function LocaleSwitch(props: { locale: Locale; onLocale: (locale: Locale) => void }) {
-  return (
-    <View style={styles.switch}>
-      {Object.values(Locale).map((l) => (
-        <Pressable
-          key={l}
-          accessibilityRole="button"
-          onPress={() => props.onLocale(l)}
-          style={[styles.switchItem, l === props.locale && styles.switchOn]}
-        >
-          <Text style={[styles.switchText, l === props.locale && { color: '#fff' }]}>{LOCALE_LABELS[l]}</Text>
-        </Pressable>
-      ))}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
-  switch: { flexDirection: 'row', borderWidth: 1.5, borderColor: UI.line, borderRadius: RADIUS.md, overflow: 'hidden' },
-  switchItem: { paddingHorizontal: 9, paddingVertical: 5, minWidth: 34, alignItems: 'center' },
-  switchOn: { backgroundColor: COLORS.sky },
-  switchText: { fontWeight: '800', color: UI.muted, fontSize: 13 },
   flex: { flex: 1 },
   pressed: { opacity: 0.85 },
   frame: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center', backgroundColor: UI.bg },

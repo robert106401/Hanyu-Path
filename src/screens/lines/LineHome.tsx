@@ -10,7 +10,7 @@ import { EXPLORE_LABEL } from '../../components/TabBar';
 import { SCENE_INK, SceneWordTag } from '../../components/SceneWordTag';
 import { getWord } from '../../content/words';
 import { COURSE } from '../../content/course';
-import { CSCA, LIFE, LineId, LINES, lineOf, STUDY, WORK, type Line, type LineSection, type LineStop } from '../../content/lines';
+import { CSCA, HSK_RED, LIFE, LineId, LINES, lineOf, STUDY, WORK, type Line, type LineSection, type LineStop } from '../../content/lines';
 import type { Gloss, HskLevel, Lesson, Locale, Unit } from '../../content/types';
 import { STATION_IMAGES } from '../../art/stationImages';
 import { useThemeStyle } from '../../appearance/store';
@@ -67,8 +67,6 @@ export const SLOGAN = {
   gloss: { en: 'Your path, your way.', id: 'Jalurmu, pilihanmu.' },
 } as const;
 
-/** HSK_RED is the trunk line's colour on the map: the app's lantern red. */
-const HSK_RED = '#E5534B';
 
 const unitDone = (unit: Unit, completed: readonly string[]) => unit.lessons.every((l) => completed.includes(l.id));
 

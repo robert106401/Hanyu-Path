@@ -249,7 +249,7 @@ export function RubyLine(props: {
   color?: string;
   pinyinColor?: string;
   weight?: '700' | '800';
-  /** focus is a word to pick out in gold, such as the word a new-word card teaches. */
+  /** focus is a word to pick out in bold, such as the word a new-word card teaches; amber stays for scene words. */
   focus?: WordId;
   /** onlyFocusPinyin leaves the other words bare, for levels that hide pinyin. */
   onlyFocusPinyin?: boolean;
@@ -309,7 +309,8 @@ export function RubyLine(props: {
             {c.pinyin || ' '}
           </Text>
         );
-        const hanzi = <Text style={[hanziStyle, c.focus && styles.focus]}>{c.hanzi}</Text>;
+        // The taught word stands out by weight alone: it stays bold while the rest of the line drops to regular.
+        const hanzi = <Text style={[hanziStyle, props.focus !== undefined && !c.focus && styles.quiet, c.focus && styles.focus]}>{c.hanzi}</Text>;
         const tone = c.tone;
         if (!tone)
           return (
@@ -435,9 +436,10 @@ export function Title(props: { children: ReactNode }) {
 }
 
 /** Chip shows small metadata such as an HSK level tag; large is for a card's headline tags. */
-export function Chip(props: { label: string; bg?: string; ink?: string; large?: boolean }) {
+export function Chip(props: { label: string; bg?: string; ink?: string; dot?: string; large?: boolean }) {
   return (
-    <View style={[styles.chip, props.large && styles.chipLarge, { backgroundColor: props.bg ?? UI.goldSoft }]}>
+    <View style={[styles.chip, props.large && styles.chipLarge, props.dot !== undefined && styles.chipDotted, { backgroundColor: props.bg ?? UI.goldSoft }]}>
+      {props.dot !== undefined && <View style={[styles.chipDot, { backgroundColor: props.dot }]} />}
       <Text style={[styles.chipText, props.large && styles.chipTextLarge, { color: props.ink ?? COLORS.goldEdge }]}>{props.label}</Text>
     </View>
   );
@@ -512,7 +514,8 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.sm,
     backgroundColor: COLORS.red,
   },
-  focus: { color: UI.goldInk, fontWeight: '900' },
+  focus: { color: UI.ink, fontWeight: '700' },
+  quiet: { fontWeight: '400' },
   rubyPinyin: { color: UI.muted, fontSize: 13, fontWeight: '600', lineHeight: 17 },
   hanzi: { fontFamily: FONT.hanzi, fontWeight: '700', color: UI.ink },
   gloss: { color: UI.muted, fontSize: 15, marginTop: SPACE.xxs },
@@ -545,6 +548,8 @@ const styles = StyleSheet.create({
   chip: { borderRadius: RADIUS.pill, paddingHorizontal: 10, paddingVertical: SPACE.xs, alignSelf: 'flex-start' },
   chipText: { fontSize: 13, fontWeight: '900', letterSpacing: 0.5, textTransform: 'uppercase' },
   chipLarge: { paddingHorizontal: 14, paddingVertical: 6 },
+  chipDotted: { flexDirection: 'row', alignItems: 'center', gap: SPACE.xs, borderWidth: 1, borderColor: UI.line },
+  chipDot: { width: 8, height: 8, borderRadius: RADIUS.pill },
   chipTextLarge: { fontSize: 15 },
   coin: {
     backgroundColor: COLORS.gold,

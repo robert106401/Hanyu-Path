@@ -6,7 +6,7 @@ import { speakChinese } from '../audio';
 import { Text } from '../components/Text';
 import { unitNumber } from '../content/course';
 import type { Locale } from '../content/types';
-import { LocaleSwitch } from '../screens/onboarding/parts';
+import { LocaleSwitch } from '../components/LocaleSwitch';
 import { UI, RADIUS, SPACE } from '../theme';
 import { ShareKind, unitLine, zh, ZH, type Invite } from './card';
 import { inAppBrowser } from './invite';

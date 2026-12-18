@@ -28,6 +28,7 @@ import { hasPicture } from '../components/pictures';
 import { useState } from 'react';
 import { SCENE_INK, SCENE_WORD_COPY, SceneWordTag } from '../components/SceneWordTag';
 import { GrammarBookLink } from '../grammar/GrammarBookLink';
+import { HSK_RED } from '../content/lines';
 
 type Props = {
   exercise: Exercise;
@@ -46,6 +47,8 @@ export function ExerciseView(props: Props) {
   const { pinyin, test } = useReading();
   // Answer cards carry pinyin where the level shows it; the translation waits until the answer is graded.
   const pinyinOf = (s: Sentence) => (pinyin === PinyinMode.Always ? sentencePinyin(s) : undefined);
+  // Once graded, every word choice says what it is, so a wrong pick shows which two words got mixed up.
+  const soundOf = (id: WordId) => (pinyin === PinyinMode.Off ? undefined : getWord(id).pinyin);
 
   switch (ex.kind) {
     case K.NewWord:
@@ -108,7 +111,7 @@ export function ExerciseView(props: Props) {
             )
           }
           layout={ChoiceLayout.List}
-          choices={ex.options.map((id) => ({ key: id, main: getWord(id).gloss[locale] }))}
+          choices={ex.options.map((id) => ({ key: id, main: getWord(id).gloss[locale], meaning: [getWord(id).hanzi, soundOf(id)].filter(Boolean).join(' ') }))}
           answerKey={ex.word}
         />
       );
@@ -125,6 +128,7 @@ export function ExerciseView(props: Props) {
             key: id,
             main: getWord(id).hanzi,
             sub: pinyin === PinyinMode.Off ? undefined : getWord(id).pinyin,
+            meaning: getWord(id).gloss[locale],
             picture: test ? undefined : <WordPicture word={id} width={compact ? 76 : 104} />,
           }))}
           answerKey={ex.word}
@@ -143,7 +147,7 @@ export function ExerciseView(props: Props) {
             </View>
           }
           layout={ChoiceLayout.Hanzi}
-          choices={ex.options.map((id) => ({ key: id, main: getWord(id).hanzi }))}
+          choices={ex.options.map((id) => ({ key: id, main: getWord(id).hanzi, meaning: [soundOf(id), getWord(id).gloss[locale]].filter(Boolean).join(' · ') }))}
           answerKey={ex.word}
         />
       );
@@ -395,7 +399,7 @@ function NewWordCard(props: {
       <View>
         <View style={styles.chips}>
           <Chip label={t(props.locale, 'newWord')} bg={UI.primarySoft} ink={UI.primaryInk} large />
-          {!w.scene && <Chip label={`HSK ${w.level}`} large />}
+          {!w.scene && <Chip label={`HSK ${w.level}`} dot={HSK_RED} bg={UI.surface} ink={UI.ink} large />}
           {w.scene && <SceneWordTag locale={props.locale} large />}
         </View>
         {/* Everything that marks a scene word sits above the card, so the card itself reads like any other word's. */}
@@ -494,10 +498,19 @@ const styles = StyleSheet.create({
   cardMeaningSide: { textAlign: 'left' },
   cardButtons: { flexDirection: 'row', gap: SPACE.md, alignItems: 'flex-end' },
   cardExample: { alignSelf: 'stretch', borderTopWidth: 1.5, borderTopColor: UI.line, paddingHorizontal: SPACE.lg, paddingVertical: SPACE.md },
-  grammar: { borderRadius: RADIUS.xxl, borderWidth: 2, borderColor: UI.line, backgroundColor: UI.surface, overflow: 'hidden' },
-  grammarHead: { backgroundColor: COLORS.sky, padding: 18, gap: SPACE.xs },
-  grammarKicker: { color: '#DDF0FF', fontSize: 13, fontWeight: '900', letterSpacing: 1, textTransform: 'uppercase' },
-  grammarTitle: { color: '#fff', fontSize: 22, lineHeight: 30, fontWeight: '900' },
+  // A white card with a sky bar down its left edge: blue still says "grammar" without a block of colour (Hui 12-17).
+  grammar: {
+    borderRadius: RADIUS.xxl,
+    borderWidth: 2,
+    borderColor: UI.line,
+    borderLeftWidth: 6,
+    borderLeftColor: COLORS.sky,
+    backgroundColor: UI.surface,
+    overflow: 'hidden',
+  },
+  grammarHead: { paddingHorizontal: 18, paddingTop: 18, gap: SPACE.xs },
+  grammarKicker: { color: UI.muted, fontSize: 13, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' },
+  grammarTitle: { color: UI.ink, fontSize: 22, lineHeight: 30, fontWeight: '700' },
   grammarBody: { padding: 18, gap: SPACE.lg },
   pattern: { backgroundColor: UI.skySoft, borderRadius: RADIUS.lg, paddingVertical: SPACE.md, alignItems: 'center' },
   patternText: { fontFamily: FONT.hanzi, fontSize: 24, fontWeight: '800', color: COLORS.skyEdge },

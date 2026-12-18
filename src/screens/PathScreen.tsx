@@ -13,7 +13,8 @@ import { Chip, Coin, Flame, Press3D, SpeechBubble } from '../components/ui';
 import { COURSE, unitNumber } from '../content/course';
 import { Locale, type Gloss, type HskLevel, type Lesson, type Unit } from '../content/types';
 import { themeOf } from '../components/levelTheme';
-import { LOCALE_LABELS, t } from '../i18n';
+import { t } from '../i18n';
+import { LocaleSwitch } from '../components/LocaleSwitch';
 import type { Progress } from '../state/progress';
 import { COLORS, lineInk, UI, FONT, ThemeStyle, RADIUS, SPACE } from '../theme';
 import { useHomeLayout, useThemeStyle, useUiPalette } from '../appearance/store';
@@ -221,18 +222,7 @@ export function PathScreen(props: Props) {
         </Pressable>
         <View style={[styles.topRight, narrow && styles.topRightNarrow]}>
           <MapButton locale={locale} iconOnly={narrow} onPress={() => setMapOpen(true)} />
-          <View style={styles.switch}>
-            {Object.values(Locale).map((l) => (
-              <Pressable
-                key={l}
-                accessibilityRole="button"
-                onPress={() => props.onLocale(l)}
-                style={[styles.switchItem, narrow && styles.switchItemNarrow, l === locale && styles.switchOn]}
-              >
-                <Text style={[styles.switchText, l === locale && { color: '#fff' }]}>{LOCALE_LABELS[l]}</Text>
-              </Pressable>
-            ))}
-          </View>
+          <LocaleSwitch locale={locale} onLocale={props.onLocale} narrow={narrow} />
         </View>
       </View>
       <LineSwitch line={line} goals={goals} locale={locale} onSelect={props.onLine} />
@@ -1050,11 +1040,6 @@ const styles = StyleSheet.create({
   stat: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   statText: { fontSize: 17, fontWeight: '900' },
   statTextNarrow: { fontSize: 15 },
-  switch: { flexDirection: 'row', borderWidth: 2, borderColor: UI.line, borderRadius: RADIUS.lg, overflow: 'hidden' },
-  switchItem: { paddingHorizontal: 9, paddingVertical: 6, minWidth: 34, alignItems: 'center' },
-  switchItemNarrow: { paddingHorizontal: 6, minWidth: 30 },
-  switchOn: { backgroundColor: COLORS.sky },
-  switchText: { fontWeight: '900', color: UI.muted, fontSize: 14 },
   scroll: { padding: SPACE.lg, paddingBottom: 48 },
   levelStations: { paddingHorizontal: SPACE.sm, paddingBottom: 10, backgroundColor: UI.bg, borderBottomWidth: 2, borderBottomColor: UI.line },
   levelTabs: {
