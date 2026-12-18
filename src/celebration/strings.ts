@@ -36,6 +36,7 @@ const STRINGS = {
   toNextLevel: { en: '{n} XP to level {next}', id: '{n} XP lagi ke level {next}' },
   achievements: { en: 'Achievements', id: 'Pencapaian' },
   badges: { en: 'Badges', id: 'Lencana' },
+  nextUp: { en: 'Next up', id: 'Berikutnya' },
   unitMedals: { en: 'Unit medals', id: 'Medali unit' },
   trophies: { en: 'HSK trophies', id: 'Trofi HSK' },
   earned: { en: 'Earned', id: 'Didapat' },

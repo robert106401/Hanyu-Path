@@ -127,6 +127,8 @@ function LevelExams(props: { level: HskLevel; locale: Locale; course: CourseProg
   const units = COURSE.filter((u) => u.level === props.level);
   const passed = units.filter((u) => unitPassed(props.course, u)).length;
   const papers = papersOf(props.level);
+  // Only the next paper not taken yet has the green Start; the others are quiet (Hui 12-18, G1).
+  const next = papers.find((p) => (props.exams[p.id] ?? []).length === 0)?.id;
   return (
     <View style={styles.shelf}>
       <Text style={styles.levelLine}>{et(props.locale, 'courseUnits', { done: passed, total: units.length })}</Text>
@@ -136,6 +138,7 @@ function LevelExams(props: { level: HskLevel; locale: Locale; course: CourseProg
           paper={paper}
           locale={props.locale}
           attempts={props.exams[paper.id] ?? []}
+          next={paper.id === next}
           onStart={props.onStart}
         />
       ))}
@@ -149,6 +152,10 @@ function LevelExams(props: { level: HskLevel; locale: Locale; course: CourseProg
  */
 function CscaExams(props: { locale: Locale; exams: Progress['exams']; onStart: (paper: CscaPaper) => void }) {
   const { locale } = props;
+  // One green Start on the whole shelf: the first paper, in CSC's order, not taken yet (Hui 12-18, G1).
+  const next = Object.values(CscaSubject)
+    .flatMap((subject) => cscaPapersOf(subject))
+    .find((p) => (props.exams[p.id] ?? []).length === 0)?.id;
   return (
     <View style={styles.shelf}>
       {Object.values(CscaSubject).map((subject) => {
@@ -166,7 +173,7 @@ function CscaExams(props: { locale: Locale; exams: Progress['exams']; onStart: (
             </View>
             {papers.length === 0 && <Text style={styles.soonLine}>{ct(locale, 'chineseSoon')}</Text>}
             {papers.map((paper) => (
-              <CscaPaperCard key={paper.id} paper={paper} locale={locale} attempts={props.exams[paper.id] ?? []} onStart={props.onStart} />
+              <CscaPaperCard key={paper.id} paper={paper} locale={locale} attempts={props.exams[paper.id] ?? []} next={paper.id === next} onStart={props.onStart} />
             ))}
           </View>
         );
@@ -179,7 +186,7 @@ function CscaExams(props: { locale: Locale; exams: Progress['exams']; onStart: (
  * CscaPaperCard is one CSCA paper, laid out like an HSK paper card (Hui, 12-17): its name and
  * whose questions it holds, its length, how many took it, Start, and once taken the record line.
  */
-function CscaPaperCard(props: { paper: CscaPaper; locale: Locale; attempts: readonly ExamAttempt[]; onStart: (paper: CscaPaper) => void }) {
+function CscaPaperCard(props: { paper: CscaPaper; locale: Locale; attempts: readonly ExamAttempt[]; next: boolean; onStart: (paper: CscaPaper) => void }) {
   const { paper, locale, attempts } = props;
   const refined = useThemeStyle() === ThemeStyle.Refined;
   const official = paper.source === CscaSource.OfficialSample;
@@ -202,11 +209,11 @@ function CscaPaperCard(props: { paper: CscaPaper; locale: Locale; attempts: read
         <Press3D
           label={`${et(locale, 'startPaper')} ${CSCA_SUBJECTS[paper.subject].name[locale]} · ${title}`}
           onPress={() => props.onStart(paper)}
-          bg={refined ? UI.primary : CSCA.color}
-          edge={refined ? UI.primaryEdge : CSCA.edge}
+          bg={refined ? (props.next ? UI.primary : UI.surface) : CSCA.color}
+          edge={refined ? (props.next ? UI.primaryEdge : UI.line) : CSCA.edge}
           radius={refined ? undefined : 14}
         >
-          <Text style={styles.start}>{attempts.length > 0 ? et(locale, 'retake') : et(locale, 'startPaper')}</Text>
+          <Text style={[styles.start, refined && !props.next && styles.startQuiet]}>{attempts.length > 0 ? et(locale, 'retake') : et(locale, 'startPaper')}</Text>
         </Press3D>
       </View>
       {attempts.length > 0 && (
@@ -227,7 +234,7 @@ function CscaPaperCard(props: { paper: CscaPaper; locale: Locale; attempts: read
  * PaperCard is one paper: its name and Start, a bar of its sections sized by question count
  * (with the best attempt's score in each once there is one), and the learner's record.
  */
-function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly ExamAttempt[]; onStart: (paper: ExamPaper) => void }) {
+function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly ExamAttempt[]; next: boolean; onStart: (paper: ExamPaper) => void }) {
   const { paper, locale, attempts } = props;
   const spec = EXAM_SPECS[paper.level];
   const theme = themeOf(paper.level);
@@ -254,11 +261,11 @@ function PaperCard(props: { paper: ExamPaper; locale: Locale; attempts: readonly
         <Press3D
           label={`${et(locale, 'startPaper')} ${et(locale, 'set')} ${paper.set}`}
           onPress={() => props.onStart(paper)}
-          bg={refined ? UI.primary : theme.bg}
-          edge={refined ? UI.primaryEdge : theme.edge}
+          bg={refined ? (props.next ? UI.primary : UI.surface) : theme.bg}
+          edge={refined ? (props.next ? UI.primaryEdge : UI.line) : theme.edge}
           radius={refined ? undefined : 14}
         >
-          <Text style={styles.start}>{best ? et(locale, 'retake') : et(locale, 'startPaper')}</Text>
+          <Text style={[styles.start, refined && !props.next && styles.startQuiet]}>{best ? et(locale, 'retake') : et(locale, 'startPaper')}</Text>
         </Press3D>
       </View>
       <View style={styles.sections}>
@@ -364,6 +371,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingVertical: 9,
   },
+  startQuiet: { color: UI.ink },
   best: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   bestText: { fontSize: 14, fontWeight: '700', color: UI.goldInk },
   scores: { gap: 18 },
