@@ -215,7 +215,7 @@ insert 1 4
 > 后来，一家公司开始在网上推销我们的咖啡。 | Later a company began selling our coffee online. | Kemudian sebuah perusahaan mulai memasarkan kopi kami lewat internet.
 > 经过一番努力，他们找到了中国的代理。 | After a lot of effort they found an agent in China. | Setelah berusaha keras, mereka menemukan agen di Tiongkok.
 > 现在，家乡的咖啡每个月都坐船运送到中国。 | Now coffee from my hometown goes to China by ship every month. | Sekarang kopi dari kampung halamanku dikirim ke Tiongkok dengan kapal setiap bulan.
-x 北京的冬天常常下雪。 | It often snows in Beijing in winter. | Di Beijing sering turun salju saat musim dingin.
+x 北京的冬天很冷。 | Winter in Beijing is cold. | Musim dingin di Beijing sangat dingin.
 retell DEAL | 委托 代理 谈判 成交 港口
 compose 诚信 8 | 我觉得做生意最重要的是讲诚信。 | I think honesty matters most in business. | Menurutku yang paling penting dalam berbisnis adalah kejujuran.
 essay 150 | Write a short report about a product from your hometown or country that is sold abroad: what it is, how it gets to buyers, and what makes it sell well. Write at least 150 characters. | Tulis laporan singkat tentang produk dari kampung halaman atau negaramu yang dijual ke luar negeri: produk apa, bagaimana sampai ke pembeli, dan apa yang membuatnya laris. Tulis minimal 150 karakter. | 农产品 渠道 诚信

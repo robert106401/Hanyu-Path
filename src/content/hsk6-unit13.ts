@@ -1520,9 +1520,9 @@ export const HSK6_UNIT13: Unit = {
           removed: [1, 4],
           extra: [
             say(
-              ['北京', '的', '冬天', '常常', '下', '雪', '。'],
-              'It often snows in Beijing in winter.',
-              'Di Beijing sering turun salju saat musim dingin.',
+              ['北京', '的', '冬天', '很', '冷', '。'],
+              'Winter in Beijing is cold.',
+              'Musim dingin di Beijing sangat dingin.',
             ),
           ],
         },
