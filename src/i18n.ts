@@ -90,6 +90,7 @@ const STRINGS = {
   lensLevel: { en: 'Level', id: 'Level' },
   lensTopic: { en: 'Topic', id: 'Topik' },
   filterAll: { en: 'All', id: 'Semua' },
+  filters: { en: 'Filter', id: 'Filter' },
   filterLearned: { en: 'Learned', id: 'Dipelajari' },
   filterDue: { en: 'Due', id: 'Perlu diulang' },
   filterSkipped: { en: 'Skipped', id: 'Dilewati' },

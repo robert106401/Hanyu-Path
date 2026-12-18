@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { EventName } from '../analytics/events';
 import { usageData } from '../analytics/usageData';
-import { Pressable, ScrollView, type LayoutChangeEvent, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { useAnimatedStyle, withDelay, withTiming } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { useAnimateOnLayout } from '../celebration/effects';
@@ -40,6 +40,8 @@ import {
   type SkippedCheck,
 } from './words/wordShelves';
 import { WordPreview } from './words/WordPreview';
+import { Sheet } from '../components/Sheet';
+import { SegmentedTabs } from '../components/SegmentedTabs';
 import { FilterChip, SearchBox, ShelfTab } from '../components/ShelfControls';
 import { pt } from './placement/copy';
 
@@ -128,9 +130,8 @@ export function WordsScreen(props: {
   const due = dueWords(deck, now).length;
   const shelf = shelfByKey(view.shelf);
   const searching = view.query.trim() !== '';
-  // The shelf row scrolls sideways on a phone; bring the picked shelf into view once it is laid out.
-  const shelfRow = useRef<ScrollViewInstance>(null);
-  const revealShelf = (e: LayoutChangeEvent) => shelfRow.current?.scrollTo({ x: Math.max(0, e.nativeEvent.layout.x - CONTENT_PAD), animated: false });
+  // Level or topic, the shelf and the status filter live in one sheet behind the Filter button (Hui 12-18, C2).
+  const [filtering, setFiltering] = useState(false);
 
   const pool: readonly Omit<WordBlock, 'learned' | 'confirming' | 'shown'>[] = searching
     ? searchAll(view.query).map((g) => ({ id: g.key, tag: '', title: g.name[locale], words: g.words, known: learned, levelTags: g.words.some((w) => getWord(w).scene) }))
@@ -198,46 +199,11 @@ export function WordsScreen(props: {
             clearLabel={t(locale, 'clearSearch')}
             onChange={(query) => setView({ ...view, query })}
           />
-          <View style={styles.lens}>
-            {LENS_LABELS.map((l) => (
-              <Pressable
-                key={l.lens}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: view.lens === l.lens }}
-                accessibilityLabel={t(locale, l.label)}
-                onPress={() => pickLens(l.lens)}
-                style={[styles.lensItem, view.lens === l.lens && styles.lensItemOn]}
-              >
-                <Text style={[styles.lensText, view.lens === l.lens && styles.lensTextOn]}>{t(locale, l.label)}</Text>
-              </Pressable>
-            ))}
-          </View>
-        </View>
-        <ScrollView key={view.lens} ref={shelfRow} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.shelves}>
-          {shelvesOf(view.lens).map((s) => {
-            const c = shelfCount(s, learned, completed);
-            return (
-              <ShelfTab
-                key={s.key}
-                name={s.name[locale]}
-                note={`${c.known}/${c.total}`}
-                on={!searching && s.key === shelf.key}
-                onPress={() => pickShelf(s.key)}
-                onLayout={s.key === shelf.key ? revealShelf : undefined}
-              />
-            );
-          })}
-        </ScrollView>
-        <View style={styles.filters}>
-          {filters.map((f) => (
-            <FilterChip
-              key={f.filter}
-              label={t(locale, f.label)}
-              count={counts[f.filter]}
-              on={view.filter === f.filter}
-              onPress={() => setView({ ...view, filter: f.filter })}
-            />
-          ))}
+          <FilterButton
+            label={searching ? t(locale, 'filters') : `${shelf.name[locale]} · ${t(locale, FILTER_LABELS.find((f) => f.filter === view.filter)?.label ?? 'filterAll')}`}
+            a11y={t(locale, 'filters')}
+            onPress={() => setFiltering(true)}
+          />
         </View>
         {blocks.length === 0 && (
           <Text style={styles.empty}>{t(locale, view.filter === WordFilter.Due && !searching ? 'noWordsDue' : 'noWordsMatch')}</Text>
@@ -261,8 +227,58 @@ export function WordsScreen(props: {
           />
         ))}
       </ScrollView>
+      {filtering && (
+        <Sheet locale={locale} title={t(locale, 'filters')} onClose={() => setFiltering(false)}>
+          <View style={styles.sheetBody}>
+            <SegmentedTabs
+              segments={LENS_LABELS.map((l) => ({ id: l.lens, name: t(locale, l.label) }))}
+              selected={view.lens}
+              onSelect={pickLens}
+            />
+            <View style={styles.shelves}>
+              {shelvesOf(view.lens).map((s) => {
+                const c = shelfCount(s, learned, completed);
+                return <ShelfTab key={s.key} name={s.name[locale]} note={`${c.known}/${c.total}`} on={s.key === shelf.key} onPress={() => pickShelf(s.key)} />;
+              })}
+            </View>
+            <View style={styles.filters}>
+              {filters.map((f) => (
+                <FilterChip
+                  key={f.filter}
+                  label={t(locale, f.label)}
+                  count={counts[f.filter]}
+                  on={view.filter === f.filter}
+                  onPress={() => setView({ ...view, filter: f.filter })}
+                />
+              ))}
+            </View>
+          </View>
+        </Sheet>
+      )}
       {preview && <WordPreview word={preview} locale={locale} onClose={() => setPreview(null)} />}
     </View>
+  );
+}
+
+/**
+ * FilterButton sits beside the search box and names what the list shows now, such as "HSK 1 · All";
+ * it opens the sheet with level or topic, the shelf and the status filter.
+ */
+function FilterButton(props: { label: string; a11y: string; onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${props.a11y}: ${props.label}`}
+      onPress={props.onPress}
+      style={({ pressed }) => [styles.filterButton, pressed && { opacity: 0.85 }]}
+    >
+      <Svg width={16} height={16} viewBox="0 0 24 24">
+        <Path d="M4 6h16M7 12h10M10 18h4" stroke={UI.ink} strokeWidth={2.4} strokeLinecap="round" />
+      </Svg>
+      <Text style={styles.filterButtonText} numberOfLines={1}>
+        {props.label}
+      </Text>
+    </Pressable>
   );
 }
 
@@ -398,7 +414,7 @@ function UnitBlock(props: {
 
 /**
  * WordCard is one word: picture, pinyin, hanzi and meaning. Learned words and words to confirm
- * play their sound when tapped; a word not reached yet is faded and opens a preview instead.
+ * play their sound when tapped; a word not reached yet carries a small New mark and opens a preview instead.
  */
 type WordCardProps = {
   id: WordId;
@@ -422,6 +438,9 @@ function LightingWordCard(props: WordCardProps & { order: number }) {
   return <WordCardBody {...props} light={useLightUp(props.order)} />;
 }
 
+/** NEW_MARK labels a word the learner has not reached yet (Hui 12-18, C3: full colour, a small grey mark, no lock). */
+const NEW_MARK: Record<Locale, string> = { en: 'New', id: 'Baru' };
+
 function WordCardBody(props: WordCardProps & { light?: LightUp }) {
   const { light } = props;
   const w = getWord(props.id);
@@ -430,10 +449,14 @@ function WordCardBody(props: WordCardProps & { light?: LightUp }) {
     <Press3D label={w.hanzi} onPress={notYet ? props.onPreview : () => speakChinese(w.hanzi)} bg={UI.surface} edge={UI.line} style={props.style}>
       <View>
         {/* A word's tag sits above its picture, never on it, so the drawing is always seen whole. */}
-        <Animated.View style={[styles.art, (w.scene || props.levelTag) && styles.artTagged, notYet && styles.faded, light?.dim]}>
+        <Animated.View style={[styles.art, (w.scene || props.levelTag) && styles.artTagged, light?.dim]}>
           <WordPicture word={props.id} width={76} />
           <View style={styles.corner}>
-            {notYet && <LockIcon />}
+            {notYet && (
+              <View style={styles.newMark}>
+                <Text style={styles.newMarkText}>{NEW_MARK[props.locale]}</Text>
+              </View>
+            )}
             {!notYet && !light && <SoundIcon />}
             {light && <LightingIcon light={light} />}
           </View>
@@ -449,7 +472,7 @@ function WordCardBody(props: WordCardProps & { light?: LightUp }) {
             )
           )}
         </Animated.View>
-        <Animated.View style={[styles.card, notYet && styles.faded, light?.dim]}>
+        <Animated.View style={[styles.card, light?.dim]}>
           <Text style={styles.pinyin} numberOfLines={1}>
             {w.pinyin}
           </Text>
@@ -619,8 +642,9 @@ const styles = StyleSheet.create({
   reviewHint: { fontSize: 13, fontWeight: '700', color: UI.muted },
   reviewIcon: { width: 40, height: 40, borderRadius: RADIUS.md, alignItems: 'center', justifyContent: 'center' },
   reviewButton: { color: '#fff', fontSize: 14, fontWeight: '900', paddingHorizontal: 14, paddingVertical: SPACE.sm },
-  shelves: { gap: 6, paddingVertical: SPACE.xxs },
-  filters: { flexDirection: 'row', gap: 6 },
+  shelves: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  sheetBody: { gap: SPACE.lg, paddingBottom: SPACE.md },
+  filters: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   empty: { textAlign: 'center', color: UI.muted, fontSize: 14, fontWeight: '700', paddingVertical: SPACE.xxl },
   block: { backgroundColor: UI.surface, borderWidth: BLOCK_BORDER, borderBottomWidth: 4, borderColor: UI.line, borderRadius: RADIUS.lg, overflow: 'hidden' },
   blockHead: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: SPACE.md },
@@ -638,6 +662,8 @@ const styles = StyleSheet.create({
   /** artTagged makes room for the tag row above the picture: tag 5–20, picture 23–80. */
   artTagged: { height: 86, justifyContent: 'flex-end', paddingBottom: 6 },
   corner: { position: 'absolute', top: 6, right: 6 },
+  newMark: { borderRadius: RADIUS.pill, backgroundColor: UI.line, paddingHorizontal: 6, paddingVertical: 1 },
+  newMarkText: { fontSize: 11, fontWeight: '700', color: UI.muted },
   lightIcon: { width: 12, height: 12 },
   lightLayer: { position: 'absolute', left: 0, top: 0, width: 12, height: 12, alignItems: 'center', justifyContent: 'center' },
   lightRing: { position: 'absolute', left: -2, top: -2, width: 16, height: 16, borderRadius: 8, borderWidth: 1.5, borderColor: COLORS.sky },
@@ -649,13 +675,9 @@ const styles = StyleSheet.create({
   sceneNote: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginHorizontal: BLOCK_PAD, marginBottom: SPACE.sm },
   sceneNoteText: { flex: 1, minWidth: 160, fontSize: 13, fontWeight: '600', color: UI.muted },
   toolRow: { flexDirection: 'row', alignItems: 'center', gap: SPACE.sm },
-  lens: { flexDirection: 'row', backgroundColor: UI.locked, borderRadius: RADIUS.md, padding: 3, height: 42 },
-  lensItem: { justifyContent: 'center', borderRadius: RADIUS.sm, paddingHorizontal: 11 },
-  lensItemOn: { backgroundColor: UI.surface },
-  lensText: { fontSize: 13, fontWeight: '800', color: UI.muted },
-  lensTextOn: { color: UI.ink },
+  filterButton: { flexDirection: 'row', alignItems: 'center', gap: 6, maxWidth: '50%', height: 42, paddingHorizontal: SPACE.md, borderRadius: RADIUS.md, borderWidth: 1.5, borderColor: UI.line, backgroundColor: UI.surface },
+  filterButtonText: { flexShrink: 1, fontSize: 14, fontWeight: '600', color: UI.ink },
   card: { alignItems: 'center', paddingTop: 5, paddingBottom: 7, paddingHorizontal: SPACE.xs },
-  faded: { opacity: 0.4 },
   footNotYet: { backgroundColor: UI.bg },
   skippedPill: { flexShrink: 0, borderRadius: RADIUS.pill, borderWidth: 1, borderColor: UI.line, backgroundColor: UI.bg, paddingHorizontal: 7, paddingVertical: 1 },
   skippedPillText: { fontSize: 11, fontWeight: '800', color: UI.muted },
