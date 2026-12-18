@@ -37,7 +37,7 @@ const COPY = {
   },
   soon: { en: 'Coming soon', id: 'Segera hadir' },
   todayTitle: { en: 'Today’s 5 sentences', id: '5 kalimat hari ini' },
-  today: { en: 'From lessons you have done. Weak ones first.', id: 'Dari pelajaran yang sudah kamu selesaikan. Yang lemah dulu.' },
+  today: { en: 'From lessons you have done. Weak ones first.', id: 'Dari pelajaran yang sudah kamu selesaikan. Yang masih lemah dulu.' },
   start: { en: 'Start · 2 min', id: 'Mulai · 2 menit' },
   doneToday: { en: '✓ Done for today', id: '✓ Selesai untuk hari ini' },
   again: { en: 'Practise again', id: 'Latihan lagi' },
@@ -45,7 +45,7 @@ const COPY = {
   emptyTitle: { en: 'Speak what you have learned', id: 'Ucapkan yang sudah kamu pelajari' },
   empty: {
     en: 'Finish a lesson and its read-aloud sentences come here, five a day, weak ones first.',
-    id: 'Selesaikan satu pelajaran dan kalimat membaca nyaringnya muncul di sini, lima sehari, yang lemah dulu.',
+    id: 'Selesaikan satu pelajaran dan kalimat baca nyaringnya muncul di sini, lima sehari, yang masih lemah dulu.',
   },
   practise: { en: 'Go to my lesson', id: 'Ke pelajaranku' },
   aiTitle: { en: 'AI conversations are on the way', id: 'Percakapan AI segera hadir' },
@@ -55,7 +55,7 @@ const COPY = {
   },
   allNote: {
     en: 'Every read-aloud sentence from your lessons. Tap a row to say them all.',
-    id: 'Semua kalimat membaca nyaring dari pelajaranmu. Ketuk satu baris untuk mengucapkan semuanya.',
+    id: 'Semua kalimat baca nyaring dari pelajaranmu. Ketuk satu baris untuk mengucapkan semuanya.',
   },
   byUnit: { en: 'By unit', id: 'Per unit' },
   byScene: { en: 'By scene', id: 'Per situasi' },
