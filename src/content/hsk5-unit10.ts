@@ -917,9 +917,9 @@ export const HSK5_UNIT10: Unit = {
           kind: K.NewWord,
           word: '闲',
           example: say(
-            ['妈妈', '不', '上班', '以后', '，', '一', '天', '也', '闲', '不', '下来', '。'],
-            "After Mum stopped working, she couldn't sit idle for a single day.",
-            'Setelah Ibu berhenti bekerja, dia tidak bisa diam satu hari pun.',
+            ['外婆', '不', '上班', '以后', '，', '一', '天', '也', '闲', '不', '下来', '。'],
+            "After Grandma stopped working, she couldn't sit idle for a single day.",
+            'Setelah Nenek berhenti bekerja, dia tidak bisa diam satu hari pun.',
           ),
         },
         {
@@ -986,9 +986,9 @@ export const HSK5_UNIT10: Unit = {
           kind: K.Respond,
           speaker: Character.Wang,
           prompt: say(
-            ['您', '母亲', '现在', '还', '上班', '吗', '？'],
-            'Does your mother still work?',
-            'Apakah ibu Anda masih bekerja?',
+            ['你', '外婆', '现在', '还', '上班', '吗', '？'],
+            'Does your grandmother still work?',
+            'Apakah nenekmu masih bekerja?',
           ),
           options: [
             say(
