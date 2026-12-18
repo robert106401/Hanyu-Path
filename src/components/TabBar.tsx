@@ -14,7 +14,7 @@ export const Tab = { Learn: 'learn', Talk: 'talk', Words: 'words', Grammar: 'gra
 export type Tab = (typeof Tab)[keyof typeof Tab];
 
 /** REVIEW_LABEL names the one bottom-bar button that holds both word review and the mistake book. */
-const REVIEW_LABEL: Record<Locale, string> = { en: 'Review', id: 'Ulang' };
+export const REVIEW_LABEL: Record<Locale, string> = { en: 'Review', id: 'Ulang' };
 
 /** EXPLORE_LABEL names the tab for partner courses and Express Line programmes. */
 export const EXPLORE_LABEL: Record<Locale, string> = { en: 'Explore', id: 'Jelajah' };

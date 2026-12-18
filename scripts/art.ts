@@ -8,6 +8,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { createHash } from 'node:crypto';
 import { COURSE } from '../src/content/course';
 import { LINES, TRACK_UNITS } from '../src/content/lines';
+
+/** HSK_LEVELS lists the course's HSK levels, each of which may have a station picture. */
+const HSK_LEVELS = [...new Set(COURSE.map((u) => u.level))];
 import { getWord, type WordId } from '../src/content/words';
 import { BADGES } from '../src/state/achievements';
 
@@ -283,10 +286,11 @@ function badgeRegistry(errors: string[]): string {
 
 /**
  * stationRegistry checks assets/art/stations/ and returns src/art/stationImages.ts. Each file is named
- * <line>-<section> after a section of a branch line, so a renamed section shows up as an error here.
+ * <line>-<section> after a section of a branch line, or hsk-hsk<n> for an HSK level, so a renamed
+ * section shows up as an error here.
  */
 function stationRegistry(errors: string[]): string {
-  const ids = new Set(LINES.flatMap((l) => l.sections.map((s) => `${l.id}-${s.id}`)));
+  const ids = new Set([...LINES.flatMap((l) => l.sections.map((s) => `${l.id}-${s.id}`)), ...HSK_LEVELS.map((n) => `hsk-hsk${n}`)]);
   const names: string[] = [];
   for (const file of existsSync(STATION_DIR) ? readdirSync(STATION_DIR).sort() : []) {
     if (file.startsWith('.')) continue;

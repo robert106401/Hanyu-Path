@@ -10,7 +10,7 @@ export type CscaSubject = (typeof CscaSubject)[keyof typeof CscaSubject];
 /**
  * CscaSource says where a paper's questions come from. An official sample is CSC's own
  * published sample, shown word for word and labelled as such (Hui, 12-16); an original
- * paper is written by us in the same format and labelled unofficial.
+ * paper is written by us in the same format.
  */
 export const CscaSource = { OfficialSample: 'official_sample', Original: 'original' } as const;
 export type CscaSource = (typeof CscaSource)[keyof typeof CscaSource];

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { APP_VERSION, buildLine, shortDate } from '../appVersion';
 import { Text } from '../components/Text';
-import { ScreenHeader, useCardShape } from '../components/ui';
+import { useCardShape } from '../components/ui';
 import type { Gloss, Locale } from '../content/types';
 import { UI, RADIUS, SPACE } from '../theme';
 import { NoteKind, RELEASES, type ReleaseNote } from './notes';
@@ -67,7 +67,6 @@ export function ReleaseNotes(props: { locale: Locale }) {
   const build = buildLine(locale);
   return (
     <>
-      <ScreenHeader title={RELEASE_COPY.title[locale]} />
       <View style={[styles.card, cardShape]}>
         <Text style={styles.brand}>Mandarin Lines</Text>
         <Text style={styles.version}>{APP_VERSION}</Text>

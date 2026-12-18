@@ -3,7 +3,6 @@ import { StyleSheet, View } from 'react-native';
 import { MenuGroup, MenuRow } from '../../components/MenuList';
 import { showIntrosAgain } from '../../state/introsSeen';
 import { Text } from '../../components/Text';
-import { ScreenHeader } from '../../components/ui';
 import type { Gloss, Locale } from '../../content/types';
 import type { Moment } from '../../state/achievements';
 import type { Progress } from '../../state/progress';
@@ -42,6 +41,9 @@ const TOOLS_COPY = {
   done: { en: 'Done: {what}', id: 'Selesai: {what}' },
 } satisfies Record<string, Gloss>;
 
+/** TESTING_TITLE names the testing tools page, shown in Me's top row. */
+export const TESTING_TITLE = TOOLS_COPY.title;
+
 /** PRESET_ROWS lists the progress presets with their names and hints. */
 const PRESET_ROWS = [
   { preset: TestPreset.Hsk1Done, title: 'hsk1Done', hint: 'hsk1DoneHint' },
@@ -72,7 +74,7 @@ export function TestTools(props: {
   const report = (what: string) => setDone(s('done').replace('{what}', what));
   return (
     <>
-      <ScreenHeader title={s('title')} subtitle={s('subtitle')} />
+      <Text style={styles.note}>{s('subtitle')}</Text>
       {done && (
         <View style={styles.notice}>
           <Text style={styles.noticeText}>{done}</Text>

@@ -38,7 +38,7 @@
 | G2 | 主按钮唯一 | 每屏最多一个实心主按钮，颜色永远是主色，不随线路、级别、主题改变色相。 |
 | G3 | 选中态只有两种 | 同级视图切换用 `SegmentedTabs`（白色浮起）；筛选和级别选择用 `FilterChip` 一种画法。不再出现黑底实心、彩色描边等第三种。 |
 | G4 | 位置用站点条 | “我在这条线的哪一段”只用一个站点条组件表示，HSK（HSK 1–6 六站）和各专线共用；线路色只在这里出现。 |
-| G5 | 页面骨架 | 标签页 = 页头（标题行 + 可选右侧动作）+ 最多两行控件 + 内容；二级页 = ‹ + 标题。 |
+| G5 | 页面骨架 | 标签页 = 页头（标题行 + 可选右侧动作）+ 最多两行控件 + 内容；二级页 = ‹ + 标题（同一行，`PageTop`）。 |
 | G6 | 字号七级、字重三档 | Display 28 / Title 22 / Headline 17 / Body 15 / Callout 14 / Caption 13 / Micro 11；汉字另有 40 / 28 / 20。字重 400 / 600 / 700，800 只给数字。不用半号字号（12.5 等）。 |
 | G7 | 间距和圆角 | 间距 4 · 8 · 12 · 16 · 24 · 32 · 48；圆角 8 · 12 · 16 · 全圆。颜色只用 `UI.*` 令牌，不写死色值。 |
 | G8 | 反馈三段 | 答错 = 判定 + 正确答案（带拼音、可播放）+ 一句为什么（可进语法卡）。答案已在屏上（如选择题标出正确项）时可省略第二段。答对只给判定。 |
@@ -151,7 +151,7 @@ Hui 12-17 同时定：
   - 换题提示只给“选项完全一样、只换了题号”的情况（见 §2 动效）。
   - 交卷后的答案回顾里不显示任何示例；题目列表上方有吸顶的筛选“All 40 / Wrong 32”（共用 `FilterChip`），没作答的算错题；只看错题时，没有错题的部分和大标题整段隐藏，全对时显示“No wrong answers”。
   - **所有模拟考（HSK、CSCA 以及以后新增的考试）都一样**（Hui 12-17 定）：① 交卷当下就记录成绩，不等学习者离开结果页，怎么离开都不丢；② 交卷后先看到“Score report / Laporan nilai”成绩报告（共用 `src/exam/ScoreSummary.tsx`：标题、卷名、各部分分数卡依次数上去、实心总分卡，再加一句说明分数有多可信）；③ 卷子卡片底部用虚线分隔，显示最近一次成绩和最好成绩，点开从底部弹出半屏面板，列出全部历史记录（共用 `src/exam/AttemptHistory.tsx` 的 `AttemptsLine`）。不许各考试另写一套。
-  - 卷子卡片统一排法（Hui 12-17 定）：粗体卷名（CSCA 卷名旁加小标签“官方样题 / Unofficial”）、题数时长、做过次数，右侧 Start/Retake；CSCA 和 HSK 卡片同一套样式，不加科目字形图标。
+  - 卷子卡片统一排法（Hui 12-17 定）：粗体卷名（CSCA 官方样题卷名旁加小标签“官方样题”，原创练习卷不加标签）、题数时长、做过次数，右侧 Start/Retake；CSCA 和 HSK 卡片同一套样式，不加科目字形图标。
   - “多少人做过”（Hui 12-17 定，共用 `src/exam/CrowdLine.tsx`）：按交卷次数统计（同一人多做算多次，所以文案写“Taken N times / Sudah dikerjakan N kali”，不写“N 人”），满 50 次才显示。**考前只显示次数，绝不显示全体平均分**，开考页也不放，免得考前加压力；交卷后，卡片底部自己的成绩下用两条横条对比“You / Average”（`AttemptsLine` 的 `average`）。
   - 逐题回顾页（目前用在 CSCA）：底部三个按钮依次是 上一题 | 解析 | 下一题（Hui 12-17 定，按钮名用“解析”，不用“讲解”或“Results”），点“解析”直接滚到选项下面的解析框；回成绩页用左上角 ✕。题目配图左右居中，选项里的图仍靠左放在选项文字下方。
 
@@ -190,7 +190,25 @@ Hui 12-17 同时定：
 - 首页顶部常驻线路切换（`LineSwitch`，HSK 与各专线并列，选为目标的线带小星），线路图从顶栏 Map 按钮打开。
 - 分段标签（12-17 Hui 定）：标签页顶部在同级视图之间切换，一律用共用组件 `SegmentedTabs`（灰色轨道、选中段白底浮起），Learn 的线路切换和 Explore 的分区（Courses · Express Line · Study in China）都用它，不再用描边气泡。Review 顶部的 Words · Grammar · Mistakes · Videos 也用它（`ReviewSwitch` 只负责数字角标）。
 - 级别标签和筛选气泡（G3）：选“哪一级/哪条线的架子”用共用 `ShelfTab`（名称 + 一行小字，如 0/306、0/3），Words、Grammar、Exams 都用它；一行必须全部露出时传 `fit`（Exams 的 HSK 1–6 + CSCA）。列表筛选只用 `FilterChip`（`ChipRow` 是带小标题的一排 `FilterChip`），Review、考后回顾、Explore 课程和院校筛选同一种画法。两者选中都是主色浅底 + 主色文字（`UI.primarySoft` / `UI.primaryInk`），不用黑底实心、级别彩色描边或绿色描边。Kids 主题的 Exams 保留彩色级别块。
-- 触控高度（G12）：分段标签每段和筛选气泡本体 36pt，用 `hitSlop` 上下各补 4pt 到 44pt；新做的可点元素不到 44pt 时同样补足，不靠缩小间距。
+- 触控高度（G12）：分段标签每段和筛选气泡本体 36pt，用 `hitSlop` 上下各补 4pt 到 44pt；新做的可点元素不到 44pt 时同样补足，不靠缩小间距。12-18 Hui 定（H1）：外观不变，只扩大点按区域，顶栏 Map、Jump test 按钮、文字链接 `Link` 都用 `hitSlop` 补到 ≥44pt；返回箭头一律用 `NavButton`（本体 44pt）。
+
+- 页头（12-18 Hui 定 D1–D4、C1）：
+  - Learn 以外的每个标签页（Review、Exams、Explore、Talk）顶部都有大标题 `ScreenHeader`；Review 的大标题在 Words · Grammar · Mistakes · Videos 分段上面，四个子页自己不再放大标题（Videos 只留一行灰字说明）。
+  - 页头说明最多一行（`ScreenHeader` 的 subtitle 只显示一行）；更长的说明（考试是什么、规则来源等）放在行尾 ⓘ（`AboutButton`），点开半屏面板看完整文字。Explore 的说明只在页头出现一次，三个分区不重复。
+  - 从别处进入的页面（Me 和 Me 的所有二级页：Achievements、Membership、My learning lines、Appearance、Software version、Privacy）顶部用 `PageTop`：返回箭头和页面标题在同一行，右侧可放一个动作（如 My learning lines 的 Map）。页面内容里不再重复放标题。
+- 单元卡和课列表（12-18 Hui 定 B2–B5）：
+  - 单元卡全 App 一种样子（共用 `UnitHead`）：左边方块图标（线路浅色底 + 单元字；学完变线路实色、白字），标题，一行灰字“HSK n · 单元 · 进度”，右边箭头 / Start / ✓。HSK 主线也用它（线路色 HSK 红），展开后下面一行单元场景；专线展开后有“After this you can”框（`UnitGoal`）。HSK 单元的“学完能做什么”还没写，写好前不放这个框。
+  - 课列表全 App 用 HSK 时间线（共用 `LessonStep`）：左边编号圈和竖线，卡里写课名 + “N words · 生词预览”，当前课描边 + Start，没解锁的灰底带锁。专线也一样。
+  - 专线“Best after HSK N”提示条（`EarlyNote`）用浅灰底 + 线路色小圆点，深色字，不整块染线路色。
+  - 线路首页只在有故事的线（职场、留学）顶部放一行左对齐灰字“谁的故事 · 地点”（岗位包换成该包的人物和地点），站点下面不再放小标题；CSCA 不放全称，HSK、生活线不加。
+- Review › Words（12-18 Hui 定 C2、C3）：顶部只有搜索框 + 一个筛选按钮，按钮上写当前条件（如“HSK 1 · All”）；Level/Topic、级别或主题、状态（All/Learned/Due）都放进筛选半屏面板。还没学到的词卡正常颜色，不变淡、不放锁，只在图右上角放一个灰色小标“New”，点开仍是预览。
+- 试卷列表（12-18 Hui 定 G1）：一屏只有一个绿色主按钮。HSK 每级、CSCA 整个分区里，只有第一套还没做过的试卷是绿色 Start，其他试卷（包括 Retake）是白底按钮；做完后绿色移到下一套，全部做过就没有绿色。Kids 主题保留级别色按钮。
+- 成就页（12-18 Hui 定 E1）：顶部 “Next up” 列出离得最近的 3 枚未获得徽章（小徽章 + 名称 + 一行说明 + 进度条），给用户一个明确目标；下面的锁定徽章不变（标准和夜间用同一套锁定图）。获得时的全屏庆祝不变。
+- Explore（12-18 Hui 定 F1–F4）：
+  - Courses 筛选一行：级别气泡（`FilterChip`）+ 班型下拉（`DropdownChip`，点开半屏面板选）。第二个筛选条件不单独占一行。
+  - 某个分区还没有内容时（如 Express Line 没有项目），先一句说明 + 现在就能用的东西（顾问卡），“即将上线”放后面，不用大段说明和配图开头。
+  - 卡片里的行动入口统一用 `ActionRow`（主色字 + 右边圆形箭头，整行），课程卡 View class、Study in China、Talk 卡都一样；整条大按钮只留给页面的主操作（如开始一课、交卷）。
+  - 小标签统一用 `Tag`，形状字号一样，只有三种颜色：强调（主色浅底主色字：Official partner、Teacher from China、官方样题、Free · 5 questions、Unlocked now）、中性（浅灰底灰字：Coming soon、User Trial）、场景词（琥珀）。不用描边、实心色块或其他颜色做标签。CSCA 原创练习卷不加“Unofficial”标签（Hui 12-18：不需要），只有官方样题标“官方样题”。
 - 单元列表默认折叠（12-17 Hui 定）：HSK 主线和各专线一样，只有当前单元展开，其他单元收成一行（单元号、进度、标题、奖牌/印章、箭头），点单元卡片展开或收起。打开页面直接定位到当前单元。这样既一眼看清全级结构，也不用一次画出整级的所有课（见 `PathScreen.tsx` 的 `LevelPath`、`LineHome.tsx` 的 `StopCard`）。
 - 首次打开的顺序：介绍页（品牌+产品价值）→ 登录前门（Google / 邮箱 / 游客）→ 学习目的（可多选）→ 选级别 → 线路图 → 首页。登录页之前的介绍页不放“Already have an account? Sign in”。
 

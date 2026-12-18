@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { usageData, useUsageDataEnabled } from '../../analytics/usageData';
 import { Text } from '../../components/Text';
-import { ScreenHeader, useCardShape } from '../../components/ui';
+import { useCardShape } from '../../components/ui';
 import type { Gloss, Locale } from '../../content/types';
 import { UI, RADIUS, SPACE } from '../../theme';
 import { Toggle } from '../../components/Toggle';
@@ -45,7 +45,6 @@ export function PrivacyPage(props: { locale: Locale }) {
   const on = useUsageDataEnabled();
   return (
     <>
-      <ScreenHeader title={PRIVACY_COPY.title[locale]} />
       <View style={[styles.card, useCardShape()]}>
         <View style={styles.flex}>
           <Text style={styles.rowTitle}>{PRIVACY_COPY.toggle[locale]}</Text>

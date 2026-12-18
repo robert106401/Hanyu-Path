@@ -5,7 +5,7 @@ import { useCardShape } from '../../components/ui';
 import { LineId, LINES } from '../../content/lines';
 import type { Gloss, Locale } from '../../content/types';
 import { COLORS, UI, RADIUS, SPACE } from '../../theme';
-import { colorOf, MapButton } from './LineHome';
+import { colorOf } from './LineHome';
 
 /** MY_LINES_COPY is the wording of the Me page's learning-lines card. */
 const MY_LINES_COPY = {
@@ -31,7 +31,7 @@ export function linesSummary(line: LineId, goals: readonly LineId[], locale: Loc
 
 /**
  * MyLines is the Me page's entry to the learning lines: every line with its goal star, which can be
- * toggled, the line being learned now, and the button that opens the full line map.
+ * toggled, and the line being learned now; the page's top row holds the button that opens the full line map.
  */
 export function MyLines(props: {
   line: LineId;
@@ -39,7 +39,6 @@ export function MyLines(props: {
   locale: Locale;
   onGoals: (goals: readonly LineId[]) => void;
   onOpen: (line: LineId) => void;
-  onMap: () => void;
 }) {
   const { locale } = props;
   const cardShape = useCardShape();
@@ -51,12 +50,6 @@ export function MyLines(props: {
   };
   return (
     <View style={[styles.card, cardShape]}>
-      <View style={styles.head}>
-        <Text style={styles.title} accessibilityRole="header">
-          {MY_LINES_COPY.title[locale]}
-        </Text>
-        <MapButton locale={locale} onPress={props.onMap} />
-      </View>
       <Text style={styles.hint}>{MY_LINES_COPY.hint[locale]}</Text>
       {rows.map((r) => {
         const color = colorOf(r.id);
@@ -99,8 +92,6 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   pressed: { opacity: 0.85 },
   card: { borderWidth: 1.5, borderColor: UI.line, borderRadius: RADIUS.lg, backgroundColor: UI.surface, padding: 14, gap: SPACE.sm },
-  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  title: { fontSize: 17, fontWeight: '800', color: UI.ink },
   hint: { fontSize: 13, color: UI.muted, lineHeight: 18 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, borderTopWidth: 1, borderTopColor: UI.line, paddingTop: SPACE.sm },
   open: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: SPACE.xxs },

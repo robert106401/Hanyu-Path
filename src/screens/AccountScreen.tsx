@@ -5,7 +5,7 @@ import { accounts, AccountStatus, SyncState, useAccount, type AccountUser, type 
 import { at, errorText, type AccountStringKey } from '../account/strings';
 import { AuthSheet, BottomSheet, Link } from './account/AuthPanel';
 import { GuestMark } from './account/AccountAvatar';
-import { QuestionTop } from './onboarding/parts';
+import { PageTop } from '../components/PageTop';
 import { BrandGlyph, BrandSignature } from '../brand/Brand';
 import { ThemePicker, useAppearanceSummary } from '../appearance/ThemePicker';
 import { APPEARANCE_STRINGS } from '../appearance/themes';
@@ -15,7 +15,7 @@ import { AchievementsCard, StatsRow, TrophyRoom } from '../celebration/Achieveme
 import { ct } from '../celebration/strings';
 import { MenuGroup, MenuRow } from '../components/MenuList';
 import { LevelBar } from '../celebration/LevelBar';
-import { Button, ButtonTone, ScreenHeader, useCardShape } from '../components/ui';
+import { Button, ButtonTone, useCardShape } from '../components/ui';
 import { useThemeStyle } from '../appearance/store';
 import type { Gloss, Locale } from '../content/types';
 import type { Progress } from '../state/progress';
@@ -23,10 +23,10 @@ import type { LineId } from '../content/lines';
 import { passedLessons } from '../state/course';
 import type { Moment } from '../state/achievements';
 import { ReleaseNotes, RELEASE_COPY, releaseRowDetail } from '../release/ReleaseNotes';
-import { TestTools } from './account/TestTools';
+import { TESTING_TITLE, TestTools } from './account/TestTools';
 import { MEMBERSHIP_ROW_DETAIL, MEMBERSHIP_TITLE, MembershipPage } from './account/MembershipPage';
 import { startOver, TAPS_TO_UNLOCK, unlockTestTools, useTestToolsUnlocked } from '../state/testTools';
-import { currentHskLevel, LineMap } from './lines/LineHome';
+import { currentHskLevel, LineMap, MapButton } from './lines/LineHome';
 import { linesSummary, MY_LINES_TITLE, MyLines } from './lines/MyLines';
 import { COLORS, ThemeStyle, UI, RADIUS, SPACE } from '../theme';
 import { InviteSheet, PeopleMark } from '../sharing/InviteSheet';
@@ -52,6 +52,18 @@ const MePage = {
   Testing: 'testing',
 } as const;
 type MePage = (typeof MePage)[keyof typeof MePage];
+
+/** PAGE_TITLE names each Me page in the top row, beside its back arrow. */
+const PAGE_TITLE: Record<MePage, (locale: Locale) => string> = {
+  overview: (l) => at(l, 'tabMe'),
+  membership: (l) => MEMBERSHIP_TITLE[l],
+  achievements: (l) => ct(l, 'achievements'),
+  lines: (l) => MY_LINES_TITLE[l],
+  appearance: (l) => APPEARANCE_STRINGS.title[l],
+  release: (l) => RELEASE_COPY.title[l],
+  privacy: (l) => PRIVACY_COPY.title[l],
+  testing: (l) => TESTING_TITLE[l],
+};
 
 /**
  * AccountScreen is the Me page, opened from the avatar and stats at the head of the home screen,
@@ -104,7 +116,12 @@ export function AccountScreen(props: {
   };
   return (
     <View style={styles.flex}>
-      <QuestionTop locale={locale} onBack={page === MePage.Overview ? props.onBack : () => setPage(MePage.Overview)} />
+      <PageTop
+        locale={locale}
+        title={PAGE_TITLE[page](locale)}
+        onBack={page === MePage.Overview ? props.onBack : () => setPage(MePage.Overview)}
+        right={page === MePage.Lines ? <MapButton locale={locale} onPress={() => setMapOpen(true)} /> : undefined}
+      />
       <ScrollView key={page} contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
         {page === MePage.Overview && (
           <>
@@ -195,13 +212,10 @@ export function AccountScreen(props: {
           />
         )}
         {page === MePage.Achievements && (
-          <>
-            <ScreenHeader title={ct(locale, 'achievements')} />
-            <TrophyRoom progress={props.progress} />
-          </>
+          <TrophyRoom progress={props.progress} />
         )}
         {page === MePage.Lines && (
-          <MyLines line={line} goals={goals} locale={locale} onGoals={props.onGoals} onOpen={props.onLine} onMap={() => setMapOpen(true)} />
+          <MyLines line={line} goals={goals} locale={locale} onGoals={props.onGoals} onOpen={props.onLine} />
         )}
         {page === MePage.Appearance && <ThemePicker locale={locale} />}
         {page === MePage.Release && <ReleaseNotes locale={locale} />}

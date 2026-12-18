@@ -6,6 +6,7 @@ import { Text } from '../components/Text';
 import { SegmentedTabs } from '../components/SegmentedTabs';
 import { EXPLORE_LABEL } from '../components/TabBar';
 import { ScreenHeader } from '../components/ui';
+import { AboutButton } from '../components/AboutButton';
 import type { Gloss, Locale } from '../content/types';
 import { UperLink, uperUrl } from '../partners/uper';
 import { UI, SPACE } from '../theme';
@@ -30,6 +31,7 @@ export const ExploreSection = {
 export type ExploreSection = (typeof ExploreSection)[keyof typeof ExploreSection];
 
 const COPY = {
+  short: { en: 'Classes and advice from our partners.', id: 'Kelas dan konsultasi dari mitra kami.' },
   subtitle: {
     en: 'Live classes, study programmes, scholarships and advice from our partners.',
     id: 'Kelas live, program studi, beasiswa, dan konsultasi dari mitra kami.',
@@ -104,7 +106,11 @@ export function ExploreScreen(props: {
   }
   return (
     <View style={styles.screen}>
-      <ScreenHeader title={EXPLORE_LABEL[locale]} subtitle={COPY.subtitle[locale]} />
+      <ScreenHeader
+        title={EXPLORE_LABEL[locale]}
+        subtitle={COPY.short[locale]}
+        about={<AboutButton locale={locale} title={EXPLORE_LABEL[locale]} text={COPY.subtitle[locale]} />}
+      />
       <View style={styles.sections}>
         <SegmentedTabs
           segments={Object.values(ExploreSection).map((id) => ({ id, name: SECTION_LABEL[id][locale] }))}
@@ -125,18 +131,20 @@ export function ExploreScreen(props: {
         )}
         {section === ExploreSection.Courses && <UperCourses locale={locale} />}
         {section === ExploreSection.Express && (
-          <>
-            <PathwayList locale={locale} />
-            <ActionCard
-              artwork={<Cover kind="advisor" />}
-              tag={COPY.adviceTag[locale]}
-              title={COPY.adviceTitle[locale]}
-              body={COPY.adviceBody[locale]}
-              action={COPY.adviceCta[locale]}
-              tone={PRIMARY_TONE}
-              onPress={() => openOutbound(Outbound.UperAdvisor, uperUrl(UperLink.Advisor, locale))}
-            />
-          </>
+          <PathwayList
+            locale={locale}
+            advisor={
+              <ActionCard
+                artwork={<Cover kind="advisor" />}
+                tag={COPY.adviceTag[locale]}
+                title={COPY.adviceTitle[locale]}
+                body={COPY.adviceBody[locale]}
+                action={COPY.adviceCta[locale]}
+                tone={PRIMARY_TONE}
+                onPress={() => openOutbound(Outbound.UperAdvisor, uperUrl(UperLink.Advisor, locale))}
+              />
+            }
+          />
         )}
       </ScrollView>
     </View>

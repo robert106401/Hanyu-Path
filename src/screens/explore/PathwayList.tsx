@@ -1,7 +1,8 @@
 import { Cover } from './Cover';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ChipRow } from '../../components/ChipRow';
+import { Tag, TagTone } from '../../components/Tag';
 import { Text } from '../../components/Text';
 import { Button, ButtonTone } from '../../components/ui';
 import type { Gloss, Locale } from '../../content/types';
@@ -11,6 +12,12 @@ import { openOutbound } from '../../analytics/usageData';
 import { Outbound } from '../../analytics/events';
 
 const COPY = {
+  short: { en: 'Full-time Chinese in China before your degree.', id: 'Belajar Mandarin penuh waktu di Tiongkok sebelum kuliah.' },
+  soonTitle: { en: 'Programmes coming soon', id: 'Program segera hadir' },
+  soonBody: {
+    en: 'University foundation years and pathway programmes are joining soon.',
+    id: 'Program persiapan universitas dan program jalur kuliah segera bergabung.',
+  },
   intro: {
     en: 'Three to six months of full-time Chinese, usually in China, before your degree: foundation years run by universities and pathway programmes run by education companies. Details come from each provider; check their page for current dates and fees.',
     id: 'Tiga sampai enam bulan belajar Mandarin penuh waktu, biasanya di Tiongkok, sebelum kuliah: program persiapan dari universitas dan program jalur kuliah dari lembaga pendidikan. Rinciannya dari tiap lembaga; cek halaman mereka untuk jadwal dan biaya terbaru.',
@@ -85,7 +92,7 @@ const dayLabel = (iso: string, locale: Locale) =>
  * before a degree. It gathers programmes from many providers, filtered by type, place and degree,
  * and each links to its provider's own page to enrol. The data lives in partners/prep.ts.
  */
-export function PathwayList(props: { locale: Locale }) {
+export function PathwayList(props: { locale: Locale; /** advisor is the advisor card: first while there are no programmes, last once there are. */ advisor: ReactNode }) {
   const { locale } = props;
   const [filters, setFilters] = useState<Filters>({
     kind: ALL,
@@ -96,41 +103,52 @@ export function PathwayList(props: { locale: Locale }) {
   const kinds: readonly KindFilter[] = [ALL, PrepKind.University, PrepKind.Pathway];
   const formats: readonly FormatFilter[] = [ALL, PrepFormat.InChina, PrepFormat.InIndonesia];
   const focuses: readonly FocusFilter[] = [ALL, PrepFocus.Humanities, PrepFocus.Stem];
+  // With no programmes yet, the page leads with what works today, the advisor, then says programmes are coming (Hui 12-18, F2).
+  if (PREP_PROGRAMS.length === 0) {
+    return (
+      <View style={styles.list}>
+        <Text style={styles.body}>{COPY.short[locale]}</Text>
+        {props.advisor}
+        <View style={styles.soon}>
+          <Text style={styles.soonTitle}>{COPY.soonTitle[locale]}</Text>
+          <Text style={styles.body}>{COPY.soonBody[locale]}</Text>
+        </View>
+        <Text style={styles.footer}>{COPY.footer[locale]}</Text>
+      </View>
+    );
+  }
   return (
     <View style={styles.list}>
       <View style={styles.summary}>
         <Cover kind="express" />
         <Text style={[styles.body, styles.intro]}>{COPY.intro[locale]}</Text>
       </View>
-      {PREP_PROGRAMS.length > 0 && (
-        <>
-          <ChipRow
-            label={COPY.type[locale]}
-            values={kinds}
-            selected={filters.kind}
-            name={(v) => (v === ALL ? COPY.all : KIND_LABEL[v])[locale]}
-            onSelect={(kind) => setFilters({ ...filters, kind })}
-          />
-          <ChipRow
-            label={COPY.where[locale]}
-            values={formats}
-            selected={filters.format}
-            name={(v) => (v === ALL ? COPY.all : FORMAT_LABEL[v])[locale]}
-            onSelect={(format) => setFilters({ ...filters, format })}
-          />
-          <ChipRow
-            label={COPY.goal[locale]}
-            values={focuses}
-            selected={filters.focus}
-            name={(v) => (v === ALL ? COPY.all : FOCUS_LABEL[v])[locale]}
-            onSelect={(focus) => setFilters({ ...filters, focus })}
-          />
-        </>
-      )}
+      <ChipRow
+        label={COPY.type[locale]}
+        values={kinds}
+        selected={filters.kind}
+        name={(v) => (v === ALL ? COPY.all : KIND_LABEL[v])[locale]}
+        onSelect={(kind) => setFilters({ ...filters, kind })}
+      />
+      <ChipRow
+        label={COPY.where[locale]}
+        values={formats}
+        selected={filters.format}
+        name={(v) => (v === ALL ? COPY.all : FORMAT_LABEL[v])[locale]}
+        onSelect={(format) => setFilters({ ...filters, format })}
+      />
+      <ChipRow
+        label={COPY.goal[locale]}
+        values={focuses}
+        selected={filters.focus}
+        name={(v) => (v === ALL ? COPY.all : FOCUS_LABEL[v])[locale]}
+        onSelect={(focus) => setFilters({ ...filters, focus })}
+      />
       {shown.map((p) => (
         <ProgramCard key={p.id} program={p} locale={locale} />
       ))}
       {shown.length === 0 && <Text style={styles.none}>{COPY.none[locale]}</Text>}
+      {props.advisor}
       <Text style={styles.footer}>{COPY.footer[locale]}</Text>
     </View>
   );
@@ -153,9 +171,7 @@ function ProgramCard(props: { program: PrepProgram; locale: Locale }) {
       <View style={styles.providerRow}>
         <Text style={styles.provider}>{provider.name}</Text>
         {provider.partner && (
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>{COPY.partner[locale]}</Text>
-          </View>
+          <Tag label={COPY.partner[locale]} tone={TagTone.Emphasis} />
         )}
       </View>
       <Text style={styles.programTitle}>{p.title[locale]}</Text>
@@ -182,6 +198,8 @@ function ProgramCard(props: { program: PrepProgram; locale: Locale }) {
 }
 
 const styles = StyleSheet.create({
+  soon: { borderRadius: RADIUS.lg, backgroundColor: UI.line, padding: 14, gap: SPACE.xs, marginTop: SPACE.md },
+  soonTitle: { fontSize: 15, fontWeight: '700', color: UI.ink },
   body: { fontSize: 14, lineHeight: 20, color: UI.muted },
   meta: { fontSize: 13, color: UI.muted },
   summary: { flexDirection: 'row', gap: 10, alignItems: 'center' },
@@ -203,13 +221,6 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   provider: { fontSize: 13, fontWeight: '800', color: UI.ink },
-  badge: {
-    borderRadius: RADIUS.pill,
-    paddingHorizontal: SPACE.sm,
-    paddingVertical: SPACE.xxs,
-    backgroundColor: UI.primarySoft,
-  },
-  badgeText: { fontSize: 11, fontWeight: '700', color: UI.primaryInk },
   programTitle: { fontSize: 17, fontWeight: '800', color: UI.ink },
   facts: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   fact: {

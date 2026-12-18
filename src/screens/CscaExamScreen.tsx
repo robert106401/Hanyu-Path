@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useRef, useState, type ElementRef } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Tag, TagTone } from '../components/Tag';
 import { Text } from '../components/Text';
 import { Button, ButtonTone } from '../components/ui';
 import { LeaveSheet } from '../components/LeaveSheet';
@@ -269,14 +270,12 @@ export function CscaExamScreen(props: Props) {
   );
 }
 
-/** SourceTag says whose questions a paper holds: CSC's own sample, or our unofficial practice; `short` is the card's version, beside a title that already names the paper. */
+/** SourceTag marks a paper that is CSC's own sample; `short` is the card's version, beside a title that already names the paper. */
 export function SourceTag(props: { paper: CscaPaper; locale: Locale; short?: boolean }) {
-  const official = props.paper.source === CscaSource.OfficialSample;
-  const label = props.short ? (official ? 'sampleTag' : 'originalTag') : official ? 'officialSample' : 'original';
+  // Our own practice papers carry no tag: only CSC's sample is marked (Hui 12-18: "Unofficial" is not needed).
+  if (props.paper.source !== CscaSource.OfficialSample) return null;
   return (
-    <View style={[styles.tag, official ? styles.tagOfficial : styles.tagOriginal]}>
-      <Text style={[styles.tagText, { color: official ? UI.goodInk : UI.muted }]}>{ct(props.locale, label)}</Text>
-    </View>
+    <Tag label={ct(props.locale, props.short ? 'sampleTag' : 'officialSample')} tone={TagTone.Emphasis} />
   );
 }
 
@@ -450,10 +449,6 @@ const styles = StyleSheet.create({
   languageOn: { borderColor: UI.primary, backgroundColor: UI.primarySoft },
   languageText: { fontSize: 15, fontWeight: '800', color: UI.muted },
   languageTextOn: { color: UI.ink },
-  tag: { alignSelf: 'flex-start', borderRadius: RADIUS.pill, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 3 },
-  tagOfficial: { borderColor: COLORS.jade, backgroundColor: UI.goodSoft },
-  tagOriginal: { borderColor: UI.line, backgroundColor: UI.surface },
-  tagText: { fontSize: 13, fontWeight: '800' },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: SPACE.md, paddingVertical: SPACE.sm, gap: 10 },
   headerTitle: { fontWeight: '900', fontSize: 15, fontFamily: FONT.hanzi },
   progress: { color: UI.muted, fontSize: 13 },

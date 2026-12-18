@@ -45,11 +45,32 @@ export function ActionCard(props: {
         {props.note && <Text style={styles.note}>{props.note}</Text>}
       </View>
       <View style={styles.foot}>
-        <Text style={[styles.action, { color: tone.ink }]}>{props.action}</Text>
-        <View style={[styles.arrow, { backgroundColor: tone.soft }]}>
-          <Text style={[styles.arrowText, { color: tone.ink }]}>→</Text>
-        </View>
+        <ActionRow label={props.action} tone={tone} />
       </View>
+    </Pressable>
+  );
+}
+
+/**
+ * ActionRow is the one look of "go and do this" inside a card (Hui 12-18, F3): the action in the
+ * accent colour and a round arrow at the right, on its own row. Cards use it instead of a full-width
+ * button; big buttons are kept for a page's main action. With onPress it is its own button, for a
+ * card that is not tappable as a whole.
+ */
+export function ActionRow(props: { label: string; tone?: ActionCardTone; onPress?: () => void }) {
+  const tone = props.tone ?? PRIMARY_TONE;
+  const row = (
+    <>
+      <Text style={[styles.action, { color: tone.ink }]}>{props.label}</Text>
+      <View style={[styles.arrow, { backgroundColor: tone.soft }]}>
+        <Text style={[styles.arrowText, { color: tone.ink }]}>→</Text>
+      </View>
+    </>
+  );
+  if (!props.onPress) return <View style={styles.row}>{row}</View>;
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={props.label} onPress={props.onPress} style={({ pressed }) => [styles.row, styles.rowLine, pressed && styles.pressed]}>
+      {row}
     </Pressable>
   );
 }
@@ -65,25 +86,25 @@ const styles = StyleSheet.create({
   },
   pressed: { opacity: 0.85 },
   main: { padding: 14, gap: 6 },
+  // Same shape and size as the shared Tag (components/Tag.tsx), in the card's accent.
   tag: {
     alignSelf: 'flex-start',
     borderRadius: RADIUS.pill,
-    paddingHorizontal: 10,
-    paddingVertical: 3,
+    paddingHorizontal: SPACE.sm,
+    paddingVertical: SPACE.xxs,
   },
   tagText: { fontSize: 13, fontWeight: '700' },
   title: { fontSize: 17, fontWeight: '800', color: UI.ink },
   body: { fontSize: 14, lineHeight: 20, color: UI.muted },
   note: { fontSize: 13, color: UI.muted },
   foot: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
     borderTopWidth: 1,
     borderTopColor: UI.line,
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: SPACE.sm },
+  rowLine: { minHeight: 44, borderTopWidth: 1, borderTopColor: UI.line, paddingTop: 10 },
   action: { fontSize: 14, fontWeight: '800' },
   arrow: {
     width: 28,

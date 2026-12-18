@@ -5,13 +5,15 @@ import { Text } from './Text';
 import { useCardShape } from './ui';
 
 /** Section is a titled card, as used to group the Me tab into tidy blocks. */
-export function Section(props: { title: string; count?: string; children: ReactNode }) {
+export function Section(props: { title?: string; count?: string; children: ReactNode }) {
   return (
     <View style={[styles.section, useCardShape()]}>
-      <View style={styles.sectionHead}>
-        <Text style={styles.sectionTitle}>{props.title}</Text>
-        {props.count && <Text style={styles.sectionCount}>{props.count}</Text>}
-      </View>
+      {props.title !== undefined && (
+        <View style={styles.sectionHead}>
+          <Text style={styles.sectionTitle}>{props.title}</Text>
+          {props.count && <Text style={styles.sectionCount}>{props.count}</Text>}
+        </View>
+      )}
       {props.children}
     </View>
   );

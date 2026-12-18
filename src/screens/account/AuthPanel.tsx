@@ -152,7 +152,7 @@ function NoticeText(props: { locale: Locale; notice: Notice }) {
 export function Link(props: { label: string; onPress: () => void; tone?: 'muted' | 'bad' }) {
   const color = props.tone === 'bad' ? COLORS.badEdge : props.tone === 'muted' ? UI.muted : UI.primaryEdge;
   return (
-    <Pressable accessibilityRole="button" onPress={props.onPress} hitSlop={8}>
+    <Pressable accessibilityRole="button" onPress={props.onPress} hitSlop={13}>
       <Text style={[styles.link, { color }]}>{props.label}</Text>
     </Pressable>
   );

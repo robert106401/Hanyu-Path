@@ -94,6 +94,9 @@ export function AchievementsCard(props: { progress: Progress; onOpen: () => void
   );
 }
 
+/** NEXT_UP_SHOWN is how many nearest badges Next up lists. */
+const NEXT_UP_SHOWN = 3;
+
 /**
  * TrophyRoom lists every badge (earned in colour, the rest grey with how far
  * along they are), a cup per HSK level and a medal per unit, each in its own card.
@@ -107,8 +110,38 @@ export function TrophyRoom(props: { progress: Progress }) {
   const medalUnits = COURSE.filter((u) => u.level === 1 || started.has(u.level));
   const medalLevels = [...new Set(medalUnits.map((u) => u.level))];
 
+  // Next up: the unearned count badges the learner is closest to, so the page starts with a goal (Hui 12-18, E1).
+  const nextUp = BADGES.filter((b) => !feats.badges.includes(b.id))
+    .map((b) => ({ badge: b, goal: badgeProgress(progress, b) }))
+    .filter((n): n is { badge: (typeof BADGES)[number]; goal: { value: number; target: number } } => n.goal !== null)
+    .sort((a, b) => b.goal.value / b.goal.target - a.goal.value / a.goal.target || a.goal.target - b.goal.target)
+    .slice(0, NEXT_UP_SHOWN);
+
   return (
     <View style={styles.panel}>
+      {nextUp.length > 0 && (
+        <Section title={ct(locale, 'nextUp')}>
+          {nextUp.map(({ badge: b, goal }) => (
+            <View key={b.id} style={styles.nextRow}>
+              <BadgeSeal id={b.id} glyph={b.glyph} tone={b.tone} size={40} locked />
+              <View style={styles.nextText}>
+                <Text style={styles.nextName} numberOfLines={1}>
+                  {b.title[locale]}
+                </Text>
+                <Text style={styles.nextDetail} numberOfLines={1}>
+                  {b.detail[locale]}
+                </Text>
+                <View style={styles.goalTrack}>
+                  <View style={[styles.goalFill, { width: `${(goal.value / goal.target) * 100}%` }]} />
+                </View>
+              </View>
+              <Text style={styles.goalText}>
+                {goal.value}/{goal.target}
+              </Text>
+            </View>
+          ))}
+        </Section>
+      )}
       <Section title={ct(locale, 'badges')} count={`${earned} / ${BADGES.length}`}>
         <View style={styles.grid}>
           {BADGES.map((b) => {
@@ -210,6 +243,10 @@ const styles = StyleSheet.create({
   goalTrack: { alignSelf: 'stretch', height: 6, borderRadius: 3, backgroundColor: UI.locked, overflow: 'hidden' },
   goalFill: { height: '100%', backgroundColor: COLORS.gold, borderRadius: 3 },
   goalText: { fontSize: 11, fontWeight: '800', color: UI.muted },
+  nextRow: { flexDirection: 'row', alignItems: 'center', gap: SPACE.md },
+  nextText: { flex: 1, gap: SPACE.xxs },
+  nextName: { fontSize: 15, fontWeight: '700', color: UI.ink },
+  nextDetail: { fontSize: 13, color: UI.muted },
   trophies: { flexDirection: 'row', justifyContent: 'space-around' },
   trophy: { alignItems: 'center' },
   medalLevel: { gap: 6 },

@@ -2,6 +2,9 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../components/Text';
 import { Button, ButtonTone, ScreenHeader } from '../components/ui';
+import { AboutButton } from '../components/AboutButton';
+import { ActionRow } from '../components/ActionCard';
+import { Tag, TagTone } from '../components/Tag';
 import type { Gloss, Locale } from '../content/types';
 import { COLORS, UI, RADIUS, SPACE } from '../theme';
 
@@ -9,6 +12,7 @@ import { COLORS, UI, RADIUS, SPACE } from '../theme';
 export const TALK_LABEL: Record<Locale, string> = { en: 'Talk', id: 'Bicara' };
 
 const COPY = {
+  short: { en: 'Speak out loud; the AI talks back.', id: 'Bicara dengan suara; AI menjawabmu.' },
   subtitle: {
     en: 'Speak Chinese out loud. The AI listens, checks every tone and talks back at your level.',
     id: 'Bicara bahasa Mandarin dengan suara. AI mendengarkan, mengecek setiap nada, dan menjawab sesuai levelmu.',
@@ -101,13 +105,17 @@ export function TalkScreen(props: {
   const { locale } = props;
   return (
     <View style={styles.screen}>
-      <ScreenHeader title={TALK_LABEL[locale]} subtitle={COPY.subtitle[locale]} />
+      <ScreenHeader
+        title={TALK_LABEL[locale]}
+        subtitle={COPY.short[locale]}
+        about={<AboutButton locale={locale} title={TALK_LABEL[locale]} text={COPY.subtitle[locale]} />}
+      />
       <ScrollView contentContainerStyle={styles.body}>
         <View style={[styles.card, styles.nowCard]}>
           <Text style={styles.title}>{COPY.nowTitle[locale]}</Text>
           <Text style={styles.text}>{COPY.now[locale]}</Text>
           <View style={styles.actions}>
-            <Button label={COPY.practise[locale]} onPress={props.onPractise} />
+            <ActionRow label={COPY.practise[locale]} onPress={props.onPractise} />
             {props.waiting ? (
               <Text style={styles.notified}>{(props.signedIn ? COPY.notified : COPY.notifiedGuest)[locale]}</Text>
             ) : (
@@ -119,9 +127,7 @@ export function TalkScreen(props: {
           <View key={mode.key} style={styles.card} accessibilityLabel={`${mode.title[locale]} · ${COPY.soon[locale]}`}>
             <View style={styles.head}>
               <Text style={styles.title}>{mode.title[locale]}</Text>
-              <View style={styles.soon}>
-                <Text style={styles.soonText}>{COPY.soon[locale]}</Text>
-              </View>
+              <Tag label={COPY.soon[locale]} tone={TagTone.Neutral} />
             </View>
             <Text style={styles.text}>{mode.body[locale]}</Text>
             <ModePreview mode={mode.key} locale={locale} />
@@ -284,8 +290,6 @@ const styles = StyleSheet.create({
   },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: SPACE.sm },
   title: { fontSize: 17, fontWeight: '800', color: UI.ink, flexShrink: 1 },
-  soon: { borderRadius: RADIUS.pill, borderWidth: 1, borderColor: UI.line, paddingHorizontal: 10, paddingVertical: 3 },
-  soonText: { fontSize: 13, fontWeight: '700', color: UI.muted },
   nowCard: { borderColor: UI.primaryLine },
   actions: { gap: 10, marginTop: SPACE.xs },
   notified: { fontSize: 14, fontWeight: '700', color: UI.goodInk, textAlign: 'center', paddingVertical: 6 },
