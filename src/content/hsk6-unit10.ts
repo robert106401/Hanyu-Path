@@ -634,7 +634,7 @@ export const HSK6_UNIT10: Unit = {
               'Kakaknya, lima tahun lebih tua.',
             ),
             say(['他', '喜欢', '喝', '咖啡', '。'], 'He likes coffee.', 'Dia suka minum kopi.'),
-            say(['是', '我', '爸爸', '的', '姐姐', '。'], 'He’s my dad’s older sister.', 'Dia kakak perempuan ayahku.'),
+            say(['是', '我', '爸爸', '的', '姐姐', '。'], 'She’s my dad’s older sister.', 'Dia kakak perempuan ayahku.'),
           ],
           answer: 0,
         },
@@ -1100,9 +1100,9 @@ export const HSK6_UNIT10: Unit = {
           kind: K.Respond,
           speaker: Character.Wang,
           prompt: say(
-            ['你', '外甥', '现在', '怎么样', '？'],
-            'How is your nephew now?',
-            'Bagaimana keponakanmu sekarang?',
+            ['你', '舅舅', '的', '儿子', '现在', '怎么样', '？'],
+            'How is your uncle’s son now?',
+            'Bagaimana anak laki-laki pamanmu sekarang?',
           ),
           options: [
             say(['他', '昨天', '下雨', '了', '。'], 'He rained yesterday.', 'Dia hujan kemarin.'),
