@@ -801,8 +801,8 @@ export const HSK6_UNIT16: Unit = {
           word: '贫困',
           example: say(
             ['这个', '地方', '以前', '很', '贫困', '。'],
-            'This mountain area used to be very poor.',
-            'Daerah pegunungan ini dulu sangat miskin.',
+            'This place used to be very poor.',
+            'Tempat ini dulu sangat miskin.',
           ),
           collocations: [say(['贫困', '家庭'], 'poor family', 'keluarga miskin')],
         },
@@ -976,9 +976,9 @@ export const HSK6_UNIT16: Unit = {
           kind: K.NewWord,
           word: '奉献',
           example: say(
-            ['王', '老师', '为', '山', '里', '的', '孩子', '奉献', '了', '二', '十', '年', '。'],
-            'Teacher Wang devoted twenty years to children in the mountains.',
-            'Guru Wang mengabdikan dua puluh tahun untuk anak-anak di pegunungan.',
+            ['这', '位', '老师', '为', '山', '里', '的', '孩子', '奉献', '了', '二', '十', '年', '。'],
+            'This teacher devoted twenty years to children in the mountains.',
+            'Guru ini mengabdikan dua puluh tahun untuk anak-anak di pegunungan.',
           ),
         },
         { kind: K.Listen, word: '奉献', options: ['奉献', '方便', '风景'] },

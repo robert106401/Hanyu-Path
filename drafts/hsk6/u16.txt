@@ -96,7 +96,7 @@ match 捐款 发放 求助 互助
 
 lesson Charity drive: who needs help | Kegiatan amal: siapa yang butuh bantuan
 teach 贫困 残疾 盲人 障碍 可怜 关爱 切实 出于 为此
-new 贫困 | 这个地方以前很贫困。 | This mountain area used to be very poor. | Daerah pegunungan ini dulu sangat miskin.
+new 贫困 | 这个地方以前很贫困。 | This place used to be very poor. | Tempat ini dulu sangat miskin.
 + 贫困家庭 | poor family | keluarga miskin
 new 残疾 | 他的腿有残疾，走路不太方便。 | He has a disability in his leg and walking is hard for him. | Kakinya mengalami disabilitas sehingga sulit berjalan.
 new 盲人 | 这本书是给盲人读的。 | This book is for blind readers. | Buku ini untuk pembaca tunanetra.
@@ -126,7 +126,7 @@ new 出力 | 这次活动，每个人都出力了。 | Everyone pitched in for t
 + 出钱出力 | give money and effort | menyumbang uang dan tenaga
 new 多亏 | 多亏大伙儿帮忙，书很快就搬完了。 | Thanks to everyone's help, the books were moved in no time. | Berkat bantuan semua orang, buku-buku cepat selesai diangkut.
 mean 多亏 | 多亏 出力 回报
-new 奉献 | 王老师为山里的孩子奉献了二十年。 | Teacher Wang devoted twenty years to children in the mountains. | Guru Wang mengabdikan dua puluh tahun untuk anak-anak di pegunungan.
+new 奉献 | 这位老师为山里的孩子奉献了二十年。 | This teacher devoted twenty years to children in the mountains. | Guru ini mengabdikan dua puluh tahun untuk anak-anak di pegunungan.
 listen 奉献 | 奉献 方便 风景
 new 默默 | 她每年都默默地给学校捐款。 | Every year she quietly donates money to the school. | Setiap tahun dia diam-diam menyumbang uang ke sekolah.
 new 乐于 | 他是一个乐于帮助别人的人。 | He is someone who is happy to help others. | Dia orang yang senang hati membantu orang lain.
