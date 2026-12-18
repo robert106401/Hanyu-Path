@@ -20,14 +20,14 @@ import { COLORS, lineInk, lineSoft, UI, FONT, ThemeStyle, RADIUS, SPACE } from '
 import { useHomeLayout, useThemeStyle, useUiPalette } from '../appearance/store';
 import { HomeLayout } from '../appearance/themes';
 import { CSCA, HSK_INK, HSK_RED, HSK_SOFT, LIFE, LineId, STUDY, WORK } from '../content/lines';
-import { UnitHead, UnitTone } from '../components/UnitHead';
+import { UnitGoal, UnitHead, UnitTone } from '../components/UnitHead';
 import { STAGES } from '../content/stages';
 import { currentLesson, currentLevel, currentStageIndex, LessonState, lessonState, levelPassed, passedLessons, unitFinished, unitPassed, unitsToSkip } from '../state/course';
 import { JumpSheet } from './placement/JumpSheet';
 import { pt } from './placement/copy';
 import { at } from '../account/strings';
 import { AccountAvatar } from './account/AccountAvatar';
-import { CampusMap, colorOf, ExamHall, StationBanner, ForkSign, levelDone, LifeTown, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
+import { CampusMap, colorOf, ExamHall, StationBanner, ForkSign, levelDone, LifeTown, LINE_COPY, LineMap, LineSwitch, MapButton, WorkTower } from './lines/LineHome';
 import { StationStrip } from '../components/StationStrip';
 import { fadeIn, popIn } from '../components/motion';
 import { Arrival, CheckIcon, LessonStep, LockIcon, STEP, STEP_CARD } from '../components/LessonStep';
@@ -675,7 +675,8 @@ function NextLevel(props: { level: HskLevel; locale: Locale; onSelect: (level: H
 /**
  * UnitCard is the refined look's unit header, in the same UnitHead as every line's units (Hui 12-18, B2):
  * the emblem in a square, the title, and level, unit number and progress on one line. A closed unit is
- * that one row; the open one adds its scene underneath (HSK units have no "after this you can" line yet).
+ * that one row; the open one adds the same "After this you can" box as the line units, or its scene where
+ * the unit has no can-do line yet.
  */
 function UnitCard(props: { unit: Unit; index: number; done: number; skipped: boolean; open: boolean; locale: Locale }) {
   const { unit, locale } = props;
@@ -693,7 +694,8 @@ function UnitCard(props: { unit: Unit; index: number; done: number; skipped: boo
         ink={lineInk(LineId.Hsk, HSK_INK)}
         right={<UnitChevron open={props.open} color={UI.muted} />}
       />
-      {props.open && <Text style={styles.unitScene}>{unit.scene[locale]}</Text>}
+      {props.open && unit.goal && <UnitGoal label={LINE_COPY.goal[locale]} text={unit.goal[locale]} />}
+      {props.open && !unit.goal && <Text style={styles.unitScene}>{unit.scene[locale]}</Text>}
     </View>
   );
 }

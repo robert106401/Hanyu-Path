@@ -197,7 +197,7 @@ Hui 12-17 同时定：
   - 页头说明最多一行（`ScreenHeader` 的 subtitle 只显示一行）；更长的说明（考试是什么、规则来源等）放在行尾 ⓘ（`AboutButton`），点开半屏面板看完整文字。Explore 的说明只在页头出现一次，三个分区不重复。
   - 从别处进入的页面（Me 和 Me 的所有二级页：Achievements、Membership、My learning lines、Appearance、Software version、Privacy）顶部用 `PageTop`：返回箭头和页面标题在同一行，右侧可放一个动作（如 My learning lines 的 Map）。页面内容里不再重复放标题。
 - 单元卡和课列表（12-18 Hui 定 B2–B5）：
-  - 单元卡全 App 一种样子（共用 `UnitHead`）：左边方块图标（线路浅色底 + 单元字；学完变线路实色、白字），标题，一行灰字“HSK n · 单元 · 进度”，右边箭头 / Start / ✓。HSK 主线也用它（线路色 HSK 红），展开后下面一行单元场景；专线展开后有“After this you can”框（`UnitGoal`）。HSK 单元的“学完能做什么”还没写，写好前不放这个框。
+  - 单元卡全 App 一种样子（共用 `UnitHead`）：左边方块图标（线路浅色底 + 单元字；学完变线路实色、白字），标题，一行灰字“HSK n · 单元 · 进度”，右边箭头 / Start / ✓。HSK 主线也用它（线路色 HSK 红）。展开后都是“After this you can”框（`UnitGoal`，读 `unit.goal`，HSK 和专线同一条标签文案）；还没写 goal 的单元退回一行单元场景。
   - 课列表全 App 用 HSK 时间线（共用 `LessonStep`）：左边编号圈和竖线，卡里写课名 + “N words · 生词预览”，当前课描边 + Start，没解锁的灰底带锁。专线也一样。
   - 专线“Best after HSK N”提示条（`EarlyNote`）用浅灰底 + 线路色小圆点，深色字，不整块染线路色。
   - 线路首页只在有故事的线（职场、留学）顶部放一行左对齐灰字“谁的故事 · 地点”（岗位包换成该包的人物和地点），站点下面不再放小标题；CSCA 不放全称，HSK、生活线不加。
