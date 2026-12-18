@@ -955,7 +955,7 @@ export const HSK6_UNIT1: Unit = {
           passage: LETTER,
           question: {
             prompt: say(
-              ['丽娜', '为什么', '觉得', '很', '荣誉', '？'],
+              ['丽娜', '为什么', '觉得', '这', '是', '很', '大', '的', '荣誉', '？'],
               'Why does Rina feel honoured?',
               'Mengapa Rina merasa terhormat?',
             ),
