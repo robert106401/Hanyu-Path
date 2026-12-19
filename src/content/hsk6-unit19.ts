@@ -161,8 +161,8 @@ const FLOODS: Passage = {
     {
       sentence: say(
         ['家', '里', '最好', '准备', '一些', '喝', '的', '水', '、', '药', '和', '手机', '。'],
-        'It is best to keep some drinking water, medicine and a phone power supply at home.',
-        'Sebaiknya siapkan air minum, obat, dan sumber listrik ponsel di rumah.',
+        'It is best to keep some drinking water, medicine and a phone at home.',
+        'Sebaiknya siapkan air minum, obat, dan ponsel di rumah.',
       ),
     },
     {
@@ -1021,7 +1021,7 @@ export const HSK6_UNIT19: Unit = {
           word: '险',
           example: say(
             ['好', '险', '，', '车', '再', '快', '一点儿', '就', '要', '出', '事', '了', '。'],
-            'That was close. A little faster and the car there would have been an accident.',
+            'That was close. A little faster and there would have been an accident.',
             'Nyaris saja, kalau mobil sedikit lebih cepat pasti terjadi kecelakaan.',
           ),
         },
@@ -1770,8 +1770,8 @@ export const HSK6_UNIT19: Unit = {
             ),
             say(
               ['第', '一', '，', '家', '里', '要', '准备', '喝', '的', '水', '、', '药', '和', '手机', '。'],
-              'First, keep drinking water, medicine and a phone power supply at home.',
-              'Pertama, siapkan air minum, obat, dan sumber listrik ponsel di rumah.',
+              'First, keep drinking water, medicine and a phone at home.',
+              'Pertama, siapkan air minum, obat, dan ponsel di rumah.',
             ),
             say(
               [

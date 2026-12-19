@@ -26,11 +26,11 @@ ptitle Petrol or electric? | Bensin atau listrik?
 = Li: 我爸爸想换一辆车，他在新能源车和加油的车之间很为难。 | My dad wants a new car, and he can't decide between a new-energy car and a petrol car. | Ayahku ingin ganti mobil, dan dia bingung memilih antara mobil energi baru dan mobil bensin.
 = Rina: 我觉得新能源车不错，又节能又安静。 | I think new-energy cars are good, both energy-saving and quiet. | Menurutku mobil energi baru bagus, hemat energi dan tenang.
 = Li: 他也这么想，可是他担心电量不持久，开到一半没有电了。 | He thinks so too, but he worries the charge won't last and he'll run out halfway. | Dia juga berpikir begitu, tetapi khawatir dayanya tidak tahan lama dan habis di tengah jalan.
-= Rina: 现在的车一次能开五百多公里，而且路边有很多电站。 | Today's cars can go over five hundred kilometres on one charge, and there are lots of charging stations by the road. | Mobil sekarang sekali isi bisa menempuh lebih dari lima ratus kilometer, dan banyak stasiun listrik di pinggir jalan.
+= Rina: 现在的车一次能开五百多公里，而且路边有很多充电站。 | Today's cars can go over five hundred kilometres on one charge, and there are lots of charging stations by the road. | Mobil sekarang sekali isi bisa menempuh lebih dari lima ratus kilometer, dan banyak stasiun pengisian daya di pinggir jalan.
 = Li: 那价格呢？比加油的车贵吗？ | And the price? Is it dearer than a petrol car? | Lalu harganya? Lebih mahal daripada mobil bensin?
 = Rina: 买的时候差不多，可是平时用电比加油便宜多了。 | It's about the same to buy, but day to day electricity is much cheaper than petrol. | Saat membeli hampir sama, tetapi sehari-hari listrik jauh lebih murah daripada bensin.
 = Li: 我爸爸也很有动力，他说想为环境做一点儿事。 | My dad is very keen too. He says he wants to do his bit for the environment. | Ayahku juga sangat bersemangat. Katanya dia ingin ikut berkontribusi untuk lingkungan.
-= Rina: 那就买新能源车吧，在家里还可以接一个备用电源。 | Then buy a new-energy car. He can also have a spare power supply at home. | Kalau begitu beli mobil energi baru saja. Di rumah juga bisa dipasang sumber listrik cadangan.
+= Rina: 那就买新能源车吧，在家里也可以充电。 | Then buy a new-energy car. He can charge it at home too. | Kalau begitu beli mobil energi baru saja. Di rumah juga bisa mengisi daya.
 
 const VILLAGE | is the short story learners retell aloud.
 ptitle Light comes to the village | Cahaya datang ke desa
@@ -179,9 +179,9 @@ order Put the conversation in order. | Urutkan percakapannya.
 > 李明说爸爸想换一辆车。 | Li Ming says his dad wants a new car. | Li Ming bilang ayahnya ingin ganti mobil.
 > 丽娜觉得新能源车又节能又安静。 | Rina thinks new-energy cars are energy-saving and quiet. | Rina merasa mobil energi baru hemat energi dan tenang.
 > 李明说爸爸担心电量不持久。 | Li Ming says his dad worries the charge won't last. | Li Ming bilang ayahnya khawatir dayanya tidak tahan lama.
-> 丽娜说现在路边有很多电站。 | Rina says there are now many charging stations by the road. | Rina bilang sekarang banyak stasiun listrik di pinggir jalan.
+> 丽娜说现在路边有很多充电站。 | Rina says there are now many charging stations by the road. | Rina bilang sekarang banyak stasiun pengisian daya di pinggir jalan.
 > 最后，丽娜劝他们买新能源车。 | In the end Rina urges them to buy a new-energy car. | Akhirnya Rina menyarankan mereka membeli mobil energi baru.
-speak 现在的车一次能开五百多公里，而且路边有很多电站。 | Today's cars can go over five hundred kilometres on one charge, and there are lots of charging stations by the road. | Mobil sekarang sekali isi bisa menempuh lebih dari lima ratus kilometer, dan banyak stasiun listrik di pinggir jalan.
+speak 现在的车一次能开五百多公里，而且路边有很多充电站。 | Today's cars can go over five hundred kilometres on one charge, and there are lots of charging stations by the road. | Mobil sekarang sekali isi bisa menempuh lebih dari lima ratus kilometer, dan banyak stasiun pengisian daya di pinggir jalan.
 
 lesson Writing: saving energy at home | Menulis: menghemat energi di rumah
 insert 2 4
@@ -203,7 +203,7 @@ check I wrote it like a news report, with facts and numbers. | Aku menulisnya se
 > 以前，家乡的电力主要来自煤和石油，空气不太好。 | In the past the electricity there came mainly from coal and oil, and the air was not very good. | Dulu listrik di kampung halamanku terutama mengandalkan batu bara dan minyak bumi, udaranya kurang bagus.
 > 这几年，越来越多的家庭在楼上装了太阳能，学校和工厂也开始用新能源。 | In recent years more and more families have put solar power on their roofs, and schools and factories have started using new energy too. | Beberapa tahun ini makin banyak keluarga memasang tenaga surya di atap, sekolah dan pabrik juga mulai memakai energi baru.
 > 街上的电动车也多了，又节能又安静。 | There are more electric bikes in the streets too, energy-saving and quiet. | Di jalan juga makin banyak sepeda listrik, hemat energi dan tenang.
-> 不过，问题也还有不少，比如新能源车的价格还比较高，路边的电站也不够多。 | But there are still quite a few problems: new-energy cars are still fairly expensive, and there aren't enough charging stations by the road. | Namun masalahnya masih cukup banyak, misalnya harga mobil energi baru masih cukup tinggi dan stasiun listrik di pinggir jalan belum cukup banyak.
+> 不过，问题也还有不少，比如新能源车的价格还比较高，路边的充电站也不够多。 | But there are still quite a few problems: new-energy cars are still fairly expensive, and there aren't enough charging stations by the road. | Namun masalahnya masih cukup banyak, misalnya harga mobil energi baru masih cukup tinggi dan stasiun pengisian daya di pinggir jalan belum cukup banyak.
 > 一些山区的电力供应还很短缺，晚上常常停电。 | Some mountain areas are still short of electricity, and the power often goes out at night. | Beberapa daerah pegunungan masih kekurangan pasokan listrik, malam hari sering padam.
 > 我觉得，用好能源要从每个家庭做起。 | I think using energy well starts with every family. | Menurutku memakai energi dengan baik dimulai dari setiap keluarga.
 > 我希望十年以后，家乡百分之五十的电都能来自新能源。 | I hope that in ten years half of my hometown's electricity can come from new energy. | Aku berharap sepuluh tahun lagi separuh listrik kampung halamanku bisa berasal dari energi baru.
