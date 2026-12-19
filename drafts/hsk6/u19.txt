@@ -15,7 +15,7 @@ ptitle Living with typhoons and floods | Hidup bersama topan dan banjir
 = 洪水往往是突发的，眼看水越来越高，很多人才想起来要转移。 | Floods often come suddenly; only when they see the water rising do many people think of moving out. | Banjir sering datang tiba-tiba; baru ketika melihat air makin tinggi banyak orang teringat untuk mengungsi.
 = 其实，台风来以前，人们一般都能提前知道。 | In fact, people can usually know in advance before a typhoon comes. | Sebenarnya, sebelum topan datang orang biasanya bisa tahu lebih dulu.
 = 所以最重要的是早做准备，不要等到房子被淹了才走。 | So the most important thing is to prepare early, not to wait until your house is flooded before leaving. | Jadi yang terpenting adalah bersiap lebih awal, jangan menunggu rumah tergenang baru pergi.
-= 家里最好准备一些喝的水，药和手机。 | It is best to keep some drinking water, medicine and a phone power supply at home. | Sebaiknya siapkan air minum, obat, dan sumber listrik ponsel di rumah.
+= 家里最好准备一些喝的水，药和手机。 | It is best to keep some drinking water, medicine and a phone at home. | Sebaiknya siapkan air minum, obat, dan ponsel di rumah.
 = 如果水已经淹没了道路，就不要冒险开车或者走过去。 | If the water has already covered the road, don't risk driving or walking through it. | Jika air sudah menggenangi jalan, jangan nekat menyetir atau berjalan melewatinya.
 = 遇到危险的时候，要马上打电话求救，告诉救援人员你在哪儿。 | When you are in danger, call for help at once and tell the rescuers where you are. | Saat dalam bahaya, segera telepon minta tolong dan beri tahu petugas penyelamat di mana kamu berada.
 = 每次灾难过后，最让人感动的是大家互相帮助。 | After every disaster, what moves people most is everyone helping each other. | Setiap kali bencana berlalu, yang paling mengharukan adalah semua orang saling membantu.
@@ -120,7 +120,7 @@ new 避 | 下大雨了，我们先进去避一避吧。 | It's pouring. Let's go
 listen 避 | 避 笔 鼻子
 new 冒 | 她冒着大雨去医院看病人。 | She braved the heavy rain to visit the patient in hospital. | Dia menerjang hujan lebat untuk menjenguk pasien di rumah sakit.
 + 冒着危险 | braving danger | menerjang bahaya
-new 险 | 好险，车再快一点儿就要出事了。 | That was close. A little faster and the car there would have been an accident. | Nyaris saja, kalau mobil sedikit lebih cepat pasti terjadi kecelakaan.
+new 险 | 好险，车再快一点儿就要出事了。 | That was close. A little faster and there would have been an accident. | Nyaris saja, kalau mobil sedikit lebih cepat pasti terjadi kecelakaan.
 new 撑 | 他一个人撑着伞，在雨里等了很久。 | He stood alone under his umbrella and waited in the rain for a long time. | Dia sendirian memegang payung dan menunggu lama di tengah hujan.
 + 撑伞 | hold up an umbrella | memegang payung
 contrast 救命 求救 | 救命 means to save a life; 救命！ is what you shout when you need help right now. 求救 means to ask others for help, by shouting, calling or sending a message, as in 打电话求救. | 救命 berarti menyelamatkan nyawa; 救命！ adalah teriakan saat kamu butuh pertolongan saat itu juga. 求救 berarti meminta pertolongan orang lain, dengan berteriak, menelepon, atau mengirim pesan, seperti 打电话求救.
@@ -240,7 +240,7 @@ check I used a 把 sentence like 把他急得…. | Aku memakai kalimat 把 sepe
 > 后来救援人员来了，把我们转移到了附近的学校。 | Then rescuers came and moved us to a nearby school. | Kemudian petugas penyelamat datang dan memindahkan kami ke sekolah terdekat.
 > 台风过后，大家一起打扫街道，帮助受灾的邻居重建家园。 | After the typhoon, everyone cleaned the streets together and helped affected neighbours rebuild their homes. | Setelah topan, semua orang membersihkan jalan bersama dan membantu tetangga yang terkena bencana membangun kembali rumah mereka.
 > 我觉得，我们阻挡不了台风，但是可以早做准备。 | I think we can't stop typhoons, but we can prepare early. | Menurutku kita tidak bisa menghalangi topan, tetapi bisa bersiap lebih awal.
-> 第一，家里要准备喝的水，药和手机。 | First, keep drinking water, medicine and a phone power supply at home. | Pertama, siapkan air minum, obat, dan sumber listrik ponsel di rumah.
+> 第一，家里要准备喝的水，药和手机。 | First, keep drinking water, medicine and a phone at home. | Pertama, siapkan air minum, obat, dan ponsel di rumah.
 > 第二，要知道附近哪里最安全，听到消息就马上转移。 | Second, know where the safest place nearby is and move as soon as you hear the news. | Kedua, ketahui tempat paling aman di sekitar dan segera mengungsi begitu mendengar kabar.
 > 第三，遇到危险的时候不要冒险，要马上打电话求救。 | Third, don't take risks when in danger; call for help at once. | Ketiga, jangan nekat saat dalam bahaya; segera telepon minta tolong.
 
