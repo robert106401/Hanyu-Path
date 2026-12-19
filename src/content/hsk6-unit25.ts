@@ -64,7 +64,6 @@ const INTERVIEW: Passage = {
           '，',
           '种',
           '不',
-          '了',
           '了_liao',
           '粮食',
           '。',

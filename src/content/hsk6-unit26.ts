@@ -402,7 +402,7 @@ const ADVICE: Passage = {
     {
       speaker: Character.Rina,
       sentence: say(
-        ['如果', '他们', '问', '的', '问题', '我', '解答', '不', '了', '了_liao', '，', '怎么办', '？'],
+        ['如果', '他们', '问', '的', '问题', '我', '解答', '不', '了_liao', '，', '怎么办', '？'],
         "What if they ask a question I can't answer?",
         'Bagaimana kalau mereka bertanya sesuatu yang tidak bisa kujawab?',
       ),
@@ -1467,7 +1467,6 @@ export const HSK6_UNIT26: Unit = {
                 '如果',
                 '解答',
                 '不',
-                '了',
                 '了_liao',
                 '孩子',
                 '的',
@@ -1592,7 +1591,7 @@ export const HSK6_UNIT26: Unit = {
           kind: K.Compose,
           word: '区分',
           model: say(
-            ['我', '常常', '区分', '不', '了', '了_liao', '这', '两', '个', '汉字', '。'],
+            ['我', '常常', '区分', '不', '了_liao', '这', '两', '个', '汉字', '。'],
             "I often can't tell these two characters apart.",
             'Aku sering tidak bisa membedakan kedua aksara ini.',
           ),
