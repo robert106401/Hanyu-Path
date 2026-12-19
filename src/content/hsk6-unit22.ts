@@ -247,12 +247,12 @@ const BRIDGE: Passage = {
   ],
 };
 
-/** RIDE is Rina and Li Ming riding the new line, the unit's listening dialogue. */
+/** RIDE is Rina and a classmate riding the new line, the unit's listening dialogue. */
 const RIDE: Passage = {
   title: { en: 'On the new line', id: 'Di jalur baru' },
   lines: [
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         ['你', '看', '，', '窗', '外', '就是', '大', '海', '，', '我们', '已经', '在', '桥', '上', '了', '。'],
         "Look, that's the sea outside the window. We're already on the bridge.",
@@ -268,7 +268,7 @@ const RIDE: Passage = {
       ),
     },
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         [
           '以前',
@@ -298,7 +298,7 @@ const RIDE: Passage = {
     },
     { speaker: Character.Rina, sentence: say(['现在', '呢', '？'], 'And now?', 'Sekarang?') },
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         [
           '现在',
@@ -332,7 +332,7 @@ const RIDE: Passage = {
       ),
     },
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         ['对', '，', '机场', '那', '一', '段', '还', '在', '改造', '，', '明年', '就', '能', '通', '了', '。'],
         "Yes, the airport section is still being rebuilt. It'll open next year.",
@@ -348,7 +348,7 @@ const RIDE: Passage = {
       ),
     },
     {
-      speaker: Character.Li,
+      speaker: Character.Friend,
       sentence: say(
         ['是', '啊', '，', '我', '爸爸', '说', '，', '以前', '他们', '想', '也', '不', '敢', '想', '。'],
         "True. My dad says in the old days they wouldn't even have dared dream of it.",
@@ -425,7 +425,7 @@ const STATION: Passage = {
 /**
  * HSK6_UNIT22 is unit 22 of HSK 6: Rina writes an explanatory piece for her column about a
  * new bridge across the sea and the high-speed rail line that runs over it, and rides the line
- * with Li Ming. Uses 2025 levels 1–5 plus HSK 6 units 12–22 words only (units 1–11 words
+ * with a classmate. Uses 2025 levels 1–5 plus HSK 6 units 12–22 words only (units 1–11 words
  * are not yet in the word list). The syllabus gives this unit no grammar point. All text is original.
  */
 export const HSK6_UNIT22: Unit = {
@@ -1222,9 +1222,9 @@ export const HSK6_UNIT22: Unit = {
           passage: RIDE,
           question: {
             prompt: say(
-              ['以前', '李明', '回', '老家', '要', '多', '长', '时间', '？'],
-              'How long did it used to take Li Ming to get home?',
-              'Dulu berapa lama Li Ming pulang kampung?',
+              ['以前', '丽娜', '的', '同学', '回', '老家', '要', '多', '长', '时间', '？'],
+              'How long did it used to take Rina’s classmate to get home?',
+              'Dulu berapa lama teman sekelas Rina pulang kampung?',
             ),
             options: [
               say(['一', '个', '小时'], 'An hour', 'Satu jam'),
