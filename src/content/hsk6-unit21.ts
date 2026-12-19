@@ -329,7 +329,7 @@ const RIVER: Passage = {
   ],
 };
 
-/** FACTORY is Li Ming telling Rina about a factory in his hometown, the unit's listening dialogue. */
+/** FACTORY is Li Ming telling Rina about a factory on the outskirts of Beijing, the unit's listening dialogue. */
 const FACTORY: Passage = {
   title: { en: 'The factory by the river', id: 'Pabrik di tepi sungai' },
   lines: [

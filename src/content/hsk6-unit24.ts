@@ -876,7 +876,7 @@ export const HSK6_UNIT24: Unit = {
               "Soon. I'll log off when I finish this article.",
               'Sebentar, setelah selesai membaca artikel ini aku keluar.',
             ),
-            say(['我', '的', '手机', '是', '国产', '的', '。'], 'My phone is a new model.', 'Ponselku model baru.'),
+            say(['我', '的', '手机', '是', '国产', '的', '。'], 'My phone is Chinese-made.', 'Ponselku buatan Tiongkok.'),
           ],
           answer: 1,
         },

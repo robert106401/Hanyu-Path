@@ -22,7 +22,7 @@ ptitle The river by Grandma's house | Sungai di dekat rumah Nenek
 = 很多孩子在河里游泳，看把他们高兴得，连饭都忘了吃。 | Lots of children were swimming in the river; look how happy they were, they even forgot to eat. | Banyak anak berenang di sungai; lihat betapa senangnya mereka, sampai lupa makan.
 = 这条河告诉我，保护环境的代价很大，但是不保护的代价更大。 | This river taught me that protecting the environment costs a lot, but not protecting it costs more. | Sungai ini mengajariku bahwa melindungi lingkungan memang mahal, tetapi tidak melindunginya jauh lebih mahal.
 
-const FACTORY | is Li Ming telling Rina about a factory in his hometown, the unit's listening dialogue.
+const FACTORY | is Li Ming telling Rina about a factory on the outskirts of Beijing, the unit's listening dialogue.
 ptitle The factory by the river | Pabrik di tepi sungai
 = Li: 你看新闻了吗？北京郊区的一家工厂因为排放污水受到了处罚。 | Did you see the news? A factory on the outskirts of Beijing was penalised for discharging waste water. | Kamu sudah lihat berita? Sebuah pabrik di pinggiran Beijing dikenai sanksi karena membuang air limbah.
 = Rina: 看到了，听说处罚的力度很大。 | I saw it. I heard the penalty was very heavy. | Sudah, katanya sanksinya sangat berat.
