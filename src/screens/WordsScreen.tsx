@@ -10,7 +10,7 @@ import { EASE_OUT } from '../components/motion';
 import { markWordsSeen, newlyLearned } from '../state/wordsSeen';
 import { useThemeStyle, useUiPalette } from '../appearance/store';
 import { speakChinese } from '../audio';
-import { WordPicture } from '../components/pictures';
+import { hasPicture, WordPicture } from '../components/pictures';
 import { Text } from '../components/Text';
 import { Panda } from '../components/characters';
 import { Press3D, useCardShape } from '../components/ui';
@@ -403,6 +403,7 @@ function UnitBlock(props: {
               days={props.deck[id] ? daysUntilDue(props.deck[id], props.now) : undefined}
               locale={locale}
               levelTag={item.levelTags}
+              artless={!item.shown.some(hasPicture)}
               lightOrder={lighting.includes(id) ? lighting.indexOf(id) : undefined}
               style={cell}
             />
@@ -424,6 +425,8 @@ type WordCardProps = {
   days?: number;
   locale: Locale;
   levelTag: boolean;
+  /** artless is set when no word in the block has a picture: the picture row shrinks to a strip for the tags and sound mark. */
+  artless: boolean;
   /** lightOrder is set on a word learned since the last visit: its place in the block's run of cards lighting up. */
   lightOrder?: number;
   style: object;
@@ -450,8 +453,9 @@ function WordCardBody(props: WordCardProps & { light?: LightUp }) {
     <Press3D label={w.hanzi} onPress={notYet ? props.onPreview : () => speakChinese(w.hanzi)} bg={UI.surface} edge={UI.line} style={props.style}>
       <View>
         {/* A word's tag sits above its picture, never on it, so the drawing is always seen whole. */}
-        <Animated.View style={[styles.art, (w.scene || props.levelTag) && styles.artTagged, light?.dim]}>
-          <WordPicture word={props.id} width={76} />
+        <Animated.View style={[styles.art, (w.scene || props.levelTag) && styles.artTagged, props.artless && styles.artless, light?.dim]}>
+          {/* A word without a picture leaves the row empty: the stand-in card would only repeat the hanzi printed below (D4). */}
+          {hasPicture(props.id) && <WordPicture word={props.id} width={76} />}
           <View style={styles.corner}>
             {notYet && (
               <View style={styles.newMark}>
@@ -662,6 +666,7 @@ const styles = StyleSheet.create({
   art: { height: 68, alignItems: 'center', justifyContent: 'center', backgroundColor: UI.bg, borderBottomWidth: 1, borderBottomColor: UI.line },
   /** artTagged makes room for the tag row above the picture: tag 5–20, picture 23–80. */
   artTagged: { height: 86, justifyContent: 'flex-end', paddingBottom: 6 },
+  artless: { height: 26 },
   corner: { position: 'absolute', top: 6, right: 6 },
   newMark: { borderRadius: RADIUS.pill, backgroundColor: UI.line, paddingHorizontal: 6, paddingVertical: 1 },
   newMarkText: { fontSize: 11, fontWeight: '700', color: UI.muted },
