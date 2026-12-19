@@ -449,13 +449,14 @@ function WordCardBody(props: WordCardProps & { light?: LightUp }) {
   const { light } = props;
   const w = getWord(props.id);
   const notYet = props.status === WordStatus.NotYet;
+  const heroHanzi = !props.artless && !hasPicture(props.id);
   return (
     <Press3D label={w.hanzi} onPress={notYet ? props.onPreview : () => speakChinese(w.hanzi)} bg={UI.surface} edge={UI.line} style={props.style}>
       <View>
         {/* A word's tag sits above its picture, never on it, so the drawing is always seen whole. */}
         <Animated.View style={[styles.art, (w.scene || props.levelTag) && styles.artTagged, props.artless && styles.artless, light?.dim]}>
-          {/* A word without a picture leaves the row empty: the stand-in card would only repeat the hanzi printed below (D4). */}
-          {hasPicture(props.id) && <WordPicture word={props.id} width={76} />}
+          {/* A word without a picture, among words that have one, puts its hanzi here instead, so the hanzi is printed once (D4). */}
+          {hasPicture(props.id) ? <WordPicture word={props.id} width={76} /> : heroHanzi && <Text style={styles.artHanzi} numberOfLines={1} adjustsFontSizeToFit>{w.hanzi}</Text>}
           <View style={styles.corner}>
             {notYet && (
               <View style={styles.newMark}>
@@ -477,13 +478,15 @@ function WordCardBody(props: WordCardProps & { light?: LightUp }) {
             )
           )}
         </Animated.View>
-        <Animated.View style={[styles.card, light?.dim]}>
+        <Animated.View style={[styles.card, heroHanzi && styles.cardHeroHanzi, light?.dim]}>
           <Text style={styles.pinyin} numberOfLines={1}>
             {w.pinyin}
           </Text>
-          <Text style={styles.hanzi} numberOfLines={1}>
-            {w.hanzi}
-          </Text>
+          {!heroHanzi && (
+            <Text style={styles.hanzi} numberOfLines={1}>
+              {w.hanzi}
+            </Text>
+          )}
           <Text style={styles.meaning} numberOfLines={1}>
             {w.gloss[props.locale]}
           </Text>
@@ -667,6 +670,9 @@ const styles = StyleSheet.create({
   /** artTagged makes room for the tag row above the picture: tag 5–20, picture 23–80. */
   artTagged: { height: 86, justifyContent: 'flex-end', paddingBottom: 6 },
   artless: { height: 26 },
+  artHanzi: { fontFamily: FONT.hanzi, fontSize: 30, lineHeight: 38, fontWeight: '700', paddingHorizontal: SPACE.xs },
+  /** cardHeroHanzi shares out the missing hanzi line's 31 points above and below, so every card in the block stays the same height. */
+  cardHeroHanzi: { paddingTop: 20, paddingBottom: 23 },
   corner: { position: 'absolute', top: 6, right: 6 },
   newMark: { borderRadius: RADIUS.pill, backgroundColor: UI.line, paddingHorizontal: 6, paddingVertical: 1 },
   newMarkText: { fontSize: 11, fontWeight: '700', color: UI.muted },
