@@ -24,7 +24,7 @@ ptitle The river by Grandma's house | Sungai di dekat rumah Nenek
 
 const FACTORY | is Li Ming telling Rina about a factory in his hometown, the unit's listening dialogue.
 ptitle The factory by the river | Pabrik di tepi sungai
-= Li: 你看新闻了吗？我老家的一家工厂因为排放污水受到了处罚。 | Did you see the news? A factory in my hometown was penalised for discharging waste water. | Kamu sudah lihat berita? Sebuah pabrik di kampung halamanku dikenai sanksi karena membuang air limbah.
+= Li: 你看新闻了吗？北京郊区的一家工厂因为排放污水受到了处罚。 | Did you see the news? A factory on the outskirts of Beijing was penalised for discharging waste water. | Kamu sudah lihat berita? Sebuah pabrik di pinggiran Beijing dikenai sanksi karena membuang air limbah.
 = Rina: 看到了，听说处罚的力度很大。 | I saw it. I heard the penalty was very heavy. | Sudah, katanya sanksinya sangat berat.
 = Li: 对，工厂已经被警告过_guo两次，这次是第三次违规。 | Yes, the factory had already been warned twice. This was the third time it broke the rules. | Ya, pabrik itu sudah diperingatkan dua kali. Ini ketiga kalinya melanggar.
 = Rina: 那现在河水怎么样了？ | So what's the river like now? | Lalu bagaimana air sungainya sekarang?
@@ -189,7 +189,7 @@ gap 1 监测 | 监测 推行 处罚 丧失
 gap 1 部门 | 部门 土壤 氧气 灰尘
 
 lesson Listening: the factory by the river | Mendengar: pabrik di tepi sungai
-hear FACTORY 1/3 | 李明老家的工厂为什么受到了处罚？ | Why was the factory in Li Ming's hometown penalised? | Mengapa pabrik di kampung halaman Li Ming dikenai sanksi?
+hear FACTORY 1/3 | 北京郊区的那家工厂为什么受到了处罚？ | Why was the factory on the outskirts of Beijing penalised? | Mengapa pabrik di pinggiran Beijing itu dikenai sanksi?
 - 没有许可就开了工厂 | It opened without a permit | Dibuka tanpa izin
 * 排放污水 | It discharged waste water | Membuang air limbah
 - 工人太多 | It had too many workers | Pekerjanya terlalu banyak

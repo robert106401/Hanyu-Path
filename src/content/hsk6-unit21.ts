@@ -343,8 +343,8 @@ const FACTORY: Passage = {
           '了',
           '吗',
           '？',
-          '我',
-          '老家',
+          '北京',
+          '郊区',
           '的',
           '一',
           '家',
@@ -357,8 +357,8 @@ const FACTORY: Passage = {
           '处罚',
           '。',
         ],
-        'Did you see the news? A factory in my hometown was penalised for discharging waste water.',
-        'Kamu sudah lihat berita? Sebuah pabrik di kampung halamanku dikenai sanksi karena membuang air limbah.',
+        'Did you see the news? A factory on the outskirts of Beijing was penalised for discharging waste water.',
+        'Kamu sudah lihat berita? Sebuah pabrik di pinggiran Beijing dikenai sanksi karena membuang air limbah.',
       ),
     },
     {
@@ -1407,9 +1407,9 @@ export const HSK6_UNIT21: Unit = {
           passage: FACTORY,
           question: {
             prompt: say(
-              ['李明', '老家', '的', '工厂', '为什么', '受到', '了', '处罚', '？'],
-              "Why was the factory in Li Ming's hometown penalised?",
-              'Mengapa pabrik di kampung halaman Li Ming dikenai sanksi?',
+              ['北京', '郊区', '的', '那', '家', '工厂', '为什么', '受到', '了', '处罚', '？'],
+              'Why was the factory on the outskirts of Beijing penalised?',
+              'Mengapa pabrik di pinggiran Beijing itu dikenai sanksi?',
             ),
             options: [
               say(['没有', '许可', '就', '开', '了', '工厂'], 'It opened without a permit', 'Dibuka tanpa izin'),
