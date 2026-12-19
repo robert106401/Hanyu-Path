@@ -4,7 +4,7 @@ scene Rina writes about a new sea bridge and rail line that link two cities | Ri
 emblem 桥梁
 doc HSK6_UNIT22 is unit 22 of HSK 6: Rina writes an explanatory piece for her column about a
 doc new bridge across the sea and the high-speed rail line that runs over it, and rides the line
-doc with Li Ming. Uses 2025 levels 1–5 plus HSK 6 units 12–22 words only (units 1–11 words
+doc with a classmate. Uses 2025 levels 1–5 plus HSK 6 units 12–22 words only (units 1–11 words
 doc are not yet in the word list). The syllabus gives this unit no grammar point. All text is original.
 
 const BRIDGE | is Rina's explanatory piece about a new sea bridge, the unit's main reading text.
@@ -22,17 +22,17 @@ ptitle A bridge across the sea | Jembatan di atas laut
 = 桥上还配备了一流的照明，晚上也能安全运行。 | The bridge is also equipped with first-class lighting, so it runs safely at night too. | Jembatan juga dilengkapi penerangan kelas satu, jadi tetap beroperasi dengan aman di malam hari.
 = 一座桥，把两座城市的生活连在了一起。 | One bridge has joined the lives of two cities together. | Satu jembatan telah menyatukan kehidupan dua kota.
 
-const RIDE | is Rina and Li Ming riding the new line, the unit's listening dialogue.
+const RIDE | is Rina and a classmate riding the new line, the unit's listening dialogue.
 ptitle On the new line | Di jalur baru
-= Li: 你看，窗外就是大海，我们已经在桥上了。 | Look, that's the sea outside the window. We're already on the bridge. | Lihat, di luar jendela itu laut. Kita sudah di atas jembatan.
+= Friend: 你看，窗外就是大海，我们已经在桥上了。 | Look, that's the sea outside the window. We're already on the bridge. | Lihat, di luar jendela itu laut. Kita sudah di atas jembatan.
 = Rina: 真快啊！上面写着现在的时速是三百二十公里。 | So fast! It says up there we're doing three hundred and twenty kilometres an hour. | Cepat sekali! Di atas tertulis kecepatannya sekarang tiga ratus dua puluh kilometer per jam.
-= Li: 以前我回老家，要先坐船，再坐汽车，常常要花大半天。 | When I used to go home, I had to take a boat and then a bus. It often took most of the day. | Dulu kalau pulang kampung, aku harus naik kapal dulu, lalu naik bus. Sering makan waktu hampir seharian.
+= Friend: 以前我回老家，要先坐船，再坐汽车，常常要花大半天。 | When I used to go home, I had to take a boat and then a bus. It often took most of the day. | Dulu kalau pulang kampung, aku harus naik kapal dulu, lalu naik bus. Sering makan waktu hampir seharian.
 = Rina: 现在呢？ | And now? | Sekarang?
-= Li: 现在一个小时就到了，而且下了高铁就能换地铁。 | Now it takes an hour, and you can change to the subway as soon as you get off the train. | Sekarang satu jam sudah sampai, dan turun dari kereta cepat bisa langsung naik kereta bawah tanah.
+= Friend: 现在一个小时就到了，而且下了高铁就能换地铁。 | Now it takes an hour, and you can change to the subway as soon as you get off the train. | Sekarang satu jam sudah sampai, dan turun dari kereta cepat bisa langsung naik kereta bawah tanah.
 = Rina: 听说这条线以后还要跟机场对接。 | I heard this line will link up with the airport later. | Kudengar jalur ini nantinya juga akan tersambung dengan bandara.
-= Li: 对，机场那一段还在改造，明年就能通了。 | Yes, the airport section is still being rebuilt. It'll open next year. | Ya, bagian bandara masih direnovasi. Tahun depan sudah bisa dilewati.
+= Friend: 对，机场那一段还在改造，明年就能通了。 | Yes, the airport section is still being rebuilt. It'll open next year. | Ya, bagian bandara masih direnovasi. Tahun depan sudah bisa dilewati.
 = Rina: 这么宏大的工作，真不容易。 | Such a grand undertaking. It can't have been easy. | Pekerjaan semegah ini, pasti tidak mudah.
-= Li: 是啊，我爸爸说，以前他们想也不敢想。 | True. My dad says in the old days they wouldn't even have dared dream of it. | Benar. Kata ayahku, dulu mereka bahkan tidak berani membayangkannya.
+= Friend: 是啊，我爸爸说，以前他们想也不敢想。 | True. My dad says in the old days they wouldn't even have dared dream of it. | Benar. Kata ayahku, dulu mereka bahkan tidak berani membayangkannya.
 
 const STATION | is the short story learners retell aloud.
 ptitle The new stadium | Stadion baru
@@ -181,7 +181,7 @@ hear RIDE 1/3 | 现在高铁的时速是多少？ | How fast is the train going 
 * 三百二十公里 | 320 km/h | 320 km/jam
 - 一百五十公里 | 150 km/h | 150 km/jam
 - 三百五十公里 | 350 km/h | 350 km/jam
-hear RIDE 2/3 | 以前李明回老家要多长时间？ | How long did it used to take Li Ming to get home? | Dulu berapa lama Li Ming pulang kampung?
+hear RIDE 2/3 | 以前丽娜的同学回老家要多长时间？ | How long did it used to take Rina’s classmate to get home? | Dulu berapa lama teman sekelas Rina pulang kampung?
 - 一个小时 | An hour | Satu jam
 - 二十分钟 | Twenty minutes | Dua puluh menit
 * 大半天 | Most of the day | Hampir seharian
